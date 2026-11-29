@@ -1,7 +1,8 @@
-// shadcn v4.23.0 (npm "latest" of the `shadcn` package, 2026-11-19). Source: commander definitions read
+// shadcn v4.23.1 (npm "latest" of the `shadcn` package, 2026-11-29). Source: commander definitions read
 // statically from dist/index.js of the shadcn@4.23.0 npm tarball (binary not run here), cross-checked with
-// packages/shadcn/src/commands/*.ts and apps/v4/content/docs/(root)/cli.mdx of shadcn-ui/ui main (also 4.23.0).
-// The CLI binary is now `shadcn` (the old `shadcn-ui` npm package is deprecated at 0.9.5); this spec keeps its file name.
+// packages/shadcn/src/commands/*.ts and apps/v4/content/docs/(root)/cli.mdx of shadcn-ui/ui main (also 4.23.0);
+// the 4.23.1 tarball's commander strings were diffed against 4.23.0 and are identical.
+// The old `shadcn-ui` npm package is deprecated at 0.9.5; this spec was src/shadcn-ui.ts.
 // The component generator now reads apps/v4/public/r/index.json (the old apps/www/public/registry/index.json is gone).
 
 interface RegistryItem {
@@ -99,7 +100,7 @@ const presetCodeArg: Fig.Arg = {
 };
 
 const completionSpec: Fig.Spec = {
-  name: "shadcn-ui",
+  name: "shadcn",
   description: "Build your component library with the shadcn CLI",
   subcommands: [
     {

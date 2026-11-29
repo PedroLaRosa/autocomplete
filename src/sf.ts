@@ -1,4 +1,4 @@
-// Salesforce CLI v2.159.7 (npm @salesforce/cli latest, 2026-11-19); sfdx is an alias bin of sf. Source: oclif.manifest.json of its core and JIT plugins
+// Salesforce CLI v2.159.7 (npm @salesforce/cli latest, 2026-11-29); sfdx is an alias bin of sf, and this spec was src/sfdx.ts. Source: oclif.manifest.json of its core and JIT plugins
 
 const flagsDirFlag: Fig.Option = {
   name: "--flags-dir",
@@ -65,7 +65,7 @@ const targetDevHubFlag: Fig.Option = {
 };
 
 const completionSpec: Fig.Spec = {
-  name: "sfdx",
+  name: "sf",
   description: "The Salesforce CLI",
   subcommands: [
     {
