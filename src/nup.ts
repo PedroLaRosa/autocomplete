@@ -1,10 +1,9 @@
-// @antfu/ni (nu) v30.6.0 (GitHub tag, 2026-09-16; npm latest, checked 2026-11-19). Source: shallow clone of
+// @antfu/ni (nup) v30.6.0 (GitHub tag, 2026-09-16; npm latest, checked 2026-11-29). Source: shallow clone of
 // antfu-collective/ni at v30.6.0 read statically (not run): src/parse.ts (parseNup), src/runner.ts, README,
-// plus package.json `bin` of older tags. `nu` was renamed to `nup` in ni v25.0.0 (to avoid clashing with
-// nushell); this spec describes `nup` and still applies if you alias `nu` to `nup`. There is no src/nup.ts
-// spec in this repo.
+// plus package.json `bin` of older tags. `nup` was called `nu` before ni v25.0.0 (renamed to avoid clashing
+// with nushell); this spec was src/nu.ts.
 const completionSpec: Fig.Spec = {
-  name: "nu",
+  name: "nup",
   description: "Use the right package manager - upgrade",
   options: [
     {

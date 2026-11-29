@@ -1,7 +1,7 @@
 // Zapier Platform CLI v19.3.0 (npm zapier-platform-cli latest, 2026-11-20). Source: read statically, nothing was executed.
 // Walked packages/cli/src/oclif/{oCommands.js,commands/**} and the generated docs/cli.md at git tag
 // zapier-platform-cli@19.3.0, plus the shipped oclif plugins (plugin-help 6.2.32, plugin-autocomplete 3.2.34, plugin-version 2.2.32).
-// Since v19.0.0 the binary is `zapier-platform` (the old `zapier` bin was removed); this file keeps its name so it still loads for `zapier`.
+// Since v19.0.0 the binary is `zapier-platform` (the old `zapier` bin was removed); this spec was src/zapier.ts.
 // Not verified: the enum values of `register --audience/--role/--category` (fetched from the Zapier API at runtime).
 const formatFlag: Fig.Option = {
   name: ["-f", "--format"],
@@ -47,7 +47,7 @@ const versionArg = (description: string): Fig.Arg => ({
 });
 
 const completionSpec: Fig.Spec = {
-  name: ["zapier-platform", "zapier"],
+  name: "zapier-platform",
   description:
     "The Zapier CLI is a developer-focused way to create and maintain Zapier integrations. See more at https://github.com/zapier/zapier-platform",
   options: [

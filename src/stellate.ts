@@ -1,7 +1,8 @@
-// GraphCDN CLI v3.2.37 (npm `stellate` latest, 2026-11-19). GraphCDN was renamed Stellate in 2022: the old `graphcdn` npm
-// package is deprecated at 1.12.0 and the `stellate` package still ships a `graphcdn` bin alias for the same CLI.
+// Stellate CLI v3.2.38 (npm `stellate` latest, 2026-11-29). Stellate was called GraphCDN until 2022: the old `graphcdn` npm
+// package is deprecated at 1.12.0 and the `stellate` package still ships a `graphcdn` bin alias; this spec was src/graphcdn.ts.
 // Source: read statically (not executed) the bundled dist/bin.js of stellate@3.2.37: the arg() parsers and per-command
 // help text of every registered command; the 1.x-only `init --yes` and `push rules` no longer exist and were removed.
+// 3.2.38's dist/bin.js was diffed against 3.2.37: same flags and help strings (only dependency and schema-validation changes).
 const helpOption: Fig.Option = {
   name: ["-h", "--help"],
   description: "Display this help message",
@@ -33,7 +34,7 @@ const outputFormatOption: Fig.Option = {
 };
 
 const completionSpec: Fig.Spec = {
-  name: "graphcdn",
+  name: "stellate",
   description: "Stellate (formerly GraphCDN) CLI",
   subcommands: [
     {
