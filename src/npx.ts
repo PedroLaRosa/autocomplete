@@ -21,8 +21,8 @@ export const npxSuggestions: Fig.Suggestion[] = [
     icon: "https://raw.githubusercontent.com/babel/logo/master/babel.png",
   },
   {
-    name: "create-react-native-app",
-    icon: "https://reactnative.dev/img/pwa/manifest-icon-512.png",
+    name: "create-expo-app",
+    icon: "https://raw.githubusercontent.com/expo/expo-cli/master/assets/fig/expo.png",
   },
   {
     name: "react-native",
