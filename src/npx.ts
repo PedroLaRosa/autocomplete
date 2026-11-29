@@ -105,8 +105,8 @@ export const npxSuggestions: Fig.Suggestion[] = [
     icon: "https://raw.githubusercontent.com/remotion-dev/remotion/main/packages/docs/static/img/logo-small.png",
   },
   {
-    name: "create-remix",
-    icon: "https://remix.run/favicon-light.1.png",
+    name: "create-react-router",
+    icon: "https://reactrouter.com/favicon-light.png",
   },
   {
     name: "remix",
