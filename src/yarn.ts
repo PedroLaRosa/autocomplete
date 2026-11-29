@@ -32,7 +32,6 @@ export const yarnScriptParserDirectives: Fig.Arg["parserDirectives"] = {
 };
 
 export const nodeClis = new Set([
-  "vue",
   "vite",
   "nuxt",
   "react-native",
