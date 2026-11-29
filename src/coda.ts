@@ -1,24 +1,35 @@
-// coda v1.18.4 (@codahq/packs-sdk on npm, 2026-11-19; the CLI is also installed as `packs` and `superhuman`). Source: ran `coda --help`
-// and `coda <command> --help` for every command and agent subcommand from the published package, and read the yargs
-// definitions in dist/cli/index.js plus dist/cli/set_option.js (valid setOption keys/values). Upstream repo is now superhuman/plugins-sdk.
+// coda v1.22.0 (@superhuman/plugins-sdk on npm, 2026-11-29; replaces the deprecated @codahq/packs-sdk. The same CLI is also installed
+// as `packs`, `plugins` and `superhuman`). Source: read the yargs definitions in dist/cli/index.js, connector_access.js,
+// pack_settings.js and set_option.js from `npm pack`, and ran `coda <command> --help` via npx for the new and changed commands.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
+const formulaCall = /(add|make)(Formula|SyncTable|DynamicSyncTable)\(/;
+
+// `execute` takes the first `name:` after each call: for a sync table that is the table's name, not its getter formula's
 const formulaNames: Fig.Generator = {
   script: [
-    "bash",
-    "-c",
-    `grep -A5 --include=\*.ts --exclude-dir=node_modules -r 'addFormula\\|addSyncTable\\|makeFormula\\|makeSyncTable' . | grep -A3 -i formula | grep name: | grep -oE "['\\"]\\w*['\\"]"`,
+    "grep",
+    "-rhE",
+    "--include=*.ts",
+    "--exclude-dir=node_modules",
+    "-e",
+    formulaCall.source,
+    "-e",
+    "name:",
+    ".",
   ],
   postProcess: (output) => {
-    if (output.trim().length === 0) {
-      return [];
+    const names: string[] = [];
+    let inCall = false;
+    for (const line of output.split("\n")) {
+      inCall ||= formulaCall.test(line);
+      const name = inCall && /\bname:\s*["'`](\w+)["'`]/.exec(line)?.[1];
+      if (name) {
+        names.push(name);
+        inCall = false;
+      }
     }
-    return output.split("\n").map((formulaName) => {
-      return {
-        name: formulaName.replace(/['"]/g, "").trim(),
-        description: `Execute ${formulaName}`,
-      };
-    });
+    return names.map((name) => ({ name, description: `Execute ${name}` }));
   },
 };
 
@@ -74,10 +85,48 @@ const timerStrategyOption: Fig.Option = {
 // Options shared by the commands that talk to the Coda server
 const serverOptions: Fig.Option[] = [...apiTokenOptions, apiEndpointOption];
 
+// Connector access flags shared by `create` and `settings update`
+const connectorAccessOptions: Fig.Option[] = [
+  {
+    name: "--allowedAgents",
+    description:
+      "Agent Pack IDs that can use the connector. This replaces the whole list. With no IDs, no agents can use it",
+    exclusiveOn: ["--allowAllAgents"],
+    args: {
+      name: "packId",
+      isVariadic: true,
+      isOptional: true,
+    },
+  },
+  {
+    name: "--allowAllAgents",
+    description: "Let every agent use the connector",
+    exclusiveOn: ["--allowedAgents"],
+  },
+];
+
+const imageFiles = filepaths({
+  extensions: ["png", "jpg", "jpeg", "gif", "webp", "svg"],
+});
+
+// `settings get|update [manifestFile]`: the manifest is optional and also accepted as a flag
+const settingsTargetOptions: Fig.Option[] = [
+  {
+    name: "--manifestFile",
+    description: "Pack definition file (default: pack.ts)",
+    args: pathToPackArg,
+  },
+  {
+    name: "--packIdOrUrl",
+    description: "Pack ID or URL. Overrides the ID in .coda-pack.json",
+    args: urlOrPackIdArg,
+  },
+];
+
 const completionSpec: Fig.Spec = {
   name: "coda",
   description:
-    "Coda Local development CLI tool. It comes bundled with the Pack SDK and makes it easy to build and manage Packs from the CLI",
+    "Local development CLI bundled with the Superhuman Plugins SDK (formerly the Coda Pack SDK) for building and managing Packs and agents",
   subcommands: [
     {
       name: "init",
@@ -450,7 +499,105 @@ const completionSpec: Fig.Spec = {
             name: "workspace",
           },
         },
+        ...connectorAccessOptions,
         ...serverOptions,
+      ],
+    },
+    {
+      name: "settings",
+      description:
+        "Read and update the Pack listing fields used in the Superhuman Store and Go. To change the Docs and Coda Gallery listing, use Pack Studio",
+      subcommands: [
+        {
+          name: "get",
+          description: "Read Pack settings",
+          args: { ...pathToPackArg, isOptional: true },
+          options: [...settingsTargetOptions, ...serverOptions],
+        },
+        {
+          name: "update",
+          description:
+            "Update the Pack listing fields used in the Superhuman Store and Go",
+          args: { ...pathToPackArg, isOptional: true },
+          options: [
+            ...settingsTargetOptions,
+            ...connectorAccessOptions,
+            {
+              name: "--name",
+              description: "Pack name",
+              args: {
+                name: "name",
+              },
+            },
+            {
+              name: "--icon",
+              description: "Path to the icon image. The CLI uploads it",
+              args: {
+                name: "file",
+                generators: imageFiles,
+              },
+            },
+            {
+              name: "--images",
+              description:
+                "Paths to images shown in Superhuman Go, which replace the current ones. With no paths, removes them all",
+              args: {
+                name: "files",
+                generators: imageFiles,
+                isVariadic: true,
+                isOptional: true,
+              },
+            },
+            {
+              name: "--tagline",
+              description:
+                "Tagline shown in Superhuman Go. When unset, Go uses --description, and connectors then fall back to the Docs tagline set in Pack Studio",
+              args: {
+                name: "tagline",
+              },
+            },
+            {
+              name: "--description",
+              description:
+                "Description shown in Superhuman Go. When unset, connectors fall back to the Docs description set in Pack Studio. Use an empty string to clear it",
+              args: {
+                name: "description",
+              },
+            },
+            {
+              name: "--entrypoints",
+              description: "Where the Pack is available: go, docs, or both",
+              args: {
+                name: "entrypoint",
+                suggestions: ["go", "docs"],
+                isVariadic: true,
+              },
+            },
+            {
+              name: "--supportEmail",
+              description: "Support email address",
+              args: {
+                name: "email",
+              },
+            },
+            {
+              name: "--termsOfServiceUrl",
+              description: "Terms of Service URL",
+              args: {
+                name: "url",
+              },
+            },
+            {
+              name: "--privacyPolicyUrl",
+              description: "Privacy Policy URL",
+              args: {
+                name: "url",
+              },
+            },
+            yesOption,
+            ...serverOptions,
+          ],
+        },
       ],
     },
     {
@@ -531,7 +678,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "setOption",
       description:
-        "Set a persistent build option for the Pack (stored in .coda-pack.json). This will be used for all builds of the Pack",
+        "Set a persistent build option for the Pack (.coda-pack.json)",
       args: [
         pathToPackArg,
         {
