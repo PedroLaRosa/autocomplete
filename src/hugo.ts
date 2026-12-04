@@ -1,5 +1,5 @@
-// Hugo v0.170.1 (Go module proxy / git tag v0.170.1, 2026-11-20). Source: gohugoio/hugo @ v0.170.1 read statically (commands/*.go cobra definitions, docs/content/en/commands/*.md generated CLI reference, resources/kinds, chroma v2.27.0 style registry); `mod get` pass-through flags checked against the local Go 1.24 toolchain; the binary was not run.
-// Not covered: hidden maintainer-only commands (`hugo gen docshelper`, `hugo release`). `hugo deploy` only works in release builds that have "withdeploy" in the archive name.
+// Hugo v0.171.0 (Go module proxy / git tag v0.171.0, 2026-12-04). Source: gohugoio/hugo @ v0.171.0 read statically (commands/*.go cobra definitions diffed against v0.170.1, docs/content/en/commands/*.md generated CLI reference, resources/kinds, chroma v2.27.0 style registry); `mod get` pass-through flags checked against the local Go 1.24 toolchain; the binary was not run.
+// Not covered: hidden maintainer-only commands (`hugo gen docshelper`, `hugo release`). `hugo deploy` only works in the deploy edition (release archives with "withdeploy" in the name).
 
 const help = (name: string): Fig.Option => ({
   name: ["-h", "--help"],
