@@ -1,12 +1,14 @@
-// Microsoft Power Platform CLI (pac) v2.15.1 (NuGet Microsoft.PowerApps.CLI, latest stable, 2026-11-20).
-// Source: pac.doc.json shipped in the 2.15.1 Microsoft.PowerApps.CLI.Tool (net10.0)
+// Microsoft Power Platform CLI (pac) v2.16.1 (NuGet Microsoft.PowerApps.CLI, latest stable, 2026-12-04).
+// Source: pac.doc.json shipped in the 2.16.1 Microsoft.PowerApps.CLI.Tool (net10.0)
 // and Microsoft.PowerApps.CLI (Windows) packages: every command, flag, alias,
 // switch, required flag and enum compared. The generated reference docs
 // (MicrosoftDocs/power-platform, power-platform/developer/cli/reference) cover
 // pac test run, which neither pac.doc.json lists (the verb ships in
-// bolt.module.tests.dll). A string-only `--record` flag in that DLL has no help
-// text and is left out. The noun aliases (org, powerpages, paportal, pfx,
-// virtual-agent) are confirmed in the 2.15.1 assemblies.
+// bolt.module.tests.dll, unchanged in 2.16.1). A string-only `--record` flag in
+// that DLL has no help text and is left out. The noun aliases (org, powerpages,
+// paportal, pfx, virtual-agent) are confirmed in the 2.16.1 assemblies. The
+// monitoring-hub export-metrics --resource-type/--resource-sub-type suggestions
+// come from the pairs listed in their help text.
 
 const backupRetentionPeriodDays: Fig.Suggestion[] = [
   { name: "7", description: "7" },
@@ -1574,7 +1576,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--principal-object-id",
-              description: "The Id of the principal to assign",
+              description: "The ID of the principal to assign",
               args: { name: "principal-object-id" },
             },
             {
@@ -1584,7 +1586,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--role-definition-id",
-              description: "The Id of the role definition",
+              description: "The ID of the role definition",
               args: { name: "role-definition-id" },
             },
             {
@@ -1602,7 +1604,7 @@ const completionSpec: Fig.Spec = {
             environmentOption,
             {
               name: "--principal-object-id",
-              description: "The Id of the principal to assign",
+              description: "The ID of the principal to assign",
               args: { name: "principal-object-id" },
             },
             {
@@ -1612,7 +1614,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--role-definition-id",
-              description: "The Id of the role definition",
+              description: "The ID of the role definition",
               args: { name: "role-definition-id" },
             },
             {
@@ -1628,7 +1630,7 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--principal-object-id",
-              description: "The Id of the principal to assign",
+              description: "The ID of the principal to assign",
               args: { name: "principal-object-id" },
             },
             {
@@ -1638,7 +1640,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--role-definition-id",
-              description: "The Id of the role definition",
+              description: "The ID of the role definition",
               args: { name: "role-definition-id" },
             },
             {
@@ -1786,7 +1788,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--principal-object-id",
-              description: "The Id of the principal to filter by",
+              description: "The ID of the principal to filter by",
               args: { name: "principal-object-id" },
             },
             {
@@ -1856,7 +1858,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--principal-object-id",
-              description: "The Id of the principal to filter by",
+              description: "The ID of the principal to filter by",
               args: { name: "principal-object-id" },
             },
             {
@@ -2701,13 +2703,6 @@ const completionSpec: Fig.Spec = {
               args: { name: "file-name" },
             },
             {
-              name: "--out-file",
-              description:
-                "The local file path to write the downloaded content to",
-              isRequired: true,
-              args: { name: "out-file" },
-            },
-            {
               name: "--report-name",
               description: "The name of the generated report",
               isRequired: true,
@@ -2738,6 +2733,12 @@ const completionSpec: Fig.Spec = {
               description: "The inclusive UTC start date of the report range",
               isRequired: true,
               args: { name: "start-date" },
+            },
+            {
+              name: "--format",
+              description:
+                "The output format of a licensing report. Accepts csv or json, case-insensitively. CSV is the default when omitted or null. JSON reports contain an array of report records",
+              args: { name: "format", suggestions: ["csv", "json"] },
             },
             {
               name: "--granularity",
@@ -5210,7 +5211,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--billing-instrument-subscription-id",
-              description: "The tenant subscription Id",
+              description: "The tenant subscription ID",
               args: { name: "billing-instrument-subscription-id" },
             },
             {
@@ -5266,7 +5267,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--billing-instrument-subscription-id",
-              description: "The tenant subscription Id",
+              description: "The tenant subscription ID",
               args: { name: "billing-instrument-subscription-id" },
             },
             {
@@ -5397,7 +5398,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--include-fields",
               description:
-                "Comma separated additional fields to include in the response",
+                "Comma-separated additional fields to include in the response",
               args: { name: "include-fields" },
             },
             {
@@ -5751,12 +5752,13 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--include-allocations",
-              description: "Flag indicating to include allocations",
+              description: "Flag indicating whether to include allocations",
               args: { name: "include-allocations" },
             },
             {
               name: "--include-consumptions",
-              description: "Flag indicating to include consumptions",
+              description:
+                "Flag indicating whether to include consumption data",
               args: { name: "include-consumptions" },
             },
           ],
@@ -6738,6 +6740,164 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "monitoring-hub",
+      description:
+        "(Preview) Retrieve triggered Power Platform Monitor alerts and export completed daily resource metrics",
+      subcommands: [
+        {
+          name: "export-metrics",
+          description:
+            "(Preview) Returns one OTLP JSON ExportMetricsServiceRequest page for 1 to 10 resources of one resource type and subtype in an environment. Each page contains at most 2,000 data points and 4 MiB of uncompressed JSON. To get the next page, repeat the same method, route, API version, and body with the x-ms-continuation response value in the x-ms-continuation request header. The last page has no continuation header. Only elapsed UTC days are eligible. The effective end date is capped at today's UTC midnight; a range with no eligible days returns an empty resourceMetrics array. Missing source data is omitted, not synthesized. Requires a user token with the PowerApps.Apps.Read delegated permission, a Global, Power Platform, Dynamics 365, AI, or Teams administrator role, and tenant preview admission. Application-only tokens and environment RBAC assignments alone don't grant access",
+          options: [
+            {
+              name: "--resource-ids",
+              description:
+                "The IDs of 1 to 10 resources of the route's resource type and subtype in the environment. Each ID must be a non-empty, non-zero GUID in hyphenated format. Duplicate GUIDs are rejected, including case variants. Provide the value as a JSON array",
+              isRequired: true,
+              args: { name: "resource-ids" },
+            },
+            {
+              name: "--resource-sub-type",
+              description:
+                "The resource subtype for the selected resource type, matched without regard to case. MicrosoftApp requires App and uses the Managed App export action",
+              isRequired: true,
+              args: {
+                name: "resource-sub-type",
+                suggestions: [
+                  "CanvasApp",
+                  "CodeApp",
+                  "ModelApp",
+                  "ModelDrivenApp",
+                  "CloudFlow",
+                  "DesktopFlow",
+                  "Agent",
+                  "App",
+                ],
+              },
+            },
+            {
+              name: "--resource-type",
+              description:
+                "The resource type, matched without regard to case. Supported pairs are PowerApp with CanvasApp, CodeApp, or ModelApp (also accepted as ModelDrivenApp); PowerAutomate with CloudFlow or DesktopFlow; CopilotStudio with Agent; and MicrosoftApp with App",
+              isRequired: true,
+              args: {
+                name: "resource-type",
+                suggestions: [
+                  "PowerApp",
+                  "PowerAutomate",
+                  "CopilotStudio",
+                  "MicrosoftApp",
+                ],
+              },
+            },
+            {
+              name: "--time-range-end-date",
+              description:
+                "The UTC day after the last requested day, in YYYY-MM-DD format. It must be later than startDate. The effective end is capped at today's UTC midnight",
+              isRequired: true,
+              args: { name: "time-range-end-date" },
+            },
+            {
+              name: "--time-range-start-date",
+              description: "The first UTC day to export, in YYYY-MM-DD format",
+              isRequired: true,
+              args: { name: "time-range-start-date" },
+            },
+            environmentOption,
+            {
+              name: "--metric-names",
+              description:
+                "Up to 20 distinct supported metric names for the selected route pair. Omit this property or supply null to export all mapped metrics for that pair. An empty array or unsupported name is rejected. Names are trimmed and matched without regard to case; duplicates are consolidated and output names are canonical. Provide the value as a JSON array",
+              args: { name: "metric-names" },
+            },
+          ],
+        },
+        {
+          name: "on-alert-triggered",
+          description:
+            "(Preview) Triggers when a daily Power Platform Monitor alert rule fires in your tenant and its notification type is Connector or Email and connector. This preview supports daily alert rules and returns alert IDs, metadata, affected resources, and a link to the alert in Power Platform admin center. Each alert is one item in the value array. When using this trigger in a flow, turn on Split On for value to run once per alert",
+          options: [
+            columnsOption,
+            {
+              name: "--cursor",
+              description: "Managed by the platform. Leave empty",
+              args: { name: "cursor" },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "notification-service",
+      description:
+        "(Preview) Retrieve active notifications for tenant admins and update public notification status",
+      subcommands: [
+        {
+          name: "notification-service-get-active-notifications",
+          description:
+            "(Preview) Returns active notifications visible to the authenticated delegated user across target surfaces, with localized presentations grouped by matching content and language. Supports notifications applicable to tenant admins",
+          options: [
+            columnsOption,
+            {
+              name: "--end-date-time-utc",
+              description:
+                "The latest notification validity start time (ISO 8601 UTC timestamp or YYYY-MM-DD). Defaults to the current UTC time",
+              args: { name: "end-date-time-utc" },
+            },
+            {
+              name: "--include-dismissed",
+              description: "Whether to include dismissed notifications",
+              args: { name: "include-dismissed" },
+            },
+            {
+              name: "--language",
+              description: "The preferred notification language",
+              args: { name: "language" },
+            },
+            {
+              name: "--notification-types",
+              description:
+                "Comma-separated notification types. Expected values: Notification, Announcement, Banner",
+              args: { name: "notification-types" },
+            },
+            {
+              name: "--start-date-time-utc",
+              description:
+                "The earliest notification validity start time (ISO 8601 UTC timestamp or YYYY-MM-DD)",
+              args: { name: "start-date-time-utc" },
+            },
+            {
+              name: "--target-surfaces",
+              description:
+                "Comma-separated target surfaces. Expected values: PPAC, PowerPagesMakerPortal, PowerAppsMakerPortal, PowerAutomateMakerPortal, ModelApps, PublicAPI",
+              args: { name: "target-surfaces" },
+            },
+          ],
+        },
+        {
+          name: "notification-service-update-notification-status",
+          description:
+            "(Preview) Updates the calling user's public notification status to Dismissed for up to 100 distinct notification IDs. Notifications remain dismissed until the cooldown expires",
+          options: [
+            {
+              name: "--notification-ids",
+              description:
+                "The notification IDs, with a maximum of 100 distinct IDs. Provide the value as a JSON array",
+              isRequired: true,
+              args: { name: "notification-ids" },
+            },
+            {
+              name: "--status",
+              description:
+                "The public notification status. Expected value: Dismissed",
+              isRequired: true,
+              args: { name: "status", suggestions: ["Dismissed"] },
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "package",
       description: "Commands for working with Dataverse package projects",
       subcommands: [
@@ -7676,23 +7836,23 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--created-on-end-date",
-              description: "Filter for created on or before this date",
+              description: "Filter for flows created on or before this date",
               args: { name: "created-on-end-date" },
             },
             {
               name: "--created-on-start-date",
-              description: "Filter for created on or after this date",
+              description: "Filter for flows created on or after this date",
               args: { name: "created-on-start-date" },
             },
             environmentOption,
             {
               name: "--modified-on-end-date",
-              description: "Filter for modified on or before this date",
+              description: "Filter for flows modified on or before this date",
               args: { name: "modified-on-end-date" },
             },
             {
               name: "--modified-on-start-date",
-              description: "Filter for modified on or after this date",
+              description: "Filter for flows modified on or after this date",
               args: { name: "modified-on-start-date" },
             },
             {
