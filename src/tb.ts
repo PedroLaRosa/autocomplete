@@ -1,10 +1,11 @@
-// Tinybird CLI (tb) v5.0.3 (PyPI `tinybird` latest stable, released 2026-10-23; checked 2026-11-20).
+// Tinybird CLI (tb) v5.0.4 (PyPI `tinybird` latest stable, released 2026-11-25; checked 2026-12-04).
 // Source: static read of the click command definitions in the published
-// wheel (tinybird/tb/modules/*.py), not executed. Covers the Tinybird Forward
-// CLI. The separate Tinybird Classic CLI (PyPI `tinybird-cli` 6.5.5, also
-// installs `tb`) has other commands (push, pull, check, diff, materialize...)
-// and is not covered; check/diff/push/tag/auth/environment/create/mock remain
-// here only as hidden stubs that print a deprecation notice.
+// wheel (tinybird/tb/modules/*.py), diffed against the 5.0.3 wheel; not
+// executed. Covers the Tinybird Forward CLI. The separate Tinybird Classic CLI
+// (PyPI `tinybird-cli` 6.5.5, also installs `tb`) has other commands (push,
+// pull, check, diff, materialize...) and is not covered;
+// check/diff/push/tag/auth/environment/create/mock remain here only as hidden
+// stubs that print a deprecation notice.
 
 const toggle = (
   on: string | string[],
@@ -990,7 +991,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--line-length",
           description:
-            "A number indicating the maximum characters per line in the node SQL, lines will be splitted based on the SQL syntax and the number of characters passed as a parameter",
+            "A number indicating the maximum characters per line in the node SQL, lines will be split based on the SQL syntax and the number of characters passed as a parameter",
           args: { name: "length", default: "100" },
         },
         {
@@ -1567,13 +1568,28 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "run",
-          description: "Run the test suite, a file or a test",
+          description: "Run the test suite, a file, or a test",
           args: {
             name: "name",
             isOptional: true,
             isVariadic: true,
             template: "filepaths",
           },
+          options: [
+            ...toggle(
+              "--auto-fixtures",
+              "--no-auto-fixtures",
+              "Auto-load fixture files whose name matches a datasource (default)",
+              "Skip auto-loading fixture files whose name matches a datasource; --fixture entries still load"
+            ),
+            {
+              name: "--fixture",
+              description:
+                "Load fixture PATH into DATASOURCE before running tests. Applied top-to-bottom, after any auto-loaded fixtures for the same datasource",
+              isRepeatable: true,
+              args: { name: "DATASOURCE=PATH" },
+            },
+          ],
         },
         {
           name: "update",
