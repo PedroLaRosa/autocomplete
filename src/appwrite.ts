@@ -1,8 +1,9 @@
-// Appwrite CLI v28.14.0 (npm appwrite-cli "latest" and git tag 28.14.0 of appwrite/sdk-for-cli, released 2026-11-18; re-verified 2026-11-20).
-// Source: static read of the Go/cobra command tree in internal/cmd of appwrite/sdk-for-cli at tag 28.14.0 (hand-written commands plus
-// internal/cmd/services/*.go): every command path, alias, flag, shorthand, required flag, repeatable flag and enum was compared with this
-// spec, and enum suggestions that the flag help lists explicitly (provider, output, interval, dimensions, response-type, compression,
-// encryption, template deployment type, environment resources, MFA type) were added. The binary was not run.
+// Appwrite CLI v28.19.0 (npm appwrite-cli "latest", released 2026-12-02, same as git tag 28.19.0 of appwrite/sdk-for-cli, 2026-12-04).
+// Source: --help and __complete of every command of the appwrite-cli-linux-x64 28.19.0 binary (run offline), diffed against the same
+// walk of 28.14.0, plus internal/cmd/services/*.go and internal/cmd/zero.go at tag 28.19.0, from which the new service commands were
+// generated in this spec's style (first sentence of each help text, source flag order, required and repeatable flags). Every service
+// command was regenerated from that source and compared with this spec. Enum suggestions are only added where the flag help lists the
+// values explicitly. `logout --all` is hidden from --help but still accepted.
 
 const icon =
   "https://raw.githubusercontent.com/appwrite/appwrite/master/public/images/icon.svg";
@@ -191,6 +192,65 @@ const completionSpec: Fig.Spec = {
           description: "Switch to another signed-in account",
         },
         { name: "--new", description: "Sign in to another account" },
+      ],
+    },
+    {
+      name: "zero",
+      description: "Get a working project instantly, no signup",
+      icon,
+      args: { name: "directory", isOptional: true, template: "folders" },
+      subcommands: [
+        {
+          name: "status",
+          description:
+            "Show the time left to build on and claim this directory's Zero project",
+          icon,
+        },
+        {
+          name: "console",
+          description: "Open this directory's Zero project in the console",
+          icon,
+        },
+        {
+          name: "list",
+          description: "List the Zero projects created on this machine",
+          icon,
+        },
+        {
+          name: "delete",
+          description: "Delete the Zero project linked to this directory now",
+          icon,
+        },
+        {
+          name: "extend",
+          description:
+            "Add an hour to the build time of the Zero project linked to this directory",
+          icon,
+        },
+      ],
+      options: [
+        {
+          name: ["-e", "--endpoint"],
+          description:
+            "Appwrite endpoint to create the project on (default: https://cloud.appwrite.io/v1)",
+          args: { name: "endpoint" },
+          exclusiveOn: ["--region"],
+        },
+        {
+          name: "--region",
+          description:
+            "Cloud region to create the project in; cannot be combined with --endpoint",
+          args: {
+            name: "region",
+            suggestions: ["fra", "nyc", "sfo", "sgp", "syd", "tor"],
+          },
+          exclusiveOn: ["-e", "--endpoint"],
+        },
+        {
+          name: "--name",
+          description: "Project name (default: Zero project)",
+          args: { name: "name" },
+        },
       ],
     },
     {
@@ -1857,9 +1917,11 @@ const completionSpec: Fig.Spec = {
                   "auth0",
                   "authentik",
                   "autodesk",
+                  "bird",
                   "bitbucket",
                   "bitly",
                   "box",
+                  "clerk",
                   "cloudflare",
                   "dailymotion",
                   "discord",
@@ -1899,6 +1961,7 @@ const completionSpec: Fig.Spec = {
                   "spotify",
                   "strava",
                   "stripe",
+                  "supabase",
                   "tiktok",
                   "tradeshift",
                   "tradeshiftBox",
@@ -2153,6 +2216,67 @@ const completionSpec: Fig.Spec = {
               name: "--event-id",
               description: "Event ID",
               args: { name: "event-id" },
+              isRequired: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "alerts",
+      description:
+        "The Alerts service lists the alerts your monitors raised: when each fired, the readings while it fired, and when it resolved",
+      icon,
+      subcommands: [
+        {
+          name: "list",
+          description:
+            "Get a list of the alerts the project's monitors raised, open and resolved",
+          icon,
+          options: [
+            {
+              name: "--queries",
+              description:
+                "Array of query strings generated using the Query class provided by the SDK",
+              args: { name: "queries" },
+              isRepeatable: true,
+            },
+            {
+              name: "--total",
+              description:
+                "When set to false, the total count returned will be 0 and will not be calculated",
+            },
+            ...listOptions,
+          ],
+        },
+        {
+          name: "get",
+          description:
+            "Get an alert by its unique ID: the monitor that raised it, when it fired and resolved, and the readings while it fired",
+          icon,
+          options: [
+            {
+              name: "--alert-id",
+              description: "Alert ID",
+              args: { name: "alert-id" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "update",
+          description: "Acknowledge a firing alert, or undo that",
+          icon,
+          options: [
+            {
+              name: "--alert-id",
+              description: "Alert ID",
+              args: { name: "alert-id" },
+              isRequired: true,
+            },
+            {
+              name: "--acknowledged",
+              description: "Whether the alert is acknowledged",
               isRequired: true,
             },
           ],
@@ -2581,7 +2705,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--date-range",
-              description: "Date range shorthand (e.g. 7d, 30d)",
+              description:
+                "Date range shorthand: `<N>h`, `<N>d`, `<N>w`, `<N>m` or `<N>mo` (calendar months), or `all` for everything the plan retains",
               args: { name: "date-range" },
             },
             {
@@ -9908,6 +10033,70 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "logs",
+      description:
+        "The Logs service allows you to read the log lines your functions and sites write to stdout and stderr",
+      icon,
+      subcommands: [
+        {
+          name: "list",
+          description:
+            "List the log lines a resource wrote to stdout and stderr, newest first",
+          icon,
+          options: [
+            {
+              name: "--resource-type",
+              description: "Type of the resource that wrote the logs",
+              args: { name: "resource-type" },
+            },
+            {
+              name: "--resource-id",
+              description: "ID of the resource that wrote the logs",
+              args: { name: "resource-id" },
+            },
+            {
+              name: "--queries",
+              description:
+                "Array of query strings generated using the Query class provided by the SDK",
+              args: { name: "queries" },
+              isRepeatable: true,
+            },
+            {
+              name: "--total",
+              description:
+                "When set to false, the total count returned will be 0 and will not be calculated",
+            },
+            ...listOptions,
+          ],
+        },
+        {
+          name: "get",
+          description: "Get a log line by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--log-id",
+              description: "Log ID",
+              args: { name: "log-id" },
+              isRequired: true,
+            },
+            {
+              name: "--resource-type",
+              description: "Type of the resource that wrote the log",
+              args: { name: "resource-type" },
+              isRequired: true,
+            },
+            {
+              name: "--resource-id",
+              description: "ID of the resource that wrote the log",
+              args: { name: "resource-id" },
+              isRequired: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "messaging",
       description: "Topics, subscribers, and message delivery",
       icon,
@@ -10216,6 +10405,11 @@ const completionSpec: Fig.Spec = {
                 "ID of the notification channel to deliver the notification on",
               args: { name: "channel-id" },
             },
+            {
+              name: "--mutable-content",
+              description:
+                "If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content",
+            },
           ],
         },
         {
@@ -10324,6 +10518,11 @@ const completionSpec: Fig.Spec = {
               description:
                 "ID of the notification channel to deliver the notification on",
               args: { name: "channel-id" },
+            },
+            {
+              name: "--mutable-content",
+              description:
+                "If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content",
             },
           ],
         },
@@ -10632,6 +10831,154 @@ const completionSpec: Fig.Spec = {
               description:
                 "Default message retention in seconds for offline delivery",
               args: { name: "expiry" },
+            },
+          ],
+        },
+        {
+          name: "create-bird-email-provider",
+          description: "Create a new Bird email provider",
+          icon,
+          options: [
+            {
+              name: "--provider-id",
+              description: "Provider ID",
+              args: { name: "provider-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Provider name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--api-key",
+              description: "Bird workspace API key",
+              args: { name: "api-key" },
+            },
+            {
+              name: "--from-name",
+              description: "Sender Name",
+              args: { name: "from-name" },
+            },
+            {
+              name: "--from-email",
+              description: "Sender email address",
+              args: { name: "from-email" },
+            },
+            {
+              name: "--reply-to-name",
+              description: "Name set in the reply to field for the mail",
+              args: { name: "reply-to-name" },
+            },
+            {
+              name: "--reply-to-email",
+              description: "Email set in the reply to field for the mail",
+              args: { name: "reply-to-email" },
+            },
+            { name: "--enabled", description: "Set as enabled" },
+          ],
+        },
+        {
+          name: "update-bird-email-provider",
+          description: "Update a Bird email provider by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--provider-id",
+              description: "Provider ID",
+              args: { name: "provider-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Provider name",
+              args: { name: "name" },
+            },
+            { name: "--enabled", description: "Set as enabled" },
+            {
+              name: "--api-key",
+              description: "Bird workspace API key",
+              args: { name: "api-key" },
+            },
+            {
+              name: "--from-name",
+              description: "Sender Name",
+              args: { name: "from-name" },
+            },
+            {
+              name: "--from-email",
+              description: "Sender email address",
+              args: { name: "from-email" },
+            },
+            {
+              name: "--reply-to-name",
+              description: "Name set in the Reply To field for the mail",
+              args: { name: "reply-to-name" },
+            },
+            {
+              name: "--reply-to-email",
+              description: "Email set in the Reply To field for the mail",
+              args: { name: "reply-to-email" },
+            },
+          ],
+        },
+        {
+          name: "create-bird-sms-provider",
+          description: "Create a new Bird SMS provider",
+          icon,
+          options: [
+            {
+              name: "--provider-id",
+              description: "Provider ID",
+              args: { name: "provider-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Provider name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--from",
+              description: "Sender phone number or alphanumeric sender ID",
+              args: { name: "from" },
+            },
+            {
+              name: "--api-key",
+              description: "Bird workspace API key",
+              args: { name: "api-key" },
+            },
+            { name: "--enabled", description: "Set as enabled" },
+          ],
+        },
+        {
+          name: "update-bird-sms-provider",
+          description: "Update a Bird SMS provider by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--provider-id",
+              description: "Provider ID",
+              args: { name: "provider-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Provider name",
+              args: { name: "name" },
+            },
+            { name: "--enabled", description: "Set as enabled" },
+            {
+              name: "--api-key",
+              description: "Bird workspace API key",
+              args: { name: "api-key" },
+            },
+            {
+              name: "--from",
+              description: "Sender phone number or alphanumeric sender ID",
+              args: { name: "from" },
             },
           ],
         },
@@ -13310,6 +13657,912 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "monitors",
+      description:
+        "The Monitors service watches your project's usage and raises an alert when a monitor's rules hold, announced by email, in the console or to a webhook",
+      icon,
+      subcommands: [
+        {
+          name: "list",
+          description: "Get a list of the project's monitors of every type",
+          icon,
+          options: [
+            {
+              name: "--queries",
+              description:
+                "Array of query strings generated using the Query class provided by the SDK",
+              args: { name: "queries" },
+              isRepeatable: true,
+            },
+            {
+              name: "--total",
+              description:
+                "When set to false, the total count returned will be 0 and will not be calculated",
+            },
+            ...listOptions,
+          ],
+        },
+        {
+          name: "create-dns-monitor",
+          description: "Create a DNS monitor",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--domain",
+              description: "Domain to query, such as `example.com`",
+              args: { name: "domain" },
+              isRequired: true,
+            },
+            {
+              name: "--record",
+              description:
+                "Record type to query: `A`, `AAAA`, `CNAME`, `MX`, `TXT` or `NS`",
+              args: {
+                name: "record",
+                suggestions: ["A", "AAAA", "CNAME", "MX", "TXT", "NS"],
+              },
+            },
+            {
+              name: "--resolver",
+              description:
+                "Resolver to query, as an IP address with an optional port, such as `1.1.1.1` or `[2606:4700:4700::1111]:53`",
+              args: { name: "resolver" },
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that describe the failing state, as query strings generated with the Query class",
+              args: { name: "rules" },
+              isRepeatable: true,
+            },
+            {
+              name: "--interval",
+              description: "Seconds between two checks, between 1 and 2592000",
+              args: { name: "interval" },
+            },
+            {
+              name: "--timeout",
+              description:
+                "Seconds a check may take before it fails, between 1 and 60, and no longer than the interval",
+              args: { name: "timeout" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description:
+                "Set to false to create the monitor without checking it",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "update-dns-monitor",
+          description: "Update a DNS monitor by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+            },
+            {
+              name: "--domain",
+              description: "Domain to query, such as `example.com`",
+              args: { name: "domain" },
+            },
+            {
+              name: "--record",
+              description:
+                "Record type to query: `A`, `AAAA`, `CNAME`, `MX`, `TXT` or `NS`",
+              args: {
+                name: "record",
+                suggestions: ["A", "AAAA", "CNAME", "MX", "TXT", "NS"],
+              },
+            },
+            {
+              name: "--resolver",
+              description:
+                "Resolver to query, as an IP address with an optional port, such as `1.1.1.1` or `[2606:4700:4700::1111]:53`",
+              args: { name: "resolver" },
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that describe the failing state, as query strings generated with the Query class",
+              args: { name: "rules" },
+              isRepeatable: true,
+            },
+            {
+              name: "--interval",
+              description: "Seconds between two checks, between 1 and 2592000",
+              args: { name: "interval" },
+            },
+            {
+              name: "--timeout",
+              description:
+                "Seconds a check may take before it fails, between 1 and 60, and no longer than the interval",
+              args: { name: "timeout" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description: "Whether the monitor is checked",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "create-http-monitor",
+          description: "Create an HTTP monitor",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--url",
+              description: "URL to request, with an `http` or `https` scheme",
+              args: { name: "url" },
+              isRequired: true,
+            },
+            {
+              name: "--method",
+              description:
+                "HTTP method to request the URL with: `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE` or `OPTIONS`",
+              args: {
+                name: "method",
+                suggestions: [
+                  "GET",
+                  "HEAD",
+                  "POST",
+                  "PUT",
+                  "PATCH",
+                  "DELETE",
+                  "OPTIONS",
+                ],
+              },
+            },
+            {
+              name: "--headers",
+              description:
+                "HTTP headers to send, as an object of header names and values",
+              args: { name: "headers" },
+            },
+            {
+              name: "--body",
+              description: "Request body to send",
+              args: { name: "body" },
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that describe the failing state, as query strings generated with the Query class",
+              args: { name: "rules" },
+              isRepeatable: true,
+            },
+            {
+              name: "--interval",
+              description: "Seconds between two checks, between 1 and 2592000",
+              args: { name: "interval" },
+            },
+            {
+              name: "--timeout",
+              description:
+                "Seconds a check may take before it fails, between 1 and 60, and no longer than the interval",
+              args: { name: "timeout" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description:
+                "Set to false to create the monitor without checking it",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "update-http-monitor",
+          description: "Update an HTTP monitor by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+            },
+            {
+              name: "--url",
+              description: "URL to request, with an `http` or `https` scheme",
+              args: { name: "url" },
+            },
+            {
+              name: "--method",
+              description:
+                "HTTP method to request the URL with: `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE` or `OPTIONS`",
+              args: {
+                name: "method",
+                suggestions: [
+                  "GET",
+                  "HEAD",
+                  "POST",
+                  "PUT",
+                  "PATCH",
+                  "DELETE",
+                  "OPTIONS",
+                ],
+              },
+            },
+            {
+              name: "--headers",
+              description:
+                "HTTP headers to send, as an object of header names and values",
+              args: { name: "headers" },
+            },
+            {
+              name: "--body",
+              description: "Request body to send",
+              args: { name: "body" },
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that describe the failing state, as query strings generated with the Query class",
+              args: { name: "rules" },
+              isRepeatable: true,
+            },
+            {
+              name: "--interval",
+              description: "Seconds between two checks, between 1 and 2592000",
+              args: { name: "interval" },
+            },
+            {
+              name: "--timeout",
+              description:
+                "Seconds a check may take before it fails, between 1 and 60, and no longer than the interval",
+              args: { name: "timeout" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description: "Whether the monitor is checked",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "create-smtp-monitor",
+          description: "Create an SMTP monitor",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--host",
+              description: "Hostname or IP address of the mail server",
+              args: { name: "host" },
+              isRequired: true,
+            },
+            {
+              name: "--port",
+              description: "Port to connect to, such as 25, 465 or 587",
+              args: { name: "port" },
+              isRequired: true,
+            },
+            {
+              name: "--tls-mode",
+              description:
+                "TLS mode: `auto` (`implicit` on port 465, `starttls` on 587 and `none` otherwise), `none`, `starttls` (upgrade after the greeting, and fail when the server does not offer it) or `implicit` (TLS from the first byte)",
+              args: {
+                name: "tls-mode",
+                suggestions: ["auto", "none", "starttls", "implicit"],
+              },
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that describe the failing state, as query strings generated with the Query class",
+              args: { name: "rules" },
+              isRepeatable: true,
+            },
+            {
+              name: "--interval",
+              description: "Seconds between two checks, between 1 and 2592000",
+              args: { name: "interval" },
+            },
+            {
+              name: "--timeout",
+              description:
+                "Seconds a check may take before it fails, between 1 and 60, and no longer than the interval",
+              args: { name: "timeout" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description:
+                "Set to false to create the monitor without checking it",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "update-smtp-monitor",
+          description: "Update an SMTP monitor by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+            },
+            {
+              name: "--host",
+              description: "Hostname or IP address of the mail server",
+              args: { name: "host" },
+            },
+            {
+              name: "--port",
+              description: "Port to connect to, such as 25, 465 or 587",
+              args: { name: "port" },
+            },
+            {
+              name: "--tls-mode",
+              description:
+                "TLS mode: `auto` (`implicit` on port 465, `starttls` on 587 and `none` otherwise), `none`, `starttls` (upgrade after the greeting, and fail when the server does not offer it) or `implicit` (TLS from the first byte)",
+              args: {
+                name: "tls-mode",
+                suggestions: ["auto", "none", "starttls", "implicit"],
+              },
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that describe the failing state, as query strings generated with the Query class",
+              args: { name: "rules" },
+              isRepeatable: true,
+            },
+            {
+              name: "--interval",
+              description: "Seconds between two checks, between 1 and 2592000",
+              args: { name: "interval" },
+            },
+            {
+              name: "--timeout",
+              description:
+                "Seconds a check may take before it fails, between 1 and 60, and no longer than the interval",
+              args: { name: "timeout" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description: "Whether the monitor is checked",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "create-tcp-monitor",
+          description: "Create a TCP monitor",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--host",
+              description: "Hostname or IP address to connect to",
+              args: { name: "host" },
+              isRequired: true,
+            },
+            {
+              name: "--port",
+              description: "Port to connect to",
+              args: { name: "port" },
+              isRequired: true,
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that describe the failing state, as query strings generated with the Query class",
+              args: { name: "rules" },
+              isRepeatable: true,
+            },
+            {
+              name: "--interval",
+              description: "Seconds between two checks, between 1 and 2592000",
+              args: { name: "interval" },
+            },
+            {
+              name: "--timeout",
+              description:
+                "Seconds a check may take before it fails, between 1 and 60, and no longer than the interval",
+              args: { name: "timeout" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description:
+                "Set to false to create the monitor without checking it",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "update-tcp-monitor",
+          description: "Update a TCP monitor by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+            },
+            {
+              name: "--host",
+              description: "Hostname or IP address to connect to",
+              args: { name: "host" },
+            },
+            {
+              name: "--port",
+              description: "Port to connect to",
+              args: { name: "port" },
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that describe the failing state, as query strings generated with the Query class",
+              args: { name: "rules" },
+              isRepeatable: true,
+            },
+            {
+              name: "--interval",
+              description: "Seconds between two checks, between 1 and 2592000",
+              args: { name: "interval" },
+            },
+            {
+              name: "--timeout",
+              description:
+                "Seconds a check may take before it fails, between 1 and 60, and no longer than the interval",
+              args: { name: "timeout" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description: "Whether the monitor is checked",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "create-usage-monitor",
+          description: "Create a usage monitor",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that must all hold for the monitor to fire, as query strings generated with the Query class: one comparing a usage metric, named as the usage endpoints name it (such as `network.outbound` or `databases.operations.reads`), with a threshold in the metric's unit (bytes for storage and bandwidth, MB-seconds for GB-hours, a count otherwise), and optionally `equal` rules on `resourceType` and `resourceId` to watch one database, bucket, function or site instead of the whole project",
+              args: { name: "rules" },
+              isRepeatable: true,
+              isRequired: true,
+            },
+            {
+              name: "--window",
+              description:
+                "Seconds a counter metric is summed over, between 60 and 2592000",
+              args: { name: "window" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description:
+                "Set to false to create the monitor without evaluating it",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "update-usage-monitor",
+          description: "Update a usage monitor by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Monitor name",
+              args: { name: "name" },
+            },
+            {
+              name: "--rules",
+              description:
+                "Rules that must all hold for the monitor to fire, as query strings generated with the Query class: one comparing a usage metric, named as the usage endpoints name it (such as `network.outbound` or `databases.operations.reads`), with a threshold in the metric's unit (bytes for storage and bandwidth, MB-seconds for GB-hours, a count otherwise), and optionally `equal` rules on `resourceType` and `resourceId` to watch one database, bucket, function or site instead of the whole project",
+              args: { name: "rules" },
+              isRepeatable: true,
+            },
+            {
+              name: "--window",
+              description:
+                "Seconds a counter metric is summed over, between 60 and 2592000",
+              args: { name: "window" },
+            },
+            {
+              name: "--cooldown",
+              description:
+                "Minimum seconds between two team notifications of this monitor firing, between 300 and 2592000",
+              args: { name: "cooldown" },
+            },
+            {
+              name: "--enabled",
+              description: "Whether the monitor is evaluated",
+            },
+            {
+              name: "--notify",
+              description:
+                "Organization roles whose confirmed members get an email and a console notification when the monitor fires and resolves",
+              args: { name: "notify" },
+              isRepeatable: true,
+            },
+            {
+              name: "--severity",
+              description:
+                "How urgent the monitor's alerts are: `info`, `warning`, `error` or `critical`",
+              args: {
+                name: "severity",
+                suggestions: ["info", "warning", "error", "critical"],
+              },
+            },
+            {
+              name: "--escalation-id",
+              description:
+                "ID of an escalation of the organization that notifies the team of this monitor's alerts step by step, until a member acknowledges the alert or it resolves",
+              args: { name: "escalation-id" },
+            },
+          ],
+        },
+        {
+          name: "get",
+          description:
+            "Get a monitor by its unique ID, with its state as of its last evaluation",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "delete",
+          description: "Delete a monitor by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--monitor-id",
+              description: "Monitor ID",
+              args: { name: "monitor-id" },
+              isRequired: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "mysql",
       description: "Dedicated MySQL databases",
       icon,
@@ -14904,6 +16157,142 @@ const completionSpec: Fig.Spec = {
           description: "Delete the current organization",
           icon,
           options: [
+            {
+              name: "--organization-id",
+              description: "Organization to act on",
+              args: { name: "organization-id" },
+            },
+          ],
+        },
+        {
+          name: "list-escalations",
+          description: "Get a list of your organization's escalations",
+          icon,
+          options: [
+            {
+              name: "--queries",
+              description:
+                "Array of query strings generated using the Query class provided by the SDK",
+              args: { name: "queries" },
+              isRepeatable: true,
+            },
+            {
+              name: "--total",
+              description:
+                "When set to false, the total count returned will be 0 and will not be calculated",
+            },
+            ...listOptions,
+            {
+              name: "--organization-id",
+              description: "Organization to act on",
+              args: { name: "organization-id" },
+            },
+          ],
+        },
+        {
+          name: "create-escalation",
+          description: "Create an escalation for your organization",
+          icon,
+          options: [
+            {
+              name: "--escalation-id",
+              description: "Escalation ID",
+              args: { name: "escalation-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Escalation name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--steps",
+              description:
+                "Steps notified in order while nobody acknowledges the alert",
+              args: { name: "steps" },
+              isRepeatable: true,
+              isRequired: true,
+            },
+            {
+              name: "--repeat",
+              description:
+                "How many more times the steps run from the first while nobody acknowledges the alert, between 0 and 9",
+              args: { name: "repeat" },
+            },
+            {
+              name: "--organization-id",
+              description: "Organization to act on",
+              args: { name: "organization-id" },
+            },
+          ],
+        },
+        {
+          name: "get-escalation",
+          description: "Get one of your organization's escalations by its ID",
+          icon,
+          options: [
+            {
+              name: "--escalation-id",
+              description: "Escalation ID",
+              args: { name: "escalation-id" },
+              isRequired: true,
+            },
+            {
+              name: "--organization-id",
+              description: "Organization to act on",
+              args: { name: "organization-id" },
+            },
+          ],
+        },
+        {
+          name: "update-escalation",
+          description:
+            "Update an escalation's name, steps or repeats; what you leave out stays as it is",
+          icon,
+          options: [
+            {
+              name: "--escalation-id",
+              description: "Escalation ID",
+              args: { name: "escalation-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Escalation name",
+              args: { name: "name" },
+            },
+            {
+              name: "--steps",
+              description:
+                "Steps notified in order while nobody acknowledges the alert",
+              args: { name: "steps" },
+              isRepeatable: true,
+            },
+            {
+              name: "--repeat",
+              description:
+                "How many more times the steps run from the first while nobody acknowledges the alert, between 0 and 9",
+              args: { name: "repeat" },
+            },
+            {
+              name: "--organization-id",
+              description: "Organization to act on",
+              args: { name: "organization-id" },
+            },
+          ],
+        },
+        {
+          name: "delete-escalation",
+          description: "Delete an escalation",
+          icon,
+          options: [
+            {
+              name: "--escalation-id",
+              description: "Escalation ID",
+              args: { name: "escalation-id" },
+              isRequired: true,
+            },
             {
               name: "--organization-id",
               description: "Organization to act on",
@@ -17615,6 +19004,29 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "update-o-auth-2-bird",
+          description: "Update the project OAuth2 Bird configuration",
+          icon,
+          options: [
+            {
+              name: "--client-id",
+              description: "'Client ID' of Bird OAuth2 app",
+              args: { name: "client-id" },
+            },
+            {
+              name: "--client-secret",
+              description: "'Client Secret' of Bird OAuth2 app",
+              args: { name: "client-secret" },
+            },
+            { name: "--enabled", description: "OAuth2 sign-in method status" },
+            {
+              name: "--project-id",
+              description: "Project to act on",
+              args: { name: "project-id" },
+            },
+          ],
+        },
+        {
           name: "update-o-auth-2-bitbucket",
           description: "Update the project OAuth2 Bitbucket configuration",
           icon,
@@ -18702,6 +20114,29 @@ const completionSpec: Fig.Spec = {
               name: "--api-secret-key",
               description: "'API Secret Key' of Stripe OAuth2 app",
               args: { name: "api-secret-key" },
+            },
+            { name: "--enabled", description: "OAuth2 sign-in method status" },
+            {
+              name: "--project-id",
+              description: "Project to act on",
+              args: { name: "project-id" },
+            },
+          ],
+        },
+        {
+          name: "update-o-auth-2-supabase",
+          description: "Update the project OAuth2 Supabase configuration",
+          icon,
+          options: [
+            {
+              name: "--client-id",
+              description: "'Client ID' of Supabase OAuth2 app",
+              args: { name: "client-id" },
+            },
+            {
+              name: "--client-secret",
+              description: "'Client Secret' of Supabase OAuth2 app",
+              args: { name: "client-secret" },
             },
             { name: "--enabled", description: "OAuth2 sign-in method status" },
             {
@@ -20488,6 +21923,168 @@ const completionSpec: Fig.Spec = {
               name: "--variable-id",
               description: "Variable unique ID",
               args: { name: "variable-id" },
+              isRequired: true,
+            },
+            {
+              name: "--project-id",
+              description: "Project to act on",
+              args: { name: "project-id" },
+            },
+          ],
+        },
+        {
+          name: "list-video-profiles",
+          description:
+            "Get a list of video profiles in the current project (`GET /v1/project/videos/profiles`)",
+          icon,
+          options: [
+            {
+              name: "--queries",
+              description:
+                "Array of query strings generated using the Query class provided by the SDK",
+              args: { name: "queries" },
+              isRepeatable: true,
+            },
+            {
+              name: "--total",
+              description:
+                "When set to false, the total count returned will be 0 and will not be calculated",
+            },
+            ...listOptions,
+            {
+              name: "--project-id",
+              description: "Project to act on",
+              args: { name: "project-id" },
+            },
+          ],
+        },
+        {
+          name: "create-video-profile",
+          description:
+            "Create a video profile (`POST /v1/project/videos/profiles`) describing an encoding target: output dimensions, video/audio bitrates, and encode codec",
+          icon,
+          options: [
+            {
+              name: "--profile-id",
+              description: "Video profile ID",
+              args: { name: "profile-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Video profile name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--video-bit-rate",
+              description: "Target video bitrate in bits per second",
+              args: { name: "video-bit-rate" },
+              isRequired: true,
+            },
+            {
+              name: "--audio-bit-rate",
+              description: "Target audio bitrate in bits per second",
+              args: { name: "audio-bit-rate" },
+              isRequired: true,
+            },
+            {
+              name: "--width",
+              description: "Target video width in pixels",
+              args: { name: "width" },
+              isRequired: true,
+            },
+            {
+              name: "--height",
+              description: "Target video height in pixels",
+              args: { name: "height" },
+              isRequired: true,
+            },
+            {
+              name: "--codec",
+              description: "Video encode codec",
+              args: { name: "codec" },
+            },
+            {
+              name: "--project-id",
+              description: "Project to act on",
+              args: { name: "project-id" },
+            },
+          ],
+        },
+        {
+          name: "get-video-profile",
+          description:
+            "Get a video profile by its unique ID (`GET /v1/project/videos/profiles/:profileId`)",
+          icon,
+          options: [
+            {
+              name: "--profile-id",
+              description: "Video profile unique ID",
+              args: { name: "profile-id" },
+              isRequired: true,
+            },
+            {
+              name: "--project-id",
+              description: "Project to act on",
+              args: { name: "project-id" },
+            },
+          ],
+        },
+        {
+          name: "update-video-profile",
+          description:
+            "Update a video profile by its unique ID (`PATCH /v1/project/videos/profiles/:profileId`)",
+          icon,
+          options: [
+            {
+              name: "--profile-id",
+              description: "Video profile unique ID",
+              args: { name: "profile-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Video profile name",
+              args: { name: "name" },
+            },
+            {
+              name: "--video-bit-rate",
+              description: "Target video bitrate in bits per second",
+              args: { name: "video-bit-rate" },
+            },
+            {
+              name: "--audio-bit-rate",
+              description: "Target audio bitrate in bits per second",
+              args: { name: "audio-bit-rate" },
+            },
+            {
+              name: "--width",
+              description: "Target video width in pixels",
+              args: { name: "width" },
+            },
+            {
+              name: "--height",
+              description: "Target video height in pixels",
+              args: { name: "height" },
+            },
+            {
+              name: "--project-id",
+              description: "Project to act on",
+              args: { name: "project-id" },
+            },
+          ],
+        },
+        {
+          name: "delete-video-profile",
+          description:
+            "Delete a video profile by its unique ID (`DELETE /v1/project/videos/profiles/:profileId`)",
+          icon,
+          options: [
+            {
+              name: "--profile-id",
+              description: "Video profile unique ID",
+              args: { name: "profile-id" },
               isRequired: true,
             },
             {
@@ -25790,79 +27387,6 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "get-photo",
-          description:
-            "Returns the photo of a team: the uploaded photo (see teams.updatePhoto), else the initials of the team name, else a built-in static placeholder",
-          icon,
-          options: [
-            {
-              name: "--team-id",
-              description: "Team ID",
-              args: { name: "team-id" },
-              isRequired: true,
-            },
-            {
-              name: "--width",
-              description: "Output image width in pixels",
-              args: { name: "width" },
-            },
-            {
-              name: "--height",
-              description: "Output image height in pixels",
-              args: { name: "height" },
-            },
-            {
-              name: "--quality",
-              description: "Output image quality between 0 and 100",
-              args: { name: "quality" },
-            },
-            {
-              name: "--output",
-              description: "Output image format",
-              args: { name: "output" },
-            },
-            {
-              name: "--destination",
-              description: "Path to save the file to",
-              args: { name: "destination" },
-              isRequired: true,
-            },
-          ],
-        },
-        {
-          name: "update-photo",
-          description: "Update the photo of a team",
-          icon,
-          options: [
-            {
-              name: "--team-id",
-              description: "Team ID",
-              args: { name: "team-id" },
-              isRequired: true,
-            },
-            {
-              name: "--file",
-              description: "Binary image file of at most 5MB",
-              args: { name: "file" },
-              isRequired: true,
-            },
-          ],
-        },
-        {
-          name: "delete-photo",
-          description:
-            "Delete the photo of a team and store the built-in static placeholder in its place",
-          icon,
-          options: [
-            {
-              name: "--team-id",
-              description: "Team ID",
-              args: { name: "team-id" },
-              isRequired: true,
-            },
-          ],
-        },
-        {
           name: "get-prefs",
           description: "Get the team's shared preferences by its unique ID",
           icon,
@@ -28171,6 +29695,528 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "videos",
+      description:
+        "The Videos service allows you to transcode video files into adaptive HLS and DASH streams",
+      icon,
+      subcommands: [
+        {
+          name: "list",
+          description: "Get a list of videos in the current project",
+          icon,
+          options: [
+            {
+              name: "--queries",
+              description:
+                "Array of query strings generated using the Query class provided by the SDK",
+              args: { name: "queries" },
+              isRepeatable: true,
+            },
+            {
+              name: "--total",
+              description:
+                "When set to false, the total count returned will be 0 and will not be calculated",
+            },
+            ...listOptions,
+          ],
+        },
+        {
+          name: "create",
+          description:
+            "Create a video resource from an existing file in a storage bucket",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--bucket-id",
+              description: "Storage bucket unique ID holding the source file",
+              args: { name: "bucket-id" },
+              isRequired: true,
+            },
+            {
+              name: "--file-id",
+              description: "Source file unique ID",
+              args: { name: "file-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Video name",
+              args: { name: "name" },
+            },
+            {
+              name: "--permissions",
+              description: "An array of permission strings",
+              args: { name: "permissions" },
+              isRepeatable: true,
+            },
+          ],
+        },
+        {
+          name: "list-codecs",
+          description:
+            "Get a list of video encode codecs enabled on this instance",
+          icon,
+        },
+        {
+          name: "get",
+          description: "Get a video by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "update",
+          description: "Update a video's name, permissions, or both",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Video name",
+              args: { name: "name" },
+            },
+            {
+              name: "--permissions",
+              description: "An array of permission strings",
+              args: { name: "permissions" },
+              isRepeatable: true,
+            },
+          ],
+        },
+        {
+          name: "delete",
+          description: "Delete a video by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "list-captions",
+          description:
+            "Get a list of all the caption tracks attached to a video",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--queries",
+              description:
+                "Array of query strings generated using the Query class provided by the SDK",
+              args: { name: "queries" },
+              isRepeatable: true,
+            },
+            {
+              name: "--total",
+              description:
+                "When set to false, the total count returned will be 0 and will not be calculated",
+            },
+            ...listOptions,
+          ],
+        },
+        {
+          name: "create-caption",
+          description:
+            "Add a caption track to a video from a WebVTT or SubRip file in a storage bucket",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--bucket-id",
+              description: "Storage bucket unique ID holding the caption file",
+              args: { name: "bucket-id" },
+              isRequired: true,
+            },
+            {
+              name: "--file-id",
+              description: "Caption file unique ID",
+              args: { name: "file-id" },
+              isRequired: true,
+            },
+            {
+              name: "--name",
+              description: "Caption display name",
+              args: { name: "name" },
+              isRequired: true,
+            },
+            {
+              name: "--language",
+              description: "Caption ISO 639-2 three-letter language code",
+              args: { name: "language" },
+              isRequired: true,
+            },
+            {
+              name: "--xdefault",
+              description: "Make this the default caption track for the video",
+            },
+          ],
+        },
+        {
+          name: "update-caption",
+          description: "Update a caption track by its unique ID",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--caption-id",
+              description: "Caption unique ID",
+              args: { name: "caption-id" },
+              isRequired: true,
+            },
+            {
+              name: "--bucket-id",
+              description: "Storage bucket unique ID holding the caption file",
+              args: { name: "bucket-id" },
+            },
+            {
+              name: "--file-id",
+              description: "Caption file unique ID",
+              args: { name: "file-id" },
+            },
+            {
+              name: "--name",
+              description: "Caption display name",
+              args: { name: "name" },
+            },
+            {
+              name: "--language",
+              description:
+                "Caption ISO 639-2 three-letter language code (for example `heb` for Hebrew)",
+              args: { name: "language" },
+            },
+            {
+              name: "--xdefault",
+              description: "Make this the default caption track for the video",
+            },
+          ],
+        },
+        {
+          name: "delete-caption",
+          description:
+            "Delete a caption track by its unique ID, along with its packaged segments",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--caption-id",
+              description: "Caption unique ID",
+              args: { name: "caption-id" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "get-cmaf-hls-manifest",
+          description:
+            "Get the top-level streaming manifest for a video output: an HLS master playlist (`master.m3u8`) or a DASH MPD (`master.mpd`)",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--destination",
+              description: "Path to save the file to",
+              args: { name: "destination" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "get-cmaf-dash-manifest",
+          description:
+            "Get the top-level streaming manifest for a video output: an HLS master playlist (`master.m3u8`) or a DASH MPD (`master.mpd`)",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--destination",
+              description: "Path to save the file to",
+              args: { name: "destination" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "get-dash-manifest",
+          description:
+            "Get the top-level streaming manifest for a video output: an HLS master playlist (`master.m3u8`) or a DASH MPD (`master.mpd`)",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--destination",
+              description: "Path to save the file to",
+              args: { name: "destination" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "get-hls-manifest",
+          description:
+            "Get the top-level streaming manifest for a video output: an HLS master playlist (`master.m3u8`) or a DASH MPD (`master.mpd`)",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--destination",
+              description: "Path to save the file to",
+              args: { name: "destination" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "get-caption-manifest",
+          description:
+            "Get the playable caption resource for a video output: an HLS captions playlist, or the WebVTT file itself for DASH",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--output",
+              description: "Streaming output format",
+              args: { name: "output" },
+              isRequired: true,
+            },
+            {
+              name: "--caption-id",
+              description: "Caption unique ID",
+              args: { name: "caption-id" },
+              isRequired: true,
+            },
+            {
+              name: "--destination",
+              description: "Path to save the file to",
+              args: { name: "destination" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "list-renditions",
+          description: "Get a list of all the renditions of a video",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--queries",
+              description:
+                "Array of query strings generated using the Query class provided by the SDK",
+              args: { name: "queries" },
+              isRepeatable: true,
+            },
+            {
+              name: "--total",
+              description:
+                "When set to false, the total count returned will be 0 and will not be calculated",
+            },
+            ...listOptions,
+          ],
+        },
+        {
+          name: "create-rendition",
+          description:
+            "Request a new rendition of a video, encoded against a video profile and packaged for HLS, DASH, or CMAF",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--profile-id",
+              description: "Video profile unique ID to encode against",
+              args: { name: "profile-id" },
+              isRequired: true,
+            },
+            {
+              name: "--output",
+              description: "Streaming output format to package as",
+              args: { name: "output" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "get-rendition",
+          description:
+            "Get a rendition by its unique ID, including its current transcoding status and progress",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--rendition-id",
+              description: "Rendition unique ID",
+              args: { name: "rendition-id" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "delete-rendition",
+          description:
+            "Delete a rendition by its unique ID, along with its packaged segments and transcoded output",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--rendition-id",
+              description: "Rendition unique ID",
+              args: { name: "rendition-id" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "get-thumbnail",
+          description:
+            "Get a single thumbnail sheet from a video's timeline as an image",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--thumbnail-id",
+              description: "Thumbnail unique ID",
+              args: { name: "thumbnail-id" },
+              isRequired: true,
+            },
+            {
+              name: "--width",
+              description: "Resize thumbnail image width, in pixels",
+              args: { name: "width" },
+            },
+            {
+              name: "--height",
+              description: "Resize thumbnail image height, in pixels",
+              args: { name: "height" },
+            },
+            {
+              name: "--output",
+              description: "Output format type (jpeg, jpg, png, gif and webp)",
+              args: {
+                name: "output",
+                suggestions: ["jpeg", "jpg", "png", "gif", "webp"],
+              },
+            },
+            {
+              name: "--destination",
+              description: "Path to save the file to",
+              args: { name: "destination" },
+              isRequired: true,
+            },
+          ],
+        },
+        {
+          name: "get-timeline",
+          description:
+            "Get the WebVTT thumbnail timeline for a video, used to render scrubbing thumbnails in a player",
+          icon,
+          options: [
+            {
+              name: "--video-id",
+              description: "Video unique ID",
+              args: { name: "video-id" },
+              isRequired: true,
+            },
+            {
+              name: "--destination",
+              description: "Path to save the file to",
+              args: { name: "destination" },
+              isRequired: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "waf",
       description: "Web application firewall rules",
       icon,
@@ -28381,6 +30427,24 @@ const completionSpec: Fig.Spec = {
               args: { name: "ttl" },
             },
             {
+              name: "--password",
+              description:
+                "Password visitors enter to pass the challenge, 8 to 256 characters",
+              args: { name: "password" },
+            },
+            {
+              name: "--attempts",
+              description:
+                "How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100",
+              args: { name: "attempts" },
+            },
+            {
+              name: "--attempts-interval",
+              description:
+                "The window, in seconds, those attempts are counted over, from 60 to 86400",
+              args: { name: "attempts-interval" },
+            },
+            {
               name: "--schedule",
               description:
                 "When the rule is active: mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default)",
@@ -28451,6 +30515,24 @@ const completionSpec: Fig.Spec = {
               description:
                 "How long, in seconds, a visitor stays cleared after passing the challenge before being challenged again",
               args: { name: "ttl" },
+            },
+            {
+              name: "--password",
+              description:
+                "Password visitors enter to pass the challenge, 8 to 256 characters",
+              args: { name: "password" },
+            },
+            {
+              name: "--attempts",
+              description:
+                "How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100",
+              args: { name: "attempts" },
+            },
+            {
+              name: "--attempts-interval",
+              description:
+                "The window, in seconds, those attempts are counted over, from 60 to 86400",
+              args: { name: "attempts-interval" },
             },
             {
               name: "--schedule",
