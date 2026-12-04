@@ -1,4 +1,4 @@
-// dotenvx v2.38.2 (npm "latest" for @dotenvx/dotenvx, 2026-11-29). Source: commander definitions in
+// dotenvx v2.38.2 (npm "latest" for @dotenvx/dotenvx, 2026-12-04). Source: commander definitions in
 // src/cli/ of the npm tarball, plus `--help` on every command via `npx -y @dotenvx/dotenvx@2.38.2`.
 // The package also installs `dx`, an alias with the same entry point; there is no separate dx spec.
 // Commands listed by `dotenvx hidden` (armor, native, primitives, ...) are kept visible here.

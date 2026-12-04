@@ -1,4 +1,4 @@
-// truncate (macOS 15 BSD, `man truncate` dated 2021-08-19, 2026-11-19). Source: apple-oss-distributions/file_cmds tags file_cmds-457.140.3 (macOS 15-era) and file_cmds-479 (latest published), truncate/truncate.1 and truncate/truncate.c getopt "cr:s:" under __APPLE__ (identical in both); not a live run on macOS
+// truncate (macOS 15 BSD, `man truncate` dated 2021-08-19, 2026-12-04). Source: apple-oss-distributions/file_cmds tags file_cmds-457.140.3 (macOS 15-era) and file_cmds-479 (latest published), truncate/truncate.1 and truncate/truncate.c getopt "cr:s:" under __APPLE__ (identical in both); not a live run on macOS
 // The GNU long options, -o, --help and --version were already in this spec and still exist in GNU coreutils (checked against `truncate --help` of coreutils 9.4); they are not accepted by the macOS truncate
 const completionSpec: Fig.Spec = {
   name: "truncate",

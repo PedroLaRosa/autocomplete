@@ -1,4 +1,4 @@
-// JMeter v5.6.3 (latest release on Maven Central, 2026-11-19). Source: apache/jmeter tag v5.6.3-rc2 (src/core/.../JMeter.java option descriptors, xdocs/usermanual/get-started.xml full option list)
+// JMeter v5.6.3 (latest release on Maven Central, 2026-12-04). Source: apache/jmeter tag v5.6.3-rc2 (src/core/.../JMeter.java option descriptors, xdocs/usermanual/get-started.xml full option list)
 
 const completionSpec: Fig.Spec = {
   name: "jmeter",

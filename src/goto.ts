@@ -1,4 +1,4 @@
-// goto v2.1.0 (iridakos/goto master, 2020-11-15; no git tag for 2.1.0, latest tag is v2.0.0; checked 2026-11-19). Source: read
+// goto v2.1.0 (iridakos/goto master, 2020-11-15; no git tag for 2.1.0, latest tag is v2.0.0; checked 2026-12-04). Source: read
 // statically goto.sh (usage text, option parsing, bash/zsh completion functions), CHANGELOG.md and README.md.
 // goto is a shell function: the alias DB is $GOTO_DB, else $XDG_CONFIG_HOME/goto, else ~/.config/goto (one "alias directory" per line).
 const listTargets: Fig.Generator = {

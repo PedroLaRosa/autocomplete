@@ -1,4 +1,4 @@
-// util-linux mount v2.42.4 (latest stable tag of github.com/util-linux/util-linux, 2026-11-19). Source: static read of
+// util-linux mount v2.42.4 (latest stable tag of github.com/util-linux/util-linux, 2026-12-04). Source: static read of
 // sys-utils/mount.c (usage, longopts, option handling) and sys-utils/mount.8.adoc at tag v2.42.4; the binary was not run.
 // This spec describes the Linux (util-linux) mount; macOS/BSD mount has a different option set and is not covered.
 // Filesystem-specific -o options are not enumerated.

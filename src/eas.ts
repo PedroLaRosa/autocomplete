@@ -1,4 +1,4 @@
-// EAS CLI v27.11.0 (npm "latest" of eas-cli, 2026-11-19). Source: the oclif.manifest.json
+// EAS CLI v27.11.0 (npm "latest" of eas-cli, 2026-12-04). Source: the oclif.manifest.json
 // shipped in the eas-cli@27.11.0 npm tarball (all 161 commands with aliases, flags, args, enum
 // options, hidden/deprecated state), read statically; the binary was not run. `autocomplete`
 // and `help` come from the manifests of the bundled @oclif/plugin-autocomplete 3.2.40 and

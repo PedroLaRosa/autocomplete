@@ -1,4 +1,4 @@
-// lsof v4.99.7 (latest tag of lsof-org/lsof and Homebrew stable, 2026-11-20). Source: Lsof.8, src/usage.c, src/main.c (option string) and
+// lsof v4.99.7 (latest tag of lsof-org/lsof and Homebrew stable, 2026-12-04). Source: Lsof.8, src/usage.c, src/main.c (option string) and
 // lib/dialects/{linux,darwin}/machine.h of the 4.99.7 source tag, read statically (not built or run); cross-checked against Apple lsof-76 (4.91,
 // macOS libproc dialect) and the Linux `lsof -h` / `lsof -F?` output of an installed 4.95.0. Not run on macOS. Options that exist only on other
 // dialects (-A AFS, -C name cache, -D device cache, -k/-m kernel files, -z Solaris zones) are left out; Linux-only options are marked in their description.

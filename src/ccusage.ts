@@ -1,4 +1,4 @@
-// ccusage v20.1.2 (npm "latest", 2026-12-01). Source: `--help` on every command and subcommand of the
+// ccusage v20.1.2 (npm "latest", 2026-12-04). Source: `--help` on every command and subcommand of the
 // v20.1.2 native binary, plus the Rust parser (rust/crates/ccusage-cli-parser) at the v20.1.2 tag for
 // telemetry actions (no help page of their own) and defaults: bare `ccusage` and bare agent groups run
 // `daily`. `-q, --jq` is a shared parser flag documented in docs/guide/json-output.md, not in --help.

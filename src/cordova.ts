@@ -1,4 +1,4 @@
-// Cordova CLI v13.0.0 (npm latest, released 2025-11-23, 2026-11-20). Source: npm tarballs cordova@13.0.0, cordova-lib@13.0.0 and cordova-create@6.0.0 read statically (src/cli.js nopt option table, doc/*.txt, doc/readme.md, cordova-lib command modules); the binary was not executed.
+// Cordova CLI v13.0.0 (npm latest, released 2025-11-23, 2026-12-04). Source: npm tarballs cordova@13.0.0, cordova-lib@13.0.0 and cordova-create@6.0.0 read statically (src/cli.js nopt option table, doc/*.txt, doc/readme.md, cordova-lib command modules); the binary was not executed.
 // Removed upstream since the previous spec: telemetry command and --no-telemetry (13.0.0), --no-update-notifier (12.0.0), serve command (cordova-lib 13.0.0), windows platform.
 const commonOptions: Fig.Option[] = [
   {

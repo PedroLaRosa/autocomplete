@@ -1,4 +1,4 @@
-// Apache Airflow v3.4.0 (PyPI "latest", released 2026-11-06; verified 2026-11-20).
+// Apache Airflow v3.4.0 (PyPI "latest", released 2026-11-06; verified 2026-12-04).
 // Source (read statically, not run): tag 3.4.0 of apache/airflow,
 // airflow-core/src/airflow/cli/cli_config.py, plus the provider CLI definitions
 // (providers/*/cli/definition.py) at each provider's latest PyPI release tag:

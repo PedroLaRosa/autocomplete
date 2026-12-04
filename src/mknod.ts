@@ -1,4 +1,4 @@
-// mknod (macOS BSD, mknod.8 dated 2016-09-12, apple-oss-distributions/file_cmds-479, 2026-11-19). Source: mknod.8 + mknod.c from Apple's OSS mirror (not run on macOS)
+// mknod (macOS BSD, mknod.8 dated 2016-09-12, apple-oss-distributions/file_cmds-479, 2026-12-04). Source: mknod.8 + mknod.c from Apple's OSS mirror (not run on macOS)
 // macOS builds omit -l (list kernel drivers) and -u (user), and take numeric major numbers only
 const completionSpec: Fig.Spec = {
   name: "mknod",

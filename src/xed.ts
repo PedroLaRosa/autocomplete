@@ -1,4 +1,4 @@
-// xed (Xcode 27.2 man pages, 2026-11-19). Source: xed(1) from keith/xcode-man-pages, the HTML export of the man pages bundled with Xcode 27.2 (27B52); identical in 27.3 beta 2 and unchanged since Xcode 15.
+// xed (Xcode 27.2 man pages, 2026-12-04). Source: xed(1) from keith/xcode-man-pages, the HTML export of the man pages bundled with Xcode 27.2 (27B52); identical in 27.3 beta 2 and unchanged since Xcode 15.
 // Read statically from the man page (revision March 19, 2015), not a live run on macOS.
 // The man page SYNOPSIS also lists -r (no description in OPTIONS), so it is not included.
 const completionSpec: Fig.Spec = {

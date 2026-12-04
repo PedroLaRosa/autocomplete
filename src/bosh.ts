@@ -1,4 +1,4 @@
-// BOSH CLI v7.11.3 (GitHub tag cloudfoundry/bosh-cli and Homebrew bosh-cli formula, 2026-11-20).
+// BOSH CLI v7.11.3 (GitHub tag cloudfoundry/bosh-cli and Homebrew bosh-cli formula, 2026-12-04).
 // Source: static read of cmd/opts/opts.go (go-flags definitions of every command and flag),
 // cmd/opts/{var_flags,ops_flags}.go, cmd/completion/ and the ui/json_ui.go output shape at tag v7.11.3.
 // The binary was not run (downloaded binaries are not executed in this sandbox).

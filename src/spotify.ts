@@ -1,4 +1,4 @@
-// shpotify v2.1 (Homebrew formula "shpotify" / github.com/hnarayanan/shpotify, 2026-11-19), https://github.com/hnarayanan/shpotify
+// shpotify v2.1 (Homebrew formula "shpotify" / github.com/hnarayanan/shpotify, 2026-12-04), https://github.com/hnarayanan/shpotify
 // Source: the `spotify` bash script (showHelp text and command dispatch) at tag 2.1 and main f764f54, which have the same commands.
 // Not run: it drives the macOS Spotify app through osascript. It has no --help/-h flag, `help` (or any unknown command) prints the usage.
 const completionSpec: Fig.Spec = {

@@ -1,4 +1,4 @@
-// which (macOS BSD, man page dated 2020-09-24, 2026-11-19). Source: apple-oss-distributions/shell_cmds tag shell_cmds-329 which/which.1 + which/which.c (getopt "as"); man page and source only, not run on macOS. Spec already matched upstream; only descriptions and the operand name were refreshed.
+// which (macOS BSD, man page dated 2020-09-24, 2026-12-04). Source: apple-oss-distributions/shell_cmds tag shell_cmds-329 which/which.1 + which/which.c (getopt "as"); man page and source only, not run on macOS. Spec already matched upstream; only descriptions and the operand name were refreshed.
 const programGenerator: Fig.Generator = {
   script: [
     "bash",

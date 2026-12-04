@@ -1,4 +1,4 @@
-// quickmail (quick-mail) v1.0.4 (PyPI latest, released 2021-03-25; upstream avikumar15/quick-mail-cli has had no release since, 2026-11-19).
+// quickmail (quick-mail) v1.0.4 (PyPI latest, released 2021-03-25; upstream avikumar15/quick-mail-cli has had no release since, 2026-12-04).
 // Source: argparse definitions in quickmail/cli.py and quickmail/commands/*.py from the upstream repo, read not run.
 const bodyTemplates: Fig.Generator = {
   script: ["quickmail", "template", "listall"],

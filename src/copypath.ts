@@ -1,4 +1,4 @@
-// copypath (Oh My Zsh plugin, no release versions; ohmyzsh/ohmyzsh master at c0140703, 2026-11-16, checked 2026-11-19).
+// copypath (Oh My Zsh plugin, no release versions; ohmyzsh/ohmyzsh master at c0140703, 2026-11-16, checked 2026-12-04).
 // Source: plugins/copypath/copypath.plugin.zsh and README.md read statically; function not run. Unchanged upstream.
 const completionSpec: Fig.Spec = {
   name: "copypath",

@@ -1,4 +1,4 @@
-// Contentstack CLI (csdx) v2.0.2 (npm "latest" of @contentstack/cli, 2026-11-20). Source: oclif.manifest.json
+// Contentstack CLI (csdx) v2.0.2 (npm "latest" of @contentstack/cli, 2026-12-04). Source: oclif.manifest.json
 // and compiled lib/ of the npm tarballs of @contentstack/cli 2.0.2 and every plugin it bundles (cli-auth, cli-config,
 // cli-cm-import, cli-cm-export, cli-cm-seed, cli-cm-bootstrap, cli-cm-export-to-csv, cli-cm-clone, cli-migration,
 // cli-cm-branches, cli-audit, cli-cm-import-setup 2.0.2; cli-bulk-operations 2.1.1) plus @oclif/plugin-plugins 5.5.2

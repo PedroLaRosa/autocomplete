@@ -1,4 +1,4 @@
-// Python v3.15.2 (CPython tag v3.15.2, latest stable on GitHub python/cpython, 2026-11-19). Source: usage text and
+// Python v3.15.2 (CPython tag v3.15.2, latest stable on GitHub python/cpython, 2026-12-04). Source: usage text and
 // option table (Python/initconfig.c, Python/getopt.c), Doc/using/cmdline.rst and Misc/python.man read statically at
 // that tag; the interpreter itself was not run (the sandbox ships Python 3.13). python/http.server.ts was synced
 // from Lib/http/server.py and Doc/library/http.server.rst at the same tag (--cgi no longer exists).

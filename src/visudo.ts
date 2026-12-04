@@ -1,4 +1,4 @@
-// visudo v1.9.17p2 (upstream sudo-project/sudo v1.9.17p2 = Apple sudo-114.100.11 shipped in macOS 26, 2026-11-19). Source: plugins/sudoers/visudo.c option table + help() and docs/visudo.mdoc.in from apple-oss-distributions/sudo tag sudo-114.100.11; not run on macOS.
+// visudo v1.9.17p2 (upstream sudo-project/sudo v1.9.17p2 = Apple sudo-114.100.11 shipped in macOS 26, 2026-12-04). Source: plugins/sudoers/visudo.c option table + help() and docs/visudo.mdoc.in from apple-oss-distributions/sudo tag sudo-114.100.11; not run on macOS.
 const completionSpec: Fig.Spec = {
   name: "visudo",
   description:

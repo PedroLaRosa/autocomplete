@@ -1,4 +1,4 @@
-// @antfu/ni (nup) v30.6.0 (GitHub tag, 2026-09-16; npm latest, checked 2026-11-29). Source: shallow clone of
+// @antfu/ni (nup) v30.6.0 (GitHub tag, 2026-09-16; npm latest, checked 2026-12-04). Source: shallow clone of
 // antfu-collective/ni at v30.6.0 read statically (not run): src/parse.ts (parseNup), src/runner.ts, README,
 // plus package.json `bin` of older tags. `nup` was called `nu` before ni v25.0.0 (renamed to avoid clashing
 // with nushell); this spec was src/nu.ts.

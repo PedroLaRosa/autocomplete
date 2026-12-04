@@ -1,4 +1,4 @@
-// wscat v6.1.0 (npm "latest", 2026-11-19). Source: bin/wscat (commander options) at websockets/wscat tag 6.1.0
+// wscat v6.1.0 (npm "latest", 2026-12-04). Source: bin/wscat (commander options) at websockets/wscat tag 6.1.0
 const completionSpec: Fig.Spec = {
   name: "wscat",
   description: "Communicate over websocket",

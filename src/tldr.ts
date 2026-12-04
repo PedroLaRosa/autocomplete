@@ -1,4 +1,4 @@
-// tldr v1.6.1 (tldr-pages/tldr-c-client GitHub release, latest tag as of 2026-11-19). Source: src/tldr.c (getopt table, usage text), man/tldr.1, CHANGELOG.md at tag v1.6.1.
+// tldr v1.6.1 (tldr-pages/tldr-c-client GitHub release, latest tag as of 2026-12-04). Source: src/tldr.c (getopt table, usage text), man/tldr.1, CHANGELOG.md at tag v1.6.1.
 // This spec follows the C client, whose page cache is ~/.tldrc/tldr/pages; the npm (3.5.0), Python (3.4.4) and Rust tlrc (1.13.1) clients ship different flags.
 const tldrRc = `~/.tldrc/tldr`;
 const android = `${tldrRc}/pages/android/`;

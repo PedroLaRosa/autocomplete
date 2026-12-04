@@ -1,4 +1,4 @@
-// Publish v0.9.0 (latest git tag of JohnSundell/Publish, 2026-11-19). Source: Sources/PublishCLI + Sources/PublishCLICore (CLI.swift, ProjectKind.swift) read at tag 0.9.0.
+// Publish v0.9.0 (latest git tag of JohnSundell/Publish, 2026-12-04). Source: Sources/PublishCLI + Sources/PublishCLICore (CLI.swift, ProjectKind.swift) read at tag 0.9.0.
 // The CLI has no real option parser: it dispatches on the first argument and prints its help text for anything unknown (including -h/--help).
 const completionSpec: Fig.Spec = {
   name: "publish",

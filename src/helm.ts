@@ -1,4 +1,4 @@
-// Helm v4.3.2 (latest stable git tag of helm/helm, re-verified 2026-11-20).
+// Helm v4.3.2 (latest stable git tag of helm/helm, re-verified 2026-12-04).
 // Source: cobra command and flag definitions in helm/helm pkg/cmd/*.go and
 // pkg/cli/environment.go at v4.3.2, read statically (binary not run). Audit
 // 2026-11-20 removed `helm list --all/-a` (no such flag in v4) and the s3 and

@@ -1,4 +1,4 @@
-// Prisma v7.10.1 (latest stable: GitHub "Latest" release and npm "prev" tag, published 2026-10-15; re-verified 2026-11-20). Source: arg parsers and *-completion.ts in prisma/prisma packages/cli and packages/migrate at tag 7.10.1, @prisma/cli-dev 0.16.28 (prisma dev), docs cli/v7
+// Prisma v7.10.1 (latest stable: GitHub "Latest" release and npm "prev" tag, published 2026-10-15; re-verified 2026-12-04). Source: arg parsers and *-completion.ts in prisma/prisma packages/cli and packages/migrate at tag 7.10.1, @prisma/cli-dev 0.16.28 (prisma dev), docs cli/v7
 // ponytail: npm "latest" is the 8.0.0-rc.34 prerelease, a new CLI from prisma/prisma-cli (auth, project, service, contract, migration...) that drops generate, studio and migrate dev; its own spec once it ships stable
 
 const commonOptions: Fig.Option = {

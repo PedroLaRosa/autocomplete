@@ -1,4 +1,4 @@
-// micro v2.0.15 (GitHub release tag and Homebrew formula, re-verified 2026-11-20).
+// micro v2.0.15 (GitHub release tag and Homebrew formula, re-verified 2026-12-04).
 // Source: cmd/micro/micro.go (flags, usage, positional args),
 // internal/config/settings.go (options, defaults, choices) and
 // runtime/help/options.md at v2.0.15 (static read, not run)

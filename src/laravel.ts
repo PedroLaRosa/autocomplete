@@ -1,4 +1,4 @@
-// Laravel Installer v5.33.0 (latest tag/master of laravel/installer, 2026-11-19). Source: NewCommand.php and PackageCommand.php configure() at v5.33.0 plus symfony/console 7.4/8.1 default commands and options (not run).
+// Laravel Installer v5.33.0 (latest tag/master of laravel/installer, 2026-12-04). Source: NewCommand.php and PackageCommand.php configure() at v5.33.0 plus symfony/console 7.4/8.1 default commands and options (not run).
 const formatOption = (rawDescription: string): Fig.Option[] => [
   {
     name: "--format",

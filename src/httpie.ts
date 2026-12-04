@@ -1,4 +1,4 @@
-// HTTPie httpie v3.2.4 (latest release on PyPI/GitHub, 2026-11-30). Source: static read of httpie/manager/cli.py,
+// HTTPie httpie v3.2.4 (latest release on PyPI/GitHub, 2026-12-04). Source: static read of httpie/manager/cli.py,
 // httpie/manager/core.py and httpie/manager/tasks/plugins.py at tag 3.2.4 (binary not run). `httpie` is the
 // management command; requests go through `http`/`https` (src/http.ts).
 // `plugins` is reachable both as `httpie plugins` and `httpie cli plugins` (core.py dispatches both).

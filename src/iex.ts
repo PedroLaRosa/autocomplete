@@ -1,4 +1,4 @@
-// IEx v1.20.5 (ships with Elixir, latest stable tag elixir-lang/elixir; Homebrew elixir formula agrees, 2026-11-19).
+// IEx v1.20.5 (ships with Elixir, latest stable tag elixir-lang/elixir; Homebrew elixir formula agrees, 2026-12-04).
 // Source: usage text of bin/iex and bin/iex.bat plus the IEx argument parsing in lib/elixir/lib/kernel/cli.ex at tag v1.20.5, not a live run.
 // Changes vs the previous spec: added --dbg (new IEx-exclusive option); all other options still come from the elixir spec ("It accepts all other options listed by elixir --help").
 import elixir from "./elixir";

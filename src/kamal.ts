@@ -1,4 +1,4 @@
-// Kamal v2.12.0 (RubyGems / GitHub tag basecamp/kamal v2.12.0, 2026-11-20). Source: lib/kamal/cli/*.rb (Thor
+// Kamal v2.12.0 (RubyGems / GitHub tag basecamp/kamal v2.12.0, 2026-12-04). Source: lib/kamal/cli/*.rb (Thor
 // command and option definitions) at tag v2.12.0, read statically (not run), plus Thor 1.5.0 for option rendering.
 // Kamal 2 replaced Traefik with kamal-proxy and dropped envify/healthcheck/destinations, so those were removed.
 

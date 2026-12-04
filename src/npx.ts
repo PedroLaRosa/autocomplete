@@ -1,4 +1,4 @@
-// npx bundled with npm v12.2.3 (npm registry latest and git tag v12.2.3, 2026-11-20). Source: npm/cli@v12.2.3 bin/npx-cli.js, lib/commands/exec.js, workspaces/config definitions, docs/commands/npm-exec.md and npx.md (static read, not run)
+// npx bundled with npm v12.2.3 (npm registry latest and git tag v12.2.3, 2026-12-04). Source: npm/cli@v12.2.3 bin/npx-cli.js, lib/commands/exec.js, workspaces/config definitions, docs/commands/npm-exec.md and npx.md (static read, not run)
 import autocannon from "./autocannon";
 import { npmSearchGenerator } from "./npm";
 

@@ -1,4 +1,4 @@
-// softwareupdate (macOS built-in tool, no standalone version; man page bundled with Xcode 27.3 beta 2, 2026-11-19).
+// softwareupdate (macOS built-in tool, no standalone version; man page bundled with Xcode 27.3 beta 2, 2026-12-04).
 // Source: softwareupdate(8) from the keith/xcode-man-pages mirror (commit 6ddd0b2) plus the existing spec; NOT a live run on macOS.
 // Added --os-only, --safari-only, --stdinpass, --user, --launch-installer, --schedule; --download now accepts labels and -a/-r;
 // --full-installer-version moved under --fetch-full-installer. Options that are not in the man page (--dump-state,

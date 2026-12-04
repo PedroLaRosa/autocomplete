@@ -1,4 +1,4 @@
-// Python v3.15.2 (latest stable CPython: git tag v3.15.2 and Homebrew python@3.15, 2026-11-20).
+// Python v3.15.2 (latest stable CPython: git tag v3.15.2 and Homebrew python@3.15, 2026-12-04).
 // Source: usage text in Python/initconfig.c (what `python3 --help-all` prints), Python/getopt.c,
 // Doc/using/cmdline.rst and Doc/using/configure.rst at tag v3.15.2. Read statically, not run:
 // the sandbox only has python 3.13.

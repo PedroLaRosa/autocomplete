@@ -1,4 +1,4 @@
-// join (macOS BSD, Apple OSS text_cmds-199 man page dated 2020-06-20, 2026-11-19). Source: apple-oss-distributions/text_cmds join/join.1 + join.c (getopt "a:e:j:1:2:o:t:v:"); man pages and source only, not run on macOS. Not added: the historical argument-less `-a` and multi-argument `-o list ...` forms, and GNU-only options (-i, -z, --check-order, ...).
+// join (macOS BSD, Apple OSS text_cmds-199 man page dated 2020-06-20, 2026-12-04). Source: apple-oss-distributions/text_cmds join/join.1 + join.c (getopt "a:e:j:1:2:o:t:v:"); man pages and source only, not run on macOS. Not added: the historical argument-less `-a` and multi-argument `-o list ...` forms, and GNU-only options (-i, -z, --check-order, ...).
 const completionSpec: Fig.Spec = {
   name: "join",
   description:

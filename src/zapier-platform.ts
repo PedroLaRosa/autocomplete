@@ -1,4 +1,4 @@
-// Zapier Platform CLI v19.3.0 (npm zapier-platform-cli latest, 2026-11-20). Source: read statically, nothing was executed.
+// Zapier Platform CLI v19.3.0 (npm zapier-platform-cli latest, 2026-12-04). Source: read statically, nothing was executed.
 // Walked packages/cli/src/oclif/{oCommands.js,commands/**} and the generated docs/cli.md at git tag
 // zapier-platform-cli@19.3.0, plus the shipped oclif plugins (plugin-help 6.2.32, plugin-autocomplete 3.2.34, plugin-version 2.2.32).
 // Since v19.0.0 the binary is `zapier-platform` (the old `zapier` bin was removed); this spec was src/zapier.ts.

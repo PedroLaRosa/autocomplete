@@ -1,4 +1,4 @@
-// cal (macOS 15.5 BSD, man page dated 2019-03-07, synced 2026-11-19). Source: `man cal`
+// cal (macOS 15.5 BSD, man page dated 2019-03-07, synced 2026-12-04). Source: `man cal`
 import { monthSuggestions } from "./ncal";
 
 const completionSpec: Fig.Spec = {

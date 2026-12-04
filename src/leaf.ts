@@ -1,4 +1,4 @@
-// Leaf CLI v5.0.10 (leafs/cli, latest tag/packagist release 2026-10-22; checked 2026-11-19). Source: command signatures in leafsphp/cli src/*Command.php + bin/leaf and the leafs/sprout 5.1.2 runtime at v5.0.10 (not run). Unknown commands (db:*, g:*, scaffold:*, key:generate, ...) are forwarded to the project's own `php leaf` console and are not listed here.
+// Leaf CLI v5.0.10 (leafs/cli, latest tag/packagist release 2026-10-22; checked 2026-12-04). Source: command signatures in leafsphp/cli src/*Command.php + bin/leaf and the leafs/sprout 5.1.2 runtime at v5.0.10 (not run). Unknown commands (db:*, g:*, scaffold:*, key:generate, ...) are forwarded to the project's own `php leaf` console and are not listed here.
 const packageManagerOption: Fig.Option = {
   name: "--pm",
   description: "Package manager to use",

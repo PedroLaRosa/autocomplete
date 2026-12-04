@@ -1,4 +1,4 @@
-// java (OpenJDK 27 launcher; GA tag jdk-27-ga of openjdk/jdk, Homebrew openjdk is 27.0.1.1; the current feature release on 2026-11-19, next LTS is 29).
+// java (OpenJDK 27 launcher; GA tag jdk-27-ga of openjdk/jdk, Homebrew openjdk is 27.0.1.1; the current feature release on 2026-12-04, next LTS is 29).
 // Source: usage text in src/java.base/share/classes/sun/launcher/resources/launcher.properties (java --help / java -X), the man page source src/java.base/share/man/java.md
 // and option parsing in src/java.base/share/native/libjli/java.c at tag jdk-27-ga; read statically, the JDK 27 launcher was not run.
 // Changes vs the previous spec: dropped the invalid --classpath (the real names are --class-path, -classpath and -cp), split -version/--version, -showversion/--show-version and -h/-help/--help by output stream,

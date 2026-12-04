@@ -1,4 +1,4 @@
-// dotnet (.NET SDK) v11.0.100 (latest stable per dotnet/core releases-index.json and git tag v11.0.100 of dotnet/sdk, released 2026-11-10; checked 2026-11-19).
+// dotnet (.NET SDK) v11.0.100 (latest stable per dotnet/core releases-index.json and git tag v11.0.100 of dotnet/sdk, released 2026-11-10; checked 2026-12-04).
 // Source: command definitions in dotnet/sdk v11.0.100 (src/Cli/Microsoft.DotNet.Cli.Definitions, dotnet-format, dotnet-watch,
 // System.CommandLine.StaticCompletions) and NuGet.Client release/8.0.x (NuGet.CommandLine.XPlat, NuGet 8.0.0-rc.53118 ships in the SDK).
 // Every option and command name was cross-checked against the string literals of the 11.0.100 SDK binaries (conda-forge dotnet-sdk 11.0.100)

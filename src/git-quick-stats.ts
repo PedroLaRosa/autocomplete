@@ -1,4 +1,4 @@
-// git-quick-stats 2.11.0 (latest tag of git-quick-stats/git-quick-stats via git ls-remote, matches the Homebrew formula, 2026-11-19).
+// git-quick-stats 2.11.0 (latest tag of git-quick-stats/git-quick-stats via git ls-remote, matches the Homebrew formula, 2026-12-04).
 // Source: usage() text, the non-interactive option parser in the git-quick-stats shell script, and git-quick-stats.1
 // read statically from a shallow clone of tag 2.11.0 (the script was not run). The man page also lists
 // --activity-calendar, but the script only implements -k/--commits-calendar-by-author, so only the latter is included.

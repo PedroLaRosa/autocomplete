@@ -1,4 +1,4 @@
-// httpy v1.1.0 (PyPI httpy-cli, latest release; GitHub knid/httpy, last commit 2023-07-06, 2026-11-19). Source: static read of httpy/arguments.py, httpy/core.py and README.md in the 1.1.0 sdist (identical to the GitHub main branch; binary not run).
+// httpy v1.1.0 (PyPI httpy-cli, latest release; GitHub knid/httpy, last commit 2023-07-06, 2026-12-04). Source: static read of httpy/arguments.py, httpy/core.py and README.md in the 1.1.0 sdist (identical to the GitHub main branch; binary not run).
 // The METHOD and REQUEST_ITEM words are not argparse positionals: httpy takes them from the leftover arguments after the URL.
 const completionSpec: Fig.Spec = {
   name: "httpy",

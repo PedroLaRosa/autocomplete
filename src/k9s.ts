@@ -1,4 +1,4 @@
-// K9s v0.51.0 (latest GitHub release tag / Homebrew, 2026-11-19). Source: derailed/k9s tag v0.51.0 (cmd/root.go, cmd/info.go, cmd/version.go cobra flag definitions; cobra v1.10.2 default help/completion commands).
+// K9s v0.51.0 (latest GitHub release tag / Homebrew, 2026-12-04). Source: derailed/k9s tag v0.51.0 (cmd/root.go, cmd/info.go, cmd/version.go cobra flag definitions; cobra v1.10.2 default help/completion commands).
 // Not run: the binary could not be built in the sandbox, so `k9s --help` output itself was not captured.
 
 const namespaces: Fig.Generator = {

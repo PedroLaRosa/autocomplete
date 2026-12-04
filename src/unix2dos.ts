@@ -1,4 +1,4 @@
-// unix2dos v7.5.7 (shipped in the dos2unix 7.5.7 release of 2026-08-27, 2026-11-19). Source: dos2unix-7.5.7 source tarball (man/man1/dos2unix.pod and PrintUsage in common.c, which print the unix2dos-specific defaults); read only, not built or run.
+// unix2dos v7.5.7 (shipped in the dos2unix 7.5.7 release of 2026-08-27, 2026-12-04). Source: dos2unix-7.5.7 source tarball (man/man1/dos2unix.pod and PrintUsage in common.c, which print the unix2dos-specific defaults); read only, not built or run.
 import dos2unix from "./dos2unix";
 
 // Option descriptions whose default differs between unix2dos and dos2unix

@@ -1,4 +1,4 @@
-// @swc/cli v0.8.2 (npm "latest", 2026-11-19). Source: packages/cli/src/swc/options.ts in swc-project/pkgs
+// @swc/cli v0.8.2 (npm "latest", 2026-12-04). Source: packages/cli/src/swc/options.ts in swc-project/pkgs
 const globArg: Fig.Arg = {
   name: "glob",
   description: "Comma-separated glob paths",

@@ -1,4 +1,4 @@
-// pre-commit v4.7.0 (GitHub release, 2026-10-13). Source: pre_commit/main.py,
+// pre-commit v4.7.0 (GitHub release, 2026-12-04). Source: pre_commit/main.py,
 // commands/hazmat.py and clientlib.py at tag v4.7.0
 import YAML from "yaml";
 import { gitGenerators } from "./git";

@@ -1,4 +1,4 @@
-// util-linux lsblk v2.42.4 (latest stable tag of github.com/util-linux/util-linux, 2026-11-19). Source: static read of
+// util-linux lsblk v2.42.4 (latest stable tag of github.com/util-linux/util-linux, 2026-12-04). Source: static read of
 // misc-utils/lsblk.c (usage, longopts, column table), misc-utils/lsblk.8.adoc and bash-completion/lsblk at tag v2.42.4;
 // the binary was not run (only an older lsblk 2.39.3 is installed locally). Linux-only tool, there is no macOS equivalent.
 const column = ([name, description]: [string, string]): Fig.Suggestion => ({

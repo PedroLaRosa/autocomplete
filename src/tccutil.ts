@@ -1,4 +1,4 @@
-// tccutil (Xcode 27.2 (27B52) bundled man page, 2026-11-19). Source: tccutil(1) HTML export from keith/xcode-man-pages
+// tccutil (Xcode 27.2 (27B52) bundled man page, 2026-12-04). Source: tccutil(1) HTML export from keith/xcode-man-pages
 // at the Xcode 27.2 commit (page last changed in 2021 regeneration; text dated 2012), read statically; not run on macOS.
 // The man page documents only "reset", the special service "All" and the AddressBook example; service names beyond those
 // come from the previous spec plus the PPPC payload list in apple/device-management (SystemPolicyAppBundles, SystemPolicyAppData).

@@ -1,4 +1,4 @@
-// Starkli v0.4.2 (latest GitHub tag of xJonathanLEI/starkli, 2026-11-19). Source: clap derive
+// Starkli v0.4.2 (latest GitHub tag of xJonathanLEI/starkli, 2026-12-04). Source: clap derive
 // definitions read statically at tag v0.4.2 (src/main.rs, src/subcommands/**, src/provider.rs,
 // src/signer.rs, src/fee.rs, src/casm.rs, src/verbosity.rs) plus the mdBook docs. The binary
 // was not run (downloaded/cloned code is not executed in this environment).

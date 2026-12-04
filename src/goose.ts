@@ -1,4 +1,4 @@
-// goose v1.61.1 (latest GitHub release of block/goose, same as Homebrew block-goose-cli, 2026-12-01). Source: `goose help <cmd>` on
+// goose v1.61.1 (latest GitHub release of block/goose, same as Homebrew block-goose-cli, 2026-12-04). Source: `goose help <cmd>` on
 // every subcommand of the macOS arm64 release binary, `goose completion fish` (lists hidden commands and flags), and the clap
 // definitions in crates/goose-cli/src/cli.rs at the v1.61.1 tag.
 // This is Block's goose AI agent, not pressly/goose (database migrations), which installs a binary with the same name.

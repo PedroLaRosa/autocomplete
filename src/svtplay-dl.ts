@@ -1,4 +1,4 @@
-// svtplay-dl 4.211 (latest release tag on github.com/spaam/svtplay-dl and PyPI, 2026-11-19).
+// svtplay-dl 4.211 (latest release tag on github.com/spaam/svtplay-dl and PyPI, 2026-12-04).
 // Source: read statically from the 4.211 tag (lib/svtplay_dl/utils/parser.py argparse definitions and the
 // lib/svtplay_dl/service/*.py supported domains); the program was not executed.
 

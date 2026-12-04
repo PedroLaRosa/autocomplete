@@ -1,4 +1,4 @@
-// ProgressLine v0.2.4 (GitHub tag kattouf/ProgressLine 0.2.4, Homebrew formula progressline, 2026-11-19). Source: Sources/ProgressLine.swift (Swift ArgumentParser definition) and README.md at tag 0.2.4, read statically (binary not run)
+// ProgressLine v0.2.4 (GitHub tag kattouf/ProgressLine 0.2.4, Homebrew formula progressline, 2026-12-04). Source: Sources/ProgressLine.swift (Swift ArgumentParser definition) and README.md at tag 0.2.4, read statically (binary not run)
 const completionSpec: Fig.Spec = {
   name: "progressline",
   description: "⏳Track commands progress in a compact one-line format",

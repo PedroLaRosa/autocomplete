@@ -1,4 +1,4 @@
-// m-cli v2.0.9 (GitHub tag rgcr/m-cli v2.0.9 = Homebrew m-cli stable, 2026-11-19). Source: shallow clone at tag v2.0.9 read statically
+// m-cli v2.0.9 (GitHub tag rgcr/m-cli v2.0.9 = Homebrew m-cli stable, 2026-12-04). Source: shallow clone at tag v2.0.9 read statically
 // (macOS-only bash/python plugin scripts, not run here): the `--help` heredoc and option dispatch of every plugins/* script, Readme.md,
 // CHANGELOG.md and completions/{zsh,bash,fish}. v2 replaced the v1 `m <plugin> <subcommand>` syntax with `m <plugin> --option [args]`,
 // so the plugin trees below were rewritten. Unreleased main (02e3f8f, 2026-06-02) only changes trash --clean/--status internals.

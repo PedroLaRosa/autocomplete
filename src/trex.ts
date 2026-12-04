@@ -1,4 +1,4 @@
-// Trex v1.13.1 (newest tag/release of crewdevio/Trex, 2023-08-18; repo dormant since; verified 2026-11-20).
+// Trex v1.13.1 (newest tag/release of crewdevio/Trex, 2023-08-18; repo dormant since; verified 2026-12-04).
 // Source: cli.ts, utils/info.ts, commands/run.ts, handlers/* and README.md at tag v1.13.1.
 const dependenciesGenerator: Fig.Generator = {
   script: ["cat", "import_map.json"],

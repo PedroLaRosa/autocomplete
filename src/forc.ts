@@ -1,4 +1,4 @@
-// Forc v0.72.1 (crates.io / FuelLabs/sway tag v0.72.1, 2026-11-19). Source: clap definitions read statically from
+// Forc v0.72.1 (crates.io / FuelLabs/sway tag v0.72.1, 2026-12-04). Source: clap definitions read statically from
 // FuelLabs/sway v0.72.1 (forc/src/cli, forc-plugins/{forc-debug,forc-doc,forc-fmt,forc-lsp,forc-migrate,forc-publish,forc-tx}, sway-features, sway-ir)
 // and FuelLabs/forc tags forc-client-0.71.6 (deploy/run/submit/call), forc-crypto-0.71.1, forc-node-0.71.3 and forc-wallet-0.16.4.
 // Binaries were not run; `forc <plugin>` entries describe the official plugin binaries and are only usable when installed (see `forc plugins`).

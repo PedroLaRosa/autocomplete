@@ -1,4 +1,4 @@
-// IPATool v2.8.1 (latest GitHub release tag, checked via git ls-remote and the Homebrew formula, 2026-11-19).
+// IPATool v2.8.1 (latest GitHub release tag, checked via git ls-remote and the Homebrew formula, 2026-12-04).
 // Source: static read of the cobra command definitions in cmd/*.go at tag v2.8.1 (shallow clone) and the
 // README `ipatool --help` output; the binary was not executed (needs an Apple account/App Store).
 type SearchResult = {

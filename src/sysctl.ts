@@ -1,4 +1,4 @@
-// sysctl from Apple system_cmds-1042.120.1 (latest apple-oss-distributions tag, repo head 2026-06-15; 2026-11-19).
+// sysctl from Apple system_cmds-1042.120.1 (latest apple-oss-distributions tag, repo head 2026-06-15; 2026-12-04).
 // Source: static read of sysctl/sysctl.8 (dated August 18, 2023) and the getopt string in sysctl/sysctl.c;
 // man page / OSS mirror only, not a live run on macOS.
 const generateSysctlNames: Fig.Generator = {

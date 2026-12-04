@@ -1,4 +1,4 @@
-// macOS security, macOS 26.5 (Apple's open-source Security-61901.120.67, the newest published; installed binary is macOS 15.5 24F74, no --version; 2026-11-29).
+// macOS security, macOS 26.5 (Apple's open-source Security-61901.120.67, the newest published; installed binary is macOS 15.5 24F74, no --version; 2026-12-04).
 // Source: `security help` and `security help <command>` for all 57 commands plus `man security` on macOS 15.5, diffed against
 // SecurityTool/macOS in Security-61901.120.67 (only public change: partition-list -k is deprecated); flags that only appear in its
 // getopt strings are hidden. macOS 27.2.1 (26B131) is newer, but Apple has not published its Security source yet.

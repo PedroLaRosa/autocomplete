@@ -1,4 +1,4 @@
-// PHP v8.6.0 (php-src tag php-8.6.0 and Homebrew php formula, 2026-11-20). Source: the OPTIONS table and
+// PHP v8.6.0 (php-src tag php-8.6.0 and Homebrew php formula, 2026-12-04). Source: the OPTIONS table and
 // usage text of sapi/cli/php_cli.c at php-8.6.0 (read statically, not run); in 8.6.0 -C and -q are listed in
 // `php --help`, and -? / --usage are help aliases. The php/ subspecs (artisan, bin/console, please) are
 // generated at runtime from `php <script> list --format=json`.

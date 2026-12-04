@@ -1,4 +1,4 @@
-// pg_dump v19.0 (PostgreSQL REL_19_0 tag, stamped 2026-11-16; synced 2026-11-19).
+// pg_dump v19.0 (PostgreSQL REL_19_0 tag, stamped 2026-11-16; synced 2026-12-04).
 // Source: help() and long_options in src/bin/pg_dump/pg_dump.c and doc/src/sgml/ref/pg_dump.sgml at REL_19_0 (postgres/postgres); the binary was not run.
 const completionSpec: Fig.Spec = {
   name: "pg_dump",

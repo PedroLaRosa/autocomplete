@@ -1,4 +1,4 @@
-// htop v3.5.3 (latest release tag in htop-dev/htop, cross-checked with Homebrew, 2026-11-19).
+// htop v3.5.3 (latest release tag in htop-dev/htop, cross-checked with Homebrew, 2026-12-04).
 // Source: static read of the 3.5.3 tag (CommandLine.c getopt table and --help text, htop.1.in,
 // linux/Platform.c, pcp/Platform.h); the binary was not run. Options that exist only on
 // unreleased master (--keep-visible) are left out, as are the pcp-htop only options

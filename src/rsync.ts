@@ -1,4 +1,4 @@
-// rsync v3.5.2 (latest tag of RsyncProject/rsync, released 2026-11-04, same as the Homebrew formula, 2026-11-20).
+// rsync v3.5.2 (latest tag of RsyncProject/rsync, released 2026-11-04, same as the Homebrew formula, 2026-12-04).
 // Source: static read of the tagged source (options.c popt tables and --info/--debug word tables, rsync.1.md
 // option summary and per-option text, NEWS.md); the rsync binary was not built or run (sandbox policy).
 // Daemon-only options (--daemon, --config, --dparam, --no-detach) are documented in rsync.1.md DAEMON OPTIONS.

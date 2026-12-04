@@ -1,4 +1,4 @@
-// Apache Ant v1.10.18 (latest release on Maven Central and Homebrew, 2026-11-19). Source: apache/ant tag rel/1.10.18
+// Apache Ant v1.10.18 (latest release on Maven Central and Homebrew, 2026-12-04). Source: apache/ant tag rel/1.10.18
 // read statically (not run): Main.printUsage, Main arg parsing, launch/Launcher.java, src/script/ant and manual/running.html.
 const tasksGenerator: Fig.Generator = {
   // `ant -p` prints " <target>  <description>" lines (description only for main targets)

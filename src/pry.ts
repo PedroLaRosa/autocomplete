@@ -1,4 +1,4 @@
-// Pry v0.16.1 (GitHub release pry/pry, 2026-11-19). Source: lib/pry/cli.rb at tag v0.16.1
+// Pry v0.16.1 (GitHub release pry/pry, 2026-12-04). Source: lib/pry/cli.rb at tag v0.16.1
 const completionSpec: Fig.Spec = {
   name: "pry",
 

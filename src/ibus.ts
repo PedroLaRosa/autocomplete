@@ -1,4 +1,4 @@
-// IBus v1.5.35 (GitHub release, 2026-09-22). Source: tools/main.vala, tools/ibus.1.in,
+// IBus v1.5.35 (GitHub release, 2026-09-22, 2026-12-04). Source: tools/main.vala, tools/ibus.1.in,
 // tools/ibusimmodule.c and ui/gtk3/emojierapp.vala on ibus/ibus main
 const verboseOption: Fig.Option = {
   name: "--verbose",

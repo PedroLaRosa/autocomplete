@@ -1,4 +1,4 @@
-// Stellate CLI v3.2.38 (npm `stellate` latest, 2026-11-29). Stellate was called GraphCDN until 2022: the old `graphcdn` npm
+// Stellate CLI v3.2.38 (npm `stellate` latest, 2026-12-04). Stellate was called GraphCDN until 2022: the old `graphcdn` npm
 // package is deprecated at 1.12.0 and the `stellate` package still ships a `graphcdn` bin alias; this spec was src/graphcdn.ts.
 // Source: read statically (not executed) the bundled dist/bin.js of stellate@3.2.37: the arg() parsers and per-command
 // help text of every registered command; the 1.x-only `init --yes` and `push rules` no longer exist and were removed.

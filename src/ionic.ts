@@ -1,4 +1,4 @@
-// Ionic CLI v7.2.1 (npm @ionic/cli latest, git tag @ionic/cli@7.2.1, 2026-11-20). Source: ionic-team/ionic-cli at 7.2.1,
+// Ionic CLI v7.2.1 (npm @ionic/cli latest, git tag @ionic/cli@7.2.1, 2026-12-04). Source: ionic-team/ionic-cli at 7.2.1,
 // packages/@ionic/cli/src/commands and lib (command tree, options, defaults, global options, Angular and React project
 // runners) cross-checked with ionic-docs scripts/data/cli.json. Options that only exist for one project type (React:
 // --public-url, --ci, --https, ...) are included for the commands that pass them on.

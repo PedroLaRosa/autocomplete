@@ -1,4 +1,4 @@
-// gum v2.0.2 (git tag v2.0.2 / proxy.golang.org / Homebrew, 2026-11-20). Source: kong option structs (options.go, command.go) of every subcommand in a shallow clone of charmbracelet/gum at v2.0.2, read statically (binary not run); glamour v2.0.1 and log v2.0.0 module sources for --theme and --min-level values.
+// gum v2.0.2 (git tag v2.0.2 / proxy.golang.org / Homebrew, 2026-12-04). Source: kong option structs (options.go, command.go) of every subcommand in a shallow clone of charmbracelet/gum at v2.0.2, read statically (binary not run); glamour v2.0.1 and log v2.0.0 module sources for --theme and --min-level values.
 // Style sub-flags (--<element>.border, .margin, .bold, ...) are hidden in upstream --help but still accepted, so they are kept visible here.
 const alignValues = ["left", "center", "right", "bottom", "middle", "top"];
 

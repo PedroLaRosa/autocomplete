@@ -1,4 +1,4 @@
-// Gatsby CLI (gatsby-cli) v5.16.0 (npm latest, gatsby 5.16.1, last published 2026-06-30; checked 2026-11-19).
+// Gatsby CLI (gatsby-cli) v5.16.0 (npm latest, gatsby 5.16.1, last published 2026-06-30; checked 2026-12-04).
 // Source: yargs command definitions in the gatsby-cli@5.16.0 npm tarball (lib/create-cli.js, lib/init-starter.js),
 // read statically, binary not run. Not included: login/logout/whoami (only registered when
 // GATSBY_EXPERIMENTAL_CLOUD_CLI is set) and the hidden build flags --log-pages/--write-to-file.

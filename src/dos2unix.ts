@@ -1,4 +1,4 @@
-// dos2unix v7.5.7 (upstream release 2026-08-27 per NEWS.txt, same as Homebrew, 2026-11-19). Source: dos2unix-7.5.7 source tarball (man/man1/dos2unix.pod, PrintUsage and the option parser in common.c); read only, the binary was not built or run.
+// dos2unix v7.5.7 (upstream release 2026-08-27 per NEWS.txt, same as Homebrew, 2026-12-04). Source: dos2unix-7.5.7 source tarball (man/man1/dos2unix.pod, PrintUsage and the option parser in common.c); read only, the binary was not built or run.
 // Windows-only options (-D/--display-enc, -gb/--gb18030) are left out because the source only builds them on Windows.
 const infoFlags: Fig.Suggestion[] = [
   {

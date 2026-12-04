@@ -1,4 +1,4 @@
-// fnm v1.39.0 (GitHub release Schniz/fnm tag v1.39.0, 2026-11-20). Source: static read of src/cli.rs, src/config.rs, src/commands/*.rs, src/arch.rs, src/shell/shell.rs and docs/commands.md (clap definitions) at tag v1.39.0; the binary was not run
+// fnm v1.39.0 (GitHub release Schniz/fnm tag v1.39.0, 2026-12-04). Source: static read of src/cli.rs, src/config.rs, src/commands/*.rs, src/arch.rs, src/shell/shell.rs and docs/commands.md (clap definitions) at tag v1.39.0; the binary was not run
 // Unreleased changes on the main branch (for example the x64-glibc217 --arch value) are deliberately not included. Hidden/deprecated flags (--multi, --using-file) are omitted
 interface NodejsVersion {
   major: number;

@@ -1,4 +1,4 @@
-// Worktrunk v0.83.0 (GitHub release "latest", 2026-11-21). Source: `wt -h` on
+// Worktrunk v0.83.0 (GitHub release "latest", 2026-12-04). Source: `wt -h` on
 // every subcommand of the v0.83.0 release binary, shortcuts from `wt switch --help`
 
 const branchIcon = "fig://icon?type=git";

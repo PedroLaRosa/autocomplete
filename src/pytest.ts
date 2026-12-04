@@ -1,4 +1,4 @@
-// pytest v9.2.0 (PyPI latest release, 2026-11-20). Source: sdist pytest-9.2.0 read statically (not executed):
+// pytest v9.2.0 (PyPI latest release, 2026-12-04). Source: sdist pytest-9.2.0 read statically (not executed):
 // parser.addoption/addini calls in src/_pytest/**, cross-checked with the `pytest --help` output in doc/en/reference/reference.rst.
 const completionSpec: Fig.Spec = {
   name: "pytest",

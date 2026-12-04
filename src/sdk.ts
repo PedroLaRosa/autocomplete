@@ -1,4 +1,4 @@
-// SDKMAN! v5.24.0, native v0.8.0 (GitHub releases sdkman/sdkman-cli and sdkman/sdkman-cli-native, 2026-10-24). Source: clap tree in sdkman-cli-native src/lib.rs, alias table in src/main/bash/sdkman-main.sh and contrib/completion/bash/sdk
+// SDKMAN! v5.24.0, native v0.8.0 (GitHub releases sdkman/sdkman-cli and sdkman/sdkman-cli-native, 2026-12-04). Source: clap tree in sdkman-cli-native src/lib.rs, alias table in src/main/bash/sdkman-main.sh and contrib/completion/bash/sdk
 
 // `sdk` is a shell function, not a binary, so generators read $SDKMAN_DIR directly
 const sdkmanDir = '"${SDKMAN_DIR:-$HOME/.sdkman}"';

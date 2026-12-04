@@ -1,4 +1,4 @@
-// Auggie v1.2.3 (npm "latest" of @augmentcode/auggie, 2026-12-01). Source: `--help` on every
+// Auggie v1.2.3 (npm "latest" of @augmentcode/auggie, 2026-12-04). Source: `--help` on every
 // subcommand (the commander tree under `cloud` walked recursively), plus the bundled parser in
 // auggie-v2.mjs for `daemon`, `plugin`, hidden root flags and aliases (cosmos, models, tokens).
 // Hidden cloud commands (pool, analytics, <resource> access, secret rename) walked with `cloud ... help <cmd>`.

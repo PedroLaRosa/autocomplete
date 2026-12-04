@@ -1,4 +1,4 @@
-// klist (Apple Heimdal Kerberos klist, apple-oss-distributions/Heimdal tag Heimdal-710.100.4 shipped in macOS 26, 2026-11-19). Source: kuser/kcc-commands.in (klist option table), kuser/klist.c and kuser/klist.1; not run on macOS.
+// klist (Apple Heimdal Kerberos klist, apple-oss-distributions/Heimdal tag Heimdal-710.100.4 shipped in macOS 26, 2026-12-04). Source: kuser/kcc-commands.in (klist option table), kuser/klist.c and kuser/klist.1; not run on macOS.
 const completionSpec: Fig.Spec = {
   name: "klist",
   description:

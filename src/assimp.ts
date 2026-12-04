@@ -1,4 +1,4 @@
-// Assimp v6.0.6 (latest git tag of assimp/assimp, 2026-11-19). Source: tools/assimp_cmd/code/*.cpp at tag v6.0.6 (verbs, per-verb help
+// Assimp v6.0.6 (latest git tag of assimp/assimp, 2026-12-04). Source: tools/assimp_cmd/code/*.cpp at tag v6.0.6 (verbs, per-verb help
 // text and ProcessStandardArguments); the binary was not built or run. Short options that take a value (-f<fmt>, -t<n>, -lo<file>)
 // must have the value attached to the flag in the real CLI, so only the long "--opt=value" forms are modelled with arguments.
 const helpOptions: Fig.Option[] = [

@@ -1,4 +1,4 @@
-// Drush v13.8.1 (git tag 13.8.1 of drush-ops/drush and Packagist "drush/drush" latest, 2026-11-19).
+// Drush v13.8.1 (git tag 13.8.1 of drush-ops/drush and Packagist "drush/drush" latest, 2026-12-04).
 // Source: src/Commands/help/ListCommands.php and src/Application.php (global options) read statically, plus Symfony Console 7.3
 // Descriptor/JsonDescriptor.php for the `drush list --format=json` shape that generateSpec parses; drush was not run (needs PHP and a Drupal project).
 interface DrushArgument {

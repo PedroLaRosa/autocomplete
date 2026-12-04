@@ -1,4 +1,4 @@
-// wd v0.10.1 (GitHub release mfaerevaag/wd, 2025-06-23; no newer release as of 2026-11-19). Source: wd.sh, wd.1 and _wd.sh at tag v0.10.1 (read statically, not run).
+// wd v0.10.1 (GitHub release mfaerevaag/wd, 2025-06-23; no newer release as of 2026-12-04). Source: wd.sh, wd.1 and _wd.sh at tag v0.10.1 (read statically, not run).
 const warpPointsGenerator: Fig.Generator = {
   custom: async (_, executeCommand, context) => {
     const { stdout } = await executeCommand({

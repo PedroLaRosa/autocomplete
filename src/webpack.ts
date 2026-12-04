@@ -1,4 +1,4 @@
-// webpack-cli v7.3.1 + webpack v5.113.0 + webpack-dev-server v6.1.0 (npm latest, 2026-11-20). Source (read statically, nothing run): webpack-cli
+// webpack-cli v7.3.1 + webpack v5.113.0 + webpack-dev-server v6.1.0 (npm latest, 2026-12-04). Source (read statically, nothing run): webpack-cli
 // OPTIONS.md (`webpack --help=verbose`), SERVE-OPTIONS-v6.md and packages/webpack-cli/src/webpack-cli.ts for commands, aliases and CLI-only flags
 // (incl. `serve --dev-server-per-compiler`). Core flags and descriptions regenerated from webpack 5.113.0 schemas/WebpackOptions.json (and webpack-dev-server
 // 6.1.0 lib/options.json for `serve`) with a re-implementation of lib/config/cli.js getArguments + webpack-cli makeOption, which reproduces the 5.112.2

@@ -1,4 +1,4 @@
-// arch(1) from macOS (Xcode 27.3 beta 2 man page mirror, 2026-11-19; arch.1 itself unchanged since Feb 2021). Source: man page (keith/xcode-man-pages)
+// arch(1) from macOS (Xcode 27.3 beta 2 man page mirror, 2026-12-04; arch.1 itself unchanged since Feb 2021). Source: man page (keith/xcode-man-pages)
 // and arch.c from apple-oss-distributions/system_cmds tag system_cmds-1042.120.1, read statically (macOS tool, not run on macOS).
 // arch.c also accepts -arm and -arm64_32 but the man page documents only the five names below; -<arch> and -arch can be mixed.
 const archNames: { name: string; description: string }[] = [

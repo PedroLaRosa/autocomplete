@@ -1,4 +1,4 @@
-// CMake v4.5.1 (latest stable tag of Kitware/CMake via git ls-remote, 2026-11-20). Source: Help/manual/cmake.1.rst, Help/manual/include/{OPTIONS_BUILD,OPTIONS_HELP}.rst,
+// CMake v4.5.1 (latest stable tag of Kitware/CMake via git ls-remote, 2026-12-04). Source: Help/manual/cmake.1.rst, Help/manual/include/{OPTIONS_BUILD,OPTIONS_HELP}.rst,
 // Help/manual/cmake-diagnostics.7.rst and the argument parsers Source/cmake.cxx, Source/cmakemain.cxx and Source/cmcmd.cxx
 // read statically from a shallow clone of the v4.5.1 tag (the cmake binary was not run).
 // Internal/undocumented options (--vs-solution-file, --check-build-system, ...), the Windows "/" option forms and the ambiguous -H are intentionally left out.

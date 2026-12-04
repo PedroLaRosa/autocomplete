@@ -1,4 +1,4 @@
-// Conduit v0.22.0 (latest GitHub release of conduitio/conduit, 2026-11-29). Source: static read of the ecdysis
+// Conduit v0.22.0 (latest GitHub release of conduitio/conduit, 2026-12-04). Source: static read of the ecdysis
 // command definitions under cmd/conduit/root, cmd/conduit/internal/scaffoldcmd and the flag tags of
 // pkg/conduit/config.go at tag v0.22.0, cross-checked with https://conduitdata.io/docs/cli (binary not run).
 // Inferred successor of the removed meroxa spec: the Meroxa platform shut down, and Conduit is Meroxa's

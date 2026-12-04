@@ -1,4 +1,4 @@
-// wasm-bindgen CLI v0.2.130 (crates.io wasm-bindgen-cli latest, Homebrew formula 0.2.130, 2026-11-19). Source: clap definitions in src/wasm_bindgen.rs of the wasm-bindgen-cli-0.2.130 crate and wasm-bindgen-cli-support-0.2.130 (read, binary not run).
+// wasm-bindgen CLI v0.2.130 (crates.io wasm-bindgen-cli latest, Homebrew formula 0.2.130, 2026-12-04). Source: clap definitions in src/wasm_bindgen.rs of the wasm-bindgen-cli-0.2.130 crate and wasm-bindgen-cli-support-0.2.130 (read, binary not run).
 // Changes: version flag is -V (clap), --target gained experimental-nodejs-module and module, added --keep-lld-exports, --split-debug-info, --debug-info-url, --split-linked-modules, --js-string-builtins, --ts-typed-array-buffers, --experimental-reset-state-function and --force-enable-abort-handler; --typescript, --weak-refs and --reference-types are hidden deprecated no-ops.
 
 import { filepaths } from "@tabsmith/autocomplete-generators";

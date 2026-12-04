@@ -1,4 +1,4 @@
-// Magnolia CLI v5.3.0 (npm @magnolia/cli latest dist-tag, published 2025-12-04, 2026-11-20). Source: read statically
+// Magnolia CLI v5.3.0 (npm @magnolia/cli latest dist-tag, published 2025-12-04, 2026-12-04). Source: read statically
 // (nothing was executed) from the npm tarballs of @magnolia/cli 5.3.0 (built-in commands
 // add-plugin, init, tab-completion, watch-mode; commander 12 definitions in dist/), the two bundled default plugins
 // @magnolia/cli-jumpstart-plugin 1.2.1 and @magnolia/cli-generate-plugin 1.0.3 (bin/update-plugins.js keeps them on

@@ -1,4 +1,4 @@
-// Exercism CLI v3.5.9 (latest upstream tag exercism/cli, 2026-11-19).
+// Exercism CLI v3.5.9 (latest upstream tag exercism/cli, 2026-12-04).
 // Source: cloned exercism/cli at v3.5.9 and read cmd/*.go (cobra v1.10.0 command and flag definitions, incl. the
 // default `completion` command from cobra's completions.go) plus shell/ completions. The built binary was not run.
 const completionSpec: Fig.Spec = {

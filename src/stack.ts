@@ -1,4 +1,4 @@
-// Stack v3.11.1 (newest stable on GitHub tags, Hackage and Homebrew, 2026-11-20). Source: src/Stack/CLI.hs
+// Stack v3.11.1 (newest stable on GitHub tags, Hackage and Homebrew, 2026-12-04). Source: src/Stack/CLI.hs
 // and src/Stack/Options/*.hs at tag v3.11.1, plus docs/commands/*.md; re-verified
 // every command, flag, alias and enum against that source on 2026-11-20
 

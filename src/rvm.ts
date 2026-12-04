@@ -1,4 +1,4 @@
-// RVM v1.29.12 (latest stable tag rvm/rvm 1.29.12, 2021-01; upstream has had no release since, 2026-11-19). Source: read statically from a shallow clone of tag 1.29.12 (help/index.txt, help/*.md, man/man1/rvm.1, scripts/cli flag parser, config/known); not run.
+// RVM v1.29.12 (latest stable tag rvm/rvm 1.29.12, 2021-01; upstream has had no release since, 2026-12-04). Source: read statically from a shallow clone of tag 1.29.12 (help/index.txt, help/*.md, man/man1/rvm.1, scripts/cli flag parser, config/known); not run.
 // Replaced the old per-command "interpreter" subcommands with real command arguments, added the commands listed in `rvm help`, dropped the unsupported --all flag.
 
 const installedRubies: Fig.Generator = {

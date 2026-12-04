@@ -1,4 +1,4 @@
-// Tailwind CSS CLI v4.3.5 (npm @tailwindcss/cli latest, tag v4.3.5 of tailwindlabs/tailwindcss, 2026-11-19).
+// Tailwind CSS CLI v4.3.5 (npm @tailwindcss/cli latest, tag v4.3.5 of tailwindlabs/tailwindcss, 2026-12-04).
 // Source: packages/@tailwindcss-cli/src/{index.ts,commands/build,commands/canonicalize,commands/help} read statically; the CLI was not executed.
 // Since v4 the `tailwindcss` binary ships in @tailwindcss/cli; the v3 commands/flags (init, --config, --postcss, --purge, --content, --no-autoprefixer) no longer exist.
 

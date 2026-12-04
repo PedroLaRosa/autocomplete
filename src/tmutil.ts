@@ -1,4 +1,4 @@
-// tmutil (Xcode 27.2 (27B52) bundled man page, 2026-11-19). Source: tmutil(8) HTML export from keith/xcode-man-pages
+// tmutil (Xcode 27.2 (27B52) bundled man page, 2026-12-04). Source: tmutil(8) HTML export from keith/xcode-man-pages
 // at the Xcode 27.2 commit (page last changed in Xcode 15.0 beta 5, when setquota was added), read statically; not run on macOS.
 // Not in the man page but kept from the previous spec: the "version" verb and the compare flags -h/-l (now hidden).
 const rootPrivileges = "requires root and Full Disk Access";

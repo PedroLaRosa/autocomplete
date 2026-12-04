@@ -1,4 +1,4 @@
-// networksetup (macOS man page NETWORKSETUP(8) dated July 29, 2020, unchanged in the newest Xcode man pages; 2026-11-19).
+// networksetup (macOS man page NETWORKSETUP(8) dated July 29, 2020, unchanged in the newest Xcode man pages; 2026-12-04).
 // Source: static read of the man page from the keith/xcode-man-pages mirror (Xcode 27.3 beta 2 (27C5035i), commit 6ddd0b2, 2026-11-16);
 // the tool is macOS-only and was NOT run on macOS. All 92 flags of the man page are covered.
 // Not added: -setftpproxy/-setgopherproxy/-setstreamingproxy and -setautoproxystate are reported by third-party sources

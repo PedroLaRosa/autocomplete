@@ -1,4 +1,4 @@
-// gdu v5.39.0 (latest GitHub release of dundee/gdu, 2026-11-06). Source: cobra flags in cmd/gdu/main.go
+// gdu v5.39.0 (latest GitHub release of dundee/gdu, 2026-12-04). Source: cobra flags in cmd/gdu/main.go
 // and the README usage at the v5.39.0 tag; binary not run (Homebrew installs it as `gdu-go`, since
 // coreutils' GNU du also ships as `gdu`). No subcommands.
 

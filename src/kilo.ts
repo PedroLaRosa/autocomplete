@@ -1,4 +1,4 @@
-// Kilo CLI v7.8.40 (npm "latest" of @kilocode/cli, 2026-12-01). Source: `kilo help <command>` and `--help` on every
+// Kilo CLI v7.8.40 (npm "latest" of @kilocode/cli, 2026-12-04). Source: `kilo help <command>` and `--help` on every
 // command of the darwin-arm64 binary, plus the yargs definitions in packages/opencode/src/cli/cmd/** and
 // packages/opencode/src/kilocode/cli/** at the v7.8.40 tag for hidden commands and flags.
 // Not listed: `__pty-smoke` (only with KILO_PTY_SMOKE=1), `dev-setup`/`dev-alias` (dev builds only), and the

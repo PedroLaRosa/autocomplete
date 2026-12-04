@@ -1,4 +1,4 @@
-// elm-json v0.2.13 (npm "latest" and GitHub tag v0.2.13, 2026-11-19). Source: src/lib/cli/mod.rs and
+// elm-json v0.2.13 (npm "latest" and GitHub tag v0.2.13, 2026-12-04). Source: src/lib/cli/mod.rs and
 // src/lib/cli/completions.rs at tag v0.2.13 of https://github.com/zwilias/elm-json (clap 2 definitions read
 // statically, not run). Hidden commands `solve` and `completions` are marked hidden.
 import { filepaths } from "@tabsmith/autocomplete-generators";

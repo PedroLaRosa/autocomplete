@@ -1,4 +1,4 @@
-// Sapphire CLI v1.9.3 (@sapphire/cli on npm, 2026-11-19). Source: installed the npm package and walked `sapphire --help` / `help <command>` for every command, plus dist/cli.js and templates/components for the `generate` component names.
+// Sapphire CLI v1.9.3 (@sapphire/cli on npm, 2026-12-04). Source: installed the npm package and walked `sapphire --help` / `help <command>` for every command, plus dist/cli.js and templates/components for the `generate` component names.
 
 const pieceNames = [
   "argument",

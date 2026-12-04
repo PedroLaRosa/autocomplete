@@ -1,4 +1,4 @@
-// aliases v0.8.1 (latest tag of sebglazebrook/aliases; master 1da5f11 of 2026-09-17 is still 0.8.1, 2026-11-19). Source: config/cli.yml (clap yaml)
+// aliases v0.8.1 (latest tag of sebglazebrook/aliases; master 1da5f11 of 2026-09-17 is still 0.8.1, 2026-12-04). Source: config/cli.yml (clap yaml)
 // and src/main.rs at master, read statically (Rust, not built or run). Upstream last tagged a release in 2017.
 const helpAndVersionOptions: Fig.Option[] = [
   {

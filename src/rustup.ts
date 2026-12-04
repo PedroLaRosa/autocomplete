@@ -1,4 +1,4 @@
-// rustup v1.29.3 (GitHub tag rust-lang/rustup, 2026-11-19). Source: clap definitions in
+// rustup v1.29.3 (GitHub tag rust-lang/rustup, 2026-12-04). Source: clap definitions in
 // src/cli/rustup_mode.rs, src/cli/docs.rs and src/cli/help.rs at that tag
 
 type ToolchainLocalGeneratorOptions = {

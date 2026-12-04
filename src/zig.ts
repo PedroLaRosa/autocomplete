@@ -1,4 +1,4 @@
-// Zig v0.17.1 (latest release: PyPI `ziglang` 0.17.1 wheel, which repackages the official ziglang.org binaries; Homebrew formula also at 0.17.1; 2026-11-19).
+// Zig v0.17.1 (latest release: PyPI `ziglang` 0.17.1 wheel, which repackages the official ziglang.org binaries; Homebrew formula also at 0.17.1; 2026-12-04).
 // Source (static reading only, nothing was executed): the usage text embedded in the 0.17.1 `zig` binary (`strings`) for the compiler
 // commands, `ast-check` and `fmt`; lib/compiler/{Maker.zig,Maker/ScannedConfig.zig} from the wheel for `build`, `fetch`, `init`,
 // `libc`, `cache-cat`; lib/compiler/{objcopy,objdump,reduce,std-docs}.zig and resinator/cli.zig for the tools of the same name and `rc`;

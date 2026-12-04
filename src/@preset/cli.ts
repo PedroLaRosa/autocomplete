@@ -1,4 +1,4 @@
-// Preset v0.12.3 (npm "latest", 2026-02-17). Source: packages/cli/src/cli.ts at preset/preset@v0.12.3
+// Preset v0.12.3 (npm "latest", 2026-12-04). Source: packages/cli/src/cli.ts at preset/preset@v0.12.3
 const applyOptions: Fig.Option[] = [
   {
     name: ["--path", "-p"],

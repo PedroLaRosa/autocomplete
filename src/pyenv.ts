@@ -1,4 +1,4 @@
-// pyenv v2.8.15 (git tag v2.8.15 of pyenv/pyenv, matches Homebrew formula, 2026-11-19). Source: libexec/ and plugins/*/bin|libexec scripts (Summary/Usage blocks and --complete outputs), COMMANDS.md.
+// pyenv v2.8.15 (git tag v2.8.15 of pyenv/pyenv, matches Homebrew formula, 2026-12-04). Source: libexec/ and plugins/*/bin|libexec scripts (Summary/Usage blocks and --complete outputs), COMMANDS.md.
 // Read from a shallow clone, the pyenv scripts were not executed. python-build and pyenv-virtualenv/pyenv-doctor/pyenv-update plugins are not covered.
 const installedVersions: Fig.Generator = {
   script: ["pyenv", "versions"],

@@ -1,4 +1,4 @@
-// Mamba v2.10.0 (GitHub release mamba-org/mamba, 2026-10-23). Source: the CLI11
+// Mamba v2.10.0 (GitHub release mamba-org/mamba, 2026-12-04). Source: the CLI11
 // parser in micromamba/src/*.cpp at tag 2.10.0 (mamba is built from the same
 // sources minus `self-update`), option descriptions from
 // libmamba/src/api/configuration.cpp

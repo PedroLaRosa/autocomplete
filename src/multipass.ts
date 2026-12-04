@@ -1,4 +1,4 @@
-// Multipass v1.17.2 (latest stable tag of canonical/multipass, matches the Homebrew cask, 2026-11-20).
+// Multipass v1.17.2 (latest stable tag of canonical/multipass, matches the Homebrew cask, 2026-12-04).
 // Source: src/client/cli/client.cpp, src/client/cli/cmd/*.cpp (all 33 commands), argparser.cpp,
 // constants.h and docs/reference/{command-line-interface,settings} at tag v1.17.2 (static read, not run)
 const sharedOpts: Record<string, Fig.Option> = {

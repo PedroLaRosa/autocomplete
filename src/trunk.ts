@@ -1,4 +1,4 @@
-// Trunk CLI v1.25.0 (version pinned in trunk-io/plugins .trunk/trunk.yaml at 581fae83, 2026-11-19). Source: trunk-io/docs command reference, upgrades, tools, git-hooks, plugins and caching pages (HEAD 73e52a39, 2026-05-20).
+// Trunk CLI v1.25.0 (version pinned in trunk-io/plugins .trunk/trunk.yaml at 581fae83, 2026-12-04). Source: trunk-io/docs command reference, upgrades, tools, git-hooks, plugins and caching pages (HEAD 73e52a39, 2026-05-20).
 // The closed-source binary (trunk.io) could not be downloaded or run here. Options of commands that the docs do not list (init flags, check download/enable arguments,
 // cache clean --dry-run) are kept from the previous spec, and the argument shape of --color and --cache is inferred from the --monitor=<bool> usage in the docs.
 const boolValue: Fig.Arg = {

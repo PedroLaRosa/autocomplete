@@ -1,4 +1,4 @@
-// xc v0.9.0 (Go proxy and Homebrew formula latest, checked 2026-11-20). Source:
+// xc v0.9.0 (Go proxy and Homebrew formula latest, checked 2026-12-04). Source:
 // cmd/xc/main.go (flags(), runMain()) and cmd/xc/usage.txt at tag v0.9.0, every
 // flag compared. Go's flag package stops parsing at the first task name, so
 // -f/-d/-H are really only honoured before it; the per-task copies below

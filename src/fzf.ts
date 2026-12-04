@@ -1,4 +1,4 @@
-// fzf v0.75.0 (GitHub tag junegunn/fzf v0.75.0, same as the Homebrew formula, 2026-11-19).
+// fzf v0.75.0 (GitHub tag junegunn/fzf v0.75.0, same as the Homebrew formula, 2026-12-04).
 // Source: static read of man/man1/fzf.1, the usage text and option parser in src/options.go, and shell/completion.bash at that tag. The binary was not run.
 // Undocumented and internal flags (--proxy-script, --force-tty-in, --profile-*, legacy aliases such as --inline-info) are left out.
 

@@ -1,4 +1,4 @@
-// lsd v1.2.0 (latest release of lsd-rs/lsd, 2026-11-19). Source: clap definitions in src/app.rs and doc/lsd.md at tag v1.2.0 (binary not run).
+// lsd v1.2.0 (latest release of lsd-rs/lsd, 2026-12-04). Source: clap definitions in src/app.rs and doc/lsd.md at tag v1.2.0 (binary not run).
 const alwaysAutoNever = ["always", "auto", "never"];
 
 const completionSpec: Fig.Spec = {

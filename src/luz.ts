@@ -1,4 +1,4 @@
-// Luz v1.0.0 (pyproject.toml on main of LuzProject/luz at b5d1126, 2026-11-05; the project has no tags or releases, checked 2026-11-19). Source: luz/__main__.py (argparse definitions) and docs/commands.rst, read statically; the CLI was not run.
+// Luz v1.0.0 (pyproject.toml on main of LuzProject/luz at b5d1126, 2026-11-05; the project has no tags or releases, checked 2026-12-04). Source: luz/__main__.py (argparse definitions) and docs/commands.rst, read statically; the CLI was not run.
 
 const helpOption = (command: string): Fig.Option => ({
   name: ["--help", "-h"],

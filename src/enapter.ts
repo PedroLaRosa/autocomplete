@@ -1,4 +1,4 @@
-// Enapter CLI v0.2.0 (the `enapter` binary: last release of the v1 line, tag v0.2.0, still what Homebrew's `enapter` formula installs, 2026-11-19).
+// Enapter CLI v0.2.0 (the `enapter` binary: last release of the v1 line, tag v0.2.0, still what Homebrew's `enapter` formula installs, 2026-12-04).
 // Source: urfave/cli command definitions in internal/app/enaptercli/cmd_*.go at tag v0.2.0 of Enapter/enapter-cli, not a live run.
 // The newest upstream release, v3.1.0 (tag commit 2026-05-15), is a rewrite (site/device/blueprint/rule-engine/connection commands) that ships as the
 // separate `enapter3` binary (Homebrew `enapter@3`), so it is NOT described here and needs its own src/enapter3.ts.
