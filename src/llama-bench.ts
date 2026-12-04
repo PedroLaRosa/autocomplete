@@ -1,7 +1,7 @@
-// llama.cpp v1.1.0 (latest GitHub release of ggml-org/llama.cpp, 2026-12-01; binaries from its build
-// b12774, the same commit as Homebrew llama.cpp 1.1.0).
-// Source: `llama-bench --help` from the official llama-b12774-bin-macos-arm64 release archive, checked
-// against the argument parser in tools/llama-bench/llama-bench.cpp at that tag.
+// llama.cpp v1.1.1 (latest GitHub release of ggml-org/llama.cpp, tag v1.1.1 = build b12977, 2026-12-04;
+// Homebrew llama.cpp is still 1.1.0).
+// Source: `llama-bench --help` from the official v1.1.0 release archive (llama-b12774-bin-macos-arm64),
+// checked against the argument parser in tools/llama-bench/llama-bench.cpp at v1.1.1.
 import { cacheTypes, gguf } from "./llama-cli";
 
 const formats = ["csv", "json", "jsonl", "md", "sql"];

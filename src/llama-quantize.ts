@@ -1,7 +1,7 @@
-// llama.cpp v1.1.0 (latest GitHub release of ggml-org/llama.cpp, 2026-12-01; binaries from its build
-// b12774, the same commit as Homebrew llama.cpp 1.1.0).
-// Source: `llama-quantize --help` from the official llama-b12774-bin-macos-arm64 release archive, checked
-// against tools/quantize/quantize.cpp at that tag; ggml type names from ggml/src/ggml.c.
+// llama.cpp v1.1.1 (latest GitHub release of ggml-org/llama.cpp, tag v1.1.1 = build b12977, 2026-12-04;
+// Homebrew llama.cpp is still 1.1.0).
+// Source: `llama-quantize --help` from the official v1.1.0 release archive (llama-b12774-bin-macos-arm64),
+// checked against tools/quantize/quantize.cpp at v1.1.1; ggml type names from ggml/src/ggml.c at v1.1.1.
 import { gguf } from "./llama-cli";
 
 // "allowed quantization types" from --help; the numeric ids are accepted too
