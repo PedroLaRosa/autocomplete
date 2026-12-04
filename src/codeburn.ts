@@ -1,10 +1,12 @@
-// CodeBurn v0.9.27 (npm "latest", 2026-11-07). Source: `--help` on every
-// subcommand, provider ids from `codeburn doctor --json`, plan ids from
-// https://github.com/getagentseal/codeburn/blob/main/docs/plans-and-quota.md
+// CodeBurn v0.9.28 (npm "latest", 2026-12-04). Source: the commander tree of
+// the npm package (every command, argument and option), provider ids from
+// `codeburn doctor --json`, plan ids (PLAN_IDS) and task categories
+// (CATEGORY_LABELS) from dist/main.js. Hidden internals are left out
+// (agy-statusline-hook, identity plan, --claude-config-source).
 
 const periods = ["today", "week", "30days", "month", "all", "lifetime"];
 
-// ponytail: static list (43 providers in v0.9.27); `codeburn doctor --json`
+// ponytail: static list (43 providers in v0.9.28); `codeburn doctor --json`
 // probes the disk and is too slow for a generator.
 const providers: Fig.Suggestion[] = [
   { name: "all", description: "Every provider" },
@@ -53,6 +55,22 @@ const providers: Fig.Suggestion[] = [
     ["zed", "Zed"],
     ["zerostack", "Zerostack"],
   ].map(([name, description]) => ({ name, description })),
+];
+
+const categories = [
+  "coding",
+  "debugging",
+  "feature",
+  "refactoring",
+  "testing",
+  "exploration",
+  "planning",
+  "delegation",
+  "git",
+  "build/deploy",
+  "conversation",
+  "brainstorming",
+  "general",
 ];
 
 const period = (dflt: string, description = "Period"): Fig.Option => ({
@@ -121,6 +139,12 @@ const billingFilters: Fig.Option[] = [
   },
 ];
 
+const identity = (description: string): Fig.Option => ({
+  name: "--identity",
+  description: `${description} (see \`codeburn identity list\`)`,
+  args: { name: "label|hash" },
+});
+
 const refresh: Fig.Option = {
   name: "--refresh",
   description: "Auto-refresh interval in seconds (minimum 60; 0 to disable)",
@@ -183,6 +207,7 @@ const completionSpec: Fig.Spec = {
         provider,
         format(["tui", "json"]),
         ...projectFilters,
+        identity("JSON only: Claude usage of one identity"),
         refresh,
       ],
     },
@@ -248,7 +273,22 @@ const completionSpec: Fig.Spec = {
     {
       name: "identity",
       description: "Show this device identity for sharing",
+      args: {
+        name: "action",
+        isOptional: true,
+        suggestions: [
+          {
+            name: "list",
+            description: "Show the Claude accounts codeburn has observed",
+          },
+        ],
+      },
       options: [format(["text", "json"])],
+    },
+    {
+      name: "identity-label",
+      description: "Name a Claude identity from `codeburn identity list`",
+      args: [{ name: "hash" }, { name: "name" }],
     },
     {
       name: "overview",
@@ -296,6 +336,13 @@ const completionSpec: Fig.Spec = {
           args: { name: "number" },
         },
         { name: "--no-open", description: "Do not open the browser" },
+        {
+          name: "--allowed-host",
+          description:
+            "Also accept requests for this hostname, e.g. a reverse proxy's",
+          isRepeatable: true,
+          args: { name: "name" },
+        },
       ],
     },
     {
@@ -455,6 +502,40 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "price-discount",
+      description: "Contracted discount off list price on calculated costs",
+      args: [
+        {
+          name: "action",
+          isOptional: true,
+          suggestions: [
+            {
+              name: "set",
+              description: "Set a discount: set <scope> <percent>",
+            },
+            {
+              name: "remove",
+              description: "Remove a discount: remove <scope>",
+            },
+            { name: "list", description: "List configured discounts" },
+          ],
+        },
+        {
+          name: "scope",
+          isOptional: true,
+          description:
+            "Provider, model, or model:kind (input, output, cacheWrite, cacheRead)",
+          suggestions: providers.filter(({ name }) => name !== "all"),
+        },
+        {
+          name: "percent",
+          isOptional: true,
+          description: "Percent off list price, 0-100",
+        },
+      ],
+      options: [format(["text", "json"])],
+    },
+    {
       name: "model-savings",
       description: "Track a local model as savings against a paid baseline",
       args: [
@@ -528,11 +609,18 @@ const completionSpec: Fig.Spec = {
           name: "id",
           isOptional: true,
           suggestions: [
-            "claude-max",
             "claude-pro",
+            "claude-max",
+            "claude-max-5x",
             "cursor-pro",
+            "supergrok",
+            "supergrok-heavy",
             "copilot-pro",
+            "copilot-pro-plus",
+            "copilot-max",
             "google-ai-pro",
+            "google-ai-ultra-5x",
+            "google-ai-ultra-20x",
             "custom",
             "none",
           ],
@@ -661,7 +749,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--category",
           description: "With cohort-json: one activity category",
-          args: { name: "category" },
+          args: { name: "category", suggestions: categories },
         },
         {
           name: "--project-id",
@@ -719,10 +807,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--task",
           description: "Filter to one task type",
-          args: {
-            name: "category",
-            suggestions: ["feature", "debugging", "refactoring"],
-          },
+          args: { name: "category", suggestions: categories },
         },
         {
           name: "--by-task",
@@ -771,6 +856,11 @@ const completionSpec: Fig.Spec = {
           description: "JSON only: attach per-session contribution segments",
         },
         {
+          name: "--part",
+          description: "With --contributions: only slice i of n (0-based)",
+          args: { name: "i/n" },
+        },
+        {
           name: "--id",
           description: "With --why: the Claude Code session to explain",
           args: { name: "id" },
@@ -785,6 +875,7 @@ const completionSpec: Fig.Spec = {
           description: "Print the table instead of the browser",
         },
         ...projectFilters,
+        identity("Show only Claude sessions of one identity"),
       ],
     },
     {
@@ -905,7 +996,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "allow",
           description:
-            "Lift the hard budget cap for the current (or given) session",
+            "Lift the hard budget cap and loop/retry stops for the current (or given) session",
           args: { name: "sessionId", isOptional: true },
         },
         {
