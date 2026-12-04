@@ -1,5 +1,7 @@
-// Fabric v1.4.587 (latest GitHub release of danielmiessler/Fabric, 2026-12-01). Source: `fabric --help` of the
-// v1.4.587 darwin-arm64 release binary, cross-checked with internal/cli/flags.go and completions/_fabric at that tag.
+// Fabric v1.4.590 (latest GitHub release of danielmiessler/Fabric, also the Go proxy @latest, 2026-12-04). Source:
+// internal/cli/flags.go, completions/ and internal/plugins/ai/gemini/voices.go from the v1.4.590 module zip, all
+// unchanged since v1.4.587, whose darwin-arm64 release binary `fabric --help` the flags were first walked from
+// (1.4.588-1.4.590 only added OpenAI-compatible vendors, which the --listvendors generator picks up).
 // Fabric has no subcommands, only flags. Homebrew installs it as `fabric-ai` (see src/fabric-ai.ts).
 // Not listed: per-machine pattern aliases (a symlink named after a pattern runs that pattern).
 // No generator for -m/--model: `--listmodels` queries every configured vendor's API, too slow for completion.
@@ -54,7 +56,7 @@ const imageOption = (
   args: Fig.Arg
 ): Fig.Option => ({ name, description, args, dependsOn: ["--image-file"] });
 
-// ponytail: baked from internal/plugins/ai/gemini/voices.go at v1.4.587 (static in source); re-bake on sync
+// ponytail: baked from internal/plugins/ai/gemini/voices.go at v1.4.590 (static in source); re-bake on sync
 const geminiVoices: Fig.Suggestion[] = [
   ["Kore", "Firm and confident (default)"],
   ["Orus", "Firm and decisive"],
