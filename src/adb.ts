@@ -1,7 +1,10 @@
-// adb 1.0.41, Android SDK Platform-Tools 37.0.1 (Homebrew android-platform-tools cask, 2026-11-20).
-// Source: AOSP packages/modules/adb client/commandline.cpp, client/adb_install.cpp, docs/user/adb.1.md read statically
-// at the 26Q2-release commit 9084198 (pinned by nmeum/android-tools 37.0.0p1) and at GrapheneOS mirror tag 2026111800
-// (client sources identical). Not run: the platform-tools 37.0.1 binary was not available, so any change made only in 37.0.1 is unchecked.
+// Android SDK Platform-Tools v37.0.3, adb 1.0.41 (Homebrew android-platform-tools cask and the official
+// platform-tools release notes, 2026-12-04). Source: AOSP packages/modules/adb client/commandline.cpp,
+// client/adb_install.cpp, docs/user/adb.1.md read statically at the 26Q2-release commit 9084198 (pinned by
+// nmeum/android-tools 37.0.0p1) and at GrapheneOS mirror tag 2026113000 (same client sources), plus the 37.0.3
+// release notes for what changed after that commit (`pair --qr`, `install --deprecated-fastdeploy`, `sync` of
+// the *_dlkm partitions). Not run: the 37.0.3 binary and its source were not reachable, so changes the release
+// notes don't mention are unchecked.
 const installOptions: Fig.Option[] = [
   {
     name: "-l",
@@ -64,8 +67,15 @@ const installOptions: Fig.Option[] = [
     name: "--wait",
   },
   {
-    description: "Use fast deploy",
+    description:
+      "Use fast deploy (deprecated in favor of `android install`; use --deprecated-fastdeploy while it lasts)",
     name: "--fastdeploy",
+    deprecated: true,
+  },
+  {
+    description:
+      "Use fast deploy (temporary; fast deploy will be removed in a later release)",
+    name: "--deprecated-fastdeploy",
   },
   {
     description: "Prevent use of fast deploy",
@@ -479,9 +489,18 @@ const completionSpec: Fig.Spec = {
     {
       name: "pair",
       description: "Pair with a device for secure TCP/IP communication",
+      options: [
+        {
+          name: "--qr",
+          description:
+            "Pair by scanning a QR code shown in the terminal instead of entering a pairing code",
+        },
+      ],
       args: [
         {
           name: "HOST[:PORT]",
+          description: "Device address (omit with --qr)",
+          isOptional: true,
         },
         {
           name: "[PAIRING CODE]",
@@ -658,6 +677,9 @@ const completionSpec: Fig.Spec = {
             name: "odm",
           },
           {
+            name: "odm_dlkm",
+          },
+          {
             name: "oem",
           },
           {
@@ -667,10 +689,16 @@ const completionSpec: Fig.Spec = {
             name: "system",
           },
           {
+            name: "system_dlkm",
+          },
+          {
             name: "system_ext",
           },
           {
             name: "vendor",
+          },
+          {
+            name: "vendor_dlkm",
           },
         ],
       },
