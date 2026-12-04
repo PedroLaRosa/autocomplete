@@ -1,4 +1,4 @@
-// Nx v24.0.6 (npm `nx` "latest" dist-tag, 2026-11-19). Source: static read of the nx@24.0.6 npm tarball (dist/src/command-line/*/command-object.js, yargs-utils/shared-options.js, migrate/command-object.js, completion/*); the CLI was not executed.
+// Nx v24.1.1 (npm `nx` "latest" dist-tag, 2026-12-04). Source: static read of the nx@24.1.1 npm tarball (dist/src/command-line/*/command-object.js, conformance/command-object.js, yargs-utils/shared-options.js, migrate/command-object.js, completion/*) diffed against nx@24.0.6, plus the @nx/conformance@24.1.1 command object for the conformance flags; the CLI was not executed.
 // Dynamic generators still read project.json / workspace.json; plugin and generator names come from `nx list --json`.
 // Not covered: hidden commands (new, register, _migrate, affected:build|test|lint|e2e), the flags of the nx-cloud passthrough commands and the flags forwarded by `nx mcp` to nx-mcp.
 // Docs - https://nx.dev/reference/core-api/nx/documents
@@ -924,6 +924,18 @@ const releaseDockerOptions: Fig.Option[] = [
   },
 ];
 
+const releaseGitPushOption: Fig.Option = {
+  name: "--git-push",
+  description:
+    "Whether or not to automatically push the changes made by this command to the remote git repository",
+};
+
+const releaseTagOption: Fig.Option = {
+  name: "--tag",
+  description: "The distribution tag to apply to the published package",
+  args: { name: "tag" },
+};
+
 const releaseGitOptions: Fig.Option[] = [
   {
     name: "--git-commit",
@@ -964,11 +976,7 @@ const releaseGitOptions: Fig.Option[] = [
     description:
       "Whether or not to stage the changes made by this command. Always treated as true if git-commit is true",
   },
-  {
-    name: "--git-push",
-    description:
-      "Whether or not to automatically push the changes made by this command to the remote git repository",
-  },
+  releaseGitPushOption,
   {
     name: "--git-push-args",
     description:
@@ -1070,6 +1078,22 @@ const nxCloudAliasSubcommand = (
   name,
   description,
   options: [optionsDict.verbose],
+});
+
+// registered by nx itself, the options come from the @nx/conformance plugin
+const conformanceSubcommand = (
+  name: string,
+  description: string
+): Fig.Subcommand => ({
+  name,
+  description,
+  options: [
+    {
+      name: "--printConfig",
+      description: "Prints the resolved conformance rules",
+    },
+    optionsDict.verbose,
+  ],
 });
 
 const completionSpec: Fig.Spec = {
@@ -1189,6 +1213,14 @@ const completionSpec: Fig.Spec = {
         optionsDict.verbose,
       ],
     },
+    conformanceSubcommand(
+      "conformance",
+      "Run configured conformance rules and their fix generators. Requires the @nx/conformance plugin"
+    ),
+    conformanceSubcommand(
+      "conformance:check",
+      "Run configured conformance rules without running fix generators, useful for CI. Requires the @nx/conformance plugin"
+    ),
     {
       name: ["connect", "connect-to-nx-cloud"],
       description: "Connect workspace to Nx Cloud",
@@ -1525,6 +1557,7 @@ const completionSpec: Fig.Spec = {
               { name: "claude-code" },
               { name: "codex" },
               { name: "opencode" },
+              { name: "copilot" },
               { name: "true" },
               { name: "false" },
             ],
@@ -1622,6 +1655,8 @@ const completionSpec: Fig.Spec = {
             "Skip publishing by automatically answering no to the confirmation prompt for publishing",
           exclusiveOn: ["--yes", "-y"],
         },
+        releaseGitPushOption,
+        releaseTagOption,
         releaseOtpOption,
         releaseFirstReleaseOption,
         ...releaseDockerOptions,
@@ -1708,12 +1743,7 @@ const completionSpec: Fig.Spec = {
               description: "The registry to publish to",
               args: { name: "registry" },
             },
-            {
-              name: "--tag",
-              description:
-                "The distribution tag to apply to the published package",
-              args: { name: "tag" },
-            },
+            releaseTagOption,
             {
               name: "--access",
               description:
