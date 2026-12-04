@@ -1,6 +1,5 @@
-// fly v0.5.13 (alias of flyctl; GitHub tag superfly/flyctl v0.5.13, cross-checked with the Homebrew formula flyctl 0.5.13, the current stable release; 2026-11-19).
-// Source: re-exports the flyctl completion spec in ./flyctl.ts (itself synced to v0.5.13 from the cobra command tree in the Go source) under the name "fly".
-// Newer upstream tags (v2026.x-prNNNN) are PR builds, not releases. Nothing in this file besides the header changed.
+// fly v0.5.27 (alias of flyctl; GitHub release superfly/flyctl v0.5.27, marked Latest, the Homebrew formula is still at 0.5.26; 2026-12-04). Source: re-exports the flyctl completion spec in ./flyctl.ts (itself regenerated for v0.5.27 from a dump of the cobra command tree) under the name "fly".
+// Nothing in this file besides the header changed.
 
 // Completion spec for fly, alias to the flyctl CLI.
 // See completion spec in the ./flyctl.ts file
