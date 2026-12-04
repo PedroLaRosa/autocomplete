@@ -1,7 +1,7 @@
-// Poetry v2.5.1 (PyPI poetry 2.5.1 / git tag 2.5.1, 2026-11-20). Source: command definitions read statically from
-// src/poetry/console/{application,commands/**}.py and docs/cli.md at tag 2.5.1, global options and built-in
-// help/list/completions from cleo 2.1.0 sdist; plugin commands (export, shell) read from the poetry-plugin-export 1.10.1
-// and poetry-plugin-shell 1.0.1 sdists. Nothing was executed (no run of the CLI).
+// Poetry v2.5.2 (PyPI poetry 2.5.2 / git tag 2.5.2, 2026-12-04). Source: cleo command definitions (options, shortcuts,
+// arguments, config keys) dumped from poetry 2.5.2 installed in a venv with cleo 2.1.0 and the poetry-plugin-export
+// 1.10.2 and poetry-plugin-shell 1.0.1 plugins loaded, cross-checked against the 2.5.1..2.5.2 src/ and docs/cli.md diff.
+// Namespaces (cache, debug, env, python, self, source) are cleo groups, not commands of their own.
 const help: Fig.Option = {
   name: ["-h", "--help"],
   description: "Display help information",
@@ -216,7 +216,7 @@ const showFormat: Fig.Option = {
 };
 
 const showTree: Fig.Option = {
-  name: "--tree",
+  name: ["-t", "--tree"],
   description: "List the dependencies as a tree",
 };
 
@@ -1031,10 +1031,7 @@ const completionSpec: Fig.Spec = {
       description: "Shows information about packages",
       options: [
         ...groupOptions,
-        {
-          name: ["-t", "--tree"],
-          description: "List the dependencies as a tree",
-        },
+        showTree,
         {
           name: "--why",
           description:
