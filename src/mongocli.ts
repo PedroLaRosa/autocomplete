@@ -1,5 +1,6 @@
-// MongoDB CLI v2.0.11 (GitHub release, 2026-11-12). Source: `--help` on every
-// subcommand of the release binary, walked with a Cobra help parser.
+// MongoDB CLI v2.0.12 (GitHub release, 2026-12-04). Source: `--help` on every
+// subcommand of a v2.0.12 binary built from the release source (Go module
+// proxy), walked with a Cobra help parser, plus the v2.0.11..v2.0.12 source diff.
 
 const outputFlag: Fig.Option = {
   name: ["--output", "-o"],
@@ -477,12 +478,66 @@ const s3BucketNameFlag: Fig.Option = {
     "Name of the Amazon S3 bucket that holds the standby cluster DR state file",
   args: { name: "s3BucketName" },
 };
+const stateFileKeyFlag: Fig.Option = {
+  name: "--stateFileKey",
+  description:
+    "Object key of the standby cluster DR state file in the bucket or container, for example <clusterPrefix>/dr_status_<componentId>.json",
+  args: { name: "stateFileKey" },
+};
 const s3KeyFlag: Fig.Option = {
   name: "--s3Key",
-  description:
-    "Object key of the standby cluster DR state file, for example <clusterPrefix>/dr_status_<componentId>.json",
+  description: "Object key of the standby cluster DR state file",
   args: { name: "s3Key" },
+  deprecated: { description: "Use --stateFileKey instead" },
 };
+const providerFlag: Fig.Option = {
+  name: "--provider",
+  description:
+    "Cloud provider hosting the standby cluster DR state file (default: aws)",
+  args: { name: "provider", suggestions: ["aws", "azure"] },
+};
+const azureAccessKeyFlag: Fig.Option = {
+  name: "--azureAccessKey",
+  description:
+    "Azure storage account access key that can access the container specified in azureContainerName",
+  args: { name: "azureAccessKey" },
+};
+const azureAccountNameFlag: Fig.Option = {
+  name: "--azureAccountName",
+  description:
+    "Name of the Azure storage account that holds the standby cluster DR state file",
+  args: { name: "azureAccountName" },
+};
+const azureContainerNameFlag: Fig.Option = {
+  name: "--azureContainerName",
+  description:
+    "Name of the Azure Blob container that holds the standby cluster DR state file",
+  args: { name: "azureContainerName" },
+};
+const azureEndpointFlag: Fig.Option = {
+  name: "--azureEndpoint",
+  description:
+    "URL of a custom Azure Blob endpoint for the standby cluster DR state file. Use only for emulators such as Azurite or non-public-cloud endpoints",
+  args: { name: "azureEndpoint" },
+};
+// Every `ops-manager standby-clusters` subcommand registers this set.
+const standbyClusterFlags: Fig.Option[] = [
+  awsAccessKeyFlag,
+  awsAuthModeFlag,
+  awsProfileFlag,
+  awsRegionFlag,
+  awsRoleArnFlag,
+  awsSecretKeyFlag,
+  azureAccessKeyFlag,
+  azureAccountNameFlag,
+  azureContainerNameFlag,
+  azureEndpointFlag,
+  providerFlag,
+  s3BucketEndpointFlag,
+  s3BucketNameFlag,
+  s3KeyFlag,
+  stateFileKeyFlag,
+];
 const roleFlag: Fig.Option = {
   name: "--role",
   description: "Role or roles that you want to assign to the API key",
@@ -4126,51 +4181,22 @@ const completionSpec: Fig.Spec = {
               name: "configure",
               description:
                 "Configure access to the disaster recovery state file of your standby cluster",
-              options: [
-                awsAccessKeyFlag,
-                awsAuthModeFlag,
-                awsProfileFlag,
-                awsRegionFlag,
-                awsRoleArnFlag,
-                awsSecretKeyFlag,
-                s3BucketEndpointFlag,
-                s3BucketNameFlag,
-                s3KeyFlag,
-              ],
+              options: standbyClusterFlags,
             },
             {
               name: "describe",
               description:
                 "Return the current disaster recovery state of your standby cluster",
-              options: [
-                awsAccessKeyFlag,
-                awsAuthModeFlag,
-                awsProfileFlag,
-                awsRegionFlag,
-                awsRoleArnFlag,
-                awsSecretKeyFlag,
-                outputFlag,
-                s3BucketEndpointFlag,
-                s3BucketNameFlag,
-                s3KeyFlag,
-              ],
+              options: [...standbyClusterFlags, outputFlag],
             },
             {
               name: "failover",
               description:
                 "Trigger a failover of your standby cluster without Ops Manager",
               options: [
-                awsAccessKeyFlag,
-                awsAuthModeFlag,
-                awsProfileFlag,
-                awsRegionFlag,
-                awsRoleArnFlag,
-                awsSecretKeyFlag,
+                ...standbyClusterFlags,
                 forceFlag,
                 outputFlag,
-                s3BucketEndpointFlag,
-                s3BucketNameFlag,
-                s3KeyFlag,
                 {
                   name: ["--watch", "-w"],
                   description:
@@ -4183,20 +4209,13 @@ const completionSpec: Fig.Spec = {
               description:
                 "Report the replication lag of your standby cluster without Ops Manager",
               options: [
-                awsAccessKeyFlag,
-                awsAuthModeFlag,
-                awsProfileFlag,
-                awsRegionFlag,
-                awsRoleArnFlag,
-                awsSecretKeyFlag,
+                ...standbyClusterFlags,
                 {
                   name: ["--output", "-o"],
-                  description: "Output format",
-                  args: { name: "output" },
+                  description:
+                    "Output format, or leave unset for the labeled summary",
+                  args: { name: "output", suggestions: ["json"] },
                 },
-                s3BucketEndpointFlag,
-                s3BucketNameFlag,
-                s3KeyFlag,
                 {
                   name: "--shards",
                   description:
