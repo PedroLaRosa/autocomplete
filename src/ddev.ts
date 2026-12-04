@@ -1,8 +1,11 @@
-// DDEV v1.25.5 (latest GitHub tag ddev/ddev, 2026-11-19). Source: read statically from
-// the v1.25.5 tree (cmd/ddev/cmd/*.go cobra definitions, pkg/nodeps and pkg/config/types
-// enum values, global_dotddev_assets/commands, docs/content/users/usage/commands.md);
-// the binary was not run. Project-specific provider commands under pull/push and
-// project-type-specific shipped commands (drush, wp, ...) are listed as shipped by default.
+// DDEV v1.25.6 (Go module proxy @latest, tag v1.25.6 of 2026-11-20, 2026-12-04). Source: the
+// cobra command tree of the v1.25.6 module, built and walked with its flags (outside a
+// project and inside probe projects of several types), plus a diff of cmd/, pkg/nodeps,
+// global_dotddev_assets and docs/content/users/usage/commands.md against v1.25.5.
+// Project-specific provider commands under pull/push and project-type-specific shipped
+// commands (drush, wp, ...) are listed as shipped by default; OS-specific host commands
+// (sequelace, tableplus, ...) are listed for every OS. The hidden `nvm` stub, which only
+// says nvm was removed, is left out.
 const projectNames: Fig.Generator = {
   script: ["ddev", "list", "--json-output"],
   postProcess: (out) => {
@@ -992,7 +995,7 @@ const commands: Fig.Subcommand[] = [
         args: { name: "dir" },
       },
       {
-        name: "--project",
+        name: ["--project", "-p"],
         description:
           "Project to use, defaults to the one for the current directory",
         args: { name: "project", generators: projectNames },
@@ -1624,6 +1627,14 @@ const commands: Fig.Subcommand[] = [
         description:
           "Use the 'ddevcd' function to quickly change to your project directory",
         args: singleProjectArg,
+        options: [
+          {
+            name: "--get-approot",
+            description: "Get the full path to the project root directory",
+            hidden: true,
+          },
+          { name: "--list", description: "Get project names", hidden: true },
+        ],
       },
       {
         name: "check-custom-config",
@@ -1770,8 +1781,7 @@ const commands: Fig.Subcommand[] = [
       },
       {
         name: "fix-commands",
-        description:
-          "Fix up global container commands without running ddev start",
+        description: "Copy global container commands into running containers",
       },
       {
         name: "get-volume-db-version",
