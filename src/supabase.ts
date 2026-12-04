@@ -1,10 +1,11 @@
-// Supabase CLI v3.2.0 (npm "latest" and GitHub tag v3.2.0, 2026-11-20). Source: read statically, nothing was executed.
-// Visible commands and flags come from the clispec reference supabase/supabase apps/docs/spec/cli_v1_commands.yaml,
-// which the CLI generates from its own command tree (version 3.2.0). Hidden, deprecated and unlisted flags and
-// commands, enum values and mutually exclusive flag groups were read from apps/cli/src at tag v3.2.0.
+// Supabase CLI v3.5.0 (npm "latest" and Homebrew formula v3.5.0, 2026-12-04). Source: walked `supabase <cmd> --help`
+// recursively on the 3.5.0 linux-x64 binary from npm (@supabase/cli-linux-x64) and diffed it against a 3.2.0 walk.
+// Hidden, deprecated and unlisted flags and commands, enum values and mutually exclusive flag groups were read from
+// supabase/cli apps/cli/src at tag v3.5.0.
 // Commands that need --experimental (storage, network-bans, ...) are listed normally; --experimental is a global flag.
-// Left out: the feature-flagged experimental `stack` and `compute` command families, commands and flags that only
-// print a removal notice, and projects create --release-channel/--postgres-engine (values come from the API schema).
+// Left out: the feature-flagged experimental `stack` and `compute` command families and generated Management API
+// resource groups, commands and flags that only print a removal notice, the Effect CLI built-ins --wizard,
+// --completions and --log-level, and projects create --release-channel/--postgres-engine (values come from the API schema).
 
 const regions = [
   "ap-east-1",
@@ -150,6 +151,27 @@ const logTargetOptions: Fig.Option[] = [
   deprecatedLinkedOption,
   deprecatedProjectRefOption,
 ];
+
+const stackOption: Fig.Option = {
+  name: "--stack",
+  description:
+    "Select a local stack by name, else by ID or unique ID prefix (defaults to SUPABASE_STACK, else the current project stack)",
+  args: { name: "stack" },
+};
+
+// Groups that register --stack for every command under them
+const persistentStackOption: Fig.Option = {
+  ...stackOption,
+  isPersistent: true,
+};
+
+const deprecatedStackIdOption: Fig.Option = {
+  name: "--stack-id",
+  description: "Deprecated: use --stack",
+  hidden: true,
+  deprecated: true,
+  args: { name: "stack-id" },
+};
 
 const noDescriptionsOption: Fig.Option = {
   name: "--no-descriptions",
@@ -374,12 +396,40 @@ const subcommands: Fig.Subcommand[] = [
     subcommands: [
       {
         name: "convert",
-        description: "Convert config.toml to config.jsonc",
+        description:
+          "Convert config.toml to config.jsonc, or back with --to toml",
         options: [
           {
             name: "--dry-run",
             description:
-              "Print the converted config.jsonc to stdout without writing any file",
+              "Print the converted configuration to stdout without writing files",
+          },
+          {
+            name: "--reason",
+            description:
+              "Why you're switching back to TOML. The CLI uses this choice only for usage telemetry",
+            args: {
+              name: "reason",
+              suggestions: [
+                "editor",
+                "third-party-tool",
+                "older-cli",
+                "ci-or-deploy",
+                "ai-agent",
+                "preference",
+                "other",
+              ],
+            },
+          },
+          {
+            name: "--to",
+            description:
+              "Choose json to write supabase/config.jsonc or toml to write supabase/config.toml",
+            args: {
+              name: "to",
+              suggestions: ["json", "toml"],
+              default: "json",
+            },
           },
         ],
       },
@@ -474,6 +524,7 @@ const subcommands: Fig.Subcommand[] = [
             },
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
@@ -528,6 +579,7 @@ const subcommands: Fig.Subcommand[] = [
             exclusiveOn: ["--use-migra", "--use-pg-delta"],
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
@@ -577,6 +629,7 @@ const subcommands: Fig.Subcommand[] = [
             description: "Use copy statements in place of inserts",
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
@@ -603,6 +656,7 @@ const subcommands: Fig.Subcommand[] = [
           },
           schemaOption,
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
@@ -630,6 +684,7 @@ const subcommands: Fig.Subcommand[] = [
           schemaOption,
           strictCoverageOption,
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
@@ -660,6 +715,7 @@ const subcommands: Fig.Subcommand[] = [
             description: "Skip updating vault secrets from the config file",
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
@@ -687,6 +743,7 @@ const subcommands: Fig.Subcommand[] = [
               "Runs the statement in a read-only transaction; a hosted target needs no confirmation",
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
@@ -718,11 +775,13 @@ const subcommands: Fig.Subcommand[] = [
             args: { name: "version" },
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
         name: "schema",
         description: "Manage database schema",
+        options: [persistentStackOption],
         subcommands: [
           {
             name: "declarative",
@@ -770,6 +829,11 @@ const subcommands: Fig.Subcommand[] = [
                     exclusiveOn: ["--no-apply"],
                   },
                   {
+                    name: "--fail-on-destructive",
+                    description:
+                      "Exit non-zero without writing a migration when sync warns about destructive changes, like DROP TABLE or DROP COLUMN",
+                  },
+                  {
                     name: ["--file", "-f"],
                     description: "Saves schema diff to a new migration file",
                     args: { name: "file", default: "declarative_sync" },
@@ -807,6 +871,7 @@ const subcommands: Fig.Subcommand[] = [
             description: "Path to a logical backup file",
             args: { name: "from-backup", template: "filepaths" },
           },
+          stackOption,
         ],
       },
       {
@@ -819,7 +884,7 @@ const subcommands: Fig.Subcommand[] = [
           isVariadic: true,
           template: "filepaths",
         },
-        options: dbTargetOptions,
+        options: [...dbTargetOptions, stackOption],
       },
     ],
   },
@@ -1039,6 +1104,7 @@ const subcommands: Fig.Subcommand[] = [
             name: "--no-verify-jwt",
             description: "Disable JWT verification for the Function",
           },
+          stackOption,
           { name: "--all", description: "Serve all Functions", hidden: true },
         ],
       },
@@ -1134,6 +1200,12 @@ const subcommands: Fig.Subcommand[] = [
             },
           },
           {
+            name: "--swift-typegen-source",
+            description:
+              "Where to build supabase-typegen from: a supabase-swift version, a branch, a full commit SHA, or a local checkout",
+            args: { name: "swift-typegen-source", template: "folders" },
+          },
+          {
             name: "--postgrest-v9-compat",
             description:
               "Generate types compatible with PostgREST v9 and below",
@@ -1147,6 +1219,7 @@ const subcommands: Fig.Subcommand[] = [
             args: { name: "project-id" },
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
     ],
@@ -1158,7 +1231,7 @@ const subcommands: Fig.Subcommand[] = [
       {
         name: "--force",
         description:
-          "Write a fresh supabase/config.toml, replacing an existing config.toml and removing any config.json or config.jsonc",
+          "Write a fresh supabase/config.jsonc, replacing an existing config.jsonc and removing any config.json or config.toml",
       },
       {
         name: ["--interactive", "-i"],
@@ -1188,6 +1261,7 @@ const subcommands: Fig.Subcommand[] = [
   {
     name: "inspect",
     description: "Inspect project tools",
+    options: [persistentStackOption],
     subcommands: [
       {
         name: "db",
@@ -1457,6 +1531,44 @@ const subcommands: Fig.Subcommand[] = [
     ],
   },
   {
+    name: "issues",
+    description: "Checks security, performance, and health issues",
+    options: [
+      {
+        name: "--fail-on",
+        description:
+          "Minimum displayed issue severity to exit with non-zero status",
+        args: {
+          name: "fail-on",
+          suggestions: ["none", "info", "warning", "critical"],
+          default: "none",
+        },
+      },
+      {
+        name: "--severity",
+        description:
+          "Minimum issue severity to display: info, warning, critical",
+        args: {
+          name: "severity",
+          suggestions: ["info", "warning", "critical"],
+          default: "info",
+        },
+      },
+      {
+        name: "--type",
+        description:
+          "Type of issues to check: all, security, performance, health",
+        args: {
+          name: "type",
+          suggestions: ["all", "security", "performance", "health"],
+          default: "all",
+        },
+      },
+      ...dbTargetOptions,
+      stackOption,
+    ],
+  },
+  {
     name: "link",
     description: "Link to a Supabase project",
     args: { name: "ref-or-branch", isOptional: true },
@@ -1545,8 +1657,8 @@ const subcommands: Fig.Subcommand[] = [
       {
         name: "--limit",
         description:
-          "Initial filtered history count (default 100, maximum 1000). SQL controls its own LIMIT",
-        args: { name: "limit" },
+          "Initial filtered history count (maximum 1000). SQL controls its own LIMIT",
+        args: { name: "limit", default: "100" },
       },
       {
         name: "--resource",
@@ -1578,16 +1690,8 @@ const subcommands: Fig.Subcommand[] = [
           "Custom hosted log SQL; requires --remote. L reruns the query",
         args: { name: "sql" },
       },
-      {
-        name: "--stack",
-        description: "Select a local stack by name",
-        args: { name: "stack" },
-      },
-      {
-        name: "--stack-id",
-        description: "Select a local stack by ID",
-        args: { name: "stack-id" },
-      },
+      stackOption,
+      deprecatedStackIdOption,
       {
         name: "--to",
         description:
@@ -1606,23 +1710,15 @@ const subcommands: Fig.Subcommand[] = [
             description: "Describe one service",
             args: { name: "service" },
           },
-          {
-            name: "--stack",
-            description: "Select a local stack by name",
-            args: { name: "stack" },
-          },
-          {
-            name: "--stack-id",
-            description: "Select a local stack by ID",
-            args: { name: "stack-id" },
-          },
+          stackOption,
+          deprecatedStackIdOption,
           ...logTargetOptions,
         ],
       },
     ],
   },
   {
-    name: "migration",
+    name: ["migration", "migrations"],
     description: "Manage database migration scripts",
     subcommands: [
       {
@@ -1635,18 +1731,19 @@ const subcommands: Fig.Subcommand[] = [
             args: { name: "last", default: "1" },
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
         name: "fetch",
         description: "Fetch migration files from history table",
-        options: dbTargetOptions,
+        options: [...dbTargetOptions, stackOption],
       },
       {
         name: "list",
         description:
           "List local files and the target database's migration history",
-        options: [passwordOption, ...dbTargetOptions],
+        options: [passwordOption, ...dbTargetOptions, stackOption],
       },
       {
         name: "new",
@@ -1666,6 +1763,7 @@ const subcommands: Fig.Subcommand[] = [
             args: { name: "status", suggestions: ["applied", "reverted"] },
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
@@ -1679,6 +1777,7 @@ const subcommands: Fig.Subcommand[] = [
             args: { name: "version" },
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
       {
@@ -1691,6 +1790,7 @@ const subcommands: Fig.Subcommand[] = [
               "Include all migrations not found in the migration history table",
           },
           ...dbTargetOptions,
+          stackOption,
         ],
       },
     ],
@@ -1825,7 +1925,7 @@ const subcommands: Fig.Subcommand[] = [
           {
             name: "--replace-existing-overrides",
             description:
-              "If true, replaces all existing overrides with the ones provided",
+              "Replace all existing overrides with the ones provided. Omit this flag to merge overrides instead",
           },
           ...projectTargetOptions,
         ],
@@ -1972,6 +2072,7 @@ const subcommands: Fig.Subcommand[] = [
   {
     name: "seed",
     description: "Seed a Supabase project",
+    options: [persistentStackOption],
     subcommands: [
       {
         name: "buckets",
@@ -1981,6 +2082,22 @@ const subcommands: Fig.Subcommand[] = [
     ],
   },
   { name: "services", description: "Show versions of all Supabase services" },
+  {
+    name: "skill",
+    description: "Agent skill guidance for this CLI",
+    subcommands: [
+      {
+        name: "display",
+        description: "Print agent guidance for this CLI version",
+        args: {
+          name: "topic",
+          description: "Topic to print; omit for the overview",
+          isOptional: true,
+          suggestions: ["overview", "db-query", "functions", "migrations"],
+        },
+      },
+    ],
+  },
   {
     name: "snippets",
     description: "Manage Supabase SQL snippets",
@@ -2041,6 +2158,11 @@ const subcommands: Fig.Subcommand[] = [
             description:
               "File containing a JSON mapping between SAML attributes to custom JWT claims",
             args: { name: "attribute-mapping-file", template: "filepaths" },
+          },
+          {
+            name: "--dedicated-scope",
+            description:
+              "Scope the SAML entity ID, metadata URL and ACS URL to this identity provider instead of the shared project-wide URLs",
           },
           {
             name: "--domains",
@@ -2286,6 +2408,7 @@ const subcommands: Fig.Subcommand[] = [
   {
     name: "storage",
     description: "Manage Supabase Storage objects",
+    options: [persistentStackOption],
     subcommands: [
       {
         name: "cp",
@@ -2377,7 +2500,7 @@ const subcommands: Fig.Subcommand[] = [
           isVariadic: true,
           template: "filepaths",
         },
-        options: dbTargetOptions,
+        options: [...dbTargetOptions, stackOption],
       },
       {
         name: "new",
@@ -2445,27 +2568,11 @@ const subcommands: Fig.Subcommand[] = [
   { name: "whoami", description: "Show the current user" },
 ];
 
-const helpSubcommands = (items: Fig.Subcommand[]): Fig.Subcommand[] =>
-  items
-    .filter((item) => !item.hidden)
-    .map(({ name, description, deprecated, subcommands: children }) => ({
-      name,
-      description,
-      ...(deprecated ? { deprecated } : {}),
-      ...(children ? { subcommands: helpSubcommands(children) } : {}),
-    }));
-
+// No `help` subcommand: the 3.x CLI answers `supabase help` with "Unknown subcommand"; use --help
 const completionSpec: Fig.Spec = {
   name: "supabase",
   description: "Supabase CLI",
-  subcommands: [
-    ...subcommands,
-    {
-      name: "help",
-      description: "Help about any command",
-      subcommands: helpSubcommands(subcommands),
-    },
-  ],
+  subcommands,
   options: [
     {
       name: "--agent",
@@ -2516,8 +2623,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--output-format",
-      description:
-        "Output format: text (default), json, or stream-json (NDJSON)",
+      description: "Output format: text, json, or stream-json (NDJSON)",
       isPersistent: true,
       args: {
         name: "output-format",
