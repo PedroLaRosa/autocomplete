@@ -1,6 +1,7 @@
-// Graphify v0.9.124 (PyPI "graphifyy" / GitHub release v0.9.124, 2026-11-30).
-// Source: `graphify --help`, plus the argv parsers in graphify/__main__.py,
-// cli.py, install.py and prs.py at v0.9.124 for flags the help omits.
+// Graphify v0.9.126 (PyPI "graphifyy", 2026-12-04).
+// Source: `graphify --help` of v0.9.126, plus the argv parsers in
+// graphify/__main__.py, cli.py, install.py and prs.py at v0.9.126 for flags
+// the help omits (no CLI changes since v0.9.124).
 
 // ponytail: static; `graphify provider list` adds custom backends but has no
 // --json and refreshes installed skills on every run, too heavy for a generator.
