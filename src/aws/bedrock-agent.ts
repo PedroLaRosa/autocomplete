@@ -883,6 +883,27 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--user-context-mode-for-retrieval",
+          description:
+            "Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses API_INPUT_ONLY",
+          args: {
+            name: "string",
+            suggestions: [
+              "API_INPUT_ONLY",
+              "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT",
+              "IDENTITY_ENHANCED_SESSION",
+            ],
+          },
+        },
+        {
+          name: "--trusted-identity-sources",
+          description:
+            "Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider. By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when userContextModeForRetrieval isn't API_INPUT_ONLY",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--tags",
           description:
             "Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object",
@@ -5612,6 +5633,27 @@ const completionSpec: Fig.Spec = {
           name: "--metadata-configurations",
           description:
             "Specifies up to 30 custom metadata field configurations for a managed knowledge base. The list that you specify replaces the existing configurations. The update removes any configuration that you leave out, and its field is no longer searchable. An empty list removes all configurations. If you don't specify a list, the existing configurations don't change",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--user-context-mode-for-retrieval",
+          description:
+            "Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value",
+          args: {
+            name: "string",
+            suggestions: [
+              "API_INPUT_ONLY",
+              "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT",
+              "IDENTITY_ENHANCED_SESSION",
+            ],
+          },
+        },
+        {
+          name: "--trusted-identity-sources",
+          description:
+            "Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider. The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources",
           args: {
             name: "list",
           },

@@ -83,10 +83,10 @@ const completionSpec: Fig.Spec = {
         {
           name: "--language",
           description:
-            "The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: eng, fra, ita, deu, spa, por",
+            "The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values:    eng – English   fra – French   ita – Italian   deu – German   spa – Spanish   por – Portuguese   ara – Arabic",
           args: {
             name: "string",
-            suggestions: ["eng", "fra", "ita", "deu", "spa", "por"],
+            suggestions: ["eng", "fra", "ita", "deu", "spa", "por", "ara"],
           },
         },
         {
@@ -1852,7 +1852,7 @@ const completionSpec: Fig.Spec = {
             "A new language for the dictionary. If not specified, the language is not changed",
           args: {
             name: "string",
-            suggestions: ["eng", "fra", "ita", "deu", "spa", "por"],
+            suggestions: ["eng", "fra", "ita", "deu", "spa", "por", "ara"],
           },
         },
         {

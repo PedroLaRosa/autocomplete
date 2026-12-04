@@ -2282,6 +2282,16 @@ const completionSpec: Fig.Spec = {
               "R.2X",
               "R.4X",
               "R.8X",
+              "G.1X.GRAVITON",
+              "G.2X.GRAVITON",
+              "G.4X.GRAVITON",
+              "G.8X.GRAVITON",
+              "G.12X.GRAVITON",
+              "G.16X.GRAVITON",
+              "R.1X.GRAVITON",
+              "R.2X.GRAVITON",
+              "R.4X.GRAVITON",
+              "R.8X.GRAVITON",
             ],
           },
         },
@@ -2955,6 +2965,16 @@ const completionSpec: Fig.Spec = {
               "R.2X",
               "R.4X",
               "R.8X",
+              "G.1X.GRAVITON",
+              "G.2X.GRAVITON",
+              "G.4X.GRAVITON",
+              "G.8X.GRAVITON",
+              "G.12X.GRAVITON",
+              "G.16X.GRAVITON",
+              "R.1X.GRAVITON",
+              "R.2X.GRAVITON",
+              "R.4X.GRAVITON",
+              "R.8X.GRAVITON",
             ],
           },
         },
@@ -3098,6 +3118,16 @@ const completionSpec: Fig.Spec = {
               "R.2X",
               "R.4X",
               "R.8X",
+              "G.1X.GRAVITON",
+              "G.2X.GRAVITON",
+              "G.4X.GRAVITON",
+              "G.8X.GRAVITON",
+              "G.12X.GRAVITON",
+              "G.16X.GRAVITON",
+              "R.1X.GRAVITON",
+              "R.2X.GRAVITON",
+              "R.4X.GRAVITON",
+              "R.8X.GRAVITON",
             ],
           },
         },
@@ -3647,6 +3677,16 @@ const completionSpec: Fig.Spec = {
               "R.2X",
               "R.4X",
               "R.8X",
+              "G.1X.GRAVITON",
+              "G.2X.GRAVITON",
+              "G.4X.GRAVITON",
+              "G.8X.GRAVITON",
+              "G.12X.GRAVITON",
+              "G.16X.GRAVITON",
+              "R.1X.GRAVITON",
+              "R.2X.GRAVITON",
+              "R.4X.GRAVITON",
+              "R.8X.GRAVITON",
             ],
           },
         },
@@ -4172,44 +4212,6 @@ const completionSpec: Fig.Spec = {
         {
           name: "--identifier",
           description: "The unique identifier of the asset to delete",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--cli-input-json",
-          description:
-            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--cli-input-yaml",
-          description:
-            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--generate-cli-skeleton",
-          description:
-            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
-          args: {
-            name: "string",
-            suggestions: ["input", "output", "yaml-input"],
-          },
-        },
-      ],
-    },
-    {
-      name: "delete-asset-type",
-      description: "Deletes an asset type from Glue Data Catalog",
-      options: [
-        {
-          name: "--identifier",
-          description: "The identifier of the asset type to delete",
           args: {
             name: "string",
           },
@@ -5446,7 +5448,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "delete-resource-policy",
-      description: "Deletes a specified policy",
+      description:
+        "Deletes a specified policy. To restrict who can delete the Data Catalog resource policy, use a Deny statement for glue:DeleteResourcePolicy in an identity-based policy or a service control policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy from blocking its own removal",
       options: [
         {
           name: "--policy-hash-condition",
@@ -6589,6 +6592,38 @@ const completionSpec: Fig.Spec = {
             name: "string",
           },
         },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "get-catalog-discovery",
+      description:
+        "Retrieves the catalog discovery mode for the Glue Data Catalog in your account, and any problems with the last change to it",
+      options: [
         {
           name: "--cli-input-json",
           description:
@@ -8944,6 +8979,46 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "get-lineage-node",
+      description:
+        "Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream and downstream of it. A node represents one dataset or one run in the lineage graph",
+      options: [
+        {
+          name: "--identifier",
+          description:
+            "The identifier of the lineage node that you want to get. Both a lineage node identifier and the SourceIdentifier of the lineage node are supported",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "get-ml-task-run",
       description:
         "Gets details for a specific task run on a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can check the stats of any task run by calling GetMLTaskRun with the TaskRunID and its parent transform's TransformID",
@@ -10278,6 +10353,46 @@ const completionSpec: Fig.Spec = {
         {
           name: "--id",
           description: "The ID of the session",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "get-system-table",
+      description:
+        "Retrieves the status and configuration of a single Glue system table for the account in the current Region",
+      options: [
+        {
+          name: "--system-table-type",
+          description:
+            "The type of the system table to retrieve. Valid values are GLUE_JOB_RUNS and GLUE_SESSIONS",
           args: {
             name: "string",
           },
@@ -14234,6 +14349,46 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "post-lineage-event",
+      description:
+        "Publishes a lineage event to the Glue Data Catalog. The event describes a run and the datasets that it reads and writes. Glue uses the event to build the lineage graph that you retrieve with GetLineageNode",
+      options: [
+        {
+          name: "--event",
+          description:
+            "The lineage event that you want to post, in OpenLineage format. Supported event types are run events and dataset events",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "publish-data-quality-result-v2",
       description:
         "This operation is intended for internal use. Do not call it directly.  AWS Glue Data Quality uses this operation to publish a data quality result",
@@ -14389,8 +14544,9 @@ const completionSpec: Fig.Spec = {
         "Creates or updates an asset in Glue Data Catalog. If the asset already exists, this operation updates it; otherwise, a new asset is created",
       options: [
         {
-          name: "--asset-type-id",
-          description: "The identifier of the asset type for the asset",
+          name: "--asset-type-identifier",
+          description:
+            "The identifier of the asset type for the asset. This field is required",
           args: {
             name: "string",
           },
@@ -14421,61 +14577,6 @@ const completionSpec: Fig.Spec = {
           name: "--forms",
           description:
             "The forms to set on the asset, keyed by form name. Each entry specifies the form type and its JSON content",
-          args: {
-            name: "map",
-          },
-        },
-        {
-          name: "--client-token",
-          description:
-            "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--cli-input-json",
-          description:
-            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--cli-input-yaml",
-          description:
-            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--generate-cli-skeleton",
-          description:
-            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
-          args: {
-            name: "string",
-            suggestions: ["input", "output", "yaml-input"],
-          },
-        },
-      ],
-    },
-    {
-      name: "put-asset-type",
-      description:
-        "Creates or updates an asset type in Glue Data Catalog. An asset type defines the structure of assets by specifying which forms they include. If an asset type with the given name already exists, it is updated",
-      options: [
-        {
-          name: "--name",
-          description: "The name of the asset type",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--forms",
-          description:
-            "The forms that make up the asset type, keyed by form name. Each entry references the form type that defines the form's schema",
           args: {
             name: "map",
           },
@@ -14560,8 +14661,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--form-type-id",
-          description: "The identifier of the form type for this attachment",
+          name: "--form-type-identifier",
+          description:
+            "The identifier of the form type for this attachment. This field is required",
           args: {
             name: "string",
           },
@@ -14572,6 +14674,47 @@ const completionSpec: Fig.Spec = {
             "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "put-catalog-discovery",
+      description:
+        "Turns business context and search on or off for the Glue Data Catalog in your account. Set Mode to OPTED_IN to turn it on, or to OPTED_OUT to turn it off. A call with the mode that is already set has no effect, unless the last change failed. In that case the call runs the change again. If an earlier change is still in progress, the call fails with a ConflictException",
+      options: [
+        {
+          name: "--mode",
+          description:
+            "The catalog discovery mode to set. Valid values are OPTED_IN and OPTED_OUT. This field is required",
+          args: {
+            name: "string",
+            suggestions: ["OPTED_IN", "OPTED_OUT"],
           },
         },
         {
@@ -14654,28 +14797,43 @@ const completionSpec: Fig.Spec = {
         "Creates or updates the export configuration for the Glue Data Catalog. Use this operation to enable or disable the export of catalog metadata to S3 Tables",
       options: [
         {
-          name: "--export-setting",
-          description:
-            "The export setting for the data catalog. Specify ENABLED to start exporting catalog metadata to S3 Tables, or DISABLED to stop exporting. This field is required",
-          args: {
-            name: "string",
-            suggestions: ["ENABLED", "DISABLED"],
-          },
-        },
-        {
-          name: "--encryption-configuration",
-          description:
-            "The encryption configuration for the exported data. If not specified, the default encryption settings are used",
-          args: {
-            name: "structure",
-          },
-        },
-        {
           name: "--client-token",
           description:
             "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--s3-tables-configuration",
+          description:
+            "The S3 Tables configuration for the export. The encryption configuration applies only when Glue creates the table bucket that holds the exported catalog metadata. If not specified, the default encryption settings are used",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--assets",
+          description:
+            "The export setting for asset metadata. Set S3TablesExport to ENABLED to start exporting asset metadata to S3 Tables, or to DISABLED to stop exporting",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--lineage",
+          description:
+            "The export setting for lineage events. Set S3TablesExport to ENABLED to start exporting lineage events to the lineage.events table in the same aws-catalog table bucket and with the same encryption configuration as the catalog metadata export, or to DISABLED to stop exporting",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--data-quality",
+          description:
+            "The export setting for data quality results. Set S3TablesExport to ENABLED to start exporting Glue Data Quality results to tables in the same aws-catalog table bucket and with the same encryption configuration as the catalog metadata export, or to DISABLED to stop exporting. Results produced before the export is enabled are not exported",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -15421,7 +15579,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "search-assets",
       description:
-        "Searches for assets in Glue Data Catalog using full-text search, filters, sorting, and aggregations. Returns matching assets with relevance-ranked results",
+        "Searches for assets in Glue Data Catalog using full-text search, filters, and sorting. Returns matching assets with relevance-ranked results",
       options: [
         {
           name: "--search-text",
@@ -16276,6 +16434,16 @@ const completionSpec: Fig.Spec = {
               "R.2X",
               "R.4X",
               "R.8X",
+              "G.1X.GRAVITON",
+              "G.2X.GRAVITON",
+              "G.4X.GRAVITON",
+              "G.8X.GRAVITON",
+              "G.12X.GRAVITON",
+              "G.16X.GRAVITON",
+              "R.1X.GRAVITON",
+              "R.2X.GRAVITON",
+              "R.4X.GRAVITON",
+              "R.8X.GRAVITON",
             ],
           },
         },
@@ -18244,7 +18412,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--description",
-          description: "The updated description of the glossary",
+          description:
+            "The new description. Omit it to keep the current description; set it to an empty string to clear it",
           args: {
             name: "string",
           },
@@ -18304,14 +18473,16 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--short-description",
-          description: "The updated short description of the glossary term",
+          description:
+            "The new short description. Omit it to keep the current one; set it to an empty string to clear it",
           args: {
             name: "string",
           },
         },
         {
           name: "--long-description",
-          description: "The updated long description of the glossary term",
+          description:
+            "The new long description. Omit it to keep the current one; set it to an empty string to clear it",
           args: {
             name: "string",
           },
@@ -18748,6 +18919,16 @@ const completionSpec: Fig.Spec = {
               "R.2X",
               "R.4X",
               "R.8X",
+              "G.1X.GRAVITON",
+              "G.2X.GRAVITON",
+              "G.4X.GRAVITON",
+              "G.8X.GRAVITON",
+              "G.12X.GRAVITON",
+              "G.16X.GRAVITON",
+              "R.1X.GRAVITON",
+              "R.2X.GRAVITON",
+              "R.4X.GRAVITON",
+              "R.8X.GRAVITON",
             ],
           },
         },
@@ -19066,6 +19247,70 @@ const completionSpec: Fig.Spec = {
           description: "The value of the authorization token",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "update-system-table",
+      description:
+        "Updates the status of a single Glue system table for the account in the current Region. Provisioning happens asynchronously; use GetSystemTable to retrieve the resulting state of the table",
+      options: [
+        {
+          name: "--system-table-type",
+          description:
+            "The type of the system table to update. Valid values are GLUE_JOB_RUNS and GLUE_SESSIONS",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--action",
+          description:
+            "The action to perform on the system table. Valid values are ENABLE and DISABLE",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--encryption-configuration",
+          description:
+            "The encryption configuration to apply to the system table. This field is valid only when Action is ENABLE. If you don't specify it, the table is encrypted using SSE_S3",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--additional-configuration",
+          description:
+            "A map of additional configuration properties to apply to the system table",
+          args: {
+            name: "map",
           },
         },
         {

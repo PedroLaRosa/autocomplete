@@ -142,7 +142,7 @@ const completionSpec: Fig.Spec = {
           description: "The name of the procurement portal",
           args: {
             name: "string",
-            suggestions: ["SAP_BUSINESS_NETWORK", "COUPA"],
+            suggestions: ["SAP_BUSINESS_NETWORK", "COUPA", "ZIP"],
           },
         },
         {
@@ -163,6 +163,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--einvoice-delivery-email",
+          description:
+            "The production email address that receives customer invoices for Zip",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--supplier-domain",
           description:
             "The domain identifier for the supplier in the procurement portal",
@@ -174,7 +182,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--supplier-identifier",
           description:
-            "The unique identifier for the supplier in the procurement portal",
+            "Specifies the supplier identifier in the procurement portal. The value depends on the portal:   For Coupa, specify a free-form value.   For all other portals, call ListProcurementPortals to get the portal identifier, and then call ListProcurementPortalSuppliers. Use the exact SupplierIdentifier that the operation returns for the appropriate environment",
           args: {
             name: "string",
           },
@@ -241,16 +249,18 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--marketplace-punch-out-enabled",
-          description: "Defaults to false if not provided",
+          description:
+            "Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false",
         },
         {
           name: "--no-marketplace-punch-out-enabled",
-          description: "Defaults to false if not provided",
+          description:
+            "Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false",
         },
         {
           name: "--marketplace-punch-out-preference",
           description:
-            "Required for Coupa when MarketplacePunchOutEnabled is true",
+            "The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when MarketplacePunchOutEnabled is true",
           args: {
             name: "structure",
           },
@@ -778,7 +788,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "list-procurement-portal-suppliers",
       description:
-        "Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination",
+        "Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination",
       options: [
         {
           name: "--portal-identifier",
@@ -1041,17 +1051,17 @@ const completionSpec: Fig.Spec = {
         {
           name: "--marketplace-punch-out-enabled",
           description:
-            "Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided",
+            "Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false",
         },
         {
           name: "--no-marketplace-punch-out-enabled",
           description:
-            "Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided",
+            "Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false",
         },
         {
           name: "--marketplace-punch-out-preference",
           description:
-            "Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true",
+            "The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when MarketplacePunchOutEnabled is true",
           args: {
             name: "structure",
           },

@@ -222,7 +222,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--mutual-authentication",
           description:
-            "[HTTPS listeners] The mutual authentication configuration information",
+            "[HTTPS and TLS listeners] The mutual authentication configuration information",
           args: {
             name: "structure",
           },
@@ -655,7 +655,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "create-trust-store",
       description:
-        "Creates a trust store. For more information, see Mutual TLS for Application Load Balancers",
+        "Creates a trust store. For more information, see Mutual TLS for Application Load Balancers or Mutual TLS for Network Load Balancers",
       options: [
         {
           name: "--name",
@@ -2320,7 +2320,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--mutual-authentication",
           description:
-            "[HTTPS listeners] The mutual authentication configuration information",
+            "[HTTPS and TLS listeners] The mutual authentication configuration information",
           args: {
             name: "structure",
           },

@@ -565,7 +565,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--storage-class",
           description:
-            "If the x-amz-storage-class header is not used, the copied object will be stored in the STANDARD Storage Class by default. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.      Directory buckets  - Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones. Unsupported storage class values won't write a destination object and will respond with the HTTP status code 400 Bad Request.    Amazon S3 on Outposts  - S3 on Outposts only uses the OUTPOSTS Storage Class.    You can use the CopyObject action to change the storage class of an object that is already stored in Amazon S3 by using the x-amz-storage-class header. For more information, see Storage Classes in the Amazon S3 User Guide. Before using an object as a source object for the copy operation, you must restore a copy of it if it meets any of the following conditions:   The storage class of the source object is GLACIER or DEEP_ARCHIVE.   The storage class of the source object is INTELLIGENT_TIERING and it's S3 Intelligent-Tiering access tier is Archive Access or Deep Archive Access.   For more information, see RestoreObject and Copying Objects in the Amazon S3 User Guide",
+            "If you don't specify a storage class, the copied object is stored in the destination bucket's default storage class, which is STANDARD unless you set a different default. The copy uses the destination bucket's default storage class and does not inherit the storage class of the source object. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. A storage class that you specify on the request takes precedence over the bucket default. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.      Directory buckets  - Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones. Unsupported storage class values won't write a destination object and will respond with the HTTP status code 400 Bad Request.    Amazon S3 on Outposts  - S3 on Outposts only uses the OUTPOSTS Storage Class.    You can use the CopyObject action to change the storage class of an object that is already stored in Amazon S3 by using the x-amz-storage-class header. For more information, see Storage Classes in the Amazon S3 User Guide. Before using an object as a source object for the copy operation, you must restore a copy of it if it meets any of the following conditions:   The storage class of the source object is GLACIER or DEEP_ARCHIVE.   The storage class of the source object is INTELLIGENT_TIERING and it's S3 Intelligent-Tiering access tier is Archive Access or Deep Archive Access.   For more information, see RestoreObject and Copying Objects in the Amazon S3 User Guide",
           args: {
             name: "string",
             suggestions: [
@@ -1221,7 +1221,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--storage-class",
           description:
-            "By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class. For more information, see Storage Classes in the Amazon S3 User Guide.    Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.   Amazon S3 on Outposts only uses the OUTPOSTS Storage Class",
+            "If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is STANDARD unless you set a different default. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. A storage class that you specify on the request takes precedence over the bucket default. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class. For more information, see Storage Classes in the Amazon S3 User Guide.    Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.   Amazon S3 on Outposts only uses the OUTPOSTS Storage Class",
           args: {
             name: "string",
             suggestions: [
@@ -2930,6 +2930,53 @@ const completionSpec: Fig.Spec = {
           name: "--expected-bucket-owner",
           description:
             "The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code 403 Forbidden (access denied)",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "get-bucket-default-storage-class",
+      description:
+        "This operation is not supported for directory buckets.  Returns the default storage class of the general purpose bucket. Amazon S3 uses the default storage class for new objects that you write to the bucket without the x-amz-storage-class request header. If you haven't set a default storage class for the bucket, Amazon S3 returns STANDARD. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. To use this operation, you must have the s3:GetBucketDefaultStorageClass permission. The following operations are related to GetBucketDefaultStorageClass:    PutBucketDefaultStorageClass     PutObject     CopyObject     CreateMultipartUpload",
+      options: [
+        {
+          name: "--bucket",
+          description: "The name of the general purpose bucket",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--expected-bucket-owner",
+          description:
+            "The Amazon Web Services account ID of the general purpose bucket's owner",
           args: {
             name: "string",
           },
@@ -4706,6 +4753,82 @@ const completionSpec: Fig.Spec = {
             "The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code 403 Forbidden (access denied)",
           args: {
             name: "string",
+          },
+        },
+      ],
+      args: {
+        name: "outfile",
+        description: "Filename where the content will be saved",
+        template: "filepaths",
+      },
+    },
+    {
+      name: "get-part",
+      description:
+        "Retrieves a single part of an in-progress or completed multipart upload. Before retrieving any part corresponding to an upload ID, a multipart upload must be initiated (see CreateMultipartUpload). In response to the initiate request, S3 returns an upload ID, a unique identifier that must be included in the GetPart request. Part numbers can be any number from 1 to 10,000, inclusive. A part number uniquely identifies a part and also defines its position within the object being created. The GetPart request must specify the full key name for the object. To retrieve a specific range of bytes from a part, use the Range header to specify the byte range (for example, bytes=0-9). Both the virtual-hosted-style requests and the path-style requests are supported. For a virtual hosted-style request example, the object photos/2006/February/sample.jpg is specified as /photos/2006/February/sample.jpg. For a path-style request example, the object photos/2006/February/sample.jpg in the bucket named examplebucket is specified as /examplebucket/photos/2006/February/sample.jpg. For more information about request types, see HTTP Host Header Bucket Specification in the Amazon S3 User Guide.  Permissions   General purpose bucket permissions - The s3:GetObject permission is required to use GetPart for unversioned objects or uploads. For versioned objects or uploads, the s3:GetObjectVersion permission is required instead. For all requests to in-progress multipart uploads, the s3:GetIncompleteUpload permission is also required. For more information, see Specifying permissions in a policy in the Amazon S3 User Guide.  Storage classes  For completed multipart uploads, GetPart does not support retrieving a part from an object that is stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage class, or the S3 Intelligent-Tiering storage class. Such requests will return an InvalidObjectState error. Restoring is not supported for GetPart. For more information about storage classes, see Using Amazon S3 storage classes in the Amazon S3 User Guide.   Encryption  Encryption request headers, like x-amz-server-side-encryption, should not be sent for the GetPart requests, if your object uses server-side encryption with Amazon S3 managed encryption keys (SSE-S3), server-side encryption with Key Management Service (KMS) keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web Services KMS keys (DSSE-KMS). If you include the header in your GetPart requests for the object that uses these types of keys, you’ll get an HTTP 400 Bad Request error. Server-side encryption with customer-provided keys (SSE-C) is not supported for GetPart.     GetPart is only supported for Amazon S3 general purpose buckets. It is not supported for Amazon S3 on Outposts, S3 directory buckets, and S3 Access Points.  GetPart is only supported for multipart uploads that were initiated after November 29, 2026, 00:00 UTC. GetPart is also not supported for multipart uploads completed with non-consecutive part numbers. Use GetObject instead.  The following operations are related to GetPart:    CreateMultipartUpload     UploadPart     CompleteMultipartUpload     AbortMultipartUpload     ListParts     ListMultipartUploads     You must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt",
+      options: [
+        {
+          name: "--bucket",
+          description: "The name of the bucket containing the part to retrieve",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--key",
+          description:
+            "Object key for which the multipart upload was initiated",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--range",
+          description:
+            "Downloads the specified byte range of a part. For more information about the HTTP Range header, see https://www.rfc-editor.org/rfc/rfc9110.html#name-range.  Amazon S3 doesn't support retrieving multiple ranges of data per GetPart request",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--request-payer",
+          description:
+            "Confirms that the requester knows that they will be charged for the request. Bucket owners need not specify this parameter in their requests. If either the source or destination S3 bucket has Requester Pays enabled, the requester will pay for the corresponding charges. For information about downloading objects from Requester Pays buckets, see Downloading Objects in Requester Pays Buckets in the Amazon S3 User Guide.  This functionality is not supported for directory buckets",
+          args: {
+            name: "string",
+            suggestions: ["requester"],
+          },
+        },
+        {
+          name: "--upload-id",
+          description:
+            "Upload ID identifying the multipart upload to retrieve the specified part from",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--part-number",
+          description:
+            "Part number of the part to retrieve. This is a positive integer between 1 and 10,000",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--expected-bucket-owner",
+          description:
+            "The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code 403 Forbidden (access denied)",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--checksum-mode",
+          description: "To retrieve the checksum, this mode must be enabled",
+          args: {
+            name: "string",
+            suggestions: ["ENABLED"],
           },
         },
       ],
@@ -6645,6 +6768,89 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "put-bucket-default-storage-class",
+      description:
+        "This operation is not supported for directory buckets.  Sets the default storage class of the general purpose bucket. Amazon S3 uses the default storage class for new objects that you write to the bucket without the x-amz-storage-class request header. A storage class that you specify on the write request takes precedence over the bucket default. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. Changing the default storage class applies only to objects that you write after you change it. Amazon S3 doesn't change the storage class of objects that are already in the bucket. There is no operation to delete the default storage class. To revert the bucket to its original default, set the storage class to STANDARD. To use this operation, you must have the s3:PutBucketDefaultStorageClass permission. The following operations are related to PutBucketDefaultStorageClass:    GetBucketDefaultStorageClass     PutObject     CopyObject     CreateMultipartUpload",
+      options: [
+        {
+          name: "--bucket",
+          description: "The name of the general purpose bucket",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--content-md5",
+          description:
+            "The MD5 hash of the PutBucketDefaultStorageClass request body. For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--checksum-algorithm",
+          description:
+            "Indicates the algorithm that you want Amazon S3 to use to create the checksum. For more information, see  Checking object integrity in the Amazon S3 User Guide",
+          args: {
+            name: "string",
+            suggestions: [
+              "CRC32",
+              "CRC32C",
+              "SHA1",
+              "SHA256",
+              "CRC64NVME",
+              "SHA512",
+              "MD5",
+              "XXHASH64",
+              "XXHASH3",
+              "XXHASH128",
+            ],
+          },
+        },
+        {
+          name: "--expected-bucket-owner",
+          description:
+            "The Amazon Web Services account ID of the general purpose bucket's owner",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--default-storage-class-configuration",
+          description:
+            "The configuration that specifies the default storage class of the general purpose bucket",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "put-bucket-encryption",
       description:
         "This operation configures default encryption and Amazon S3 Bucket Keys for an existing bucket. You can also block encryption types using this operation.   Directory buckets  - For directory buckets, you must make requests for this API operation to the Regional endpoint. These endpoints support path-style requests in the format https://s3express-control.region-code.amazonaws.com/bucket-name . Virtual-hosted-style requests aren't supported. For more information about endpoints in Availability Zones, see Regional and Zonal endpoints for directory buckets in Availability Zones in the Amazon S3 User Guide. For more information about endpoints in Local Zones, see Concepts for directory buckets in Local Zones in the Amazon S3 User Guide.  By default, all buckets have a default encryption configuration that uses server-side encryption with Amazon S3 managed keys (SSE-S3).     General purpose buckets    You can optionally configure default encryption for a bucket by using server-side encryption with Key Management Service (KMS) keys (SSE-KMS) or dual-layer server-side encryption with Amazon Web Services KMS keys (DSSE-KMS). If you specify default encryption by using SSE-KMS, you can also configure Amazon S3 Bucket Keys. For information about the bucket default encryption feature, see Amazon S3 Bucket Default Encryption in the Amazon S3 User Guide.    If you use PutBucketEncryption to set your default bucket encryption to SSE-KMS, you should verify that your KMS key ID is correct. Amazon S3 doesn't validate the KMS key ID provided in PutBucketEncryption requests.      Directory buckets  - You can optionally configure default encryption for a bucket by using server-side encryption with Key Management Service (KMS) keys (SSE-KMS).   We recommend that the bucket's default encryption uses the desired encryption configuration and you don't override the bucket default encryption in your CreateSession requests or PUT object requests. Then, new objects are automatically encrypted with the desired encryption settings. For more information about the encryption overriding behaviors in directory buckets, see Specifying server-side encryption with KMS for new object uploads.   Your SSE-KMS configuration can only support 1 customer managed key per directory bucket's lifetime. The Amazon Web Services managed key (aws/s3) isn't supported.    S3 Bucket Keys are always enabled for GET and PUT operations in a directory bucket and can’t be disabled. S3 Bucket Keys aren't supported, when you copy SSE-KMS encrypted objects from general purpose buckets to directory buckets, from directory buckets to general purpose buckets, or between directory buckets, through CopyObject, UploadPartCopy, the Copy operation in Batch Operations, or the import jobs. In this case, Amazon S3 makes a call to KMS every time a copy request is made for a KMS-encrypted object.   When you specify an KMS customer managed key for encryption in your directory bucket, only use the key ID or key ARN. The key alias format of the KMS key isn't supported.   For directory buckets, if you use PutBucketEncryption to set your default bucket encryption to SSE-KMS, Amazon S3 validates the KMS key ID provided in PutBucketEncryption requests.       If you're specifying a customer managed KMS key, we recommend using a fully qualified KMS key ARN. If you use a KMS key alias instead, then KMS resolves the key within the requester’s account. This behavior can result in data that's encrypted with a KMS key that belongs to the requester, and not the bucket owner. Also, this action requires Amazon Web Services Signature Version 4. For more information, see  Authenticating Requests (Amazon Web Services Signature Version 4).    Permissions     General purpose bucket permissions - The s3:PutEncryptionConfiguration permission is required in a policy. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see Permissions Related to Bucket Operations and Managing Access Permissions to Your Amazon S3 Resources in the Amazon S3 User Guide.    Directory bucket permissions - To grant access to this API operation, you must have the s3express:PutEncryptionConfiguration permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone in the Amazon S3 User Guide. To set a directory bucket default encryption with SSE-KMS, you must also have the kms:GenerateDataKey and the kms:Decrypt permissions in IAM identity-based policies and KMS key policies for the target KMS key.    HTTP Host header syntax   Directory buckets  - The HTTP Host header syntax is s3express-control.region-code.amazonaws.com.   The following operations are related to PutBucketEncryption:    GetBucketEncryption     DeleteBucketEncryption     You must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt",
@@ -8224,7 +8430,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--storage-class",
           description:
-            "By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class. For more information, see Storage Classes in the Amazon S3 User Guide.    Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.   Amazon S3 on Outposts only uses the OUTPOSTS Storage Class",
+            "If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is STANDARD unless you set a different default. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. A storage class that you specify on the request takes precedence over the bucket default. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class. For more information, see Storage Classes in the Amazon S3 User Guide.    Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.   Amazon S3 on Outposts only uses the OUTPOSTS Storage Class",
           args: {
             name: "string",
             suggestions: [

@@ -2010,6 +2010,10 @@ const completionSpec: Fig.Spec = {
               "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED",
               "ATTACHMENT",
               "VOICE_RECORDING",
+              "VOICEMAIL_RECORDING",
+              "VOICEMAIL_RECORDING_REDACTED",
+              "VOICEMAIL_ANALYSIS",
+              "VOICEMAIL_ANALYSIS_REDACTED",
             ],
           },
         },
@@ -4853,6 +4857,14 @@ const completionSpec: Fig.Spec = {
           description: "Defines the initial custom attributes for your test",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--synthetic-customer-configuration",
+          description:
+            "The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set Enabled to true and the test case status to PUBLISHED, you must provide a Persona with a Name, and a Scenario with a Name, Goal, and ExpectedOutcome. If the test case status is SAVED, you can provide a partial configuration",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -16274,6 +16286,7 @@ const completionSpec: Fig.Spec = {
               "OnSchedulePublish",
               "OnScheduleUpdate",
               "OnScheduleTimeOffRequestActivity",
+              "OnAIAgentLogAvailable",
             ],
           },
         },
@@ -21596,6 +21609,10 @@ const completionSpec: Fig.Spec = {
               "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED",
               "ATTACHMENT",
               "VOICE_RECORDING",
+              "VOICEMAIL_RECORDING",
+              "VOICEMAIL_RECORDING_REDACTED",
+              "VOICEMAIL_ANALYSIS",
+              "VOICEMAIL_ANALYSIS_REDACTED",
             ],
           },
         },
@@ -21904,6 +21921,14 @@ const completionSpec: Fig.Spec = {
           description: "The unique identifier for the evaluation form",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--contact-participant",
+          description:
+            "The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -27601,6 +27626,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--synthetic-customer-configuration",
+          description:
+            "The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set Enabled to true and the test case status to PUBLISHED, you must provide a Persona with a Name, and a Scenario with a Name, Goal, and ExpectedOutcome",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--name",
           description: "The name of the test case",
           args: {
@@ -28658,7 +28691,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "update-workspace-visibility",
       description:
-        "Updates the visibility setting of a workspace, controlling whether it is available to all users, assigned users only, or none",
+        "Updates the visibility setting of a workspace. The setting controls whether the workspace is available to all users, only to assigned users and routing profiles, to end customers who sign in with a customer profile, or to no one",
       options: [
         {
           name: "--instance-id",
@@ -28678,10 +28711,10 @@ const completionSpec: Fig.Spec = {
         {
           name: "--visibility",
           description:
-            "The visibility setting for the workspace. Valid values are: ALL (available to all users), ASSIGNED (available only to assigned users and routing profiles), and NONE (not visible to any users)",
+            "The visibility setting for the workspace. Valid values are: ALL (available to all users), ASSIGNED (available only to assigned users and routing profiles), PUBLIC (available to end customers who sign in with a customer profile), and NONE (not visible to any users)",
           args: {
             name: "string",
-            suggestions: ["ALL", "ASSIGNED", "NONE"],
+            suggestions: ["ALL", "ASSIGNED", "PUBLIC", "NONE"],
           },
         },
         {

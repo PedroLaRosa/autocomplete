@@ -160,6 +160,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--on-behalf-of",
+          description:
+            "Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:    EXECUTION_ROLE – If you specify this value, scheduled runs use only the execution role that you specify in RoleArn. This is the default value.    ORIGIN_IDENTITY – If you specify this value, scheduled runs use the execution role that you specify in RoleArn, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.   If you don't specify this parameter, scheduled runs use EXECUTION_ROLE",
+          args: {
+            name: "string",
+            suggestions: ["EXECUTION_ROLE", "ORIGIN_IDENTITY"],
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -189,7 +198,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "delete-workflow",
       description:
-        "Deletes a workflow and all its versions. This operation permanently removes the workflow and cannot be undone. Amazon Managed Workflows for Apache Airflow Serverless ensures that all associated resources are properly cleaned up, including stopping any running executions, removing scheduled triggers, and cleaning up execution history. The deletion process respects the multi-tenant isolation boundaries and ensures that no residual data or configurations remain that could affect other customers or workflows",
+        "Deletes a workflow. By default, this operation deletes the workflow and all of its versions. To delete only a specific version, provide the WorkflowVersion parameter. This operation is permanent and can't be undone",
       options: [
         {
           name: "--workflow-arn",
@@ -1039,6 +1048,15 @@ const completionSpec: Fig.Spec = {
           description: "The trigger mode for the workflow execution",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--on-behalf-of",
+          description:
+            "Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:    EXECUTION_ROLE – If you specify this value, scheduled runs use only the execution role that you specify in RoleArn.    ORIGIN_IDENTITY – If you specify this value, scheduled runs use the execution role that you specify in RoleArn, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.    If you don't specify this parameter, the new workflow version uses EXECUTION_ROLE, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify ORIGIN_IDENTITY again. Scheduled runs of the new version then carry the identity context from your update request",
+          args: {
+            name: "string",
+            suggestions: ["EXECUTION_ROLE", "ORIGIN_IDENTITY"],
           },
         },
         {

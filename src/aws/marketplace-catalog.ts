@@ -368,7 +368,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--framework-id",
           description:
-            "The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, AMISecurity",
+            "The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, AMISecurity. Required when you use EntityIds in AssessmentTargetFilter",
           args: {
             name: "string",
           },
@@ -737,6 +737,85 @@ const completionSpec: Fig.Spec = {
           description: "The policy document to set; formatted in JSON",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "start-assessment",
+      description:
+        "Starts an assessment of a product entity against a framework. An assessment is the result of evaluating an entity against the controls of a framework. You choose the controls to run and provide the input that each control needs. The assessment runs asynchronously. This action returns the ID of the assessment immediately. To get its status and the results of each control, use the DescribeAssessment action. To find assessments that you started earlier, use the ListAssessments action",
+      options: [
+        {
+          name: "--catalog",
+          description:
+            "The catalog related to the request. Fixed value: AWSMarketplace",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "A unique token to identify the request to ensure idempotency",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--framework-id",
+          description:
+            "The unique identifier of the framework that defines the controls to run",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--entity-id",
+          description: "The unique ID of the product entity to assess",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--controls",
+          description:
+            "The controls to provide input for. Every control in the framework is included in the assessment, and a control that you don't specify gets no input. You can specify 1–100 controls",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--tags",
+          description:
+            "A map of tags to apply to the assessment when you create it. Each tag is a key-value pair. You can specify 1–200 tags",
+          args: {
+            name: "map",
           },
         },
         {
