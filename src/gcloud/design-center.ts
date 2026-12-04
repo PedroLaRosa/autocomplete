@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -75,7 +75,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -84,7 +84,7 @@ const optBillingProject: Fig.Option = {
 
 const optCatalog: Fig.Option = {
   name: "--catalog",
-  description: "The catalog id of the share resource",
+  description: "The catalog id of the revision resource",
   args: {
     name: "CATALOG",
     description: "String",
@@ -92,6 +92,15 @@ const optCatalog: Fig.Option = {
 };
 
 const optCatalog2: Fig.Option = {
+  name: "--catalog",
+  description: "The catalog id of the share resource",
+  args: {
+    name: "CATALOG",
+    description: "String",
+  },
+};
+
+const optCatalog3: Fig.Option = {
   name: "--catalog",
   description: "The catalog id of the template resource",
   args: {
@@ -112,7 +121,7 @@ const optComponent: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -141,7 +150,7 @@ const optCriticalityLevel: Fig.Option = {
 const optDeveloperConnectExportConfigBranch: Fig.Option = {
   name: "--developer-connect-export-config-branch",
   description:
-    "The branch in repo to which the content such as Infrastructure as Code (IaC) should be written to. If empty, ADC will create a branch and push the changes",
+    "The branch in repo to which the content such as Infrastructure as Code (IaC) should be written to. If empty, Application Design Center will create a branch and push the changes",
   args: {
     name: "DEVELOPER_CONNECT_EXPORT_CONFIG_BRANCH",
     description: "String",
@@ -180,6 +189,16 @@ const optEnvironment: Fig.Option = {
   },
 };
 
+const optExportIacConfigFormat: Fig.Option = {
+  name: "--export-iac-config-format",
+  description:
+    "IaC format of the export. Default is [IACFormat.TERRAFORM]. _EXPORT_IAC_CONFIG_FORMAT_ must be one of:",
+  args: {
+    name: "EXPORT_IAC_CONFIG_FORMAT",
+    suggestions: ["helm", "terraform"],
+  },
+};
+
 const optFilter: Fig.Option = {
   name: "--filter",
   description:
@@ -204,7 +223,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -221,6 +240,16 @@ const optFormat: Fig.Option = {
   },
 };
 
+const optGcsUri: Fig.Option = {
+  name: "--gcs-uri",
+  description:
+    "The Cloud Storage URI of the Terraform code (e.g., gs://my-bucket/iac)",
+  args: {
+    name: "GCS_URI",
+    description: "String",
+  },
+};
+
 const optIacFormat: Fig.Option = {
   name: "--iac-format",
   description: "The IaC format to generate. _IAC_FORMAT_ must be one of:",
@@ -230,10 +259,20 @@ const optIacFormat: Fig.Option = {
   },
 };
 
+const optIacModuleFromFile: Fig.Option = {
+  name: "--iac-module-from-file",
+  description:
+    "Path to a local YAML or JSON file containing the IaC module definition. Use a full or relative path to a local file containing the value of iac_module",
+  args: {
+    name: "IAC_MODULE_FROM_FILE",
+    template: "filepaths",
+  },
+};
+
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -271,7 +310,7 @@ const optLocation2: Fig.Option = {
 
 const optLocation3: Fig.Option = {
   name: "--location",
-  description: "The Cloud location for the space",
+  description: "The Cloud location for the application_template",
   args: {
     name: "LOCATION",
     description: "String",
@@ -280,7 +319,7 @@ const optLocation3: Fig.Option = {
 
 const optLocation4: Fig.Option = {
   name: "--location",
-  description: "The location id of the application resource",
+  description: "The Cloud location for the space",
   args: {
     name: "LOCATION",
     description: "String",
@@ -289,7 +328,7 @@ const optLocation4: Fig.Option = {
 
 const optLocation5: Fig.Option = {
   name: "--location",
-  description: "The location id of the applicationTemplate resource",
+  description: "The location id of the application resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -298,7 +337,7 @@ const optLocation5: Fig.Option = {
 
 const optLocation6: Fig.Option = {
   name: "--location",
-  description: "The location id of the catalog resource",
+  description: "The location id of the applicationTemplate resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -307,7 +346,7 @@ const optLocation6: Fig.Option = {
 
 const optLocation7: Fig.Option = {
   name: "--location",
-  description: "The location id of the component resource",
+  description: "The location id of the catalog resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -316,7 +355,7 @@ const optLocation7: Fig.Option = {
 
 const optLocation8: Fig.Option = {
   name: "--location",
-  description: "The location id of the operation resource",
+  description: "The location id of the component resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -325,7 +364,7 @@ const optLocation8: Fig.Option = {
 
 const optLocation9: Fig.Option = {
   name: "--location",
-  description: "The location id of the policy resource",
+  description: "The location id of the operation resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -334,7 +373,7 @@ const optLocation9: Fig.Option = {
 
 const optLocation10: Fig.Option = {
   name: "--location",
-  description: "The location id of the revision resource",
+  description: "The location id of the policy resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -343,7 +382,7 @@ const optLocation10: Fig.Option = {
 
 const optLocation11: Fig.Option = {
   name: "--location",
-  description: "The location id of the share resource",
+  description: "The location id of the revision resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -352,7 +391,7 @@ const optLocation11: Fig.Option = {
 
 const optLocation12: Fig.Option = {
   name: "--location",
-  description: "The location id of the space resource",
+  description: "The location id of the share resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -360,6 +399,15 @@ const optLocation12: Fig.Option = {
 };
 
 const optLocation13: Fig.Option = {
+  name: "--location",
+  description: "The location id of the space resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation14: Fig.Option = {
   name: "--location",
   description: "The location id of the template resource",
   args: {
@@ -378,6 +426,20 @@ const optNoAsync: Fig.Option = {
   name: "--no-async",
   description:
     "Return immediately, without waiting for the operation in progress to complete",
+  hidden: true,
+};
+
+const optNoTfConfigModuleGitProxyEnabled: Fig.Option = {
+  name: "--no-tf-config-module-git-proxy-enabled",
+  description:
+    "This is typically only valid for 3P components if ingested via devconnect URI. Typically, for 1P components, since they are sourced from public git repos, this field is not applicable",
+  hidden: true,
+};
+
+const optNoTfConfigModuleLocalReferencesEnabled: Fig.Option = {
+  name: "--no-tf-config-module-local-references-enabled",
+  description:
+    "If set, all the dependent modules will be downloaded from the target repository and referenced locally",
   hidden: true,
 };
 
@@ -411,6 +473,15 @@ const optQuiet: Fig.Option = {
   name: "--quiet",
   description:
     "Disable all interactive prompts when running `gcloud` commands. If input is required, defaults will be used, or an error will be raised",
+};
+
+const optSharedTemplate: Fig.Option = {
+  name: "--shared-template",
+  description: "The sharedTemplate id of the revision resource",
+  args: {
+    name: "SHARED_TEMPLATE",
+    description: "String",
+  },
 };
 
 const optSortBy: Fig.Option = {
@@ -514,6 +585,27 @@ const optSpace10: Fig.Option = {
   },
 };
 
+const optTemplate: Fig.Option = {
+  name: "--template",
+  description: "The template id of the revision resource",
+  args: {
+    name: "TEMPLATE",
+    description: "String",
+  },
+};
+
+const optTfConfigModuleGitProxyEnabled: Fig.Option = {
+  name: "--tf-config-module-git-proxy-enabled",
+  description:
+    "This is typically only valid for 3P components if ingested via devconnect URI. Typically, for 1P components, since they are sourced from public git repos, this field is not applicable",
+};
+
+const optTfConfigModuleLocalReferencesEnabled: Fig.Option = {
+  name: "--tf-config-module-local-references-enabled",
+  description:
+    "If set, all the dependent modules will be downloaded from the target repository and referenced locally",
+};
+
 const optTraceToken: Fig.Option = {
   name: "--trace-token",
   description:
@@ -539,7 +631,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -695,7 +787,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation8,
+            optLocation9,
             optLogHttp,
             optProject,
             optQuiet,
@@ -725,7 +817,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation8,
+            optLocation9,
             optLogHttp,
             optProject,
             optQuiet,
@@ -755,7 +847,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation8,
+            optLocation9,
             optLogHttp,
             optProject,
             optQuiet,
@@ -816,7 +908,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation8,
+            optLocation9,
             optLogHttp,
             optProject,
             optQuiet,
@@ -876,7 +968,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation5,
+                optLocation6,
                 optLogHttp,
                 optProject,
                 optQuiet,
@@ -1125,7 +1217,7 @@ const completionSpec: Fig.Spec = {
                         },
                         optImpersonateServiceAccount,
                         optLimit,
-                        optLocation7,
+                        optLocation8,
                         optLogHttp,
                         optNoUri,
                         optPageSize,
@@ -1412,12 +1504,26 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation7,
+                    {
+                      name: "--input-variable-aliases",
+                      description:
+                        "Input variable aliases defined on this live component",
+                      args: {
+                        name: "INPUT_VARIABLE_ALIASES",
+                      },
+                    },
+                    optLocation8,
                     optLogHttp,
                     {
                       name: "--no-criticality-mission-critical",
                       description:
                         "Indicates mission-critical Application, Service, or Workload. Deprecated: Please refer to type instead",
+                      hidden: true,
+                    },
+                    {
+                      name: "--no-use-as-root-module",
+                      description:
+                        "Whether the component is exported as a separate terraform root module in a composite application template. If this is false, then native components will be exported as a submodule of a separate terraform root module",
                       hidden: true,
                     },
                     {
@@ -1450,6 +1556,11 @@ const completionSpec: Fig.Spec = {
                     },
                     optSpace6,
                     optTraceToken,
+                    {
+                      name: "--use-as-root-module",
+                      description:
+                        "Whether the component is exported as a separate terraform root module in a composite application template. If this is false, then native components will be exported as a submodule of a separate terraform root module",
+                    },
                     optUserOutputEnabled,
                     optVerbosity,
                   ],
@@ -1481,7 +1592,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation7,
+                    optLocation8,
                     optLogHttp,
                     {
                       name: "--no-force",
@@ -1519,7 +1630,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation7,
+                    optLocation8,
                     optLogHttp,
                     optProject,
                     optQuiet,
@@ -1553,7 +1664,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optImpersonateServiceAccount,
                     optLimit,
-                    optLocation5,
+                    optLocation6,
                     optLogHttp,
                     optNoUri,
                     optPageSize,
@@ -1595,6 +1706,14 @@ const completionSpec: Fig.Spec = {
                         "Add new value to attributes_operator_owners list. Operator team that ensures runtime and operations",
                       args: {
                         name: "ADD_ATTRIBUTES_OPERATOR_OWNERS",
+                      },
+                    },
+                    {
+                      name: "--add-input-variable-aliases",
+                      description:
+                        "Add new value to input_variable_aliases list. Input variable aliases defined on this live component",
+                      args: {
+                        name: "ADD_INPUT_VARIABLE_ALIASES",
                       },
                     },
                     {
@@ -1679,6 +1798,11 @@ const completionSpec: Fig.Spec = {
                         "Clear attributes_operator_owners value and set to empty list",
                     },
                     {
+                      name: "--clear-input-variable-aliases",
+                      description:
+                        "Clear input_variable_aliases value and set to empty list",
+                    },
+                    {
                       name: "--clear-parameters",
                       description:
                         "Clear parameters value and set to empty list",
@@ -1735,7 +1859,15 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation7,
+                    {
+                      name: "--input-variable-aliases",
+                      description:
+                        "Set input_variable_aliases to new value. Input variable aliases defined on this live component",
+                      args: {
+                        name: "INPUT_VARIABLE_ALIASES",
+                      },
+                    },
+                    optLocation8,
                     optLogHttp,
                     {
                       name: "--no-clear-application-info",
@@ -1762,6 +1894,12 @@ const completionSpec: Fig.Spec = {
                       hidden: true,
                     },
                     {
+                      name: "--no-clear-input-variable-aliases",
+                      description:
+                        "Clear input_variable_aliases value and set to empty list",
+                      hidden: true,
+                    },
+                    {
                       name: "--no-clear-parameters",
                       description:
                         "Clear parameters value and set to empty list",
@@ -1771,6 +1909,11 @@ const completionSpec: Fig.Spec = {
                       name: "--no-criticality-mission-critical",
                       description:
                         "Indicates mission-critical Application, Service, or Workload. Deprecated: Please refer to type instead",
+                    },
+                    {
+                      name: "--no-use-as-root-module",
+                      description:
+                        "Whether the component is exported as a separate terraform root module in a composite application template. If this is false, then native components will be exported as a submodule of a separate terraform root module",
                     },
                     {
                       name: "--parameters",
@@ -1807,6 +1950,14 @@ const completionSpec: Fig.Spec = {
                       },
                     },
                     {
+                      name: "--remove-input-variable-aliases",
+                      description:
+                        "Remove existing value from input_variable_aliases list. Input variable aliases defined on this live component",
+                      args: {
+                        name: "REMOVE_INPUT_VARIABLE_ALIASES",
+                      },
+                    },
+                    {
                       name: "--remove-parameters",
                       description:
                         "Remove existing value from parameters list. The component parameters",
@@ -1824,6 +1975,11 @@ const completionSpec: Fig.Spec = {
                     },
                     optSpace6,
                     optTraceToken,
+                    {
+                      name: "--use-as-root-module",
+                      description:
+                        "Whether the component is exported as a separate terraform root module in a composite application template. If this is false, then native components will be exported as a submodule of a separate terraform root module. Use *--use-as-root-module* to enable and *--no-use-as-root-module* to disable",
+                    },
                     optUserOutputEnabled,
                     optVerbosity,
                   ],
@@ -1873,7 +2029,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--composition-type",
                   description:
-                    "The composition type of the applicationTemplate: STANDARD OR COMPOSITE. This is a create time only param. In future, we may support conversion from STANDARD to COMPOSITE. _COMPOSITION_TYPE_ must be one of:",
+                    "The composition type of the applicationTemplate: STANDARD OR COMPOSITE. This is a create time only param. _COMPOSITION_TYPE_ must be one of:",
                   args: {
                     name: "COMPOSITION_TYPE",
                     suggestions: ["composite", "standard"],
@@ -1904,8 +2060,20 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation5,
+                {
+                  name: "--inputs-as-root-module-variables",
+                  description:
+                    "If true, exposes all inputs as root module variables. This is only supported for STANDARD composition type templates",
+                  hidden: true,
+                },
+                optLocation6,
                 optLogHttp,
+                {
+                  name: "--no-inputs-as-root-module-variables",
+                  description:
+                    "If true, exposes all inputs as root module variables. This is only supported for STANDARD composition type templates",
+                  hidden: true,
+                },
                 optProject,
                 optQuiet,
                 {
@@ -1965,7 +2133,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation5,
+                optLocation6,
                 optLogHttp,
                 {
                   name: "--no-force",
@@ -2002,11 +2170,62 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation5,
+                optLocation6,
                 optLogHttp,
                 optProject,
                 optQuiet,
                 optSpace4,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "APPLICATION_TEMPLATE",
+                description:
+                  "ID of the applicationTemplate or fully qualified identifier for the applicationTemplate",
+              },
+            },
+            {
+              name: "export",
+              description: "Export IaC for an application template",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optArtifactLocationGcsUri,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optConnection,
+                optDeveloperConnectExportConfigBranch,
+                optDeveloperConnectExportConfigDir,
+                optDeveloperConnectExportConfigRepoUri,
+                optExportIacConfigFormat,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--location",
+                  description:
+                    "For resources [application_template, developer-connect-export-config-repo-uri], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+                  args: {
+                    name: "LOCATION",
+                    description: "String",
+                  },
+                },
+                optLogHttp,
+                optNoAsync,
+                optNoTfConfigModuleGitProxyEnabled,
+                optNoTfConfigModuleLocalReferencesEnabled,
+                optProject,
+                optQuiet,
+                optSpace4,
+                optTfConfigModuleGitProxyEnabled,
+                optTfConfigModuleLocalReferencesEnabled,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -2090,15 +2309,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                {
-                  name: "--location",
-                  description:
-                    "The Cloud location for the application_template",
-                  args: {
-                    name: "LOCATION",
-                    description: "String",
-                  },
-                },
+                optLocation3,
                 optLogHttp,
                 optNoAsync,
                 optProject,
@@ -2170,14 +2381,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                {
-                  name: "--shared-template",
-                  description: "The sharedTemplate id of the revision resource",
-                  args: {
-                    name: "SHARED_TEMPLATE",
-                    description: "String",
-                  },
-                },
+                optSharedTemplate,
                 {
                   name: "--shared-template-revision-uri",
                   description:
@@ -2219,38 +2423,14 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                {
-                  name: "--gcs-uri",
-                  description:
-                    "The Cloud Storage URI of the Terraform code (e.g., gs://my-bucket/iac)",
-                  args: {
-                    name: "GCS_URI",
-                    description: "String",
-                  },
-                },
+                optGcsUri,
                 {
                   name: "--help",
                   description: "Display detailed help",
                 },
-                {
-                  name: "--iac-module-from-file",
-                  description:
-                    "Path to a local YAML or JSON file containing the IaC module definition. Use a full or relative path to a local file containing the value of iac_module",
-                  args: {
-                    name: "IAC_MODULE_FROM_FILE",
-                    template: "filepaths",
-                  },
-                },
+                optIacModuleFromFile,
                 optImpersonateServiceAccount,
-                {
-                  name: "--location",
-                  description:
-                    "The Cloud location for the application_template",
-                  args: {
-                    name: "LOCATION",
-                    description: "String",
-                  },
-                },
+                optLocation3,
                 optLogHttp,
                 {
                   name: "--no-allow-partial-import",
@@ -2281,6 +2461,138 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "ingest-iac",
+              description:
+                "Ingest Infrastructure as Code (IaC) for an application template",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--developer-connect-branch",
+                  description: "The branch to read the IaC from (e.g., `main`)",
+                  args: {
+                    name: "DEVELOPER_CONNECT_BRANCH",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--developer-connect-commit-sha",
+                  description:
+                    "The full SHA of the commit to read the IaC from",
+                  args: {
+                    name: "DEVELOPER_CONNECT_COMMIT_SHA",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--developer-connect-dir",
+                  description:
+                    "The directory, relative to the repository root, to read the IaC from (e.g., `dir1/dir2`). Use `/` for the repository root",
+                  priority: 100,
+                  args: {
+                    name: "DEVELOPER_CONNECT_DIR",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--developer-connect-ref-tag",
+                  description: "The tag to read the IaC from (e.g., `v1.2.3`)",
+                  args: {
+                    name: "DEVELOPER_CONNECT_REF_TAG",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--developer-connect-repo-uri",
+                  description:
+                    "The Developer Connect Git repository link, formatted as `projects/{project}/locations/{location}/connections/{connection}/gitRepositoryLinks/{gitRepositoryLink}`",
+                  priority: 100,
+                  args: {
+                    name: "DEVELOPER_CONNECT_REPO_URI",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                optGcsUri,
+                {
+                  name: "--git-source-dir",
+                  description:
+                    "The directory, relative to the repository root, to read from",
+                  args: {
+                    name: "GIT_SOURCE_DIR",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--git-source-ref-tag",
+                  description: "The Git reference tag to read the IaC from",
+                  priority: 100,
+                  args: {
+                    name: "GIT_SOURCE_REF_TAG",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--git-source-repo",
+                  description:
+                    "The HTTPS URL of the public Git repository (e.g., `https://github.com/my-org/my-repo`)",
+                  priority: 100,
+                  args: {
+                    name: "GIT_SOURCE_REPO",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optIacModuleFromFile,
+                optImpersonateServiceAccount,
+                optLocation3,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-raw-terraform-import-enabled",
+                  description:
+                    "If set, ingest the IaC as raw Terraform without converting it to application template components",
+                  hidden: true,
+                },
+                {
+                  name: "--no-validate-catalog-compatibility",
+                  description:
+                    "If set, validate that the IaC is compatible with the catalog",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--raw-terraform-import-enabled",
+                  description:
+                    "If set, ingest the IaC as raw Terraform without converting it to application template components",
+                },
+                optSpace2,
+                optTraceToken,
+                optUserOutputEnabled,
+                {
+                  name: "--validate-catalog-compatibility",
+                  description:
+                    "If set, validate that the IaC is compatible with the catalog",
+                },
+                optVerbosity,
+              ],
+              args: {
+                name: "APPLICATION_TEMPLATE",
+                description:
+                  "ID of the application_template or fully qualified identifier for the application_template",
+              },
+            },
+            {
               name: "list",
               description: "List application templates",
               options: [
@@ -2298,7 +2610,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLimit,
-                optLocation12,
+                optLocation13,
                 optLogHttp,
                 optNoUri,
                 optPageSize,
@@ -2328,12 +2640,21 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--apply-conditions",
                       description:
-                        "Conditions for applying the policy. Condition accepts AppTemplate parameters like criticality, environment only",
+                        "Conditions for applying the policy. Condition accepts the `criticality` and `environment` parameters from the application template",
                       args: {
                         name: "APPLY_CONDITIONS",
                       },
                     },
                     optBillingProject,
+                    {
+                      name: "--cloud-control-configs",
+                      description:
+                        "Parameter values for the cloud controls of the policy's framework, grouped by cloud control. Only honored when framework parameter support is enabled for the project; ignored otherwise",
+                      hidden: true,
+                      args: {
+                        name: "CLOUD_CONTROL_CONFIGS",
+                      },
+                    },
                     optConfiguration,
                     {
                       name: "--description",
@@ -2359,7 +2680,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation9,
+                    optLocation10,
                     optLogHttp,
                     {
                       name: "--policy-revision-uri",
@@ -2372,7 +2693,7 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--policy-type",
                       description:
-                        "The policy type. Policy type will be used to determine the domain of the policy. _POLICY_TYPE_ must be (only one value is supported):",
+                        "The policy type. Policy type is used to determine the domain of the policy. _POLICY_TYPE_ must be (only one value is supported):",
                       priority: 100,
                       args: {
                         name: "POLICY_TYPE",
@@ -2418,7 +2739,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation9,
+                    optLocation10,
                     optLogHttp,
                     optProject,
                     optQuiet,
@@ -2451,7 +2772,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation9,
+                    optLocation10,
                     optLogHttp,
                     optProject,
                     optQuiet,
@@ -2486,7 +2807,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optImpersonateServiceAccount,
                     optLimit,
-                    optLocation5,
+                    optLocation6,
                     optLogHttp,
                     optNoUri,
                     optPageSize,
@@ -2510,16 +2831,25 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--add-apply-conditions",
                       description:
-                        "Add new value to apply_conditions list. Conditions for applying the policy. Condition accepts AppTemplate parameters like criticality, environment only",
+                        "Add new value to apply_conditions list. Conditions for applying the policy. Condition accepts the `criticality` and `environment` parameters from the application template",
                       args: {
                         name: "ADD_APPLY_CONDITIONS",
+                      },
+                    },
+                    {
+                      name: "--add-cloud-control-configs",
+                      description:
+                        "Add new value to cloud_control_configs list",
+                      hidden: true,
+                      args: {
+                        name: "ADD_CLOUD_CONTROL_CONFIGS",
                       },
                     },
                     optApplicationTemplate3,
                     {
                       name: "--apply-conditions",
                       description:
-                        "Set apply_conditions to new value. Conditions for applying the policy. Condition accepts AppTemplate parameters like criticality, environment only",
+                        "Set apply_conditions to new value. Conditions for applying the policy. Condition accepts the `criticality` and `environment` parameters from the application template",
                       args: {
                         name: "APPLY_CONDITIONS",
                       },
@@ -2529,6 +2859,20 @@ const completionSpec: Fig.Spec = {
                       name: "--clear-apply-conditions",
                       description:
                         "Clear apply_conditions value and set to empty list",
+                    },
+                    {
+                      name: "--clear-cloud-control-configs",
+                      description:
+                        "Clear cloud_control_configs value and set to empty list",
+                      hidden: true,
+                    },
+                    {
+                      name: "--cloud-control-configs",
+                      description: "Set cloud_control_configs to new value",
+                      hidden: true,
+                      args: {
+                        name: "CLOUD_CONTROL_CONFIGS",
+                      },
                     },
                     optConfiguration,
                     {
@@ -2555,12 +2899,18 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation9,
+                    optLocation10,
                     optLogHttp,
                     {
                       name: "--no-clear-apply-conditions",
                       description:
                         "Clear apply_conditions value and set to empty list",
+                      hidden: true,
+                    },
+                    {
+                      name: "--no-clear-cloud-control-configs",
+                      description:
+                        "Clear cloud_control_configs value and set to empty list",
                       hidden: true,
                     },
                     {
@@ -2574,7 +2924,7 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--policy-type",
                       description:
-                        "The policy type. Policy type will be used to determine the domain of the policy. _POLICY_TYPE_ must be (only one value is supported):",
+                        "The policy type. Policy type is used to determine the domain of the policy. _POLICY_TYPE_ must be (only one value is supported):",
                       args: {
                         name: "POLICY_TYPE",
                         suggestions: ["compliance-framework"],
@@ -2593,9 +2943,18 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--remove-apply-conditions",
                       description:
-                        "Remove existing value from apply_conditions list. Conditions for applying the policy. Condition accepts AppTemplate parameters like criticality, environment only",
+                        "Remove existing value from apply_conditions list. Conditions for applying the policy. Condition accepts the `criticality` and `environment` parameters from the application template",
                       args: {
                         name: "REMOVE_APPLY_CONDITIONS",
+                      },
+                    },
+                    {
+                      name: "--remove-cloud-control-configs",
+                      description:
+                        "Remove existing value from cloud_control_configs list",
+                      hidden: true,
+                      args: {
+                        name: "REMOVE_CLOUD_CONTROL_CONFIGS",
                       },
                     },
                     optSpace7,
@@ -2652,7 +3011,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation10,
+                    optLocation11,
                     optLogHttp,
                     optProject,
                     optQuiet,
@@ -2684,11 +3043,64 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation10,
+                    optLocation11,
                     optLogHttp,
                     optProject,
                     optQuiet,
                     optSpace8,
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "REVISION",
+                    description:
+                      "ID of the revision or fully qualified identifier for the revision",
+                  },
+                },
+                {
+                  name: "export",
+                  description:
+                    "Export IaC for an application template revision",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optApplicationTemplate4,
+                    optArtifactLocationGcsUri,
+                    optAsync,
+                    optBillingProject,
+                    optConfiguration,
+                    optConnection,
+                    optDeveloperConnectExportConfigBranch,
+                    optDeveloperConnectExportConfigDir,
+                    optDeveloperConnectExportConfigRepoUri,
+                    optExportIacConfigFormat,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    {
+                      name: "--location",
+                      description:
+                        "For resources [revision, developer-connect-export-config-repo-uri], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+                      args: {
+                        name: "LOCATION",
+                        description: "String",
+                      },
+                    },
+                    optLogHttp,
+                    optNoAsync,
+                    optNoTfConfigModuleGitProxyEnabled,
+                    optNoTfConfigModuleLocalReferencesEnabled,
+                    optProject,
+                    optQuiet,
+                    optSpace8,
+                    optTfConfigModuleGitProxyEnabled,
+                    optTfConfigModuleLocalReferencesEnabled,
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
@@ -2765,7 +3177,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optImpersonateServiceAccount,
                     optLimit,
-                    optLocation5,
+                    optLocation6,
                     optLogHttp,
                     optNoUri,
                     optPageSize,
@@ -2800,6 +3212,40 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optVerbosity,
               ],
+            },
+            {
+              name: "snapshot",
+              description: "Snapshot an application template",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation6,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optSpace4,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "APPLICATION_TEMPLATE",
+                description:
+                  "ID of the applicationTemplate or fully qualified identifier for the applicationTemplate",
+              },
             },
             {
               name: "update",
@@ -2898,7 +3344,13 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation5,
+                {
+                  name: "--inputs-as-root-module-variables",
+                  description:
+                    "If true, exposes all inputs as root module variables. This is only supported for STANDARD composition type templates",
+                  hidden: true,
+                },
+                optLocation6,
                 optLogHttp,
                 {
                   name: "--no-clear-application-parameters",
@@ -2928,6 +3380,12 @@ const completionSpec: Fig.Spec = {
                   name: "--no-clear-saas-runtime-context-names",
                   description:
                     "Clear saas_runtime_context_names value and set to empty list",
+                  hidden: true,
+                },
+                {
+                  name: "--no-inputs-as-root-module-variables",
+                  description:
+                    "If true, exposes all inputs as root module variables. This is only supported for STANDARD composition type templates",
                   hidden: true,
                 },
                 optProject,
@@ -3198,7 +3656,7 @@ const completionSpec: Fig.Spec = {
                   name: "--import-existing-resources",
                   description: "Import existing resources into the application",
                 },
-                optLocation4,
+                optLocation5,
                 optLogHttp,
                 {
                   name: "--no-criticality-mission-critical",
@@ -3304,7 +3762,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation4,
+                optLocation5,
                 optLogHttp,
                 optNoAsync,
                 {
@@ -3413,11 +3871,64 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation4,
+                optLocation5,
                 optLogHttp,
                 optProject,
                 optQuiet,
                 optSpace3,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "APPLICATION",
+                description:
+                  "ID of the application or fully qualified identifier for the application",
+              },
+            },
+            {
+              name: "export",
+              description: "Export IaC for an application",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optArtifactLocationGcsUri,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optConnection,
+                optDeveloperConnectExportConfigBranch,
+                optDeveloperConnectExportConfigDir,
+                optDeveloperConnectExportConfigRepoUri,
+                optExportIacConfigFormat,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optIacFormat,
+                optImpersonateServiceAccount,
+                {
+                  name: "--location",
+                  description:
+                    "For resources [application, developer-connect-export-config-repo-uri], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+                  args: {
+                    name: "LOCATION",
+                    description: "String",
+                  },
+                },
+                optLogHttp,
+                optNoAsync,
+                optNoTfConfigModuleGitProxyEnabled,
+                optNoTfConfigModuleLocalReferencesEnabled,
+                optProject,
+                optQuiet,
+                optSpace3,
+                optTfConfigModuleGitProxyEnabled,
+                optTfConfigModuleLocalReferencesEnabled,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -3534,28 +4045,12 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                {
-                  name: "--gcs-uri",
-                  description:
-                    "The Cloud Storage URI of the Terraform code (e.g., gs://my-bucket/iac)",
-                  args: {
-                    name: "GCS_URI",
-                    description: "String",
-                  },
-                },
+                optGcsUri,
                 {
                   name: "--help",
                   description: "Display detailed help",
                 },
-                {
-                  name: "--iac-module-from-file",
-                  description:
-                    "Path to a local YAML or JSON file containing the IaC module definition. Use a full or relative path to a local file containing the value of iac_module",
-                  args: {
-                    name: "IAC_MODULE_FROM_FILE",
-                    template: "filepaths",
-                  },
-                },
+                optIacModuleFromFile,
                 optImpersonateServiceAccount,
                 optLocation2,
                 optLogHttp,
@@ -3605,7 +4100,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLimit,
-                optLocation12,
+                optLocation13,
                 optLogHttp,
                 optNoUri,
                 optPageSize,
@@ -3670,6 +4165,40 @@ const completionSpec: Fig.Spec = {
                     name: "WORKER_POOL",
                   },
                 },
+              ],
+              args: {
+                name: "APPLICATION",
+                description:
+                  "ID of the application or fully qualified identifier for the application",
+              },
+            },
+            {
+              name: "recommend-iam-roles",
+              description:
+                "Get recommended IAM roles for a Design Center application",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optSpace2,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
               ],
               args: {
                 name: "APPLICATION",
@@ -3954,7 +4483,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Import existing resources into the application. Use *--import-existing-resources* to enable and *--no-import-existing-resources* to disable",
                 },
-                optLocation4,
+                optLocation5,
                 optLogHttp,
                 {
                   name: "--no-clear-app-parameters",
@@ -4227,7 +4756,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation6,
+                optLocation7,
                 optLogHttp,
                 optProject,
                 optQuiet,
@@ -4264,7 +4793,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation6,
+                optLocation7,
                 optLogHttp,
                 optNoAsync,
                 {
@@ -4302,7 +4831,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation6,
+                optLocation7,
                 optLogHttp,
                 optProject,
                 optQuiet,
@@ -4335,7 +4864,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLimit,
-                optLocation12,
+                optLocation13,
                 optLogHttp,
                 optNoUri,
                 optPageSize,
@@ -4361,7 +4890,7 @@ const completionSpec: Fig.Spec = {
                     optAccount,
                     optAsync,
                     optBillingProject,
-                    optCatalog,
+                    optCatalog2,
                     optConfiguration,
                     {
                       name: "--destination-space",
@@ -4413,7 +4942,7 @@ const completionSpec: Fig.Spec = {
                     optAccount,
                     optAsync,
                     optBillingProject,
-                    optCatalog,
+                    optCatalog2,
                     optConfiguration,
                     optFlagsFile,
                     optFlatten,
@@ -4423,7 +4952,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation11,
+                    optLocation12,
                     optLogHttp,
                     optNoAsync,
                     optProject,
@@ -4446,7 +4975,7 @@ const completionSpec: Fig.Spec = {
                     optAccessTokenFile,
                     optAccount,
                     optBillingProject,
-                    optCatalog,
+                    optCatalog2,
                     optConfiguration,
                     optFlagsFile,
                     optFlatten,
@@ -4456,7 +4985,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation11,
+                    optLocation12,
                     optLogHttp,
                     optProject,
                     optQuiet,
@@ -4499,7 +5028,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optImpersonateServiceAccount,
                     optLimit,
-                    optLocation6,
+                    optLocation7,
                     optLogHttp,
                     optNoUri,
                     optPageSize,
@@ -4521,7 +5050,7 @@ const completionSpec: Fig.Spec = {
                     optAccount,
                     optAsync,
                     optBillingProject,
-                    optCatalog,
+                    optCatalog2,
                     optConfiguration,
                     optFlagsFile,
                     optFlatten,
@@ -4531,7 +5060,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation11,
+                    optLocation12,
                     optLogHttp,
                     optNoAsync,
                     optProject,
@@ -4580,7 +5109,7 @@ const completionSpec: Fig.Spec = {
                     optAccessTokenFile,
                     optAccount,
                     optBillingProject,
-                    optCatalog2,
+                    optCatalog3,
                     optConfiguration,
                     {
                       name: "--description",
@@ -4606,7 +5135,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation13,
+                    optLocation14,
                     optLogHttp,
                     optProject,
                     optQuiet,
@@ -4614,7 +5143,7 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--template-category",
                       description:
-                        "The category of the ADC template. _TEMPLATE_CATEGORY_ must be one of:",
+                        "The category of the Application Design Center application template. _TEMPLATE_CATEGORY_ must be one of:",
                       priority: 100,
                       args: {
                         name: "TEMPLATE_CATEGORY",
@@ -4630,7 +5159,7 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--type",
                       description:
-                        "The Application Design Center assembly template type. _TYPE_ must be one of:",
+                        "The Application Design Center application template type. _TYPE_ must be one of:",
                       args: {
                         name: "TYPE",
                         suggestions: [
@@ -4664,7 +5193,7 @@ const completionSpec: Fig.Spec = {
                     optAccount,
                     optAsync,
                     optBillingProject,
-                    optCatalog2,
+                    optCatalog3,
                     optConfiguration,
                     optFlagsFile,
                     optFlatten,
@@ -4679,7 +5208,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation13,
+                    optLocation14,
                     optLogHttp,
                     optNoAsync,
                     {
@@ -4708,7 +5237,7 @@ const completionSpec: Fig.Spec = {
                     optAccessTokenFile,
                     optAccount,
                     optBillingProject,
-                    optCatalog2,
+                    optCatalog3,
                     optConfiguration,
                     optFlagsFile,
                     optFlatten,
@@ -4718,7 +5247,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation13,
+                    optLocation14,
                     optLogHttp,
                     optProject,
                     optQuiet,
@@ -4761,7 +5290,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optImpersonateServiceAccount,
                     optLimit,
-                    optLocation6,
+                    optLocation7,
                     optLogHttp,
                     optNoUri,
                     optPageSize,
@@ -4956,15 +5485,7 @@ const completionSpec: Fig.Spec = {
                         optAccount,
                         optAsync,
                         optBillingProject,
-                        {
-                          name: "--catalog",
-                          description:
-                            "The catalog id of the revision resource",
-                          args: {
-                            name: "CATALOG",
-                            description: "String",
-                          },
-                        },
+                        optCatalog,
                         optConfiguration,
                         optFlagsFile,
                         optFlatten,
@@ -4974,21 +5495,13 @@ const completionSpec: Fig.Spec = {
                           description: "Display detailed help",
                         },
                         optImpersonateServiceAccount,
-                        optLocation10,
+                        optLocation11,
                         optLogHttp,
                         optNoAsync,
                         optProject,
                         optQuiet,
                         optSpace8,
-                        {
-                          name: "--template",
-                          description:
-                            "The template id of the revision resource",
-                          args: {
-                            name: "TEMPLATE",
-                            description: "String",
-                          },
-                        },
+                        optTemplate,
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
@@ -5006,15 +5519,7 @@ const completionSpec: Fig.Spec = {
                         optAccessTokenFile,
                         optAccount,
                         optBillingProject,
-                        {
-                          name: "--catalog",
-                          description:
-                            "The catalog id of the revision resource",
-                          args: {
-                            name: "CATALOG",
-                            description: "String",
-                          },
-                        },
+                        optCatalog,
                         optConfiguration,
                         optFlagsFile,
                         optFlatten,
@@ -5024,20 +5529,47 @@ const completionSpec: Fig.Spec = {
                           description: "Display detailed help",
                         },
                         optImpersonateServiceAccount,
-                        optLocation10,
+                        optLocation11,
                         optLogHttp,
                         optProject,
                         optQuiet,
                         optSpace8,
+                        optTemplate,
+                        optTraceToken,
+                        optUserOutputEnabled,
+                        optVerbosity,
+                      ],
+                      args: {
+                        name: "REVISION",
+                        description:
+                          "ID of the revision or fully qualified identifier for the revision",
+                      },
+                    },
+                    {
+                      name: "fetch-assessment-report",
+                      description:
+                        "Fetch the assessment report of a catalog template revision",
+                      hidden: true,
+                      options: [
+                        optAccessTokenFile,
+                        optAccount,
+                        optBillingProject,
+                        optCatalog,
+                        optConfiguration,
+                        optFlagsFile,
+                        optFlatten,
+                        optFormat,
                         {
-                          name: "--template",
-                          description:
-                            "The template id of the revision resource",
-                          args: {
-                            name: "TEMPLATE",
-                            description: "String",
-                          },
+                          name: "--help",
+                          description: "Display detailed help",
                         },
+                        optImpersonateServiceAccount,
+                        optLocation11,
+                        optLogHttp,
+                        optProject,
+                        optQuiet,
+                        optSpace8,
+                        optTemplate,
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
@@ -5055,7 +5587,7 @@ const completionSpec: Fig.Spec = {
                         optAccessTokenFile,
                         optAccount,
                         optBillingProject,
-                        optCatalog2,
+                        optCatalog3,
                         optConfiguration,
                         optFilter,
                         optFlagsFile,
@@ -5067,7 +5599,7 @@ const completionSpec: Fig.Spec = {
                         },
                         optImpersonateServiceAccount,
                         optLimit,
-                        optLocation13,
+                        optLocation14,
                         optLogHttp,
                         optNoUri,
                         optPageSize,
@@ -5120,7 +5652,7 @@ const completionSpec: Fig.Spec = {
                     optAccessTokenFile,
                     optAccount,
                     optBillingProject,
-                    optCatalog2,
+                    optCatalog3,
                     optConfiguration,
                     {
                       name: "--description",
@@ -5146,7 +5678,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation13,
+                    optLocation14,
                     optLogHttp,
                     optProject,
                     optQuiet,
@@ -5154,7 +5686,7 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--template-category",
                       description:
-                        "The category of the ADC template. _TEMPLATE_CATEGORY_ must be one of:",
+                        "The category of the Application Design Center application template. _TEMPLATE_CATEGORY_ must be one of:",
                       args: {
                         name: "TEMPLATE_CATEGORY",
                         suggestions: [
@@ -5169,7 +5701,7 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--type",
                       description:
-                        "The Application Design Center assembly template type. _TYPE_ must be one of:",
+                        "The Application Design Center application template type. _TYPE_ must be one of:",
                       args: {
                         name: "TYPE",
                         suggestions: [
@@ -5249,7 +5781,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation6,
+                optLocation7,
                 optLogHttp,
                 optProject,
                 optQuiet,
@@ -5320,7 +5852,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--gcs-bucket",
               description:
-                "An existing Google Cloud Storage bucket that you want to use instead of creating a new bucket during ADC setup. If not provided, a default bucket is created during setup. The bucket must exist in the same project as the space. If the bucket name does not exist in the same project as the space, the request fails with an INVALID_ARGUMENT error. If you do not have access to the bucket, the request fails with a PERMISSION_DENIED error. Format: {$bucket_name} For example, if the Cloud Storage bucket URI is gs:\\/\\/{$bucket_name}, the format is {$bucket_name}",
+                "An existing Google Cloud Storage bucket that you want to use instead of creating a new bucket during Application Design Center setup. If not provided, a default bucket is created during setup. The bucket must exist in the same project as the space. If the bucket name does not exist in the same project as the space, the request fails with an INVALID_ARGUMENT error. If you do not have access to the bucket, the request fails with a PERMISSION_DENIED error. Format: {$bucket_name} For example, if the Cloud Storage bucket URI is gs:\\/\\/{$bucket_name}, the format is {$bucket_name}",
               args: {
                 name: "GCS_BUCKET",
                 description: "String",
@@ -5331,7 +5863,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation12,
+            optLocation13,
             optLogHttp,
             {
               name: "--no-enable-gcp-shared-templates",
@@ -5379,7 +5911,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation12,
+            optLocation13,
             optLogHttp,
             {
               name: "--no-force",
@@ -5415,10 +5947,62 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation12,
+            optLocation13,
             optLogHttp,
             optProject,
             optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "SPACE",
+            description:
+              "ID of the space or fully qualified identifier for the space",
+          },
+        },
+        {
+          name: "generate-terraform-assessment-report",
+          description:
+            "Generate a Terraform assessment report in a design center space",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--additional-frameworks",
+              description: "Additional frameworks to run assessment against",
+              args: {
+                name: "FRAMEWORK",
+                description: "List",
+              },
+            },
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation4,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--terraform-plan",
+              description:
+                "Path to the Terraform plan file (JSON format). Use a full or relative path to a local file containing the value of terraform_plan",
+              priority: 100,
+              args: {
+                name: "TERRAFORM_PLAN",
+                template: "filepaths",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -5447,7 +6031,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLimit,
-            optLocation3,
+            optLocation4,
             optLogHttp,
             optPageSize,
             optProject,
@@ -5567,7 +6151,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation3,
+            optLocation4,
             optLogHttp,
             optProject,
             optQuiet,
@@ -5671,7 +6255,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLimit,
-                optLocation12,
+                optLocation13,
                 optLogHttp,
                 {
                   name: "--no-google-catalog",
@@ -5715,7 +6299,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLocation10,
+                    optLocation11,
                     optLogHttp,
                     {
                       name: "--no-google-catalog",
@@ -5724,15 +6308,7 @@ const completionSpec: Fig.Spec = {
                       hidden: true,
                     },
                     optQuiet,
-                    {
-                      name: "--shared-template",
-                      description:
-                        "The sharedTemplate id of the revision resource",
-                      args: {
-                        name: "SHARED_TEMPLATE",
-                        description: "String",
-                      },
-                    },
+                    optSharedTemplate,
                     optSpace8,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -5742,6 +6318,47 @@ const completionSpec: Fig.Spec = {
                     name: "REVISION",
                     description:
                       "ID of the revision or fully qualified identifier for the sharedTemplateRevision. Format: projects/$project/locations/$location/spaces/$space/sharedTemplates/$sharedTemplate/revisions/$revision To set the revision attribute: * provide the fully qualified identifier `revision` on the command line; * provide the argument `revision` which represents the revision id and the other arguments `--shared-template`, `--location`, `--project`, `--space` or `--google-catalog` on the command line",
+                  },
+                },
+                {
+                  name: "fetch-assessment-report",
+                  description:
+                    "Fetch the assessment report of a shared template revision",
+                  hidden: true,
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optBillingProject,
+                    optConfiguration,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    {
+                      name: "--location",
+                      description: "The Cloud location for the revision",
+                      args: {
+                        name: "LOCATION",
+                        description: "String",
+                      },
+                    },
+                    optLogHttp,
+                    optProject,
+                    optQuiet,
+                    optSharedTemplate,
+                    optSpace8,
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "REVISION",
+                    description:
+                      "ID of the revision or fully qualified identifier for the revision",
                   },
                 },
                 {
@@ -5872,7 +6489,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation3,
+            optLocation4,
             optLogHttp,
             {
               name: "--permissions",
@@ -5930,7 +6547,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--gcs-bucket",
               description:
-                "An existing Google Cloud Storage bucket that you want to use instead of creating a new bucket during ADC setup. If not provided, a default bucket is created during setup. The bucket must exist in the same project as the space. If the bucket name does not exist in the same project as the space, the request fails with an INVALID_ARGUMENT error. If you do not have access to the bucket, the request fails with a PERMISSION_DENIED error. Format: {$bucket_name} For example, if the Cloud Storage bucket URI is gs:\\/\\/{$bucket_name}, the format is {$bucket_name}",
+                "An existing Google Cloud Storage bucket that you want to use instead of creating a new bucket during Application Design Center setup. If not provided, a default bucket is created during setup. The bucket must exist in the same project as the space. If the bucket name does not exist in the same project as the space, the request fails with an INVALID_ARGUMENT error. If you do not have access to the bucket, the request fails with a PERMISSION_DENIED error. Format: {$bucket_name} For example, if the Cloud Storage bucket URI is gs:\\/\\/{$bucket_name}, the format is {$bucket_name}",
               args: {
                 name: "GCS_BUCKET",
                 description: "String",
@@ -5941,7 +6558,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation12,
+            optLocation13,
             optLogHttp,
             {
               name: "--no-enable-gcp-shared-templates",

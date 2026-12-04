@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -95,7 +95,7 @@ const optBatch: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -122,6 +122,12 @@ const optClass: Fig.Option = {
   },
 };
 
+const optClearLabels: Fig.Option = {
+  name: "--clear-labels",
+  description:
+    "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
+};
+
 const optCluster: Fig.Option = {
   name: "--cluster",
   description: "The Dataproc cluster to submit the job to",
@@ -134,6 +140,7 @@ const optCluster: Fig.Option = {
 const optClusterLabels: Fig.Option = {
   name: "--cluster-labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -154,7 +161,7 @@ const optCohort: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -266,6 +273,17 @@ const optEnableAutotuning: Fig.Option = {
   hidden: true,
 };
 
+const optEndpointMode: Fig.Option = {
+  name: "--endpoint-mode",
+  description:
+    "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+  args: {
+    name: "ENDPOINT_MODE",
+    description: "String",
+    suggestions: ["global", "regional", "regional-preferred"],
+  },
+};
+
 const optFiles: Fig.Option = {
   name: "--files",
   description:
@@ -311,7 +329,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -351,7 +369,7 @@ const optId: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -399,6 +417,7 @@ const optKmsKey: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -411,6 +430,16 @@ const optLimit: Fig.Option = {
     "Maximum number of resources to list. The default is *unlimited*. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "LIMIT",
+  },
+};
+
+const optLocation: Fig.Option = {
+  name: "--location",
+  description:
+    "Google Cloud location for the environment. Overrides the default `dataproc/location` or `dataproc/region` property value for this command invocation",
+  args: {
+    name: "LOCATION",
+    description: "String",
   },
 };
 
@@ -470,6 +499,13 @@ const optNoAsync2: Fig.Option = {
   name: "--no-async",
   description:
     "Return immediately, without waiting for the operation in progress to complete",
+  hidden: true,
+};
+
+const optNoClearLabels: Fig.Option = {
+  name: "--no-clear-labels",
+  description:
+    "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
   hidden: true,
 };
 
@@ -644,6 +680,17 @@ const optRegion8: Fig.Option = {
   },
 };
 
+const optRemoveLabels: Fig.Option = {
+  name: "--remove-labels",
+  description:
+    "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+  isRepeatable: true,
+  args: {
+    name: "KEY",
+    description: "List",
+  },
+};
+
 const optRequestId: Fig.Option = {
   name: "--request-id",
   description:
@@ -657,6 +704,7 @@ const optResourceManagerTag: Fig.Option = {
   name: "--resource-manager-tag",
   description:
     "Resource Manager Tags to be associated with the compute resources created for the workload. Only one key-value pair can be specified per flag. Repeat the flag to specify multiple tags",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -779,6 +827,17 @@ const optTtl2: Fig.Option = {
   },
 };
 
+const optUpdateLabels: Fig.Option = {
+  name: "--update-labels",
+  description:
+    "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+  isRepeatable: true,
+  args: {
+    name: "KEY=VALUE",
+    description: "Dict",
+  },
+};
+
 const optUserOutputEnabled: Fig.Option = {
   name: "--user-output-enabled",
   description:
@@ -798,7 +857,7 @@ const optUserWorkloadAuthenticationType: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -1235,6 +1294,16 @@ const completionSpec: Fig.Spec = {
                 optAsync,
                 optAutotuningCohort,
                 optAutotuningScenarios,
+                {
+                  name: "--base-environment-version",
+                  description:
+                    "Optional predefined base environment version to execute the workload with (for example, `1.0`)",
+                  hidden: true,
+                  args: {
+                    name: "BASE_ENVIRONMENT_VERSION",
+                    description: "String",
+                  },
+                },
                 optBatch,
                 optBillingProject,
                 optCohort,
@@ -1242,6 +1311,16 @@ const completionSpec: Fig.Spec = {
                 optContainerImage,
                 optDepsBucket,
                 optEnableAutotuning,
+                {
+                  name: "--environment",
+                  description:
+                    "Optional Managed Service for Apache Spark environment ID or full resource name (`projects/PROJECT/locations/LOCATION/environments/ENVIRONMENT`) to execute the workload with",
+                  hidden: true,
+                  args: {
+                    name: "ENVIRONMENT",
+                    description: "String",
+                  },
+                },
                 optFiles2,
                 optFlagsFile,
                 optFlatten,
@@ -1300,6 +1379,103 @@ const completionSpec: Fig.Spec = {
                   isOptional: true,
                 },
               ],
+            },
+            {
+              name: "pyspark-notebook",
+              description: "Submit a PySpark notebook batch job",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optArchives,
+                optAsync,
+                optAutotuningCohort,
+                optAutotuningScenarios,
+                {
+                  name: "--base-environment-version",
+                  description:
+                    "Optional predefined base environment version to execute the workload with (for example, `1.0`)",
+                  hidden: true,
+                  args: {
+                    name: "BASE_ENVIRONMENT_VERSION",
+                    description: "String",
+                  },
+                },
+                optBatch,
+                optBillingProject,
+                optCohort,
+                optConfiguration,
+                optContainerImage,
+                optDepsBucket,
+                optEnableAutotuning,
+                {
+                  name: "--environment",
+                  description:
+                    "Optional Managed Service for Apache Spark environment ID or full resource name (`projects/PROJECT/locations/LOCATION/environments/ENVIRONMENT`) to execute the workload with",
+                  hidden: true,
+                  args: {
+                    name: "ENVIRONMENT",
+                    description: "String",
+                  },
+                },
+                optFiles2,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optHistoryServerCluster,
+                optImpersonateServiceAccount,
+                optJars2,
+                optKmsKey,
+                optLabels,
+                optLogHttp,
+                optMetastoreService,
+                optNetwork,
+                optNoAsync,
+                optNoEnableAutotuning,
+                {
+                  name: "--param",
+                  description:
+                    "Parameters to pass to the notebook for parameterization (papermill). This flag can be repeated",
+                  isRepeatable: true,
+                  args: {
+                    name: "PARAM=VALUE",
+                    description: "Dict",
+                  },
+                },
+                optProject,
+                optProperties2,
+                {
+                  name: "--py-files",
+                  description:
+                    "Comma-separated list of Python scripts to be passed to the PySpark framework. Supported file types: ``.py'', ``.egg'' and ``.zip.''",
+                  args: {
+                    name: "PY",
+                    description: "List",
+                  },
+                },
+                optQuiet,
+                optRegion8,
+                optRequestId,
+                optResourceManagerTag,
+                optServiceAccount,
+                optStagingBucket,
+                optSubnet,
+                optTags,
+                optTraceToken,
+                optTtl,
+                optUserOutputEnabled,
+                optUserWorkloadAuthenticationType,
+                optVerbosity,
+                optVersion,
+              ],
+              args: {
+                name: "NOTEBOOK_FILE",
+                description: "The HCFS URI of the notebook file to execute",
+                template: "filepaths",
+              },
             },
             {
               name: "ray",
@@ -1738,7 +1914,18 @@ const completionSpec: Fig.Spec = {
             {
               name: "--confidential-compute",
               description:
-                "Enables Confidential VM. See https://cloud.google.com/compute/confidential-vm/docs for more information. Note that Confidential VM can only be enabled when the machine types are N2D (https://cloud.google.com/compute/docs/machine-types#n2d_machine_types) and the image is SEV Compatible",
+                "(DEPRECATED) Enables Confidential VM. See https://cloud.google.com/confidential-computing/confidential-vm/docs/ for more information. This flag uses AMD SEV confidential compute technology, which is only supported on N2D, C2D, C3D, and C4D machine types (https://cloud.google.com/compute/docs/machine-types)",
+              deprecated: true,
+            },
+            {
+              name: "--confidential-compute-type",
+              description:
+                "Enables Confidential VM. See https://cloud.google.com/confidential-computing/confidential-vm/docs/ for more information. This flag specifies the type of Confidential Compute technology. See https://cloud.google.com/confidential-computing/confidential-vm/docs/supported-configurations#machine-type-cpu-zone for each machine type supported by Confidential Compute technology. _CONFIDENTIAL_COMPUTE_TYPE_ must be one of: *SEV*, *SEV_SNP*, *TDX*",
+              args: {
+                name: "CONFIDENTIAL_COMPUTE_TYPE",
+                description: "String",
+                suggestions: ["SEV", "SEV_SNP", "TDX"],
+              },
             },
             optConfiguration,
             {
@@ -1858,15 +2045,11 @@ const completionSpec: Fig.Spec = {
               description:
                 "Create cluster nodes using Dataproc NodeGroups. All the required VMs will be created using GCE MIG",
               hidden: true,
-              args: {
-                name: "ENABLE_NODE_GROUPS",
-                description: "String",
-              },
             },
             {
               name: "--enable-ssh",
-              description: "Enable SSH access for the cluster",
-              hidden: true,
+              description:
+                "Enable SSH access for the cluster. This is supported for Dataproc image version 2.3.30 and later. SSH is enabled by default for image versions earlier than 3.1, and will be disabled by default starting from image version 3.1. Use *--enable-ssh* to enable and *--no-enable-ssh* to disable",
             },
             {
               name: "--engine",
@@ -2127,6 +2310,32 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--master-flexible-config",
+              description:
+                "Configuration for master instances in High Obtainability (HO) mode. Supported keys are: cores (power of 2: 2, 4, 8, 16, 32), hardware-class (STANDARD, PERFORMANCE), num-instances (must be 1 for master), and boot-disk-size (e.g. 100GB)",
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--master-instance-flexibility-policy-file",
+              description:
+                "Path to a YAML or JSON file containing the instance flexibility policy for the master node group",
+              args: {
+                name: "MASTER_INSTANCE_FLEXIBILITY_POLICY_FILE",
+                template: "filepaths",
+              },
+            },
+            {
+              name: "--master-instance-selection",
+              description:
+                "Instance selection configurations for the master node group",
+              args: {
+                name: "MASTER_INSTANCE_SELECTION",
+              },
+            },
+            {
               name: "--master-local-ssd-interface",
               description:
                 "Interface to use to attach local SSDs to master node(s) in a cluster",
@@ -2148,7 +2357,6 @@ const completionSpec: Fig.Spec = {
               name: "--master-machine-types",
               description:
                 'Types of machines with optional rank for master nodes to use. Defaults to server-specified.eg. --master-machine-types="type=e2-standard-8,type=t2d-standard-8,rank=0"',
-              hidden: true,
               args: {
                 name: "type=MACHINE_TYPE,type=MACHINE_TYPE...,rank=RANK",
               },
@@ -2184,6 +2392,7 @@ const completionSpec: Fig.Spec = {
               name: "--metadata",
               description:
                 "Metadata to be made available to the guest operating system running on the instances",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -2193,6 +2402,7 @@ const completionSpec: Fig.Spec = {
               name: "--metric-overrides",
               description:
                 "List of metrics that override the default metrics enabled for the metric sources. Any of the [available OSS metrics](https://cloud.google.com/dataproc/docs/guides/monitoring#available_oss_metrics) and all Spark metrics, can be listed for collection as a metric override. Override metric values are case sensitive, and must be provided, if appropriate, in CamelCase format, for example:",
+              isRepeatable: true,
               args: {
                 name: "METRIC_SOURCE:INSTANCE:GROUP:METRIC",
                 description: "List",
@@ -2247,6 +2457,11 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--multizone",
+              description:
+                "Create a multi-zonal cluster where instances can be created across multiple zones within the region",
+            },
+            {
               name: "--network",
               description:
                 'The Compute Engine network that the VM instances of the cluster will be part of. This is mutually exclusive with --subnet. If neither is specified, this defaults to the "default" network',
@@ -2264,8 +2479,9 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-confidential-compute",
               description:
-                "Enables Confidential VM. See https://cloud.google.com/compute/confidential-vm/docs for more information. Note that Confidential VM can only be enabled when the machine types are N2D (https://cloud.google.com/compute/docs/machine-types#n2d_machine_types) and the image is SEV Compatible",
+                "(DEPRECATED) Enables Confidential VM. See https://cloud.google.com/confidential-computing/confidential-vm/docs/ for more information. This flag uses AMD SEV confidential compute technology, which is only supported on N2D, C2D, C3D, and C4D machine types (https://cloud.google.com/compute/docs/machine-types)",
               hidden: true,
+              deprecated: true,
             },
             {
               name: "--no-enable-component-gateway",
@@ -2279,8 +2495,20 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-enable-node-groups",
+              description:
+                "Create cluster nodes using Dataproc NodeGroups. All the required VMs will be created using GCE MIG",
+              hidden: true,
+            },
+            {
               name: "--no-enable-ssh",
-              description: "Enable SSH access for the cluster",
+              description:
+                "Enable SSH access for the cluster. This is supported for Dataproc image version 2.3.30 and later. SSH is enabled by default for image versions earlier than 3.1, and will be disabled by default starting from image version 3.1",
+            },
+            {
+              name: "--no-multizone",
+              description:
+                "Create a multi-zonal cluster where instances can be created across multiple zones within the region",
               hidden: true,
             },
             {
@@ -2464,6 +2692,7 @@ const completionSpec: Fig.Spec = {
               name: "--properties",
               description:
                 "Specifies configuration properties for installed packages, such as Hadoop and Spark",
+              isRepeatable: true,
               args: {
                 name: "PREFIX:PROPERTY=VALUE",
                 description: "Dict",
@@ -2476,6 +2705,14 @@ const completionSpec: Fig.Spec = {
             },
             optQuiet,
             optRegion3,
+            {
+              name: "--requested-run-duration",
+              description:
+                'How long the cluster can run after it starts running, such as "8h" or "2d". The cluster is deleted when this duration elapses. Only supported for clusters with GPU workers (configured via a GPU `--worker-machine-type` or `--worker-accelerator`), for which the value must be between 10 minutes and 7 days, and defaults to 7 days. Other scheduled clusters are deleted 12 hours after they start running. See $ gcloud topic datetimes for information on duration formats',
+              args: {
+                name: "REQUESTED_RUN_DURATION",
+              },
+            },
             {
               name: "--reservation",
               description:
@@ -2499,9 +2736,18 @@ const completionSpec: Fig.Spec = {
               name: "--resource-manager-tags",
               description:
                 "Specifies a list of resource manager tags to apply to each cluster node (master and worker nodes)",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
+              },
+            },
+            {
+              name: "--scheduling-timeout",
+              description:
+                'How long to wait for the requested Compute Engine resources to become available before failing the cluster creation request, such as "30m" or "2h". For clusters with GPU workers (configured via a GPU `--worker-machine-type` or `--worker-accelerator`), the value must be between 1 minute and 13 days, and defaults to 13 days. For other clusters, the value must be between 1 minute and 12 hours, and defaults to 12 hours. Unless `--async` is specified, the time that the command waits for cluster creation to complete is extended by this duration. See $ gcloud topic datetimes for information on duration formats',
+              args: {
+                name: "SCHEDULING_TIMEOUT",
               },
             },
             {
@@ -2565,6 +2811,32 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "SECONDARY_WORKER_BOOT_DISK_TYPE",
                 description: "String",
+              },
+            },
+            {
+              name: "--secondary-worker-flexible-config",
+              description:
+                "Configuration for secondary worker instances in High Obtainability (HO) mode. Supported keys are: cores (power of 2: 2, 4, 8, 16, 32), hardware-class (STANDARD, PERFORMANCE), num-instances (non-negative integer), and boot-disk-size (e.g. 100GB)",
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--secondary-worker-instance-flexibility-policy-file",
+              description:
+                "Path to a YAML or JSON file containing the instance flexibility policy for the secondary worker node group",
+              args: {
+                name: "SECONDARY_WORKER_INSTANCE_FLEXIBILITY_POLICY_FILE",
+                template: "filepaths",
+              },
+            },
+            {
+              name: "--secondary-worker-instance-selection",
+              description:
+                "Instance selection configurations for the secondary worker node group",
+              args: {
+                name: "SECONDARY_WORKER_INSTANCE_SELECTION",
               },
             },
             {
@@ -2776,6 +3048,32 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "WORKER_BOOT_DISK_TYPE",
                 description: "String",
+              },
+            },
+            {
+              name: "--worker-flexible-config",
+              description:
+                "Configuration for primary worker instances in High Obtainability (HO) mode. Supported keys are: cores (power of 2: 2, 4, 8, 16, 32), hardware-class (STANDARD, PERFORMANCE), num-instances (positive integer), and boot-disk-size (e.g. 100GB)",
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--worker-instance-flexibility-policy-file",
+              description:
+                "Path to a YAML or JSON file containing the instance flexibility policy for the primary worker node group",
+              args: {
+                name: "WORKER_INSTANCE_FLEXIBILITY_POLICY_FILE",
+                template: "filepaths",
+              },
+            },
+            {
+              name: "--worker-instance-selection",
+              description:
+                "Instance selection configurations for the primary worker node group",
+              args: {
+                name: "WORKER_INSTANCE_SELECTION",
               },
             },
             {
@@ -3236,6 +3534,7 @@ const completionSpec: Fig.Spec = {
                   name: "--pools",
                   description:
                     "Each `--pools` flag represents a GKE node pool associated with the virtual cluster. It is comprised of a CSV in the form `KEY=VALUE[;VALUE]`, where certain keys may have multiple values",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE;VALUE",
                     description: "Dict",
@@ -3246,6 +3545,7 @@ const completionSpec: Fig.Spec = {
                   name: "--properties",
                   description:
                     'Specifies configuration properties for installed packages, such as Spark. Properties are mapped to configuration files by specifying a prefix, such as "core:io.serializations"',
+                  isRepeatable: true,
                   args: {
                     name: "PREFIX:PROPERTY=VALUE",
                     description: "Dict",
@@ -3424,6 +3724,7 @@ const completionSpec: Fig.Spec = {
               name: "--node-pool",
               description:
                 "Each `--node-pool` flag represents either the primary or secondary worker pool associated with the cluster and an action on specified nodes. *id:*::: Valid values : ['PRIMARY_WORKER_POOL', 'SECONDARY_WORKER_POOL']. *repair-action:*::: Valid values : ['DELETE']",
+              isRepeatable: true,
               args: {
                 name: 'id=ID,repair-action=REPAIR_ACTION,instance-names="INSTANCE_NAME1;INSTANCE_NAME2"',
                 description: "Dict",
@@ -3558,6 +3859,7 @@ const completionSpec: Fig.Spec = {
               name: "--add-user-mappings",
               description:
                 "List of user-to-service-account mappings to add to current mappings. If a mapping exists, its value is modified; otherwise, the new mapping is added",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -3566,11 +3868,7 @@ const completionSpec: Fig.Spec = {
             optAsync2,
             optAutoscalingPolicy,
             optBillingProject,
-            {
-              name: "--clear-labels",
-              description:
-                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
-            },
+            optClearLabels,
             optConfiguration,
             {
               name: "--delete-expiration-time",
@@ -3665,12 +3963,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optNoAsync2,
-            {
-              name: "--no-clear-labels",
-              description:
-                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
-              hidden: true,
-            },
+            optNoClearLabels,
             {
               name: "--no-delete-max-age",
               description:
@@ -3740,22 +4033,24 @@ const completionSpec: Fig.Spec = {
             optProject,
             optQuiet,
             optRegion3,
+            optRemoveLabels,
             {
-              name: "--remove-labels",
+              name: "--remove-user-mappings",
               description:
-                "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+                "List of user-to-service-account mappings to remove from the current mappings. If a mapping does not exist, it is ignored",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
               },
             },
             {
-              name: "--remove-user-mappings",
+              name: "--secondary-worker-flexible-config",
               description:
-                "List of user-to-service-account mappings to remove from the current mappings. If a mapping does not exist, it is ignored",
+                "The flexible instance group configuration for secondary workers in High Obtainability (HO) clusters. Supported keys: num-instances (non-negative integer)",
               args: {
-                name: "KEY",
-                description: "List",
+                name: "KEY=VALUE",
+                description: "Dict",
               },
             },
             {
@@ -3784,22 +4079,583 @@ const completionSpec: Fig.Spec = {
             },
             optTimeout,
             optTraceToken,
+            optUpdateLabels,
+            optUserOutputEnabled,
+            optVerbosity,
             {
-              name: "--update-labels",
+              name: "--worker-flexible-config",
               description:
-                "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+                "The flexible instance group configuration for primary workers in High Obtainability (HO) clusters. Supported keys: num-instances (positive integer)",
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
               },
             },
-            optUserOutputEnabled,
-            optVerbosity,
           ],
           args: {
             name: "CLUSTER",
             description:
               "ID of the cluster or fully qualified identifier for the cluster",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "environments",
+      description:
+        "Create and manage Managed Service for Apache Spark environments",
+      hidden: true,
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a Managed Service for Apache Spark environment",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            {
+              name: "--base-environment",
+              description:
+                "ID or full resource name of an existing environment to build upon (`projects/PROJECT/locations/LOCATION/environments/ENVIRONMENT`)",
+              args: {
+                name: "BASE_ENVIRONMENT",
+                description: "String",
+              },
+            },
+            {
+              name: "--base-version",
+              description:
+                "Predefined base environment version to build upon (for example, `1.0`)",
+              args: {
+                name: "BASE_VERSION",
+                description: "String",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description: "Human-readable description of the environment",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels,
+            optLocation,
+            optLogHttp,
+            optNoAsync2,
+            optProject,
+            {
+              name: "--python-package",
+              description:
+                "Python package to install, specified as a PEP 508 requirement string (for example, `pandas>=2.0,<3`). Repeat this flag to install multiple packages",
+              isRepeatable: true,
+              args: {
+                name: "PACKAGE",
+                description: "String",
+              },
+            },
+            {
+              name: "--python-packages-repository",
+              description:
+                "URI of a custom package repository to download the Python packages from (for example, `https://us-python.pkg.dev/my-project/my-repo/simple/`). If not specified, packages are downloaded from the public PyPI index",
+              args: {
+                name: "URI",
+                description: "String",
+              },
+            },
+            optQuiet,
+            optTimeout,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ENVIRONMENT",
+            description:
+              "ID of the environment or fully qualified identifier for the environment",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a Managed Service for Apache Spark environment",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optNoAsync2,
+            optProject,
+            optQuiet,
+            optTimeout,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ENVIRONMENT",
+            description:
+              "ID of the environment or fully qualified identifier for the environment",
+          },
+        },
+        {
+          name: "describe",
+          description:
+            "Describe a Managed Service for Apache Spark environment",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ENVIRONMENT",
+            description:
+              "ID of the environment or fully qualified identifier for the environment",
+          },
+        },
+        {
+          name: "export",
+          description: "Export a Managed Service for Apache Spark environment",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optDestination,
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ENVIRONMENT",
+            description:
+              "ID of the environment or fully qualified identifier for the environment",
+          },
+        },
+        {
+          name: "import",
+          description: "Import a Managed Service for Apache Spark environment",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optNoAsync2,
+            optProject,
+            optQuiet,
+            optSource,
+            optTimeout,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ENVIRONMENT",
+            description:
+              "ID of the environment or fully qualified identifier for the environment",
+          },
+        },
+        {
+          name: "list",
+          description: "List Managed Service for Apache Spark environments",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            {
+              name: "--location",
+              description:
+                "ID of the location or fully qualified identifier for the location",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optPageSize2,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "revisions",
+          description:
+            "Manage the revisions of a Managed Service for Apache Spark environment",
+          hidden: true,
+          subcommands: [
+            {
+              name: "delete",
+              description:
+                "Delete a revision of a Managed Service for Apache Spark environment",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optEndpointMode,
+                {
+                  name: "--environment",
+                  description: "Environment ID",
+                  args: {
+                    name: "ENVIRONMENT",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--location",
+                  description:
+                    "Google Cloud location for the revision. Overrides the default `dataproc/location` or `dataproc/region` property value for this command invocation",
+                  args: {
+                    name: "LOCATION",
+                    description: "String",
+                  },
+                },
+                optLogHttp,
+                optNoAsync2,
+                optProject,
+                optQuiet,
+                optTimeout,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "REVISION",
+                description:
+                  "ID of the revision or fully qualified identifier for the revision",
+              },
+            },
+            {
+              name: "describe",
+              description:
+                "Describe a revision of a Managed Service for Apache Spark environment",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optEndpointMode,
+                {
+                  name: "--environment",
+                  description: "Environment ID",
+                  args: {
+                    name: "ENVIRONMENT",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--location",
+                  description:
+                    "Google Cloud location for the revision. Overrides the default `dataproc/location` or `dataproc/region` property value for this command invocation",
+                  args: {
+                    name: "LOCATION",
+                    description: "String",
+                  },
+                },
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "REVISION",
+                description:
+                  "ID of the revision or fully qualified identifier for the revision",
+              },
+            },
+            {
+              name: "list",
+              description:
+                "List the revisions of a Managed Service for Apache Spark environment",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optEndpointMode,
+                {
+                  name: "--environment",
+                  description:
+                    "ID of the environment or fully qualified identifier for the environment",
+                  priority: 100,
+                  args: {
+                    name: "ENVIRONMENT",
+                    description: "String",
+                  },
+                },
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLocation,
+                optLogHttp,
+                optPageSize2,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update a Managed Service for Apache Spark environment",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            {
+              name: "--base-environment",
+              description:
+                "ID or full resource name of an existing environment to build upon (`projects/PROJECT/locations/LOCATION/environments/ENVIRONMENT`)",
+              args: {
+                name: "BASE_ENVIRONMENT",
+                description: "String",
+              },
+            },
+            {
+              name: "--base-version",
+              description:
+                "Predefined base environment version to build upon (for example, `1.0`)",
+              args: {
+                name: "BASE_VERSION",
+                description: "String",
+              },
+            },
+            optBillingProject,
+            optClearLabels,
+            {
+              name: "--clear-python-packages",
+              description: "Clear all Python packages from the environment",
+            },
+            {
+              name: "--clear-python-packages-repository",
+              description:
+                "Remove the custom package repository from the environment, so that the Python packages are downloaded from the public PyPI index",
+            },
+            optConfiguration,
+            {
+              name: "--description",
+              description: "Human-readable description of the environment",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optNoAsync2,
+            optNoClearLabels,
+            {
+              name: "--no-clear-python-packages",
+              description: "Clear all Python packages from the environment",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-python-packages-repository",
+              description:
+                "Remove the custom package repository from the environment, so that the Python packages are downloaded from the public PyPI index",
+              hidden: true,
+            },
+            optProject,
+            {
+              name: "--python-package",
+              description:
+                "Python package to install, specified as a PEP 508 requirement string (for example, `pandas>=2.0,<3`). Repeat this flag to install multiple packages. The specified packages replace the existing package list",
+              isRepeatable: true,
+              args: {
+                name: "PACKAGE",
+                description: "String",
+              },
+            },
+            {
+              name: "--python-packages-repository",
+              description:
+                "URI of a custom package repository to download the Python packages from (for example, `https://us-python.pkg.dev/my-project/my-repo/simple/`). If not specified, packages are downloaded from the public PyPI index. The specified repository replaces the existing one",
+              args: {
+                name: "URI",
+                description: "String",
+              },
+            },
+            optQuiet,
+            optRemoveLabels,
+            optTimeout,
+            optTraceToken,
+            optUpdateLabels,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ENVIRONMENT",
+            description:
+              "ID of the environment or fully qualified identifier for the environment",
           },
         },
       ],
@@ -4218,6 +5074,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["--execute", "-e"],
                   description: "A Hive query to execute as part of the job",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -4288,6 +5145,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["--execute", "-e"],
                   description: "A Pig query to execute as part of the job",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -4382,6 +5240,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["--execute", "-e"],
                   description: "A Presto query to execute",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -4780,6 +5639,7 @@ const completionSpec: Fig.Spec = {
                   name: ["--execute", "-e"],
                   description:
                     "A Spark SQL query to execute as part of the job",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -4858,6 +5718,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["--execute", "-e"],
                   description: "A Trino query to execute",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -4950,11 +5811,7 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             optBillingProject,
-            {
-              name: "--clear-labels",
-              description:
-                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
-            },
+            optClearLabels,
             optConfiguration,
             optFlagsFile,
             optFlatten,
@@ -4965,34 +5822,13 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            {
-              name: "--no-clear-labels",
-              description:
-                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
-              hidden: true,
-            },
+            optNoClearLabels,
             optProject,
             optQuiet,
             optRegion4,
-            {
-              name: "--remove-labels",
-              description:
-                "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
-              args: {
-                name: "KEY",
-                description: "List",
-              },
-            },
+            optRemoveLabels,
             optTraceToken,
-            {
-              name: "--update-labels",
-              description:
-                "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
-              args: {
-                name: "KEY=VALUE",
-                description: "Dict",
-              },
-            },
+            optUpdateLabels,
             optUserOutputEnabled,
             optVerbosity,
           ],
@@ -5523,6 +6359,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["--execute", "-e"],
                   description: "A Hive query to execute as part of the job",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -5585,6 +6422,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["--execute", "-e"],
                   description: "A Pig query to execute as part of the job",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -5671,6 +6509,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["--execute", "-e"],
                   description: "A Presto query to execute",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -5912,6 +6751,7 @@ const completionSpec: Fig.Spec = {
                   name: ["--execute", "-e"],
                   description:
                     "A Spark SQL query to execute as part of the job",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -5982,6 +6822,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["--execute", "-e"],
                   description: "A Trino query to execute",
+                  isRepeatable: true,
                   args: {
                     name: "QUERY",
                     description: "String",
@@ -6448,6 +7289,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--cluster-labels",
               description: "A list of label KEY=VALUE pairs to add",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -6601,7 +7443,18 @@ const completionSpec: Fig.Spec = {
             {
               name: "--confidential-compute",
               description:
-                "Enables Confidential VM. See https://cloud.google.com/compute/confidential-vm/docs for more information. Note that Confidential VM can only be enabled when the machine types are N2D (https://cloud.google.com/compute/docs/machine-types#n2d_machine_types) and the image is SEV Compatible",
+                "(DEPRECATED) Enables Confidential VM. See https://cloud.google.com/confidential-computing/confidential-vm/docs/ for more information. This flag uses AMD SEV confidential compute technology, which is only supported on N2D, C2D, C3D, and C4D machine types (https://cloud.google.com/compute/docs/machine-types)",
+              deprecated: true,
+            },
+            {
+              name: "--confidential-compute-type",
+              description:
+                "Enables Confidential VM. See https://cloud.google.com/confidential-computing/confidential-vm/docs/ for more information. This flag specifies the type of Confidential Compute technology. See https://cloud.google.com/confidential-computing/confidential-vm/docs/supported-configurations#machine-type-cpu-zone for each machine type supported by Confidential Compute technology. _CONFIDENTIAL_COMPUTE_TYPE_ must be one of: *SEV*, *SEV_SNP*, *TDX*",
+              args: {
+                name: "CONFIDENTIAL_COMPUTE_TYPE",
+                description: "String",
+                suggestions: ["SEV", "SEV_SNP", "TDX"],
+              },
             },
             optConfiguration,
             {
@@ -6627,15 +7480,11 @@ const completionSpec: Fig.Spec = {
               description:
                 "Create cluster nodes using Dataproc NodeGroups. All the required VMs will be created using GCE MIG",
               hidden: true,
-              args: {
-                name: "ENABLE_NODE_GROUPS",
-                description: "String",
-              },
             },
             {
               name: "--enable-ssh",
-              description: "Enable SSH access for the cluster",
-              hidden: true,
+              description:
+                "Enable SSH access for the cluster. This is supported for Dataproc image version 2.3.30 and later. SSH is enabled by default for image versions earlier than 3.1, and will be disabled by default starting from image version 3.1. Use *--enable-ssh* to enable and *--no-enable-ssh* to disable",
             },
             {
               name: "--engine",
@@ -6842,6 +7691,32 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--master-flexible-config",
+              description:
+                "Configuration for master instances in High Obtainability (HO) mode. Supported keys are: cores (power of 2: 2, 4, 8, 16, 32), hardware-class (STANDARD, PERFORMANCE), num-instances (must be 1 for master), and boot-disk-size (e.g. 100GB)",
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--master-instance-flexibility-policy-file",
+              description:
+                "Path to a YAML or JSON file containing the instance flexibility policy for the master node group",
+              args: {
+                name: "MASTER_INSTANCE_FLEXIBILITY_POLICY_FILE",
+                template: "filepaths",
+              },
+            },
+            {
+              name: "--master-instance-selection",
+              description:
+                "Instance selection configurations for the master node group",
+              args: {
+                name: "MASTER_INSTANCE_SELECTION",
+              },
+            },
+            {
               name: "--master-local-ssd-interface",
               description:
                 "Interface to use to attach local SSDs to master node(s) in a cluster",
@@ -6863,7 +7738,6 @@ const completionSpec: Fig.Spec = {
               name: "--master-machine-types",
               description:
                 'Types of machines with optional rank for master nodes to use. Defaults to server-specified.eg. --master-machine-types="type=e2-standard-8,type=t2d-standard-8,rank=0"',
-              hidden: true,
               args: {
                 name: "type=MACHINE_TYPE,type=MACHINE_TYPE...,rank=RANK",
               },
@@ -6881,6 +7755,7 @@ const completionSpec: Fig.Spec = {
               name: "--metadata",
               description:
                 "Metadata to be made available to the guest operating system running on the instances",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -6890,6 +7765,7 @@ const completionSpec: Fig.Spec = {
               name: "--metric-overrides",
               description:
                 "List of metrics that override the default metrics enabled for the metric sources. Any of the [available OSS metrics](https://cloud.google.com/dataproc/docs/guides/monitoring#available_oss_metrics) and all Spark metrics, can be listed for collection as a metric override. Override metric values are case sensitive, and must be provided, if appropriate, in CamelCase format, for example:",
+              isRepeatable: true,
               args: {
                 name: "METRIC_SOURCE:INSTANCE:GROUP:METRIC",
                 description: "List",
@@ -6944,6 +7820,11 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--multizone",
+              description:
+                "Create a multi-zonal cluster where instances can be created across multiple zones within the region",
+            },
+            {
               name: "--network",
               description:
                 'The Compute Engine network that the VM instances of the cluster will be part of. This is mutually exclusive with --subnet. If neither is specified, this defaults to the "default" network',
@@ -6960,8 +7841,9 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-confidential-compute",
               description:
-                "Enables Confidential VM. See https://cloud.google.com/compute/confidential-vm/docs for more information. Note that Confidential VM can only be enabled when the machine types are N2D (https://cloud.google.com/compute/docs/machine-types#n2d_machine_types) and the image is SEV Compatible",
+                "(DEPRECATED) Enables Confidential VM. See https://cloud.google.com/confidential-computing/confidential-vm/docs/ for more information. This flag uses AMD SEV confidential compute technology, which is only supported on N2D, C2D, C3D, and C4D machine types (https://cloud.google.com/compute/docs/machine-types)",
               hidden: true,
+              deprecated: true,
             },
             {
               name: "--no-enable-component-gateway",
@@ -6975,8 +7857,20 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-enable-node-groups",
+              description:
+                "Create cluster nodes using Dataproc NodeGroups. All the required VMs will be created using GCE MIG",
+              hidden: true,
+            },
+            {
               name: "--no-enable-ssh",
-              description: "Enable SSH access for the cluster",
+              description:
+                "Enable SSH access for the cluster. This is supported for Dataproc image version 2.3.30 and later. SSH is enabled by default for image versions earlier than 3.1, and will be disabled by default starting from image version 3.1",
+            },
+            {
+              name: "--no-multizone",
+              description:
+                "Create a multi-zonal cluster where instances can be created across multiple zones within the region",
               hidden: true,
             },
             {
@@ -7151,6 +8045,7 @@ const completionSpec: Fig.Spec = {
               name: "--properties",
               description:
                 "Specifies configuration properties for installed packages, such as Hadoop and Spark",
+              isRepeatable: true,
               args: {
                 name: "PREFIX:PROPERTY=VALUE",
                 description: "Dict",
@@ -7186,6 +8081,7 @@ const completionSpec: Fig.Spec = {
               name: "--resource-manager-tags",
               description:
                 "Specifies a list of resource manager tags to apply to each cluster node (master and worker nodes)",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -7252,6 +8148,32 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "SECONDARY_WORKER_BOOT_DISK_TYPE",
                 description: "String",
+              },
+            },
+            {
+              name: "--secondary-worker-flexible-config",
+              description:
+                "Configuration for secondary worker instances in High Obtainability (HO) mode. Supported keys are: cores (power of 2: 2, 4, 8, 16, 32), hardware-class (STANDARD, PERFORMANCE), num-instances (non-negative integer), and boot-disk-size (e.g. 100GB)",
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--secondary-worker-instance-flexibility-policy-file",
+              description:
+                "Path to a YAML or JSON file containing the instance flexibility policy for the secondary worker node group",
+              args: {
+                name: "SECONDARY_WORKER_INSTANCE_FLEXIBILITY_POLICY_FILE",
+                template: "filepaths",
+              },
+            },
+            {
+              name: "--secondary-worker-instance-selection",
+              description:
+                "Instance selection configurations for the secondary worker node group",
+              args: {
+                name: "SECONDARY_WORKER_INSTANCE_SELECTION",
               },
             },
             {
@@ -7428,6 +8350,32 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "WORKER_BOOT_DISK_TYPE",
                 description: "String",
+              },
+            },
+            {
+              name: "--worker-flexible-config",
+              description:
+                "Configuration for primary worker instances in High Obtainability (HO) mode. Supported keys are: cores (power of 2: 2, 4, 8, 16, 32), hardware-class (STANDARD, PERFORMANCE), num-instances (positive integer), and boot-disk-size (e.g. 100GB)",
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--worker-instance-flexibility-policy-file",
+              description:
+                "Path to a YAML or JSON file containing the instance flexibility policy for the primary worker node group",
+              args: {
+                name: "WORKER_INSTANCE_FLEXIBILITY_POLICY_FILE",
+                template: "filepaths",
+              },
+            },
+            {
+              name: "--worker-instance-selection",
+              description:
+                "Instance selection configurations for the primary worker node group",
+              args: {
+                name: "WORKER_INSTANCE_SELECTION",
               },
             },
             {

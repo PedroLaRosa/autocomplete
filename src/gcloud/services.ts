@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -28,7 +28,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -38,9 +38,19 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
+    description: "String",
+  },
+};
+
+const optFilter: Fig.Option = {
+  name: "--filter",
+  description:
+    "Apply a Boolean filter _EXPRESSION_ to each resource item to be listed. If the expression evaluates `True`, then that item is listed. For more details and examples of filter expressions, run $ gcloud topic filters. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+  args: {
+    name: "EXPRESSION",
     description: "String",
   },
 };
@@ -59,10 +69,19 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
+  },
+};
+
+const optFolder: Fig.Option = {
+  name: "--folder",
+  description: "The Google Cloud Platform folder ID to use for this invocation",
+  args: {
+    name: "FOLDER_ID",
+    description: "String",
   },
 };
 
@@ -79,10 +98,19 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
+  },
+};
+
+const optLimit: Fig.Option = {
+  name: "--limit",
+  description:
+    "Maximum number of resources to list. The default is *unlimited*. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+  args: {
+    name: "LIMIT",
   },
 };
 
@@ -119,6 +147,26 @@ const optNoAsync: Fig.Option = {
   hidden: true,
 };
 
+const optOrganization: Fig.Option = {
+  name: "--organization",
+  description:
+    "The Google Cloud Platform organization ID to use for this invocation",
+  args: {
+    name: "ORGANIZATION_ID",
+    description: "String",
+  },
+};
+
+const optPageSize: Fig.Option = {
+  name: "--page-size",
+  description:
+    "Some services group resource list output into pages. This flag specifies the maximum number of resources per page. The default is *50*. Paging may be applied before or after *--filter* and *--limit* depending on the service",
+  args: {
+    name: "PAGE_SIZE",
+    description: "Int",
+  },
+};
+
 const optProject: Fig.Option = {
   name: "--project",
   description:
@@ -144,6 +192,16 @@ const optService: Fig.Option = {
   },
 };
 
+const optSortBy: Fig.Option = {
+  name: "--sort-by",
+  description:
+    "Comma-separated list of resource field key names to sort by. The default order is ascending. Prefix a field with ``~'' for descending order on that field. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+  args: {
+    name: "FIELD",
+    description: "List",
+  },
+};
+
 const optTraceToken: Fig.Option = {
   name: "--trace-token",
   description:
@@ -163,7 +221,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -188,7 +246,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--allowed-application",
               description:
-                "Repeatable. Specify multiple allowed applications. The accepted keys are `sha1_fingerprint` and `package_name`",
+                "Repeatable. Specify multiple allowed applications. The accepted keys are `sha1_fingerprint` and `package_name`. `sha1_fingerprint` accepts both a 20-byte colon-delimited hex string (e.g. `DA:39:A3:EE:5E:6B:4B:0D:32:55:BF:EF:95:60:18:90:AF:D8:07:09`) and a 40-character non-delimited hex string (e.g. `DA39A3EE5E6B4B0D3255BFEF95601890AFD80709`)",
+              isRepeatable: true,
               args: {
                 name: "sha1_fingerprint=SHA1_FINGERPRINT,package_name=PACKAGE_NAME",
                 description: "Dict",
@@ -233,9 +292,10 @@ const completionSpec: Fig.Spec = {
             {
               name: "--api-target",
               description:
-                "Repeatable. Specify service and optionally one or multiple specific methods. Both fields are case insensitive. If you need to specify methods, it should be specified with the `--flags-file`. See $ gcloud topic flags-file for details. See the examples section for how to use `--api-target` in `--flags-file`",
+                'Repeatable. Specify service and optionally one or multiple specific methods. Both fields are case insensitive. Methods can be specified as a colon-separated list (e.g., `--api-target="service=foo.service.com,methods=method1:method2"`), or using `--flags-file` (see $ gcloud topic flags-file for details)',
+              isRepeatable: true,
               args: {
-                name: "service=SERVICE",
+                name: "service=SERVICE,methods=METHOD:...",
                 description: "Dict",
               },
             },
@@ -292,6 +352,11 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync,
             optBillingProject,
+            {
+              name: "--check-existing-usage",
+              description:
+                "If true, existing usage will be checked before the key is deleted. If the key has traffic in the last 7 days that is incompatible with the requested change, the request fails with an error. Defaults to true. Set to false (--no-check-existing-usage) to skip the check. Use *--check-existing-usage* to enable and *--no-check-existing-usage* to disable",
+            },
             optConfiguration,
             optFlagsFile,
             optFlatten,
@@ -304,6 +369,11 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optNoAsync,
+            {
+              name: "--no-check-existing-usage",
+              description:
+                "If true, existing usage will be checked before the key is deleted. If the key has traffic in the last 7 days that is incompatible with the requested change, the request fails with an error. Defaults to true. Set to false (--no-check-existing-usage) to skip the check",
+            },
             optProject,
             optQuiet,
             optTraceToken,
@@ -384,15 +454,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
-            {
-              name: "--filter",
-              description:
-                "Apply a Boolean filter _EXPRESSION_ to each resource item to be listed. If the expression evaluates `True`, then that item is listed. For more details and examples of filter expressions, run $ gcloud topic filters. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
-              args: {
-                name: "EXPRESSION",
-                description: "String",
-              },
-            },
+            optFilter,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -401,14 +463,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            {
-              name: "--limit",
-              description:
-                "Maximum number of resources to list. The default is *unlimited*. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
-              args: {
-                name: "LIMIT",
-              },
-            },
+            optLimit,
             optLogHttp,
             {
               name: "--no-show-deleted",
@@ -435,15 +490,7 @@ const completionSpec: Fig.Spec = {
               name: "--show-deleted",
               description: "Show soft-deleted keys by specifying this flag",
             },
-            {
-              name: "--sort-by",
-              description:
-                "Comma-separated list of resource field key names to sort by. The default order is ascending. Prefix a field with ``~'' for descending order on that field. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
-              args: {
-                name: "FIELD",
-                description: "List",
-              },
-            },
+            optSortBy,
             optTraceToken,
             {
               name: "--uri",
@@ -531,7 +578,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--allowed-application",
               description:
-                "Repeatable. Specify multiple allowed applications. The accepted keys are `sha1_fingerprint` and `package_name`",
+                "Repeatable. Specify multiple allowed applications. The accepted keys are `sha1_fingerprint` and `package_name`. `sha1_fingerprint` accepts both a 20-byte colon-delimited hex string (e.g. `DA:39:A3:EE:5E:6B:4B:0D:32:55:BF:EF:95:60:18:90:AF:D8:07:09`) and a 40-character non-delimited hex string (e.g. `DA39A3EE5E6B4B0D3255BFEF95601890AFD80709`)",
+              isRepeatable: true,
               args: {
                 name: "sha1_fingerprint=SHA1_FINGERPRINT,package_name=PACKAGE_NAME",
                 description: "Dict",
@@ -576,21 +624,28 @@ const completionSpec: Fig.Spec = {
             {
               name: "--api-target",
               description:
-                "Repeatable. Specify service and optionally one or multiple specific methods. Both fields are case insensitive. If you need to specify methods, it should be specified with the `--flags-file`. See $ gcloud topic flags-file for details. See the examples section for how to use `--api-target` in `--flags-file`",
+                'Repeatable. Specify service and optionally one or multiple specific methods. Both fields are case insensitive. Methods can be specified as a colon-separated list (e.g., `--api-target="service=foo.service.com,methods=method1:method2"`), or using `--flags-file` (see $ gcloud topic flags-file for details)',
+              isRepeatable: true,
               args: {
-                name: "service=SERVICE",
+                name: "service=SERVICE,methods=METHOD:...",
                 description: "Dict",
               },
+            },
+            {
+              name: "--append",
+              description:
+                "If specified, merge the new restrictions with the current restrictions of the key instead of replacing them",
             },
             optAsync,
             optBillingProject,
             {
-              name: "--clear-annotations",
-              description: "If set, clear all annotations on the key",
+              name: "--check-existing-usage",
+              description:
+                "If true, existing usage will be checked before the key is updated. If the key has traffic in the last 7 days that is incompatible with the requested change, the request fails with an error. Defaults to true. Set to false (--no-check-existing-usage) to skip the check. Use *--check-existing-usage* to enable and *--no-check-existing-usage* to disable",
             },
             {
-              name: "--clear-restrictions",
-              description: "If set, clear all restrictions on the key",
+              name: "--clear-annotations",
+              description: "If set, clear all annotations on the key",
             },
             optConfiguration,
             {
@@ -611,15 +666,21 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation,
             optLogHttp,
+            {
+              name: "--no-append",
+              description:
+                "If specified, merge the new restrictions with the current restrictions of the key instead of replacing them",
+              hidden: true,
+            },
             optNoAsync,
+            {
+              name: "--no-check-existing-usage",
+              description:
+                "If true, existing usage will be checked before the key is updated. If the key has traffic in the last 7 days that is incompatible with the requested change, the request fails with an error. Defaults to true. Set to false (--no-check-existing-usage) to skip the check",
+            },
             {
               name: "--no-clear-annotations",
               description: "If set, clear all annotations on the key",
-              hidden: true,
-            },
-            {
-              name: "--no-clear-restrictions",
-              description: "If set, clear all restrictions on the key",
               hidden: true,
             },
             optProject,
@@ -633,6 +694,83 @@ const completionSpec: Fig.Spec = {
             description:
               "ID of the key or fully qualified identifier for the key",
           },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "catalogs",
+      description: "Manage service catalogs",
+      hidden: true,
+      subcommands: [
+        {
+          name: "list-members",
+          description: "List members of a specific catalog",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--endpoint-mode",
+              description:
+                "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+              args: {
+                name: "ENDPOINT_MODE",
+                description: "String",
+                suggestions: ["global", "regional", "regional-preferred"],
+              },
+            },
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFolder,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            {
+              name: "--name",
+              description:
+                "Name of the catalog. Currently, only 'default-cloud-services' is supported",
+              priority: 100,
+              args: {
+                name: "NAME",
+                description: "String",
+              },
+            },
+            optOrganization,
+            optPageSize,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
         },
       ],
       options: [
@@ -730,6 +868,113 @@ const completionSpec: Fig.Spec = {
       },
     },
     {
+      name: "groups",
+      description: "View service group information",
+      hidden: true,
+      subcommands: [
+        {
+          name: "list-expanded-members",
+          description: "List expanded members of a specific service and group",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFolder,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optOrganization,
+            optPageSize,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: [
+            {
+              name: "SERVICE",
+              description: "Name of the service",
+            },
+            {
+              name: "GROUP",
+              description: 'Service group name, for example "dependencies"',
+            },
+          ],
+        },
+        {
+          name: "list-members",
+          description: "List members of a specific service group",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFolder,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optOrganization,
+            optPageSize,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: [
+            {
+              name: "SERVICE",
+              description: "Name of the service",
+            },
+            {
+              name: "GROUP",
+              description: 'Service group name, for example "dependencies"',
+            },
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
       name: "list",
       description: "List services for a project",
       options: [
@@ -747,15 +992,7 @@ const completionSpec: Fig.Spec = {
           description:
             "(DEFAULT) Return the services which the project has enabled",
         },
-        {
-          name: "--filter",
-          description:
-            "Apply a Boolean filter _EXPRESSION_ to each resource item to be listed. If the expression evaluates `True`, then that item is listed. For more details and examples of filter expressions, run $ gcloud topic filters. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
-          args: {
-            name: "EXPRESSION",
-            description: "String",
-          },
-        },
+        optFilter,
         optFlagsFile,
         optFlatten,
         optFormat,
@@ -764,14 +1001,7 @@ const completionSpec: Fig.Spec = {
           description: "Display detailed help",
         },
         optImpersonateServiceAccount,
-        {
-          name: "--limit",
-          description:
-            "Maximum number of resources to list. The default is *unlimited*. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
-          args: {
-            name: "LIMIT",
-          },
-        },
+        optLimit,
         optLogHttp,
         {
           name: "--no-available",
@@ -796,19 +1026,55 @@ const completionSpec: Fig.Spec = {
         },
         optProject,
         optQuiet,
-        {
-          name: "--sort-by",
-          description:
-            "Comma-separated list of resource field key names to sort by. The default order is ascending. Prefix a field with ``~'' for descending order on that field. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
-          args: {
-            name: "FIELD",
-            description: "List",
-          },
-        },
+        optSortBy,
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
       ],
+    },
+    {
+      name: "list-dependents",
+      description: "List services that depend on a specific service",
+      hidden: true,
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        {
+          name: "--endpoint-mode",
+          description:
+            "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+          args: {
+            name: "ENDPOINT_MODE",
+            description: "String",
+            suggestions: ["global", "regional", "regional-preferred"],
+          },
+        },
+        optFilter,
+        optFlagsFile,
+        optFlatten,
+        optFolder,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLimit,
+        optLogHttp,
+        optOrganization,
+        optPageSize,
+        optQuiet,
+        optSortBy,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+      args: {
+        name: "SERVICE",
+        description: "Name of the service",
+      },
     },
     {
       name: "operations",
@@ -1058,6 +1324,206 @@ const completionSpec: Fig.Spec = {
             },
             optTraceToken,
             optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "policies",
+      description: "Get/update consumer policies and get the effective policy",
+      hidden: true,
+      subcommands: [
+        {
+          name: "get",
+          description:
+            "Get the consumer policy for a project, folder or organization",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFolder,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization,
+            {
+              name: "--output-file",
+              description:
+                "Path to the file to write policy contents to. Supported format: .yaml or .json",
+              args: {
+                name: "OUTPUT_FILE",
+                description: "String",
+                template: "filepaths",
+              },
+            },
+            {
+              name: "--policy-name",
+              description:
+                'Name of the consumer policy. Currently only "default" is supported',
+              args: {
+                name: "POLICY_NAME",
+                description: "String",
+              },
+            },
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "get-effective",
+          description:
+            "Get the effective policy for a project, folder or organization",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFolder,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--view",
+              description:
+                "The view of the effective policy. BASIC includes basic metadata about the effective policy. FULL includes every information related to effective policy. _VIEW_ must be one of: *BASIC*, *FULL*",
+              args: {
+                name: "VIEW",
+                description: "String",
+                suggestions: ["BASIC", "FULL"],
+              },
+            },
+          ],
+        },
+        {
+          name: "test-enabled",
+          description:
+            "Test a value against the result of merging consumer policies in the resource hierarchy",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFolder,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "SERVICE",
+            description: "Name of the service or catalog",
+          },
+        },
+        {
+          name: "update",
+          description:
+            "Update the consumer policy for a project, folder or organization",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            {
+              name: "--bypass-dependency-check",
+              description:
+                "This flag controls dependency management within the consumer policy. If false, dependencies are enforced. When adding a new service, it verifies that all the services dependencies are already present in the policy. When removing a service, the system will ensure that no other services in the policy depend on it. If the policy lacks any required dependencies, the update will not succeed, and an error will be returned",
+            },
+            optConfiguration,
+            {
+              name: "--consumer-policy-file",
+              description:
+                "Path to the file that contains the consumer policy in the YAML format",
+              priority: 100,
+              args: {
+                name: "CONSUMER_POLICY_FILE",
+                description: "String",
+                template: "filepaths",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--no-bypass-dependency-check",
+              description:
+                "This flag controls dependency management within the consumer policy. If false, dependencies are enforced. When adding a new service, it verifies that all the services dependencies are already present in the policy. When removing a service, the system will ensure that no other services in the policy depend on it. If the policy lacks any required dependencies, the update will not succeed, and an error will be returned",
+              hidden: true,
+            },
+            {
+              name: "--no-validate-only",
+              description:
+                "Validate the to update action, but don't actually perform it",
+              hidden: true,
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            {
+              name: "--validate-only",
+              description:
+                "Validate the to update action, but don't actually perform it",
+            },
             optVerbosity,
           ],
         },

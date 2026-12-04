@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -28,17 +28,23 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
   },
 };
 
+const optClearLabels: Fig.Option = {
+  name: "--clear-labels",
+  description:
+    "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
+};
+
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -77,6 +83,15 @@ const optCsvHeaderRows: Fig.Option = {
   args: {
     name: "CSV_HEADER_ROWS",
     description: "Int",
+  },
+};
+
+const optDataProduct: Fig.Option = {
+  name: "--data-product",
+  description: "Identifier of the Dataplex Data Product resource",
+  args: {
+    name: "DATA_PRODUCT",
+    description: "String",
   },
 };
 
@@ -164,6 +179,7 @@ const optEntrySourceDisplayName: Fig.Option = {
 const optEntrySourceLabels: Fig.Option = {
   name: "--entry-source-labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -221,7 +237,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -250,7 +266,7 @@ const optGlossary: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -275,6 +291,7 @@ const optJsonEncoding: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -381,6 +398,13 @@ const optNoAsync: Fig.Option = {
   hidden: true,
 };
 
+const optNoClearLabels: Fig.Option = {
+  name: "--no-clear-labels",
+  description:
+    "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
+  hidden: true,
+};
+
 const optNoCsvDisableTypeInference: Fig.Option = {
   name: "--no-csv-disable-type-inference",
   description:
@@ -440,6 +464,17 @@ const optQuiet: Fig.Option = {
   name: "--quiet",
   description:
     "Disable all interactive prompts when running `gcloud` commands. If input is required, defaults will be used, or an error will be raised",
+};
+
+const optRemoveLabels: Fig.Option = {
+  name: "--remove-labels",
+  description:
+    "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+  isRepeatable: true,
+  args: {
+    name: "KEY",
+    description: "List",
+  },
 };
 
 const optRole: Fig.Option = {
@@ -503,6 +538,17 @@ const optTtlAfterScanCompletion: Fig.Option = {
   },
 };
 
+const optUpdateLabels: Fig.Option = {
+  name: "--update-labels",
+  description:
+    "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+  isRepeatable: true,
+  args: {
+    name: "KEY=VALUE",
+    description: "Dict",
+  },
+};
+
 const optUri: Fig.Option = {
   name: "--uri",
   description:
@@ -528,7 +574,7 @@ const optValidateOnly2: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -1562,6 +1608,650 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "data-products",
+      description: "Manage Dataplex Data Product resources",
+      subcommands: [
+        {
+          name: "add-iam-policy-binding",
+          description:
+            "Add IAM policy binding to a Dataplex data product resource",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optMember,
+            optProject,
+            optQuiet,
+            optRole,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATA_PRODUCT",
+            description:
+              "ID of the data product or fully qualified identifier for the data product",
+          },
+        },
+        {
+          name: "create",
+          description: "Create a Dataplex data product resource",
+          options: [
+            {
+              name: "--access-groups",
+              description:
+                'List of custom user-defined access groups at the data product level. Each access group should be a JSON string. Expected schema: { "id": "group-id", "display_name": "display-name", "description": "description", "principal": { "google_group": "group-email@example.com" } }',
+              isRepeatable: true,
+              args: {
+                name: "ACCESS_GROUPS",
+                description: "String",
+              },
+            },
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description: "Description of the Dataplex data product",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--display-name",
+              description: "Display name of the Dataplex data product",
+              priority: 100,
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels,
+            optLocation2,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--owner-emails",
+              description: "Emails of the data product owners",
+              priority: 100,
+              args: {
+                name: "OWNER_EMAILS",
+                description: "List",
+              },
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATA_PRODUCT",
+            description:
+              "ID of the data product or fully qualified identifier for the data product",
+          },
+        },
+        {
+          name: "data-assets",
+          description: "Manage Dataplex Data Asset resources",
+          subcommands: [
+            {
+              name: "create",
+              description: "Create a Dataplex data asset resource",
+              options: [
+                {
+                  name: "--access-groups",
+                  description:
+                    'Access groups configurations for this data asset. Each access group config should be a JSON string. Expected schema: { "id": "group-id", "iam_roles": ["role-1", "role-2"] }',
+                  isRepeatable: true,
+                  args: {
+                    name: "ACCESS_GROUPS",
+                    description: "String",
+                  },
+                },
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optDataProduct,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLabels,
+                optLocation2,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                {
+                  name: "--resource",
+                  description:
+                    "Full resource name of the cloud resource represented by the data asset",
+                  priority: 100,
+                  args: {
+                    name: "RESOURCE",
+                    description: "String",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "DATA_ASSET",
+                description:
+                  "ID of the data asset or fully qualified identifier for the data asset",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete a Dataplex data asset resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optDataProduct,
+                {
+                  name: "--etag",
+                  description: "Etag of the data asset to delete",
+                  args: {
+                    name: "ETAG",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "DATA_ASSET",
+                description:
+                  "ID of the data asset or fully qualified identifier for the data asset",
+              },
+            },
+            {
+              name: "describe",
+              description: "Describe a Dataplex data asset resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optDataProduct,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "DATA_ASSET",
+                description:
+                  "ID of the data asset or fully qualified identifier for the data asset",
+              },
+            },
+            {
+              name: "list",
+              description: "List Dataplex data asset resources",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--data-product",
+                  description:
+                    "ID of the data product or fully qualified identifier for the data product",
+                  priority: 100,
+                  args: {
+                    name: "DATA_PRODUCT",
+                    description: "String",
+                  },
+                },
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLocation2,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "update",
+              description: "Update a Dataplex data asset resource",
+              options: [
+                {
+                  name: "--access-groups",
+                  description:
+                    'New access groups configurations for this data asset. This will replace the existing configurations. Each access group config should be a JSON string. Expected schema: { "id": "group-id", "iam_roles": ["role-1", "role-2"] }',
+                  isRepeatable: true,
+                  args: {
+                    name: "ACCESS_GROUPS",
+                    description: "String",
+                  },
+                },
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optClearLabels,
+                optConfiguration,
+                optDataProduct,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                optNoAsync,
+                optNoClearLabels,
+                optProject,
+                optQuiet,
+                optRemoveLabels,
+                optTraceToken,
+                optUpdateLabels,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "DATA_ASSET",
+                description:
+                  "ID of the data asset or fully qualified identifier for the data asset",
+              },
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "delete",
+          description: "Delete a Dataplex Data Product resource",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--etag",
+              description:
+                "Etag of the data product. If this is provided, it must match the server's etag",
+              args: {
+                name: "ETAG",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation2,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATA_PRODUCT",
+            description:
+              "ID of the data product or fully qualified identifier for the data product",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe a Dataplex Data Product resource",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation2,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATA_PRODUCT",
+            description:
+              "ID of the data product or fully qualified identifier for the data product",
+          },
+        },
+        {
+          name: "get-iam-policy",
+          description: "Get the IAM policy for a Dataplex data product",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation2,
+            optLogHttp,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATA_PRODUCT",
+            description:
+              "ID of the data product or fully qualified identifier for the data product",
+          },
+        },
+        {
+          name: "list",
+          description: "List Dataplex Data Product resources",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "remove-iam-policy-binding",
+          description:
+            "Remove IAM policy binding from a Dataplex data product resource",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optMember2,
+            optProject,
+            optQuiet,
+            optRole2,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATA_PRODUCT",
+            description:
+              "ID of the data product or fully qualified identifier for the data product",
+          },
+        },
+        {
+          name: "set-iam-policy",
+          description:
+            "Set the IAM policy to a Dataplex data product as defined in a JSON or YAML file",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: [
+            {
+              name: "DATA_PRODUCT",
+              description:
+                "ID of the data product or fully qualified identifier for the data product",
+            },
+            {
+              name: "POLICY_FILE",
+              description:
+                "Path to a local JSON or YAML formatted file containing a valid policy",
+              template: "filepaths",
+            },
+          ],
+        },
+        {
+          name: "update",
+          description: "Update a Dataplex data product resource",
+          options: [
+            {
+              name: "--access-groups",
+              description:
+                'New access groups to associate with the Dataplex data product. This will replace the existing access groups. Each access group should be a JSON string. Expected schema: { "id": "group-id", "display_name": "display-name", "description": "description", "principal": { "google_group": "group-email@example.com" } }',
+              isRepeatable: true,
+              args: {
+                name: "ACCESS_GROUPS",
+                description: "String",
+              },
+            },
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            {
+              name: "--description",
+              description: "New description of the Dataplex data product",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--display-name",
+              description: "New display name of the Dataplex data product",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation2,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            {
+              name: "--owner-emails",
+              description: "New emails of the data product owners",
+              args: {
+                name: "OWNER_EMAILS",
+                description: "List",
+              },
+            },
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optTraceToken,
+            optUpdateLabels,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATA_PRODUCT",
+            description:
+              "ID of the data product or fully qualified identifier for the data product",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
       name: "datascans",
       description: "Manage Dataplex Datascan",
       subcommands: [
@@ -1780,6 +2470,15 @@ const completionSpec: Fig.Spec = {
                 optBillingProject,
                 optConfiguration,
                 {
+                  name: "--custom-instructions",
+                  description:
+                    "Custom instructions to guide the data documentation generation",
+                  args: {
+                    name: "CUSTOM_INSTRUCTIONS",
+                    description: "String",
+                  },
+                },
+                {
                   name: "--data-source-entity",
                   description:
                     "The Dataplex entity that contains the data for the data documentation scan, of the form: projects/{project_id_or_number}/locations/{location_id}/lakes/{lake_id}/zones/{zone_id}/entities/{entity_id}. Currently only BigQuery table is supported",
@@ -1813,6 +2512,11 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
+                {
+                  name: "--enable-catalog-publishing",
+                  description:
+                    "Publish data documentation results to Knowledge Catalog",
+                },
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -1825,6 +2529,12 @@ const completionSpec: Fig.Spec = {
                 optLocation3,
                 optLogHttp,
                 optNoAsync,
+                {
+                  name: "--no-enable-catalog-publishing",
+                  description:
+                    "Publish data documentation results to Knowledge Catalog",
+                  hidden: true,
+                },
                 {
                   name: "--no-one-time",
                   description:
@@ -1855,6 +2565,16 @@ const completionSpec: Fig.Spec = {
                   args: {
                     name: "SCHEDULE",
                     description: "String",
+                  },
+                },
+                {
+                  name: "--sql-dialect",
+                  description:
+                    "SQL dialect to use in the generated SQL queries. _SQL_DIALECT_ must be one of: *GOOGLE_SQL*, *SPARK_SQL*",
+                  args: {
+                    name: "SQL_DIALECT",
+                    description: "String",
+                    suggestions: ["GOOGLE_SQL", "SPARK_SQL"],
                   },
                 },
                 optTraceToken,
@@ -1982,6 +2702,16 @@ const completionSpec: Fig.Spec = {
                 optLabels,
                 optLocation3,
                 optLogHttp,
+                {
+                  name: "--mode",
+                  description:
+                    "The execution mode for the profile scan. _MODE_ must be one of:",
+                  args: {
+                    name: "MODE",
+                    description: "String",
+                    suggestions: ["LIGHTWEIGHT", "STANDARD"],
+                  },
+                },
                 optNoAsync,
                 {
                   name: "--no-enable-catalog-publishing",
@@ -2723,7 +3453,21 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optAsync,
                 optBillingProject,
+                {
+                  name: "--clear-custom-instructions",
+                  description:
+                    "Clear any existing custom instructions from the data documentation scan",
+                },
                 optConfiguration,
+                {
+                  name: "--custom-instructions",
+                  description:
+                    "Custom instructions to guide the data documentation generation",
+                  args: {
+                    name: "CUSTOM_INSTRUCTIONS",
+                    description: "String",
+                  },
+                },
                 {
                   name: "--description",
                   description: "Description of the data documentation scan",
@@ -2740,6 +3484,11 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
+                {
+                  name: "--enable-catalog-publishing",
+                  description:
+                    "Publish data documentation results to Knowledge Catalog",
+                },
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -2752,6 +3501,18 @@ const completionSpec: Fig.Spec = {
                 optLocation3,
                 optLogHttp,
                 optNoAsync,
+                {
+                  name: "--no-clear-custom-instructions",
+                  description:
+                    "Clear any existing custom instructions from the data documentation scan",
+                  hidden: true,
+                },
+                {
+                  name: "--no-enable-catalog-publishing",
+                  description:
+                    "Publish data documentation results to Knowledge Catalog",
+                  hidden: true,
+                },
                 {
                   name: "--no-one-time",
                   description:
@@ -2776,6 +3537,16 @@ const completionSpec: Fig.Spec = {
                 optProject,
                 optQuiet,
                 optSchedule,
+                {
+                  name: "--sql-dialect",
+                  description:
+                    "SQL dialect to use in the generated SQL queries. _SQL_DIALECT_ must be one of: *GOOGLE_SQL*, *SPARK_SQL*",
+                  args: {
+                    name: "SQL_DIALECT",
+                    description: "String",
+                    suggestions: ["GOOGLE_SQL", "SPARK_SQL"],
+                  },
+                },
                 optTraceToken,
                 {
                   name: "--ttl-after-scan-completion",
@@ -2865,6 +3636,16 @@ const completionSpec: Fig.Spec = {
                 optLabels,
                 optLocation3,
                 optLogHttp,
+                {
+                  name: "--mode",
+                  description:
+                    "The execution mode for the profile scan. _MODE_ must be one of:",
+                  args: {
+                    name: "MODE",
+                    description: "String",
+                    suggestions: ["LIGHTWEIGHT", "STANDARD"],
+                  },
+                },
                 optNoAsync,
                 {
                   name: "--no-enable-catalog-publishing",
@@ -2983,6 +3764,185 @@ const completionSpec: Fig.Spec = {
                 name: "DATASCAN",
                 description:
                   "ID of the datascan or fully qualified identifier for the datascan",
+              },
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "dbt",
+      description: "Ingest dbt-core metadata into Dataplex Knowledge Catalog",
+      subcommands: [
+        {
+          name: "metadata-jobs",
+          description:
+            "Manage Dataplex metadata jobs that ingest dbt-core metadata",
+          subcommands: [
+            {
+              name: "create",
+              description:
+                "Transform dbt-core artifacts and import them into Dataplex Catalog",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--artifacts-path",
+                  description:
+                    "Path to the dbt-core artifacts: a local directory, or a Cloud Storage folder (`gs://bucket/folder/`) they were published to. May point at the dbt project root (the `target/` subdirectory is detected automatically) or directly at the directory containing manifest.json. manifest.json is required; catalog.json, run_results.json and sources.json are read if present. Defaults to the current working directory",
+                  args: {
+                    name: "ARTIFACTS_PATH",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--aspects-only",
+                  description:
+                    "Update only the metadata this dbt run observed, and leave the rest of the entry group untouched. No entry is created, deleted or re-parented, and an aspect whose dbt artifact was absent from this run keeps the value a previous run gave it. An aspects-only run emits no entry links, so `--include-entry-links` has no effect here",
+                },
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--connector-types-project",
+                  description:
+                    "Overrides the project that owns the 1P dbt aspect/entry types. Defaults automatically; for internal/testing use only",
+                  hidden: true,
+                  args: {
+                    name: "CONNECTOR_TYPES_PROJECT",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--entry-group",
+                  description:
+                    "Short ID of the entry group that receives the dbt entries. Must already exist in the project / location. Use a separate entry group per dbt project: without `--aspects-only`, a run deletes the dbt entries in this entry group that its own artifacts do not describe",
+                  args: {
+                    name: "ENTRY_GROUP",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--include-entry-links",
+                  description:
+                    "Also emit EntryLink records capturing dbt relationships: `reference` where one resource describes or uses another (a test, a semantic model, a metric, a macro the project defines and a node calls, or the physical BigQuery table a node writes), and `schema-join` for joinable columns declared by a dbt `relationships` test",
+                },
+                optLocation3,
+                optLogHttp,
+                {
+                  name: "--no-aspects-only",
+                  description:
+                    "Update only the metadata this dbt run observed, and leave the rest of the entry group untouched. No entry is created, deleted or re-parented, and an aspect whose dbt artifact was absent from this run keeps the value a previous run gave it. An aspects-only run emits no entry links, so `--include-entry-links` has no effect here",
+                  hidden: true,
+                },
+                optNoAsync,
+                {
+                  name: "--no-include-entry-links",
+                  description:
+                    "Also emit EntryLink records capturing dbt relationships: `reference` where one resource describes or uses another (a test, a semantic model, a metric, a macro the project defines and a node calls, or the physical BigQuery table a node writes), and `schema-join` for joinable columns declared by a dbt `relationships` test",
+                  hidden: true,
+                },
+                {
+                  name: "--no-skip-bigquery-link",
+                  description:
+                    "Skip physical `reference` links (dbt node -> physical BigQuery table entry). Otherwise a `reference` link is emitted for each materialized dbt node (model/seed/snapshot) whose BigQuery dataset lives in the import location (`--location`); links can only reference @bigquery entries in that same region, so datasets in another region are skipped automatically. Use this flag when the BigQuery tables are not cataloged in Dataplex",
+                  hidden: true,
+                },
+                {
+                  name: "--no-validate-only",
+                  description:
+                    "Build and upload the JSONL and validate the metadata job, but don't actually ingest",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--skip-bigquery-link",
+                  description:
+                    "Skip physical `reference` links (dbt node -> physical BigQuery table entry). Otherwise a `reference` link is emitted for each materialized dbt node (model/seed/snapshot) whose BigQuery dataset lives in the import location (`--location`); links can only reference @bigquery entries in that same region, so datasets in another region are skipped automatically. Use this flag when the BigQuery tables are not cataloged in Dataplex",
+                },
+                {
+                  name: "--storage-uri",
+                  description:
+                    "Cloud Storage URI prefix (gs://bucket/path/) the transformed JSONL is uploaded to and the import job reads from. The caller must have write access and the Dataplex service agent must have read access",
+                  priority: 100,
+                  args: {
+                    name: "STORAGE_URI",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--system-types-project",
+                  description:
+                    "Overrides the project that owns the core 1P types the dbt types depend on (the `contacts` aspect type and the dbt entry link types). Defaults automatically; for internal/testing use only",
+                  hidden: true,
+                  args: {
+                    name: "SYSTEM_TYPES_PROJECT",
+                    description: "String",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                {
+                  name: "--validate-only",
+                  description:
+                    "Build and upload the JSONL and validate the metadata job, but don't actually ingest",
+                },
+                optVerbosity,
+              ],
+              args: {
+                name: "METADATA_JOB",
+                description:
+                  "ID of the metadata job or fully qualified identifier for the metadata job",
+                isOptional: true,
               },
             },
           ],
@@ -4446,6 +5406,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--required-aspects",
               description: "Required aspect type for the entry type",
+              isRepeatable: true,
               args: {
                 name: "REQUIRED_ASPECTS",
                 description: "Dict",
@@ -4743,6 +5704,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--required-aspects",
               description: "Required aspect type for the entry type",
+              isRepeatable: true,
               args: {
                 name: "REQUIRED_ASPECTS",
                 description: "Dict",
@@ -7379,11 +8341,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optBillingProject,
-            {
-              name: "--clear-labels",
-              description:
-                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
-            },
+            optClearLabels,
             optConfiguration,
             {
               name: "--container-image",
@@ -7491,12 +8449,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optNoAsync,
-            {
-              name: "--no-clear-labels",
-              description:
-                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
-              hidden: true,
-            },
+            optNoClearLabels,
             {
               name: "--no-trigger-disabled",
               description:
@@ -7599,15 +8552,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            {
-              name: "--remove-labels",
-              description:
-                "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
-              args: {
-                name: "KEY",
-                description: "List",
-              },
-            },
+            optRemoveLabels,
             {
               name: "--spark-archive-uris",
               description:
@@ -7705,15 +8650,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            {
-              name: "--update-labels",
-              description:
-                "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
-              args: {
-                name: "KEY=VALUE",
-                description: "Dict",
-              },
-            },
+            optUpdateLabels,
             optUserOutputEnabled,
             optVerbosity,
             {

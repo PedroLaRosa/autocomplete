@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -22,7 +22,7 @@ const optAccount: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -32,7 +32,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -63,7 +63,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -90,7 +90,7 @@ const optGen2: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -196,7 +196,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -425,7 +425,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--build-worker-pool",
           description:
-            "Name of the Cloud Build Custom Worker Pool that should be used to build the function. The format of this field is `projects/${PROJECT}/locations/${LOCATION}/workerPools/${WORKERPOOL}` where ${PROJECT} is the project id and ${LOCATION} is the location where the worker pool is defined and ${WORKERPOOL} is the short name of the worker pool",
+            "Name of the Cloud Build private pool that should be used to build the function. The format of this field is `projects/${PROJECT}/locations/${LOCATION}/workerPools/${WORKERPOOL}` where ${PROJECT} is the project id and ${LOCATION} is the location where the worker pool is defined and ${WORKERPOOL} is the short name of the worker pool",
           args: {
             name: "BUILD_WORKER_POOL",
             description: "String",
@@ -445,7 +445,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--clear-build-worker-pool",
-          description: "Clears the Cloud Build Custom Worker Pool field",
+          description: "Clears the Cloud Build private pool field",
         },
         {
           name: "--clear-docker-repository",
@@ -512,10 +512,10 @@ const completionSpec: Fig.Spec = {
         {
           name: "--direct-vpc-egress",
           description:
-            "Specify which of the outbound traffic to send through Direct VPC egress. Configuring Direct VPC network is required to use this flag. _DIRECT_VPC_EGRESS_ must be one of: *private-ranges-only*, *all*",
+            "Specify which of the outbound traffic to send through Direct VPC egress. Configuring Direct VPC network is required to use this flag. _DIRECT_VPC_EGRESS_ must be one of: *private-ranges-only*, *all*, *all-traffic*",
           args: {
             name: "DIRECT_VPC_EGRESS",
-            suggestions: ["private-ranges-only", "all"],
+            suggestions: ["private-ranges-only", "all", "all-traffic"],
           },
         },
         {
@@ -669,7 +669,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--no-clear-build-worker-pool",
-          description: "Clears the Cloud Build Custom Worker Pool field",
+          description: "Clears the Cloud Build private pool field",
           hidden: true,
         },
         {
@@ -751,6 +751,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--remove-build-env-vars",
           description: "List of build environment variables to be removed",
+          isRepeatable: true,
           args: {
             name: "KEY",
             description: "List",
@@ -759,6 +760,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--remove-env-vars",
           description: "List of environment variables to be removed",
+          isRepeatable: true,
           args: {
             name: "KEY",
             description: "List",
@@ -768,6 +770,7 @@ const completionSpec: Fig.Spec = {
           name: "--remove-labels",
           description:
             "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first.Label keys starting with `deployment` are reserved for use by deployment tools and cannot be specified manually",
+          isRepeatable: true,
           args: {
             name: "KEY",
             description: "List",
@@ -777,6 +780,7 @@ const completionSpec: Fig.Spec = {
           name: "--remove-secrets",
           description:
             "List of secret environment variable names and secret paths to remove",
+          isRepeatable: true,
           args: {
             name: "SECRET_ENV_VAR,/secret_path,/mount_path:/secret_file_path",
             description: "List",
@@ -841,6 +845,7 @@ const completionSpec: Fig.Spec = {
           name: "--set-build-env-vars",
           description:
             "List of key-value pairs to set as build environment variables. All existing build environment variables will be removed first",
+          isRepeatable: true,
           args: {
             name: "KEY=VALUE",
             description: "Dict",
@@ -850,6 +855,7 @@ const completionSpec: Fig.Spec = {
           name: "--set-env-vars",
           description:
             "List of key-value pairs to set as environment variables. All existing environment variables will be removed first",
+          isRepeatable: true,
           args: {
             name: "KEY=VALUE",
             description: "Dict",
@@ -859,6 +865,7 @@ const completionSpec: Fig.Spec = {
           name: "--set-secrets",
           description:
             "List of secret environment variables and secret volumes to configure. Existing secrets configuration will be overwritten",
+          isRepeatable: true,
           args: {
             name: "SECRET_ENV_VAR=SECRET_VALUE_REF,/secret_path=SECRET_VALUE_REF,/mount_path:/secret_file_path=SECRET_VALUE_REF",
             description: "Dict",
@@ -929,6 +936,7 @@ const completionSpec: Fig.Spec = {
           name: "--trigger-event-filters",
           description:
             "The Eventarc matching criteria for the trigger. The criteria can be specified either as a single comma-separated argument or as multiple arguments. The filters must include the ``type'' attribute, as well as any other attributes that are expected for the chosen type",
+          isRepeatable: true,
           args: {
             name: "ATTRIBUTE=VALUE",
             description: "Dict",
@@ -938,6 +946,7 @@ const completionSpec: Fig.Spec = {
           name: "--trigger-event-filters-path-pattern",
           description:
             "The Eventarc matching criteria for the trigger in path pattern format. The criteria can be specified as a single comma-separated argument or as multiple arguments",
+          isRepeatable: true,
           args: {
             name: "ATTRIBUTE=PATH_PATTERN",
             description: "Dict",
@@ -987,6 +996,7 @@ const completionSpec: Fig.Spec = {
           name: "--update-build-env-vars",
           description:
             "List of key-value pairs to set as build environment variables",
+          isRepeatable: true,
           args: {
             name: "KEY=VALUE",
             description: "Dict",
@@ -996,6 +1006,7 @@ const completionSpec: Fig.Spec = {
           name: "--update-env-vars",
           description:
             "List of key-value pairs to set as environment variables",
+          isRepeatable: true,
           args: {
             name: "KEY=VALUE",
             description: "Dict",
@@ -1005,6 +1016,7 @@ const completionSpec: Fig.Spec = {
           name: "--update-labels",
           description:
             "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+          isRepeatable: true,
           args: {
             name: "KEY=VALUE",
             description: "Dict",
@@ -1014,6 +1026,7 @@ const completionSpec: Fig.Spec = {
           name: "--update-secrets",
           description:
             "List of secret environment variables and secret volumes to update. Existing secrets configuration not specified in this list will be preserved",
+          isRepeatable: true,
           args: {
             name: "SECRET_ENV_VAR=SECRET_VALUE_REF,/secret_path=SECRET_VALUE_REF,/mount_path:/secret_file_path=SECRET_VALUE_REF",
             description: "Dict",
@@ -1654,6 +1667,127 @@ const completionSpec: Fig.Spec = {
           template: "filepaths",
         },
       ],
+    },
+    {
+      name: "upgrade",
+      description: "Upgrade a 1st gen Cloud Function to the Cloud Run function",
+      options: [
+        {
+          name: "--abort",
+          description:
+            "Undoes all steps of the upgrade process done so far. All traffic will point to the original 1st gen function copy and the 2nd gen function copy will be deleted",
+        },
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        {
+          name: "--commit",
+          description:
+            "Finishes the upgrade process and permanently deletes the original 1st gen copy of the function",
+        },
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        {
+          name: "--max-instances",
+          description:
+            "Sets the maximum number of instances for the function. A function execution that would exceed max-instances times out",
+          args: {
+            name: "MAX_INSTANCES",
+          },
+        },
+        {
+          name: "--no-abort",
+          description:
+            "Undoes all steps of the upgrade process done so far. All traffic will point to the original 1st gen function copy and the 2nd gen function copy will be deleted",
+          hidden: true,
+        },
+        {
+          name: "--no-commit",
+          description:
+            "Finishes the upgrade process and permanently deletes the original 1st gen copy of the function",
+          hidden: true,
+        },
+        {
+          name: "--no-redirect-traffic",
+          description:
+            "Redirects production traffic to the 2nd gen copy of the function",
+          hidden: true,
+        },
+        {
+          name: "--no-rollback-traffic",
+          description:
+            "Rolls back production traffic to the original 1st gen copy of the function. The 2nd gen copy will still be available for testing",
+          hidden: true,
+        },
+        {
+          name: "--no-setup-config",
+          description:
+            "Sets up the function upgrade config by creating a 2nd gen copy of the function's code and configuration",
+          hidden: true,
+        },
+        {
+          name: "--no-skip-detach",
+          description:
+            "The function will not be detached when committing the upgrade to allow continued use of the Cloud Functions v2 API. You can detach the function to Cloud Run afterward https://docs.cloud.google.com/run/docs/functions/comparison#detach_your_function. This flag is only valid when used with the --commit flag",
+          hidden: true,
+        },
+        optProject,
+        optQuiet,
+        {
+          name: "--redirect-traffic",
+          description:
+            "Redirects production traffic to the 2nd gen copy of the function",
+        },
+        optRegion,
+        {
+          name: "--rollback-traffic",
+          description:
+            "Rolls back production traffic to the original 1st gen copy of the function. The 2nd gen copy will still be available for testing",
+        },
+        {
+          name: "--runtime",
+          description: "Runtime in which to run the function",
+          args: {
+            name: "RUNTIME",
+            description: "String",
+          },
+        },
+        {
+          name: "--setup-config",
+          description:
+            "Sets up the function upgrade config by creating a 2nd gen copy of the function's code and configuration",
+        },
+        {
+          name: "--skip-detach",
+          description:
+            "The function will not be detached when committing the upgrade to allow continued use of the Cloud Functions v2 API. You can detach the function to Cloud Run afterward https://docs.cloud.google.com/run/docs/functions/comparison#detach_your_function. This flag is only valid when used with the --commit flag",
+        },
+        optTraceToken,
+        {
+          name: "--trigger-service-account",
+          description:
+            "The email address of the IAM service account associated with the Eventarc trigger for the function. This is used for authenticated invocation",
+          args: {
+            name: "TRIGGER_SERVICE_ACCOUNT",
+            description: "String",
+          },
+        },
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+      args: {
+        name: "NAME",
+        description:
+          "ID of the function or fully qualified identifier for the function",
+      },
     },
   ],
   options: [

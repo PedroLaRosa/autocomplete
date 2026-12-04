@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -42,7 +42,7 @@ const optApiVersion: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -62,7 +62,7 @@ const optCache: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -93,7 +93,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -113,7 +113,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -202,7 +202,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -1482,15 +1482,6 @@ const completionSpec: Fig.Spec = {
         },
         optLogHttp,
         {
-          name: "--manpage-dir",
-          description:
-            "The directory where the generated manpage document subtree will be written. The manpage hierarchy is flat with all command documents in the manN/ subdirectory. If not specified then manpage documents will not be generated",
-          args: {
-            name: "DIRECTORY",
-            description: "String",
-          },
-        },
-        {
           name: "--no-hidden",
           description: "Include documents for hidden commands and groups",
           hidden: true,
@@ -1834,6 +1825,58 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "list-readonly-commands",
+      description:
+        "(EXPERIMENTAL) List gcloud CLI commands filtered by their read_only metadata state (not for production use)",
+      hidden: true,
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        {
+          name: "--hidden",
+          description: "If set, include hidden commands and groups in the scan",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        {
+          name: "--no-hidden",
+          description: "If set, include hidden commands and groups in the scan",
+          hidden: true,
+        },
+        optProject,
+        optQuiet,
+        {
+          name: "--state",
+          description:
+            "Filter commands by their `read_only` metadata state. `readonly` lists commands explicitly marked `read_only: true`. `mutating` lists commands explicitly marked `read_only: false`. `unannotated` lists commands that lack explicit `read_only` metadata. _STATE_ must be one of: *readonly*, *mutating*, *unannotated*",
+          args: {
+            name: "STATE",
+            description: "String",
+            suggestions: ["readonly", "mutating", "unannotated"],
+          },
+        },
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+      args: {
+        name: "COMMAND/GROUP",
+        description:
+          "Dotted or space-separated command or group path prefixes to restrict the scan (for example, `gcloud.compute.instances` or `compute.instances`). Multiple paths may be specified; non-existent paths are ignored",
+        isVariadic: true,
+        isOptional: true,
+      },
+    },
+    {
       name: "render-markdown",
       description:
         "Uses gcloud's markdown renderer to render the given markdown file",
@@ -1857,7 +1900,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--style",
           description:
-            "The renderer output format. _STYLE_ must be one of: *devsite*, *html*, *linter*, *man*, *markdown*, *text*",
+            "The renderer output format. _STYLE_ must be one of: *devsite*, *html*, *linter*, *man*, *markdown*, *projections*, *text*",
           args: {
             name: "STYLE",
             description: "String",
@@ -1867,6 +1910,7 @@ const completionSpec: Fig.Spec = {
               "linter",
               "man",
               "markdown",
+              "projections",
               "text",
             ],
           },
@@ -2131,15 +2175,47 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--arg-object",
+          description: "ArgObject flag value test. Sets `arg_object` value",
+          args: {
+            name: "OBJECT",
+            description: "Dict",
+          },
+        },
+        {
           name: "--argumenterror-outside-argparse",
           description:
             "Trigger a calliope.parser_errors.ArgumentError exception outside of argparse",
         },
         optBillingProject,
+        {
+          name: "--broken-pipe-test",
+          description: "Handshake test for broken pipe handling",
+        },
+        {
+          name: "--check-from-gocloud",
+          description:
+            "Print the value of the CLOUDSDK_FROM_GOCLOUD environment variable",
+        },
+        {
+          name: "--check-signal-handlers",
+          description:
+            "Check installed SIGINT, SIGTERM, SIGPIPE, and SIGURG handlers",
+        },
+        {
+          name: "--check-subprocess-signal-restore",
+          description:
+            "Check signal handler restoration after execution_utils.Exec",
+        },
         optConfiguration,
         {
           name: "--core-exception",
           description: "Trigger a core exception",
+        },
+        {
+          name: "--echo-argv",
+          description:
+            "Print sys.argv in EchoArgs format (Arg i is <arg>) to stdout and exit",
         },
         {
           name: "--exec-file",
@@ -2149,6 +2225,11 @@ const completionSpec: Fig.Spec = {
             description: "String",
             template: "filepaths",
           },
+        },
+        {
+          name: "--exec-gcloud",
+          description:
+            "Shell out to gcloud (running meta test --check-from-gocloud) using the command list returned by execution_utils.ArgsForGcloud()",
         },
         {
           name: "--feature-flag",
@@ -2173,14 +2254,54 @@ const completionSpec: Fig.Spec = {
         },
         optLogHttp,
         {
+          name: "--multiprocessing-spawn",
+          description:
+            "Run a basic multiprocessing.Pool.map using spawn start method",
+        },
+        {
           name: "--no-argumenterror-outside-argparse",
           description:
             "Trigger a calliope.parser_errors.ArgumentError exception outside of argparse",
           hidden: true,
         },
         {
+          name: "--no-broken-pipe-test",
+          description: "Handshake test for broken pipe handling",
+          hidden: true,
+        },
+        {
+          name: "--no-check-from-gocloud",
+          description:
+            "Print the value of the CLOUDSDK_FROM_GOCLOUD environment variable",
+          hidden: true,
+        },
+        {
+          name: "--no-check-signal-handlers",
+          description:
+            "Check installed SIGINT, SIGTERM, SIGPIPE, and SIGURG handlers",
+          hidden: true,
+        },
+        {
+          name: "--no-check-subprocess-signal-restore",
+          description:
+            "Check signal handler restoration after execution_utils.Exec",
+          hidden: true,
+        },
+        {
           name: "--no-core-exception",
           description: "Trigger a core exception",
+          hidden: true,
+        },
+        {
+          name: "--no-echo-argv",
+          description:
+            "Print sys.argv in EchoArgs format (Arg i is <arg>) to stdout and exit",
+          hidden: true,
+        },
+        {
+          name: "--no-exec-gcloud",
+          description:
+            "Shell out to gcloud (running meta test --check-from-gocloud) using the command list returned by execution_utils.ArgsForGcloud()",
           hidden: true,
         },
         {
@@ -2197,6 +2318,18 @@ const completionSpec: Fig.Spec = {
           name: "--no-is-interactive",
           description:
             "Call console_io.IsInteractive(heuristic=True) and exit 0 if the return value is True, 1 if False",
+          hidden: true,
+        },
+        {
+          name: "--no-multiprocessing-spawn",
+          description:
+            "Run a basic multiprocessing.Pool.map using spawn start method",
+          hidden: true,
+        },
+        {
+          name: "--no-prompt-choice",
+          description:
+            "Present a PromptChoice menu with fixed options and print the selected choice to stdout",
           hidden: true,
         },
         {
@@ -2218,6 +2351,11 @@ const completionSpec: Fig.Spec = {
           },
         },
         optProject,
+        {
+          name: "--prompt-choice",
+          description:
+            "Present a PromptChoice menu with fixed options and print the selected choice to stdout",
+        },
         {
           name: "--prompt-completer",
           description:

@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -22,7 +22,7 @@ const optAccount: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -32,7 +32,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -63,7 +63,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -83,7 +83,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -123,6 +123,16 @@ const optOrganization: Fig.Option = {
 };
 
 const optOrganization2: Fig.Option = {
+  name: "--organization",
+  description:
+    "Apigee organization containing the API proxy. If unspecified, the Cloud Platform project's associated organization will be used",
+  args: {
+    name: "ORGANIZATION",
+    description: "String",
+  },
+};
+
+const optOrganization3: Fig.Option = {
   name: "--organization",
   description:
     "ID of the organization or fully qualified identifier for the organization",
@@ -192,7 +202,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -209,8 +219,38 @@ const completionSpec: Fig.Spec = {
       description: "Manage Apigee API proxies",
       subcommands: [
         {
+          name: "delete",
+          description: "Delete an Apigee API proxy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization2,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "API",
+            description:
+              "ID of the API proxy or fully qualified identifier for the API proxy",
+          },
+        },
+        {
           name: "deploy",
-          description: "Deploy an API proxy to an environment",
+          description: "Deploy an Apigee API proxy to an environment",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -298,15 +338,7 @@ const completionSpec: Fig.Spec = {
               description: "Include proxy revision info in the description",
               hidden: true,
             },
-            {
-              name: "--organization",
-              description:
-                "Apigee organization containing the API proxy. If unspecified, the Cloud Platform project's associated organization will be used",
-              args: {
-                name: "ORGANIZATION",
-                description: "String",
-              },
-            },
+            optOrganization2,
             optProject,
             optQuiet,
             optTraceToken,
@@ -315,6 +347,52 @@ const completionSpec: Fig.Spec = {
               name: "--verbose",
               description: "Include proxy revision info in the description",
             },
+            optVerbosity,
+          ],
+          args: {
+            name: "API",
+            description:
+              "ID of the API proxy or fully qualified identifier for the API proxy",
+          },
+        },
+        {
+          name: "import",
+          description: "Import an Apigee API proxy from local files",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--from-bundle",
+              description:
+                "Path to an Apigee API proxy bundle ZIP file to import the API proxy from",
+              args: {
+                name: "FROM_BUNDLE",
+              },
+            },
+            {
+              name: "--from-template",
+              description:
+                "Path to an Apigee Feature Template YAML file to import the API proxy from",
+              args: {
+                name: "FROM_TEMPLATE",
+              },
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization2,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
             optVerbosity,
           ],
           args: {
@@ -343,7 +421,7 @@ const completionSpec: Fig.Spec = {
             optLimit,
             optLogHttp,
             optNoUri,
-            optOrganization2,
+            optOrganization3,
             optPageSize,
             optProject,
             optQuiet,
@@ -755,7 +833,7 @@ const completionSpec: Fig.Spec = {
             optLimit,
             optLogHttp,
             optNoUri,
-            optOrganization2,
+            optOrganization3,
             optPageSize,
             optProject,
             optQuiet,
@@ -812,7 +890,7 @@ const completionSpec: Fig.Spec = {
             optLimit,
             optLogHttp,
             optNoUri,
-            optOrganization2,
+            optOrganization3,
             optPageSize,
             optProject,
             optQuiet,
@@ -916,6 +994,10 @@ const completionSpec: Fig.Spec = {
               name: "--all-environments",
               description:
                 "Make all environments accessible through this API product",
+              args: {
+                name: "ALL_ENVIRONMENTS",
+                description: "List",
+              },
             },
             {
               name: "--all-proxies",
@@ -980,6 +1062,10 @@ const completionSpec: Fig.Spec = {
             {
               name: "--internal-access",
               description: "Prevent external access to this API product",
+              args: {
+                name: "INTERNAL_ACCESS",
+                description: "String",
+              },
             },
             optLogHttp,
             {
@@ -1020,12 +1106,20 @@ const completionSpec: Fig.Spec = {
               name: "--private-access",
               description:
                 "Hide this API product in the developer portal but make it accessible by external developers",
+              args: {
+                name: "PRIVATE_ACCESS",
+                description: "String",
+              },
             },
             optProject,
             {
               name: "--public-access",
               description:
                 "Make this API product visible to developers in the Apigee developer portal",
+              args: {
+                name: "PUBLIC_ACCESS",
+                description: "String",
+              },
             },
             optQuiet,
             {
@@ -1154,7 +1248,7 @@ const completionSpec: Fig.Spec = {
             optLimit,
             optLogHttp,
             optNoUri,
-            optOrganization2,
+            optOrganization3,
             optPageSize,
             optProject,
             optQuiet,
@@ -1174,6 +1268,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--add-api",
               description: "Adds a new API to the set of APIs",
+              isRepeatable: true,
               args: {
                 name: "API",
                 description: "List",
@@ -1182,6 +1277,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--add-attribute",
               description: "Adds a new attribute to the set of attributes",
+              isRepeatable: true,
               args: {
                 name: "NAME=VALUE",
                 description: "Dict",
@@ -1190,6 +1286,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--add-environment",
               description: "Adds a new environment to the set of environments",
+              isRepeatable: true,
               args: {
                 name: "ENVIRONMENT",
                 description: "List",
@@ -1198,6 +1295,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--add-oauth-scope",
               description: "Adds a new OAuth scope to the set of OAuth scopes",
+              isRepeatable: true,
               args: {
                 name: "OAUTH-SCOPE",
                 description: "List",
@@ -1206,6 +1304,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--add-resource",
               description: "Adds a new resource to the set of resources",
+              isRepeatable: true,
               args: {
                 name: "RESOURCE",
                 description: "List",
@@ -1230,6 +1329,10 @@ const completionSpec: Fig.Spec = {
               name: "--automatic-approval",
               description:
                 "Allow developers to generate approved consumer keys without waiting for approval",
+              args: {
+                name: "AUTOMATIC_APPROVAL",
+                description: "String",
+              },
             },
             optBillingProject,
             {
@@ -1279,12 +1382,20 @@ const completionSpec: Fig.Spec = {
             {
               name: "--internal-access",
               description: "Prevent external access to this API product",
+              args: {
+                name: "INTERNAL_ACCESS",
+                description: "String",
+              },
             },
             optLogHttp,
             {
               name: "--manual-approval",
               description:
                 "Require manual approval of developer requests to access this API product before their consumer keys can be used",
+              args: {
+                name: "MANUAL_APPROVAL",
+                description: "String",
+              },
             },
             {
               name: "--no-all-apis",
@@ -1330,12 +1441,20 @@ const completionSpec: Fig.Spec = {
               name: "--private-access",
               description:
                 "Hide this API product in the developer portal but make it accessible by external developers",
+              args: {
+                name: "PRIVATE_ACCESS",
+                description: "String",
+              },
             },
             optProject,
             {
               name: "--public-access",
               description:
                 "Make this API product visible to developers in the Apigee developer portal",
+              args: {
+                name: "PUBLIC_ACCESS",
+                description: "String",
+              },
             },
             optQuiet,
             {
@@ -1369,6 +1488,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--remove-api",
               description: "Removes an existing API from the set of APIs",
+              isRepeatable: true,
               args: {
                 name: "API",
                 description: "List",
@@ -1378,6 +1498,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-attribute",
               description:
                 "Removes an existing attribute from the set of attributes",
+              isRepeatable: true,
               args: {
                 name: "NAME",
                 description: "List",
@@ -1387,6 +1508,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-environment",
               description:
                 "Removes an existing environment from the set of environments",
+              isRepeatable: true,
               args: {
                 name: "ENVIRONMENT",
                 description: "List",
@@ -1396,6 +1518,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-oauth-scope",
               description:
                 "Removes an existing OAuth scope from the set of OAuth scopes",
+              isRepeatable: true,
               args: {
                 name: "OAUTH-SCOPE",
                 description: "List",
@@ -1405,6 +1528,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-resource",
               description:
                 "Removes an existing resource from the set of resources",
+              isRepeatable: true,
               args: {
                 name: "RESOURCE",
                 description: "List",

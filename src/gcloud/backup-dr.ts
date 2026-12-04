@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -22,7 +22,22 @@ const optAccount: Fig.Option = {
 const optAsync: Fig.Option = {
   name: "--async",
   description:
+    "Return immediately, without waiting for the operation in progress to complete",
+};
+
+const optAsync2: Fig.Option = {
+  name: "--async",
+  description:
     "Return immediately, without waiting for the operation in progress to complete. The default is *True*. Enabled by default, use *--no-async* to disable",
+};
+
+const optAutoProtectionPolicy: Fig.Option = {
+  name: "--auto-protection-policy",
+  description: "The ID of the AutoProtectionPolicy",
+  args: {
+    name: "AUTO_PROTECTION_POLICY",
+    description: "String",
+  },
 };
 
 const optBackupVault: Fig.Option = {
@@ -37,7 +52,7 @@ const optBackupVault: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -47,7 +62,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -87,7 +102,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -107,10 +122,21 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
+  },
+};
+
+const optLabels: Fig.Option = {
+  name: "--labels",
+  description:
+    "Optional resource labels to represent metadata provided by the user",
+  isRepeatable: true,
+  args: {
+    name: "KEY=VALUE",
+    description: "Dict",
   },
 };
 
@@ -189,6 +215,24 @@ const optLocation7: Fig.Option = {
   },
 };
 
+const optLocation8: Fig.Option = {
+  name: "--location",
+  description: "The location of the Restore Template",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation9: Fig.Option = {
+  name: "--location",
+  description: "The location of the Restore Verification Plan Association",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
 const optLogHttp: Fig.Option = {
   name: "--log-http",
   description:
@@ -239,6 +283,15 @@ const optQuiet: Fig.Option = {
     "Disable all interactive prompts when running `gcloud` commands. If input is required, defaults will be used, or an error will be raised",
 };
 
+const optRestoreVerificationPlan: Fig.Option = {
+  name: "--restore-verification-plan",
+  description: "The ID of the Restore Verification Plan",
+  args: {
+    name: "RESTORE_VERIFICATION_PLAN",
+    description: "String",
+  },
+};
+
 const optSortBy: Fig.Option = {
   name: "--sort-by",
   description:
@@ -274,7 +327,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -296,6 +349,501 @@ const completionSpec: Fig.Spec = {
   description: "Manage Backup and DR resources",
   subcommands: [
     {
+      name: "applied-auto-protection-policies",
+      description: "Manage Backup and DR AppliedAutoProtectionPolicies",
+      subcommands: [
+        {
+          name: "list",
+          description: "List Backup and DR applied auto-protection policies",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "auto-protection-bindings",
+      description: "Manage Backup and DR auto protection bindings",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a Backup and DR auto-protection binding",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optAutoProtectionPolicy,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description: "The description of the binding",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--scope",
+              description: "The scope of the binding (e.g. projects/foo)",
+              priority: 100,
+              args: {
+                name: "SCOPE",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "AUTO_PROTECTION_POLICY_BINDING",
+            description:
+              "ID of the auto_protection_policy_binding or fully qualified identifier for the auto_protection_policy_binding",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a Backup and DR auto-protection policy binding",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optAutoProtectionPolicy,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--endpoint-mode",
+              description:
+                "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+              args: {
+                name: "ENDPOINT_MODE",
+                description: "String",
+                suggestions: ["global", "regional", "regional-preferred"],
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "AUTO_PROTECTION_POLICY_BINDING",
+            description:
+              "ID of the auto_protection_policy_binding or fully qualified identifier for the auto_protection_policy_binding",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe a Backup and DR auto-protection binding",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAutoProtectionPolicy,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "AUTO_PROTECTION_POLICY_BINDING",
+            description:
+              "ID of the auto_protection_policy_binding or fully qualified identifier for the auto_protection_policy_binding",
+          },
+        },
+        {
+          name: "list",
+          description: "List Backup and DR auto-protection bindings",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--auto-protection-policy",
+              description:
+                "ID of the auto_protection_policy or fully qualified identifier for the auto_protection_policy",
+              priority: 100,
+              args: {
+                name: "AUTO_PROTECTION_POLICY",
+                description: "String",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation3,
+            optLogHttp,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "auto-protection-policies",
+      description: "Manage Backup and DR AutoProtectionPolicies",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a Backup and DR AutoProtectionPolicy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            {
+              name: "--backup-plan-details",
+              description:
+                "Backup plan details in format resource-type=VALUE,backup-plan=VALUE. This flag can be repeated to specify multiple backup plans",
+              priority: 100,
+              isRepeatable: true,
+              args: {
+                name: "BACKUP_PLAN_DETAILS",
+                description: "Dict",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--criteria",
+              description:
+                "Criteria of the policy in format key=KEY,values=VALUE",
+              priority: 100,
+              args: {
+                name: "key=KEY,values=VALUES",
+              },
+            },
+            {
+              name: "--description",
+              description: "Description for the policy",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location of the AutoProtectionPolicy",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "AUTO_PROTECTION_POLICY",
+            description:
+              "ID of the AutoProtectionPolicy or fully qualified identifier for the AutoProtectionPolicy",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a Backup and DR AutoProtectionPolicy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "AUTO_PROTECTION_POLICY",
+            description:
+              "ID of the auto_protection_policy or fully qualified identifier for the auto_protection_policy",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe a Backup and DR AutoProtectionPolicy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "AUTO_PROTECTION_POLICY",
+            description:
+              "ID of the auto_protection_policy or fully qualified identifier for the auto_protection_policy",
+          },
+        },
+        {
+          name: "list",
+          description: "List Backup and DR AutoProtectionPolicies",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation2,
+            optLogHttp,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update a Backup and DR AutoProtectionPolicy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            {
+              name: "--backup-plan-details",
+              description:
+                "Backup plan details in format resource-type=VALUE,backup-plan=VALUE",
+              isRepeatable: true,
+              args: {
+                name: "BACKUP_PLAN_DETAILS",
+                description: "Dict",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--criteria",
+              description:
+                "Criteria of the policy in format key=KEY,values=VALUE",
+              args: {
+                name: "key=KEY,values=VALUES",
+              },
+            },
+            {
+              name: "--description",
+              description: "Description for the policy",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location of the AutoProtectionPolicy",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "AUTO_PROTECTION_POLICY",
+            description:
+              "ID of the AutoProtectionPolicy or fully qualified identifier for the AutoProtectionPolicy",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
       name: "backup-plan-associations",
       description: "Manage Backup and DR backup plan associations",
       subcommands: [
@@ -305,7 +853,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             {
               name: "--backup-plan",
               description:
@@ -368,7 +916,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             optBillingProject,
             optConfiguration,
             optFlagsFile,
@@ -508,7 +1056,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             {
               name: "--backup-rule-id",
               description:
@@ -539,6 +1087,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--labels",
               description: "Labels to be applied to the backup",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -567,7 +1116,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             {
               name: "--backup-plan",
               description:
@@ -740,7 +1289,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             {
               name: "--backup-rule",
               description:
@@ -802,6 +1351,7 @@ const completionSpec: Fig.Spec = {
               name: "--labels",
               description:
                 "If you have assigned labels to your resources for grouping, you can provide the label using this flag.A label is a key-value pair",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -812,8 +1362,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--log-retention-days",
               description:
-                'Configures how long logs will be stored. It is defined in "days". This value should be greater than or equal to minimum enforced log retention duration of the backup vault',
-              hidden: true,
+                'Configures how long logs will be stored. It is defined in "days". This value should be greater than or equal to minimum enforced retention duration of the backup vault',
               args: {
                 name: "LOG_RETENTION_DAYS",
                 description: "Int",
@@ -857,7 +1406,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             optBillingProject,
             optConfiguration,
             optFlagsFile,
@@ -960,7 +1509,7 @@ const completionSpec: Fig.Spec = {
                 description: "Dict",
               },
             },
-            optAsync,
+            optAsync2,
             {
               name: "--backup-rule",
               description:
@@ -1022,8 +1571,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--log-retention-days",
               description:
-                'Configures how long logs will be stored. It is defined in "days". This value should be greater than or equal to minimum enforced log retention duration of the backup vault',
-              hidden: true,
+                'Configures how long logs will be stored. It is defined in "days". This value should be greater than or equal to minimum enforced retention duration of the backup vault',
               args: {
                 name: "LOG_RETENTION_DAYS",
                 description: "Int",
@@ -1166,15 +1714,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            {
-              name: "--labels",
-              description:
-                "Optional resource labels to represent metadata provided by the user",
-              args: {
-                name: "KEY=VALUE",
-                description: "Dict",
-              },
-            },
+            optLabels,
             optLocation6,
             optLogHttp,
             optNoAsync2,
@@ -1451,7 +1991,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             optBackupVault,
             optBillingProject,
             optConfiguration,
@@ -1625,7 +2165,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optAccessTokenFile,
                 optAccount,
-                optAsync,
+                optAsync2,
                 optBackupVault,
                 optBillingProject,
                 {
@@ -1648,6 +2188,7 @@ const completionSpec: Fig.Spec = {
                   name: "--create-disk",
                   description:
                     "Creates and attaches persistent disks to the instances",
+                  isRepeatable: true,
                   args: {
                     name: "PROPERTY=VALUE",
                     description: "Dict",
@@ -2047,7 +2588,7 @@ const completionSpec: Fig.Spec = {
                     suggestions: ["ARM64", "X86_64"],
                   },
                 },
-                optAsync,
+                optAsync2,
                 optBackupVault,
                 optBillingProject,
                 {
@@ -2198,13 +2739,11 @@ const completionSpec: Fig.Spec = {
                   name: "--source-instance-boot-disk",
                   description:
                     "Whether to restore the boot disk of the instance",
-                  hidden: true,
                 },
                 {
                   name: "--source-instance-disk-device-name",
                   description:
-                    "The device name of the disk to be restored. This is the device name of the disk as specified in the original VM instance",
-                  hidden: true,
+                    "The device name of the disk to be restored. This is the device name of the disk as specified in the original VM instance backup. This is different from source disk resource name",
                   args: {
                     name: "SOURCE_INSTANCE_DISK_DEVICE_NAME",
                     description: "String",
@@ -2298,7 +2837,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             optBackupVault,
             optBillingProject,
             {
@@ -2353,6 +2892,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--update-labels",
               description: "A list of labels to apply to the backup",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -2366,6 +2906,72 @@ const completionSpec: Fig.Spec = {
             description:
               "ID of the Backup or fully qualified identifier for the Backup",
           },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "binding-matching-resources",
+      description: "Manage Backup and DR binding matching resources",
+      subcommands: [
+        {
+          name: "list",
+          description: "List Backup and DR binding matching resources",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAutoProtectionPolicy,
+            {
+              name: "--auto-protection-policy-binding",
+              description:
+                "ID of the auto_protection_policy_binding or fully qualified identifier for the auto_protection_policy_binding",
+              priority: 100,
+              args: {
+                name: "AUTO_PROTECTION_POLICY_BINDING",
+                description: "String",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation3,
+            optLogHttp,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
         },
       ],
       options: [
@@ -2685,7 +3291,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             optBillingProject,
             optConfiguration,
             optFlagsFile,
@@ -2734,7 +3340,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
+            optAsync2,
             optBillingProject,
             optConfiguration,
             optFlagsFile,
@@ -2962,6 +3568,1052 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "restore-template-executions",
+      description: "Manage Cloud Backup and DR Restore Template Executions",
+      subcommands: [
+        {
+          name: "describe",
+          description: "Show details of the restore template execution",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            {
+              name: "--restore-template",
+              description: "The ID of the Restore Template",
+              args: {
+                name: "RESTORE_TEMPLATE",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_TEMPLATE_EXECUTION",
+            description:
+              "ID of the restore_template_execution or fully qualified identifier for the restore_template_execution",
+          },
+        },
+        {
+          name: "list",
+          description: "List Cloud Backup and DR restore template executions",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation3,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            {
+              name: "--restore-template",
+              description:
+                "ID of the restore_template or fully qualified identifier for the restore_template",
+              args: {
+                name: "RESTORE_TEMPLATE",
+                description: "String",
+              },
+            },
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "trigger-restore-cleanup",
+          description:
+            "Trigger restore cleanup for a restore template execution",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location of the Restore Template Execution",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--restore-template",
+              description: "The ID of the Restore Template",
+              args: {
+                name: "RESTORE_TEMPLATE",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_TEMPLATE_EXECUTION",
+            description:
+              "ID of the Restore Template Execution or fully qualified identifier for the Restore Template Execution",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "restore-templates",
+      description: "Manage Cloud Backup and DR Restore Templates",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a Restore Template",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--data-source",
+              description:
+                "The full resource name of the DataSource from which backups will be selected. Format: projects/{project}/locations/{location}/backupVaults/{vault}/dataSources/{dataSource}",
+              priority: 100,
+              args: {
+                name: "DATA_SOURCE",
+                description: "String",
+              },
+            },
+            {
+              name: "--description",
+              description: "Description of the restore template",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels,
+            optLocation8,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--post-restore-cloud-run-job",
+              description:
+                "The Cloud Run job to execute after the restore operation. Format: projects/{project}/locations/{location}/jobs/{job}",
+              args: {
+                name: "POST_RESTORE_CLOUD_RUN_JOB",
+                description: "String",
+              },
+            },
+            {
+              name: "--post-restore-timeout",
+              description:
+                "Timeout for the post-restore hook (e.g., 600s). Must be specified with --post-restore-cloud-run-job",
+              args: {
+                name: "POST_RESTORE_TIMEOUT",
+              },
+            },
+            {
+              name: "--pre-restore-cloud-run-job",
+              description:
+                "The Cloud Run job to execute before the restore operation. Format: projects/{project}/locations/{location}/jobs/{job}",
+              args: {
+                name: "PRE_RESTORE_CLOUD_RUN_JOB",
+                description: "String",
+              },
+            },
+            {
+              name: "--pre-restore-timeout",
+              description:
+                "Timeout for the pre-restore hook (e.g., 300s). Must be specified with --pre-restore-cloud-run-job",
+              args: {
+                name: "PRE_RESTORE_TIMEOUT",
+              },
+            },
+            optProject,
+            optQuiet,
+            {
+              name: "--resource-type",
+              description:
+                "The type of the Google Cloud resource (e.g., compute.googleapis.com/Instance)",
+              priority: 100,
+              args: {
+                name: "RESOURCE_TYPE",
+                description: "String",
+              },
+            },
+            {
+              name: "--restore-properties",
+              description:
+                "Defines the target environment and configuration for restoring the resource. Accepts either an inline JSON or YAML string or a path to a JSON or YAML file containing the properties",
+              priority: 100,
+              args: {
+                name: "RESTORE_PROPERTIES",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--verification-cloud-run-job",
+              description:
+                "The Cloud Run job to execute to verify the restored workload. Format: projects/{project}/locations/{location}/jobs/{job}",
+              args: {
+                name: "VERIFICATION_CLOUD_RUN_JOB",
+                description: "String",
+              },
+            },
+            {
+              name: "--verification-timeout",
+              description:
+                "Timeout for the verification hook (e.g., 300s). Must be specified with --verification-cloud-run-job",
+              args: {
+                name: "VERIFICATION_TIMEOUT",
+              },
+            },
+          ],
+          args: {
+            name: "RESTORE_TEMPLATE",
+            description:
+              "ID of the Restore Template or fully qualified identifier for the Restore Template",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a Restore Template",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            {
+              name: "--force",
+              description:
+                "If set, any child RestoreTemplateExecutions will also be deleted",
+            },
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation8,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-force",
+              description:
+                "If set, any child RestoreTemplateExecutions will also be deleted",
+              hidden: true,
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_TEMPLATE",
+            description:
+              "ID of the Restore Template or fully qualified identifier for the Restore Template",
+          },
+        },
+        {
+          name: "describe",
+          description: "Show details of the restore template",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_TEMPLATE",
+            description:
+              "ID of the restore_template or fully qualified identifier for the restore_template",
+          },
+        },
+        {
+          name: "list",
+          description: "List Cloud Backup and DR restore templates",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation2,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "run",
+          description: "Run a Restore Template",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            {
+              name: "--backup",
+              description:
+                "The resource name of a specific Backup to restore from. If omitted, the latest backup matching the template's backup selection configuration will be used. Format: projects/{project}/locations/{location}/backupVaults/{vault}/dataSources/{dataSource}/backups/{backup}",
+              args: {
+                name: "BACKUP",
+                description: "String",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation8,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_TEMPLATE",
+            description:
+              "ID of the Restore Template or fully qualified identifier for the Restore Template",
+          },
+        },
+        {
+          name: "update",
+          description: "Update a Restore Template",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            {
+              name: "--clear-labels",
+              description:
+                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
+            },
+            optConfiguration,
+            {
+              name: "--description",
+              description: "Description of the restore template",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation8,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-clear-labels",
+              description:
+                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
+              hidden: true,
+            },
+            {
+              name: "--post-restore-cloud-run-job",
+              description:
+                "The Cloud Run job to execute after the restore operation. Format: projects/{project}/locations/{location}/jobs/{job}",
+              args: {
+                name: "POST_RESTORE_CLOUD_RUN_JOB",
+                description: "String",
+              },
+            },
+            {
+              name: "--post-restore-timeout",
+              description:
+                "Timeout for the post-restore hook (e.g., 600s). Must be specified with --post-restore-cloud-run-job",
+              args: {
+                name: "POST_RESTORE_TIMEOUT",
+              },
+            },
+            {
+              name: "--pre-restore-cloud-run-job",
+              description:
+                "The Cloud Run job to execute before the restore operation. Format: projects/{project}/locations/{location}/jobs/{job}",
+              args: {
+                name: "PRE_RESTORE_CLOUD_RUN_JOB",
+                description: "String",
+              },
+            },
+            {
+              name: "--pre-restore-timeout",
+              description:
+                "Timeout for the pre-restore hook (e.g., 300s). Must be specified with --pre-restore-cloud-run-job",
+              args: {
+                name: "PRE_RESTORE_TIMEOUT",
+              },
+            },
+            optProject,
+            optQuiet,
+            {
+              name: "--remove-labels",
+              description:
+                "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
+              args: {
+                name: "KEY",
+                description: "List",
+              },
+            },
+            {
+              name: "--restore-properties",
+              description:
+                "Defines the target environment and configuration for restoring the resource. Accepts either an inline JSON or YAML string or a path to a JSON or YAML file containing the properties",
+              args: {
+                name: "RESTORE_PROPERTIES",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--verification-cloud-run-job",
+              description:
+                "The Cloud Run job to execute to verify the restored workload. Format: projects/{project}/locations/{location}/jobs/{job}",
+              args: {
+                name: "VERIFICATION_CLOUD_RUN_JOB",
+                description: "String",
+              },
+            },
+            {
+              name: "--verification-timeout",
+              description:
+                "Timeout for the verification hook (e.g., 300s). Must be specified with --verification-cloud-run-job",
+              args: {
+                name: "VERIFICATION_TIMEOUT",
+              },
+            },
+          ],
+          args: {
+            name: "RESTORE_TEMPLATE",
+            description:
+              "ID of the Restore Template or fully qualified identifier for the Restore Template",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "restore-verification-plan-associations",
+      description:
+        "Manage Backup and DR Restore Verification Plan Associations",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a new restore verification plan association",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description:
+                "The description of the restore verification plan association",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels,
+            optLocation9,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--resource-type",
+              description: "Type of the Google Cloud resource to associate",
+              priority: 100,
+              args: {
+                name: "RESOURCE_TYPE",
+                description: "String",
+              },
+            },
+            {
+              name: "--restore-template",
+              description:
+                "ID of the Restore Template or fully qualified identifier for the Restore Template",
+              priority: 100,
+              args: {
+                name: "RESTORE_TEMPLATE",
+                description: "String",
+              },
+            },
+            optRestoreVerificationPlan,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_VERIFICATION_PLAN_ASSOCIATION",
+            description:
+              "ID of the Restore Verification Plan Association or fully qualified identifier for the Restore Verification Plan Association",
+          },
+        },
+        {
+          name: "delete",
+          description:
+            "Delete the specified restore verification plan association",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation9,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRestoreVerificationPlan,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_VERIFICATION_PLAN_ASSOCIATION",
+            description:
+              "ID of the Restore Verification Plan Association or fully qualified identifier for the Restore Verification Plan Association",
+          },
+        },
+        {
+          name: "describe",
+          description:
+            "Show details of the restore verification plan association",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optRestoreVerificationPlan,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_VERIFICATION_PLAN_ASSOCIATION",
+            description:
+              "ID of the restore_verification_plan_association or fully qualified identifier for the restore_verification_plan_association",
+          },
+        },
+        {
+          name: "list",
+          description:
+            "List Backup and DR restore verification plan associations",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation3,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            {
+              name: "--restore-verification-plan",
+              description:
+                "ID of the restore_verification_plan or fully qualified identifier for the restore_verification_plan",
+              args: {
+                name: "RESTORE_VERIFICATION_PLAN",
+                description: "String",
+              },
+            },
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "trigger-restore-verification",
+          description: "Trigger a restore verification for an association",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation9,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRestoreVerificationPlan,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_VERIFICATION_PLAN_ASSOCIATION",
+            description:
+              "ID of the Restore Verification Plan Association or fully qualified identifier for the Restore Verification Plan Association",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "restore-verification-plans",
+      description: "Manage Backup and DR Restore Verification Plans",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a Restore Verification Plan",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description: "Description of the restore verification plan",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--failure-cleanup-delay",
+              description:
+                "Delay before cleaning up restored resources upon failed verification (e.g., 24h, 0s)",
+              args: {
+                name: "FAILURE_CLEANUP_DELAY",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels,
+            {
+              name: "--location",
+              description: "The location of the Restore Verification Plan",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-skip-failure-cleanup",
+              description:
+                "If set, restored resources will not be cleaned up upon failed verification",
+              hidden: true,
+            },
+            {
+              name: "--no-skip-success-cleanup",
+              description:
+                "If set, restored resources will not be cleaned up upon successful verification",
+              hidden: true,
+            },
+            optProject,
+            optQuiet,
+            {
+              name: "--schedule",
+              description: "Cron schedule for the restore verification plan",
+              priority: 100,
+              args: {
+                name: "SCHEDULE",
+                description: "String",
+              },
+            },
+            {
+              name: "--skip-failure-cleanup",
+              description:
+                "If set, restored resources will not be cleaned up upon failed verification",
+            },
+            {
+              name: "--skip-success-cleanup",
+              description:
+                "If set, restored resources will not be cleaned up upon successful verification",
+            },
+            {
+              name: "--success-cleanup-delay",
+              description:
+                "Delay before cleaning up restored resources upon successful verification (e.g., 1h, 0s)",
+              args: {
+                name: "SUCCESS_CLEANUP_DELAY",
+              },
+            },
+            {
+              name: "--time-zone",
+              description:
+                "Time zone for the schedule (e.g., America/New_York)",
+              args: {
+                name: "TIME_ZONE",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_VERIFICATION_PLAN",
+            description:
+              "ID of the Restore Verification Plan or fully qualified identifier for the Restore Verification Plan",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a Restore Verification Plan",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync2,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            {
+              name: "--force",
+              description:
+                "If set, all associations under this plan will also be deleted",
+            },
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location of the Restore Verification Plan",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-force",
+              description:
+                "If set, all associations under this plan will also be deleted",
+              hidden: true,
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_VERIFICATION_PLAN",
+            description:
+              "ID of the Restore Verification Plan or fully qualified identifier for the Restore Verification Plan",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe a restore verification plan",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESTORE_VERIFICATION_PLAN",
+            description:
+              "ID of the restore_verification_plan or fully qualified identifier for the restore_verification_plan",
+          },
+        },
+        {
+          name: "list",
+          description: "List restore verification plans in a project",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation2,
             optLogHttp,
             optNoUri,
             optPageSize,

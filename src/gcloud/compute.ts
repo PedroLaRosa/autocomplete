@@ -11,6 +11,7 @@ const optAccelerator2: Fig.Option = {
   name: "--accelerator",
   description:
     "Manage the configuration of the type and number of accelerator cards attached. *count*::: The number of accelerators to attach to each instance in the reservation. *type*::: The specific type (e.g. `nvidia-tesla-k80` for nVidia Tesla K80) of accelerator to attach to instances in the reservation. Use `gcloud compute accelerator-types list` to learn about all available accelerator types",
+  isRepeatable: true,
   args: {
     name: "ACCELERATOR",
     description: "Dict",
@@ -20,7 +21,7 @@ const optAccelerator2: Fig.Option = {
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -84,7 +85,7 @@ const optBandwidth: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -211,6 +212,7 @@ const optBypassCacheOnRequestHeaders: Fig.Option = {
   name: "--bypass-cache-on-request-headers",
   description:
     "Bypass the cache when the specified request headers are matched - e.g. Pragma or Authorization headers. Up to 5 headers can be specified",
+  isRepeatable: true,
   args: {
     name: "BYPASS_CACHE_ON_REQUEST_HEADERS",
     description: "String",
@@ -387,11 +389,11 @@ const optConfidentialCompute: Fig.Option = {
 const optConfidentialComputeType: Fig.Option = {
   name: "--confidential-compute-type",
   description:
-    "The instance boots with Confidential Computing enabled. Confidential Computing can be based on Secure Encrypted Virtualization (SEV) or Secure Encrypted Virtualization - Secure Nested Paging (SEV-SNP), both of which are AMD virtualization features for running confidential instances. Trust Domain eXtension based on Intel virtualization features for running confidential instances is also supported. _CONFIDENTIAL_COMPUTE_TYPE_ must be one of:",
+    "The instance boots with Confidential Computing enabled. Confidential Computing can be based on Secure Encrypted Virtualization (SEV) or Secure Encrypted Virtualization - Secure Nested Paging (SEV-SNP), both of which are AMD virtualization features for running confidential instances. Trust Domain eXtension based on Intel virtualization features for running confidential instances is also supported. Arm Confidential Compute Architecture for running confidential instances is also supported. Bare Metal Secure AI for running confidential instances is also supported",
   args: {
     name: "CONFIDENTIAL_COMPUTE_TYPE",
     description: "String",
-    suggestions: ["SEV", "SEV_SNP", "TDX"],
+    suggestions: ["BMSAI", "CCA", "SEV", "SEV_SNP", "TDX"],
   },
 };
 
@@ -418,7 +420,7 @@ const optConfigFromFile: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -428,6 +430,7 @@ const optConfiguration: Fig.Option = {
 const optContainerMountTmpfs: Fig.Option = {
   name: "--container-mount-tmpfs",
   description: "Mounts empty tmpfs into container at MOUNTPATH",
+  isRepeatable: true,
   args: {
     name: "mount-path=MOUNTPATH",
     description: "Dict",
@@ -437,6 +440,7 @@ const optContainerMountTmpfs: Fig.Option = {
 const optCreateDisk: Fig.Option = {
   name: "--create-disk",
   description: "Creates and attaches persistent disks to the instances",
+  isRepeatable: true,
   args: {
     name: "PROPERTY=VALUE",
     description: "Dict",
@@ -456,7 +460,8 @@ const optCrossSiteNetwork: Fig.Option = {
 const optCsekKeyFile: Fig.Option = {
   name: "--csek-key-file",
   description:
-    "Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine resources to user managed keys to be used when creating, mounting, or taking snapshots of disks",
+    "(DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine resources to user managed keys to be used when creating, mounting, or taking snapshots of disks",
+  deprecated: true,
   args: {
     name: "FILE",
     description: "String",
@@ -493,6 +498,7 @@ const optCustomResponseHeader: Fig.Option = {
   name: "--custom-response-header",
   description:
     "Custom headers that the external Application Load Balancer adds to proxied responses. For the list of headers, see [Creating custom headers](https://cloud.google.com/load-balancing/docs/custom-headers)",
+  isRepeatable: true,
   args: {
     name: "CUSTOM_RESPONSE_HEADER",
     description: "String",
@@ -679,6 +685,7 @@ const optDiscardLocalSsdsAtTerminationTimestamp: Fig.Option = {
 const optDisk: Fig.Option = {
   name: "--disk",
   description: "Attaches an existing disk to the instances",
+  isRepeatable: true,
   args: {
     name: "DISK",
     description: "Dict",
@@ -737,6 +744,23 @@ const optEndpointLabel: Fig.Option = {
   },
 };
 
+const optEndpointMode: Fig.Option = {
+  name: "--endpoint-mode",
+  description:
+    "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+  args: {
+    name: "ENDPOINT_MODE",
+    description: "String",
+    suggestions: ["global", "regional", "regional-preferred"],
+  },
+};
+
+const optExposeHostTopology: Fig.Option = {
+  name: "--expose-host-topology",
+  description:
+    "If true, exposes the hashed physical host ID in the VM's ResourceStatus. Use *--expose-host-topology* to enable and *--no-expose-host-topology* to disable",
+};
+
 const optExpression: Fig.Option = {
   name: "--expression",
   description:
@@ -776,6 +800,17 @@ const optExternalIpv6PrefixLength: Fig.Option = {
   },
 };
 
+const optFileFormat: Fig.Option = {
+  name: "--file-format",
+  description:
+    "Format of the file passed to --file-name. _FILE_FORMAT_ must be one of: *json*, *yaml*",
+  args: {
+    name: "FILE_FORMAT",
+    description: "String",
+    suggestions: ["json", "yaml"],
+  },
+};
+
 const optFilter: Fig.Option = {
   name: "--filter",
   description:
@@ -800,7 +835,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -834,15 +869,21 @@ const optFormat: Fig.Option = {
 
 const optGlobal: Fig.Option = {
   name: "--global",
-  description: "If provided, only global resources are shown",
+  description:
+    "(Default) The URL map is global. Regional URL maps are not supported",
 };
 
 const optGlobal2: Fig.Option = {
   name: "--global",
-  description: "If set, the network endpoint group is global",
+  description: "If provided, only global resources are shown",
 };
 
 const optGlobal3: Fig.Option = {
+  name: "--global",
+  description: "If set, the network endpoint group is global",
+};
+
+const optGlobal4: Fig.Option = {
   name: "--global",
   description: "If set, the public delegated prefix is global",
 };
@@ -857,15 +898,28 @@ const optGlobalFirewallPolicy: Fig.Option = {
   description: "If set, the firewall policy is global",
 };
 
-const optGlobalFirewallPolicy2: Fig.Option = {
-  name: "--global-firewall-policy",
-  description: "Use this flag to indicate that firewall policy is global",
-  priority: 100,
+const optGlobalNetworkEndpointGroup: Fig.Option = {
+  name: "--global-network-endpoint-group",
+  description: "If set, the network endpoint group is global",
 };
 
 const optGlobalSslPolicy: Fig.Option = {
   name: "--global-ssl-policy",
   description: "If set, the SSL policy is global",
+};
+
+const optGracefulShutdown: Fig.Option = {
+  name: "--graceful-shutdown",
+  description: "Enables graceful shutdown for the instance",
+};
+
+const optGracefulShutdownMaxDuration: Fig.Option = {
+  name: "--graceful-shutdown-max-duration",
+  description:
+    "Specifies the maximum time for the graceful shutdown. After this time, the instance is set to STOPPING even if tasks are still running. Specify the time as the number of hours, minutes, or seconds followed by h, m, and s respectively. For example, specify 30m for 30 minutes or 20m10s for 20 minutes and 10 seconds. The value must be between 1 second and 1 hour",
+  args: {
+    name: "GRACEFUL_SHUTDOWN_MAX_DURATION",
+  },
 };
 
 const optGuestOsFeatures: Fig.Option = {
@@ -953,6 +1007,35 @@ const optIapTunnelUrlOverride: Fig.Option = {
   },
 };
 
+const optIdentity: Fig.Option = {
+  name: "--identity",
+  description: "The workload identity to use for the instance",
+  args: {
+    name: "IDENTITY",
+    description: "String",
+  },
+};
+
+const optIdentityCertificate: Fig.Option = {
+  name: "--identity-certificate",
+  description:
+    "Enables or disables managed workload identity certificates on a VM. Use *--identity-certificate* to enable and *--no-identity-certificate* to disable",
+};
+
+const optIdentityType: Fig.Option = {
+  name: "--identity-type",
+  description:
+    "Configures the identity type to use for the instance. _IDENTITY_TYPE_ must be one of:",
+  args: {
+    name: "IDENTITY_TYPE",
+    suggestions: [
+      "AGENT_IDENTITY",
+      "IDENTITY_TYPE_UNSPECIFIED",
+      "SERVICE_ACCOUNT",
+    ],
+  },
+};
+
 const optImage: Fig.Option = {
   name: "--image",
   description:
@@ -986,7 +1069,7 @@ const optImageProject: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -1003,12 +1086,22 @@ const optInclusionLabels: Fig.Option = {
   },
 };
 
+const optInstanceFlexibilityPolicy: Fig.Option = {
+  name: "--instance-flexibility-policy",
+  description:
+    'Instance flexibility configuration containing the named selections of machine types with optional ranks. This flag can contain multiple instance selections. Use this flag to specify additional instance overrides, such as minimum CPU platform and disks. For example, --instance-flexibility-policy=`{"instanceSelections":{"instance-selection-1":{"rank":1,"machineTypes":["e2-standard-8","n1-standard-1"],"minCpuPlatform":"MIN_CPU_PLATFORM" ,"disks":[{"deviceName":"disk-name","boot":true}]},{"instance-selection-2":{"rank":2,"machineTypes":["n1-standard-2"]}}}}`',
+  args: {
+    name: "INSTANCE_FLEXIBILITY_POLICY",
+    description: "Dict",
+  },
+};
+
 const optInstanceSelection: Fig.Option = {
   name: "--instance-selection",
   description:
-    'Named selection of machine types with an optional rank. For example, `--instance-selection="name=instance-selection-1,machine-type=e2-standard-8,machine-type=t2d-standard-8,rank=0"`',
+    'Named selection of machine types with optional rank. Repeat this flag for each selection of instances. You can use this flag for overriding minimum CPU platform but not disks. For example, `--instance-selection="name=instance-selection-1,machine-type=e2-standard-8,machine-type=t2d-standard-8,rank=0,min-cpu-platform=MIN_CPU_PLATFORM"`',
   args: {
-    name: "name=NAME,machine-type=MACHINE_TYPE,machine-type=MACHINE_TYPE...,rank=RANK",
+    name: "name=NAME,machine-type=MACHINE_TYPE,machine-type=MACHINE_TYPE...,rank=RANK,min-cpu-platform=MIN_CPU_PLATFORM",
   },
 };
 
@@ -1151,6 +1244,7 @@ const optLabels: Fig.Option = {
   name: "--labels",
   description: "A list of labels to add",
   priority: 100,
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1160,6 +1254,7 @@ const optLabels: Fig.Option = {
 const optLabels2: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1177,17 +1272,6 @@ const optLabels3: Fig.Option = {
 };
 
 const optLayer4Configs: Fig.Option = {
-  name: "--layer4-configs",
-  description:
-    "A list of destination protocols and ports to which the firewall rule will apply",
-  priority: 100,
-  args: {
-    name: "LAYER4_CONFIG",
-    description: "List",
-  },
-};
-
-const optLayer4Configs2: Fig.Option = {
   name: "--layer4-configs",
   description:
     "A list of destination protocols and ports to which the firewall rule will apply",
@@ -1209,6 +1293,7 @@ const optLimit: Fig.Option = {
 const optLocalSsd: Fig.Option = {
   name: "--local-ssd",
   description: "Attaches a local SSD to the instances",
+  isRepeatable: true,
   args: {
     name: "LOCAL_SSD",
     description: "Dict",
@@ -1219,6 +1304,7 @@ const optLocalSsd2: Fig.Option = {
   name: "--local-ssd",
   description:
     "Manage the size and the interface of local SSD to use. See https://cloud.google.com/compute/docs/disks/local-ssd for more information. *interface*::: The kind of disk interface exposed to the VM for this SSD. Valid values are `scsi` and `nvme`. SCSI is the default and is supported by more guest operating systems. NVME may provide higher performance. *size*::: The size of the local SSD in base-2 GB. *count*::: The number of local SSD to use per VM. If you don't specify this argument, then the default value is 1",
+  isRepeatable: true,
   args: {
     name: "LOCAL_SSD",
     description: "Dict",
@@ -1299,17 +1385,6 @@ const optMachineType: Fig.Option = {
   },
 };
 
-const optMachineType2: Fig.Option = {
-  name: "--machine-type",
-  description:
-    "The type of machine (name only) that has a fixed number of vCPUs and a fixed amount of memory. You can also specify a custom machine type by using the pattern `custom-number_of_CPUs-amount_of_memory`-for example, `custom-32-29440`",
-  priority: 100,
-  args: {
-    name: "MACHINE_TYPE",
-    description: "String",
-  },
-};
-
 const optMaintenancePolicy: Fig.Option = {
   name: "--maintenance-policy",
   description:
@@ -1383,7 +1458,7 @@ const optMetadata: Fig.Option = {
 const optMetadataFromFile: Fig.Option = {
   name: "--metadata-from-file",
   description:
-    "Same as ``--metadata'' except that the value for the entry will be read from a local file. This is useful for values that are too large such as ``startup-script'' contents",
+    "Same as ``--metadata'' except that the value for the entry will be read from a local file. A value can be read from standard input by specifying ``-'' as the file path. This is useful for values that are too large such as ``startup-script'' contents",
   args: {
     name: "KEY=LOCAL_FILE_PATH",
     description: "Dict",
@@ -1512,6 +1587,7 @@ const optNetworkPerformanceConfigs: Fig.Option = {
   name: "--network-performance-configs",
   description:
     "Configures network performance settings for the instance. If this flag is not specified, the instance will be created with its default network performance configuration",
+  isRepeatable: true,
   args: {
     name: "PROPERTY=VALUE",
     description: "Dict",
@@ -1662,6 +1738,12 @@ const optNoEnabled: Fig.Option = {
   hidden: true,
 };
 
+const optNoExposeHostTopology: Fig.Option = {
+  name: "--no-expose-host-topology",
+  description:
+    "If true, exposes the hashed physical host ID in the VM's ResourceStatus",
+};
+
 const optNoForceKeyFileOverwrite: Fig.Option = {
   name: "--no-force-key-file-overwrite",
   description:
@@ -1671,77 +1753,90 @@ const optNoForceKeyFileOverwrite: Fig.Option = {
 
 const optNoGlobal: Fig.Option = {
   name: "--no-global",
-  description: "If provided, only global resources are shown",
+  description:
+    "(Default) The URL map is global. Regional URL maps are not supported",
   hidden: true,
 };
 
 const optNoGlobal2: Fig.Option = {
   name: "--no-global",
-  description: "If set, the SSL policy is global",
+  description: "If provided, only global resources are shown",
   hidden: true,
 };
 
 const optNoGlobal3: Fig.Option = {
   name: "--no-global",
-  description: "If set, the URL map is global",
+  description: "If set, the SSL policy is global",
   hidden: true,
 };
 
 const optNoGlobal4: Fig.Option = {
   name: "--no-global",
-  description: "If set, the address is global",
+  description: "If set, the URL map is global",
   hidden: true,
 };
 
 const optNoGlobal5: Fig.Option = {
   name: "--no-global",
-  description: "If set, the backend bucket is global",
+  description: "If set, the address is global",
   hidden: true,
 };
 
 const optNoGlobal6: Fig.Option = {
   name: "--no-global",
-  description: "If set, the backend service is global",
+  description: "If set, the backend bucket is global",
   hidden: true,
 };
 
 const optNoGlobal7: Fig.Option = {
   name: "--no-global",
-  description: "If set, the firewall policy is global",
+  description: "If set, the backend service is global",
   hidden: true,
 };
 
 const optNoGlobal8: Fig.Option = {
   name: "--no-global",
-  description: "If set, the forwarding rule is global",
+  description: "If set, the firewall policy is global",
   hidden: true,
 };
 
 const optNoGlobal9: Fig.Option = {
   name: "--no-global",
-  description: "If set, the network endpoint group is global",
+  description: "If set, the forwarding rule is global",
   hidden: true,
 };
 
 const optNoGlobal10: Fig.Option = {
   name: "--no-global",
-  description: "If set, the public delegated prefix is global",
+  description: "If set, the instance template is global",
   hidden: true,
 };
 
 const optNoGlobal11: Fig.Option = {
   name: "--no-global",
-  description: "If set, the security policy is global",
+  description: "If set, the network endpoint group is global",
   hidden: true,
 };
 
 const optNoGlobal12: Fig.Option = {
   name: "--no-global",
-  description: "If set, the target HTTP proxy is global",
+  description: "If set, the public delegated prefix is global",
   hidden: true,
 };
 
 const optNoGlobal13: Fig.Option = {
+  name: "--no-global",
+  description: "If set, the security policy is global",
+  hidden: true,
+};
+
+const optNoGlobal14: Fig.Option = {
+  name: "--no-global",
+  description: "If set, the target HTTP proxy is global",
+  hidden: true,
+};
+
+const optNoGlobal15: Fig.Option = {
   name: "--no-global",
   description: "If set, the target HTTPS proxy is global",
   hidden: true,
@@ -1759,11 +1854,10 @@ const optNoGlobalFirewallPolicy: Fig.Option = {
   hidden: true,
 };
 
-const optNoGlobalFirewallPolicy2: Fig.Option = {
-  name: "--no-global-firewall-policy",
-  description: "Use this flag to indicate that firewall policy is global",
+const optNoGlobalNetworkEndpointGroup: Fig.Option = {
+  name: "--no-global-network-endpoint-group",
+  description: "If set, the network endpoint group is global",
   hidden: true,
-  priority: 100,
 };
 
 const optNoGlobalSslPolicy: Fig.Option = {
@@ -1782,6 +1876,12 @@ const optNoIapTunnelInsecureDisableWebsocketCertCheck: Fig.Option = {
   name: "--no-iap-tunnel-insecure-disable-websocket-cert-check",
   description: "Disables checking certificates on the WebSocket connection",
   hidden: true,
+};
+
+const optNoIdentityCertificate: Fig.Option = {
+  name: "--no-identity-certificate",
+  description:
+    "Enables or disables managed workload identity certificates on a VM",
 };
 
 const optNoInternalIp: Fig.Option = {
@@ -1974,6 +2074,46 @@ const optPerformanceMonitoringUnit: Fig.Option = {
   },
 };
 
+const optPermissions: Fig.Option = {
+  name: "--permissions",
+  description: "Set of permissions to check for the resource",
+  priority: 100,
+  args: {
+    name: "PERMISSION",
+    description: "List",
+  },
+};
+
+const optPermissions2: Fig.Option = {
+  name: "--permissions",
+  description: "The set of permissions to check for the resource",
+  priority: 100,
+  args: {
+    name: "PERMISSION",
+    description: "List",
+  },
+};
+
+const optPermissions3: Fig.Option = {
+  name: "--permissions",
+  description: "Permissions to be tested",
+  priority: 100,
+  args: {
+    name: "PERMISSIONS",
+    description: "List",
+  },
+};
+
+const optPermissions4: Fig.Option = {
+  name: "--permissions",
+  description: "The permissions to test",
+  priority: 100,
+  args: {
+    name: "PERMISSIONS",
+    description: "List",
+  },
+};
+
 const optPlain: Fig.Option = {
   name: "--plain",
   description:
@@ -2015,6 +2155,15 @@ const optPreemptible: Fig.Option = {
     "If provided, instances will be preemptible and time-limited. Instances might be preempted to free up resources for standard VM instances, and will only be able to run for a limited amount of time. Preemptible instances can not be restarted and will not migrate",
 };
 
+const optPreemptionNoticeDuration: Fig.Option = {
+  name: "--preemption-notice-duration",
+  description:
+    "Only allowed with `--provisioning-model=SPOT`. If provided, the preemption notice will be triggered ``PREEMPTION_NOTICE_DURATION'' seconds before the ACPI G2 soft off signal. Valid values for ``PREEMPTION_NOTICE_DURATION'' are [0s,120s]; for example, specify `120s` for 120 seconds. Otherwise, if this flag is omitted (default), there will be no wait time before the ACPI G2 soft off signal is triggered",
+  args: {
+    name: "PREEMPTION_NOTICE_DURATION",
+  },
+};
+
 const optPriority: Fig.Option = {
   name: "--priority",
   description:
@@ -2051,7 +2200,7 @@ const optPrivateIpv6GoogleAccessType: Fig.Option = {
 const optPrivateNetworkIp: Fig.Option = {
   name: "--private-network-ip",
   description:
-    "Specifies the RFC1918 IP to assign to the instance. The IP should be in the subnet or legacy network IP range",
+    "Specifies the internal IPv4 address to assign to the instance. The IP should be in the subnet or legacy network IP range",
   args: {
     name: "PRIVATE_NETWORK_IP",
     description: "String",
@@ -2210,7 +2359,7 @@ const optRegion7: Fig.Option = {
 const optRegion8: Fig.Option = {
   name: "--region",
   description:
-    "Region of the instance group to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
+    "Region of the firewall policy to get. Overrides the default *compute/region* property value for this command invocation",
   args: {
     name: "REGION",
     description: "String",
@@ -2220,7 +2369,7 @@ const optRegion8: Fig.Option = {
 const optRegion9: Fig.Option = {
   name: "--region",
   description:
-    "Region of the interconnect attachment to create. If not specified, you might be prompted to select a region (interactive mode only)",
+    "Region of the instance group to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
   args: {
     name: "REGION",
     description: "String",
@@ -2230,7 +2379,7 @@ const optRegion9: Fig.Option = {
 const optRegion10: Fig.Option = {
   name: "--region",
   description:
-    "Region of the interconnect attachment to describe. If not specified, you might be prompted to select a region (interactive mode only)",
+    "Region of the interconnect attachment to create. If not specified, you might be prompted to select a region (interactive mode only)",
   args: {
     name: "REGION",
     description: "String",
@@ -2240,7 +2389,7 @@ const optRegion10: Fig.Option = {
 const optRegion11: Fig.Option = {
   name: "--region",
   description:
-    "Region of the interconnect attachment to patch. If not specified, you might be prompted to select a region (interactive mode only)",
+    "Region of the interconnect attachment to describe. If not specified, you might be prompted to select a region (interactive mode only)",
   args: {
     name: "REGION",
     description: "String",
@@ -2250,7 +2399,7 @@ const optRegion11: Fig.Option = {
 const optRegion12: Fig.Option = {
   name: "--region",
   description:
-    "Region of the managed instance group to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
+    "Region of the interconnect attachment to patch. If not specified, you might be prompted to select a region (interactive mode only)",
   args: {
     name: "REGION",
     description: "String",
@@ -2260,7 +2409,7 @@ const optRegion12: Fig.Option = {
 const optRegion13: Fig.Option = {
   name: "--region",
   description:
-    "Region of the network endpoint group to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
+    "Region of the managed instance group to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
   args: {
     name: "REGION",
     description: "String",
@@ -2270,7 +2419,7 @@ const optRegion13: Fig.Option = {
 const optRegion14: Fig.Option = {
   name: "--region",
   description:
-    "Region of the node templates to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
+    "Region of the network endpoint group to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
   args: {
     name: "REGION",
     description: "String",
@@ -2280,7 +2429,7 @@ const optRegion14: Fig.Option = {
 const optRegion15: Fig.Option = {
   name: "--region",
   description:
-    "Region of the public delegated prefix to operate on. Overrides the default *compute/region* property value for this command invocation",
+    "Region of the node templates to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
   args: {
     name: "REGION",
     description: "String",
@@ -2290,7 +2439,7 @@ const optRegion15: Fig.Option = {
 const optRegion16: Fig.Option = {
   name: "--region",
   description:
-    "Region of the resource policy to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
+    "Region of the public delegated prefix to operate on. Overrides the default *compute/region* property value for this command invocation",
   args: {
     name: "REGION",
     description: "String",
@@ -2300,7 +2449,7 @@ const optRegion16: Fig.Option = {
 const optRegion17: Fig.Option = {
   name: "--region",
   description:
-    "Region of the router to update. If not specified, you might be prompted to select a region (interactive mode only)",
+    "Region of the resource policy to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
   args: {
     name: "REGION",
     description: "String",
@@ -2310,7 +2459,7 @@ const optRegion17: Fig.Option = {
 const optRegion18: Fig.Option = {
   name: "--region",
   description:
-    "Region of the security policy to update. Overrides the default *compute/region* property value for this command invocation",
+    "Region of the router to list. If not specified, you might be prompted to select a region (interactive mode only)",
   args: {
     name: "REGION",
     description: "String",
@@ -2318,6 +2467,36 @@ const optRegion18: Fig.Option = {
 };
 
 const optRegion19: Fig.Option = {
+  name: "--region",
+  description:
+    "Region of the router to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
+  args: {
+    name: "REGION",
+    description: "String",
+  },
+};
+
+const optRegion20: Fig.Option = {
+  name: "--region",
+  description:
+    "Region of the router to update. If not specified, you might be prompted to select a region (interactive mode only)",
+  args: {
+    name: "REGION",
+    description: "String",
+  },
+};
+
+const optRegion21: Fig.Option = {
+  name: "--region",
+  description:
+    "Region of the security policy to update. Overrides the default *compute/region* property value for this command invocation",
+  args: {
+    name: "REGION",
+    description: "String",
+  },
+};
+
+const optRegion22: Fig.Option = {
   name: "--region",
   description: "The name of the Google Compute Engine region",
   args: {
@@ -2349,6 +2528,7 @@ const optRemoveLabels: Fig.Option = {
   name: "--remove-labels",
   description:
     "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
@@ -2381,6 +2561,15 @@ const optRequestPath: Fig.Option = {
 };
 
 const optReservation: Fig.Option = {
+  name: "--reservation",
+  description: "Name of the reservation the host is associated with",
+  args: {
+    name: "RESERVATION",
+    description: "String",
+  },
+};
+
+const optReservation2: Fig.Option = {
   name: "--reservation",
   description:
     "The name of the reservation, required when `--reservation-affinity=specific`",
@@ -2415,6 +2604,7 @@ const optResourceManagerTags2: Fig.Option = {
   name: "--resource-manager-tags",
   description:
     "Specifies a list of resource manager tags to apply to the instance",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -2521,17 +2711,6 @@ const optScopes: Fig.Option = {
 
 const optSecurityPolicy: Fig.Option = {
   name: "--security-policy",
-  description:
-    "Short name of the security policy into which the rule should be updated",
-  priority: 100,
-  args: {
-    name: "SECURITY_POLICY",
-    description: "String",
-  },
-};
-
-const optSecurityPolicy2: Fig.Option = {
-  name: "--security-policy",
   description: "The security policy that this rule belongs to",
   args: {
     name: "SECURITY_POLICY",
@@ -2565,6 +2744,17 @@ const optServiceAccount: Fig.Option = {
   args: {
     name: "SERVICE_ACCOUNT",
     description: "String",
+  },
+};
+
+const optShareSetting: Fig.Option = {
+  name: "--share-setting",
+  description:
+    "The projects that can use the reservation. _SHARE_SETTING_ must be one of:",
+  args: {
+    name: "SHARE_SETTING",
+    description: "String",
+    suggestions: ["local", "projects"],
   },
 };
 
@@ -2696,6 +2886,7 @@ const optSshFlag: Fig.Option = {
   name: "--ssh-flag",
   description:
     "Additional flags to be passed to *ssh(1)*. It is recommended that flags be passed using an assignment operator and quotes. Example:",
+  isRepeatable: true,
   args: {
     name: "SSH_FLAG",
     description: "String",
@@ -2845,6 +3036,16 @@ const optSubnet: Fig.Option = {
   },
 };
 
+const optSvsmConfig: Fig.Option = {
+  name: "--svsm-config",
+  description:
+    "Secure VM Service Module (SVSM) is supported on AMD Secure Nested Paging (SEV-SNP) VMs for additional security. To specify the svsm-config also provide the argument `confidential-compute-type=SEV_SNP` on the command line",
+  args: {
+    name: "PROPERTY=VALUE",
+    description: "Dict",
+  },
+};
+
 const optTags: Fig.Option = {
   name: "--tags",
   description:
@@ -2985,6 +3186,7 @@ const optUpdateLabels: Fig.Option = {
   name: "--update-labels",
   description:
     "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -3021,7 +3223,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -3160,7 +3362,7 @@ const optZone10: Fig.Option = {
 const optZone11: Fig.Option = {
   name: "--zone",
   description:
-    "Zone of the managed instance group to operate on. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+    "Zone of the managed instance group to operate on. If not specified, you might be prompted to select a zone (interactive mode only)",
   args: {
     name: "ZONE",
     description: "String",
@@ -3170,7 +3372,7 @@ const optZone11: Fig.Option = {
 const optZone12: Fig.Option = {
   name: "--zone",
   description:
-    "Zone of the managed instance group to operate on. If not specified, you might be prompted to select a zone (interactive mode only)",
+    "Zone of the network endpoint group to operate on. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
   args: {
     name: "ZONE",
     description: "String",
@@ -3180,7 +3382,7 @@ const optZone12: Fig.Option = {
 const optZone13: Fig.Option = {
   name: "--zone",
   description:
-    "Zone of the network endpoint group to operate on. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+    "Zone of the node group to operate on. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
   args: {
     name: "ZONE",
     description: "String",
@@ -3190,16 +3392,6 @@ const optZone13: Fig.Option = {
 const optZone14: Fig.Option = {
   name: "--zone",
   description:
-    "Zone of the node group to operate on. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
-  args: {
-    name: "ZONE",
-    description: "String",
-  },
-};
-
-const optZone15: Fig.Option = {
-  name: "--zone",
-  description:
     "Zone of the reservation to describe. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
   args: {
     name: "ZONE",
@@ -3207,7 +3399,7 @@ const optZone15: Fig.Option = {
   },
 };
 
-const optZone16: Fig.Option = {
+const optZone15: Fig.Option = {
   name: "--zone",
   description:
     "Zone of the reservation to perform-maintenance. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
@@ -3384,9 +3576,18 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             {
+              name: "--internal-range",
+              description:
+                "If specified, the internal range from which to allocate the global internal IP address",
+              args: {
+                name: "INTERNAL_RANGE",
+                description: "String",
+              },
+            },
+            {
               name: "--ip-collection",
               description:
-                "If specified, the public delegated prefix (PDP) from which to allocate the BYOIP IP address. The PDP must support enhanced IPv4 allocations. If not specified, the address will be allocated from the Google-owned IP pool",
+                "If specified, the public delegated prefix (PDP) from which to allocate the BYOIP IP address. If an IPv4 PDP is used, the PDP must support enhanced IPv4 allocations. If an IPv6 PDP is used, the PDP must be in EXTERNAL_IPV6_FORWARDING_RULE_CREATION mode. If not specified, the address will be allocated from the Google-owned IP pool",
               args: {
                 name: "IP_COLLECTION",
                 description: "String",
@@ -3421,6 +3622,16 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--network-attachment",
+              description:
+                "Regional network attachment resource in which the address(es) should be reserved",
+              priority: 100,
+              args: {
+                name: "NETWORK_ATTACHMENT",
+                description: "String",
+              },
+            },
+            {
               name: "--network-tier",
               description:
                 "The network tier to assign to the reserved IP addresses. ``NETWORK_TIER'' must be one of: `PREMIUM`, `STANDARD`. The default value is `PREMIUM`",
@@ -3445,7 +3656,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--purpose",
               description:
-                "The purpose of the address resource. This field is not applicable to external addresses. _PURPOSE_ must be one of: *VPC_PEERING*, *SHARED_LOADBALANCER_VIP*, *GCE_ENDPOINT*, *IPSEC_INTERCONNECT*, *PRIVATE_SERVICE_CONNECT*",
+                "The purpose of the address resource. VPC_PEERING, SHARED_LOADBALANCER_VIP, GCE_ENDPOINT, IPSEC_INTERCONNECT, and PRIVATE_SERVICE_CONNECT are only applicable to internal addresses. PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0 and PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1 are only applicable to global external addresses. _PURPOSE_ must be one of: *VPC_PEERING*, *SHARED_LOADBALANCER_VIP*, *GCE_ENDPOINT*, *IPSEC_INTERCONNECT*, *PRIVATE_SERVICE_CONNECT*, *PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0*, *PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1*",
               args: {
                 name: "PURPOSE",
                 suggestions: [
@@ -3454,6 +3665,8 @@ const completionSpec: Fig.Spec = {
                   "GCE_ENDPOINT",
                   "IPSEC_INTERCONNECT",
                   "PRIVATE_SERVICE_CONNECT",
+                  "PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0",
+                  "PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1",
                 ],
               },
             },
@@ -3464,6 +3677,15 @@ const completionSpec: Fig.Spec = {
                 "Region of the addresses to create. Overrides the default *compute/region* property value for this command invocation",
               args: {
                 name: "REGION",
+                description: "String",
+              },
+            },
+            {
+              name: "--service-class-id",
+              description:
+                "Regional Service Class ID of the producer service associated with the address",
+              args: {
+                name: "SERVICE_CLASS_ID",
                 description: "String",
               },
             },
@@ -3565,7 +3787,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal4,
+            optNoGlobal5,
             optProject,
             optQuiet,
             {
@@ -3598,7 +3820,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -3606,7 +3828,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -3665,7 +3887,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optNoGlobal4,
+            optNoGlobal5,
             optProject,
             optQuiet,
             {
@@ -3719,7 +3941,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optNoClearLabels,
-            optNoGlobal4,
+            optNoGlobal5,
             optProject,
             optQuiet,
             {
@@ -3789,7 +4011,8 @@ const completionSpec: Fig.Spec = {
             optConfiguration,
             {
               name: "--deployment-type",
-              description: "The deployment type for the reserved capacity",
+              description:
+                "The deployment type for the reserved capacity, specified as a string enum. The accepted value is `DENSE`, which specifies that the reservation blocks are physically allocated densely in the cluster",
               hidden: true,
               args: {
                 name: "DEPLOYMENT_TYPE",
@@ -3818,6 +4041,7 @@ const completionSpec: Fig.Spec = {
               name: "--local-ssd",
               description:
                 "Manage the size and the interface of local SSD to use. See https://cloud.google.com/compute/docs/disks/local-ssd for more information. *interface*::: The kind of disk interface exposed to the VM for this SSD. The only valid value is `nvme`. *size*::: The size of the local SSD in base-2 GB",
+              isRepeatable: true,
               args: {
                 name: "LOCAL_SSD",
                 description: "Dict",
@@ -3833,7 +4057,16 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
-            optMachineType2,
+            {
+              name: "--machine-type",
+              description:
+                "The predefined machine type for which you want to view the future availability. Custom machine types aren't supported",
+              priority: 100,
+              args: {
+                name: "MACHINE_TYPE",
+                description: "String",
+              },
+            },
             optProject,
             optQuiet,
             {
@@ -3861,7 +4094,7 @@ const completionSpec: Fig.Spec = {
               priority: 100,
               args: {
                 name: "TPU_VERSION",
-                suggestions: ["TPU7X", "V5E", "V5P", "V6E"],
+                suggestions: ["V5E", "V5P", "V6E"],
               },
             },
             optTraceToken,
@@ -3883,6 +4116,195 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "WORKLOAD_TYPE",
                 suggestions: ["BATCH", "SERVING"],
+              },
+            },
+          ],
+        },
+        {
+          name: "capacity",
+          description: "Get capacity advice for Compute Engine resources",
+          options: [
+            {
+              name: "--accelerator-topology",
+              description:
+                "Topology required to create a partition for VMs that have interconnected GPUs or TPUs. For example, `2x2` for `ct5l-hightpu-4t`",
+              args: {
+                name: "ACCELERATOR_TOPOLOGY",
+                description: "String",
+              },
+            },
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--instance-flexibility-policy",
+              description:
+                "Specifies the instance flexibility policy. This policy lets you define one or more named selections of machine types for which capacity advice is sought. Within each selection, you can list your preferred machine types, assign an optional rank to indicate priority (lower rank values are considered higher priority), and specify additional instance properties, such as minimum CPU platform and disk configurations",
+              args: {
+                name: "INSTANCE_FLEXIBILITY_POLICY",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--instance-selection",
+              description:
+                'Named selection of machine types. For example, --instance-selection="name=instance-selection-1,machine-type=e2-standard-8,machine-type=t2d-standard-8"',
+              isRepeatable: true,
+              args: {
+                name: "INSTANCE_SELECTION",
+              },
+            },
+            {
+              name: "--instance-selection-machine-types",
+              description:
+                "Specifies a comma-separated list of preferred machine types for creating virtual machines",
+              isRepeatable: true,
+              args: {
+                name: "MACHINE_TYPE",
+                description: "List",
+              },
+            },
+            optLogHttp,
+            {
+              name: "--max-run-duration",
+              description:
+                "Maximum duration for which the requested VMs can run. This flag must be used when the requested provisioning model is `FLEX_START`",
+              args: {
+                name: "MAX_RUN_DURATION",
+              },
+            },
+            optProject,
+            {
+              name: "--provisioning-model",
+              description:
+                "Specifies the provisioning model. _PROVISIONING_MODEL_ must be one of:",
+              priority: 100,
+              args: {
+                name: "PROVISIONING_MODEL",
+                suggestions: ["FLEX_START", "SPOT"],
+              },
+            },
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the resources to get advice on. If not specified, you might be prompted to select a region (interactive mode only)",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            {
+              name: "--size",
+              description:
+                "The total number of VMs being requested in the capacity query",
+              priority: 100,
+              args: {
+                name: "SIZE",
+                description: "Int",
+              },
+            },
+            {
+              name: "--target-distribution-shape",
+              description:
+                "Defines the distribution requirement for the requested VMs. _TARGET_DISTRIBUTION_SHAPE_ must be one of:",
+              priority: 100,
+              args: {
+                name: "TARGET_DISTRIBUTION_SHAPE",
+                suggestions: ["ANY", "ANY_SINGLE_ZONE", "BALANCED"],
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--zones",
+              description:
+                "A comma-separated list of zones to query within the specified region, for example, `us-central1-a,us-central1-b`. If you omit this flag, then you view availability for your requested capacity across all zones in the region",
+              args: {
+                name: "ZONE",
+                description: "List",
+              },
+            },
+          ],
+        },
+        {
+          name: "capacity-history",
+          description: "Show historical data on Spot VMs preemption and price",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--machine-type",
+              description:
+                "The machine type for the VM, such as `n2-standard-4`",
+              priority: 100,
+              args: {
+                name: "MACHINE_TYPE",
+                description: "String",
+              },
+            },
+            optProject,
+            {
+              name: "--provisioning-model",
+              description:
+                "Specifies the provisioning model. _PROVISIONING_MODEL_ must be (only one value is supported):",
+              priority: 100,
+              args: {
+                name: "PROVISIONING_MODEL",
+                suggestions: ["SPOT"],
+              },
+            },
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the advice to get history. If not specified, you might be prompted to select a region (interactive mode only)",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            {
+              name: "--types",
+              description:
+                "Specifies types of the request query. _HISTORY_TYPE_ must be one of:",
+              priority: 100,
+              args: {
+                name: "HISTORY_TYPE",
+                description: "List",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--zone",
+              description:
+                "The zone to query within the specified region, for example, `us-central1-a`. If omitted, you will view history across all zones in the region",
+              args: {
+                name: "ZONE",
+                description: "String",
               },
             },
           ],
@@ -3936,7 +4358,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optMember,
-            optNoGlobal5,
+            optNoGlobal6,
             optProject,
             optQuiet,
             optRegion5,
@@ -4060,7 +4482,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "Enable Cloud CDN for the backend bucket. Cloud CDN can cache HTTP responses from a backend bucket at the edge of the network, close to users",
             },
-            optNoGlobal5,
+            optNoGlobal6,
             optNoNegativeCaching,
             optNoRequestCoalescing,
             optProject,
@@ -4200,7 +4622,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal5,
+            optNoGlobal6,
             optProject,
             optQuiet,
             {
@@ -4244,7 +4666,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal5,
+            optNoGlobal6,
             optPageSize,
             optProject,
             optQuiet,
@@ -4272,7 +4694,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -4280,7 +4702,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -4324,7 +4746,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optMember2,
-            optNoGlobal5,
+            optNoGlobal6,
             optProject,
             optQuiet,
             optRegion5,
@@ -4361,7 +4783,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal5,
+            optNoGlobal6,
             optProject,
             optQuiet,
             {
@@ -4390,6 +4812,51 @@ const completionSpec: Fig.Spec = {
               template: "filepaths",
             },
           ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine backend bucket",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--global",
+              description: "If set, the backend bucket is global",
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoGlobal6,
+            optPermissions2,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the backend bucket to test IAM permissions for. Overrides the default *compute/region* property value for this command invocation",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "BACKEND_BUCKET",
+            description:
+              "ID of the backend bucket or fully qualified identifier for the backend bucket",
+          },
         },
         {
           name: "update",
@@ -4427,7 +4894,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--edge-security-policy",
               description:
-                "The edge security policy that will be set for this backend bucket. To remove the policy from this backend bucket set the policy to an empty string",
+                'The name or full resource URI of an existing Cloud Armor edge security policy to attach to this backend bucket. To remove the currently attached policy from the backend bucket, set the value to an empty string (for example, `--edge-security-policy="`)',
               args: {
                 name: "EDGE_SECURITY_POLICY",
                 description: "String",
@@ -4487,7 +4954,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "Enable Cloud CDN for the backend bucket. Cloud CDN can cache HTTP responses from a backend bucket at the edge of the network, close to users",
             },
-            optNoGlobal5,
+            optNoGlobal6,
             {
               name: "--no-max-ttl",
               description: "(DEPRECATED) Clears max TTL value",
@@ -4623,10 +5090,7 @@ const completionSpec: Fig.Spec = {
               name: "--global",
               description: "If set, the backend service is global",
             },
-            {
-              name: "--global-network-endpoint-group",
-              description: "If set, the network endpoint group is global",
-            },
+            optGlobalNetworkEndpointGroup,
             {
               name: "--help",
               description: "Display detailed help",
@@ -4784,12 +5248,8 @@ const completionSpec: Fig.Spec = {
                 "Designates whether this is a failover backend. More than one failover backend can be configured for a given BackendService. Not compatible with the --global flag",
               hidden: true,
             },
-            optNoGlobal6,
-            {
-              name: "--no-global-network-endpoint-group",
-              description: "If set, the network endpoint group is global",
-              hidden: true,
-            },
+            optNoGlobal7,
+            optNoGlobalNetworkEndpointGroup,
             {
               name: "--preference",
               description:
@@ -4843,7 +5303,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optMember,
-            optNoGlobal6,
+            optNoGlobal7,
             optProject,
             optQuiet,
             optRegion6,
@@ -4878,7 +5338,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optProject,
             optQuiet,
             optRegion6,
@@ -4993,7 +5453,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--cache-key-query-string-blacklist",
               description:
-                "Specifies a comma separated list of query string parameters to exclude in cache keys. All other parameters will be included. Either specify --cache-key-query-string-whitelist or --cache-key-query-string-blacklist, not both. '&' and '=' will be percent encoded and not treated as delimiters. Can only be applied for global resources",
+                "A comma-separated list of query string parameters to exclude from cache keys (for example, `session_id,utm_campaign`). All other parameters will be included in the cache key. This flag cannot be specified if `--cache-key-query-string-whitelist` is also used. The `&` and `=` characters within the specified parameters will be percent-encoded and are not treated as list delimiters. This configuration can only be applied to global backend resources",
               args: {
                 name: "QUERY_STRING",
                 description: "List",
@@ -5002,13 +5462,53 @@ const completionSpec: Fig.Spec = {
             {
               name: "--cache-key-query-string-whitelist",
               description:
-                "Specifies a comma separated list of query string parameters to include in cache keys. All other parameters will be excluded. Either specify --cache-key-query-string-whitelist or --cache-key-query-string-blacklist, not both. '&' and '=' will be percent encoded and not treated as delimiters. Can only be applied for global resources",
+                "A comma-separated list of query string parameters (for example, `campaign,source`) to include in cache keys. All other query parameters will be excluded from the cache key. This flag is mutually exclusive with `--cache-key-query-string-blacklist`. The characters `&` and `=` are percent-encoded and are not treated as delimiters. This configuration can only be applied to global resources",
               args: {
                 name: "QUERY_STRING",
                 description: "List",
               },
             },
             optCacheMode,
+            {
+              name: "--circuit-breakers-max-connections",
+              description:
+                "The maximum number of connections to the backend service. If not specified, there is no limit",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_CONNECTIONS",
+              },
+            },
+            {
+              name: "--circuit-breakers-max-pending-requests",
+              description:
+                "The maximum number of pending requests allowed to the backend service. If not specified, there is no limit",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_PENDING_REQUESTS",
+              },
+            },
+            {
+              name: "--circuit-breakers-max-requests",
+              description:
+                "The maximum number of parallel requests that are allowed to the backend service. If not specified, there is no limit",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_REQUESTS",
+              },
+            },
+            {
+              name: "--circuit-breakers-max-requests-per-connection",
+              description:
+                "Maximum requests for a single connection to the backend service. Setting this parameter to 1 will effectively disable keep alive",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_REQUESTS_PER_CONNECTION",
+              },
+            },
+            {
+              name: "--circuit-breakers-max-retries",
+              description:
+                "The maximum number of parallel retries allowed to the backend cluster. If not specified, the default is 1",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_RETRIES",
+              },
+            },
             optClientTtl,
             optCompressionMode,
             optConfiguration,
@@ -5039,6 +5539,23 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--consistent-hash-http-header-name",
+              description:
+                "The HTTP header name to use for the hash key when session affinity is set to HEADER_FIELD",
+              args: {
+                name: "CONSISTENT_HASH_HTTP_HEADER_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--consistent-hash-minimum-ring-size",
+              description:
+                "The minimum number of virtual nodes to use for the hash ring when a consistent hash load balancing policy or subsetting policy is in use. Defaults to 1024. Larger ring sizes result in more granular load distributions. If the number of hosts in the load balancing pool is larger than the ring size, each host will be assigned a single virtual node",
+              args: {
+                name: "CONSISTENT_HASH_MINIMUM_RING_SIZE",
+              },
+            },
+            {
               name: "--custom-metrics",
               description:
                 "List of custom metrics that are used for WEIGHTED_ROUND_ROBIN locality load balancing policy",
@@ -5050,7 +5567,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--custom-metrics-file",
               description:
-                "File path to json file with custom metrics that are used for WEIGHTED_ROUND_ROBIN locality load balancing policy",
+                "The path to a JSON or YAML file, an inline JSON array, or a shorthand key-value list defining the custom metrics used for the `WEIGHTED_ROUND_ROBIN` locality load balancing policy. Each custom metric object requires a `name` (string) and accepts an optional `dryRun` (boolean) parameter. When providing a file path, the file must contain a JSON or YAML array representing these metric objects. Sets `custom_metrics_file` value",
               args: {
                 name: "CUSTOM_METRICS",
                 description: "Dict",
@@ -5114,7 +5631,18 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--global-health-checks",
-              description: "If set, the health checks are global",
+              description:
+                "The geographic scope designation for the associated health checks. When this boolean presence flag is included, the backend service treats the specified health checks as global resources rather than regional resources. This flag does not accept a value and is required when updating or attaching health checks that were created in the global scope",
+            },
+            optGlobalNetworkEndpointGroup,
+            {
+              name: "--ha-policy-fast-ip-move",
+              description:
+                "Fast IP move policy for high availability (HA). _HA_POLICY_FAST_IP_MOVE_ must be one of: *GARP_RA*, *DISABLED*",
+              args: {
+                name: "HA_POLICY_FAST_IP_MOVE",
+                suggestions: ["GARP_RA", "DISABLED"],
+              },
             },
             {
               name: "--health-checks",
@@ -5166,6 +5694,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--identity",
+              description:
+                "Assigns the Managed Identity for the BackendService Workload. Use this property to configure the load balancer back-end to use certificates and roots of trust provisioned by the Managed Workload Identity system. The `identity` property is the scheme-less SPIFFE ID to use in the SVID presented by the Load Balancer Workload. The SPIFFE ID must be a resource starting with the `trustDomain` property value, followed by the path to the Managed Workload Identity. Supported SPIFFE ID format: //<trust_domain>/ns/<namespace>/sa/<subject> The Trust Domain within the Managed Identity must refer to a valid Workload Identity Pool. The TrustConfig and CertificateIssuanceConfig will be inherited from the Workload Identity Pool. Restrictions: If you set the `identity` property, you cannot manually set the following fields: tlsSettings.sni, tlsSettings.subjectAltNames, tlsSettings.authenticationConfig. When defining a `identity` for a RegionBackendServices, the corresponding Workload Identity Pool must have a ca_pool configured in the same region. The system will set up a read-only tlsSettings.authenticationConfig for the Managed Identity",
+              args: {
+                name: "IDENTITY",
+                description: "String",
+              },
+            },
+            {
               name: "--idle-timeout-sec",
               description:
                 "Specifies how long to keep a connection tracking table entry while there is no matching traffic (in seconds). Applicable only for backend service-based external and internal passthrough Network Load Balancers as part of a connection tracking policy",
@@ -5186,7 +5723,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--load-balancing-scheme",
               description:
-                "Specifies the load balancer type. Choose EXTERNAL for the classic Application Load Balancers, the external passthrough Network Load Balancers, and the global external proxy Network Load Balancers. Choose EXTERNAL_MANAGED for the Envoy-based global and regional external Application Load Balancers, and the regional external proxy Network Load Balancers. Choose INTERNAL for the internal passthrough Network Load Balancers. Choose INTERNAL_MANAGED for Envoy-based internal load balancers such as the internal Application Load Balancers and the internal proxy Network Load Balancers. Choose INTERNAL_SELF_MANAGED for Traffic Director. For more information, refer to this guide: https://cloud.google.com/load-balancing/docs/choosing-load-balancer",
+                "Specifies the load balancer type. Choose EXTERNAL for the classic Application Load Balancers, the external passthrough Network Load Balancers, and the global external proxy Network Load Balancers. Choose EXTERNAL_MANAGED for the Envoy-based global and regional external Application Load Balancers, and the regional external proxy Network Load Balancers. Choose INTERNAL for the internal passthrough Network Load Balancers. Choose INTERNAL_MANAGED for Envoy-based internal load balancers such as the internal Application Load Balancers and the internal proxy Network Load Balancers. Choose INTERNAL_SELF_MANAGED for Traffic Director. Choose EXTERNAL_PASSTHROUGH for the global external passthrough Network Load Balancers. For more information, refer to this guide: https://cloud.google.com/load-balancing/docs/choosing-load-balancer",
               args: {
                 name: "LOAD_BALANCING_SCHEME",
                 suggestions: [
@@ -5195,13 +5732,14 @@ const completionSpec: Fig.Spec = {
                   "INTERNAL_SELF_MANAGED",
                   "EXTERNAL_MANAGED",
                   "INTERNAL_MANAGED",
+                  "EXTERNAL_PASSTHROUGH",
                 ],
               },
             },
             {
               name: "--locality-lb-policy",
               description:
-                "The load balancing algorithm used within the scope of the locality. _LOCALITY_LB_POLICY_ must be one of: *INVALID_LB_POLICY*, *ROUND_ROBIN*, *LEAST_REQUEST*, *RING_HASH*, *RANDOM*, *ORIGINAL_DESTINATION*, *MAGLEV*, *WEIGHTED_MAGLEV*, *WEIGHTED_ROUND_ROBIN*, *WEIGHTED_GCP_RENDEZVOUS*",
+                "The load balancing algorithm used within the scope of the locality, specified as a single string enum value. This algorithm determines how traffic is distributed among the backend endpoints. The accepted values are `INVALID_LB_POLICY`, `ROUND_ROBIN`, `LEAST_REQUEST`, `RING_HASH`, `RANDOM`, `ORIGINAL_DESTINATION`, `MAGLEV`, `WEIGHTED_MAGLEV`, `WEIGHTED_ROUND_ROBIN`, and `WEIGHTED_GCP_RENDEZVOUS`. _LOCALITY_LB_POLICY_ must be one of: *INVALID_LB_POLICY*, *ROUND_ROBIN*, *LEAST_REQUEST*, *RING_HASH*, *RANDOM*, *ORIGINAL_DESTINATION*, *MAGLEV*, *WEIGHTED_MAGLEV*, *WEIGHTED_ROUND_ROBIN*, *WEIGHTED_GCP_RENDEZVOUS*",
               args: {
                 name: "LOCALITY_LB_POLICY",
                 suggestions: [
@@ -5219,6 +5757,24 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
+            {
+              name: "--logging-http-request-headers",
+              description:
+                "This field can only be specified if logging is enabled for the backend service. Contains a comma-separated list of HTTP request headers you want to include in the logs",
+              args: {
+                name: "LOGGING_HTTP_REQUEST_HEADERS",
+                description: "List",
+              },
+            },
+            {
+              name: "--logging-http-response-headers",
+              description:
+                "This field can only be specified if logging is enabled for the backend service. Contains a comma-separated list of HTTP response headers you want to include in the logs",
+              args: {
+                name: "LOGGING_HTTP_RESPONSE_HEADERS",
+                description: "List",
+              },
+            },
             {
               name: "--logging-optional",
               description:
@@ -5249,6 +5805,14 @@ const completionSpec: Fig.Spec = {
                 name: "LOGGING_SAMPLE_RATE",
               },
             },
+            {
+              name: "--max-stream-duration",
+              description:
+                "Specifies the default maximum duration (timeout) for streams on this service. Duration is computed from the beginning of the stream until the response has been completely processed, including all retries. A stream that does not complete in this duration is closed. If not specified, there will be no timeout limit, i.e. the maximum duration is infinite. This value can be overridden in the PathMatcher configuration of the UrlMap referencing this backend service. This field is only allowed when the loadBalancingScheme of the backend service is INTERNAL_SELF_MANAGED. For more information about duration formats, see $ gcloud topic datetimes",
+              args: {
+                name: "MAX_STREAM_DURATION",
+              },
+            },
             optMaxTtl,
             optNegativeCaching,
             optNegativeCachingPolicy,
@@ -5258,6 +5822,34 @@ const completionSpec: Fig.Spec = {
                 "Network that this backend service applies to. It can only be set if the load-balancing-scheme is INTERNAL",
               args: {
                 name: "NETWORK",
+                description: "String",
+              },
+            },
+            {
+              name: "--network-endpoint-group",
+              description:
+                "Name of the network endpoint group to create the backend service",
+              priority: 100,
+              args: {
+                name: "NETWORK_ENDPOINT_GROUP",
+                description: "String",
+              },
+            },
+            {
+              name: "--network-endpoint-group-region",
+              description:
+                "Region of the network endpoint group to create the backend service. If not specified, you might be prompted to select a region (interactive mode only)",
+              args: {
+                name: "NETWORK_ENDPOINT_GROUP_REGION",
+                description: "String",
+              },
+            },
+            {
+              name: "--network-endpoint-group-zone",
+              description:
+                "Zone of the network endpoint group to create the backend service. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+              args: {
+                name: "NETWORK_ENDPOINT_GROUP_ZONE",
                 description: "String",
               },
             },
@@ -5306,14 +5898,104 @@ const completionSpec: Fig.Spec = {
               description:
                 "Enable or disable strong session affinity. This is only available for loadbalancingScheme EXTERNAL",
             },
-            optNoGlobal6,
+            optNoGlobal7,
             {
               name: "--no-global-health-checks",
-              description: "If set, the health checks are global",
+              description:
+                "The geographic scope designation for the associated health checks. When this boolean presence flag is included, the backend service treats the specified health checks as global resources rather than regional resources. This flag does not accept a value and is required when updating or attaching health checks that were created in the global scope",
               hidden: true,
             },
+            optNoGlobalNetworkEndpointGroup,
             optNoNegativeCaching,
             optNoRequestCoalescing,
+            {
+              name: "--outlier-detection-base-ejection-time",
+              description:
+                "The base time during which a backend endpoint is ejected. Defaults to 30000ms/30s",
+              args: {
+                name: "OUTLIER_DETECTION_BASE_EJECTION_TIME",
+              },
+            },
+            {
+              name: "--outlier-detection-consecutive-errors",
+              description:
+                "Number of consecutive errors before a backend endpoint is ejected from the load balancing pool. Defaults to 5",
+              args: {
+                name: "OUTLIER_DETECTION_CONSECUTIVE_ERRORS",
+              },
+            },
+            {
+              name: "--outlier-detection-consecutive-gateway-failure",
+              description:
+                "The number of consecutive gateway failures (502, 503, 504) before a consecutive gateway failure ejection occurs. Defaults to 3",
+              args: {
+                name: "OUTLIER_DETECTION_CONSECUTIVE_GATEWAY_FAILURE",
+              },
+            },
+            {
+              name: "--outlier-detection-enforcing-consecutive-errors",
+              description:
+                "The percentage chance that a backend endpoint will be ejected when an outlier status is detected through consecutive 5xx. Defaults to 0",
+              args: {
+                name: "OUTLIER_DETECTION_ENFORCING_CONSECUTIVE_ERRORS",
+              },
+            },
+            {
+              name: "--outlier-detection-enforcing-consecutive-gateway-failure",
+              description:
+                "The percentage chance that a backend endpoint will be ejected when an outlier status is detected through consecutive gateway failures. Defaults to 100",
+              args: {
+                name: "OUTLIER_DETECTION_ENFORCING_CONSECUTIVE_GATEWAY_FAILURE",
+              },
+            },
+            {
+              name: "--outlier-detection-enforcing-success-rate",
+              description:
+                "The percentage chance that a backend endpoint will be ejected when an outlier status is detected through success rate statistics. Defaults to 100",
+              args: {
+                name: "OUTLIER_DETECTION_ENFORCING_SUCCESS_RATE",
+              },
+            },
+            {
+              name: "--outlier-detection-interval",
+              description:
+                "Time interval between ejection analysis sweeps. Defaults to 1 second",
+              args: {
+                name: "OUTLIER_DETECTION_INTERVAL",
+              },
+            },
+            {
+              name: "--outlier-detection-max-ejection-percent",
+              description:
+                "Maximum percentage of backend endpoints in the load balancing pool that can be ejected if the ejection conditions are met. Defaults to 50%",
+              args: {
+                name: "OUTLIER_DETECTION_MAX_EJECTION_PERCENT",
+              },
+            },
+            {
+              name: "--outlier-detection-success-rate-minimum-hosts",
+              description:
+                "The number of backend endpoints in the load balancing pool that must have enough request volume to detect success rate outliers. Defaults to 5",
+              args: {
+                name: "OUTLIER_DETECTION_SUCCESS_RATE_MINIMUM_HOSTS",
+              },
+            },
+            {
+              name: "--outlier-detection-success-rate-request-volume",
+              description:
+                "The minimum number of total requests that must be collected in one interval to include this backend endpoint in success rate based outlier detection. Defaults to 100",
+              args: {
+                name: "OUTLIER_DETECTION_SUCCESS_RATE_REQUEST_VOLUME",
+              },
+            },
+            {
+              name: "--outlier-detection-success-rate-stdev-factor",
+              description:
+                "This factor is used to determine the ejection threshold for success rate outlier ejection. (factor divided by 1000). Defaults to 1900",
+              args: {
+                name: "OUTLIER_DETECTION_SUCCESS_RATE_STDEV_FACTOR",
+              },
+            },
             {
               name: "--port-name",
               description:
@@ -5351,6 +6033,60 @@ const completionSpec: Fig.Spec = {
                 description: "Dict",
               },
             },
+            {
+              name: "--security-settings-aws-v4-access-key",
+              description:
+                "The access key used for AWS Signature Version 4 S3 bucket authentication",
+              args: {
+                name: "SECURITY_SETTINGS_AWS_V4_ACCESS_KEY",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-aws-v4-access-key-id",
+              description:
+                "The identifier of an access key used for AWS Signature Version 4 s3 bucket authentication",
+              args: {
+                name: "SECURITY_SETTINGS_AWS_V4_ACCESS_KEY_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-aws-v4-access-key-version",
+              description:
+                "The optional version identifier for the AWS Signature Version 4 access key",
+              args: {
+                name: "SECURITY_SETTINGS_AWS_V4_ACCESS_KEY_VERSION",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-aws-v4-origin-region",
+              description:
+                "The name of the cloud region of your origin for AWS Signature Version 4 authentication (e.g., 'us-east-1')",
+              args: {
+                name: "SECURITY_SETTINGS_AWS_V4_ORIGIN_REGION",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-client-tls-policy",
+              description:
+                "This URL refers to a network security.ClientTlsPolicy resource describing how clients should authenticate on backends for this service",
+              args: {
+                name: "SECURITY_SETTINGS_CLIENT_TLS_POLICY",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-subject-alt-names",
+              description:
+                "Comma-separated list of Subject Alternative Names (SANs) verified by the client during mutual TLS handshake with a server/endpoint for this backend service",
+              args: {
+                name: "SUBJECT_ALT_NAME",
+                description: "List",
+              },
+            },
             optServeWhileStale,
             {
               name: "--service-bindings",
@@ -5364,7 +6100,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--service-lb-policy",
               description:
-                "Service load balancing policy to be applied to this backend service. Can only be set if load balancing scheme is EXTERNAL_MANAGED, INTERNAL_MANAGED, or INTERNAL_SELF_MANAGED. Only available for global backend services",
+                "The name or URI of the service load balancing policy to apply to this backend service, specified as a single string identifier rather than a complex configuration object or list. This policy can only be configured if the load balancing scheme is `EXTERNAL_MANAGED`, `INTERNAL_MANAGED`, or `INTERNAL_SELF_MANAGED`. If used with a global backend service, must reference a global policy. If used with a regional backend service, must reference a regional policy",
               args: {
                 name: "SERVICE_LOAD_BALANCING_POLICY",
                 description: "String",
@@ -5400,7 +6136,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--subsetting-policy",
               description:
-                "Specifies the algorithm used for subsetting. Default value is NONE which implies that subsetting is disabled. For Layer 4 Internal Load Balancing, if subsetting is enabled, only the algorithm CONSISTENT_HASH_SUBSETTING can be specified. _SUBSETTING_POLICY_ must be one of: *NONE*, *CONSISTENT_HASH_SUBSETTING*",
+                "The algorithm used for subsetting, provided as a single string keyword rather than a complex object. The accepted values are `NONE` and `CONSISTENT_HASH_SUBSETTING`. The default value is `NONE`, which implies that subsetting is disabled. For Layer 4 internal load balancing, if subsetting is enabled, only the `CONSISTENT_HASH_SUBSETTING` algorithm can be specified. _SUBSETTING_POLICY_ must be one of: *NONE*, *CONSISTENT_HASH_SUBSETTING*",
               args: {
                 name: "SUBSETTING_POLICY",
                 suggestions: ["NONE", "CONSISTENT_HASH_SUBSETTING"],
@@ -5559,7 +6295,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optProject,
             optQuiet,
             {
@@ -5601,7 +6337,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optProject,
             optQuiet,
             optRegion6,
@@ -5644,7 +6380,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optProject,
             optQuiet,
             {
@@ -5688,7 +6424,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optNoUri,
             optPageSize,
             optProject,
@@ -5729,7 +6465,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optNoUri,
             optPageSize,
             optProject,
@@ -5767,7 +6503,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optProject,
             optQuiet,
             {
@@ -5809,7 +6545,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -5817,7 +6553,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -5861,7 +6597,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optNoUri,
             optPageSize,
             optProject,
@@ -5894,10 +6630,7 @@ const completionSpec: Fig.Spec = {
               name: "--global",
               description: "If set, the backend service is global",
             },
-            {
-              name: "--global-network-endpoint-group",
-              description: "If set, the network endpoint group is global",
-            },
+            optGlobalNetworkEndpointGroup,
             {
               name: "--help",
               description: "Display detailed help",
@@ -5960,12 +6693,8 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optNoGlobal6,
-            {
-              name: "--no-global-network-endpoint-group",
-              description: "If set, the network endpoint group is global",
-              hidden: true,
-            },
+            optNoGlobal7,
+            optNoGlobalNetworkEndpointGroup,
             optProject,
             optQuiet,
             optRegion6,
@@ -6001,7 +6730,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optMember2,
-            optNoGlobal6,
+            optNoGlobal7,
             optProject,
             optQuiet,
             optRegion6,
@@ -6036,7 +6765,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optProject,
             optQuiet,
             optRegion6,
@@ -6081,7 +6810,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal6,
+            optNoGlobal7,
             optProject,
             optQuiet,
             optRegion6,
@@ -6101,6 +6830,42 @@ const completionSpec: Fig.Spec = {
               template: "filepaths",
             },
           ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine backend service",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--global",
+              description: "If set, the backend service is global",
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoGlobal7,
+            optPermissions2,
+            optProject,
+            optQuiet,
+            optRegion6,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "BACKEND_SERVICE_NAME",
+            description: "Name of the backend service to operate on",
+          },
         },
         {
           name: "update",
@@ -6164,7 +6929,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--cache-key-query-string-blacklist",
               description:
-                "Specifies a comma separated list of query string parameters to exclude in cache keys. All other parameters will be included. Either specify --cache-key-query-string-whitelist or --cache-key-query-string-blacklist, not both. '&' and '=' will be percent encoded and not treated as delimiters. Can only be applied for global resources",
+                "A comma-separated list of query string parameters to exclude from cache keys (for example, `session_id,utm_campaign`). All other parameters will be included in the cache key. This flag cannot be specified if `--cache-key-query-string-whitelist` is also used. The `&` and `=` characters within the specified parameters will be percent-encoded and are not treated as list delimiters. This configuration can only be applied to global backend resources",
               args: {
                 name: "QUERY_STRING",
                 description: "List",
@@ -6173,7 +6938,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--cache-key-query-string-whitelist",
               description:
-                "Specifies a comma separated list of query string parameters to include in cache keys. All other parameters will be excluded. Either specify --cache-key-query-string-whitelist or --cache-key-query-string-blacklist, not both. '&' and '=' will be percent encoded and not treated as delimiters. Can only be applied for global resources",
+                "A comma-separated list of query string parameters (for example, `campaign,source`) to include in cache keys. All other query parameters will be excluded from the cache key. This flag is mutually exclusive with `--cache-key-query-string-blacklist`. The characters `&` and `=` are percent-encoded and are not treated as delimiters. This configuration can only be applied to global resources",
               args: {
                 name: "QUERY_STRING",
                 description: "List",
@@ -6181,12 +6946,54 @@ const completionSpec: Fig.Spec = {
             },
             optCacheMode,
             {
+              name: "--circuit-breakers-max-connections",
+              description:
+                "The maximum number of connections to the backend service. If not specified, there is no limit",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_CONNECTIONS",
+              },
+            },
+            {
+              name: "--circuit-breakers-max-pending-requests",
+              description:
+                "The maximum number of pending requests allowed to the backend service. If not specified, there is no limit",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_PENDING_REQUESTS",
+              },
+            },
+            {
+              name: "--circuit-breakers-max-requests",
+              description:
+                "The maximum number of parallel requests that are allowed to the backend service. If not specified, there is no limit",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_REQUESTS",
+              },
+            },
+            {
+              name: "--circuit-breakers-max-requests-per-connection",
+              description:
+                "Maximum requests for a single connection to the backend service. Setting this parameter to 1 will effectively disable keep alive",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_REQUESTS_PER_CONNECTION",
+              },
+            },
+            {
+              name: "--circuit-breakers-max-retries",
+              description:
+                "The maximum number of parallel retries allowed to the backend cluster. If not specified, the default is 1",
+              args: {
+                name: "CIRCUIT_BREAKERS_MAX_RETRIES",
+              },
+            },
+            {
               name: "--clear-custom-metrics",
-              description: "Clears current list of CUSTOM_METRICS",
+              description:
+                "A boolean flag that permanently clears the current list of custom metrics configured for the backend service. When specified, this action removes all previously defined custom metrics utilized for load balancing or capacity evaluation, resetting the metrics configuration to an empty state",
             },
             {
               name: "--clear-external-managed-migration-state",
-              description: "Clears current state of external managed migration",
+              description:
+                "The administrative trigger that clears the current state of an external managed migration for the backend service. When specified, this parameter removes the in-progress migration status, allowing a stalled or interrupted transition to an external managed load balancer to be safely restarted or aborted. It does not accept any values and operates independently of other migration flags",
             },
             optClientTtl,
             optCompressionMode,
@@ -6218,6 +7025,23 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--consistent-hash-http-header-name",
+              description:
+                "The HTTP header name to use for the hash key when session affinity is set to HEADER_FIELD",
+              args: {
+                name: "CONSISTENT_HASH_HTTP_HEADER_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--consistent-hash-minimum-ring-size",
+              description:
+                "The minimum number of virtual nodes to use for the hash ring when a consistent hash load balancing policy or subsetting policy is in use. Defaults to 1024. Larger ring sizes result in more granular load distributions. If the number of hosts in the load balancing pool is larger than the ring size, each host will be assigned a single virtual node",
+              args: {
+                name: "CONSISTENT_HASH_MINIMUM_RING_SIZE",
+              },
+            },
+            {
               name: "--custom-metrics",
               description:
                 "List of custom metrics that are used for WEIGHTED_ROUND_ROBIN locality load balancing policy",
@@ -6229,7 +7053,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--custom-metrics-file",
               description:
-                "File path to json file with custom metrics that are used for WEIGHTED_ROUND_ROBIN locality load balancing policy",
+                "The path to a JSON or YAML file, an inline JSON array, or a shorthand key-value list defining the custom metrics used for the `WEIGHTED_ROUND_ROBIN` locality load balancing policy. Each custom metric object requires a `name` (string) and accepts an optional `dryRun` (boolean) parameter. When providing a file path, the file must contain a JSON or YAML array representing these metric objects. Sets `custom_metrics_file` value",
               args: {
                 name: "CUSTOM_METRICS",
                 description: "Dict",
@@ -6264,7 +7088,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--edge-security-policy",
               description:
-                "The edge security policy that will be set for this backend service. To remove the policy from this backend service set the policy to an empty string",
+                'The resource name or URI of the Cloud Armor edge security policy to assign to this backend service. This flag accepts a single string identifier representing an existing policy, rather than a file path or complex structured configuration. To remove a currently attached policy from this backend service, set the value to an empty string (for example, `"`)',
               args: {
                 name: "EDGE_SECURITY_POLICY",
                 description: "String",
@@ -6323,7 +7147,26 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--global-health-checks",
-              description: "If set, the health checks are global",
+              description:
+                "The geographic scope designation for the associated health checks. When this boolean presence flag is included, the backend service treats the specified health checks as global resources rather than regional resources. This flag does not accept a value and is required when updating or attaching health checks that were created in the global scope",
+            },
+            {
+              name: "--ha-policy-leader-backend-group",
+              description:
+                "A fully-qualified URL of the zonal Network Endpoint Group (NEG) with GCE_VM_IP endpoints that the leader is attached to",
+              args: {
+                name: "HA_POLICY_LEADER_BACKEND_GROUP",
+                description: "String",
+              },
+            },
+            {
+              name: "--ha-policy-leader-instance",
+              description:
+                "The name of the VM instance of the leader network endpoint",
+              args: {
+                name: "HA_POLICY_LEADER_INSTANCE",
+                description: "String",
+              },
             },
             {
               name: "--health-checks",
@@ -6368,7 +7211,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--iap",
               description:
-                "Change the Identity Aware Proxy (IAP) service configuration for the backend service. You can set IAP to 'enabled' or 'disabled', or modify the OAuth2 client configuration (oauth2-client-id and oauth2-client-secret) used by IAP. If any fields are unspecified, their values will not be modified. For instance, if IAP is enabled, '--iap=disabled' will disable IAP, and a subsequent '--iap=enabled' will then enable it with the same OAuth2 client configuration as the first time it was enabled. See https://cloud.google.com/iap/ for more information about this feature",
+                "Change the Identity Aware Proxy (IAP) service configuration for the backend service. You can set IAP to 'enabled' or 'disabled', or modify the OAuth2 client configuration (oauth2-client-id and oauth2-client-secret) used by IAP. If any fields are unspecified, their values will not be modified. For instance, if IAP is enabled, '--iap=disabled' will disable IAP, and a subsequent '--iap=enabled' will then enable it with the same OAuth2 client configuration as the first time it was enabled",
               args: {
                 name: "disabled|enabled,oauth2-client-id=OAUTH2-CLIENT-ID,oauth2-client-secret=OAUTH2-CLIENT-SECRET",
                 description: "String",
@@ -6405,7 +7248,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--locality-lb-policy",
               description:
-                "The load balancing algorithm used within the scope of the locality. _LOCALITY_LB_POLICY_ must be one of: *INVALID_LB_POLICY*, *ROUND_ROBIN*, *LEAST_REQUEST*, *RING_HASH*, *RANDOM*, *ORIGINAL_DESTINATION*, *MAGLEV*, *WEIGHTED_MAGLEV*, *WEIGHTED_ROUND_ROBIN*, *WEIGHTED_GCP_RENDEZVOUS*",
+                "The load balancing algorithm used within the scope of the locality, specified as a single string enum value. This algorithm determines how traffic is distributed among the backend endpoints. The accepted values are `INVALID_LB_POLICY`, `ROUND_ROBIN`, `LEAST_REQUEST`, `RING_HASH`, `RANDOM`, `ORIGINAL_DESTINATION`, `MAGLEV`, `WEIGHTED_MAGLEV`, `WEIGHTED_ROUND_ROBIN`, and `WEIGHTED_GCP_RENDEZVOUS`. _LOCALITY_LB_POLICY_ must be one of: *INVALID_LB_POLICY*, *ROUND_ROBIN*, *LEAST_REQUEST*, *RING_HASH*, *RANDOM*, *ORIGINAL_DESTINATION*, *MAGLEV*, *WEIGHTED_MAGLEV*, *WEIGHTED_ROUND_ROBIN*, *WEIGHTED_GCP_RENDEZVOUS*",
               args: {
                 name: "LOCALITY_LB_POLICY",
                 suggestions: [
@@ -6423,6 +7266,24 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
+            {
+              name: "--logging-http-request-headers",
+              description:
+                "This field can only be specified if logging is enabled for the backend service. Contains a comma-separated list of HTTP request headers you want to include in the logs",
+              args: {
+                name: "LOGGING_HTTP_REQUEST_HEADERS",
+                description: "List",
+              },
+            },
+            {
+              name: "--logging-http-response-headers",
+              description:
+                "This field can only be specified if logging is enabled for the backend service. Contains a comma-separated list of HTTP response headers you want to include in the logs",
+              args: {
+                name: "LOGGING_HTTP_RESPONSE_HEADERS",
+                description: "List",
+              },
+            },
             {
               name: "--logging-optional",
               description:
@@ -6453,6 +7314,14 @@ const completionSpec: Fig.Spec = {
                 name: "LOGGING_SAMPLE_RATE",
               },
             },
+            {
+              name: "--max-stream-duration",
+              description:
+                "Specifies the default maximum duration (timeout) for streams on this service. Duration is computed from the beginning of the stream until the response has been completely processed, including all retries. A stream that does not complete in this duration is closed. If not specified, there will be no timeout limit, i.e. the maximum duration is infinite. This value can be overridden in the PathMatcher configuration of the UrlMap referencing this backend service. This field is only allowed when the loadBalancingScheme of the backend service is INTERNAL_SELF_MANAGED. For more information about duration formats, see $ gcloud topic datetimes",
+              args: {
+                name: "MAX_STREAM_DURATION",
+              },
+            },
             optMaxTtl,
             optNegativeCaching,
             optNegativeCachingPolicy,
@@ -6480,13 +7349,20 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-circuit-breakers",
+              description:
+                "Clears currently set backend service circuit breakers",
+            },
+            {
               name: "--no-clear-custom-metrics",
-              description: "Clears current list of CUSTOM_METRICS",
+              description:
+                "A boolean flag that permanently clears the current list of custom metrics configured for the backend service. When specified, this action removes all previously defined custom metrics utilized for load balancing or capacity evaluation, resetting the metrics configuration to an empty state",
               hidden: true,
             },
             {
               name: "--no-clear-external-managed-migration-state",
-              description: "Clears current state of external managed migration",
+              description:
+                "The administrative trigger that clears the current state of an external managed migration for the backend service. When specified, this parameter removes the in-progress migration status, allowing a stalled or interrupted transition to an external managed load balancer to be safely restarted or aborted. It does not accept any values and operates independently of other migration flags",
               hidden: true,
             },
             {
@@ -6503,7 +7379,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-custom-request-headers",
               description:
-                "Remove all custom request headers for the backend service",
+                "A boolean flag that permanently removes all previously configured user-defined HTTP request headers from the backend service. When specified, this operation completely clears the list of custom headers so they are no longer appended to incoming requests before they are forwarded by the load balancer to the backend instances",
             },
             {
               name: "--no-custom-response-headers",
@@ -6535,10 +7411,11 @@ const completionSpec: Fig.Spec = {
               description:
                 "Enable or disable strong session affinity. This is only available for loadbalancingScheme EXTERNAL",
             },
-            optNoGlobal6,
+            optNoGlobal7,
             {
               name: "--no-global-health-checks",
-              description: "If set, the health checks are global",
+              description:
+                "The geographic scope designation for the associated health checks. When this boolean presence flag is included, the backend service treats the specified health checks as global resources rather than regional resources. This flag does not accept a value and is required when updating or attaching health checks that were created in the global scope",
               hidden: true,
             },
             {
@@ -6549,7 +7426,22 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-locality-lb-policy",
               description:
-                "Removes the locality load balancing policy from the backend service",
+                "A boolean flag that removes the locality load-balancing policy from the backend service. When specified, this operation clears any previously configured custom policy algorithm (such as `MAGLEV`, `ROUND_ROBIN`, or `LEAST_REQUEST`) and reverts the backend service to its default load-balancing behavior. This flag does not accept any value arguments",
+            },
+            {
+              name: "--no-logging-http-request-headers",
+              description:
+                "Remove all logging HTTP request headers for the backend service",
+            },
+            {
+              name: "--no-logging-http-response-headers",
+              description:
+                "Remove all logging HTTP response headers for the backend service",
+            },
+            {
+              name: "--no-max-stream-duration",
+              description:
+                "Clears the maximum stream duration timeout on the backend service",
             },
             {
               name: "--no-max-ttl",
@@ -6562,7 +7454,17 @@ const completionSpec: Fig.Spec = {
               description:
                 "Remove all negative caching policies for the backend service",
             },
+            {
+              name: "--no-outlier-detection",
+              description:
+                "Clears currently set backend service outlier detection settings",
+            },
             optNoRequestCoalescing,
+            {
+              name: "--no-security-settings",
+              description:
+                "Clears the current set of backend service security settings",
+            },
             {
               name: "--no-serve-while-stale",
               description: "(DEPRECATED) Clears serve while stale value",
@@ -6576,11 +7478,100 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-service-lb-policy",
               description:
-                "No service load balancing policies should be attached to the backend service",
+                "A configuration option that detaches all existing service load balancing policies from the backend service. As a standalone boolean flag, it requires no arguments or complex formatting. When specified, this operation clears any previously configured policies so the backend service no longer uses them for traffic distribution. This flag cannot be combined with `--service-lb-policy`",
             },
             {
               name: "--no-tls-settings",
-              description: "Clears currently set backend service TLS settings",
+              description:
+                "A boolean flag that permanently removes all currently configured Transport Layer Security (TLS) settings from the backend service. When specified, this operation clears custom TLS connection configurations, such as client certificate validation policies, reverting the backend service communication to its default connection behavior",
+            },
+            {
+              name: "--outlier-detection-base-ejection-time",
+              description:
+                "The base time during which a backend endpoint is ejected. Defaults to 30000ms/30s",
+              args: {
+                name: "OUTLIER_DETECTION_BASE_EJECTION_TIME",
+              },
+            },
+            {
+              name: "--outlier-detection-consecutive-errors",
+              description:
+                "Number of consecutive errors before a backend endpoint is ejected from the load balancing pool. Defaults to 5",
+              args: {
+                name: "OUTLIER_DETECTION_CONSECUTIVE_ERRORS",
+              },
+            },
+            {
+              name: "--outlier-detection-consecutive-gateway-failure",
+              description:
+                "The number of consecutive gateway failures (502, 503, 504) before a consecutive gateway failure ejection occurs. Defaults to 3",
+              args: {
+                name: "OUTLIER_DETECTION_CONSECUTIVE_GATEWAY_FAILURE",
+              },
+            },
+            {
+              name: "--outlier-detection-enforcing-consecutive-errors",
+              description:
+                "The percentage chance that a backend endpoint will be ejected when an outlier status is detected through consecutive 5xx. Defaults to 0",
+              args: {
+                name: "OUTLIER_DETECTION_ENFORCING_CONSECUTIVE_ERRORS",
+              },
+            },
+            {
+              name: "--outlier-detection-enforcing-consecutive-gateway-failure",
+              description:
+                "The percentage chance that a backend endpoint will be ejected when an outlier status is detected through consecutive gateway failures. Defaults to 100",
+              args: {
+                name: "OUTLIER_DETECTION_ENFORCING_CONSECUTIVE_GATEWAY_FAILURE",
+              },
+            },
+            {
+              name: "--outlier-detection-enforcing-success-rate",
+              description:
+                "The percentage chance that a backend endpoint will be ejected when an outlier status is detected through success rate statistics. Defaults to 100",
+              args: {
+                name: "OUTLIER_DETECTION_ENFORCING_SUCCESS_RATE",
+              },
+            },
+            {
+              name: "--outlier-detection-interval",
+              description:
+                "Time interval between ejection analysis sweeps. Defaults to 1 second",
+              args: {
+                name: "OUTLIER_DETECTION_INTERVAL",
+              },
+            },
+            {
+              name: "--outlier-detection-max-ejection-percent",
+              description:
+                "Maximum percentage of backend endpoints in the load balancing pool that can be ejected if the ejection conditions are met. Defaults to 50%",
+              args: {
+                name: "OUTLIER_DETECTION_MAX_EJECTION_PERCENT",
+              },
+            },
+            {
+              name: "--outlier-detection-success-rate-minimum-hosts",
+              description:
+                "The number of backend endpoints in the load balancing pool that must have enough request volume to detect success rate outliers. Defaults to 5",
+              args: {
+                name: "OUTLIER_DETECTION_SUCCESS_RATE_MINIMUM_HOSTS",
+              },
+            },
+            {
+              name: "--outlier-detection-success-rate-request-volume",
+              description:
+                "The minimum number of total requests that must be collected in one interval to include this backend endpoint in success rate based outlier detection. Defaults to 100",
+              args: {
+                name: "OUTLIER_DETECTION_SUCCESS_RATE_REQUEST_VOLUME",
+              },
+            },
+            {
+              name: "--outlier-detection-success-rate-stdev-factor",
+              description:
+                "This factor is used to determine the ejection threshold for success rate outlier ejection. (factor divided by 1000). Defaults to 1900",
+              args: {
+                name: "OUTLIER_DETECTION_SUCCESS_RATE_STDEV_FACTOR",
+              },
             },
             {
               name: "--port-name",
@@ -6613,10 +7604,64 @@ const completionSpec: Fig.Spec = {
             {
               name: "--security-policy",
               description:
-                "The security policy that will be set for this backend service",
+                "The name or URI of the Google Cloud Armor security policy to attach to this backend service. It is formatted as a simple string containing the policy name or its full resource URL. Applying the policy enforces predefined access controls and traffic filtering rules on incoming requests to the backend service",
               args: {
                 name: "SECURITY_POLICY",
                 description: "String",
+              },
+            },
+            {
+              name: "--security-settings-aws-v4-access-key",
+              description:
+                "The access key used for AWS Signature Version 4 S3 bucket authentication",
+              args: {
+                name: "SECURITY_SETTINGS_AWS_V4_ACCESS_KEY",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-aws-v4-access-key-id",
+              description:
+                "The identifier of an access key used for AWS Signature Version 4 s3 bucket authentication",
+              args: {
+                name: "SECURITY_SETTINGS_AWS_V4_ACCESS_KEY_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-aws-v4-access-key-version",
+              description:
+                "The optional version identifier for the AWS Signature Version 4 access key",
+              args: {
+                name: "SECURITY_SETTINGS_AWS_V4_ACCESS_KEY_VERSION",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-aws-v4-origin-region",
+              description:
+                "The name of the cloud region of your origin for AWS Signature Version 4 authentication (e.g., 'us-east-1')",
+              args: {
+                name: "SECURITY_SETTINGS_AWS_V4_ORIGIN_REGION",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-client-tls-policy",
+              description:
+                "This URL refers to a network security.ClientTlsPolicy resource describing how clients should authenticate on backends for this service",
+              args: {
+                name: "SECURITY_SETTINGS_CLIENT_TLS_POLICY",
+                description: "String",
+              },
+            },
+            {
+              name: "--security-settings-subject-alt-names",
+              description:
+                "Comma-separated list of Subject Alternative Names (SANs) verified by the client during mutual TLS handshake with a server/endpoint for this backend service",
+              args: {
+                name: "SUBJECT_ALT_NAME",
+                description: "List",
               },
             },
             optServeWhileStale,
@@ -6632,7 +7677,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--service-lb-policy",
               description:
-                "Service load balancing policy to be applied to this backend service. Can only be set if load balancing scheme is EXTERNAL_MANAGED, INTERNAL_MANAGED, or INTERNAL_SELF_MANAGED. Only available for global backend services",
+                "The name or URI of the service load balancing policy to apply to this backend service, specified as a single string identifier rather than a complex configuration object or list. This policy can only be configured if the load balancing scheme is `EXTERNAL_MANAGED`, `INTERNAL_MANAGED`, or `INTERNAL_SELF_MANAGED`. If used with a global backend service, must reference a global policy. If used with a regional backend service, must reference a regional policy",
               args: {
                 name: "SERVICE_LOAD_BALANCING_POLICY",
                 description: "String",
@@ -6668,7 +7713,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--subsetting-policy",
               description:
-                "Specifies the algorithm used for subsetting. Default value is NONE which implies that subsetting is disabled. For Layer 4 Internal Load Balancing, if subsetting is enabled, only the algorithm CONSISTENT_HASH_SUBSETTING can be specified. _SUBSETTING_POLICY_ must be one of: *NONE*, *CONSISTENT_HASH_SUBSETTING*",
+                "The algorithm used for subsetting, provided as a single string keyword rather than a complex object. The accepted values are `NONE` and `CONSISTENT_HASH_SUBSETTING`. The default value is `NONE`, which implies that subsetting is disabled. For Layer 4 internal load balancing, if subsetting is enabled, only the `CONSISTENT_HASH_SUBSETTING` algorithm can be specified. _SUBSETTING_POLICY_ must be one of: *NONE*, *CONSISTENT_HASH_SUBSETTING*",
               args: {
                 name: "SUBSETTING_POLICY",
                 suggestions: ["NONE", "CONSISTENT_HASH_SUBSETTING"],
@@ -6950,7 +7995,7 @@ const completionSpec: Fig.Spec = {
                 "Designates whether this is a failover backend. More than one failover backend can be configured for a given BackendService. Not compatible with the --global flag",
               hidden: true,
             },
-            optNoGlobal6,
+            optNoGlobal7,
             {
               name: "--preference",
               description:
@@ -7033,6 +8078,7 @@ const completionSpec: Fig.Spec = {
               name: "--existing-reservation",
               description:
                 "Details of the existing on-demand reservation or auto-created future reservation that you want to attach to your commitment. Specify a new instance of this flag for every existing reservation that you want to attach. The reservations must be in the same region as the commitment. *name*::: The name of the reservation. *zone*::: The zone of the reservation. For example, to attach an existing reservation named reservation-name in the zone reservation-zone, use the following text: --existing-reservation=name=reservation-name,zone=reservation-zone",
+              isRepeatable: true,
               args: {
                 name: "EXISTING_RESERVATION",
                 description: "Dict",
@@ -7050,6 +8096,7 @@ const completionSpec: Fig.Spec = {
               name: "--local-ssd",
               description:
                 "Manage the size and the interface of local SSD to use. See https://cloud.google.com/compute/docs/disks/local-ssd for more information. *interface*::: The kind of disk interface exposed to the VM for this SSD. Valid values are `scsi` and `nvme`. SCSI is the default and is supported by more guest operating systems. NVME may provide higher performance. *size*::: The size of the local SSD in base-2 GB",
+              isRepeatable: true,
               args: {
                 name: "LOCAL_SSD",
                 description: "Dict",
@@ -7059,7 +8106,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--machine-type",
               description:
-                "The type of machine (name only) that has a fixed number of vCPUs and a fixed amount of memory. You can also specify a custom machine type by using the pattern `custom-number_of_CPUs-amount_of_memory`-for example, `custom-32-29440`",
+                "The predefined or custom machine type that you want to reserve. To supply a custom machine type, the string must be formatted precisely with the word custom, a hyphen, the integer number of vCPUs, a hyphen, and the integer amount of memory in megabytes. For example, `custom-32-29440` configures 32 vCPUs and 29440 MB of memory",
               args: {
                 name: "MACHINE_TYPE",
                 description: "String",
@@ -7186,16 +8233,7 @@ const completionSpec: Fig.Spec = {
                 description: "Dict",
               },
             },
-            {
-              name: "--share-setting",
-              description:
-                "The projects that can use the reservation. _SHARE_SETTING_ must be one of:",
-              args: {
-                name: "SHARE_SETTING",
-                description: "String",
-                suggestions: ["local", "projects"],
-              },
-            },
+            optShareSetting,
             {
               name: "--share-with",
               description:
@@ -7218,7 +8256,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--type",
               description:
-                "Type of commitment. `memory-optimized` indicates that the commitment is for memory-optimized VMs. _TYPE_ must be one of: *accelerator-optimized*, *accelerator-optimized-a3*, *accelerator-optimized-a3-mega*, *accelerator-optimized-a3-ultra*, *accelerator-optimized-a4*, *compute-optimized*, *compute-optimized-c2d*, *compute-optimized-c3*, *compute-optimized-c3d*, *compute-optimized-h3*, *compute-optimized-h4d*, *general-purpose*, *general-purpose-c4*, *general-purpose-c4a*, *general-purpose-c4d*, *general-purpose-e2*, *general-purpose-n2*, *general-purpose-n2d*, *general-purpose-n4*, *general-purpose-n4a*, *general-purpose-n4d*, *general-purpose-t2d*, *graphics-optimized*, *graphics-optimized-g4*, *graphics-optimized-g4-vgpu*, *memory-optimized*, *memory-optimized-m3*, *memory-optimized-m4*, *memory-optimized-m4-6tb*, *memory-optimized-x4-1440-24t*, *memory-optimized-x4-16tb*, *memory-optimized-x4-1920-32t*, *memory-optimized-x4-24tb*, *memory-optimized-x4-32tb*, *memory-optimized-x4-480-6t*, *memory-optimized-x4-480-8t*, *memory-optimized-x4-960-12t*, *memory-optimized-x4-960-16t*, *storage-optimized-z3*",
+                "Type of commitment. `memory-optimized` indicates that the commitment is for memory-optimized VMs. _TYPE_ must be one of: *accelerator-optimized*, *accelerator-optimized-a3*, *accelerator-optimized-a3-mega*, *accelerator-optimized-a3-ultra*, *accelerator-optimized-a4*, *compute-optimized*, *compute-optimized-c2d*, *compute-optimized-c3*, *compute-optimized-c3d*, *compute-optimized-h3*, *compute-optimized-h4d*, *compute-optimized-h4d-3tb*, *general-purpose*, *general-purpose-c4*, *general-purpose-c4a*, *general-purpose-c4d*, *general-purpose-e2*, *general-purpose-n2*, *general-purpose-n2d*, *general-purpose-n4*, *general-purpose-n4a*, *general-purpose-n4d*, *general-purpose-t2d*, *graphics-optimized*, *graphics-optimized-g4*, *graphics-optimized-g4-vgpu*, *memory-optimized*, *memory-optimized-m3*, *memory-optimized-m4*, *memory-optimized-m4-6tb*, *memory-optimized-m4n*, *memory-optimized-m4n-6tb*, *memory-optimized-x4-1440-24t*, *memory-optimized-x4-16tb*, *memory-optimized-x4-1920-32t*, *memory-optimized-x4-24tb*, *memory-optimized-x4-32tb*, *memory-optimized-x4-480-6t*, *memory-optimized-x4-480-8t*, *memory-optimized-x4-960-12t*, *memory-optimized-x4-960-16t*, *memory-optimized-x5-1376-24t*, *memory-optimized-x5-1376-32t*, *memory-optimized-x5-2064-48t*, *memory-optimized-x5-688-12t*, *memory-optimized-x5-688-16t*, *network-optimized-c4n*, *network-optimized-u4c*, *network-optimized-u4p*, *network-optimized-u4s*, *storage-optimized-z3*, *storage-optimized-z4d4t*, *storage-optimized-z4dh*, *storage-optimized-z4ds*, *storage-optimized-z4m*",
               args: {
                 name: "TYPE",
                 suggestions: [
@@ -7233,6 +8271,7 @@ const completionSpec: Fig.Spec = {
                   "compute-optimized-c3d",
                   "compute-optimized-h3",
                   "compute-optimized-h4d",
+                  "compute-optimized-h4d-3tb",
                   "general-purpose",
                   "general-purpose-c4",
                   "general-purpose-c4a",
@@ -7251,6 +8290,8 @@ const completionSpec: Fig.Spec = {
                   "memory-optimized-m3",
                   "memory-optimized-m4",
                   "memory-optimized-m4-6tb",
+                  "memory-optimized-m4n",
+                  "memory-optimized-m4n-6tb",
                   "memory-optimized-x4-1440-24t",
                   "memory-optimized-x4-16tb",
                   "memory-optimized-x4-1920-32t",
@@ -7260,7 +8301,20 @@ const completionSpec: Fig.Spec = {
                   "memory-optimized-x4-480-8t",
                   "memory-optimized-x4-960-12t",
                   "memory-optimized-x4-960-16t",
+                  "memory-optimized-x5-1376-24t",
+                  "memory-optimized-x5-1376-32t",
+                  "memory-optimized-x5-2064-48t",
+                  "memory-optimized-x5-688-12t",
+                  "memory-optimized-x5-688-16t",
+                  "network-optimized-c4n",
+                  "network-optimized-u4c",
+                  "network-optimized-u4p",
+                  "network-optimized-u4s",
                   "storage-optimized-z3",
+                  "storage-optimized-z4d4t",
+                  "storage-optimized-z4dh",
+                  "storage-optimized-z4ds",
+                  "storage-optimized-z4m",
                 ],
               },
             },
@@ -7573,7 +8627,7 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -7605,7 +8659,7 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -7635,7 +8689,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -7723,6 +8777,38 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine composite health check",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions3,
+            optProject,
+            optQuiet,
+            optRegion22,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "COMPOSITE_HEALTH_CHECK",
+            description:
+              "ID of the composite health check or fully qualified identifier for the composite health check",
+          },
+        },
+        {
           name: "update",
           description: "Update a composite health check",
           options: [
@@ -7769,7 +8855,7 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -8112,6 +9198,7 @@ const completionSpec: Fig.Spec = {
               name: "--ssh-flag",
               description:
                 "Additional flags to be passed to *ssh(1)*. It is recommended that flags be passed using an assignment operator and quotes. This flag will replace occurences of ``%USER%'' and ``%INSTANCE%'' with their dereferenced values. Example:",
+              isRepeatable: true,
               args: {
                 name: "SSH_FLAG",
                 description: "String",
@@ -8485,6 +9572,68 @@ const completionSpec: Fig.Spec = {
                 },
               ],
             },
+            {
+              name: "set-labels",
+              description:
+                "Add or remove labels on multiple Compute Engine disks",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--disks",
+                  description: "Comma-separated list of disk names to update",
+                  priority: 100,
+                  args: {
+                    name: "DISK_NAME",
+                    description: "List",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--labels",
+                  description:
+                    "List of label KEY=VALUE pairs to set on all specified disks",
+                  priority: 100,
+                  args: {
+                    name: "KEY=VALUE",
+                    description: "Dict",
+                  },
+                },
+                optLogHttp,
+                optProject,
+                optQuiet,
+                {
+                  name: "--source",
+                  description:
+                    'Path to a JSON file containing a list of disk label update requests. Each request object must specify "name" and "labels", and may optionally include "label_fingerprint"',
+                  args: {
+                    name: "SOURCE",
+                    description: "String",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--zone",
+                  description:
+                    "Zone of the disk to update labels. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+                  args: {
+                    name: "ZONE",
+                    description: "String",
+                  },
+                },
+              ],
+            },
           ],
           options: [
             optAccessTokenFile,
@@ -8605,7 +9754,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--guest-os-features",
               description:
-                "Enables one or more features for VM instances that use the image for their boot disks. See the descriptions of supported features at: https://cloud.google.com/compute/docs/images/create-delete-deprecate-private-images#guest-os-features. _GUEST_OS_FEATURE_ must be one of: *BARE_METAL_LINUX_COMPATIBLE*, *CCA_CAPABLE*, *GVNIC*, *IDPF*, *MULTI_IP_SUBNET*, *SEV_CAPABLE*, *SEV_LIVE_MIGRATABLE*, *SEV_LIVE_MIGRATABLE_V2*, *SEV_SNP_CAPABLE*, *SNP_SVSM_CAPABLE*, *TDX_CAPABLE*, *UEFI_COMPATIBLE*, *VIRTIO_SCSI_MULTIQUEUE*, *WINDOWS*",
+                "Enables one or more features for VM instances that use the image for their boot disks. See the descriptions of supported features at: https://cloud.google.com/compute/docs/images/create-delete-deprecate-private-images#guest-os-features. _GUEST_OS_FEATURE_ must be one of: *BARE_METAL_LINUX_COMPATIBLE*, *BMSAI_CAPABLE*, *CCA_CAPABLE*, *GVNIC*, *IDPF*, *MULTI_IP_SUBNET*, *SEV_CAPABLE*, *SEV_LIVE_MIGRATABLE*, *SEV_LIVE_MIGRATABLE_V2*, *SEV_SNP_CAPABLE*, *SNP_SVSM_CAPABLE*, *SUSPEND_SAFE_FPR*, *TDX_CAPABLE*, *UEFI_COMPATIBLE*, *VIRTIO_SCSI_MULTIQUEUE*, *WINDOWS*",
               args: {
                 name: "GUEST_OS_FEATURE",
                 description: "List",
@@ -8679,8 +9828,9 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-require-csek-key-create",
               description:
-                "Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating resources with no user managed key. Disabling the check allows creation of some resources without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+                "(DEPRECATED) Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating resources with no user managed key. Disabling the check allows creation of some resources without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
               hidden: true,
+              deprecated: true,
             },
             {
               name: "--primary-disk",
@@ -8757,7 +9907,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--require-csek-key-create",
               description:
-                "Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating resources with no user managed key. Disabling the check allows creation of some resources without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details. Enabled by default, use *--no-require-csek-key-create* to disable",
+                "(DEPRECATED) Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating resources with no user managed key. Disabling the check allows creation of some resources without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+              deprecated: true,
             },
             {
               name: "--resource-manager-tags",
@@ -9551,6 +10702,37 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "test-iam-permissions",
+          description: "Test IAM permissions for a Compute Engine disk",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions3,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            optZone3,
+          ],
+          args: {
+            name: "DISK",
+            description:
+              "ID of the disk or fully qualified identifier for the disk",
+          },
+        },
+        {
           name: "update",
           description: "Update a Compute Engine Hyperdisk or Persistent Disk",
           options: [
@@ -9574,6 +10756,7 @@ const completionSpec: Fig.Spec = {
               name: "--append-licenses",
               description:
                 '"A list of license URIs or license codes. These licenses will be appended to the existing licenses on the disk. Provided licenses can be either license URIs or license codes but not a mix of both',
+              isRepeatable: true,
               args: {
                 name: "LICENSE",
                 description: "List",
@@ -9635,6 +10818,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-licenses",
               description:
                 "A list of license URIs or license codes. If present in the set of existing licenses, these licenses will be removed. If not present, this is a no-op. Provided licenses can be either license URIs or license codes but not a mix of both",
+              isRepeatable: true,
               args: {
                 name: "LICENSE",
                 description: "List",
@@ -9644,6 +10828,7 @@ const completionSpec: Fig.Spec = {
               name: "--replace-license",
               description:
                 "A list of license URIs or license codes. The first license is the license to be replaced and the second license is the replacement license. Provided licenses can be either license URIs or license codes but not a mix of both",
+              isRepeatable: true,
               args: {
                 name: "LICENSE",
                 description: "List",
@@ -9887,6 +11072,37 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine external VPN gateway",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description:
+              "Name of the external VPN gateway to test IAM permissions for",
+          },
         },
         {
           name: "update",
@@ -10367,6 +11583,45 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "get-iam-policy",
+          description:
+            "Get the IAM policy for a Compute Engine organization firewall policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--organization",
+              description:
+                "Organization ID in which the organization firewall policy is to be described. Must be set if FIREWALL_POLICY is short name",
+              args: {
+                name: "ORGANIZATION",
+                description: "String",
+              },
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "FIREWALL_POLICY",
+            description:
+              "Short name or ID of the firewall policy to get IAM policy",
+          },
+        },
+        {
           name: "import-rules",
           description:
             "Import Compute Engine organization firewall policy rules",
@@ -10605,7 +11860,11 @@ const completionSpec: Fig.Spec = {
                 optDestRegionCodes,
                 optDestThreatIntelligence,
                 optDirection,
-                optDisabled,
+                {
+                  name: "--disabled",
+                  description:
+                    "Use this flag to disable the rule. Disabled rules will not affect traffic. Use *--disabled* to disable and *--no-disabled* to enable",
+                },
                 optEnableLogging2,
                 {
                   name: "--firewall-policy",
@@ -10625,7 +11884,16 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLayer4Configs,
+                {
+                  name: "--layer4-configs",
+                  description:
+                    "A list of destination protocols and ports to which the firewall rule will apply",
+                  priority: 100,
+                  args: {
+                    name: "LAYER4_CONFIG",
+                    description: "List",
+                  },
+                },
                 optLogHttp,
                 optNoDisabled,
                 optNoEnableLogging2,
@@ -10796,7 +12064,11 @@ const completionSpec: Fig.Spec = {
                 optDestRegionCodes,
                 optDestThreatIntelligence,
                 optDirection,
-                optDisabled,
+                {
+                  name: "--disabled",
+                  description:
+                    "Use this flag to disable the rule. Disabled rules will not affect traffic. Use *--disabled* to disable and *--no-disabled* to enable",
+                },
                 optEnableLogging2,
                 {
                   name: "--firewall-policy",
@@ -10816,7 +12088,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLayer4Configs2,
+                optLayer4Configs,
                 optLogHttp,
                 optNewPriority,
                 optNoDisabled,
@@ -10891,6 +12163,101 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+        {
+          name: "set-iam-policy",
+          description:
+            "Set the IAM policy for a Compute Engine organization firewall policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--organization",
+              description:
+                "Organization ID in which the organization firewall policy is to be set. Must be set if FIREWALL_POLICY is short name",
+              args: {
+                name: "ORGANIZATION",
+                description: "String",
+              },
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: [
+            {
+              name: "FIREWALL_POLICY",
+              description:
+                "Short name or ID of the firewall policy to set IAM policy",
+            },
+            {
+              name: "POLICY_FILE",
+              description:
+                "Path to a local JSON or YAML formatted file containing a valid policy",
+              template: "filepaths",
+            },
+          ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine organization firewall policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--organization",
+              description:
+                "Organization ID in which the organization firewall policy is to be described. Must be set if FIREWALL_POLICY is short name",
+              args: {
+                name: "ORGANIZATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--permissions",
+              description: "The permissions to test",
+              priority: 100,
+              args: {
+                name: "PERMISSION",
+                description: "List",
+              },
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "FIREWALL_POLICY",
+            description:
+              "Short name or ID of the firewall policy to test IAM permissions",
+          },
         },
         {
           name: "update",
@@ -11491,6 +12858,10 @@ const completionSpec: Fig.Spec = {
             },
             optGlobalBackendService,
             {
+              name: "--global-ip-collection",
+              description: "If set, the public delegated prefix is global",
+            },
+            {
               name: "--global-target-http-proxy",
               description: "If set, the http proxy is global",
             },
@@ -11507,6 +12878,15 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--ip-addresses",
+              description:
+                "The global IP addresses that the forwarding rule serves. This flag is only used for global forwarding rules with the `EXTERNAL_PASSTHROUGH` load balancing scheme, and must be used in place of the `--address` flag",
+              args: {
+                name: "IP_ADDRESSES",
+                description: "List",
+              },
+            },
             {
               name: "--ip-collection",
               description:
@@ -11565,6 +12945,7 @@ const completionSpec: Fig.Spec = {
                 suggestions: [
                   "EXTERNAL",
                   "EXTERNAL_MANAGED",
+                  "EXTERNAL_PASSTHROUGH",
                   "INTERNAL",
                   "INTERNAL_MANAGED",
                   "INTERNAL_SELF_MANAGED",
@@ -11572,6 +12953,16 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
+            {
+              name: "--metadata-filter",
+              description:
+                "Opaque filter criteria used by load balancer to restrict routing configuration to a limited set of xDS compliant clients",
+              isRepeatable: true,
+              args: {
+                name: "METADATA_FILTER",
+                description: "Dict",
+              },
+            },
             {
               name: "--network",
               description:
@@ -11607,13 +12998,18 @@ const completionSpec: Fig.Spec = {
                 "If specified, then a DNS zone will not be auto-generated for this Private Service Connect forwarding rule. This can only be specified if the forwarding rule's target is a service attachment (`--target-service-attachment=SERVICE_ATTACHMENT`) or Google APIs bundle (`--target-google-apis-bundle=API_BUNDLE`)",
               hidden: true,
             },
-            optNoGlobal8,
+            optNoGlobal9,
             {
               name: "--no-global-address",
               description: "If set, the address is global",
               hidden: true,
             },
             optNoGlobalBackendService,
+            {
+              name: "--no-global-ip-collection",
+              description: "If set, the public delegated prefix is global",
+              hidden: true,
+            },
             {
               name: "--no-global-target-http-proxy",
               description: "If set, the http proxy is global",
@@ -11936,7 +13332,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal8,
+            optNoGlobal9,
             optProject,
             optQuiet,
             {
@@ -11954,8 +13350,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--view",
               description:
-                "The view of the forwarding rule to return. BASIC includes the standard fields. FULL includes standard fields plus any extensions attached to the forwarding rule",
-              hidden: true,
+                "The view of the forwarding rule to return. BASIC includes the standard fields. FULL includes standard fields plus any extensions attached to the forwarding rule. _VIEW_ must be one of: *BASIC*, *FULL*",
               args: {
                 name: "VIEW",
                 description: "String",
@@ -11998,7 +13393,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal8,
+            optNoGlobal9,
             optProject,
             optQuiet,
             {
@@ -12040,7 +13435,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal8,
+            optNoGlobal9,
             optProject,
             optQuiet,
             {
@@ -12082,7 +13477,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -12090,7 +13485,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -12172,6 +13567,7 @@ const completionSpec: Fig.Spec = {
                 suggestions: [
                   "EXTERNAL",
                   "EXTERNAL_MANAGED",
+                  "EXTERNAL_PASSTHROUGH",
                   "INTERNAL",
                   "INTERNAL_MANAGED",
                   "INTERNAL_SELF_MANAGED",
@@ -12189,7 +13585,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optNoGlobal8,
+            optNoGlobal9,
             optNoGlobalBackendService,
             {
               name: "--no-global-target-http-proxy",
@@ -12439,6 +13835,16 @@ const completionSpec: Fig.Spec = {
             },
             optLogHttp,
             {
+              name: "--metadata-filter",
+              description:
+                "Opaque filter criteria used by load balancer to restrict routing configuration to a limited set of xDS compliant clients",
+              isRepeatable: true,
+              args: {
+                name: "METADATA_FILTER",
+                description: "Dict",
+              },
+            },
+            {
               name: "--no-allow-global-access",
               description:
                 "If True, then clients from all regions can access this internal forwarding rule. This can only be specified for forwarding rules with the LOAD_BALANCING_SCHEME set to INTERNAL or INTERNAL_MANAGED. For forwarding rules of type INTERNAL, the target must be either a backend service or a target instance",
@@ -12456,7 +13862,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoClearLabels,
-            optNoGlobal8,
+            optNoGlobal9,
             optProject,
             optQuiet,
             {
@@ -12650,7 +14056,16 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocalSsd2,
             optLogHttp,
-            optMachineType2,
+            {
+              name: "--machine-type",
+              description:
+                "The predefined or custom machine type that you want to reserve. To supply a custom machine type, the string must be formatted precisely with the word custom, a hyphen, the integer number of vCPUs, a hyphen, and the integer amount of memory in megabytes. For example, `custom-32-29440` configures 32 vCPUs and 29440 MB of memory. Only future reservations support custom machine types. Future reservations in calendar mode only support predefined machine types",
+              priority: 100,
+              args: {
+                name: "MACHINE_TYPE",
+                description: "String",
+              },
+            },
             optMinCpuPlatform,
             {
               name: "--name-prefix",
@@ -13054,7 +14469,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--machine-type",
               description:
-                "The type of machine (name only) that has a fixed number of vCPUs and a fixed amount of memory. You can also specify a custom machine type by using the pattern `custom-number_of_CPUs-amount_of_memory`-for example, `custom-32-29440`",
+                "The predefined or custom machine type that you want to reserve. To supply a custom machine type, the string must be formatted precisely with the word custom, a hyphen, the integer number of vCPUs, a hyphen, and the integer amount of memory in megabytes. For example, `custom-32-29440` configures 32 vCPUs and 29440 MB of memory. Only future reservations support custom machine types. Future reservations in calendar mode only support predefined machine types",
               args: {
                 name: "MACHINE_TYPE",
                 description: "String",
@@ -13514,7 +14929,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -13546,7 +14961,7 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -13576,7 +14991,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -13674,7 +15089,7 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -14361,7 +15776,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -14369,7 +15784,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -14397,6 +15812,53 @@ const completionSpec: Fig.Spec = {
               "(DEPRECATED) If provided, show details for the specified names and/or URIs of resources",
             isVariadic: true,
             isOptional: true,
+          },
+        },
+        {
+          name: "test-iam-permissions",
+          description: "Test IAM permissions for a Compute Engine health check",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--global",
+              description: "If set, the health check is global",
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--no-global",
+              description: "If set, the health check is global",
+              hidden: true,
+            },
+            optPermissions2,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the health check to test IAM permissions for. If not specified, you might be prompted to select a region (interactive mode only)",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the health check to test IAM permissions for",
           },
         },
         {
@@ -15000,7 +16462,7 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             {
               name: "--source-type",
               description:
@@ -15051,7 +16513,7 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -15081,7 +16543,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -15169,6 +16631,37 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "test-iam-permissions",
+          description: "Test IAM permissions for a health source",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions3,
+            optProject,
+            optQuiet,
+            optRegion22,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "HEALTH_SOURCE",
+            description:
+              "ID of the health source or fully qualified identifier for the health source",
+          },
+        },
+        {
           name: "update",
           description: "Update a health source",
           options: [
@@ -15206,7 +16699,7 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             {
               name: "--sources",
               description:
@@ -15225,6 +16718,222 @@ const completionSpec: Fig.Spec = {
             description:
               "ID of the health source or fully qualified identifier for the health source",
           },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "hosts",
+      description: "Read Compute Engine hosts",
+      subcommands: [
+        {
+          name: "describe",
+          description: "Describe a Google Compute Engine host",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--association",
+              description: "The association of the host",
+              args: {
+                name: "ASSOCIATION",
+                description: "String",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optReservation,
+            {
+              name: "--reservation-block",
+              description:
+                "Name of the reservation block the host is associated with. This argument requires `--reservation` to be specified",
+              args: {
+                name: "RESERVATION_BLOCK",
+                description: "String",
+              },
+            },
+            {
+              name: "--reservation-subblock",
+              description:
+                "Name of the reservation subblock the host is associated with. This argument requires `--reservation` and `--reservation-block` to be specified",
+              args: {
+                name: "RESERVATION_SUBBLOCK",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            optZone3,
+          ],
+          args: {
+            name: "HOST_NAME",
+            description:
+              "ID of the host or fully qualified identifier for the host",
+          },
+        },
+        {
+          name: "get-version",
+          description: "Get software versions for a Compute Engine host",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--current",
+              description: "Include current SBOM selection in the result",
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-current",
+              description: "Include current SBOM selection in the result",
+              hidden: true,
+            },
+            {
+              name: "--no-target",
+              description: "Include target SBOM selection in the result",
+              hidden: true,
+            },
+            optProject,
+            optQuiet,
+            optReservation,
+            {
+              name: "--reservation-block",
+              description:
+                "Name of the reservation block the host is associated with",
+              args: {
+                name: "RESERVATION_BLOCK",
+                description: "String",
+              },
+            },
+            {
+              name: "--target",
+              description: "Include target SBOM selection in the result",
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--zone",
+              description:
+                "Zone of the host to get version setting for. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+              args: {
+                name: "ZONE",
+                description: "String",
+              },
+            },
+          ],
+          args: {
+            name: "HOST_NAME",
+            description: "Name of the host to get version setting for",
+          },
+        },
+        {
+          name: "list",
+          description: "List Google Compute Engine hosts",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            {
+              name: "--reservation",
+              description:
+                "Name of the reservation the hosts are associated with",
+              args: {
+                name: "RESERVATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--reservation-block",
+              description:
+                "Name of the reservation block the hosts are associated with. This argument requires `--reservation` to be specified",
+              args: {
+                name: "RESERVATION_BLOCK",
+                description: "String",
+              },
+            },
+            {
+              name: "--reservation-subblock",
+              description:
+                "Name of the reservation subblock the hosts are associated with. This argument requires `--reservation` and `--reservation-block` to be specified",
+              args: {
+                name: "RESERVATION_SUBBLOCK",
+                description: "String",
+              },
+            },
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--zone",
+              description:
+                "ID of the zone or fully qualified identifier for the zone",
+              args: {
+                name: "ZONE",
+                description: "String",
+              },
+            },
+          ],
         },
       ],
       options: [
@@ -15414,6 +17123,37 @@ const completionSpec: Fig.Spec = {
               "(DEPRECATED) If provided, show details for the specified names and/or URIs of resources",
             isVariadic: true,
             isOptional: true,
+          },
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine HTTP health check",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions3,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "HTTP_HEALTH_CHECK",
+            description:
+              "ID of the http health check or fully qualified identifier for the http health check",
           },
         },
         {
@@ -15747,6 +17487,153 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "image-views",
+      description: "Read image-view resources with regional context",
+      subcommands: [
+        {
+          name: "describe",
+          description: "Describe a Compute Engine image-view resource",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optRegion22,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "IMAGE_NAME",
+            description:
+              "ID of the image_views or fully qualified identifier for the image_views",
+          },
+        },
+        {
+          name: "list",
+          description: "List Compute Engine image-view resources",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            {
+              name: "--no-preview-images",
+              description:
+                "Show image views that are in limited preview. The preview image projects are: (none)",
+              hidden: true,
+            },
+            {
+              name: "--no-show-deprecated",
+              description: "If provided, deprecated images are shown",
+              hidden: true,
+            },
+            {
+              name: "--no-show-preview-images",
+              description:
+                "When this flag is enabled, gcloud expands the scope of projects it queries. In addition to standard and user project images, it will also include images hosted in Google Cloud's limited-preview image projects",
+              hidden: true,
+            },
+            {
+              name: "--no-standard-images",
+              description:
+                "List image views from public image projects. The public image projects that are available include the following: cos-cloud, debian-cloud, rocky-linux-cloud, ubuntu-os-cloud, almalinux-cloud, centos-cloud, fedora-coreos-cloud, opensuse-cloud, oracle-linux-cloud, rhel-cloud, rhel-sap-cloud, rocky-linux-accelerator-cloud, suse-cloud, suse-sap-cloud, ubuntu-os-accelerator-images, ubuntu-os-pro-cloud, windows-cloud, windows-sql-cloud",
+              hidden: true,
+            },
+            optNoUri,
+            optPageSize,
+            {
+              name: "--preview-images",
+              description:
+                "Show image views that are in limited preview. The preview image projects are: (none)",
+            },
+            optProject,
+            optQuiet,
+            optRegexp2,
+            {
+              name: "--region",
+              description:
+                "The region of the image-view resources to list. Overrides the default *compute/region* property value for this command invocation",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            {
+              name: "--show-deprecated",
+              description: "If provided, deprecated images are shown",
+            },
+            {
+              name: "--show-preview-images",
+              description:
+                "When this flag is enabled, gcloud expands the scope of projects it queries. In addition to standard and user project images, it will also include images hosted in Google Cloud's limited-preview image projects",
+              hidden: true,
+            },
+            optSortBy,
+            {
+              name: "--standard-images",
+              description:
+                "List image views from public image projects. The public image projects that are available include the following: cos-cloud, debian-cloud, rocky-linux-cloud, ubuntu-os-cloud, almalinux-cloud, centos-cloud, fedora-coreos-cloud, opensuse-cloud, oracle-linux-cloud, rhel-cloud, rhel-sap-cloud, rocky-linux-accelerator-cloud, suse-cloud, suse-sap-cloud, ubuntu-os-accelerator-images, ubuntu-os-pro-cloud, windows-cloud, windows-sql-cloud. Enabled by default, use *--no-standard-images* to disable",
+            },
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description:
+              "(DEPRECATED) If provided, show details for the specified names and/or URIs of resources",
+            isVariadic: true,
+            isOptional: true,
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
       name: "images",
       description: "List, create, and delete Compute Engine images",
       subcommands: [
@@ -15833,7 +17720,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--csek-key-file",
               description:
-                "Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine images to user managed keys to be used when creating, mounting, or taking snapshots of disks",
+                "(DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine images to user managed keys to be used when creating, mounting, or taking snapshots of disks",
+              deprecated: true,
               args: {
                 name: "FILE",
                 description: "String",
@@ -15878,7 +17766,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--guest-os-features",
               description:
-                "Enables one or more features for VM instances that use the image for their boot disks. See the descriptions of supported features at: https://cloud.google.com/compute/docs/images/create-delete-deprecate-private-images#guest-os-features. _GUEST_OS_FEATURE_ must be one of: *BARE_METAL_LINUX_COMPATIBLE*, *CCA_CAPABLE*, *GVNIC*, *IDPF*, *MULTI_IP_SUBNET*, *SEV_CAPABLE*, *SEV_LIVE_MIGRATABLE*, *SEV_LIVE_MIGRATABLE_V2*, *SEV_SNP_CAPABLE*, *SNP_SVSM_CAPABLE*, *TDX_CAPABLE*, *UEFI_COMPATIBLE*, *VIRTIO_SCSI_MULTIQUEUE*, *WINDOWS*",
+                "Enables one or more features for VM instances that use the image for their boot disks. See the descriptions of supported features at: https://cloud.google.com/compute/docs/images/create-delete-deprecate-private-images#guest-os-features. _GUEST_OS_FEATURE_ must be one of: *BARE_METAL_LINUX_COMPATIBLE*, *BMSAI_CAPABLE*, *CCA_CAPABLE*, *GVNIC*, *IDPF*, *MULTI_IP_SUBNET*, *SEV_CAPABLE*, *SEV_LIVE_MIGRATABLE*, *SEV_LIVE_MIGRATABLE_V2*, *SEV_SNP_CAPABLE*, *SNP_SVSM_CAPABLE*, *SUSPEND_SAFE_FPR*, *TDX_CAPABLE*, *UEFI_COMPATIBLE*, *VIRTIO_SCSI_MULTIQUEUE*, *WINDOWS*",
               args: {
                 name: "GUEST_OS_FEATURE",
                 description: "List",
@@ -15933,8 +17821,9 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-require-csek-key-create",
               description:
-                "Refuse to create images not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating images with no user managed key. Disabling the check allows creation of some images without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+                "(DEPRECATED) Refuse to create images not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating images with no user managed key. Disabling the check allows creation of some images without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
               hidden: true,
+              deprecated: true,
             },
             {
               name: "--platform-key-file",
@@ -15951,7 +17840,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--require-csek-key-create",
               description:
-                "Refuse to create images not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating images with no user managed key. Disabling the check allows creation of some images without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details. Enabled by default, use *--no-require-csek-key-create* to disable",
+                "(DEPRECATED) Refuse to create images not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating images with no user managed key. Disabling the check allows creation of some images without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+              deprecated: true,
             },
             {
               name: "--resource-manager-tags",
@@ -16736,6 +18626,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--no-show-preview-images",
+              description:
+                "When this flag is enabled, gcloud expands the scope of projects it queries. In addition to standard and user project images, it will also include images hosted in Google Cloud's limited-preview image projects",
               hidden: true,
             },
             {
@@ -16760,6 +18652,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--show-preview-images",
+              description:
+                "When this flag is enabled, gcloud expands the scope of projects it queries. In addition to standard and user project images, it will also include images hosted in Google Cloud's limited-preview image projects",
               hidden: true,
             },
             optSortBy,
@@ -16886,6 +18780,36 @@ const completionSpec: Fig.Spec = {
               template: "filepaths",
             },
           ],
+        },
+        {
+          name: "test-iam-permissions",
+          description: "Test IAM permissions for a Compute Engine image",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions4,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "IMAGE",
+            description:
+              "ID of the image or fully qualified identifier for the image",
+          },
         },
         {
           name: "update",
@@ -17041,7 +18965,7 @@ const completionSpec: Fig.Spec = {
             optPageSize,
             optProject,
             optQuiet,
-            optRegion8,
+            optRegion9,
             optSortBy,
             optTraceToken,
             optUri,
@@ -17148,7 +19072,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optRegion8,
+            optRegion9,
             optSortBy,
             optTraceToken,
             optUri,
@@ -17195,11 +19119,11 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -17372,6 +19296,15 @@ const completionSpec: Fig.Spec = {
                 optAccessTokenFile,
                 optAccount,
                 {
+                  name: "--action-on-vm-failed-health-check",
+                  description:
+                    "Specifies the action that a MIG performs on an unhealthy VM. A VM is marked as unhealthy when the application running on that VM fails a health check. By default, the value of the flag is set to ``default-action''. _ACTION_ON_FAILED_HEALTH_CHECK_ must be one of:",
+                  args: {
+                    name: "ACTION_ON_FAILED_HEALTH_CHECK",
+                    suggestions: ["default-action", "do-nothing", "repair"],
+                  },
+                },
+                {
                   name: "--base-instance-name",
                   description:
                     "Base name to use for the Compute Engine instances that will be created with the managed instance group. If not provided base instance name will be the prefix of instance group name",
@@ -17385,7 +19318,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--default-action-on-vm-failure",
                   description:
-                    "Specifies the action that a MIG performs on a failed or an unhealthy VM. A VM is marked as unhealthy when the application running on that VM fails a health check. By default, the value of the flag is set to ``repair''. _ACTION_ON_VM_FAILURE_ must be one of:",
+                    "Specifies the action that a MIG performs on a failed VM. If the value of the onFailedHealthCheck field is `DEFAULT_ACTION`, then the same action also applies to the VMs on which your application fails a health check. By default, the value of the flag is set to ``repair''. _ACTION_ON_VM_FAILURE_ must be one of:",
                   args: {
                     name: "ACTION_ON_VM_FAILURE",
                     suggestions: ["do-nothing", "repair"],
@@ -17448,6 +19381,7 @@ const completionSpec: Fig.Spec = {
                     name: "INITIAL_DELAY",
                   },
                 },
+                optInstanceFlexibilityPolicy,
                 {
                   name: "--instance-redistribution-type",
                   description:
@@ -17473,6 +19407,15 @@ const completionSpec: Fig.Spec = {
                   name: "--no-force-update-on-repair",
                   description:
                     "Specifies whether to apply the group's latest configuration when repairing a VM. If you updated the group's instance template or per-instance configurations after the VM was created, then these changes are applied when VM is repaired. If this flag is disabled with ``-no-force-update-on-repair'', then updates are applied in accordance with the group's update policy type. By default, this flag is disabled",
+                },
+                {
+                  name: "--on-repair-allow-changing-zone",
+                  description:
+                    "Specifies whether the MIG can change a VM's zone during a repair. _ON_REPAIR_ALLOW_CHANGING_ZONE_ must be one of:",
+                  args: {
+                    name: "ON_REPAIR_ALLOW_CHANGING_ZONE",
+                    suggestions: ["no", "yes"],
+                  },
                 },
                 optProject,
                 optQuiet,
@@ -17720,15 +19663,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                {
-                  name: "--stateful-disk",
-                  description:
-                    "Disks considered stateful by the instance group. Managed instance groups preserve and reattach stateful disks on VM autohealing, update, and recreate events",
-                  args: {
-                    name: "STATEFUL_DISK",
-                    description: "Dict",
-                  },
-                },
+                optStatefulDisk,
                 optStatefulExternalIp,
                 optStatefulInternalIp,
                 optStatefulMetadata,
@@ -17738,7 +19673,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--zone",
                   description:
-                    "Zone of the managed instance group to create instance in. If not specified, you might be prompted to select a zone (interactive mode only)",
+                    "Zone of the managed instance group. This flag is only applicable for zonal managed instance groups. If not specified, you might be prompted to select a zone (interactive mode only)",
                   args: {
                     name: "ZONE",
                     description: "String",
@@ -17757,6 +19692,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optAccessTokenFile,
                 optAccount,
+                optAsync,
                 optBillingProject,
                 optConfiguration,
                 optFlagsFile,
@@ -17768,6 +19704,12 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-graceful-shutdown",
+                  description:
+                    "Delete the managed instance group without graceful shutdown",
+                },
                 optProject,
                 optQuiet,
                 {
@@ -17826,6 +19768,11 @@ const completionSpec: Fig.Spec = {
                 },
                 optLogHttp,
                 {
+                  name: "--no-graceful-shutdown",
+                  description:
+                    "End an ongoing graceful shutdown, or delete the specified instances without graceful shutdown",
+                },
+                {
                   name: "--no-skip-instances-on-validation-error",
                   description:
                     "Specifies whether the request should proceed even if the request includes instances that are not members of the group or that are already being deleted or abandoned. By default, if you omit this flag and such an instance is specified in the request, the operation fails. The operation always fails if the request contains a badly formatted instance name or a reference to an instance that exists in a zone or region other than the group's zone or region",
@@ -17833,7 +19780,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 {
                   name: "--skip-instances-on-validation-error",
                   description:
@@ -17842,7 +19789,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -17976,7 +19923,7 @@ const completionSpec: Fig.Spec = {
                 optPageSize,
                 optProject,
                 optQuiet,
-                optRegion8,
+                optRegion9,
                 optSortBy,
                 optTraceToken,
                 optUri,
@@ -18376,13 +20323,13 @@ const completionSpec: Fig.Spec = {
                 optPageSize,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optSortBy,
                 optTraceToken,
                 optUri,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -18409,17 +20356,22 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLimit,
                 optLogHttp,
+                {
+                  name: "--no-color",
+                  description:
+                    "Disable colorization of the table output. Overrides the default *core/disable_color* property value for this command invocation",
+                },
                 optNoUri,
                 optPageSize,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optSortBy,
                 optTraceToken,
                 optUri,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -18453,13 +20405,18 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optLogHttp,
+                {
+                  name: "--no-graceful-shutdown",
+                  description:
+                    "End an ongoing graceful shutdown, or recreate the specified instances without graceful shutdown",
+                },
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -18485,7 +20442,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 {
                   name: "--size",
                   description:
@@ -18498,7 +20455,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -18530,6 +20487,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optProject,
                     optQuiet,
+                    optRegion13,
                     {
                       name: "--resize-requests",
                       description:
@@ -18546,7 +20504,7 @@ const completionSpec: Fig.Spec = {
                     optZone11,
                   ],
                   args: {
-                    name: "INSTANCE_GROUP_MANAGER",
+                    name: "NAME",
                     description:
                       "Name of the managed instance group to operate on",
                   },
@@ -18568,9 +20526,19 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
+                    {
+                      name: "--instances",
+                      description:
+                        "A comma-separated list of instance names. The number of names you provide determines the number of instances to create with this resize request. The group's target size increases by this count",
+                      args: {
+                        name: "INSTANCE",
+                        description: "List",
+                      },
+                    },
                     optLogHttp,
                     optProject,
                     optQuiet,
+                    optRegion13,
                     {
                       name: "--requested-run-duration",
                       description:
@@ -18582,8 +20550,7 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--resize-by",
                       description:
-                        "The number of VMs to resize managed instance group by",
-                      priority: 100,
+                        "The number of instances to create with this resize request. Instances have automatically-generated names. The group's target size increases by this number",
                       args: {
                         name: "RESIZE_BY",
                         description: "Int",
@@ -18604,7 +20571,7 @@ const completionSpec: Fig.Spec = {
                     optZone11,
                   ],
                   args: {
-                    name: "INSTANCE_GROUP_MANAGER",
+                    name: "NAME",
                     description:
                       "Name of the managed instance group to operate on",
                   },
@@ -18629,6 +20596,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optProject,
                     optQuiet,
+                    optRegion13,
                     {
                       name: "--resize-requests",
                       description:
@@ -18645,7 +20613,7 @@ const completionSpec: Fig.Spec = {
                     optZone11,
                   ],
                   args: {
-                    name: "INSTANCE_GROUP_MANAGER",
+                    name: "NAME",
                     description:
                       "Name of the managed instance group to operate on",
                   },
@@ -18670,6 +20638,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optProject,
                     optQuiet,
+                    optRegion13,
                     {
                       name: "--resize-request",
                       description: "The name of the resize request to describe",
@@ -18685,7 +20654,7 @@ const completionSpec: Fig.Spec = {
                     optZone11,
                   ],
                   args: {
-                    name: "INSTANCE_GROUP_MANAGER",
+                    name: "NAME",
                     description:
                       "Name of the managed instance group to operate on",
                   },
@@ -18714,6 +20683,7 @@ const completionSpec: Fig.Spec = {
                     optPageSize,
                     optProject,
                     optQuiet,
+                    optRegion13,
                     optSortBy,
                     optTraceToken,
                     optUri,
@@ -18722,7 +20692,7 @@ const completionSpec: Fig.Spec = {
                     optZone11,
                   ],
                   args: {
-                    name: "INSTANCE_GROUP_MANAGER",
+                    name: "NAME",
                     description:
                       "Name of the managed instance group to operate on",
                   },
@@ -18778,11 +20748,11 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -18823,7 +20793,7 @@ const completionSpec: Fig.Spec = {
                     optMaxUnavailable,
                     optProject,
                     optQuiet,
-                    optRegion12,
+                    optRegion13,
                     {
                       name: "--replacement-method",
                       description:
@@ -18837,7 +20807,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optZone12,
+                    optZone11,
                   ],
                   args: {
                     name: "NAME",
@@ -18865,11 +20835,11 @@ const completionSpec: Fig.Spec = {
                     optMaxUnavailable,
                     optProject,
                     optQuiet,
-                    optRegion12,
+                    optRegion13,
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optZone12,
+                    optZone11,
                   ],
                   args: {
                     name: "NAME",
@@ -18946,7 +20916,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optProject,
                     optQuiet,
-                    optRegion12,
+                    optRegion13,
                     {
                       name: "--replacement-method",
                       description:
@@ -18970,7 +20940,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optUserOutputEnabled,
                     optVerbosity,
-                    optZone12,
+                    optZone11,
                   ],
                   args: {
                     name: "NAME",
@@ -18998,11 +20968,11 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optProject,
                     optQuiet,
-                    optRegion12,
+                    optRegion13,
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optZone12,
+                    optZone11,
                   ],
                   args: {
                     name: "NAME",
@@ -19063,6 +21033,7 @@ const completionSpec: Fig.Spec = {
                   name: "--custom-metric-utilization",
                   description:
                     "Adds a target metric value for the Autoscaler to use",
+                  isRepeatable: true,
                   args: {
                     name: "CUSTOM_METRIC_UTILIZATION",
                     description: "Dict",
@@ -19122,7 +21093,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 {
                   name: "--remove-stackdriver-metric",
                   description:
@@ -19277,7 +21248,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -19304,7 +21275,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 {
                   name: "--template",
                   description:
@@ -19318,7 +21289,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -19345,7 +21316,7 @@ const completionSpec: Fig.Spec = {
                 optNamedPorts,
                 optProject,
                 optQuiet,
-                optRegion8,
+                optRegion9,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -19375,7 +21346,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 {
                   name: "--target-pools",
                   description:
@@ -19389,7 +21360,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -19425,11 +21396,11 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -19455,11 +21426,11 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -19503,13 +21474,18 @@ const completionSpec: Fig.Spec = {
                     "Immediately stop the specified instances, skipping the initial delay, if one is specified in the standby policy",
                   hidden: true,
                 },
+                {
+                  name: "--no-graceful-shutdown",
+                  description:
+                    "End an ongoing graceful shutdown, or stop the specified instances without graceful shutdown",
+                },
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -19556,11 +21532,11 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -19573,6 +21549,15 @@ const completionSpec: Fig.Spec = {
               options: [
                 optAccessTokenFile,
                 optAccount,
+                {
+                  name: "--action-on-vm-failed-health-check",
+                  description:
+                    "Specifies the action that a MIG performs on an unhealthy VM. A VM is marked as unhealthy when the application running on that VM fails a health check. By default, the value of the flag is set to ``default-action''. _ACTION_ON_FAILED_HEALTH_CHECK_ must be one of:",
+                  args: {
+                    name: "ACTION_ON_FAILED_HEALTH_CHECK",
+                    suggestions: ["default-action", "do-nothing", "repair"],
+                  },
+                },
                 optBillingProject,
                 {
                   name: "--clear-autohealing",
@@ -19583,7 +21568,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--default-action-on-vm-failure",
                   description:
-                    "Specifies the action that a MIG performs on a failed or an unhealthy VM. A VM is marked as unhealthy when the application running on that VM fails a health check. By default, the value of the flag is set to ``repair''. _ACTION_ON_VM_FAILURE_ must be one of:",
+                    "Specifies the action that a MIG performs on a failed VM. If the value of the onFailedHealthCheck field is `DEFAULT_ACTION`, then the same action also applies to the VMs on which your application fails a health check. By default, the value of the flag is set to ``repair''. _ACTION_ON_VM_FAILURE_ must be one of:",
                   args: {
                     name: "ACTION_ON_VM_FAILURE",
                     suggestions: ["do-nothing", "repair"],
@@ -19647,6 +21632,7 @@ const completionSpec: Fig.Spec = {
                     name: "INITIAL_DELAY",
                   },
                 },
+                optInstanceFlexibilityPolicy,
                 {
                   name: "--instance-redistribution-type",
                   description:
@@ -19690,6 +21676,15 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Detaches the workload policy from the managed instance group",
                   hidden: true,
+                },
+                {
+                  name: "--on-repair-allow-changing-zone",
+                  description:
+                    "Specifies whether the MIG can change a VM's zone during a repair. _ON_REPAIR_ALLOW_CHANGING_ZONE_ must be one of:",
+                  args: {
+                    name: "ON_REPAIR_ALLOW_CHANGING_ZONE",
+                    suggestions: ["no", "yes"],
+                  },
                 },
                 optProject,
                 optQuiet,
@@ -19978,7 +21973,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 {
                   name: "--remove-schedule",
                   description: "Name of the scaling schedule to be removed",
@@ -20066,7 +22061,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -20130,11 +22125,11 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -20171,7 +22166,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 {
                   name: "--stable",
                   description: "Wait until the group is stable",
@@ -20192,7 +22187,7 @@ const completionSpec: Fig.Spec = {
                   name: "--version-target-reached",
                   description: "Wait until version target is reached",
                 },
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -20220,7 +22215,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion12,
+                optRegion13,
                 {
                   name: "--timeout",
                   description:
@@ -20233,7 +22228,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone12,
+                optZone11,
               ],
               args: {
                 name: "NAME",
@@ -20282,7 +22277,7 @@ const completionSpec: Fig.Spec = {
             optNamedPorts,
             optProject,
             optQuiet,
-            optRegion8,
+            optRegion9,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -20768,6 +22763,7 @@ const completionSpec: Fig.Spec = {
               name: "--configure-disk",
               description:
                 "This option has effect only when used with `--source-instance`. It allows you to override how the source-instance's disks are defined in the template",
+              isRepeatable: true,
               args: {
                 name: "PROPERTY=VALUE",
                 description: "Dict",
@@ -20791,16 +22787,22 @@ const completionSpec: Fig.Spec = {
             optDisk,
             optEnableNestedVirtualization,
             optEnableUefiNetworking,
+            optExposeHostTopology,
             optExternalIpv6Address,
             optExternalIpv6PrefixLength,
             optFlagsFile,
             optFlatten,
             optFormat,
+            optGracefulShutdown,
+            optGracefulShutdownMaxDuration,
             {
               name: "--help",
               description: "Display detailed help",
             },
             optHostErrorTimeoutSeconds,
+            optIdentity,
+            optIdentityCertificate,
+            optIdentityType,
             optImage,
             optImageFamily,
             optImageProject,
@@ -20860,6 +22862,8 @@ const completionSpec: Fig.Spec = {
             optNoCustomExtensions,
             optNoEnableNestedVirtualization,
             optNoEnableUefiNetworking,
+            optNoExposeHostTopology,
+            optNoIdentityCertificate,
             optNoPreemptible,
             optNoRestartOnFailure,
             {
@@ -20876,6 +22880,7 @@ const completionSpec: Fig.Spec = {
             optNodeGroup,
             optPerformanceMonitoringUnit,
             optPreemptible,
+            optPreemptionNoticeDuration,
             optPrivateIpv6GoogleAccessType,
             optPrivateNetworkIp,
             optProject,
@@ -20890,7 +22895,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optReservation,
+            optReservation2,
             {
               name: "--reservation-affinity",
               description:
@@ -20975,6 +22980,7 @@ const completionSpec: Fig.Spec = {
             },
             optStackType,
             optSubnet,
+            optSvsmConfig,
             optTags,
             optTerminationTime,
             optThreadsPerCore,
@@ -21015,16 +23021,14 @@ const completionSpec: Fig.Spec = {
             optBootDiskSize,
             optBootDiskType,
             optCanIpForward,
-            {
-              name: "--confidential-compute",
-              description:
-                "The instance boots with Confidential Computing enabled. Confidential Computing is based on Secure Encrypted Virtualization (SEV), an AMD virtualization feature for running confidential instances",
-            },
+            optConfidentialCompute,
+            optConfidentialComputeType,
             optConfiguration,
             {
               name: "--container-arg",
               description:
                 "Argument to append to container entrypoint or to override container CMD. Each argument must have a separate flag. Arguments are appended in the order of flags. Example:",
+              isRepeatable: true,
               args: {
                 name: "CONTAINER_ARG",
                 description: "String",
@@ -21043,6 +23047,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-env",
               description:
                 "Declare environment variables KEY with value VALUE passed to container. Only the last value of KEY is taken when KEY is repeated more than once",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE, ...",
                 description: "Dict",
@@ -21071,6 +23076,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-mount-disk",
               description:
                 "Mounts a disk to the specified mount path in the container. Multiple ' flags are allowed. Must be used with `--disk` or `--create-disk`",
+              isRepeatable: true,
               args: {
                 name: "CONTAINER_MOUNT_DISK",
                 description: "Dict",
@@ -21079,6 +23085,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--container-mount-host-path",
               description: "Mounts a volume by using host-path",
+              isRepeatable: true,
               args: {
                 name: "host-path=HOSTPATH,mount-path=MOUNTPATH,mode=MODE",
                 description: "Dict",
@@ -21131,6 +23138,9 @@ const completionSpec: Fig.Spec = {
               name: "--help",
               description: "Display detailed help",
             },
+            optIdentity,
+            optIdentityCertificate,
+            optIdentityType,
             optImage,
             optImageFamily,
             optImageProject,
@@ -21160,12 +23170,7 @@ const completionSpec: Fig.Spec = {
             optNoAddress,
             optNoBootDiskAutoDelete,
             optNoCanIpForward,
-            {
-              name: "--no-confidential-compute",
-              description:
-                "The instance boots with Confidential Computing enabled. Confidential Computing is based on Secure Encrypted Virtualization (SEV), an AMD virtualization feature for running confidential instances",
-              hidden: true,
-            },
+            optNoConfidentialCompute,
             {
               name: "--no-container-privileged",
               description:
@@ -21183,6 +23188,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoCustomExtensions,
+            optNoIdentityCertificate,
             optNoPreemptible,
             optNoRestartOnFailure,
             {
@@ -21209,7 +23215,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optReservation,
+            optReservation2,
             {
               name: "--reservation-affinity",
               description:
@@ -21317,11 +23323,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            {
-              name: "--no-global",
-              description: "If set, the instance template is global",
-              hidden: true,
-            },
+            optNoGlobal10,
             optProject,
             optQuiet,
             {
@@ -21340,6 +23342,58 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "NAME",
             description: "Name of the instance template to describe",
+          },
+        },
+        {
+          name: "export",
+          description: "Export an instance template",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--destination",
+              description:
+                "Path to a YAML file where the configuration will be exported. Alternatively, you may omit this flag to write to standard output. For a schema describing the export/import format, see: $CLOUDSDKROOT/lib/googlecloudsdk/schemas/compute/v1/InstanceTemplate.yaml",
+              args: {
+                name: "DESTINATION",
+                description: "String",
+              },
+            },
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--global",
+              description: "If set, the instance template is global",
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoGlobal10,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the instance template to export. Overrides the default *compute/region* property value for this command invocation",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the instance template to export",
           },
         },
         {
@@ -21377,6 +23431,58 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "import",
+          description: "Import an instance template",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--global",
+              description: "If set, the instance template is global",
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoGlobal10,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the instance template to import. Overrides the default *compute/region* property value for this command invocation",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            {
+              name: "--source",
+              description:
+                "Path to a YAML file containing configuration export data. Alternatively, you may omit this flag to read from standard input. For a schema describing the export/import format, see: $CLOUDSDKROOT/lib/googlecloudsdk/schemas/compute/v1/InstanceTemplate.yaml",
+              args: {
+                name: "SOURCE",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the instance template to import",
+          },
+        },
+        {
           name: "list",
           description: "List Google Compute Engine instance templates",
           options: [
@@ -21388,7 +23494,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -21396,7 +23502,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -21490,6 +23596,37 @@ const completionSpec: Fig.Spec = {
               template: "filepaths",
             },
           ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine instance template",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions3,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "INSTANCE_TEMPLATE",
+            description:
+              "ID of the instance_template or fully qualified identifier for the instance_template",
+          },
         },
       ],
       options: [
@@ -21958,6 +24095,7 @@ const completionSpec: Fig.Spec = {
                   name: "--disk",
                   description:
                     "Attaches persistent disks to the instances. The disks specified must already exist",
+                  isRepeatable: true,
                   args: {
                     name: "DISK",
                     description: "Dict",
@@ -21970,18 +24108,25 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Specifies whether the disk restored from source snapshots or source machine image should erase Windows specific VSS signature. See https://cloud.google.com/sdk/gcloud/reference/compute/disks/snapshot#--guest-flush",
                 },
+                optExposeHostTopology,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
+                optGracefulShutdown,
+                optGracefulShutdownMaxDuration,
                 {
                   name: "--help",
                   description: "Display detailed help",
                 },
                 optHostErrorTimeoutSeconds,
+                optIdentity,
+                optIdentityCertificate,
+                optIdentityType,
                 optImage,
                 optImageFamily,
                 optImageProject,
                 optImpersonateServiceAccount,
+                optInstanceFlexibilityPolicy,
                 optInstanceSelection,
                 optInstanceSelectionMachineTypes,
                 optInstanceTerminationAction,
@@ -22069,6 +24214,8 @@ const completionSpec: Fig.Spec = {
                     "Specifies whether the disk restored from source snapshots or source machine image should erase Windows specific VSS signature. See https://cloud.google.com/sdk/gcloud/reference/compute/disks/snapshot#--guest-flush",
                   hidden: true,
                 },
+                optNoExposeHostTopology,
+                optNoIdentityCertificate,
                 optNoPreemptible,
                 {
                   name: "--no-public-dns",
@@ -22115,6 +24262,7 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optPreemptible,
+                optPreemptionNoticeDuration,
                 optProject,
                 optProvisioningModel2,
                 {
@@ -22131,7 +24279,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optReservation,
+                optReservation2,
                 optReservationAffinity,
                 optResourceManagerTags2,
                 optResourcePolicies,
@@ -22170,6 +24318,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optStackType,
                 optSubnet,
+                optSvsmConfig,
                 optTags,
                 {
                   name: "--target-distribution-shape",
@@ -22286,11 +24435,14 @@ const completionSpec: Fig.Spec = {
               description:
                 "Specifies whether the disk restored from source snapshots or source machine image should erase Windows specific VSS signature. See https://cloud.google.com/sdk/gcloud/reference/compute/disks/snapshot#--guest-flush",
             },
+            optExposeHostTopology,
             optExternalIpv6Address,
             optExternalIpv6PrefixLength,
             optFlagsFile,
             optFlatten,
             optFormat,
+            optGracefulShutdown,
+            optGracefulShutdownMaxDuration,
             {
               name: "--help",
               description: "Display detailed help",
@@ -22305,6 +24457,9 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optIdentity,
+            optIdentityCertificate,
+            optIdentityType,
             optImage,
             optImageFamily,
             {
@@ -22378,6 +24533,19 @@ const completionSpec: Fig.Spec = {
             },
             optLabels2,
             optLocalSsd,
+            {
+              name: "--local-ssd-encryption-mode",
+              description:
+                "Specifies which method should be used for encrypting the Local SSDs attached to the VM. STANDARD_ENCRYPTION will use Google managed keys. _LOCAL_SSD_ENCRYPTION_MODE_ must be (only one value is supported): *STANDARD_ENCRYPTION*",
+              args: {
+                name: "LOCAL_SSD_ENCRYPTION_MODE",
+                description: "String",
+                suggestions: [
+                  "STANDARD_ENCRYPTION",
+                  "EPHEMERAL_KEY_ENCRYPTION",
+                ],
+              },
+            },
             optLocalSsdRecoveryTimeout,
             optLocationHint,
             optLogHttp,
@@ -22426,6 +24594,8 @@ const completionSpec: Fig.Spec = {
                 "Specifies whether the disk restored from source snapshots or source machine image should erase Windows specific VSS signature. See https://cloud.google.com/sdk/gcloud/reference/compute/disks/snapshot#--guest-flush",
               hidden: true,
             },
+            optNoExposeHostTopology,
+            optNoIdentityCertificate,
             optNoPreemptible,
             {
               name: "--no-public-ptr",
@@ -22440,8 +24610,9 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-require-csek-key-create",
               description:
-                "Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating resources with no user managed key. Disabling the check allows creation of some resources without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+                "(DEPRECATED) Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating resources with no user managed key. Disabling the check allows creation of some resources without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
               hidden: true,
+              deprecated: true,
             },
             optNoRestartOnFailure,
             {
@@ -22467,6 +24638,7 @@ const completionSpec: Fig.Spec = {
             },
             optPerformanceMonitoringUnit,
             optPreemptible,
+            optPreemptionNoticeDuration,
             optPrivateIpv6GoogleAccessType,
             optPrivateNetworkIp,
             optProject,
@@ -22497,9 +24669,10 @@ const completionSpec: Fig.Spec = {
             {
               name: "--require-csek-key-create",
               description:
-                "Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating resources with no user managed key. Disabling the check allows creation of some resources without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details. Enabled by default, use *--no-require-csek-key-create* to disable",
+                "(DEPRECATED) Refuse to create resources not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating resources with no user managed key. Disabling the check allows creation of some resources without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+              deprecated: true,
             },
-            optReservation,
+            optReservation2,
             optReservationAffinity,
             optResourceManagerTags2,
             optResourcePolicies,
@@ -22539,7 +24712,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--source-machine-image-csek-key-file",
               description:
-                "Path to a Customer-Supplied Encryption Key (CSEK) key file, mapping resources to user managed keys which were used to encrypt the source machine-image. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+                "(DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file, mapping resources to user managed keys which were used to encrypt the source machine-image. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+              deprecated: true,
               args: {
                 name: "FILE",
                 description: "String",
@@ -22557,6 +24731,7 @@ const completionSpec: Fig.Spec = {
             },
             optStackType,
             optSubnet,
+            optSvsmConfig,
             optTags,
             optTerminationTime,
             optThreadsPerCore,
@@ -22616,6 +24791,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-arg",
               description:
                 "Argument to append to container entrypoint or to override container CMD. Each argument must have a separate flag. Arguments are appended in the order of flags. Example:",
+              isRepeatable: true,
               args: {
                 name: "CONTAINER_ARG",
                 description: "String",
@@ -22634,6 +24810,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-env",
               description:
                 "Declare environment variables KEY with value VALUE passed to container. Only the last value of KEY is taken when KEY is repeated more than once",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE, ...",
                 description: "Dict",
@@ -22662,6 +24839,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-mount-disk",
               description:
                 "Mounts a disk to the specified mount path in the container. Multiple ' flags are allowed. Must be used with `--disk` or `--create-disk`",
+              isRepeatable: true,
               args: {
                 name: "CONTAINER_MOUNT_DISK",
                 description: "Dict",
@@ -22670,6 +24848,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--container-mount-host-path",
               description: "Mounts a volume by using host-path",
+              isRepeatable: true,
               args: {
                 name: "host-path=HOSTPATH,mount-path=MOUNTPATH,mode=MODE",
                 description: "Dict",
@@ -22707,16 +24886,22 @@ const completionSpec: Fig.Spec = {
             optDiscardLocalSsdsAtTerminationTimestamp,
             optDisk,
             optEnableNestedVirtualization,
+            optExposeHostTopology,
             optExternalIpv6Address,
             optExternalIpv6PrefixLength,
             optFlagsFile,
             optFlatten,
             optFormat,
+            optGracefulShutdown,
+            optGracefulShutdownMaxDuration,
             {
               name: "--help",
               description: "Display detailed help",
             },
             optHostErrorTimeoutSeconds,
+            optIdentity,
+            optIdentityCertificate,
+            optIdentityType,
             optImage,
             optImageFamily,
             optImageProject,
@@ -22769,6 +24954,8 @@ const completionSpec: Fig.Spec = {
             },
             optNoCustomExtensions,
             optNoEnableNestedVirtualization,
+            optNoExposeHostTopology,
+            optNoIdentityCertificate,
             optNoPreemptible,
             {
               name: "--no-public-ptr",
@@ -22823,7 +25010,7 @@ const completionSpec: Fig.Spec = {
                 name: "REQUEST_VALID_FOR_DURATION",
               },
             },
-            optReservation,
+            optReservation2,
             optReservationAffinity,
             optResourcePolicies,
             optRestartOnFailure,
@@ -22848,6 +25035,7 @@ const completionSpec: Fig.Spec = {
             },
             optStackType,
             optSubnet,
+            optSvsmConfig,
             optTags,
             optTerminationTime,
             optThreadsPerCore,
@@ -22909,6 +25097,11 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
+            {
+              name: "--no-graceful-shutdown",
+              description:
+                "Deletes the instance immediately without gracefully shutting it down. If a graceful shutdown is in progress, then the instance is forcefully stopped and deleted",
+            },
             optProject,
             optQuiet,
             optTraceToken,
@@ -23577,6 +25770,49 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "list-referrers",
+          description:
+            "List referrers to a Compute Engine virtual machine instance",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--zone",
+              description:
+                "Zone of the instance to list referrers for. If not specified, you might be prompted to select a zone (interactive mode only). `gcloud` attempts to identify the appropriate zone by searching for resources in your currently active project. If the zone cannot be determined, `gcloud` prompts you for a selection with all available Google Cloud Platform zones",
+              args: {
+                name: "ZONE",
+                description: "String",
+              },
+            },
+          ],
+          args: {
+            name: "INSTANCE_NAME",
+            description:
+              "Name of the instance to list referrers for. For details on valid instance names, refer to the criteria documented under the field 'name' at: https://cloud.google.com/compute/docs/reference/rest/v1/instances",
+          },
+        },
+        {
           name: "move",
           description:
             "*(REMOVED)* Move an instance and its attached persistent disks between zones",
@@ -23675,6 +25911,15 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--help",
                   description: "Display detailed help",
+                },
+                {
+                  name: "--igmp-query",
+                  description:
+                    "Determines if the Compute Engine instance can receive and respond to IGMP query packets on the specified network interface. _IGMP_QUERY_ must be one of:",
+                  args: {
+                    name: "IGMP_QUERY",
+                    suggestions: ["IGMP_QUERY_DISABLED", "IGMP_QUERY_V2"],
+                  },
                 },
                 optImpersonateServiceAccount,
                 {
@@ -24790,6 +27035,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "Specified and can include one or more of the following types: ['BEHAVIOR_UNSPECIFIED', 'PERFORMANCE', 'SILENT_DATA_CORRUPTION', 'UNRECOVERABLE_GPU_ERROR', 'CHIP_ERROR']. This helps categorize the nature of the fault being reported",
               priority: 100,
+              isRepeatable: true,
               args: {
                 name: "FAULT_REASONS",
                 description: "Dict",
@@ -25010,6 +27256,56 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "set-machine-resources",
+          description:
+            "Set machine resources for a Compute Engine virtual machine instance",
+          options: [
+            {
+              name: "--accelerator-count",
+              description:
+                "The number of accelerators to attach to the instance",
+              priority: 100,
+              args: {
+                name: "ACCELERATOR_COUNT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--accelerator-type",
+              description: "The type of accelerator to attach to the instance",
+              priority: 100,
+              args: {
+                name: "ACCELERATOR_TYPE",
+                description: "String",
+              },
+            },
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            optZone8,
+          ],
+          args: {
+            name: "INSTANCE_NAME",
+            description:
+              "Name of the instance to operate on. For details on valid instance names, refer to the criteria documented under the field 'name' at: https://cloud.google.com/compute/docs/reference/rest/v1/instances",
+          },
+        },
+        {
           name: "set-machine-type",
           description: "Set machine type for Compute Engine virtual machines",
           options: [
@@ -25136,6 +27432,12 @@ const completionSpec: Fig.Spec = {
             optFlatten,
             optFormat,
             {
+              name: "--graceful-shutdown",
+              description:
+                "Enables or disables graceful shutdown for the instance. Use *--graceful-shutdown* to enable and *--no-graceful-shutdown* to disable",
+            },
+            optGracefulShutdownMaxDuration,
+            {
               name: "--help",
               description: "Display detailed help",
             },
@@ -25184,6 +27486,11 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-graceful-shutdown",
+              description:
+                "Enables or disables graceful shutdown for the instance",
+            },
+            {
               name: "--no-preemptible",
               description:
                 "If provided, instances will be preemptible and time-limited. Instances might be preempted to free up resources for standard VM instances, and will only be able to run for a limited amount of time. Preemptible instances can not be restarted and will not migrate",
@@ -25202,6 +27509,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "If provided, instances will be preemptible and time-limited. Instances might be preempted to free up resources for standard VM instances, and will only be able to run for a limited amount of time. Preemptible instances can not be restarted and will not migrate. Use *--preemptible* to enable and *--no-preemptible* to disable",
             },
+            optPreemptionNoticeDuration,
             optProject,
             optProvisioningModel2,
             optQuiet,
@@ -25383,6 +27691,11 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optNoAsync,
+            {
+              name: "--no-graceful-shutdown",
+              description:
+                "Stops the instance immediately without gracefully shutting it down. If a graceful shutdown is in progress, then the instance is forcefully stopped",
+            },
             optProject,
             optQuiet,
             optTraceToken,
@@ -25479,6 +27792,45 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "test-iam-permissions",
+          description: "Test IAM permissions for a Compute Engine instance",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--permissions",
+              description: "Single IAM permission to test",
+              priority: 100,
+              args: {
+                name: "PERMISSIONS",
+                description: "String",
+              },
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            optZone8,
+          ],
+          args: {
+            name: "INSTANCE_NAME",
+            description:
+              "Name of the instance to operate on. For details on valid instance names, refer to the criteria documented under the field 'name' at: https://cloud.google.com/compute/docs/reference/rest/v1/instances",
+          },
+        },
+        {
           name: "update",
           description: "Update a Compute Engine virtual machine",
           options: [
@@ -25502,16 +27854,36 @@ const completionSpec: Fig.Spec = {
               description:
                 "Enable a display device on VM instances. Use *--enable-display-device* to enable and *--no-enable-display-device* to disable",
             },
+            optExposeHostTopology,
             optFlagsFile,
             optFlatten,
             optFormat,
             {
+              name: "--graceful-shutdown",
+              description:
+                "Enables or disables graceful shutdown for the instance. Use *--graceful-shutdown* to enable and *--no-graceful-shutdown* to disable",
+            },
+            optGracefulShutdownMaxDuration,
+            {
               name: "--help",
               description: "Display detailed help",
             },
+            optIdentity,
+            optIdentityCertificate,
+            optIdentityType,
             optImpersonateServiceAccount,
             optLogHttp,
             optMinCpuPlatform2,
+            {
+              name: "--most-disruptive-allowed-action",
+              description:
+                "If specified, Compute Engine returns an error if the update requires a higher action to be applied to the instance. If not specified, the default will be REFRESH. _MOST_DISRUPTIVE_ALLOWED_ACTION_ must be one of: *NO_EFFECT*, *REFRESH*, *RESTART*",
+              args: {
+                name: "MOST_DISRUPTIVE_ALLOWED_ACTION",
+                description: "String",
+                suggestions: ["NO_EFFECT", "REFRESH", "RESTART"],
+              },
+            },
             optNoClearLabels,
             {
               name: "--no-clear-node-affinities",
@@ -25527,6 +27899,13 @@ const completionSpec: Fig.Spec = {
               name: "--no-enable-display-device",
               description: "Enable a display device on VM instances",
             },
+            optNoExposeHostTopology,
+            {
+              name: "--no-graceful-shutdown",
+              description:
+                "Enables or disables graceful shutdown for the instance",
+            },
+            optNoIdentityCertificate,
             {
               name: "--no-shielded-integrity-monitoring",
               description:
@@ -25687,6 +28066,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-arg",
               description:
                 "Completely replaces the list of arguments with the new list. Each argument must have a separate --container-arg flag. Arguments are appended the new list in the order of flags",
+              isRepeatable: true,
               args: {
                 name: "CONTAINER_ARG",
                 description: "String",
@@ -25704,6 +28084,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-env",
               description:
                 "Update environment variables `KEY` with value `VALUE` passed to container. - Sets `KEY` to the specified value. - Adds `KEY` = `VALUE`, if `KEY` is not yet declared. - Only the last value of `KEY` is taken when `KEY` is repeated more than once",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE, ...",
                 description: "Dict",
@@ -25731,6 +28112,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-mount-disk",
               description:
                 "Mounts a disk to the container by using mount-path or updates how the volume is mounted if the same mount path has already been declared. The disk must already be attached to the instance with a device-name that matches the disk name. Multiple flags are allowed",
+              isRepeatable: true,
               args: {
                 name: "CONTAINER_MOUNT_DISK",
                 description: "Dict",
@@ -25740,6 +28122,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-mount-host-path",
               description:
                 "Mounts a volume by using host-path. - Adds a volume, if `mount-path` is not yet declared. - Replaces a volume, if `mount-path` is declared. All parameters (`host-path`, `mount-path`, `mode`) are completely replaced",
+              isRepeatable: true,
               args: {
                 name: "host-path=HOSTPATH,mount-path=MOUNTPATH,mode=MODE",
                 description: "Dict",
@@ -25835,6 +28218,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-container-env",
               description:
                 "Removes environment variables `KEY` from container declaration Does nothing, if a variable is not present",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -26160,6 +28544,111 @@ const completionSpec: Fig.Spec = {
             optZones2,
           ],
         },
+        {
+          name: "set-iam-policy",
+          description:
+            "Set the IAM policy binding for a Compute Engine instant snapshot group",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the instant snapshot group to set IAM policy. If not specified, you might be prompted to select a region (interactive mode only)",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--zone",
+              description:
+                "Zone of the instant snapshot group to set IAM policy. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+              args: {
+                name: "ZONE",
+                description: "String",
+              },
+            },
+          ],
+          args: [
+            {
+              name: "INSTANT_SNAPSHOT_GROUP_NAME",
+              description:
+                "Name of the instant snapshot group to set IAM policy",
+            },
+            {
+              name: "POLICY_FILE",
+              description:
+                "Path to a local JSON or YAML formatted file containing a valid policy",
+              template: "filepaths",
+            },
+          ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine instant snapshot group",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the instant snapshot group to test IAM permissions. If not specified, you might be prompted to select a region (interactive mode only)",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--zone",
+              description:
+                "Zone of the instant snapshot group to test IAM permissions. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+              args: {
+                name: "ZONE",
+                description: "String",
+              },
+            },
+          ],
+          args: {
+            name: "INSTANT_SNAPSHOT_GROUP_NAME",
+            description:
+              "Name of the instant snapshot group to test IAM permissions",
+          },
+        },
       ],
       options: [
         optAccessTokenFile,
@@ -26430,6 +28919,62 @@ const completionSpec: Fig.Spec = {
             isVariadic: true,
             isOptional: true,
           },
+        },
+        {
+          name: "set-iam-policy",
+          description:
+            "Set the IAM policy binding for a Compute Engine instant snapshot",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the instant snapshot to set the IAM policy on. If not specified, you might be prompted to select a region (interactive mode only)",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--zone",
+              description:
+                "Zone of the instant snapshot to set the IAM policy on. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+              args: {
+                name: "ZONE",
+                description: "String",
+              },
+            },
+          ],
+          args: [
+            {
+              name: "INSTANT_SNAPSHOT_NAME",
+              description:
+                "Name of the instant snapshot to set the IAM policy on",
+            },
+            {
+              name: "POLICY_FILE",
+              description:
+                "Path to a local JSON or YAML formatted file containing a valid policy",
+              template: "filepaths",
+            },
+          ],
         },
       ],
       options: [
@@ -26810,7 +29355,7 @@ const completionSpec: Fig.Spec = {
                     optNoEnableAdmin,
                     optProject,
                     optQuiet,
-                    optRegion9,
+                    optRegion10,
                     optResourceManagerTags,
                     {
                       name: "--router",
@@ -26939,6 +29484,15 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
+                    {
+                      name: "--interconnect",
+                      description:
+                        "The interconnect for the interconnect attachment",
+                      args: {
+                        name: "INTERCONNECT",
+                        description: "String",
+                      },
+                    },
                     optLogHttp,
                     optMtu,
                     optNoAdminEnabled,
@@ -26950,7 +29504,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optProject,
                     optQuiet,
-                    optRegion11,
+                    optRegion12,
                     optStackType2,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -27040,7 +29594,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion10,
+                optRegion11,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -27315,6 +29869,75 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 {
+                  name: "set-iam-policy",
+                  description:
+                    "Set the IAM policy for a Compute Engine interconnect attachment group",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optBillingProject,
+                    optConfiguration,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    optLogHttp,
+                    optProject,
+                    optQuiet,
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: [
+                    {
+                      name: "INTERCONNECT_ATTACHMENT_GROUP",
+                      description:
+                        "ID of the interconnect_attachment_group or fully qualified identifier for the interconnect_attachment_group",
+                    },
+                    {
+                      name: "POLICY_FILE",
+                      description:
+                        "Path to a local JSON or YAML formatted file containing a valid policy",
+                      template: "filepaths",
+                    },
+                  ],
+                },
+                {
+                  name: "test-iam-permissions",
+                  description:
+                    "Test IAM permissions for a Compute Engine interconnect attachment group",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optBillingProject,
+                    optConfiguration,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    optLogHttp,
+                    optPermissions3,
+                    optProject,
+                    optQuiet,
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "INTERCONNECT_ATTACHMENT_GROUP",
+                    description:
+                      "ID of the interconnect_attachment_group or fully qualified identifier for the interconnect_attachment_group",
+                  },
+                },
+                {
                   name: "update",
                   description:
                     "Update a Compute Engine interconnect attachment group",
@@ -27445,6 +30068,7 @@ const completionSpec: Fig.Spec = {
                       name: "--inner-vlan-to-appliance-mappings",
                       description:
                         "A list of mapping rules from inner VLAN tags to IP addresses. If the inner VLAN is not explicitly mapped to an IP address range, the applianceIpAddress is used",
+                      isRepeatable: true,
                       args: {
                         name: "INNER_VLAN_TO_APPLIANCE_MAPPINGS",
                         description: "Dict",
@@ -27453,7 +30077,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optProject,
                     optQuiet,
-                    optRegion11,
+                    optRegion12,
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
@@ -27519,7 +30143,7 @@ const completionSpec: Fig.Spec = {
                     optNoEnableAdmin,
                     optProject,
                     optQuiet,
-                    optRegion9,
+                    optRegion10,
                     optResourceManagerTags,
                     optTraceToken,
                     {
@@ -27570,7 +30194,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optProject,
                     optQuiet,
-                    optRegion10,
+                    optRegion11,
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
@@ -27606,7 +30230,7 @@ const completionSpec: Fig.Spec = {
                     optPageSize,
                     optProject,
                     optQuiet,
-                    optRegion10,
+                    optRegion11,
                     optSortBy,
                     optTraceToken,
                     optUri,
@@ -27639,7 +30263,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optProject,
                     optQuiet,
-                    optRegion9,
+                    optRegion10,
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
@@ -27694,7 +30318,7 @@ const completionSpec: Fig.Spec = {
                     optNoEnableAdmin,
                     optProject,
                     optQuiet,
-                    optRegion11,
+                    optRegion12,
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
@@ -27742,6 +30366,7 @@ const completionSpec: Fig.Spec = {
                       name: "--inner-vlan-to-appliance-mappings",
                       description:
                         "A list of mapping rules from inner VLAN tags to IP addresses. If the inner VLAN is not explicitly mapped to an IP address range, the applianceIpAddress is used",
+                      isRepeatable: true,
                       args: {
                         name: "INNER_VLAN_TO_APPLIANCE_MAPPINGS",
                         description: "Dict",
@@ -27750,7 +30375,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optProject,
                     optQuiet,
-                    optRegion9,
+                    optRegion10,
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
@@ -27893,7 +30518,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optProject,
                     optQuiet,
-                    optRegion9,
+                    optRegion10,
                     optResourceManagerTags,
                     {
                       name: "--router",
@@ -27963,7 +30588,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optProject,
                     optQuiet,
-                    optRegion11,
+                    optRegion12,
                     optStackType2,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -28111,7 +30736,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optProject,
                     optQuiet,
-                    optRegion9,
+                    optRegion10,
                     optResourceManagerTags,
                     {
                       name: "--subnet-length",
@@ -28194,7 +30819,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optProject,
                     optQuiet,
-                    optRegion11,
+                    optRegion12,
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
@@ -29033,6 +31658,44 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "set-iam-policy",
+              description:
+                "Set the IAM policy for a Compute Engine interconnect group",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: [
+                {
+                  name: "INTERCONNECT_GROUP",
+                  description:
+                    "ID of the interconnect_group or fully qualified identifier for the interconnect_group",
+                },
+                {
+                  name: "POLICY_FILE",
+                  description:
+                    "Path to a local JSON or YAML formatted file containing a valid policy",
+                  template: "filepaths",
+                },
+              ],
+            },
+            {
               name: "update",
               description: "Update a Compute Engine interconnect group",
               options: [
@@ -29564,6 +32227,43 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "set-name",
+          description: "Set the name of a Compute Engine interconnect",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--new-name",
+              description: "Specifies the new name of the interconnect",
+              priority: 100,
+              args: {
+                name: "NEW_NAME",
+                description: "String",
+              },
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the interconnect to set-name",
+          },
+        },
+        {
           name: "update",
           description: "Update a Compute Engine interconnect",
           options: [
@@ -29585,6 +32285,15 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description:
+                "The location for the interconnect. The locations can be listed by using the `{parent_command} locations list` command to find the appropriate location to use when creating an interconnect",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
             optLogHttp,
             {
               name: "--no-admin-enabled",
@@ -30142,7 +32851,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--csek-key-file",
               description:
-                "Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine machine images to user managed keys to be used when creating, mounting, or taking snapshots of disks",
+                "(DEPRECATED) Path to a Customer-Supplied Encryption Key (CSEK) key file that maps Compute Engine machine images to user managed keys to be used when creating, mounting, or taking snapshots of disks",
+              deprecated: true,
               args: {
                 name: "FILE",
                 description: "String",
@@ -30184,15 +32894,17 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-require-csek-key-create",
               description:
-                "Refuse to create machine images not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating machine images with no user managed key. Disabling the check allows creation of some machine images without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+                "(DEPRECATED) Refuse to create machine images not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating machine images with no user managed key. Disabling the check allows creation of some machine images without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
               hidden: true,
+              deprecated: true,
             },
             optProject,
             optQuiet,
             {
               name: "--require-csek-key-create",
               description:
-                "Refuse to create machine images not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating machine images with no user managed key. Disabling the check allows creation of some machine images without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details. Enabled by default, use *--no-require-csek-key-create* to disable",
+                "(DEPRECATED) Refuse to create machine images not protected by a user managed key in the key file when --csek-key-file is given. This behavior is enabled by default to prevent incorrect gcloud invocations from accidentally creating machine images with no user managed key. Disabling the check allows creation of some machine images without a matching Customer-Supplied Encryption Key in the supplied --csek-key-file. See https://cloud.google.com/compute/docs/disks/customer-supplied-encryption for more details",
+              deprecated: true,
             },
             {
               name: "--resource-manager-tags",
@@ -30206,7 +32918,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--source-disk-csek-key",
               description:
-                "Customer-supplied encryption key of the disk attached to the source instance. Required if the source disk is protected by a customer-supplied encryption key. This flag can be repeated to specify multiple attached disks",
+                "(DEPRECATED) Customer-supplied encryption key of the disk attached to the source instance. Required if the source disk is protected by a customer-supplied encryption key. This flag can be repeated to specify multiple attached disks",
+              deprecated: true,
               isRepeatable: true,
               args: {
                 name: "PROPERTY=VALUE",
@@ -30712,6 +33425,37 @@ const completionSpec: Fig.Spec = {
             },
           ],
         },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine machine image",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions3,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "MACHINE_IMAGE",
+            description:
+              "ID of the machine image or fully qualified identifier for the machine image",
+          },
+        },
       ],
       options: [
         optAccessTokenFile,
@@ -30813,6 +33557,91 @@ const completionSpec: Fig.Spec = {
             isVariadic: true,
             isOptional: true,
           },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "managed-rulesets",
+      description: "Read Cloud Armor managed rulesets",
+      subcommands: [
+        {
+          name: "describe",
+          description: "Describe a Cloud Armor managed ruleset",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "MANAGED_RULESET",
+            description:
+              "ID of the Managed Ruleset or fully qualified identifier for the Managed Ruleset",
+          },
+        },
+        {
+          name: "list",
+          description: "List pre-configured Cloud Armor managed rulesets",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
         },
       ],
       options: [
@@ -31794,6 +34623,77 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "set-iam-policy",
+          description:
+            "Set the IAM policy for a Compute Engine network attachment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optRegion22,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: [
+            {
+              name: "NETWORK_ATTACHMENT",
+              description:
+                "ID of the network attachment or fully qualified identifier for the network attachment",
+            },
+            {
+              name: "POLICY_FILE",
+              description:
+                "Path to a local JSON or YAML formatted file containing a valid policy",
+              template: "filepaths",
+            },
+          ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine network attachment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions3,
+            optProject,
+            optQuiet,
+            optRegion22,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NETWORK_ATTACHMENT",
+            description:
+              "ID of the network attachment or fully qualified identifier for the network attachment",
+          },
+        },
+        {
           name: "update",
           description: "Update a Google Compute Engine network attachment",
           options: [
@@ -31831,7 +34731,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--producer-reject-list",
               description:
-                "Projects that are not allowed to connect to this network attachment",
+                "Comma-separated list of Google Cloud project IDs or project numbers that are not allowed to connect to this network attachment. Specifying this flag overwrites any previously configured reject list for the attachment",
               args: {
                 name: "REJECT_LIST",
                 description: "List",
@@ -31941,13 +34841,21 @@ const completionSpec: Fig.Spec = {
             {
               name: "--security-policy",
               description:
-                "The security policy that will be set for this network edge security service. To remove the policy from this network edge security service set the policy to an empty string",
+                "Name or URI of an existing Google Cloud Armor security policy to associate with this network edge security service. This value must be provided as a standard string referencing the policy resource, rather than a complex configuration file or inline policy definition",
               args: {
                 name: "SECURITY_POLICY",
                 description: "String",
               },
             },
-            optSecurityPolicyRegion,
+            {
+              name: "--security-policy-region",
+              description:
+                "Google Cloud region of the security policy to operate on, formatted as a plain string (for example, `us-central1`). This value overrides the default `compute/region` property value for this command invocation",
+              args: {
+                name: "SECURITY_POLICY_REGION",
+                description: "String",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -32104,13 +35012,21 @@ const completionSpec: Fig.Spec = {
             {
               name: "--security-policy",
               description:
-                "The security policy that will be set for this network edge security service. To remove the policy from this network edge security service set the policy to an empty string",
+                'Name or URI of the security policy to attach to this network edge security service. This value is provided as a simple text string representing the name or URI of the existing policy. To remove the currently attached policy from the network edge security service, set the flag value to an empty string (`""`)',
               args: {
                 name: "SECURITY_POLICY",
                 description: "String",
               },
             },
-            optSecurityPolicyRegion,
+            {
+              name: "--security-policy-region",
+              description:
+                "Google Cloud region of the security policy to operate on, formatted as a standard geographic region string (for example, `us-central1`). This value explicitly overrides the default `compute/region` property value for this specific command invocation",
+              args: {
+                name: "SECURITY_POLICY_REGION",
+                description: "String",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -32243,7 +35159,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal2,
+            optGlobal3,
             {
               name: "--help",
               description: "Display detailed help",
@@ -32274,6 +35190,7 @@ const completionSpec: Fig.Spec = {
                   "gce-vm-ip",
                   "private-service-connect",
                   "gce-vm-ip-portmap",
+                  "gce-vm-ip-dedicated-backend",
                 ],
               },
             },
@@ -32281,7 +35198,7 @@ const completionSpec: Fig.Spec = {
               name: "--no-app-engine-app",
               description: "If set, the default routing is used",
             },
-            optNoGlobal9,
+            optNoGlobal11,
             {
               name: "--producer-port",
               description:
@@ -32302,7 +35219,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optQuiet,
-            optRegion13,
+            optRegion14,
             {
               name: "--subnet",
               description:
@@ -32315,7 +35232,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone13,
+            optZone12,
           ],
           args: {
             name: "NAME",
@@ -32333,21 +35250,21 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal2,
+            optGlobal3,
             {
               name: "--help",
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal9,
+            optNoGlobal11,
             optProject,
             optQuiet,
-            optRegion13,
+            optRegion14,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone13,
+            optZone12,
           ],
           args: {
             name: "NAME",
@@ -32365,21 +35282,21 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal2,
+            optGlobal3,
             {
               name: "--help",
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal9,
+            optNoGlobal11,
             optProject,
             optQuiet,
-            optRegion13,
+            optRegion14,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone13,
+            optZone12,
           ],
           args: {
             name: "NAME",
@@ -32398,7 +35315,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -32406,7 +35323,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -32440,7 +35357,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal2,
+            optGlobal3,
             {
               name: "--help",
               description: "Display detailed help",
@@ -32448,16 +35365,16 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal9,
+            optNoGlobal11,
             optPageSize,
             optProject,
             optQuiet,
-            optRegion13,
+            optRegion14,
             optSortBy,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone13,
+            optZone12,
           ],
           args: {
             name: "NAME",
@@ -32474,6 +35391,7 @@ const completionSpec: Fig.Spec = {
               name: "--add-endpoint",
               description:
                 "The network endpoint to add to the network endpoint group. Keys used depend on the endpoint type of the NEG",
+              isRepeatable: true,
               args: {
                 name: "ADD_ENDPOINT",
                 description: "Dict",
@@ -32484,21 +35402,22 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal2,
+            optGlobal3,
             {
               name: "--help",
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal9,
+            optNoGlobal11,
             optProject,
             optQuiet,
-            optRegion13,
+            optRegion14,
             {
               name: "--remove-endpoint",
               description:
                 "The network endpoint to detach from the network endpoint group. Keys used depend on the endpoint type of the NEG",
+              isRepeatable: true,
               args: {
                 name: "REMOVE_ENDPOINT",
                 description: "Dict",
@@ -32507,7 +35426,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone13,
+            optZone12,
           ],
           args: {
             name: "NAME",
@@ -32552,12 +35471,21 @@ const completionSpec: Fig.Spec = {
               options: [
                 optAccessTokenFile,
                 optAccount,
+                {
+                  name: "--associated-policy-to-be-replaced",
+                  description:
+                    "Name of an already associated firewall policy to replace",
+                  args: {
+                    name: "ASSOCIATED_POLICY_TO_BE_REPLACED",
+                    description: "String",
+                  },
+                },
                 optBillingProject,
                 optConfiguration,
                 {
                   name: "--firewall-policy",
                   description:
-                    "Firewall policy ID with which to create association",
+                    "Name of the network firewall policy to associate with a target resource, such as a VPC network. This value must be provided as a string representing the short name of the policy (for example, `my-policy`)",
                   priority: 100,
                   args: {
                     name: "FIREWALL_POLICY",
@@ -32567,7 +35495,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--firewall-policy-region",
                   description:
-                    "Region of the firewall policy to create. Overrides the default *compute/region* property value for this command invocation",
+                    "Region of the network firewall policy for which to create the association, specified as a string identifier (for example, `us-central1`). Providing this value overrides the default `compute/region` property value for this command invocation",
                   args: {
                     name: "FIREWALL_POLICY_REGION",
                     description: "String",
@@ -32576,7 +35504,11 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                optGlobalFirewallPolicy,
+                {
+                  name: "--global-firewall-policy",
+                  description:
+                    "Indicate that the associated network firewall policy is a global resource. When specified, the command locates the policy provided via the `--firewall-policy` flag within the global scope instead of a regional scope. This flag is mutually exclusive with `--firewall-policy-region`",
+                },
                 {
                   name: "--help",
                   description: "Display detailed help",
@@ -32601,12 +35533,25 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optNoGlobalFirewallPolicy,
+                {
+                  name: "--no-global-firewall-policy",
+                  description:
+                    "Indicate that the associated network firewall policy is a global resource. When specified, the command locates the policy provided via the `--firewall-policy` flag within the global scope instead of a regional scope. This flag is mutually exclusive with `--firewall-policy-region`",
+                  hidden: true,
+                },
                 {
                   name: "--no-replace-association-on-target",
                   description:
                     "By default, if you attempt to insert an association to a network that is already associated with a firewall policy the method will fail. If this is set, the existing association will be deleted at the same time that the new association is created",
                   hidden: true,
+                },
+                {
+                  name: "--priority",
+                  description: "Priority of the association",
+                  args: {
+                    name: "PRIORITY",
+                    description: "String",
+                  },
                 },
                 optProject,
                 optQuiet,
@@ -32632,7 +35577,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--firewall-policy",
                   description:
-                    "Firewall policy ID with which to delete association",
+                    "Name of the network firewall policy from which to delete the association. This value explicitly identifies the target network firewall policy whose link to a resource, such as a VPC network, is being removed (for example, `my-policy`)",
                   priority: 100,
                   args: {
                     name: "FIREWALL_POLICY",
@@ -32642,7 +35587,71 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--firewall-policy-region",
                   description:
-                    "Region of the firewall policy to delete. Overrides the default *compute/region* property value for this command invocation",
+                    "Google Cloud region string (for example, `us-central1`) of the network firewall policy whose association is being deleted. This value explicitly identifies the geographic location of the firewall policy and overrides any default `compute/region` property value configured for this command invocation",
+                  args: {
+                    name: "FIREWALL_POLICY_REGION",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--global-firewall-policy",
+                  description:
+                    "Indicate that the referenced network firewall policy is global in scope. When specified, the command targets and deletes the association from a global network firewall policy rather than a regional one. This flag is mutually exclusive with `--firewall-policy-region`",
+                },
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                {
+                  name: "--name",
+                  description: "Name of the association to delete",
+                  priority: 100,
+                  args: {
+                    name: "NAME",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--no-global-firewall-policy",
+                  description:
+                    "Indicate that the referenced network firewall policy is global in scope. When specified, the command targets and deletes the association from a global network firewall policy rather than a regional one. This flag is mutually exclusive with `--firewall-policy-region`",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "update",
+              description:
+                "Update association between a firewall policy and a network",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--firewall-policy",
+                  description:
+                    "Firewall policy ID with which to update association",
+                  priority: 100,
+                  args: {
+                    name: "FIREWALL_POLICY",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--firewall-policy-region",
+                  description:
+                    "Region of the firewall policy to update. Overrides the default *compute/region* property value for this command invocation",
                   args: {
                     name: "FIREWALL_POLICY_REGION",
                     description: "String",
@@ -32660,7 +35669,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 {
                   name: "--name",
-                  description: "Name of the association to delete",
+                  description: "Name of the association",
                   priority: 100,
                   args: {
                     name: "NAME",
@@ -32668,6 +35677,15 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optNoGlobalFirewallPolicy,
+                {
+                  name: "--priority",
+                  description: "Priority of the association",
+                  priority: 100,
+                  args: {
+                    name: "PRIORITY",
+                    description: "String",
+                  },
+                },
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -32719,7 +35737,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal7,
+            optNoGlobal8,
             optProject,
             optQuiet,
             {
@@ -32734,7 +35752,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--source-firewall-policy",
               description:
-                "Name of the source network firewall policy to copy the rules from",
+                "Name or fully qualified URI of the source network firewall policy from which to copy rules. This parameter identifies the existing policy acting as the template for the clone operation and must be provided as a single contiguous string",
               priority: 100,
               args: {
                 name: "SOURCE_FIREWALL_POLICY",
@@ -32748,7 +35766,7 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "FIREWALL_POLICY",
             description:
-              "Name of the network firewall policy to clone the rules to",
+              "Name or fully qualified URI of the destination network firewall policy receiving the cloned rules. This value is a standard string identifier (not a file path or complex configuration object) that specifies the target policy where rules from the source policy are copied. The format can be a simple short name (for example, `target-policy`) or a complete resource URI",
           },
         },
         {
@@ -32781,15 +35799,15 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal7,
+            optNoGlobal8,
             {
               name: "--policy-type",
               description:
-                "Network firewall policy type. _POLICY_TYPE_ must be one of: *VPC_POLICY*, *RDMA_ROCE_POLICY*",
+                "Classification type of the network firewall policy, specified as a string enum (such as `VPC_POLICY` for standard Virtual Private Cloud environments or `RDMA_ROCE_POLICY` for RDMA over Converged Ethernet workloads). This flag requires a single keyword and does not accept lists, maps, or configuration files. _POLICY_TYPE_ must be one of: *VPC_POLICY*, *RDMA_ROCE_POLICY*, *ULL_POLICY*",
               args: {
                 name: "POLICY_TYPE",
                 description: "String",
-                suggestions: ["VPC_POLICY", "RDMA_ROCE_POLICY"],
+                suggestions: ["VPC_POLICY", "RDMA_ROCE_POLICY", "ULL_POLICY"],
               },
             },
             optProject,
@@ -32809,7 +35827,8 @@ const completionSpec: Fig.Spec = {
           ],
           args: {
             name: "FIREWALL_POLICY",
-            description: "Name of the network firewall policy to create",
+            description:
+              "Name or fully qualified URI of the network firewall policy to create. This identifier must be a single string referencing the policy resource, rather than a file path or serialized configuration object",
           },
         },
         {
@@ -32833,7 +35852,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal7,
+            optNoGlobal8,
             optProject,
             optQuiet,
             {
@@ -32851,7 +35870,8 @@ const completionSpec: Fig.Spec = {
           ],
           args: {
             name: "FIREWALL_POLICY",
-            description: "Name of the network firewall policy to delete",
+            description:
+              "Name of the network firewall policy to delete. This must be specified as a standard short name string containing only lowercase letters, numbers, and hyphens (for example, `my-firewall-policy`), or as a fully qualified resource URI. Deletion fails if the policy is currently associated with any VPC networks; all network associations must be removed before the policy can be deleted",
           },
         },
         {
@@ -32875,25 +35895,18 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal7,
+            optNoGlobal8,
             optProject,
             optQuiet,
-            {
-              name: "--region",
-              description:
-                "Region of the firewall policy to get. Overrides the default *compute/region* property value for this command invocation",
-              args: {
-                name: "REGION",
-                description: "String",
-              },
-            },
+            optRegion8,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
           ],
           args: {
             name: "FIREWALL_POLICY",
-            description: "Name of the network firewall policy to get",
+            description:
+              "Name or fully qualified URI of the network firewall policy to retrieve. This value must be a single string identifier referencing an existing policy (for example, `prod-firewall-policy`), rather than a complex configuration string, list, or file format",
           },
         },
         {
@@ -32926,7 +35939,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal7,
+            optNoGlobal8,
             optProject,
             optQuiet,
             {
@@ -32945,7 +35958,7 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "FIREWALL_POLICY",
             description:
-              "Name of the network firewall policy to export rules from",
+              "Name or fully qualified URI of the network firewall policy from which to export rules. This argument accepts a single string identifier referencing an existing network firewall policy, rather than a configuration file path or list",
           },
         },
         {
@@ -32996,6 +36009,42 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "get-iam-policy",
+          description:
+            "Get the IAM policy for a Compute Engine network firewall policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--global",
+              description: "If set, the firewall policy is global",
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoGlobal8,
+            optProject,
+            optQuiet,
+            optRegion8,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "FIREWALL_POLICY",
+            description:
+              "Name of the network firewall policy to get IAM policy",
+          },
+        },
+        {
           name: "import-rules",
           description: "Import a Compute Engine network firewall policy rules",
           options: [
@@ -33016,7 +36065,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal7,
+            optNoGlobal8,
             optProject,
             optQuiet,
             {
@@ -33044,7 +36093,7 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "FIREWALL_POLICY",
             description:
-              "Name of the network firewall policy to import rules to",
+              "Name or fully qualified URI of the network firewall policy to which the rules are imported. This positional argument accepts a single string identifier referencing an existing policy, explicitly distinguishing it from a file path or complex configuration map",
           },
         },
         {
@@ -33059,7 +36108,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -33067,7 +36116,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -33118,7 +36167,8 @@ const completionSpec: Fig.Spec = {
                 optDisabled,
                 {
                   name: "--firewall-policy",
-                  description: "Firewall policy ID with which to create rule",
+                  description:
+                    "Name of the existing network firewall policy where the new mirroring rule is created (for example, `my-policy`). This flag requires a single text string identifying the target policy and does not accept a list, map, configuration object, or file path",
                   priority: 100,
                   args: {
                     name: "FIREWALL_POLICY",
@@ -33128,22 +36178,42 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                optGlobalFirewallPolicy2,
+                {
+                  name: "--global-firewall-policy",
+                  description:
+                    "Indicate that the targeted network firewall policy operates at the global scope. When specified, this flag directs the command to create the mirroring rule within the global network firewall policy specified by `--firewall-policy`",
+                  priority: 100,
+                },
                 {
                   name: "--help",
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLayer4Configs,
+                {
+                  name: "--layer4-configs",
+                  description:
+                    "Comma-separated list of destination protocols and optional port ranges to which the firewall rule applies. Each entry specifies a network protocol (such as `tcp`, `udp`, or `icmp`) and an optional port or continuous port range separated by a colon (for example, `tcp:80,udp,sctp:1000-2000`)",
+                  priority: 100,
+                  args: {
+                    name: "LAYER4_CONFIG",
+                    description: "List",
+                  },
+                },
                 optLogHttp,
                 optNoDisabled,
-                optNoGlobalFirewallPolicy2,
+                {
+                  name: "--no-global-firewall-policy",
+                  description:
+                    "Indicate that the targeted network firewall policy operates at the global scope. When specified, this flag directs the command to create the mirroring rule within the global network firewall policy specified by `--firewall-policy`",
+                  hidden: true,
+                  priority: 100,
+                },
                 optProject,
                 optQuiet,
                 {
                   name: "--security-profile-group",
                   description:
-                    "A security profile group to be used with mirror action",
+                    "Relative resource name or full URL of the security profile group to be used with the `mirror` action. This flag specifies the threat inspection or packet mirroring configuration that processes the mirrored traffic (for example, `organizations/123456789/locations/global/securityProfileGroups/my-profile-group` or `//networksecurity.googleapis.com/organizations/123456789/locations/global/securityProfileGroups/my-profile-group`)",
                   args: {
                     name: "SECURITY_PROFILE_GROUP",
                     description: "String",
@@ -33172,7 +36242,8 @@ const completionSpec: Fig.Spec = {
                 optConfiguration,
                 {
                   name: "--firewall-policy",
-                  description: "Firewall policy ID with which to delete rule",
+                  description:
+                    "Name of the network firewall policy containing the mirroring rule to be deleted (for example, `my-policy`). This flag requires a single string value identifying the parent policy resource from which the target rule is removed",
                   priority: 100,
                   args: {
                     name: "FIREWALL_POLICY",
@@ -33182,14 +36253,25 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                optGlobalFirewallPolicy2,
+                {
+                  name: "--global-firewall-policy",
+                  description:
+                    "Indicate that the target network firewall policy operates at the global scope. When specified, this flag directs the command to delete the mirroring rule from the global network firewall policy specified by `--firewall-policy`",
+                  priority: 100,
+                },
                 {
                   name: "--help",
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optNoGlobalFirewallPolicy2,
+                {
+                  name: "--no-global-firewall-policy",
+                  description:
+                    "Indicate that the target network firewall policy operates at the global scope. When specified, this flag directs the command to delete the mirroring rule from the global network firewall policy specified by `--firewall-policy`",
+                  hidden: true,
+                  priority: 100,
+                },
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -33223,14 +36305,25 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                optGlobalFirewallPolicy2,
+                {
+                  name: "--global-firewall-policy",
+                  description:
+                    "Use this flag to indicate that firewall policy is global",
+                  priority: 100,
+                },
                 {
                   name: "--help",
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optNoGlobalFirewallPolicy2,
+                {
+                  name: "--no-global-firewall-policy",
+                  description:
+                    "Use this flag to indicate that firewall policy is global",
+                  hidden: true,
+                  priority: 100,
+                },
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -33277,17 +36370,28 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                optGlobalFirewallPolicy2,
+                {
+                  name: "--global-firewall-policy",
+                  description:
+                    "Use this flag to indicate that firewall policy is global",
+                  priority: 100,
+                },
                 {
                   name: "--help",
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLayer4Configs2,
+                optLayer4Configs,
                 optLogHttp,
                 optNewPriority,
                 optNoDisabled,
-                optNoGlobalFirewallPolicy2,
+                {
+                  name: "--no-global-firewall-policy",
+                  description:
+                    "Use this flag to indicate that firewall policy is global",
+                  hidden: true,
+                  priority: 100,
+                },
                 optProject,
                 optQuiet,
                 {
@@ -33407,7 +36511,16 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLayer4Configs,
+                {
+                  name: "--layer4-configs",
+                  description:
+                    "A list of destination protocols and ports to which the firewall rule will apply",
+                  priority: 100,
+                  args: {
+                    name: "LAYER4_CONFIG",
+                    description: "List",
+                  },
+                },
                 optLogHttp,
                 optNoDisabled,
                 optNoEnableLogging2,
@@ -33656,7 +36769,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLayer4Configs2,
+                optLayer4Configs,
                 optLogHttp,
                 optNewPriority,
                 optNoDisabled,
@@ -33761,6 +36874,81 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "set-iam-policy",
+          description:
+            "Set the IAM policy binding for a Compute Engine network firewall policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--global",
+              description: "If set, the firewall policy is global",
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoGlobal8,
+            optProject,
+            optQuiet,
+            optRegion8,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: [
+            {
+              name: "FIREWALL_POLICY",
+              description:
+                "Name of the network firewall policy to set IAM policy",
+            },
+            {
+              name: "POLICY_FILE",
+              description:
+                "Path to a local JSON or YAML formatted file containing a valid policy",
+              template: "filepaths",
+            },
+          ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine network firewall policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions4,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "FIREWALL_POLICY",
+            description:
+              "ID of the firewall_policy or fully qualified identifier for the firewall_policy",
+          },
+        },
+        {
           name: "update",
           description: "Update a Compute Engine network firewall policy",
           options: [
@@ -33790,7 +36978,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal7,
+            optNoGlobal8,
             optProject,
             optQuiet,
             {
@@ -34693,7 +37881,7 @@ const completionSpec: Fig.Spec = {
                 optMember,
                 optProject,
                 optQuiet,
-                optRegion19,
+                optRegion22,
                 optRole,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -34933,7 +38121,12 @@ const completionSpec: Fig.Spec = {
                     "Resolve subnet mask can only be set when subnet is created. If set, DHCP configures VMs with the netmask of the subnet (instead of /32), which lets the VMs communicate directly with each other. _RESOLVE_SUBNET_MASK_ must be one of:",
                   args: {
                     name: "RESOLVE_SUBNET_MASK",
-                    suggestions: ["ARP_ALL_RANGES", "ARP_PRIMARY_RANGE"],
+                    suggestions: [
+                      "ARP_ALL_RANGES",
+                      "ARP_BROADCAST_PRIMARY_RANGE",
+                      "ARP_BROADCAST_PRIMARY_RANGE_WITH_LEARNING",
+                      "ARP_PRIMARY_RANGE",
+                    ],
                   },
                 },
                 {
@@ -34959,6 +38152,7 @@ const completionSpec: Fig.Spec = {
                   name: "--secondary-range",
                   description:
                     "Adds a secondary IP range to the subnetwork for use in IP aliasing",
+                  isRepeatable: true,
                   args: {
                     name: "PROPERTY=VALUE",
                     description: "Dict",
@@ -34968,6 +38162,7 @@ const completionSpec: Fig.Spec = {
                   name: "--secondary-range-with-reserved-internal-range",
                   description:
                     "Adds secondary IP ranges that are associated with internal range resources. For example, `--secondary-range-with-reserved-internal-range range1=//networkconnectivity.googleapis.com/projects/PROJECT/locations/global/internalRanges/RANGE` adds a secondary range with the reserved internal range resource. * `RANGE_NAME` - Name of the secondary range. * `INTERNAL_RANGE_URL` - `URL of an internal range resource.`",
+                  isRepeatable: true,
                   args: {
                     name: "RANGE_NAME=INTERNAL_RANGE_URL",
                     description: "Dict",
@@ -35064,6 +38259,7 @@ const completionSpec: Fig.Spec = {
                   name: "--view",
                   description:
                     "Specifies the information to include in the output. _VIEW_ must be (only one value is supported):",
+                  isRepeatable: true,
                   args: {
                     name: "VIEW",
                     suggestions: ["WITH_UTILIZATION"],
@@ -35144,7 +38340,7 @@ const completionSpec: Fig.Spec = {
                 optPageSize,
                 optProject,
                 optQuiet,
-                optRegion19,
+                optRegion22,
                 optSortBy,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -35198,6 +38394,7 @@ const completionSpec: Fig.Spec = {
                   name: "--view",
                   description:
                     "Specifies the information to include in the output. _VIEW_ must be (only one value is supported):",
+                  isRepeatable: true,
                   args: {
                     name: "VIEW",
                     suggestions: ["WITH_UTILIZATION"],
@@ -35272,7 +38469,7 @@ const completionSpec: Fig.Spec = {
                 optMember2,
                 optProject,
                 optQuiet,
-                optRegion19,
+                optRegion22,
                 optRole2,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -35303,7 +38500,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion19,
+                optRegion22,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -35323,6 +38520,38 @@ const completionSpec: Fig.Spec = {
               ],
             },
             {
+              name: "test-iam-permissions",
+              description:
+                "Test IAM permissions for a Compute Engine subnetwork",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optPermissions3,
+                optProject,
+                optQuiet,
+                optRegion22,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SUBNETWORK",
+                description:
+                  "ID of the subnetwork or fully qualified identifier for the subnetwork",
+              },
+            },
+            {
               name: "update",
               description:
                 "Updates properties of an existing Compute Engine subnetwork",
@@ -35333,6 +38562,7 @@ const completionSpec: Fig.Spec = {
                   name: "--add-secondary-ranges",
                   description:
                     "Adds secondary IP ranges to the subnetwork for use in IP aliasing",
+                  isRepeatable: true,
                   args: {
                     name: "PROPERTY=VALUE",
                     description: "Dict",
@@ -35342,6 +38572,7 @@ const completionSpec: Fig.Spec = {
                   name: "--add-secondary-ranges-with-reserved-internal-range",
                   description:
                     "Adds secondary IP ranges that are associated with internal range resources",
+                  isRepeatable: true,
                   args: {
                     name: "RANGE_NAME=INTERNAL_RANGE_URL",
                     description: "Dict",
@@ -35528,6 +38759,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--remove-secondary-ranges",
                   description: "Removes secondary ranges from the subnetwork",
+                  isRepeatable: true,
                   args: {
                     name: "RANGE_NAME",
                     description: "List",
@@ -36274,7 +39506,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -36282,7 +39514,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -36945,6 +40177,16 @@ const completionSpec: Fig.Spec = {
                 optProject,
                 optQuiet,
                 {
+                  name: "--request-body-to-exclude",
+                  description:
+                    "Adds a request body to the request field exclusions associated with the rule set and rule IDs (if provided). This flag specifies a request body to exclude from inspection during preconfigured WAF evaluation",
+                  isRepeatable: true,
+                  args: {
+                    name: "REQUEST_BODY_TO_EXCLUDE",
+                    description: "Dict",
+                  },
+                },
+                {
                   name: "--request-cookie-to-exclude",
                   description:
                     "Adds a request cookie to the request field exclusions associated with the rule set and rule IDs (if given). This specifies a request cookie whose value will be excluded from inspection during preconfigured WAF evaluation",
@@ -36984,7 +40226,16 @@ const completionSpec: Fig.Spec = {
                     description: "Dict",
                   },
                 },
-                optSecurityPolicy,
+                {
+                  name: "--security-policy",
+                  description:
+                    "Short name or numeric ID of the organization security policy into which the preconfigured WAF exclusion configuration is added. Provide a single string representing either the numeric policy ID (for example, `1234567890`) or the short name (for example, `my-org-policy`, which requires `--organization`), rather than a full resource URI, configuration file, or map format",
+                  priority: 100,
+                  args: {
+                    name: "SECURITY_POLICY",
+                    description: "String",
+                  },
+                },
                 {
                   name: "--target-rule-ids",
                   description:
@@ -37042,7 +40293,8 @@ const completionSpec: Fig.Spec = {
                 optBillingProject,
                 {
                   name: "--cloud-armor",
-                  description: "Specified for Hierarchical Cloud Armor rules",
+                  description:
+                    "Configure the newly created organization security policy rule as a Hierarchical Cloud Armor rule rather than a standard hierarchical firewall rule. Include this boolean flag when adding rules to an organization security policy of type `CLOUD_ARMOR`",
                 },
                 optConfiguration,
                 optDescription5,
@@ -37066,11 +40318,20 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLayer4Configs2,
+                {
+                  name: "--layer4-configs",
+                  description:
+                    "Comma-separated list of destination protocols and ports to which the firewall rule applies. Each entry consists of a protocol name optionally followed by a colon and a single port or port range (for example, `tcp:80,udp:67-68`). If a protocol is specified without a port range (for example, `icmp`), the rule applies to all ports for that protocol",
+                  args: {
+                    name: "LAYER4_CONFIG",
+                    description: "List",
+                  },
+                },
                 optLogHttp,
                 {
                   name: "--no-cloud-armor",
-                  description: "Specified for Hierarchical Cloud Armor rules",
+                  description:
+                    "Configure the newly created organization security policy rule as a Hierarchical Cloud Armor rule rather than a standard hierarchical firewall rule. Include this boolean flag when adding rules to an organization security policy of type `CLOUD_ARMOR`",
                   hidden: true,
                 },
                 optNoEnableLogging2,
@@ -37089,7 +40350,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--security-policy",
                   description:
-                    "Short name of the security policy into which the rule should be inserted",
+                    "Short name or numeric ID of the existing organization security policy into which the rule is inserted. This value must be provided as a plain text string representing either the numeric policy ID (for example, `123456789`) or the policy short name (for example, `my-org-policy`, which requires `--organization`), rather than a file path, YAML file, JSON configuration, or full resource URI",
                   priority: 100,
                   args: {
                     name: "SECURITY_POLICY",
@@ -37132,7 +40393,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--security-policy",
                   description:
-                    "Short name of the security policy into which the rule should be deleted",
+                    "Short name or numeric ID of the organization security policy from which the specified rule is deleted. This value must be provided as a plain text string representing either the numeric policy ID (for example, `123456789`) or the user-defined short name (for example, `my-org-policy`, which requires `--organization`), rather than a full resource URL",
                   priority: 100,
                   args: {
                     name: "SECURITY_POLICY",
@@ -37172,7 +40433,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--security-policy",
                   description:
-                    "Short name of the security policy into which the rule should be described",
+                    "Short name or numeric ID of the organization security policy that contains the rule to describe. This value is specified as a string identifier (for example, `123456789`, or `my-org-policy` with `--organization`) to locate the parent policy from which the rule's configuration details are retrieved",
                   priority: 100,
                   args: {
                     name: "SECURITY_POLICY",
@@ -37209,6 +40470,16 @@ const completionSpec: Fig.Spec = {
                 optOrganization3,
                 optProject,
                 optQuiet,
+                {
+                  name: "--request-body-to-exclude",
+                  description:
+                    "Removes a request body from the existing request field exclusions associated with the rule set and rule IDs (if provided)",
+                  isRepeatable: true,
+                  args: {
+                    name: "REQUEST_BODY_TO_EXCLUDE",
+                    description: "Dict",
+                  },
+                },
                 {
                   name: "--request-cookie-to-exclude",
                   description:
@@ -37249,7 +40520,16 @@ const completionSpec: Fig.Spec = {
                     description: "Dict",
                   },
                 },
-                optSecurityPolicy,
+                {
+                  name: "--security-policy",
+                  description:
+                    "Short name or numeric ID of the organization security policy containing the WAF exclusion rule to update. This value must be a plain text string representing either the numeric policy ID (for example, `1234567890`) or the short name (for example, `corp-defense-policy`, which requires `--organization`), rather than a full resource URI, file path, or complex configuration object",
+                  priority: 100,
+                  args: {
+                    name: "SECURITY_POLICY",
+                    description: "String",
+                  },
+                },
                 {
                   name: "--target-rule-ids",
                   description:
@@ -37305,7 +40585,8 @@ const completionSpec: Fig.Spec = {
                 optBillingProject,
                 {
                   name: "--cloud-armor",
-                  description: "Specified for Hierarchical Cloud Armor rules",
+                  description:
+                    "Indicate that the rule being updated belongs to a Hierarchical Cloud Armor security policy rather than a standard hierarchical firewall policy. Include this boolean flag when modifying match conditions on a rule in an organization security policy of type `CLOUD_ARMOR`",
                 },
                 optConfiguration,
                 optDescription5,
@@ -37329,12 +40610,21 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLayer4Configs2,
+                {
+                  name: "--layer4-configs",
+                  description:
+                    "Comma-separated list of destination Layer 4 protocols and ports to which the organizational firewall rule applies. Each configuration in the list must specify a protocol (such as `tcp`, `udp`, or `sctp`), optionally followed by a colon and a single port or a dash-separated port range. For example, `tcp:80`, `tcp:8080-8090`, or `icmp`. If a protocol is specified without a port, the rule applies to all available ports for that protocol",
+                  args: {
+                    name: "LAYER4_CONFIG",
+                    description: "List",
+                  },
+                },
                 optLogHttp,
                 optNewPriority,
                 {
                   name: "--no-cloud-armor",
-                  description: "Specified for Hierarchical Cloud Armor rules",
+                  description:
+                    "Indicate that the rule being updated belongs to a Hierarchical Cloud Armor security policy rather than a standard hierarchical firewall policy. Include this boolean flag when modifying match conditions on a rule in an organization security policy of type `CLOUD_ARMOR`",
                   hidden: true,
                 },
                 optNoEnableLogging2,
@@ -37350,7 +40640,16 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optSecurityPolicy,
+                {
+                  name: "--security-policy",
+                  description:
+                    "Short name or numeric ID of the organization security policy containing the rule to update. This value must be a plain text string identifying an existing policy (for example, `123456789`, or `corporate-defense-policy` with `--organization`), rather than a configuration file path, list, or structured payload",
+                  priority: 100,
+                  args: {
+                    name: "SECURITY_POLICY",
+                    description: "String",
+                  },
+                },
                 optSrcIpRanges2,
                 optTargetResources,
                 optTargetServiceAccounts,
@@ -37405,7 +40704,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--json-custom-content-types",
               description:
-                "A comma-separated list of custom Content-Type header values to apply JSON parsing for preconfigured WAF rules. Only applicable when JSON parsing is enabled, like ``--json-parsing=STANDARD''. When configuring a Content-Type header value, only the type/subtype needs to be specified, and the parameters should be excluded",
+                "Comma-separated list of user-defined HTTP Content-Type header values that trigger JSON parsing for preconfigured Web Application Firewall (WAF) rules. This flag is only applicable when JSON parsing is enabled on the policy, such as when using `--json-parsing=STANDARD`. When formatting each header value, specify only the exact MIME type and subtype (for example, `application/vnd.api+json`), and explicitly exclude any trailing HTTP parameters such as charset or boundaries",
               args: {
                 name: "CONTENT_TYPE",
                 description: "List",
@@ -37456,7 +40755,8 @@ const completionSpec: Fig.Spec = {
           ],
           args: {
             name: "SECURITY_POLICY",
-            description: "Short name or ID of the security policy to update",
+            description:
+              "Short name or system-generated numeric ID of the organization security policy to update. This value must be a single identifier (for example, `my-org-policy`, which requires `--organization`, or `1234567890`)",
           },
         },
       ],
@@ -37498,6 +40798,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -37508,8 +40809,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 {
                   name: "--location",
-                  description:
-                    "Location of the Compute Engine VM instance to describe. If not specified, the property `compute/zone` is used. For details on setting properties, see: https://cloud.google.com/sdk/docs/properties",
+                  description: "Location of the Compute Engine VM instance",
                   args: {
                     name: "LOCATION",
                     description: "String",
@@ -37534,7 +40834,7 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "INSTANCE",
                 description:
-                  "ID or name of the Compute Engine VM instance to describe. For details on valid instance IDs, refer to the criteria documented under the field `id` at: https://cloud.google.com/compute/docs/reference/rest/v1/instances",
+                  "ID of the Compute Engine VM instance or fully qualified identifier for the Compute Engine VM instance",
               },
             },
             {
@@ -37546,6 +40846,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFilter,
                 optFlagsFile,
                 optFlatten,
@@ -37556,15 +40857,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLimit,
-                {
-                  name: "--location",
-                  description:
-                    "Location of the Compute Engine VM instances to list. If not specified, the property `compute/zone` is used. For details on setting properties, see: https://cloud.google.com/sdk/docs/properties",
-                  args: {
-                    name: "LOCATION",
-                    description: "String",
-                  },
-                },
+                optLocation,
                 optLogHttp,
                 optNoUri,
                 optPageSize,
@@ -37630,6 +40923,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -37677,6 +40971,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFilter,
                 optFlagsFile,
                 optFlatten,
@@ -37696,15 +40991,7 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optLimit,
-                {
-                  name: "--location",
-                  description:
-                    "Location of the OS policy assignment reports to list, will default to the user's compute/zone property if not specified",
-                  args: {
-                    name: "LOCATION",
-                    description: "String",
-                  },
-                },
+                optLocation,
                 optLogHttp,
                 optPageSize,
                 optProject,
@@ -37750,6 +41037,7 @@ const completionSpec: Fig.Spec = {
                 optAsync,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 {
                   name: "--file",
                   description:
@@ -37793,6 +41081,7 @@ const completionSpec: Fig.Spec = {
                 optAsync,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -37824,6 +41113,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -37855,6 +41145,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFilter,
                 optFlagsFile,
                 optFlatten,
@@ -37886,6 +41177,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFilter,
                 optFlagsFile,
                 optFlatten,
@@ -37927,6 +41219,7 @@ const completionSpec: Fig.Spec = {
                     optAccount,
                     optBillingProject,
                     optConfiguration,
+                    optEndpointMode,
                     optFlagsFile,
                     optFlatten,
                     optFormat,
@@ -37947,7 +41240,8 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     {
                       name: "--os-policy-assignment",
-                      description: "OS policy assignment",
+                      description:
+                        "ID or name of the OS policy assignment associated with the operation to cancel. This flag provides the parent context for the target operation and is required if the `operation` argument is specified as a short ID rather than a fully specified resource name (for example, `my-policy-assignment`)",
                       args: {
                         name: "OS_POLICY_ASSIGNMENT",
                         description: "String",
@@ -37973,6 +41267,7 @@ const completionSpec: Fig.Spec = {
                     optAccount,
                     optBillingProject,
                     optConfiguration,
+                    optEndpointMode,
                     optFlagsFile,
                     optFlatten,
                     optFormat,
@@ -37993,7 +41288,8 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     {
                       name: "--os-policy-assignment",
-                      description: "OS policy assignment",
+                      description:
+                        "Identifier of the OS policy assignment associated with the long-running operation (for example, `my-compliance-assignment`). This flag is required when the positional `operation` argument is provided as a short ID rather than a fully qualified resource URI. If a fully qualified operation name is provided as the positional argument, the OS policy assignment is derived automatically and this flag does not need to be specified",
                       args: {
                         name: "OS_POLICY_ASSIGNMENT",
                         description: "String",
@@ -38047,6 +41343,7 @@ const completionSpec: Fig.Spec = {
                 optAsync,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 {
                   name: "--file",
                   description:
@@ -38436,7 +41733,8 @@ const completionSpec: Fig.Spec = {
                 },
                 {
                   name: "--apt-excludes",
-                  description: "List of packages to exclude from update",
+                  description:
+                    "Comma-separated list of exact Apt package names to exclude from the update process (for example, `apache2,nginx`). During execution on Debian or Ubuntu instances, the specified packages are bypassed while all other eligible packages are upgraded. Provide the precise package names without version constraints or wildcard characters",
                   args: {
                     name: "APT_EXCLUDES",
                     description: "List",
@@ -38672,7 +41970,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--reboot-config",
                   description:
-                    "Post-patch reboot settings. _REBOOT_CONFIG_ must be one of:",
+                    "Post-patch reboot configuration for the patch job execution, specified as a string enum. Supported values are `always` (unconditionally reboots the machine after the update completes), `default` (allows the OS Config agent to decide if a reboot is necessary by checking system signals such as registry keys or `/var/run/reboot-required`), and `never` (prevents the machine from rebooting after the update completes). _REBOOT_CONFIG_ must be one of:",
                   args: {
                     name: "REBOOT_CONFIG",
                     suggestions: ["always", "default", "never"],
@@ -38932,6 +42230,14 @@ const completionSpec: Fig.Spec = {
                 optAsync,
                 optBillingProject,
                 optConfiguration,
+                {
+                  name: "--description",
+                  description: "Description of the policy orchestrator",
+                  args: {
+                    name: "DESCRIPTION",
+                    description: "String",
+                  },
+                },
                 optFlagsFile,
                 optFlatten,
                 optFolder,
@@ -38953,7 +42259,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--include-locations",
                   description:
-                    "Applies policy to selected locations, e.g. `us-central1-a`",
+                    "Comma-separated list of Google Cloud locations (such as zones, for example, `us-central1-a,us-east4-b`) where the policy orchestrator applies the policy. Specifying this flag restricts the scope of the orchestrator to only the provided locations",
                   args: {
                     name: "INCLUDE_LOCATIONS",
                     description: "String",
@@ -38984,7 +42290,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--policy-id",
                   description:
-                    "Policy id. Must be specified for `DELETE` action",
+                    "Unique identifier of the orchestrated OS policy assignment resource (for example, `nginx-baseline-8`). This value must be provided as a plain text string and is required when `--action=delete`",
                   args: {
                     name: "POLICY_ID",
                     description: "String",
@@ -38993,7 +42299,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--policy-type",
                   description:
-                    "Policy type to use. _POLICY_TYPE_ must be (only one value is supported):",
+                    "Type of policy to use for the policy orchestrator, specified as a string enum. Currently, the only supported value is `os_policy_assignment_v1`, which corresponds to the OS policy assignment format version 1. _POLICY_TYPE_ must be (only one value is supported):",
                   priority: 100,
                   args: {
                     name: "POLICY_TYPE",
@@ -39169,6 +42475,14 @@ const completionSpec: Fig.Spec = {
                     "Clears included projects from policy orchestrator selectors",
                 },
                 optConfiguration,
+                {
+                  name: "--description",
+                  description: "Description of the policy orchestrator",
+                  args: {
+                    name: "DESCRIPTION",
+                    description: "String",
+                  },
+                },
                 optFlagsFile,
                 optFlatten,
                 optFolder,
@@ -39419,6 +42733,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -39429,8 +42744,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 {
                   name: "--location",
-                  description:
-                    "Location of the Compute Engine VM instance to describe. If not specified, the property `compute/zone` is used. For details on setting properties, see: https://cloud.google.com/sdk/docs/properties",
+                  description: "Location of the Compute Engine VM instance",
                   args: {
                     name: "LOCATION",
                     description: "String",
@@ -39446,7 +42760,7 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "INSTANCE",
                 description:
-                  "ID or name of the Compute Engine VM instance to describe. For details on valid instance IDs, refer to the criteria documented under the field `id` at: https://cloud.google.com/compute/docs/reference/rest/v1/instances",
+                  "ID of the Compute Engine VM instance or fully qualified identifier for the Compute Engine VM instance",
               },
             },
             {
@@ -39458,6 +42772,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFilter,
                 optFlagsFile,
                 optFlatten,
@@ -39468,15 +42783,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLimit,
-                {
-                  name: "--location",
-                  description:
-                    "Location of the Compute Engine VM instances to list. If not specified, the property `compute/zone` is used. For details on setting properties, see: https://cloud.google.com/sdk/docs/properties",
-                  args: {
-                    name: "LOCATION",
-                    description: "String",
-                  },
-                },
+                optLocation,
                 optLogHttp,
                 optNoUri,
                 optPageSize,
@@ -40101,6 +43408,46 @@ const completionSpec: Fig.Spec = {
               "(DEPRECATED) If provided, show details for the specified names and/or URIs of resources",
             isVariadic: true,
             isOptional: true,
+          },
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine packet mirroring policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions2,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the packet mirroring to test IAM permissions for. Overrides the default *compute/region* property value for this command invocation",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description:
+              "Name of the packet mirroring to test IAM permissions for",
           },
         },
         {
@@ -40743,6 +44090,64 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "project-views",
+      description: "Read project views with regional context",
+      subcommands: [
+        {
+          name: "describe",
+          description: "Describe the Compute Engine project-view resource",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optQuiet,
+            {
+              name: "--region",
+              description: "Region of the project view",
+              priority: 100,
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
       name: "project-zonal-metadata",
       description: "Describe and update project zonal metadata",
       subcommands: [
@@ -41181,7 +44586,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal3,
+            optGlobal4,
             {
               name: "--help",
               description: "Display detailed help",
@@ -41208,7 +44613,7 @@ const completionSpec: Fig.Spec = {
                 "Specify if this public delegated prefix is meant to be live migrated",
               hidden: true,
             },
-            optNoGlobal10,
+            optNoGlobal12,
             optProject,
             {
               name: "--public-advertised-prefix",
@@ -41228,6 +44633,20 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--purpose",
+              description:
+                "The purpose of the public delegated prefix. This field can only be set for the top-level global public delegated prefix. _PURPOSE_ must be one of: *APPLICATION_AND_PROXY_LOAD_BALANCERS*, *PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0*, *PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1*",
+              args: {
+                name: "PURPOSE",
+                description: "String",
+                suggestions: [
+                  "APPLICATION_AND_PROXY_LOAD_BALANCERS",
+                  "PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0",
+                  "PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1",
+                ],
+              },
+            },
             optQuiet,
             {
               name: "--range",
@@ -41239,7 +44658,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optRegion15,
+            optRegion16,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -41459,17 +44878,17 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal3,
+            optGlobal4,
             {
               name: "--help",
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal10,
+            optNoGlobal12,
             optProject,
             optQuiet,
-            optRegion15,
+            optRegion16,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -41490,17 +44909,17 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal3,
+            optGlobal4,
             {
               name: "--help",
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal10,
+            optNoGlobal12,
             optProject,
             optQuiet,
-            optRegion15,
+            optRegion16,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -41576,7 +44995,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            optRegion15,
+            optRegion16,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -41780,7 +45199,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone15,
+                optZone14,
               ],
               args: {
                 name: "RESERVATION",
@@ -41863,12 +45282,60 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone16,
+                optZone15,
               ],
               args: {
                 name: "RESERVATION",
                 description: "Name of the reservation to perform-maintenance",
               },
+            },
+            {
+              name: "set-iam-policy",
+              description:
+                "Set the IAM policy for a Compute Engine reservation block",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                {
+                  name: "--reservation",
+                  description:
+                    "The name of the Google Compute Engine reservation",
+                  args: {
+                    name: "RESERVATION",
+                    description: "String",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optZone3,
+              ],
+              args: [
+                {
+                  name: "RESERVATION_BLOCK",
+                  description:
+                    "ID of the reservation block or fully qualified identifier for the reservation block",
+                },
+                {
+                  name: "POLICY_FILE",
+                  description:
+                    "Path to a local JSON or YAML formatted file containing a valid policy",
+                  template: "filepaths",
+                },
+              ],
             },
           ],
           options: [
@@ -41921,7 +45388,16 @@ const completionSpec: Fig.Spec = {
             optLocalSsd2,
             optLocationHint,
             optLogHttp,
-            optMachineType2,
+            {
+              name: "--machine-type",
+              description:
+                "The predefined or custom machine type that you want to reserve. To supply a custom machine type, the string must be formatted precisely with the word custom, a hyphen, the integer number of vCPUs, a hyphen, and the integer amount of memory in megabytes. For example, `custom-32-29440` configures 32 vCPUs and 29440 MB of memory",
+              priority: 100,
+              args: {
+                name: "MACHINE_TYPE",
+                description: "String",
+              },
+            },
             optMinCpuPlatform,
             {
               name: "--no-require-specific-reservation",
@@ -41963,16 +45439,7 @@ const completionSpec: Fig.Spec = {
                 description: "Dict",
               },
             },
-            {
-              name: "--share-setting",
-              description:
-                "The projects that can use the reservation. _SHARE_SETTING_ must be one of:",
-              args: {
-                name: "SHARE_SETTING",
-                description: "String",
-                suggestions: ["local", "projects"],
-              },
-            },
+            optShareSetting,
             {
               name: "--share-with",
               description:
@@ -42116,6 +45583,224 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "hosts",
+          description: "Read Compute Engine reservation hosts",
+          subcommands: [
+            {
+              name: "describe",
+              description:
+                "Describe a Google Compute Engine host in a reservation",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--association",
+                  description: "The association of the host",
+                  args: {
+                    name: "ASSOCIATION",
+                    description: "String",
+                  },
+                },
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optReservation,
+                {
+                  name: "--reservation-block",
+                  description:
+                    "Name of the reservation block the host is associated with. This argument requires `--reservation` to be specified",
+                  args: {
+                    name: "RESERVATION_BLOCK",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--reservation-subblock",
+                  description:
+                    "Name of the reservation subblock the host is associated with. This argument requires `--reservation` and `--reservation-block` to be specified",
+                  args: {
+                    name: "RESERVATION_SUBBLOCK",
+                    description: "String",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optZone3,
+              ],
+              args: {
+                name: "HOST_NAME",
+                description:
+                  "ID of the host or fully qualified identifier for the host",
+              },
+            },
+            {
+              name: "get-version",
+              description:
+                "Get software versions for a Compute Engine host in a reservation",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--current",
+                  description: "Include current SBOM selection in the result",
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-current",
+                  description: "Include current SBOM selection in the result",
+                  hidden: true,
+                },
+                {
+                  name: "--no-target",
+                  description: "Include target SBOM selection in the result",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                optReservation,
+                {
+                  name: "--reservation-block",
+                  description:
+                    "Name of the reservation block the host is associated with",
+                  args: {
+                    name: "RESERVATION_BLOCK",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--target",
+                  description: "Include target SBOM selection in the result",
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--zone",
+                  description:
+                    "Zone of the host to get version setting for. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+                  args: {
+                    name: "ZONE",
+                    description: "String",
+                  },
+                },
+              ],
+              args: {
+                name: "HOST_NAME",
+                description: "Name of the host to get version setting for",
+              },
+            },
+            {
+              name: "list",
+              description: "List Google Compute Engine hosts for a reservation",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                {
+                  name: "--reservation",
+                  description:
+                    "Name of the reservation the hosts are associated with",
+                  args: {
+                    name: "RESERVATION",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--reservation-block",
+                  description:
+                    "Name of the reservation block the hosts are associated with. This argument requires `--reservation` to be specified",
+                  args: {
+                    name: "RESERVATION_BLOCK",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--reservation-subblock",
+                  description:
+                    "Name of the reservation subblock the hosts are associated with. This argument requires `--reservation` and `--reservation-block` to be specified",
+                  args: {
+                    name: "RESERVATION_SUBBLOCK",
+                    description: "String",
+                  },
+                },
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--zone",
+                  description:
+                    "ID of the zone or fully qualified identifier for the zone",
+                  args: {
+                    name: "ZONE",
+                    description: "String",
+                  },
+                },
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "list",
           description: "List Compute Engine reservations",
           options: [
@@ -42195,7 +45880,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone16,
+            optZone15,
           ],
           args: {
             name: "RESERVATION",
@@ -42314,11 +45999,75 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone15,
+                optZone14,
               ],
               args: {
                 name: "RESERVATION",
                 description: "Name of the reservation to describe",
+              },
+            },
+            {
+              name: "get-health",
+              description: "Get the health of a reservation slot",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                {
+                  name: "--block-name",
+                  description: "Name of the reservation block",
+                  priority: 100,
+                  args: {
+                    name: "BLOCK_NAME",
+                    description: "String",
+                  },
+                },
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                {
+                  name: "--slot-name",
+                  description: "Name of the reservation slot",
+                  priority: 100,
+                  args: {
+                    name: "SLOT_NAME",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--sub-block-name",
+                  description: "Name of the reservation sub block",
+                  priority: 100,
+                  args: {
+                    name: "SUB_BLOCK_NAME",
+                    description: "String",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--zone",
+                  description:
+                    "Zone of the reservation to get-health. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+                  args: {
+                    name: "ZONE",
+                    description: "String",
+                  },
+                },
+              ],
+              args: {
+                name: "RESERVATION",
+                description: "Name of the reservation to get-health",
               },
             },
             {
@@ -42495,7 +46244,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone15,
+                optZone14,
               ],
               args: {
                 name: "RESERVATION",
@@ -42627,7 +46376,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone16,
+                optZone15,
               ],
               args: {
                 name: "RESERVATION",
@@ -42670,6 +46419,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     'The reasons for reporting the sub-block as faulty. You can repeat this flag. Each flag must specify a "behavior" attribute and can optionally include a "description" attribute. The possible values for "behavior" are: PERFORMANCE, SWITCH_FAILURE, GPU_ERROR',
                   priority: 100,
+                  isRepeatable: true,
                   args: {
                     name: "FAULT_REASONS",
                     description: "Dict",
@@ -42706,6 +46456,95 @@ const completionSpec: Fig.Spec = {
                   "The name of the reservation containing the sub-block to report as faulty",
               },
             },
+            {
+              name: "set-iam-policy",
+              description:
+                "Set the IAM policy binding for a Compute Engine reservation sub-block",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optBlockName,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optSubBlockName,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--zone",
+                  description:
+                    "Zone of the reservation to set-iam-policy. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+                  args: {
+                    name: "ZONE",
+                    description: "String",
+                  },
+                },
+              ],
+              args: [
+                {
+                  name: "RESERVATION",
+                  description: "Name of the reservation to set-iam-policy",
+                },
+                {
+                  name: "POLICY_FILE",
+                  description:
+                    "Path to a local JSON or YAML formatted file containing a valid policy",
+                  template: "filepaths",
+                },
+              ],
+            },
+            {
+              name: "test-iam-permissions",
+              description:
+                "Test IAM permissions on a Compute Engine reservation sub-block",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optBlockName,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optPermissions,
+                optProject,
+                optQuiet,
+                optSubBlockName,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--zone",
+                  description:
+                    "Zone of the reservation to test-iam-permissions. If not specified and the ``compute/zone'' property isn't set, you might be prompted to select a zone (interactive mode only)",
+                  args: {
+                    name: "ZONE",
+                    description: "String",
+                  },
+                },
+              ],
+              args: {
+                name: "RESERVATION",
+                description: "Name of the reservation to test-iam-permissions",
+              },
+            },
           ],
           options: [
             optAccessTokenFile,
@@ -42729,6 +46568,37 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "test-iam-permissions",
+          description: "Test IAM permissions for a Compute Engine reservation",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions4,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            optZone3,
+          ],
+          args: {
+            name: "RESERVATION",
+            description:
+              "ID of the reservation or fully qualified identifier for the reservation",
+          },
+        },
+        {
           name: "update",
           description: "Update Compute Engine reservations",
           options: [
@@ -42738,6 +46608,15 @@ const completionSpec: Fig.Spec = {
               name: "--add-share-with",
               description:
                 "If this reservation is shared (--share-setting is projects), then specify a comma-separated list of projects to share the reservation with. You must list the projects using project IDs or project numbers",
+              args: {
+                name: "PROJECT",
+                description: "List",
+              },
+            },
+            {
+              name: "--add-share-with-project",
+              description:
+                "Specify a comma-separated list of projects to share the reservation with. You must list the projects using project IDs or project numbers",
               args: {
                 name: "PROJECT",
                 description: "List",
@@ -42774,6 +46653,11 @@ const completionSpec: Fig.Spec = {
               description:
                 "Enables the reservation to receive notifications when urgent maintenance for a GPU VM starts after the VM encounters a host error",
             },
+            {
+              name: "--no-require-specific-reservation",
+              description:
+                "Whether VMs with matching properties can automatically consume the reservation, or whether VMs must target the reservation to consume it. If enabled, then only VMs that target this reservation by name with the `--reservation-affinity=specific` flag can consume it. Before you enable or disable this configuration, you must stop, suspend, or delete all VMs that consume the reservation",
+            },
             optProject,
             optQuiet,
             {
@@ -42784,6 +46668,11 @@ const completionSpec: Fig.Spec = {
                 name: "PROJECT",
                 description: "List",
               },
+            },
+            {
+              name: "--require-specific-reservation",
+              description:
+                "Whether VMs with matching properties can automatically consume the reservation, or whether VMs must target the reservation to consume it. If enabled, then only VMs that target this reservation by name with the `--reservation-affinity=specific` flag can consume it. Before you enable or disable this configuration, you must stop, suspend, or delete all VMs that consume the reservation. Use *--require-specific-reservation* to enable and *--no-require-specific-reservation* to disable",
             },
             {
               name: "--reservation-sharing-policy",
@@ -42804,6 +46693,7 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["GROUPED", "INDEPENDENT"],
               },
             },
+            optShareSetting,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -42921,7 +46811,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion16,
+                optRegion17,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -42987,7 +46877,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion16,
+                optRegion17,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -43042,7 +46932,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion16,
+                optRegion17,
                 {
                   name: "--timezone",
                   description:
@@ -43149,10 +47039,11 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion16,
+                optRegion17,
                 {
                   name: "--snapshot-labels",
                   description: "List of label KEY=VALUE pairs to add",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
@@ -43250,7 +47141,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion16,
+                optRegion17,
                 optTraceToken,
                 {
                   name: "--type",
@@ -43311,7 +47202,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optProject,
             optQuiet,
-            optRegion16,
+            optRegion17,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -43340,7 +47231,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optProject,
             optQuiet,
-            optRegion16,
+            optRegion17,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -43373,7 +47264,7 @@ const completionSpec: Fig.Spec = {
             optPageSize,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optSortBy,
             optTraceToken,
             optUserOutputEnabled,
@@ -43453,7 +47344,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optProject,
             optQuiet,
-            optRegion19,
+            optRegion22,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -43471,6 +47362,38 @@ const completionSpec: Fig.Spec = {
               template: "filepaths",
             },
           ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine resource policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions4,
+            optProject,
+            optQuiet,
+            optRegion22,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RESOURCE_POLICY",
+            description:
+              "ID of the resource policy or fully qualified identifier for the resource policy",
+          },
         },
         {
           name: "update",
@@ -43513,7 +47436,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion16,
+                optRegion17,
                 {
                   name: "--timezone",
                   description:
@@ -43608,10 +47531,11 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion16,
+                optRegion17,
                 {
                   name: "--snapshot-labels",
                   description: "List of label KEY=VALUE pairs to add",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
@@ -44258,15 +48182,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            {
-              name: "--region",
-              description:
-                "Region of the router to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
-              args: {
-                name: "REGION",
-                description: "String",
-              },
-            },
+            optRegion19,
             {
               name: "--set-advertisement-groups",
               description:
@@ -44383,7 +48299,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optRegion17,
+            optRegion20,
             {
               name: "--subnetwork",
               description: "The subnetwork of the interface being added",
@@ -44428,6 +48344,102 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "add-named-set",
+          description: "Add an empty named set to a Compute Engine router",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optRegion20,
+            {
+              name: "--set-name",
+              description: "Name of the named set to add",
+              priority: 100,
+              args: {
+                name: "SET_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--set-type",
+              description:
+                "Type of the set's elements. _SET_TYPE_ must be one of:",
+              priority: 100,
+              args: {
+                name: "SET_TYPE",
+                suggestions: ["COMMUNITY", "PREFIX"],
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the router to update",
+          },
+        },
+        {
+          name: "add-named-set-element",
+          description:
+            "Adds an element to an existing named set of a Compute Engine router",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--new-set-element",
+              description: "CEL expression for the element",
+              priority: 100,
+              args: {
+                name: "NEW_SET_ELEMENT",
+                description: "String",
+              },
+            },
+            optProject,
+            optQuiet,
+            optRegion20,
+            {
+              name: "--set-name",
+              description: "Name of the set",
+              priority: 100,
+              args: {
+                name: "SET_NAME",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the router to update",
+          },
+        },
+        {
           name: "add-route-policy",
           description: "Add an empty route policy to a Compute Engine router",
           options: [
@@ -44465,7 +48477,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            optRegion17,
+            optRegion20,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -44524,7 +48536,7 @@ const completionSpec: Fig.Spec = {
             optPriority2,
             optProject,
             optQuiet,
-            optRegion17,
+            optRegion20,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -44600,9 +48612,16 @@ const completionSpec: Fig.Spec = {
             },
             optLogHttp,
             {
+              name: "--ncc-gateway",
+              description: "The NCC Gateway URI for this router",
+              args: {
+                name: "NCC_GATEWAY",
+                description: "String",
+              },
+            },
+            {
               name: "--network",
               description: "The network for this router",
-              priority: 100,
               args: {
                 name: "NETWORK",
                 description: "String",
@@ -44738,8 +48757,8 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "download-route-policy",
-          description: "Download a route policy from a Compute Engine router",
+          name: "download-named-set",
+          description: "Download a named set from a Compute Engine router",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -44748,13 +48767,62 @@ const completionSpec: Fig.Spec = {
             {
               name: "--file-format",
               description:
-                "Format of the file passed to --file-name. _FILE_FORMAT_ must be one of: *json*, *yaml*",
+                "Format of the file passed to --file-name. If not specified, the default file format is YAML. _FILE_FORMAT_ must be one of: *json*, *yaml*",
               args: {
                 name: "FILE_FORMAT",
                 description: "String",
                 suggestions: ["json", "yaml"],
               },
             },
+            {
+              name: "--file-name",
+              description:
+                "The name of the file to download the named set configuration to",
+              priority: 100,
+              args: {
+                name: "FILE_NAME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optRegion19,
+            {
+              name: "--set-name",
+              description: "Name of the named set to download",
+              priority: 100,
+              args: {
+                name: "SET_NAME",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the router with the named set to export",
+          },
+        },
+        {
+          name: "download-route-policy",
+          description: "Download a route policy from a Compute Engine router",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFileFormat,
             {
               name: "--file-name",
               description:
@@ -44801,6 +48869,52 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "NAME",
             description: "Name of the router to export",
+          },
+        },
+        {
+          name: "get-named-set",
+          description: "Get a named set from a Compute Engine router",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the router to get the named set from. If not specified, you might be prompted to select a region (interactive mode only)",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            {
+              name: "--set-name",
+              description: "Name of the named set to get",
+              priority: 100,
+              args: {
+                name: "SET_NAME",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the router to get the named set from",
           },
         },
         {
@@ -45081,15 +49195,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            {
-              name: "--region",
-              description:
-                "Region of the router to list. If not specified, you might be prompted to select a region (interactive mode only)",
-              args: {
-                name: "REGION",
-                description: "String",
-              },
-            },
+            optRegion18,
             {
               name: "--route-direction",
               description:
@@ -45100,6 +49206,41 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["INBOUND", "OUTBOUND"],
               },
             },
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the router to list",
+          },
+        },
+        {
+          name: "list-named-sets",
+          description: "List named sets from a Compute Engine router",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optRegion18,
             optSortBy,
             optTraceToken,
             optUri,
@@ -45134,15 +49275,7 @@ const completionSpec: Fig.Spec = {
             optPageSize,
             optProject,
             optQuiet,
-            {
-              name: "--region",
-              description:
-                "Region of the router to list. If not specified, you might be prompted to select a region (interactive mode only)",
-              args: {
-                name: "REGION",
-                description: "String",
-              },
-            },
+            optRegion18,
             optSortBy,
             optTraceToken,
             optUri,
@@ -45248,6 +49381,10 @@ const completionSpec: Fig.Spec = {
                   name: "--nat-all-subnet-ip-ranges",
                   description:
                     "Allow all IP ranges of all subnetworks in the region, including primary and secondary ranges, to use NAT",
+                  args: {
+                    name: "NAT_ALL_SUBNET_IP_RANGES",
+                    description: "String",
+                  },
                 },
                 {
                   name: "--nat-custom-subnet-ip-ranges",
@@ -45279,11 +49416,19 @@ const completionSpec: Fig.Spec = {
                   name: "--nat-primary-subnet-ip-ranges",
                   description:
                     "Allow only primary IP ranges of all subnetworks in the region to use NAT",
+                  args: {
+                    name: "NAT_PRIMARY_SUBNET_IP_RANGES",
+                    description: "String",
+                  },
                 },
                 {
                   name: "--nat64-all-v6-subnet-ip-ranges",
                   description:
                     "Allow all IPv6 subnetwork ranges in the region to use NAT",
+                  args: {
+                    name: "NAT64_ALL_V6_SUBNET_IP_RANGES",
+                    description: "String",
+                  },
                 },
                 {
                   name: "--nat64-custom-v6-subnet-ip-ranges",
@@ -45986,6 +50131,10 @@ const completionSpec: Fig.Spec = {
                   name: "--nat-all-subnet-ip-ranges",
                   description:
                     "Allow all IP ranges of all subnetworks in the region, including primary and secondary ranges, to use NAT",
+                  args: {
+                    name: "NAT_ALL_SUBNET_IP_RANGES",
+                    description: "String",
+                  },
                 },
                 {
                   name: "--nat-custom-subnet-ip-ranges",
@@ -46034,11 +50183,19 @@ const completionSpec: Fig.Spec = {
                   name: "--nat-primary-subnet-ip-ranges",
                   description:
                     "Allow only primary IP ranges of all subnetworks in the region to use NAT",
+                  args: {
+                    name: "NAT_PRIMARY_SUBNET_IP_RANGES",
+                    description: "String",
+                  },
                 },
                 {
                   name: "--nat64-all-v6-subnet-ip-ranges",
                   description:
                     "Allow all IPv6 subnetwork ranges in the region to use NAT",
+                  args: {
+                    name: "NAT64_ALL_V6_SUBNET_IP_RANGES",
+                    description: "String",
+                  },
                 },
                 {
                   name: "--nat64-custom-v6-subnet-ip-ranges",
@@ -46235,7 +50392,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            optRegion17,
+            optRegion20,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -46280,7 +50437,93 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optProject,
             optQuiet,
-            optRegion17,
+            optRegion20,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the router to update",
+          },
+        },
+        {
+          name: "remove-named-set",
+          description: "Remove a named set from a Compute Engine router",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optRegion20,
+            {
+              name: "--set-name",
+              description: "Name of the named set to be removed",
+              priority: 100,
+              args: {
+                name: "SET_NAME",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the router to update",
+          },
+        },
+        {
+          name: "remove-named-set-element",
+          description:
+            "Remove an element from a named set of a Compute Engine router",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optRegion20,
+            {
+              name: "--set-element",
+              description: "CEL expression for the element",
+              priority: 100,
+              args: {
+                name: "SET_ELEMENT",
+                description: "String",
+              },
+            },
+            {
+              name: "--set-name",
+              description: "Name of the match set",
+              priority: 100,
+              args: {
+                name: "SET_NAME",
+                description: "String",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -46458,7 +50701,7 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
-            optRegion17,
+            optRegion20,
             {
               name: "--remove-advertisement-groups",
               description:
@@ -46753,15 +50996,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            {
-              name: "--region",
-              description:
-                "Region of the router to operate on. If not specified, you might be prompted to select a region (interactive mode only)",
-              args: {
-                name: "REGION",
-                description: "String",
-              },
-            },
+            optRegion19,
             {
               name: "--remove-advertisement-groups",
               description:
@@ -46872,6 +51107,7 @@ const completionSpec: Fig.Spec = {
               name: "--ip-address",
               description:
                 "The link local (IPv4) or ULA (IPv6) address of the router for this interface",
+              priority: 100,
               args: {
                 name: "IP_ADDRESS",
               },
@@ -46890,13 +51126,14 @@ const completionSpec: Fig.Spec = {
               name: "--mask-length",
               description:
                 "The subnet mask for the IP range of the interface. The interface IP address and BGP peer IP address must be selected from the subnet defined by this range",
+              priority: 100,
               args: {
                 name: "MASK_LENGTH",
               },
             },
             optProject,
             optQuiet,
-            optRegion17,
+            optRegion20,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -46973,7 +51210,7 @@ const completionSpec: Fig.Spec = {
             optPriority2,
             optProject,
             optQuiet,
-            optRegion17,
+            optRegion20,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -46984,6 +51221,61 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "upload-named-set",
+          description: "Upload a named set into a Compute Engine router",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFileFormat,
+            {
+              name: "--file-name",
+              description: "Local path to the file defining the named set",
+              priority: 100,
+              args: {
+                name: "FILE_NAME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description:
+                "Region of the router to upload the named set to. If not specified, you might be prompted to select a region (interactive mode only)",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            {
+              name: "--set-name",
+              description: "Name of the named set to add/replace",
+              args: {
+                name: "SET_NAME",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description: "Name of the router to upload the named set to",
+          },
+        },
+        {
           name: "upload-route-policy",
           description: "Upload a route policy into a Compute Engine router",
           options: [
@@ -46991,16 +51283,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
-            {
-              name: "--file-format",
-              description:
-                "Format of the file passed to --file-name. _FILE_FORMAT_ must be one of: *json*, *yaml*",
-              args: {
-                name: "FILE_FORMAT",
-                description: "String",
-                suggestions: ["json", "yaml"],
-              },
-            },
+            optFileFormat,
             {
               name: "--file-name",
               description: "Local path to the file defining the policy",
@@ -47425,6 +51708,7 @@ const completionSpec: Fig.Spec = {
           name: "--scp-flag",
           description:
             "Extra flag to be sent to scp. This flag may be repeated",
+          isRepeatable: true,
           args: {
             name: "SCP_FLAG",
             description: "String",
@@ -47569,7 +51853,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--traffic-granularity-configs",
               description:
-                "Specify up to 2 configs matching a specifc type/value of traffic",
+                "Specify up to 2 configs matching a specific type/value of traffic",
               args: {
                 name: "type=TYPE,value=VALUE,enableEachUniqueValue=ENABLE_EACH_UNIQUE_VALUE;...",
                 description: "List",
@@ -47633,7 +51917,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            optRegion18,
+            optRegion21,
             {
               name: "--size",
               description: "Size of the field in bytes. Valid values: 1-4",
@@ -47710,7 +51994,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal11,
+            optNoGlobal13,
             optProject,
             optQuiet,
             {
@@ -47813,7 +52097,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal11,
+            optNoGlobal13,
             optProject,
             optQuiet,
             {
@@ -47875,7 +52159,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal11,
+            optNoGlobal13,
             optProject,
             optQuiet,
             {
@@ -47937,7 +52221,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal11,
+            optNoGlobal13,
             optProject,
             optQuiet,
             {
@@ -47970,7 +52254,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -47978,7 +52262,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -48085,7 +52369,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optProject,
             optQuiet,
-            optRegion18,
+            optRegion21,
             optTraceToken,
             {
               name: "--user-defined-field-name",
@@ -48139,6 +52423,16 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 {
+                  name: "--request-body-to-exclude",
+                  description:
+                    "Adds a request body to the request field exclusions associated with the rule set and rule IDs (if provided). This flag specifies a request body to exclude from inspection during preconfigured WAF evaluation",
+                  isRepeatable: true,
+                  args: {
+                    name: "REQUEST_BODY_TO_EXCLUDE",
+                    description: "Dict",
+                  },
+                },
+                {
                   name: "--request-cookie-to-exclude",
                   description:
                     "Adds a request cookie to the request field exclusions associated with the rule set and rule IDs (if given). This specifies a request cookie whose value will be excluded from inspection during preconfigured WAF evaluation",
@@ -48178,7 +52472,7 @@ const completionSpec: Fig.Spec = {
                     description: "Dict",
                   },
                 },
-                optSecurityPolicy2,
+                optSecurityPolicy,
                 {
                   name: "--target-rule-ids",
                   description:
@@ -48276,7 +52570,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--enforce-on-key",
                   description:
-                    "Different key types available to enforce the rate limit threshold limit on: - ``ip'': each client IP address has this limit enforced separately - ``all'': a single limit is applied to all requests matching this rule - ``http-header'': key type takes the value of the HTTP header configured in enforce-on-key-name as the key value - ``xff-ip'': takes the original IP address specified in the X-Forwarded-For header as the key - ``http-cookie'': key type takes the value of the HTTP cookie configured in enforce-on-key-name as the key value - ``http-path'': key type takes the value of the URL path in the request - ``sni'': key type takes the value of the server name indication from the TLS session of the HTTPS request - ``region-code'': key type takes the value of the region code from which the request originates - ``tls-ja3-fingerprint'': key type takes the value of JA3 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3 - ``user-ip'': key type takes the IP address of the originating client, which is resolved based on user-ip-request-headers configured with the security policy - ``tls-ja4-fingerprint'': key type takes the value of JA4 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3",
+                    "Different key types available to enforce the rate limit threshold limit on: - ``ip'': each client IP address has this limit enforced separately - ``all'': a single limit is applied to all requests matching this rule - ``http-header'': key type takes the value of the HTTP header configured in enforce-on-key-name as the key value - ``xff-ip'': takes the original IP address specified in the X-Forwarded-For header as the key - ``http-cookie'': key type takes the value of the HTTP cookie configured in enforce-on-key-name as the key value - ``http-path'': key type takes the value of the URL path in the request - ``sni'': key type takes the value of the server name indication from the TLS session of the HTTPS request - ``region-code'': key type takes the value of the region code from which the request originates - ``tls-ja3-fingerprint'': key type takes the value of JA3 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3 - ``user-ip'': key type takes the IP address of the originating client, which is resolved based on user-ip-request-headers configured with the security policy - ``tls-ja4-fingerprint'': key type takes the value of JA4 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3 - ``asn'': key type takes the value of the Autonomous System Number from which the request originates",
                   args: {
                     name: "ENFORCE_ON_KEY",
                     suggestions: [
@@ -48291,6 +52585,7 @@ const completionSpec: Fig.Spec = {
                       "tls-ja3-fingerprint",
                       "user-ip",
                       "tls-ja4-fingerprint",
+                      "asn",
                     ],
                   },
                 },
@@ -48299,7 +52594,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Specify up to 3 key type/name pairs to rate limit. Valid key types are:",
                   args: {
-                    name: "all,ip,xff-ip,http-cookie=HTTP_COOKIE,http-header=HTTP_HEADER,http-path,sni,region-code,tls-ja3-fingerprint,user-ip,tls-ja4-fingerprint",
+                    name: "all,ip,xff-ip,http-cookie=HTTP_COOKIE,http-header=HTTP_HEADER,http-path,sni,region-code,tls-ja3-fingerprint,user-ip,tls-ja4-fingerprint,asn",
                     description: "List",
                   },
                 },
@@ -48511,7 +52806,7 @@ const completionSpec: Fig.Spec = {
                     description: "Dict",
                   },
                 },
-                optSecurityPolicy2,
+                optSecurityPolicy,
                 optSrcIpRanges2,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -48551,7 +52846,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optSecurityPolicy2,
+                optSecurityPolicy,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -48592,7 +52887,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optSecurityPolicy2,
+                optSecurityPolicy,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -48630,6 +52925,16 @@ const completionSpec: Fig.Spec = {
                   args: {
                     name: "REGION",
                     description: "String",
+                  },
+                },
+                {
+                  name: "--request-body-to-exclude",
+                  description:
+                    "Removes a request body from the existing request field exclusions associated with the rule set and rule IDs (if provided)",
+                  isRepeatable: true,
+                  args: {
+                    name: "REQUEST_BODY_TO_EXCLUDE",
+                    description: "Dict",
                   },
                 },
                 {
@@ -48672,7 +52977,7 @@ const completionSpec: Fig.Spec = {
                     description: "Dict",
                   },
                 },
-                optSecurityPolicy2,
+                optSecurityPolicy,
                 {
                   name: "--target-rule-ids",
                   description:
@@ -48769,7 +53074,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--enforce-on-key",
                   description:
-                    "Different key types available to enforce the rate limit threshold limit on: - ``ip'': each client IP address has this limit enforced separately - ``all'': a single limit is applied to all requests matching this rule - ``http-header'': key type takes the value of the HTTP header configured in enforce-on-key-name as the key value - ``xff-ip'': takes the original IP address specified in the X-Forwarded-For header as the key - ``http-cookie'': key type takes the value of the HTTP cookie configured in enforce-on-key-name as the key value - ``http-path'': key type takes the value of the URL path in the request - ``sni'': key type takes the value of the server name indication from the TLS session of the HTTPS request - ``region-code'': key type takes the value of the region code from which the request originates - ``tls-ja3-fingerprint'': key type takes the value of JA3 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3 - ``user-ip'': key type takes the IP address of the originating client, which is resolved based on user-ip-request-headers configured with the security policy - ``tls-ja4-fingerprint'': key type takes the value of JA4 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3",
+                    "Different key types available to enforce the rate limit threshold limit on: - ``ip'': each client IP address has this limit enforced separately - ``all'': a single limit is applied to all requests matching this rule - ``http-header'': key type takes the value of the HTTP header configured in enforce-on-key-name as the key value - ``xff-ip'': takes the original IP address specified in the X-Forwarded-For header as the key - ``http-cookie'': key type takes the value of the HTTP cookie configured in enforce-on-key-name as the key value - ``http-path'': key type takes the value of the URL path in the request - ``sni'': key type takes the value of the server name indication from the TLS session of the HTTPS request - ``region-code'': key type takes the value of the region code from which the request originates - ``tls-ja3-fingerprint'': key type takes the value of JA3 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3 - ``user-ip'': key type takes the IP address of the originating client, which is resolved based on user-ip-request-headers configured with the security policy - ``tls-ja4-fingerprint'': key type takes the value of JA4 TLS/SSL fingerprint if the client connects using HTTPS, HTTP/2 or HTTP/3 - ``asn'': key type takes the value of the Autonomous System Number from which the request originates",
                   args: {
                     name: "ENFORCE_ON_KEY",
                     suggestions: [
@@ -48784,6 +53089,7 @@ const completionSpec: Fig.Spec = {
                       "tls-ja3-fingerprint",
                       "user-ip",
                       "tls-ja4-fingerprint",
+                      "asn",
                     ],
                   },
                 },
@@ -48792,7 +53098,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Specify up to 3 key type/name pairs to rate limit. Valid key types are:",
                   args: {
-                    name: "all,ip,xff-ip,http-cookie=HTTP_COOKIE,http-header=HTTP_HEADER,http-path,sni,region-code,tls-ja3-fingerprint,user-ip,tls-ja4-fingerprint",
+                    name: "all,ip,xff-ip,http-cookie=HTTP_COOKIE,http-header=HTTP_HEADER,http-path,sni,region-code,tls-ja3-fingerprint,user-ip,tls-ja4-fingerprint,asn",
                     description: "List",
                   },
                 },
@@ -49004,7 +53310,7 @@ const completionSpec: Fig.Spec = {
                     description: "Dict",
                   },
                 },
-                optSecurityPolicy2,
+                optSecurityPolicy,
                 optSrcIpRanges2,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -49045,6 +53351,12 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             optBillingProject,
+            {
+              name: "--clear-network-ddos-impacted-baseline-threshold",
+              description:
+                "If provided, clears the Network DDoS impacted baseline threshold from the security policy",
+              hidden: true,
+            },
             optConfiguration,
             {
               name: "--description",
@@ -49110,6 +53422,26 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--network-ddos-adaptive-protection",
+              description:
+                "The DDoS adaptive protection level for network load balancing and instances with external IPs",
+              hidden: true,
+              args: {
+                name: "NETWORK_DDOS_ADAPTIVE_PROTECTION",
+                suggestions: ["DISABLED", "ENABLED", "PREVIEW"],
+              },
+            },
+            {
+              name: "--network-ddos-impacted-baseline-threshold",
+              description:
+                "DDoS Protection for Network Load Balancers (and VMs with public IPs) builds DDoS mitigations that minimize collateral damage. It quantifies this as the fraction of a non-abuse baseline that's inadvertently blocked. Rules whose collateral damage exceeds ddosImpactedBaselineThreshold will not be deployed. Using a lower value will prioritize keeping collateral damage low, possibly at the cost of its effectiveness in rate limiting some or all of the attack. It should typically be unset, so Advanced DDoS (and Adaptive Protection) uses the best mitigation it can find. Setting the threshold is advised if there are logs for false positive detections with high collateral damage, and will cause Advanced DDoS to attempt to find a less aggressive rule that satisfies the constraint. If a suitable rule cannot be found, the system falls back to either no mitigation for smaller attacks or broader network throttles for larger ones",
+              hidden: true,
+              args: {
+                name: "NETWORK_DDOS_IMPACTED_BASELINE_THRESHOLD",
+                description: "Float",
+              },
+            },
+            {
               name: "--network-ddos-protection",
               description:
                 "The DDoS protection level for network load balancing and instances with external IPs. _NETWORK_DDOS_PROTECTION_ must be one of: *STANDARD*, *ADVANCED*, *ADVANCED_PREVIEW*",
@@ -49119,12 +53451,18 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--no-clear-network-ddos-impacted-baseline-threshold",
+              description:
+                "If provided, clears the Network DDoS impacted baseline threshold from the security policy",
+              hidden: true,
+            },
+            {
               name: "--no-enable-layer7-ddos-defense",
               description:
                 "Whether to enable Cloud Armor Layer 7 DDoS Defense Adaptive Protection",
               hidden: true,
             },
-            optNoGlobal11,
+            optNoGlobal13,
             optProject,
             optQuiet,
             {
@@ -49136,7 +53474,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optRegion18,
+            optRegion21,
             optTraceToken,
             {
               name: "--user-ip-request-headers",
@@ -49202,6 +53540,7 @@ const completionSpec: Fig.Spec = {
               name: "--consumer-accept-list",
               description:
                 "Specifies which consumer projects or networks are allowed to connect to the service attachment. Each project or network has a connection limit. A given service attachment can manage connections at either the project or network level. Therefore, both the accept and reject lists for a given service attachment must contain either only projects or only networks",
+              isRepeatable: true,
               args: {
                 name: "PROJECT_OR_NETWORK=LIMIT",
                 description: "Dict",
@@ -49252,6 +53591,15 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
+            {
+              name: "--nat-ips-per-endpoint",
+              description:
+                "The number of NAT IP addresses to be allocated per connected endpoint",
+              args: {
+                name: "NAT_IPS_PER_ENDPOINT",
+                description: "Int",
+              },
+            },
             {
               name: "--nat-subnets",
               description:
@@ -49477,6 +53825,45 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "set-iam-policy",
+          description:
+            "Set the IAM policy for a Compute Engine service attachment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optRegion22,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: [
+            {
+              name: "SERVICE_ATTACHMENT",
+              description:
+                "ID of the service attachment or fully qualified identifier for the service attachment",
+            },
+            {
+              name: "POLICY_FILE",
+              description:
+                "Path to a local JSON or YAML formatted file containing a valid policy",
+              template: "filepaths",
+            },
+          ],
+        },
+        {
           name: "update",
           description: "Update a Google Compute Engine service attachment",
           options: [
@@ -49497,6 +53884,7 @@ const completionSpec: Fig.Spec = {
               name: "--consumer-accept-list",
               description:
                 "Specifies which consumer projects/networks/endpoints are allowed to connect to the service attachment. A connection limit is required for each accepted project/network (optional for endpoints). For a given service attachment, consumer accept and reject lists must contain entries of the same type: all projects, all networks or all endpoints",
+              isRepeatable: true,
               args: {
                 name: "PROJECT_OR_NETWORK_OR_ENDPOINT=LIMIT",
                 description: "Dict",
@@ -49534,6 +53922,15 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
+            {
+              name: "--nat-ips-per-endpoint",
+              description:
+                "The number of NAT IP addresses to be allocated per connected endpoint",
+              args: {
+                name: "NAT_IPS_PER_ENDPOINT",
+                description: "Int",
+              },
+            },
             {
               name: "--nat-subnets",
               description:
@@ -50230,20 +54627,33 @@ const completionSpec: Fig.Spec = {
             {
               name: "--guest-flush",
               description:
-                "Create an application-consistent snapshot by informing the OS to prepare for the snapshot process. Currently only supported for creating snapshots of disks attached to Windows instances",
+                "Create an application-consistent snapshot. If the disk is attached to a Windows VM instance, this creates a Volume Shadow Copy Service (VSS) of the disk. For Linux instances, Compute Engine executes pre- and post-snapshot scripts before and after creating the snapshot of the disk. Before you run this command, you must have already saved the scripts on the instance in the directory `/etc/google/snapshots/`",
             },
             {
               name: "--help",
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            optKmsKey,
+            {
+              name: "--kms-key-service-account",
+              description:
+                "Service account email to use when requesting encryption for the specified KMS key",
+              args: {
+                name: "KMS_KEY_SERVICE_ACCOUNT",
+                description: "String",
+              },
+            },
+            optKmsKeyring,
+            optKmsLocation,
+            optKmsProject,
             optLabels2,
             optLogHttp,
             optNoAsync,
             {
               name: "--no-guest-flush",
               description:
-                "Create an application-consistent snapshot by informing the OS to prepare for the snapshot process. Currently only supported for creating snapshots of disks attached to Windows instances",
+                "Create an application-consistent snapshot. If the disk is attached to a Windows VM instance, this creates a Volume Shadow Copy Service (VSS) of the disk. For Linux instances, Compute Engine executes pre- and post-snapshot scripts before and after creating the snapshot of the disk. Before you run this command, you must have already saved the scripts on the instance in the directory `/etc/google/snapshots/`",
               hidden: true,
             },
             optProject,
@@ -50297,7 +54707,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--source-disk-key-file",
               description:
-                "Path to the customer-supplied encryption key of the source disk. Required if the source disk is protected by a customer-supplied encryption key",
+                "(DEPRECATED) Path to the customer-supplied encryption key of the source disk. Required if the source disk is protected by a customer-supplied encryption key",
+              deprecated: true,
               args: {
                 name: "FILE",
                 description: "String",
@@ -50334,7 +54745,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--source-instant-snapshot-key-file",
               description:
-                "Path to the customer-supplied encryption key of the source instant snapshot. Required if the source instant snapshot is protected by a customer-supplied encryption key",
+                "(DEPRECATED) Path to the customer-supplied encryption key of the source instant snapshot. Required if the source instant snapshot is protected by a customer-supplied encryption key",
+              deprecated: true,
               args: {
                 name: "FILE",
                 description: "String",
@@ -50603,6 +55015,45 @@ const completionSpec: Fig.Spec = {
               template: "filepaths",
             },
           ],
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine standard or archive snapshot",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--permissions",
+              description: "The permissions to test",
+              priority: 100,
+              args: {
+                name: "PERMISSION",
+                description: "List",
+              },
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "SNAPSHOT_NAME",
+            description:
+              "ID of the snapshot or fully qualified identifier for the snapshot",
+          },
         },
         {
           name: "update",
@@ -50880,7 +55331,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone14,
+                optZone13,
               ],
               args: {
                 name: "NAME",
@@ -50909,7 +55360,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone14,
+                optZone13,
               ],
               args: {
                 name: "NAME",
@@ -50938,7 +55389,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone14,
+                optZone13,
               ],
               args: {
                 name: "NAME",
@@ -51047,7 +55498,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone14,
+                optZone13,
               ],
               args: {
                 name: "NAME",
@@ -51095,7 +55546,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone14,
+                optZone13,
               ],
               args: {
                 name: "NAME",
@@ -51207,11 +55658,43 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone14,
+                optZone13,
               ],
               args: {
                 name: "NAME",
                 description: "Name of the node group to operate on",
+              },
+            },
+            {
+              name: "test-iam-permissions",
+              description:
+                "Test IAM permissions for a Compute Engine node group",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optPermissions4,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optZone3,
+              ],
+              args: {
+                name: "NODE_GROUP",
+                description:
+                  "ID of the node_group or fully qualified identifier for the node_group",
               },
             },
             {
@@ -51310,7 +55793,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optZone14,
+                optZone13,
               ],
               args: {
                 name: "NAME",
@@ -51365,7 +55848,7 @@ const completionSpec: Fig.Spec = {
                 optMember,
                 optProject,
                 optQuiet,
-                optRegion19,
+                optRegion22,
                 optRole,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -51434,6 +55917,7 @@ const completionSpec: Fig.Spec = {
                   name: "--node-affinity-labels",
                   description:
                     "Labels to use for node affinity, which will be used in instance scheduling. This corresponds to the `--node-affinity` flag on `compute instances create` and `compute instance-templates create`",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
@@ -51459,7 +55943,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRegion14,
+                optRegion15,
                 {
                   name: "--server-binding",
                   description:
@@ -51500,7 +55984,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion14,
+                optRegion15,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -51529,7 +56013,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion14,
+                optRegion15,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -51562,7 +56046,7 @@ const completionSpec: Fig.Spec = {
                 optPageSize,
                 optProject,
                 optQuiet,
-                optRegion19,
+                optRegion22,
                 optSortBy,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -51625,7 +56109,7 @@ const completionSpec: Fig.Spec = {
                 optMember2,
                 optProject,
                 optQuiet,
-                optRegion19,
+                optRegion22,
                 optRole2,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -51657,7 +56141,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optProject,
                 optQuiet,
-                optRegion19,
+                optRegion22,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
@@ -51675,6 +56159,38 @@ const completionSpec: Fig.Spec = {
                   template: "filepaths",
                 },
               ],
+            },
+            {
+              name: "test-iam-permissions",
+              description:
+                "Test IAM permissions for a Compute Engine sole-tenancy node template",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optPermissions3,
+                optProject,
+                optQuiet,
+                optRegion22,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "NODE_TEMPLATE",
+                description:
+                  "ID of the node_template or fully qualified identifier for the node_template",
+              },
             },
           ],
           options: [
@@ -52134,7 +56650,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -52142,7 +56658,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -52239,7 +56755,7 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["1.0", "1.1", "1.2", "1.3"],
               },
             },
-            optNoGlobal2,
+            optNoGlobal3,
             {
               name: "--post-quantum-key-exchange",
               description:
@@ -52354,7 +56870,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal2,
+            optNoGlobal3,
             optProject,
             optQuiet,
             {
@@ -52387,7 +56903,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -52395,7 +56911,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -52496,7 +57012,7 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["1.0", "1.1", "1.2", "1.3"],
               },
             },
-            optNoGlobal2,
+            optNoGlobal3,
             {
               name: "--post-quantum-key-exchange",
               description:
@@ -52808,6 +57324,16 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--share-with",
+              description:
+                "Specify a comma-separated list of projects to share the storage pool with. List projects using project IDs or project numbers",
+              hidden: true,
+              args: {
+                name: "SHARE_WITH,SHARE_WITH,...",
+                description: "List",
+              },
+            },
+            {
               name: "--storage-pool-type",
               description:
                 "ID of the storage pool type or fully qualified identifier for the storage pool type",
@@ -53034,6 +57560,16 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
+            {
+              name: "--add-share-with",
+              description:
+                "Projects to add to storage pool share list. Specify a comma-separated list of projects to add. List projects using project IDs or project numbers. If this flag is used (--add-share-with=projects), at least one project must be provided",
+              hidden: true,
+              args: {
+                name: "SHARE_WITH,SHARE_WITH,...",
+                description: "List",
+              },
+            },
             optAsync,
             optBillingProject,
             optConfiguration,
@@ -53043,6 +57579,30 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "DESCRIPTION",
                 description: "String",
+              },
+            },
+            {
+              name: "--exapool-capacity-optimized-capacity",
+              description:
+                "Provisioned capacity-optimized capacity of the exapool. Can only be specified for Exapool storage pools",
+              args: {
+                name: "EXAPOOL_CAPACITY_OPTIMIZED_CAPACITY",
+              },
+            },
+            {
+              name: "--exapool-read-optimized-capacity",
+              description:
+                "Provisioned read-optimized capacity of the exapool. Can only be specified for Exapool storage pools",
+              args: {
+                name: "EXAPOOL_READ_OPTIMIZED_CAPACITY",
+              },
+            },
+            {
+              name: "--exapool-write-optimized-capacity",
+              description:
+                "Provisioned write-optimized capacity of the exapool. Can only be specified for Exapool storage pools",
+              args: {
+                name: "EXAPOOL_WRITE_OPTIMIZED_CAPACITY",
               },
             },
             optFlagsFile,
@@ -53080,6 +57640,16 @@ const completionSpec: Fig.Spec = {
               },
             },
             optQuiet,
+            {
+              name: "--remove-share-with",
+              description:
+                "Projects to remove from storage pool share list. Specify a comma-separated list of projects to remove. List projects using project IDs or project numbers. If this flag is used (--remove-share-with=projects), at least one project must be provided",
+              hidden: true,
+              args: {
+                name: "SHARE_WITH,SHARE_WITH,...",
+                description: "List",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -53337,7 +57907,7 @@ const completionSpec: Fig.Spec = {
             optHttpKeepAliveTimeoutSec,
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal12,
+            optNoGlobal14,
             optNoGlobalUrlMap,
             optProject,
             optQuiet,
@@ -53438,7 +58008,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal12,
+            optNoGlobal14,
             optProject,
             optQuiet,
             {
@@ -53489,7 +58059,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal12,
+            optNoGlobal14,
             optProject,
             optQuiet,
             {
@@ -53531,7 +58101,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal12,
+            optNoGlobal14,
             optProject,
             optQuiet,
             {
@@ -53573,7 +58143,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -53581,7 +58151,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -53639,7 +58209,7 @@ const completionSpec: Fig.Spec = {
                 "Clears the previously configured HTTP keepalive timeout",
               hidden: true,
             },
-            optNoGlobal12,
+            optNoGlobal14,
             optNoGlobalUrlMap,
             optProject,
             optQuiet,
@@ -53749,7 +58319,7 @@ const completionSpec: Fig.Spec = {
             optHttpKeepAliveTimeoutSec,
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal13,
+            optNoGlobal15,
             {
               name: "--no-global-ssl-certificates",
               description: "If set, the ssl certificates are global",
@@ -53915,7 +58485,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal13,
+            optNoGlobal15,
             optProject,
             optQuiet,
             {
@@ -53966,7 +58536,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal13,
+            optNoGlobal15,
             optProject,
             optQuiet,
             {
@@ -54008,7 +58578,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal13,
+            optNoGlobal15,
             optProject,
             optQuiet,
             {
@@ -54050,7 +58620,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -54058,7 +58628,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -54077,6 +58647,48 @@ const completionSpec: Fig.Spec = {
               "(DEPRECATED) If provided, show details for the specified names and/or URIs of resources",
             isVariadic: true,
             isOptional: true,
+          },
+        },
+        {
+          name: "set-quic-override",
+          description:
+            "Set the QUIC override policy for a Compute Engine target HTTPS proxy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            {
+              name: "--quic-override",
+              description:
+                "QUIC policy for the TargetHttpsProxy resource. _QUIC_OVERRIDE_ must be one of:",
+              priority: 100,
+              args: {
+                name: "QUIC_OVERRIDE",
+                suggestions: ["disable", "enable", "none"],
+              },
+            },
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "TARGET_HTTPS_PROXY",
+            description:
+              "ID of the target HTTPS proxy or fully qualified identifier for the target HTTPS proxy",
           },
         },
         {
@@ -54174,7 +58786,7 @@ const completionSpec: Fig.Spec = {
                 "Removes any attached SSL policy from the HTTPS proxy",
               hidden: true,
             },
-            optNoGlobal13,
+            optNoGlobal15,
             {
               name: "--no-global-ssl-certificates",
               description: "If set, the ssl certificates are global",
@@ -55313,12 +59925,59 @@ const completionSpec: Fig.Spec = {
             optPageSize,
             optProject,
             optQuiet,
+            optRegexp2,
             optSortBy,
             optTraceToken,
             optUri,
             optUserOutputEnabled,
             optVerbosity,
           ],
+          args: {
+            name: "NAME",
+            description:
+              "(DEPRECATED) If provided, show details for the specified names and/or URIs of resources",
+            isVariadic: true,
+            isOptional: true,
+          },
+        },
+        {
+          name: "test-iam-permissions",
+          description:
+            "Test IAM permissions for a Compute Engine target SSL proxy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--permissions",
+              description: "Permissions to test",
+              priority: 100,
+              args: {
+                name: "PERMISSIONS",
+                description: "List",
+              },
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "TARGET_SSL_PROXY",
+            description:
+              "ID of the target SSL proxy or fully qualified identifier for the target SSL proxy",
+          },
         },
         {
           name: "update",
@@ -55485,6 +60144,20 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--load-balancing-scheme",
+              description:
+                "Specifies the load balancing scheme for the target TCP proxy. _LOAD_BALANCING_SCHEME_ must be one of:",
+              args: {
+                name: "LOAD_BALANCING_SCHEME",
+                description: "String",
+                suggestions: [
+                  "EXTERNAL",
+                  "EXTERNAL_MANAGED",
+                  "INTERNAL_MANAGED",
+                ],
+              },
+            },
             optLogHttp,
             {
               name: "--no-global",
@@ -55628,7 +60301,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -55636,7 +60309,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -55655,6 +60328,36 @@ const completionSpec: Fig.Spec = {
               "(DEPRECATED) If provided, show details for the specified names and/or URIs of resources",
             isVariadic: true,
             isOptional: true,
+          },
+        },
+        {
+          name: "test-iam-permissions",
+          description: "Test IAM permissions for a target TCP proxy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "NAME",
+            description:
+              "Name of the target TCP proxy to test IAM permissions for",
           },
         },
         {
@@ -56130,6 +60833,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--data-disk",
                   description: "Additional data disks for the TPU VM",
+                  isRepeatable: true,
                   args: {
                     name: "DATA_DISK",
                   },
@@ -56615,6 +61319,7 @@ const completionSpec: Fig.Spec = {
                   name: "--scp-flag",
                   description:
                     "Additional flags to be passed to *scp(1)*. This flag may be repeated",
+                  isRepeatable: true,
                   args: {
                     name: "SCP_FLAG",
                     description: "String",
@@ -56960,6 +61665,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--data-disk",
                   description: "Additional data disks for the TPU VM",
+                  isRepeatable: true,
                   args: {
                     name: "DATA_DISK",
                   },
@@ -57321,6 +62027,7 @@ const completionSpec: Fig.Spec = {
                   name: "--scp-flag",
                   description:
                     "Additional flags to be passed to *scp(1)*. This flag may be repeated",
+                  isRepeatable: true,
                   args: {
                     name: "SCP_FLAG",
                     description: "String",
@@ -57633,7 +62340,15 @@ const completionSpec: Fig.Spec = {
                 },
                 optProject,
                 optQuiet,
-                optRemoveLabels,
+                {
+                  name: "--remove-labels",
+                  description:
+                    "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+                  args: {
+                    name: "KEY",
+                    description: "List",
+                  },
+                },
                 {
                   name: "--remove-metadata",
                   description:
@@ -57942,7 +62657,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal3,
+            optNoGlobal4,
             {
               name: "--path-matcher-name",
               description:
@@ -58058,7 +62773,7 @@ const completionSpec: Fig.Spec = {
                 "If provided and a path matcher is orphaned as a result of this command, the command removes the orphaned path matcher instead of failing",
               hidden: true,
             },
-            optNoGlobal3,
+            optNoGlobal4,
             {
               name: "--path-matcher-name",
               description: "The name to assign to the path matcher",
@@ -58135,7 +62850,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal3,
+            optNoGlobal4,
             optProject,
             optQuiet,
             {
@@ -58224,7 +62939,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal3,
+            optNoGlobal4,
             optProject,
             optQuiet,
             {
@@ -58266,7 +62981,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal3,
+            optNoGlobal4,
             optProject,
             optQuiet,
             optRegion4,
@@ -58309,7 +63024,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal3,
+            optNoGlobal4,
             optProject,
             optQuiet,
             {
@@ -58351,7 +63066,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal3,
+            optNoGlobal4,
             optProject,
             optQuiet,
             {
@@ -58389,16 +63104,39 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             optAsync,
+            {
+              name: "--backend-bucket",
+              description:
+                "If set, this invalidation will apply only to requests routed to the specified backend bucket. Either the id of a backend bucket in this project, or the full resource URI can be specified, e.g., `projects/PROJECT_NUMBER/global/backendBuckets/BACKEND_BUCKET`",
+              args: {
+                name: "BACKEND_BUCKET",
+                description: "String",
+              },
+            },
+            {
+              name: "--backend-service",
+              description:
+                "If set, this invalidation will apply only to requests routed to the specified backend service. Either the id of a backend service in this project, or the full resource URI can be specified, e.g., `projects/PROJECT_NUMBER/global/backendServices/BACKEND_SERVICE`",
+              args: {
+                name: "BACKEND_SERVICE",
+                description: "String",
+              },
+            },
             optBillingProject,
             optConfiguration,
+            {
+              name: "--content-type",
+              description:
+                "If set, this invalidation rule will only apply to responses with the given Content-Type header. Content-type parameters are not allowed in a rule, and they are ignored from the response when matching",
+              args: {
+                name: "CONTENT_TYPE",
+                description: "String",
+              },
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
-            {
-              name: "--global",
-              description:
-                "(Default) The URL map is global. Regional URL maps are not supported",
-            },
+            optGlobal,
             {
               name: "--help",
               description: "Display detailed help",
@@ -58406,25 +63144,28 @@ const completionSpec: Fig.Spec = {
             {
               name: "--host",
               description:
-                "If set, this invalidation will apply only to requests to the specified host",
+                "If set, this invalidation will apply only to requests to the specified host. The leftmost label may be a wildcard. If present, the `*` must be the first character of the host, followed immediately by a `.` character",
               args: {
                 name: "HOST",
                 description: "String",
               },
             },
+            {
+              name: "--http-status",
+              description:
+                "If set, this invalidation will apply only to cached responses with the specified HTTP status code. Valid range is 200 to 599",
+              args: {
+                name: "HTTP_STATUS",
+              },
+            },
             optImpersonateServiceAccount,
             optLogHttp,
             optNoAsync,
-            {
-              name: "--no-global",
-              description:
-                "(Default) The URL map is global. Regional URL maps are not supported",
-              hidden: true,
-            },
+            optNoGlobal,
             {
               name: "--path",
               description:
-                "A path specifying which objects to invalidate. PATH must start with ``/'' and the only place a ``*'' is allowed is at the end following a ``/''. It will be matched against URL paths, which do not include scheme, host, or any text after the first ``?'' or ``#'' (and those characters are not allowed here). For example, for the URL ``https://example.com/whatever/x.html?a=b'', the path is ``/whatever/x.html''",
+                "A path specifying which objects to invalidate. PATH must start with ``/'' and the only place a ``*'' is allowed is at the end of the path. It will be matched against URL paths, which do not include scheme, host, or any text after the first ``?'' or ``#'' (and those characters are not allowed here). For example, for the URL ``https://example.com/whatever/x.html?a=b'', the path is ``/whatever/x.html''",
               args: {
                 name: "PATH",
                 description: "String",
@@ -58471,7 +63212,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            optGlobal,
+            optGlobal2,
             {
               name: "--help",
               description: "Display detailed help",
@@ -58479,7 +63220,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optNoGlobal,
+            optNoGlobal2,
             optNoUri,
             optPageSize,
             optProject,
@@ -58511,11 +63252,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            {
-              name: "--global",
-              description:
-                "(Default) The URL map is global. Regional URL maps are not supported",
-            },
+            optGlobal,
             {
               name: "--help",
               description: "Display detailed help",
@@ -58530,12 +63267,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
-            {
-              name: "--no-global",
-              description:
-                "(Default) The URL map is global. Regional URL maps are not supported",
-              hidden: true,
-            },
+            optNoGlobal,
             optProject,
             optQuiet,
             {
@@ -58597,7 +63329,7 @@ const completionSpec: Fig.Spec = {
                 "If provided and a path matcher is orphaned as a result of this command, the command removes the orphaned path matcher instead of failing",
               hidden: true,
             },
-            optNoGlobal3,
+            optNoGlobal4,
             optProject,
             optQuiet,
             optRegion4,
@@ -58631,7 +63363,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal3,
+            optNoGlobal4,
             {
               name: "--path-matcher-name",
               description: "The name of the path matcher to remove",
@@ -58693,7 +63425,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optNoGlobal3,
+            optNoGlobal4,
             optProject,
             optQuiet,
             optRegion4,
@@ -58704,6 +63436,46 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "URL_MAP",
             description: "Name of the URL map to operate on",
+          },
+        },
+        {
+          name: "test-iam-permissions",
+          description: "Test IAM permissions for a Compute Engine URL map",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optGlobal,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoGlobal,
+            optPermissions2,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description: "Region of the URL map to test IAM permissions for",
+              hidden: true,
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "URL_MAP",
+            description: "Name of the URL map to test IAM permissions for",
           },
         },
         {
@@ -58737,7 +63509,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
-            optNoGlobal3,
+            optNoGlobal4,
             optProject,
             optQuiet,
             {
@@ -59035,6 +63807,37 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "test-iam-permissions",
+          description: "Test IAM permissions for a Compute Engine VPN gateway",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optPermissions3,
+            optProject,
+            optQuiet,
+            optRegion22,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "VPN_GATEWAY",
+            description:
+              "ID of the VPN gateway or fully qualified identifier for the VPN gateway",
+          },
+        },
+        {
           name: "update",
           description: "Update a Compute Engine Highly Available VPN gateway",
           options: [
@@ -59260,7 +64063,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--phase2-pfs",
-              description: "Phase 2 perfect forward secerecy algorithms",
+              description: "Phase 2 perfect forward secrecy algorithms",
               args: {
                 name: "ALGORITHMS",
                 description: "List",

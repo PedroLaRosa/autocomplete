@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -19,10 +19,16 @@ const optAccount: Fig.Option = {
   },
 };
 
+const optAsync: Fig.Option = {
+  name: "--async",
+  description:
+    "Return immediately, without waiting for the operation in progress to complete",
+};
+
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -38,7 +44,7 @@ const optClearLabels: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -95,7 +101,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -115,7 +121,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -172,6 +178,7 @@ const optKmsProject: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -184,6 +191,17 @@ const optLimit: Fig.Option = {
     "Maximum number of resources to list. The default is *unlimited*. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "LIMIT",
+  },
+};
+
+const optLocation: Fig.Option = {
+  name: "--location",
+  description:
+    "ID of the location or fully qualified identifier for the location",
+  priority: 100,
+  args: {
+    name: "LOCATION",
+    description: "String",
   },
 };
 
@@ -211,6 +229,13 @@ const optNetwork: Fig.Option = {
     name: "NETWORK",
     description: "String",
   },
+};
+
+const optNoAsync: Fig.Option = {
+  name: "--no-async",
+  description:
+    "Return immediately, without waiting for the operation in progress to complete",
+  hidden: true,
 };
 
 const optNoClearLabels: Fig.Option = {
@@ -353,6 +378,7 @@ const optRemoveLabels: Fig.Option = {
   name: "--remove-labels",
   description:
     "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
@@ -383,6 +409,7 @@ const optTrafficSplit: Fig.Option = {
   name: "--traffic-split",
   description:
     "List of pairs of deployed model id and value to set as traffic split",
+  isRepeatable: true,
   args: {
     name: "DEPLOYED_MODEL_ID=VALUE",
     description: "Dict",
@@ -393,6 +420,7 @@ const optUpdateLabels: Fig.Option = {
   name: "--update-labels",
   description:
     "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -414,7 +442,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -470,6 +498,7 @@ const completionSpec: Fig.Spec = {
               name: "--args",
               description:
                 "Comma-separated arguments passed to containers or python tasks",
+              isRepeatable: true,
               args: {
                 name: "ARG",
                 description: "List",
@@ -480,6 +509,7 @@ const completionSpec: Fig.Spec = {
               name: "--command",
               description:
                 "Command to be invoked when containers are started. It overrides the entrypoint instruction in Dockerfile when provided",
+              isRepeatable: true,
               args: {
                 name: "COMMAND",
                 description: "List",
@@ -577,6 +607,7 @@ const completionSpec: Fig.Spec = {
               name: "--worker-pool-spec",
               description:
                 "Define the worker pool configuration used by the custom job. You can specify multiple worker pool specs in order to create a custom job with multiple worker pools",
+              isRepeatable: true,
               args: {
                 name: "WORKER_POOL_SPEC",
                 description: "Dict",
@@ -900,6 +931,16 @@ const completionSpec: Fig.Spec = {
             optFlatten,
             optFormat,
             {
+              name: "--gdc-zone",
+              description:
+                "The name of the GDC zone. If set, the endpoint is for GDCc",
+              hidden: true,
+              args: {
+                name: "GDC_ZONE",
+                description: "String",
+              },
+            },
+            {
               name: "--gdce-zone",
               description:
                 "The name of the GDCE zone. If set, the endpoint is in GDCE",
@@ -1000,6 +1041,7 @@ const completionSpec: Fig.Spec = {
               name: "--autoscaling-metric-specs",
               description:
                 "Metric specifications that control autoscaling behavior. At most one entry is allowed per metric",
+              isRepeatable: true,
               args: {
                 name: "METRIC-NAME=TARGET",
                 description: "Dict",
@@ -2836,6 +2878,7 @@ const completionSpec: Fig.Spec = {
                   name: "--container-command",
                   description:
                     "Entrypoint for the container image. If not specified, the container image's default entrypoint is run",
+                  isRepeatable: true,
                   args: {
                     name: "COMMAND",
                     description: "List",
@@ -2853,6 +2896,7 @@ const completionSpec: Fig.Spec = {
                   name: "--container-env-vars",
                   description:
                     "List of key-value pairs to set as environment variables",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
@@ -2862,6 +2906,7 @@ const completionSpec: Fig.Spec = {
                   name: "--container-grpc-ports",
                   description:
                     "Container ports to receive grpc requests at. Must be a number between 1 and 65535, inclusive",
+                  isRepeatable: true,
                   args: {
                     name: "PORT",
                     description: "List",
@@ -2916,6 +2961,7 @@ const completionSpec: Fig.Spec = {
                   name: "--container-ports",
                   description:
                     "Container ports to receive http requests at. Must be a number between 1 and 65535, inclusive",
+                  isRepeatable: true,
                   args: {
                     name: "PORT",
                     description: "List",
@@ -3078,6 +3124,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--system-labels",
                   description: "System labels for Model Garden deployments",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
@@ -3335,6 +3382,7 @@ const completionSpec: Fig.Spec = {
               name: "--feature-attribution-thresholds",
               description:
                 "List of feature-attribution score threshold value pairs(Apply for all the deployed models under the endpoint, if you want to specify different thresholds for different deployed model, please use flag --monitoring-config-from-file or call API directly). If only feature name is set, the default threshold value would be 0.3",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -3344,6 +3392,7 @@ const completionSpec: Fig.Spec = {
               name: "--feature-thresholds",
               description:
                 "List of feature-threshold value pairs(Apply for all the deployed models under the endpoint, if you want to specify different thresholds for different deployed model, please use flag --monitoring-config-from-file or call API directly). If only feature name is set, the default threshold value would be 0.3",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -3665,6 +3714,7 @@ const completionSpec: Fig.Spec = {
               name: "--feature-attribution-thresholds",
               description:
                 "List of feature-attribution score threshold value pairs(Apply for all the deployed models under the endpoint, if you want to specify different thresholds for different deployed model, please use flag --monitoring-config-from-file or call API directly). If only feature name is set, the default threshold value would be 0.3",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -3674,6 +3724,7 @@ const completionSpec: Fig.Spec = {
               name: "--feature-thresholds",
               description:
                 "List of feature-threshold value pairs(Apply for all the deployed models under the endpoint, if you want to specify different thresholds for different deployed model, please use flag --monitoring-config-from-file or call API directly). If only feature name is set, the default threshold value would be 0.3",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -4028,6 +4079,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-command",
               description:
                 "Entrypoint for the container image. If not specified, the container image's default entrypoint is run",
+              isRepeatable: true,
               args: {
                 name: "COMMAND",
                 description: "List",
@@ -4045,6 +4097,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-env-vars",
               description:
                 "List of key-value pairs to set as environment variables",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -4054,6 +4107,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-grpc-ports",
               description:
                 "Container ports to receive grpc requests at. Must be a number between 1 and 65535, inclusive",
+              isRepeatable: true,
               args: {
                 name: "PORT",
                 description: "List",
@@ -4109,6 +4163,7 @@ const completionSpec: Fig.Spec = {
               name: "--container-ports",
               description:
                 "Container ports to receive http requests at. Must be a number between 1 and 65535, inclusive",
+              isRepeatable: true,
               args: {
                 name: "PORT",
                 description: "List",
@@ -4225,6 +4280,7 @@ const completionSpec: Fig.Spec = {
               name: "--labels",
               description:
                 "Labels with user-defined metadata to organize your Models",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -4265,6 +4321,7 @@ const completionSpec: Fig.Spec = {
               name: "--smooth-grad-noise-sigma-by-feature",
               description:
                 "Noise sigma by features for explanation. Noise sigma represents the standard deviation of the gaussian kernel that will be used to add noise to interpolated inputs prior to computing gradients. Only applicable to explanation method `integrated-gradients` or `xrai`",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -4286,6 +4343,7 @@ const completionSpec: Fig.Spec = {
               name: "--version-aliases",
               description:
                 "Aliases used to reference a model version instead of auto-generated version ID. The aliases mentioned in the flag will replace the aliases set in the model",
+              isRepeatable: true,
               args: {
                 name: "VERSION_ALIASES",
                 description: "List",
@@ -4476,6 +4534,7 @@ const completionSpec: Fig.Spec = {
               name: "--resource-pool-spec",
               description:
                 "Defines a resource pool to be created in the Persistent Resource. You can include multiple resource pool specs in order to create a Persistent Resource with multiple resource pools",
+              isRepeatable: true,
               args: {
                 name: "RESOURCE_POOL_SPEC",
                 description: "Dict",
@@ -4607,6 +4666,463 @@ const completionSpec: Fig.Spec = {
             description:
               "ID of the persistent resource or fully qualified identifier for the persistent resource",
           },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "semantic-governance-policies",
+      description: "Manage Vertex AI Semantic Governance Policy resources",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a new semantic governance policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--agent",
+              description:
+                "The name of the agent in Agent Registry that is affected by this policy",
+              priority: 100,
+              args: {
+                name: "AGENT",
+                description: "String",
+              },
+            },
+            {
+              name: "--agent-response-denial-message",
+              description:
+                "Sets `agent_response_customization.denial_message` on the policy: a custom message shown to the end user when the policy denies a request. Max 1000 characters",
+              args: {
+                name: "AGENT_RESPONSE_DENIAL_MESSAGE",
+                description: "String",
+              },
+            },
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description: "The description of the semantic governance policy",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--display-name",
+              description:
+                "The user-defined name of the semantic governance policy",
+              priority: 100,
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location to create the policy in",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            {
+              name: "--mcp-tools",
+              description:
+                "The MCP tools that are affected by this policy. Syntax: --mcp-tools=mcp-server=S1,tools=T1;T2",
+              isRepeatable: true,
+              args: {
+                name: "MCP_TOOLS",
+              },
+            },
+            {
+              name: "--natural-language-constraint",
+              description:
+                "The natural language constraint of the semantic governance policy",
+              priority: 100,
+              args: {
+                name: "NATURAL_LANGUAGE_CONSTRAINT",
+                description: "String",
+              },
+            },
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "POLICY",
+            description:
+              "ID of the policy or fully qualified identifier for the policy",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a semantic governance policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--etag",
+              description: "The etag of the SemanticGovernancePolicy to delete",
+              args: {
+                name: "ETAG",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location containing the policy",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "POLICY",
+            description:
+              "ID of the policy or fully qualified identifier for the policy",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe a semantic governance policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location containing the policy",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "POLICY",
+            description:
+              "ID of the policy or fully qualified identifier for the policy",
+          },
+        },
+        {
+          name: "list",
+          description: "List semantic governance policies",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update a semantic governance policy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--agent",
+              description:
+                "The name of the agent in Agent Registry that is affected by this policy",
+              args: {
+                name: "AGENT",
+                description: "String",
+              },
+            },
+            {
+              name: "--agent-response-denial-message",
+              description:
+                "Sets `agent_response_customization.denial_message` on the policy: a custom message shown to the end user when the policy denies a request. Max 1000 characters",
+              args: {
+                name: "AGENT_RESPONSE_DENIAL_MESSAGE",
+                description: "String",
+              },
+            },
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description: "The description of the semantic governance policy",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--display-name",
+              description:
+                "The user-defined name of the semantic governance policy",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--etag",
+              description:
+                "The etag of the semantic governance policy. If an etag is provided and does not match the current etag of the SemanticGovernancePolicy, update will be blocked and an ABORTED error will be returned",
+              args: {
+                name: "ETAG",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location to update the policy in",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            {
+              name: "--mcp-tools",
+              description:
+                "The MCP tools that are affected by this policy. Syntax: --mcp-tools=mcp-server=S1,tools=T1;T2",
+              isRepeatable: true,
+              args: {
+                name: "MCP_TOOLS",
+              },
+            },
+            {
+              name: "--natural-language-constraint",
+              description:
+                "The natural language constraint of the semantic governance policy",
+              args: {
+                name: "NATURAL_LANGUAGE_CONSTRAINT",
+                description: "String",
+              },
+            },
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "POLICY",
+            description:
+              "ID of the policy or fully qualified identifier for the policy",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "semantic-governance-policy-engine",
+      description: "Manage Vertex AI Semantic Governance Policy engine",
+      subcommands: [
+        {
+          name: "deprovision",
+          description: "Deprovision the semantic governance policy engine",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "describe",
+          description: "Describe the semantic governance policy engine config",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description:
+                "Cloud location of the semantic governance policy engine",
+              priority: 100,
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update the semantic governance policy engine config",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--gateway-config",
+              description:
+                "Configuration for a single gateway. The value is a comma-separated list of key-value pairs. For example: `name=mygateway,network=net,subnetwork=subnet,dns-zone-name=dns`",
+              args: {
+                name: "GATEWAY_CONFIG",
+              },
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
         },
       ],
       options: [
@@ -4822,6 +5338,261 @@ const completionSpec: Fig.Spec = {
             description:
               "ID of the tensorboard or fully qualified identifier for the tensorboard",
           },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "tuning-jobs",
+      description: "Manage Vertex AI tuning jobs",
+      subcommands: [
+        {
+          name: "cancel",
+          description: "Cancel a running tuning job",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description: "Cloud region for the tuning job",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "TUNING_JOB",
+            description:
+              "ID of the tuning job or fully qualified identifier for the tuning job",
+          },
+        },
+        {
+          name: "create",
+          description: "Create a supervised fine-tuning job",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--adapter-size",
+              description:
+                "Adapter size for parameter-efficient fine-tuning. This is only applicable when using a PEFT-compatible model. _ADAPTER_SIZE_ must be one of: *1*, *2*, *4*, *8*, *16*, *32*",
+              args: {
+                name: "ADAPTER_SIZE",
+                description: "String",
+                suggestions: ["1", "2", "4", "8", "16", "32"],
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description: "Description of the tuning job",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--epoch-count",
+              description:
+                "Number of training epochs. If not set, a default value will be calculated based on the training dataset size",
+              args: {
+                name: "EPOCH_COUNT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--export-last-checkpoint-only",
+              description:
+                "If set, disable intermediate checkpoints for the tuning job and only export the last checkpoint. Default is to enable intermediate checkpoints",
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optKmsKey,
+            optKmsKeyring,
+            optKmsLocation,
+            optKmsProject,
+            optLabels,
+            {
+              name: "--learning-rate-multiplier",
+              description:
+                "Multiplier for adjusting the default learning rate. Only applicable to Gemini models. Mutually exclusive with `--learning-rate`. If neither flag is set, a default value will be calculated based on the training dataset size",
+              args: {
+                name: "LEARNING_RATE_MULTIPLIER",
+                description: "Float",
+              },
+            },
+            optLogHttp,
+            {
+              name: "--no-export-last-checkpoint-only",
+              description:
+                "If set, disable intermediate checkpoints for the tuning job and only export the last checkpoint. Default is to enable intermediate checkpoints",
+              hidden: true,
+            },
+            optProject,
+            optQuiet,
+            optRegion10,
+            {
+              name: "--service-account",
+              description:
+                "The service account that the tuning job runs as. If not specified, the Vertex AI Custom Code Service Agent is used",
+              args: {
+                name: "SERVICE_ACCOUNT",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-model",
+              description:
+                "The base model to tune, e.g. ``gemini-1.0-pro-002`` or ``meta/llama3_1@llama-3.1-8b``. To start tuning from a custom checkpoint or a previously tuned open model, also pass ``--custom-base-model``",
+              priority: 100,
+              args: {
+                name: "SOURCE_MODEL",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            {
+              name: "--training-dataset-uri",
+              description:
+                "Cloud Storage URI of the training dataset. The dataset must be formatted as a JSONL file",
+              priority: 100,
+              args: {
+                name: "TRAINING_DATASET_URI",
+                description: "String",
+              },
+            },
+            {
+              name: "--tuned-model-display-name",
+              description: "Display name of the tuned model",
+              args: {
+                name: "TUNED_MODEL_DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            optUserOutputEnabled,
+            {
+              name: "--validation-dataset-uri",
+              description:
+                "Cloud Storage URI of the optional validation dataset. The dataset must be formatted as a JSONL file",
+              args: {
+                name: "VALIDATION_DATASET_URI",
+                description: "String",
+              },
+            },
+            optVerbosity,
+          ],
+        },
+        {
+          name: "describe",
+          description:
+            "Get detail information about the tuning job by given id",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            {
+              name: "--region",
+              description: "Cloud region for the tuning job",
+              args: {
+                name: "REGION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "TUNING_JOB",
+            description:
+              "ID of the tuning job or fully qualified identifier for the tuning job",
+          },
+        },
+        {
+          name: "list",
+          description: "List existing tuning jobs",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optRegion10,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
         },
       ],
       options: [

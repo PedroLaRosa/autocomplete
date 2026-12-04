@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -19,10 +19,16 @@ const optAccount: Fig.Option = {
   },
 };
 
+const optAsync: Fig.Option = {
+  name: "--async",
+  description:
+    "Return immediately, without waiting for the operation in progress to complete",
+};
+
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -32,7 +38,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -63,7 +69,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -83,7 +89,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -130,15 +136,6 @@ const optLocation3: Fig.Option = {
 
 const optLocation4: Fig.Option = {
   name: "--location",
-  description: "The location id of the frameworkDeployment resource",
-  args: {
-    name: "LOCATION",
-    description: "String",
-  },
-};
-
-const optLocation5: Fig.Option = {
-  name: "--location",
   description: "The location id of the operation resource",
   args: {
     name: "LOCATION",
@@ -150,6 +147,13 @@ const optLogHttp: Fig.Option = {
   name: "--log-http",
   description:
     "Log all HTTP server requests and responses to stderr. Overrides the default *core/log_http* property value for this command invocation",
+};
+
+const optNoAsync: Fig.Option = {
+  name: "--no-async",
+  description:
+    "Return immediately, without waiting for the operation in progress to complete",
+  hidden: true,
 };
 
 const optNoUri: Fig.Option = {
@@ -179,15 +183,6 @@ const optOrganization2: Fig.Option = {
 
 const optOrganization3: Fig.Option = {
   name: "--organization",
-  description: "The organization id of the frameworkDeployment resource",
-  args: {
-    name: "ORGANIZATION",
-    description: "String",
-  },
-};
-
-const optOrganization4: Fig.Option = {
-  name: "--organization",
   description: "The organization id of the location resource",
   args: {
     name: "ORGANIZATION",
@@ -195,7 +190,7 @@ const optOrganization4: Fig.Option = {
   },
 };
 
-const optOrganization5: Fig.Option = {
+const optOrganization4: Fig.Option = {
   name: "--organization",
   description: "The organization id of the operation resource",
   args: {
@@ -264,7 +259,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -348,7 +343,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optNoUri,
-            optOrganization4,
+            optOrganization3,
             optPageSize,
             optProject,
             optQuiet,
@@ -595,7 +590,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optNoUri,
-            optOrganization4,
+            optOrganization3,
             optPageSize,
             optProject,
             optQuiet,
@@ -884,11 +879,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            {
-              name: "--async",
-              description:
-                "Return immediately, without waiting for the operation in progress to complete",
-            },
+            optAsync,
             optBillingProject,
             {
               name: "--cloud-control-metadata",
@@ -924,7 +915,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--framework",
               description:
-                "The major version of the framework. If not specified, the version corresponds to the latest version of the framework",
+                "ID of the framework or fully qualified identifier for the framework",
               priority: 100,
               args: {
                 name: "FRAMEWORK",
@@ -945,15 +936,26 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation4,
-            optLogHttp,
             {
-              name: "--no-async",
+              name: "--location",
               description:
-                "Return immediately, without waiting for the operation in progress to complete",
-              hidden: true,
+                "For resources [framework, framework_deployment], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
             },
-            optOrganization3,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--organization",
+              description:
+                "For resources [framework, framework_deployment], provides fallback value for resource organization attribute. When the resource's full URI path is not provided, organization will fallback to this flag value",
+              args: {
+                name: "ORGANIZATION",
+                description: "String",
+              },
+            },
             optProject,
             optQuiet,
             {
@@ -1028,11 +1030,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            {
-              name: "--async",
-              description:
-                "Return immediately, without waiting for the operation in progress to complete",
-            },
+            optAsync,
             optBillingProject,
             optConfiguration,
             {
@@ -1052,15 +1050,26 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation4,
-            optLogHttp,
             {
-              name: "--no-async",
+              name: "--location",
               description:
-                "Return immediately, without waiting for the operation in progress to complete",
-              hidden: true,
+                "The location id of the frameworkDeployment resource",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
             },
-            optOrganization3,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--organization",
+              description:
+                "The organization id of the frameworkDeployment resource",
+              args: {
+                name: "ORGANIZATION",
+                description: "String",
+              },
+            },
             optProject,
             optQuiet,
             optTraceToken,
@@ -1089,9 +1098,25 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation4,
+            {
+              name: "--location",
+              description:
+                "The location id of the frameworkDeployment resource",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
             optLogHttp,
-            optOrganization3,
+            {
+              name: "--organization",
+              description:
+                "The organization id of the frameworkDeployment resource",
+              args: {
+                name: "ORGANIZATION",
+                description: "String",
+              },
+            },
             optProject,
             optQuiet,
             optTraceToken,
@@ -1125,7 +1150,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optNoUri,
-            optOrganization4,
+            optOrganization3,
             optPageSize,
             optProject,
             optQuiet,
@@ -1135,6 +1160,200 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+        {
+          name: "update",
+          description: "Update a framework deployment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--add-cloud-control-metadata",
+              description:
+                "Add new value to cloud_control_metadata list. The deployment mode and parameters for each of the cloud controls in the framework. Every cloud control in the framework includes metadata",
+              args: {
+                name: "ADD_CLOUD_CONTROL_METADATA",
+              },
+            },
+            optAsync,
+            optBillingProject,
+            {
+              name: "--clear-cloud-control-metadata",
+              description:
+                "Clear cloud_control_metadata value and set to empty list",
+            },
+            {
+              name: "--clear-framework",
+              description:
+                "Set frameworkDeployment.framework back to default value",
+            },
+            {
+              name: "--clear-target-resource-config",
+              description:
+                "Set frameworkDeployment.targetResourceConfig back to default value",
+            },
+            {
+              name: "--cloud-control-metadata",
+              description:
+                "Set cloud_control_metadata to new value. The deployment mode and parameters for each of the cloud controls in the framework. Every cloud control in the framework includes metadata",
+              args: {
+                name: "CLOUD_CONTROL_METADATA",
+              },
+            },
+            optConfiguration,
+            {
+              name: "--description",
+              description:
+                "A user-provided description of the framework deployment",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--etag",
+              description:
+                "To prevent concurrent updates from overwriting each other, always provide the `etag` when you update a framework deployment. You can also provide the `etag` when you delete a framework deployment, to help ensure that you're deleting the intended version of the framework deployment",
+              args: {
+                name: "ETAG",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--framework",
+              description:
+                "ID of the framework or fully qualified identifier for the framework",
+              priority: 100,
+              args: {
+                name: "FRAMEWORK",
+                description: "String",
+              },
+            },
+            {
+              name: "--framework-major-revision-id",
+              description:
+                "The major version of the framework. If not specified, the version corresponds to the latest version of the framework",
+              args: {
+                name: "FRAMEWORK_MAJOR_REVISION_ID",
+                description: "Int",
+              },
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description:
+                "For resources [framework, framework_deployment], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-clear-cloud-control-metadata",
+              description:
+                "Clear cloud_control_metadata value and set to empty list",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-framework",
+              description:
+                "Set frameworkDeployment.framework back to default value",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-target-resource-config",
+              description:
+                "Set frameworkDeployment.targetResourceConfig back to default value",
+              hidden: true,
+            },
+            {
+              name: "--organization",
+              description:
+                "For resources [framework, framework_deployment], provides fallback value for resource organization attribute. When the resource's full URI path is not provided, organization will fallback to this flag value",
+              args: {
+                name: "ORGANIZATION",
+                description: "String",
+              },
+            },
+            optProject,
+            optQuiet,
+            {
+              name: "--remove-cloud-control-metadata",
+              description:
+                "Remove existing value from cloud_control_metadata list. The deployment mode and parameters for each of the cloud controls in the framework. Every cloud control in the framework includes metadata",
+              args: {
+                name: "REMOVE_CLOUD_CONTROL_METADATA",
+              },
+            },
+            {
+              name: "--target-resource-config-existing",
+              description:
+                "The resource hierarchy node, in one of the following formats:",
+              args: {
+                name: "TARGET_RESOURCE_CONFIG_EXISTING",
+                description: "String",
+              },
+            },
+            {
+              name: "--target-resource-creation-config-folder-display-name",
+              description: "The display name of the folder",
+              args: {
+                name: "TARGET_RESOURCE_CREATION_CONFIG_FOLDER_DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--target-resource-creation-config-folder-parent",
+              description:
+                "The parent of the folder, in the format `organizations/{organizationID}` or `folders/{folderID}`",
+              args: {
+                name: "TARGET_RESOURCE_CREATION_CONFIG_FOLDER_PARENT",
+                description: "String",
+              },
+            },
+            {
+              name: "--target-resource-creation-config-project-billing-account-id",
+              description: "The billing account ID for the project",
+              args: {
+                name: "TARGET_RESOURCE_CREATION_CONFIG_PROJECT_BILLING_ACCOUNT_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--target-resource-creation-config-project-display-name",
+              description: "The display name of the project",
+              args: {
+                name: "TARGET_RESOURCE_CREATION_CONFIG_PROJECT_DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--target-resource-creation-config-project-parent",
+              description:
+                "The parent of the project, in the format `organizations/{organizationID}` or `folders/{folderID}`",
+              args: {
+                name: "TARGET_RESOURCE_CREATION_CONFIG_PROJECT_PARENT",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "FRAMEWORK_DEPLOYMENT",
+            description:
+              "ID of the frameworkDeployment or fully qualified identifier for the frameworkDeployment",
+          },
         },
       ],
       options: [
@@ -1320,7 +1539,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optNoUri,
-            optOrganization4,
+            optOrganization3,
             optPageSize,
             optProject,
             optQuiet,
@@ -1499,9 +1718,9 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation5,
+            optLocation4,
             optLogHttp,
-            optOrganization5,
+            optOrganization4,
             optProject,
             optQuiet,
             optTraceToken,
@@ -1530,9 +1749,9 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation5,
+            optLocation4,
             optLogHttp,
-            optOrganization5,
+            optOrganization4,
             optProject,
             optQuiet,
             optTraceToken,
@@ -1561,9 +1780,9 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation5,
+            optLocation4,
             optLogHttp,
-            optOrganization5,
+            optOrganization4,
             optProject,
             optQuiet,
             optTraceToken,
@@ -1597,7 +1816,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optNoUri,
-            optOrganization4,
+            optOrganization3,
             optPageSize,
             optProject,
             optQuiet,
@@ -1624,9 +1843,9 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation5,
+            optLocation4,
             optLogHttp,
-            optOrganization5,
+            optOrganization4,
             optProject,
             optQuiet,
             optTraceToken,

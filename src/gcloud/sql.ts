@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -182,7 +182,7 @@ const optBackupStartTime: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -213,7 +213,7 @@ const optCollation: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -344,6 +344,12 @@ const optEnableBinLog: Fig.Option = {
     "Allows for data recovery from a specific point in time, down to a fraction of a second. Must have automatic backups enabled to use. Make sure storage can support at least 7 days of logs",
 };
 
+const optEnableConfidentialStorage: Fig.Option = {
+  name: "--enable-confidential-storage",
+  description: "Enable Confidential Storage",
+  hidden: true,
+};
+
 const optEnableGooglePrivatePath: Fig.Option = {
   name: "--enable-google-private-path",
   description:
@@ -360,6 +366,17 @@ const optEnablePrivateServiceConnect: Fig.Option = {
   name: "--enable-private-service-connect",
   description:
     "Enable connecting to the Cloud SQL instance with Private Service Connect",
+};
+
+const optEndpointMode: Fig.Option = {
+  name: "--endpoint-mode",
+  description:
+    "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+  args: {
+    name: "ENDPOINT_MODE",
+    description: "String",
+    suggestions: ["global", "regional", "regional-preferred"],
+  },
 };
 
 const optFilter: Fig.Option = {
@@ -401,7 +418,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -442,7 +459,7 @@ const optHost: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -607,6 +624,12 @@ const optNoEnableBinLog: Fig.Option = {
   name: "--no-enable-bin-log",
   description:
     "Allows for data recovery from a specific point in time, down to a fraction of a second. Must have automatic backups enabled to use. Make sure storage can support at least 7 days of logs",
+  hidden: true,
+};
+
+const optNoEnableConfidentialStorage: Fig.Option = {
+  name: "--no-enable-confidential-storage",
+  description: "Enable Confidential Storage",
   hidden: true,
 };
 
@@ -795,7 +818,7 @@ const optStorageType: Fig.Option = {
 const optTier: Fig.Option = {
   name: ["--tier", "-t"],
   description:
-    "Machine type for a shared-core instance e.g. ``db-g1-small''. For all other instances, instead of using tiers, customize your instance by specifying its CPU and memory. You can do so with the `--cpu` and `--memory` flags. Learn more about how CPU and memory affects pricing: https://cloud.google.com/sql/pricing",
+    "Specifies the machine type for the instance. The usage of this flag depends on the selected `--edition`",
   args: {
     name: "TIER",
     description: "String",
@@ -847,7 +870,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -1221,6 +1244,7 @@ const completionSpec: Fig.Spec = {
             optDiskEncryptionKeyProject,
             optEdition,
             optEnableBinLog,
+            optEnableConfidentialStorage,
             {
               name: "--enable-data-cache",
               description:
@@ -1241,6 +1265,11 @@ const completionSpec: Fig.Spec = {
             optEnableGooglePrivatePath,
             optEnablePointInTimeRecovery,
             optEnablePrivateServiceConnect,
+            {
+              name: "--enforce-cmek-log-encryption-at-source",
+              description: "Enforce CMEK log encryption at source",
+              hidden: true,
+            },
             optFinalBackup,
             optFinalBackupRetentionDays,
             optFlagsFile,
@@ -1293,6 +1322,7 @@ const completionSpec: Fig.Spec = {
             },
             optNoDeletionProtection,
             optNoEnableBinLog,
+            optNoEnableConfidentialStorage,
             {
               name: "--no-enable-data-cache",
               description:
@@ -1313,6 +1343,11 @@ const completionSpec: Fig.Spec = {
             optNoEnableGooglePrivatePath,
             optNoEnablePointInTimeRecovery,
             optNoEnablePrivateServiceConnect,
+            {
+              name: "--no-enforce-cmek-log-encryption-at-source",
+              description: "Enforce CMEK log encryption at source",
+              hidden: true,
+            },
             optNoFinalBackup,
             {
               name: "--no-insights-config-enhanced-query-insights-enabled",
@@ -1421,6 +1456,238 @@ const completionSpec: Fig.Spec = {
             name: "ID",
             description:
               "The ID of the backup run to restore from or the backup NAME for restore to existing/new instance. To find the NAME, run the following command: $ gcloud sql backups list --filter=instance:{instance}",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "blue-green-deployments",
+      description:
+        "Provide commands for managing Cloud SQL blue-green deployments",
+      subcommands: [
+        {
+          name: "create",
+          description: "Creates a Cloud SQL blue-green deployment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description:
+                "User-provided description for the blue-green deployment",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRegion,
+            {
+              name: "--source-instance",
+              description:
+                "Cloud SQL instance to be used as source for the blue-green deployment",
+              priority: 100,
+              args: {
+                name: "SOURCE_INSTANCE",
+                description: "String",
+              },
+            },
+            {
+              name: "--target-database-version",
+              description:
+                "Database version for the target instance, for major version upgrade",
+              args: {
+                name: "TARGET_DATABASE_VERSION",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DEPLOYMENT",
+            description: "The ID of the blue-green deployment",
+          },
+        },
+        {
+          name: "delete",
+          description: "Deletes a Cloud SQL blue-green deployment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--delete-old-source",
+              description:
+                "Delete the old source instance. This flag is only applicable when deleting a deployment after a switchover has been successfully completed",
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-delete-old-source",
+              description:
+                "Delete the old source instance. This flag is only applicable when deleting a deployment after a switchover has been successfully completed",
+              hidden: true,
+            },
+            optProject,
+            optQuiet,
+            optRegion,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DEPLOYMENT",
+            description: "The ID of the blue-green deployment",
+          },
+        },
+        {
+          name: "describe",
+          description:
+            "Retrieves information about a Cloud SQL blue-green deployment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--no-show-config-diff",
+              description:
+                "Show the configuration difference between source and target instances",
+              hidden: true,
+            },
+            optProject,
+            optQuiet,
+            optRegion,
+            {
+              name: "--show-config-diff",
+              description:
+                "Show the configuration difference between source and target instances",
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DEPLOYMENT",
+            description: "The ID of the blue-green deployment",
+          },
+        },
+        {
+          name: "list",
+          description: "Lists Cloud SQL blue-green deployments",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optRegion,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "switchover",
+          description:
+            "Performs switchover for a Cloud SQL blue-green deployment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRegion,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DEPLOYMENT",
+            description: "The ID of the blue-green deployment",
           },
         },
       ],
@@ -2205,7 +2472,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--database-version",
               description:
-                "The database engine type and versions. If left unspecified, MYSQL_8_0 is used. See the list of database versions at https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1beta4/SqlDatabaseVersion. Apart from listed major versions, DATABASE_VERSION also accepts supported minor versions. _DATABASE_VERSION_ must be one of: *MYSQL_5_6*, *MYSQL_5_7*, *MYSQL_8_0*, *MYSQL_8_4*, *MYSQL_9_7*, *POSTGRES_9_6*, *POSTGRES_10*, *POSTGRES_11*, *POSTGRES_12*, *POSTGRES_13*, *POSTGRES_14*, *POSTGRES_15*, *POSTGRES_16*, *POSTGRES_17*, *POSTGRES_18*, *SQLSERVER_2017_EXPRESS*, *SQLSERVER_2017_WEB*, *SQLSERVER_2017_STANDARD*, *SQLSERVER_2017_ENTERPRISE*, *SQLSERVER_2019_EXPRESS*, *SQLSERVER_2019_WEB*, *SQLSERVER_2019_STANDARD*, *SQLSERVER_2019_ENTERPRISE*, *SQLSERVER_2022_EXPRESS*, *SQLSERVER_2022_WEB*, *SQLSERVER_2022_STANDARD*, *SQLSERVER_2022_ENTERPRISE*, *SQLSERVER_2025_EXPRESS*, *SQLSERVER_2025_STANDARD*, *SQLSERVER_2025_ENTERPRISE*",
+                "The database engine type and versions. If left unspecified, MYSQL_8_0 is used. See the list of database versions at https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1beta4/SqlDatabaseVersion. Apart from listed major versions, DATABASE_VERSION also accepts supported minor versions. _DATABASE_VERSION_ must be one of: *MYSQL_5_6*, *MYSQL_5_7*, *MYSQL_8_0*, *MYSQL_8_4*, *MYSQL_9_7*, *POSTGRES_9_6*, *POSTGRES_10*, *POSTGRES_11*, *POSTGRES_12*, *POSTGRES_13*, *POSTGRES_14*, *POSTGRES_15*, *POSTGRES_16*, *POSTGRES_17*, *POSTGRES_18*, *POSTGRES_19*, *SQLSERVER_2017_EXPRESS*, *SQLSERVER_2017_WEB*, *SQLSERVER_2017_STANDARD*, *SQLSERVER_2017_ENTERPRISE*, *SQLSERVER_2019_EXPRESS*, *SQLSERVER_2019_WEB*, *SQLSERVER_2019_STANDARD*, *SQLSERVER_2019_ENTERPRISE*, *SQLSERVER_2022_EXPRESS*, *SQLSERVER_2022_WEB*, *SQLSERVER_2022_STANDARD*, *SQLSERVER_2022_ENTERPRISE*, *SQLSERVER_2025_EXPRESS*, *SQLSERVER_2025_STANDARD*, *SQLSERVER_2025_ENTERPRISE*",
               args: {
                 name: "DATABASE_VERSION",
                 description: "String",
@@ -2225,6 +2492,7 @@ const completionSpec: Fig.Spec = {
                   "POSTGRES_16",
                   "POSTGRES_17",
                   "POSTGRES_18",
+                  "POSTGRES_19",
                   "SQLSERVER_2017_EXPRESS",
                   "SQLSERVER_2017_WEB",
                   "SQLSERVER_2017_STANDARD",
@@ -3091,6 +3359,22 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--database-center-integration",
+              description:
+                "State of the Database Center integration for this instance",
+              hidden: true,
+              args: {
+                name: "DATABASE_CENTER_INTEGRATION",
+                suggestions: ["disabled", "enabled"],
+              },
+            },
+            {
+              name: "--database-center-integration-enabled",
+              description:
+                "Whether the instance is integrated with Database Center",
+              hidden: true,
+            },
+            {
               name: "--database-flags",
               description:
                 "Comma-separated list of database flags to set on the instance. Use an equals sign to separate flag name and value. Flags without values, like skip_grant_tables, can be written out without a value after, e.g., `skip_grant_tables=`. Use on/off for booleans. View the Instance Resource API for allowed flags. (e.g., `--database-flags max_allowed_packet=55555,skip_grant_tables=,log_output=1`)",
@@ -3102,7 +3386,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--database-version",
               description:
-                "The database engine type and versions. If left unspecified, MYSQL_8_0 is used. See the list of database versions at https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1beta4/SqlDatabaseVersion. Apart from listed major versions, DATABASE_VERSION also accepts supported minor versions. _DATABASE_VERSION_ must be one of: *MYSQL_5_6*, *MYSQL_5_7*, *MYSQL_8_0*, *MYSQL_8_4*, *MYSQL_9_7*, *POSTGRES_9_6*, *POSTGRES_10*, *POSTGRES_11*, *POSTGRES_12*, *POSTGRES_13*, *POSTGRES_14*, *POSTGRES_15*, *POSTGRES_16*, *POSTGRES_17*, *POSTGRES_18*, *SQLSERVER_2017_EXPRESS*, *SQLSERVER_2017_WEB*, *SQLSERVER_2017_STANDARD*, *SQLSERVER_2017_ENTERPRISE*, *SQLSERVER_2019_EXPRESS*, *SQLSERVER_2019_WEB*, *SQLSERVER_2019_STANDARD*, *SQLSERVER_2019_ENTERPRISE*, *SQLSERVER_2022_EXPRESS*, *SQLSERVER_2022_WEB*, *SQLSERVER_2022_STANDARD*, *SQLSERVER_2022_ENTERPRISE*, *SQLSERVER_2025_EXPRESS*, *SQLSERVER_2025_STANDARD*, *SQLSERVER_2025_ENTERPRISE*",
+                "The database engine type and versions. If left unspecified, MYSQL_8_0 is used. See the list of database versions at https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1beta4/SqlDatabaseVersion. Apart from listed major versions, DATABASE_VERSION also accepts supported minor versions. _DATABASE_VERSION_ must be one of: *MYSQL_5_6*, *MYSQL_5_7*, *MYSQL_8_0*, *MYSQL_8_4*, *MYSQL_9_7*, *POSTGRES_9_6*, *POSTGRES_10*, *POSTGRES_11*, *POSTGRES_12*, *POSTGRES_13*, *POSTGRES_14*, *POSTGRES_15*, *POSTGRES_16*, *POSTGRES_17*, *POSTGRES_18*, *POSTGRES_19*, *SQLSERVER_2017_EXPRESS*, *SQLSERVER_2017_WEB*, *SQLSERVER_2017_STANDARD*, *SQLSERVER_2017_ENTERPRISE*, *SQLSERVER_2019_EXPRESS*, *SQLSERVER_2019_WEB*, *SQLSERVER_2019_STANDARD*, *SQLSERVER_2019_ENTERPRISE*, *SQLSERVER_2022_EXPRESS*, *SQLSERVER_2022_WEB*, *SQLSERVER_2022_STANDARD*, *SQLSERVER_2022_ENTERPRISE*, *SQLSERVER_2025_EXPRESS*, *SQLSERVER_2025_STANDARD*, *SQLSERVER_2025_ENTERPRISE*",
               args: {
                 name: "DATABASE_VERSION",
                 description: "String",
@@ -3122,6 +3406,7 @@ const completionSpec: Fig.Spec = {
                   "POSTGRES_16",
                   "POSTGRES_17",
                   "POSTGRES_18",
+                  "POSTGRES_19",
                   "SQLSERVER_2017_EXPRESS",
                   "SQLSERVER_2017_WEB",
                   "SQLSERVER_2017_STANDARD",
@@ -3155,6 +3440,7 @@ const completionSpec: Fig.Spec = {
                 "Enables auto-upgrade for MySQL 8.0 minor versions. The MySQL version must be 8.0.35 or higher",
             },
             optEnableBinLog,
+            optEnableConfidentialStorage,
             {
               name: "--enable-connection-pooling",
               description:
@@ -3183,6 +3469,27 @@ const completionSpec: Fig.Spec = {
             },
             optEnablePointInTimeRecovery,
             optEnablePrivateServiceConnect,
+            {
+              name: "--enable-psc-auto-connection-policy",
+              description:
+                "If set, service connection policy will be created by Cloud SQL when missing for PSC enabled instance. Use *--enable-psc-auto-connection-policy* to enable and *--no-enable-psc-auto-connection-policy* to disable",
+            },
+            {
+              name: "--enable-psc-auto-dns",
+              description:
+                "Enable per instance DNS records for PSC auto-connections. Use *--enable-psc-auto-dns* to enable and *--no-enable-psc-auto-dns* to disable",
+            },
+            {
+              name: "--enable-psc-endpoint-allowlisting",
+              description:
+                "Enable multi-tenant Private Service Connect endpoint allowlisting for the Cloud SQL instance",
+              hidden: true,
+            },
+            {
+              name: "--enable-psc-write-endpoint-dns",
+              description:
+                "Enable the global DNS record pointing to the primary, for Enterprise Plus edition only. Use *--enable-psc-write-endpoint-dns* to enable and *--no-enable-psc-write-endpoint-dns* to disable",
+            },
             {
               name: "--enforce-new-sql-network-architecture",
               description:
@@ -3226,6 +3533,16 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--initial-users",
+              description:
+                "IAM users to create on the instance during creation",
+              hidden: true,
+              args: {
+                name: "INITIAL_USERS",
+                description: "Dict",
+              },
+            },
             optInsightsConfigEnhancedQueryInsightsEnabled,
             optInsightsConfigQueryInsightsEnabled,
             optInsightsConfigQueryPlansPerMinute,
@@ -3260,6 +3577,24 @@ const completionSpec: Fig.Spec = {
               },
             },
             optMemory,
+            {
+              name: "--msdtc-enabled",
+              description:
+                "Enable/Disable Microsoft Distributed Transaction Coordinator (MSDTC) for SQL Server instances. MSDTC is only supported on Private Services Access (PSA) instances and opens TCP ports 135 and 51999 in the VPC. Enabling or disabling MSDTC restarts SQL Server. Use *--msdtc-enabled* to enable and *--no-msdtc-enabled* to disable",
+            },
+            {
+              name: "--msdtc-rpc-auth-mode",
+              description:
+                "RPC authentication mode for Microsoft Distributed Transaction Coordinator (MSDTC) for SQL Server instances. _MSDTC_RPC_AUTH_MODE_ must be one of:",
+              args: {
+                name: "MSDTC_RPC_AUTH_MODE",
+                suggestions: [
+                  "allow-only-secure-rpc-calls",
+                  "fallback-to-unsecure-rpc-if-necessary",
+                  "turn-off-rpc-security",
+                ],
+              },
+            },
             optNetwork,
             optNoAssignIp,
             optNoAsync,
@@ -3285,6 +3620,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoClearActiveDirectoryDnsServers,
+            {
+              name: "--no-database-center-integration-enabled",
+              description:
+                "Whether the instance is integrated with Database Center",
+              hidden: true,
+            },
             optNoDeletionProtection,
             {
               name: "--no-enable-auto-upgrade-minor-version",
@@ -3293,6 +3634,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoEnableBinLog,
+            optNoEnableConfidentialStorage,
             {
               name: "--no-enable-connection-pooling",
               description: "Enable connection pooling for the instance",
@@ -3321,6 +3663,33 @@ const completionSpec: Fig.Spec = {
             optNoEnablePointInTimeRecovery,
             optNoEnablePrivateServiceConnect,
             {
+              name: "--no-enable-psc-auto-connection-policy",
+              description:
+                "If set, service connection policy will be created by Cloud SQL when missing for PSC enabled instance",
+            },
+            {
+              name: "--no-enable-psc-auto-dns",
+              description:
+                "Enable per instance DNS records for PSC auto-connections",
+            },
+            {
+              name: "--no-enable-psc-endpoint-allowlisting",
+              description:
+                "Enable multi-tenant Private Service Connect endpoint allowlisting for the Cloud SQL instance",
+              hidden: true,
+            },
+            {
+              name: "--no-enable-psc-write-endpoint-dns",
+              description:
+                "Enable the global DNS record pointing to the primary, for Enterprise Plus edition only",
+            },
+            {
+              name: "--no-enable-sql-server-password-policy",
+              description:
+                "Enables password policy on SQL Server local logins. Must be set to true for any SQL Server password policy settings to take effect",
+              hidden: true,
+            },
+            {
               name: "--no-enforce-new-sql-network-architecture",
               description:
                 "Force the instance to use the new network architecture",
@@ -3346,6 +3715,11 @@ const completionSpec: Fig.Spec = {
               name: "--no-insights-config-record-client-address",
               description:
                 "Allow the client address to be recorded by the query insights feature",
+            },
+            {
+              name: "--no-msdtc-enabled",
+              description:
+                "Enable/Disable Microsoft Distributed Transaction Coordinator (MSDTC) for SQL Server instances. MSDTC is only supported on Private Services Access (PSA) instances and opens TCP ports 135 and 51999 in the VPC. Enabling or disabling MSDTC restarts SQL Server",
             },
             {
               name: "--no-password-policy-disallow-username-substring",
@@ -3508,8 +3882,62 @@ const completionSpec: Fig.Spec = {
                 ],
               },
             },
+            {
+              name: [
+                "--sql-server-enable-password-policy",
+                "--enable-sql-server-password-policy",
+              ],
+              description:
+                "Enables password policy on SQL Server local logins. Must be set to true for any SQL Server password policy settings to take effect",
+              hidden: true,
+            },
+            {
+              name: "--sql-server-password-policy-history-length",
+              description:
+                "Number of previous passwords that cannot be reused on SQL Server local logins. Valid range is 1 to 24",
+              hidden: true,
+              args: {
+                name: "SQL_SERVER_PASSWORD_POLICY_HISTORY_LENGTH",
+              },
+            },
+            {
+              name: "--sql-server-password-policy-maximum-age",
+              description:
+                "Maximum duration that a password remains valid before it expires on SQL Server local logins. Must be specified in whole days (for example, 90d for 90 days). See `gcloud topic datetimes` for information on duration formats",
+              hidden: true,
+              args: {
+                name: "SQL_SERVER_PASSWORD_POLICY_MAXIMUM_AGE",
+              },
+            },
+            {
+              name: "--sql-server-password-policy-min-length",
+              description:
+                "Minimum number of characters required for passwords on SQL Server local logins",
+              hidden: true,
+              args: {
+                name: "SQL_SERVER_PASSWORD_POLICY_MIN_LENGTH",
+                description: "Int",
+              },
+            },
+            {
+              name: "--sql-server-password-policy-minimum-age",
+              description:
+                "Minimum duration that must pass before a password can be changed on SQL Server local logins. Must be specified in whole days (for example, 1d for 1 day). See `gcloud topic datetimes` for information on duration formats",
+              hidden: true,
+              args: {
+                name: "SQL_SERVER_PASSWORD_POLICY_MINIMUM_AGE",
+              },
+            },
             optSslMode,
             optStorageAutoIncrease,
+            {
+              name: "--storage-auto-increase-limit",
+              description:
+                "Allows you to set a maximum storage capacity, in GB. Automatic increases to your capacity will stop once this limit has been reached. Default capacity is *unlimited*",
+              args: {
+                name: "STORAGE_AUTO_INCREASE_LIMIT",
+              },
+            },
             optStorageProvisionedIops,
             optStorageProvisionedThroughput,
             optStorageSize,
@@ -3659,7 +4087,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             {
-              name: ["--partial-result-mode", "--partial_result_mode"],
+              name: "--partial-result-mode",
               description:
                 "Controls how the API responds when the SQL execution result is incomplete due to size limit or other reasons. The default mode is to return an error instead of returning a partial result. _PARTIAL_RESULT_MODE_ must be one of:",
               args: {
@@ -3672,10 +4100,19 @@ const completionSpec: Fig.Spec = {
                 ],
               },
             },
+            {
+              name: "--password-secret-version",
+              description:
+                "The resource name of the Secret Manager secret holding the password for the database user. The secret should be created using the regional endpoint and stored in the same region as the Cloud SQL instance. The expected resource name format is <code>projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}</code>. Used together with <code>--user</code>. If not specified, IAM database authentication is used",
+              args: {
+                name: "PASSWORD_SECRET_VERSION",
+                description: "String",
+              },
+            },
             optProject,
             optQuiet,
             {
-              name: ["--row-limit", "--row_limit"],
+              name: "--row-limit",
               description:
                 "Maximum number of rows to return. The default is unlimited",
               args: {
@@ -3694,6 +4131,90 @@ const completionSpec: Fig.Spec = {
               },
             },
             optTraceToken,
+            {
+              name: "--user",
+              description:
+                "The database user to authenticate as. Used together with <code>--password-secret-version</code>. If not specified, IAM database authentication is used",
+              args: {
+                name: "USER",
+                description: "String",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "INSTANCE",
+            description: "Cloud SQL instance ID",
+          },
+        },
+        {
+          name: "execute-sql-read-only",
+          description: "Executes a read-only statement on a Cloud SQL instance",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: ["--database", "-d"],
+              description: "Database on which the statement is executed",
+              args: {
+                name: "DATABASE",
+                description: "String",
+              },
+            },
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--password-secret-version",
+              description:
+                "The resource name of the Secret Manager secret holding the password for the database user. The secret should be created using the regional endpoint and stored in the same region as the Cloud SQL instance. The expected resource name format is <code>projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}</code>. Used together with <code>--user</code>. If not specified, IAM database authentication is used",
+              args: {
+                name: "PASSWORD_SECRET_VERSION",
+                description: "String",
+              },
+            },
+            optProject,
+            optQuiet,
+            {
+              name: "--row-limit",
+              description:
+                "Maximum number of rows to return. The default is unlimited",
+              args: {
+                name: "ROW_LIMIT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--sql",
+              description:
+                "Read-only SQL statement(s) to execute. It supports multiple statements as well. When it starts with the character '@', the rest should be a filepath to read the SQL statement(s) from. For example, --sql=@my_script.sql",
+              priority: 100,
+              args: {
+                name: "SQL",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            {
+              name: "--user",
+              description:
+                "The database user to authenticate as. Used together with <code>--password-secret-version</code>. If not specified, IAM database authentication is used",
+              args: {
+                name: "USER",
+                description: "String",
+              },
+            },
             optUserOutputEnabled,
             optVerbosity,
           ],
@@ -3968,6 +4489,16 @@ const completionSpec: Fig.Spec = {
             optActiveDirectoryMode,
             optActiveDirectoryOrganizationalUnit,
             optActiveDirectorySecretManagerKey,
+            {
+              name: "--allowed-consumer-endpoints",
+              description:
+                "A comma-separated list of consumer Private Service Connect forwarding rule URIs allowlisted for the connection. Each endpoint can be a full HTTPS URL or a relative path in the format projects/{project}/regions/{region}/forwardingRules/{forwarding-rule}",
+              hidden: true,
+              args: {
+                name: "ENDPOINT",
+                description: "List",
+              },
+            },
             optAllowedPscProjects,
             optAssignIp,
             optAsync,
@@ -4048,6 +4579,12 @@ const completionSpec: Fig.Spec = {
             optClearActiveDirectory,
             optClearActiveDirectoryDnsServers,
             {
+              name: "--clear-allowed-consumer-endpoints",
+              description:
+                "Clear the allowed consumer endpoints list of Private Service Connect, disallowing all explicitly specified consumer endpoints from connecting to the instance",
+              hidden: true,
+            },
+            {
               name: "--clear-allowed-psc-projects",
               description:
                 "This will clear the project allowlist of Private Service Connect, disallowing all projects from creating new Private Service Connect bindings to the instance",
@@ -4067,6 +4604,12 @@ const completionSpec: Fig.Spec = {
               description: "This clears the customer specified DNS names",
             },
             {
+              name: "--clear-database-center-integration",
+              description:
+                "Clear the Database Center integration setting of the instance, so that the instance uses the default Database Center integration behavior",
+              hidden: true,
+            },
+            {
               name: "--clear-database-flags",
               description:
                 "Clear the database flags set on the instance. WARNING: Instance will be restarted",
@@ -4075,6 +4618,12 @@ const completionSpec: Fig.Spec = {
               name: "--clear-entra-id-config",
               description:
                 "Clears the Entra ID config for the SQL Server instance",
+            },
+            {
+              name: "--clear-entra-id-manager-application-id",
+              description:
+                "Clears the Entra ID manager application ID without affecting the tenant ID or application ID",
+              hidden: true,
             },
             {
               name: "--clear-failover-dr-replica-name",
@@ -4100,6 +4649,36 @@ const completionSpec: Fig.Spec = {
               name: "--clear-psc-network-attachment-uri",
               description:
                 "Disable outbound connectivity from a Cloud SQL instance which uses Private Service Connect (PSC)",
+            },
+            {
+              name: "--clear-sql-server-password-policy",
+              description:
+                "Clears existing SQL Server password policy configurations from the instance",
+              hidden: true,
+            },
+            {
+              name: "--clear-sql-server-password-policy-history-length",
+              description:
+                "Clears existing SQL Server password policy history length configuration from the instance",
+              hidden: true,
+            },
+            {
+              name: "--clear-sql-server-password-policy-maximum-age",
+              description:
+                "Clears existing SQL Server password policy maximum age configuration from the instance and resets to the default (90 days)",
+              hidden: true,
+            },
+            {
+              name: "--clear-sql-server-password-policy-min-length",
+              description:
+                "Clears existing SQL Server password policy min length configuration from the instance and resets to the default (8)",
+              hidden: true,
+            },
+            {
+              name: "--clear-sql-server-password-policy-minimum-age",
+              description:
+                "Clears existing SQL Server password policy minimum age configuration from the instance",
+              hidden: true,
             },
             optConfiguration,
             {
@@ -4137,6 +4716,22 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--database-center-integration",
+              description:
+                "State of the Database Center integration for this instance",
+              hidden: true,
+              args: {
+                name: "DATABASE_CENTER_INTEGRATION",
+                suggestions: ["disabled", "enabled"],
+              },
+            },
+            {
+              name: "--database-center-integration-enabled",
+              description:
+                "Whether the instance is integrated with Database Center",
+              hidden: true,
+            },
+            {
               name: "--database-flags",
               description:
                 "Comma-separated list of database flags to set on the instance. Use an equals sign to separate flag name and value. Flags without values, like skip_grant_tables, can be written out without a value after, e.g., `skip_grant_tables=`. Use on/off for booleans. View the Instance Resource API for allowed flags. (e.g., `--database-flags max_allowed_packet=55555,skip_grant_tables=,log_output=1`)",
@@ -4148,7 +4743,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--database-version",
               description:
-                "The database engine type and versions. If left unspecified, no changes occur. See the list of database versions at https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1beta4/SqlDatabaseVersion. Apart from listed major versions, DATABASE_VERSION also accepts supported minor versions. _DATABASE_VERSION_ must be one of: *MYSQL_5_6*, *MYSQL_5_7*, *MYSQL_8_0*, *MYSQL_8_4*, *MYSQL_9_7*, *POSTGRES_9_6*, *POSTGRES_10*, *POSTGRES_11*, *POSTGRES_12*, *POSTGRES_13*, *POSTGRES_14*, *POSTGRES_15*, *POSTGRES_16*, *POSTGRES_17*, *POSTGRES_18*, *SQLSERVER_2017_EXPRESS*, *SQLSERVER_2017_WEB*, *SQLSERVER_2017_STANDARD*, *SQLSERVER_2017_ENTERPRISE*, *SQLSERVER_2019_EXPRESS*, *SQLSERVER_2019_WEB*, *SQLSERVER_2019_STANDARD*, *SQLSERVER_2019_ENTERPRISE*, *SQLSERVER_2022_EXPRESS*, *SQLSERVER_2022_WEB*, *SQLSERVER_2022_STANDARD*, *SQLSERVER_2022_ENTERPRISE*, *SQLSERVER_2025_EXPRESS*, *SQLSERVER_2025_STANDARD*, *SQLSERVER_2025_ENTERPRISE*",
+                "The database engine type and versions. If left unspecified, no changes occur. See the list of database versions at https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1beta4/SqlDatabaseVersion. Apart from listed major versions, DATABASE_VERSION also accepts supported minor versions. _DATABASE_VERSION_ must be one of: *MYSQL_5_6*, *MYSQL_5_7*, *MYSQL_8_0*, *MYSQL_8_4*, *MYSQL_9_7*, *POSTGRES_9_6*, *POSTGRES_10*, *POSTGRES_11*, *POSTGRES_12*, *POSTGRES_13*, *POSTGRES_14*, *POSTGRES_15*, *POSTGRES_16*, *POSTGRES_17*, *POSTGRES_18*, *POSTGRES_19*, *SQLSERVER_2017_EXPRESS*, *SQLSERVER_2017_WEB*, *SQLSERVER_2017_STANDARD*, *SQLSERVER_2017_ENTERPRISE*, *SQLSERVER_2019_EXPRESS*, *SQLSERVER_2019_WEB*, *SQLSERVER_2019_STANDARD*, *SQLSERVER_2019_ENTERPRISE*, *SQLSERVER_2022_EXPRESS*, *SQLSERVER_2022_WEB*, *SQLSERVER_2022_STANDARD*, *SQLSERVER_2022_ENTERPRISE*, *SQLSERVER_2025_EXPRESS*, *SQLSERVER_2025_STANDARD*, *SQLSERVER_2025_ENTERPRISE*",
               args: {
                 name: "DATABASE_VERSION",
                 description: "String",
@@ -4168,6 +4763,7 @@ const completionSpec: Fig.Spec = {
                   "POSTGRES_16",
                   "POSTGRES_17",
                   "POSTGRES_18",
+                  "POSTGRES_19",
                   "SQLSERVER_2017_EXPRESS",
                   "SQLSERVER_2017_WEB",
                   "SQLSERVER_2017_STANDARD",
@@ -4251,6 +4847,21 @@ const completionSpec: Fig.Spec = {
                 "Enable connecting to the Cloud SQL instance with Private Service Connect. Use *--enable-private-service-connect* to enable and *--no-enable-private-service-connect* to disable",
             },
             {
+              name: "--enable-psc-auto-connection-policy",
+              description:
+                "If set, service connection policy will be created by Cloud SQL when missing for PSC enabled instance. Use *--enable-psc-auto-connection-policy* to enable and *--no-enable-psc-auto-connection-policy* to disable",
+            },
+            {
+              name: "--enable-psc-auto-dns",
+              description:
+                "Enable per instance DNS records for PSC auto-connections. Use *--enable-psc-auto-dns* to enable and *--no-enable-psc-auto-dns* to disable",
+            },
+            {
+              name: "--enable-psc-write-endpoint-dns",
+              description:
+                "Enable the global DNS record pointing to the primary, for Enterprise Plus edition only. Use *--enable-psc-write-endpoint-dns* to enable and *--no-enable-psc-write-endpoint-dns* to disable",
+            },
+            {
               name: "--enforce-new-sql-network-architecture",
               description:
                 "Force the instance to use the new network architecture",
@@ -4261,6 +4872,22 @@ const completionSpec: Fig.Spec = {
               priority: 100,
               args: {
                 name: "ENTRA_ID_APPLICATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--entra-id-auto-rotation",
+              description:
+                "Enables or disables automatic Entra ID certificate rotation during maintenance windows. Requires a configured manager application",
+              hidden: true,
+            },
+            {
+              name: "--entra-id-manager-application-id",
+              description:
+                "The Entra ID application ID of the certificate manager application used to manage certificates via Workload Identity Federation",
+              hidden: true,
+              args: {
+                name: "ENTRA_ID_MANAGER_APPLICATION_ID",
                 description: "String",
               },
             },
@@ -4353,6 +4980,24 @@ const completionSpec: Fig.Spec = {
             optMaintenanceWindowDay,
             optMaintenanceWindowHour,
             optMemory,
+            {
+              name: "--msdtc-enabled",
+              description:
+                "Enable/Disable Microsoft Distributed Transaction Coordinator (MSDTC) for SQL Server instances. MSDTC is only supported on Private Services Access (PSA) instances and opens TCP ports 135 and 51999 in the VPC. Enabling or disabling MSDTC restarts SQL Server. Use *--msdtc-enabled* to enable and *--no-msdtc-enabled* to disable",
+            },
+            {
+              name: "--msdtc-rpc-auth-mode",
+              description:
+                "RPC authentication mode for Microsoft Distributed Transaction Coordinator (MSDTC) for SQL Server instances. _MSDTC_RPC_AUTH_MODE_ must be one of:",
+              args: {
+                name: "MSDTC_RPC_AUTH_MODE",
+                suggestions: [
+                  "allow-only-secure-rpc-calls",
+                  "fallback-to-unsecure-rpc-if-necessary",
+                  "turn-off-rpc-security",
+                ],
+              },
+            },
             optNetwork,
             optNoAssignIp,
             optNoAsync,
@@ -4372,6 +5017,12 @@ const completionSpec: Fig.Spec = {
             },
             optNoClearActiveDirectory,
             optNoClearActiveDirectoryDnsServers,
+            {
+              name: "--no-clear-allowed-consumer-endpoints",
+              description:
+                "Clear the allowed consumer endpoints list of Private Service Connect, disallowing all explicitly specified consumer endpoints from connecting to the instance",
+              hidden: true,
+            },
             {
               name: "--no-clear-allowed-psc-projects",
               description:
@@ -4396,6 +5047,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-clear-database-center-integration",
+              description:
+                "Clear the Database Center integration setting of the instance, so that the instance uses the default Database Center integration behavior",
+              hidden: true,
+            },
+            {
               name: "--no-clear-database-flags",
               description:
                 "Clear the database flags set on the instance. WARNING: Instance will be restarted",
@@ -4405,6 +5062,12 @@ const completionSpec: Fig.Spec = {
               name: "--no-clear-entra-id-config",
               description:
                 "Clears the Entra ID config for the SQL Server instance",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-entra-id-manager-application-id",
+              description:
+                "Clears the Entra ID manager application ID without affecting the tenant ID or application ID",
               hidden: true,
             },
             {
@@ -4435,6 +5098,42 @@ const completionSpec: Fig.Spec = {
               name: "--no-clear-psc-network-attachment-uri",
               description:
                 "Disable outbound connectivity from a Cloud SQL instance which uses Private Service Connect (PSC)",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-sql-server-password-policy",
+              description:
+                "Clears existing SQL Server password policy configurations from the instance",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-sql-server-password-policy-history-length",
+              description:
+                "Clears existing SQL Server password policy history length configuration from the instance",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-sql-server-password-policy-maximum-age",
+              description:
+                "Clears existing SQL Server password policy maximum age configuration from the instance and resets to the default (90 days)",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-sql-server-password-policy-min-length",
+              description:
+                "Clears existing SQL Server password policy min length configuration from the instance and resets to the default (8)",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-sql-server-password-policy-minimum-age",
+              description:
+                "Clears existing SQL Server password policy minimum age configuration from the instance",
+              hidden: true,
+            },
+            {
+              name: "--no-database-center-integration-enabled",
+              description:
+                "Whether the instance is integrated with Database Center",
               hidden: true,
             },
             optNoDeletionProtection,
@@ -4499,9 +5198,36 @@ const completionSpec: Fig.Spec = {
                 "Enable connecting to the Cloud SQL instance with Private Service Connect",
             },
             {
+              name: "--no-enable-psc-auto-connection-policy",
+              description:
+                "If set, service connection policy will be created by Cloud SQL when missing for PSC enabled instance",
+            },
+            {
+              name: "--no-enable-psc-auto-dns",
+              description:
+                "Enable per instance DNS records for PSC auto-connections",
+            },
+            {
+              name: "--no-enable-psc-write-endpoint-dns",
+              description:
+                "Enable the global DNS record pointing to the primary, for Enterprise Plus edition only",
+            },
+            {
+              name: "--no-enable-sql-server-password-policy",
+              description:
+                "Enables password policy on SQL Server local logins. Must be set to true for any SQL Server password policy settings to take effect",
+              hidden: true,
+            },
+            {
               name: "--no-enforce-new-sql-network-architecture",
               description:
                 "Force the instance to use the new network architecture",
+              hidden: true,
+            },
+            {
+              name: "--no-entra-id-auto-rotation",
+              description:
+                "Enables or disables automatic Entra ID certificate rotation during maintenance windows. Requires a configured manager application",
               hidden: true,
             },
             optNoFinalBackup,
@@ -4534,6 +5260,11 @@ const completionSpec: Fig.Spec = {
               name: "--no-maintenance-window-any",
               description: "Removes the user-specified maintenance window",
               hidden: true,
+            },
+            {
+              name: "--no-msdtc-enabled",
+              description:
+                "Enable/Disable Microsoft Distributed Transaction Coordinator (MSDTC) for SQL Server instances. MSDTC is only supported on Private Services Access (PSA) instances and opens TCP ports 135 and 51999 in the VPC. Enabling or disabling MSDTC restarts SQL Server",
             },
             {
               name: "--no-password-policy-disallow-username-substring",
@@ -4569,6 +5300,12 @@ const completionSpec: Fig.Spec = {
               name: "--no-simulate-maintenance-event",
               description:
                 "Simulate a maintenance event without changing the version. Only applicable to instances that support near-zero downtime planned maintenance",
+              hidden: true,
+            },
+            {
+              name: "--no-skip-precheck",
+              description:
+                "Skip the automated compatibility check step during an in-place major version upgrade of a Cloud SQL for MySQL instance initiated with `--database-version`. Use this if you have already performed a manual pre-check or if the automated check is timing out on a large instance. Note that skipping this step increases the risk of the upgrade failing during the downtime phase",
               hidden: true,
             },
             optNoStorageAutoIncrease,
@@ -4747,8 +5484,67 @@ const completionSpec: Fig.Spec = {
               description:
                 "Simulate a maintenance event without changing the version. Only applicable to instances that support near-zero downtime planned maintenance",
             },
+            {
+              name: "--skip-precheck",
+              description:
+                "Skip the automated compatibility check step during an in-place major version upgrade of a Cloud SQL for MySQL instance initiated with `--database-version`. Use this if you have already performed a manual pre-check or if the automated check is timing out on a large instance. Note that skipping this step increases the risk of the upgrade failing during the downtime phase",
+            },
+            {
+              name: [
+                "--sql-server-enable-password-policy",
+                "--enable-sql-server-password-policy",
+              ],
+              description:
+                "Enables password policy on SQL Server local logins. Must be set to true for any SQL Server password policy settings to take effect",
+              hidden: true,
+            },
+            {
+              name: "--sql-server-password-policy-history-length",
+              description:
+                "Number of previous passwords that cannot be reused on SQL Server local logins. Valid range is 1 to 24",
+              hidden: true,
+              args: {
+                name: "SQL_SERVER_PASSWORD_POLICY_HISTORY_LENGTH",
+              },
+            },
+            {
+              name: "--sql-server-password-policy-maximum-age",
+              description:
+                "Maximum duration that a password remains valid before it expires on SQL Server local logins. Must be specified in whole days (for example, 90d for 90 days). See `gcloud topic datetimes` for information on duration formats",
+              hidden: true,
+              args: {
+                name: "SQL_SERVER_PASSWORD_POLICY_MAXIMUM_AGE",
+              },
+            },
+            {
+              name: "--sql-server-password-policy-min-length",
+              description:
+                "Minimum number of characters required for passwords on SQL Server local logins",
+              hidden: true,
+              args: {
+                name: "SQL_SERVER_PASSWORD_POLICY_MIN_LENGTH",
+                description: "Int",
+              },
+            },
+            {
+              name: "--sql-server-password-policy-minimum-age",
+              description:
+                "Minimum duration that must pass before a password can be changed on SQL Server local logins. Must be specified in whole days (for example, 1d for 1 day). See `gcloud topic datetimes` for information on duration formats",
+              hidden: true,
+              args: {
+                name: "SQL_SERVER_PASSWORD_POLICY_MINIMUM_AGE",
+              },
+            },
             optSslMode,
             optStorageAutoIncrease,
+            {
+              name: "--storage-auto-increase-limit",
+              description:
+                "Allows you to set a maximum storage capacity, in GB. Automatic increases to your capacity will stop once this limit has been reached. Default capacity is *unlimited*",
+              args: {
+                name: "STORAGE_AUTO_INCREASE_LIMIT",
+              },
+            },
             optStorageProvisionedIops,
             optStorageProvisionedThroughput,
             optStorageSize,
@@ -4767,15 +5563,7 @@ const completionSpec: Fig.Spec = {
                 description: "Int",
               },
             },
-            {
-              name: ["--tier", "-t"],
-              description:
-                "Machine type for a shared-core instance e.g. ``db-g1-small''. For all other instances, instead of using tiers, customize your instance by specifying its CPU and memory. You can do so with the `--cpu` and `--memory` flags. Learn more about how CPU and memory affects pricing: https://cloud.google.com/sql/pricing. WARNING: Instance will be restarted",
-              args: {
-                name: "TIER",
-                description: "String",
-              },
-            },
+            optTier,
             optTimeZone,
             optTraceToken,
             {
@@ -4971,6 +5759,7 @@ const completionSpec: Fig.Spec = {
             optDiskEncryptionKeyProject,
             optEdition,
             optEnableBinLog,
+            optEnableConfidentialStorage,
             {
               name: "--enable-data-cache",
               description:
@@ -4991,6 +5780,11 @@ const completionSpec: Fig.Spec = {
             optEnableGooglePrivatePath,
             optEnablePointInTimeRecovery,
             optEnablePrivateServiceConnect,
+            {
+              name: "--enforce-cmek-log-encryption-at-source",
+              description: "Enforce CMEK log encryption at source",
+              hidden: true,
+            },
             optFinalBackup,
             optFinalBackupRetentionDays,
             optFlagsFile,
@@ -5043,6 +5837,7 @@ const completionSpec: Fig.Spec = {
             },
             optNoDeletionProtection,
             optNoEnableBinLog,
+            optNoEnableConfidentialStorage,
             {
               name: "--no-enable-data-cache",
               description:
@@ -5063,6 +5858,11 @@ const completionSpec: Fig.Spec = {
             optNoEnableGooglePrivatePath,
             optNoEnablePointInTimeRecovery,
             optNoEnablePrivateServiceConnect,
+            {
+              name: "--no-enforce-cmek-log-encryption-at-source",
+              description: "Enforce CMEK log encryption at source",
+              hidden: true,
+            },
             optNoFinalBackup,
             {
               name: "--no-insights-config-enhanced-query-insights-enabled",
@@ -5229,6 +6029,14 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
+            {
+              name: "--max-runtime",
+              description:
+                "Maximum runtime for the pre-check, for example, 10m or 2h. Only applicable to Cloud SQL for MySQL instances. See $ gcloud topic datetimes for information on duration formats",
+              args: {
+                name: "MAX_RUNTIME",
+              },
+            },
             optNoAsync,
             optProject,
             optQuiet,
@@ -5288,6 +6096,68 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "REPLICA",
             description: "Cloud SQL read replica ID",
+          },
+        },
+        {
+          name: "reconcile-networking",
+          description:
+            "Reconciles network infrastructure for a Cloud SQL instance",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            {
+              name: "--force",
+              description:
+                "Forces service connection mapping disablement and enablement during PSC networking reconciliation. Bypasses safety checks and may cause transient connectivity disruption for connected VPCs while the networking settings are reapplied",
+            },
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--networks",
+              description:
+                "List of specific consumer VPC networks to reconcile, specified as full resource paths (e.g. `projects/my-consumer-project/global/networks/prod-vpc`). If omitted, reconciles all consumer networks associated with the instance",
+              args: {
+                name: "NETWORK",
+                description: "List",
+              },
+            },
+            optNoAsync,
+            {
+              name: "--no-force",
+              description:
+                "Forces service connection mapping disablement and enablement during PSC networking reconciliation. Bypasses safety checks and may cause transient connectivity disruption for connected VPCs while the networking settings are reapplied",
+              hidden: true,
+            },
+            {
+              name: "--no-psc-dns",
+              description:
+                "Reconciles the instance's Private Service Connect (PSC) DNS records. If the DNS zones or records associated with the PSC endpoints are missing or incorrect, they will be recreated or updated",
+              hidden: true,
+            },
+            optProject,
+            {
+              name: "--psc-dns",
+              description:
+                "Reconciles the instance's Private Service Connect (PSC) DNS records. If the DNS zones or records associated with the PSC endpoints are missing or incorrect, they will be recreated or updated",
+            },
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "INSTANCE",
+            description: "Cloud SQL instance ID",
           },
         },
         {
@@ -5899,6 +6769,211 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "customer-managed-certs",
+          description:
+            "Provide commands for managing customer managed certificates of Cloud SQL instances",
+          subcommands: [
+            {
+              name: "delete",
+              description:
+                "Delete a customer managed certificate bundle for a Cloud SQL instance",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optEndpointMode,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optInstance,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "BUNDLE",
+                description:
+                  "Customer managed certificate bundle name. Constrained to `[a-zA-Z0-9]+` with a maximum length of 10 characters",
+              },
+            },
+            {
+              name: "list",
+              description:
+                "List all customer managed certificate bundles for a Cloud SQL instance",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optEndpointMode,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optInstance,
+                optLimit,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "update",
+              description:
+                "Create or update a customer managed certificate bundle for a Cloud SQL instance",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--allow-missing",
+                  description:
+                    "If set, and the customer managed certificate bundle configuration is not found, a new customer managed certificate bundle configuration will be created. In this situation, `--update-mask` is ignored",
+                },
+                optAsync,
+                optBillingProject,
+                {
+                  name: "--client-cert-file",
+                  description:
+                    "Path to a PEM-encoded file containing the peer client certificate",
+                  args: {
+                    name: "CLIENT_CERT_FILE",
+                    description: "String",
+                    template: "filepaths",
+                  },
+                },
+                {
+                  name: "--client-key-file",
+                  description:
+                    "Path to a PEM-encoded file containing the peer client private key",
+                  args: {
+                    name: "CLIENT_KEY_FILE",
+                    description: "String",
+                    template: "filepaths",
+                  },
+                },
+                optConfiguration,
+                optEndpointMode,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optInstance,
+                {
+                  name: "--intent",
+                  description:
+                    "Intent for the customer managed certificate bundle configuration. _INTENT_ must be (only one value is supported): *PG_LOGICAL*",
+                  args: {
+                    name: "INTENT",
+                    description: "String",
+                    suggestions: ["PG_LOGICAL"],
+                  },
+                },
+                optLogHttp,
+                {
+                  name: "--no-allow-missing",
+                  description:
+                    "If set, and the customer managed certificate bundle configuration is not found, a new customer managed certificate bundle configuration will be created. In this situation, `--update-mask` is ignored",
+                  hidden: true,
+                },
+                optNoAsync,
+                {
+                  name: "--primary-dns",
+                  description:
+                    "DNS name associated with the primary instance in a replication topology",
+                  args: {
+                    name: "PRIMARY_DNS",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--primary-ipv4-address",
+                  description: "IPv4 address for the primary DNS name",
+                  args: {
+                    name: "PRIMARY_IPV4_ADDRESS",
+                    description: "String",
+                  },
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--server-ca-file",
+                  description:
+                    "Path to a PEM-encoded file containing the peer server CA certificate",
+                  args: {
+                    name: "SERVER_CA_FILE",
+                    description: "String",
+                    template: "filepaths",
+                  },
+                },
+                optTraceToken,
+                {
+                  name: "--update-mask",
+                  description:
+                    "Comma-separated list of fields to be updated. Allowed values include: `*`, `intent`, `primary_dns_record`, `primary_dns_record.dns`, `primary_dns_record.ipv4_address`, and `customer_managed_certificates`",
+                  args: {
+                    name: "UPDATE_MASK",
+                    description: "String",
+                  },
+                },
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "BUNDLE",
+                description:
+                  "Customer managed certificate bundle name. Constrained to `[a-zA-Z0-9]+` with a maximum length of 10 characters",
+              },
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "entraid-certs",
           description:
             "Provide commands for managing Entra ID certificates of Cloud SQL instances",
@@ -5911,6 +6986,12 @@ const completionSpec: Fig.Spec = {
                 optAccessTokenFile,
                 optAccount,
                 optAsync,
+                {
+                  name: "--auto-upload",
+                  description:
+                    "If true, also uploads the new certificate to the Entra ID application of the instance by using the manager application, and confirms that the certificate can be used",
+                  hidden: true,
+                },
                 optBillingProject,
                 optConfiguration,
                 optFlagsFile,
@@ -5924,6 +7005,12 @@ const completionSpec: Fig.Spec = {
                 optInstance,
                 optLogHttp,
                 optNoAsync,
+                {
+                  name: "--no-auto-upload",
+                  description:
+                    "If true, also uploads the new certificate to the Entra ID application of the instance by using the manager application, and confirms that the certificate can be used",
+                  hidden: true,
+                },
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6012,11 +7099,23 @@ const completionSpec: Fig.Spec = {
                 optInstance,
                 optLogHttp,
                 optNoAsync,
+                {
+                  name: "--no-verify",
+                  description:
+                    "If true, pre-validates certificate permissions against Entra ID before rotation. If validation fails, the rotation will not proceed",
+                  hidden: true,
+                },
                 optProject,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--verify",
+                  description:
+                    "If true, pre-validates certificate permissions against Entra ID before rotation. If validation fails, the rotation will not proceed",
+                  hidden: true,
+                },
               ],
             },
           ],
@@ -6619,12 +7718,34 @@ const completionSpec: Fig.Spec = {
                 "A boolean flag for revoking existing database roles from the user. This option is only available for MySQL and PostgreSQL instances",
               hidden: true,
             },
+            {
+              name: "--no-revoke-existing-server-roles",
+              description:
+                "A boolean flag for revoking existing server roles from the user. This option is only available for SQL Server instances",
+              hidden: true,
+            },
             optProject,
             optQuiet,
             {
               name: "--revoke-existing-roles",
               description:
                 "A boolean flag for revoking existing database roles from the user. This option is only available for MySQL and PostgreSQL instances",
+            },
+            {
+              name: "--revoke-existing-server-roles",
+              description:
+                "A boolean flag for revoking existing server roles from the user. This option is only available for SQL Server instances",
+              hidden: true,
+            },
+            {
+              name: "--server-roles",
+              description:
+                "A comma-separated list of server roles to be assigned to the user. This option is only available for SQL Server instances",
+              hidden: true,
+              args: {
+                name: "ROLE",
+                description: "List",
+              },
             },
             optTraceToken,
             {
@@ -6722,6 +7843,16 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
+            {
+              name: "--server-roles",
+              description:
+                "A comma-separated list of server roles to be assigned to the user. This option is only available for SQL Server instances",
+              hidden: true,
+              args: {
+                name: "ROLE",
+                description: "List",
+              },
+            },
             optTraceToken,
             {
               name: "--type",
@@ -6797,6 +7928,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--view",
+              description: "Specifies which user fields to return",
+              hidden: true,
+              args: {
+                name: "VIEW",
+                suggestions: ["basic", "full"],
+              },
+            },
           ],
           args: {
             name: "USERNAME",
@@ -6832,6 +7972,15 @@ const completionSpec: Fig.Spec = {
             optUri,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--view",
+              description: "Specifies which user fields to return",
+              hidden: true,
+              args: {
+                name: "VIEW",
+                suggestions: ["basic", "full"],
+              },
+            },
           ],
         },
         {

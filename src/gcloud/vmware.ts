@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -28,7 +28,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -38,7 +38,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -69,7 +69,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -89,7 +89,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -242,7 +242,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -295,6 +295,74 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["maintenance"],
               },
             },
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "capacity-allocations",
+      description: "Manage VMware Engine capacity allocations",
+      hidden: true,
+      subcommands: [
+        {
+          name: "list",
+          description: "List VMware Engine capacity allocations",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--connected-placement-group",
+              description:
+                "Only show capacity allocations connected to the specified placement group",
+              args: {
+                name: "CONNECTED_PLACEMENT_GROUP",
+                description: "String",
+              },
+            },
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
             optUri,
             optUserOutputEnabled,
             optVerbosity,
@@ -2219,6 +2287,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Autoscaling policy to be applied to the cluster",
                   hidden: true,
+                  isRepeatable: true,
                   args: {
                     name: "AUTOSCALING_POLICY",
                     description: "Dict",
@@ -2252,17 +2321,59 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Information about the type and number of nodes associated with the cluster",
                   priority: 100,
+                  isRepeatable: true,
                   args: {
                     name: "NODE_TYPE_CONFIG",
                     description: "Dict",
                   },
                 },
+                {
+                  name: "--placement-group",
+                  description:
+                    "Placement group ID or resource name associated with the cluster",
+                  hidden: true,
+                  args: {
+                    name: "PLACEMENT_GROUP",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--preferred-placement-group",
+                  description:
+                    "Preferred location placement group ID for stretched private cloud or cluster",
+                  hidden: true,
+                  args: {
+                    name: "PREFERRED_PLACEMENT_GROUP",
+                    description: "String",
+                  },
+                },
                 optPrivateCloud2,
                 optProject,
                 optQuiet,
+                {
+                  name: "--secondary-placement-group",
+                  description:
+                    "Secondary location placement group ID for stretched private cloud or cluster",
+                  hidden: true,
+                  args: {
+                    name: "SECONDARY_PLACEMENT_GROUP",
+                    description: "String",
+                  },
+                },
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--vsan-type",
+                  description:
+                    "VSAN type of the cluster. `esa` is supported for all VE2 node types (e.g., ve2-standard-128), while `osa` is the current default",
+                  hidden: true,
+                  args: {
+                    name: "VSAN_TYPE",
+                    description: "String",
+                    suggestions: ["osa", "esa"],
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -2686,6 +2797,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "(DEPRECATED) Information about the type and number of nodes associated with the cluster",
                   deprecated: true,
+                  isRepeatable: true,
                   args: {
                     name: "count=COUNT,type=TYPE",
                     description: "Dict",
@@ -2698,6 +2810,7 @@ const completionSpec: Fig.Spec = {
                   name: "--remove-autoscaling-policy",
                   description:
                     "Names of autoscaling policies that should be removed from the cluster",
+                  isRepeatable: true,
                   args: {
                     name: "NAME",
                     description: "String",
@@ -2707,6 +2820,7 @@ const completionSpec: Fig.Spec = {
                   name: "--remove-nodes-config",
                   description:
                     "Type of node that should be removed from the cluster",
+                  isRepeatable: true,
                   args: {
                     name: "TYPE",
                     description: "String",
@@ -2717,6 +2831,7 @@ const completionSpec: Fig.Spec = {
                   name: "--update-autoscaling-policy",
                   description:
                     "Autoscaling policy to be applied to the cluster",
+                  isRepeatable: true,
                   args: {
                     name: "UPDATE_AUTOSCALING_POLICY",
                     description: "Dict",
@@ -2726,6 +2841,7 @@ const completionSpec: Fig.Spec = {
                   name: "--update-nodes-config",
                   description:
                     "Information about the type and number of nodes associated with the cluster",
+                  isRepeatable: true,
                   args: {
                     name: "UPDATE_NODES_CONFIG",
                     description: "Dict",
@@ -2801,6 +2917,7 @@ const completionSpec: Fig.Spec = {
               name: "--autoscaling-policy",
               description: "Autoscaling policy to be applied to the cluster",
               hidden: true,
+              isRepeatable: true,
               args: {
                 name: "AUTOSCALING_POLICY",
                 description: "Dict",
@@ -2847,8 +2964,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kms-key",
               description:
-                "The KMS key to use for encryption of the private cloud. Format: projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}",
-              hidden: true,
+                "The KMS key to use for encryption of the private cloud. Must be a valid KMS key resource name. Format: `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`. Specifying this key enables CMEK",
               args: {
                 name: "KMS_KEY",
                 description: "String",
@@ -2872,15 +2988,65 @@ const completionSpec: Fig.Spec = {
               description:
                 "Information about the type and number of nodes associated with the cluster",
               priority: 100,
+              isRepeatable: true,
               args: {
                 name: "NODE_TYPE_CONFIG",
                 description: "Dict",
               },
             },
             {
+              name: "--nsx-edge-count",
+              description: "The number of edge VMs in the NSX Edge cluster",
+              hidden: true,
+              args: {
+                name: "NSX_EDGE_COUNT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--nsx-edge-ha-mode",
+              description: "The HA mode of the NSX Edge cluster",
+              hidden: true,
+              args: {
+                name: "NSX_EDGE_HA_MODE",
+                description: "String",
+                suggestions: ["active-active", "active-standby"],
+              },
+            },
+            {
+              name: "--nsx-edge-size",
+              description: "The size of the edge VMs in the NSX Edge cluster",
+              hidden: true,
+              args: {
+                name: "NSX_EDGE_SIZE",
+                description: "String",
+                suggestions: ["large", "xlarge"],
+              },
+            },
+            {
+              name: "--placement-group",
+              description:
+                "Placement group ID or resource name associated with the cluster",
+              hidden: true,
+              args: {
+                name: "PLACEMENT_GROUP",
+                description: "String",
+              },
+            },
+            {
+              name: "--preferred-placement-group",
+              description:
+                "Preferred location placement group ID for stretched private cloud or cluster",
+              hidden: true,
+              args: {
+                name: "PREFERRED_PLACEMENT_GROUP",
+                description: "String",
+              },
+            },
+            {
               name: "--preferred-zone",
               description:
-                "Zone that will remain operational when connection between the two zones is lost. Specify the resource name of a zone that belongs to the region of the private cloud",
+                "Zone that will remain operational when connection between the two zones is lost. Specify the resource name of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/us-west2-a`. Using the full resource name is recommended for VPC Service Controls compliance",
               args: {
                 name: "PREFERRED_ZONE",
                 description: "String",
@@ -2889,9 +3055,19 @@ const completionSpec: Fig.Spec = {
             optProject,
             optQuiet,
             {
+              name: "--secondary-placement-group",
+              description:
+                "Secondary location placement group ID for stretched private cloud or cluster",
+              hidden: true,
+              args: {
+                name: "SECONDARY_PLACEMENT_GROUP",
+                description: "String",
+              },
+            },
+            {
               name: "--secondary-zone",
               description:
-                "Additional zone for a higher level of availability and load balancing. Specify the resource name of a zone that belongs to the region of the private cloud",
+                "Additional zone for a higher level of availability and load balancing. Specify the resource name of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/us-west2-b`. Using the full resource name is recommended for VPC Service Controls compliance",
               args: {
                 name: "SECONDARY_ZONE",
                 description: "String",
@@ -2902,6 +3078,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "A non-overlapping CIDR range and prefix length for the service subnets. The service subnets are used for appliance or service deployment, such as storage, backup, disaster recovery, and media streaming",
               hidden: true,
+              isRepeatable: true,
               args: {
                 name: "SERVICE_SUBNET",
                 description: "String",
@@ -2927,6 +3104,17 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "VMWARE_ENGINE_NETWORK",
                 description: "String",
+              },
+            },
+            {
+              name: "--vsan-type",
+              description:
+                "VSAN type of the private cloud. `esa` is supported for all VE2 node types (e.g., ve2-standard-128), while `osa` is the current default",
+              hidden: true,
+              args: {
+                name: "VSAN_TYPE",
+                description: "String",
+                suggestions: ["osa", "esa"],
               },
             },
           ],
@@ -3099,6 +3287,7 @@ const completionSpec: Fig.Spec = {
                   name: "--rule",
                   description:
                     "Domain name and the name servers used to resolve DNS requests for this domain",
+                  isRepeatable: true,
                   args: {
                     name: 'domain=DOMAIN,name-servers="NAME_SERVER1;NAME_SERVER2;NAME_SERVER3"',
                     description: "Dict",
@@ -3630,6 +3819,7 @@ const completionSpec: Fig.Spec = {
                   name: "--ssl-certificate-from-file",
                   description:
                     "Path to the root CA certificate files in CER format for the LDAPS server. Can be passed multiple times",
+                  isRepeatable: true,
                   args: {
                     name: "SSL_CERTIFICATE_FROM_FILE",
                     description: "String",
@@ -3811,6 +4001,7 @@ const completionSpec: Fig.Spec = {
                   name: "--ssl-certificate-from-file",
                   description:
                     "Path to the root CA certificate files in CER format for the LDAPS server. Can be passed multiple times",
+                  isRepeatable: true,
                   args: {
                     name: "SSL_CERTIFICATE_FROM_FILE",
                     description: "String",
@@ -4413,7 +4604,6 @@ const completionSpec: Fig.Spec = {
           name: "migrate-management-vms",
           description:
             "Migrate the management VMs of a private cloud to a workload cluster",
-          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -4744,8 +4934,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--encryption-type",
               description:
-                "The encryption type to use for the private cloud. CMEK requires --kms-key to be set",
-              hidden: true,
+                "The encryption type to use for the private cloud. CMEK requires --kms-key to be set. _ENCRYPTION_TYPE_ must be one of:",
               args: {
                 name: "ENCRYPTION_TYPE",
                 description: "String",
@@ -4763,8 +4952,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kms-key",
               description:
-                "The Cloud KMS key resource name to use for encryption. Format: projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key} Required and only applicable when --encryption-type is CMEK",
-              hidden: true,
+                "The Cloud KMS key resource name to use for encryption. Format: `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`. Required and only applicable when --encryption-type is CMEK",
               args: {
                 name: "KMS_KEY",
                 description: "String",
@@ -4773,6 +4961,35 @@ const completionSpec: Fig.Spec = {
             optLocation2,
             optLogHttp,
             optNoAsync,
+            {
+              name: "--nsx-edge-count",
+              description: "The number of edge VMs in the NSX Edge cluster",
+              hidden: true,
+              args: {
+                name: "NSX_EDGE_COUNT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--nsx-edge-ha-mode",
+              description: "The HA mode of the NSX Edge cluster",
+              hidden: true,
+              args: {
+                name: "NSX_EDGE_HA_MODE",
+                description: "String",
+                suggestions: ["active-active", "active-standby"],
+              },
+            },
+            {
+              name: "--nsx-edge-size",
+              description: "The size of the edge VMs in the NSX Edge cluster",
+              hidden: true,
+              args: {
+                name: "NSX_EDGE_SIZE",
+                description: "String",
+                suggestions: ["large", "xlarge"],
+              },
+            },
             optProject,
             optQuiet,
             optTraceToken,

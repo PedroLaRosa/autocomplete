@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -37,9 +37,18 @@ const optBackupCollection: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
+    description: "String",
+  },
+};
+
+const optCluster: Fig.Option = {
+  name: "--cluster",
+  description: "The name of the Redis cluster",
+  args: {
+    name: "CLUSTER",
     description: "String",
   },
 };
@@ -47,7 +56,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -78,7 +87,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -98,7 +107,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -218,6 +227,16 @@ const optRegion5: Fig.Option = {
   },
 };
 
+const optRegion6: Fig.Option = {
+  name: "--region",
+  description:
+    "The name of the Redis region of the token auth user. Overrides the default redis/region property value for this command invocation",
+  args: {
+    name: "REGION",
+    description: "String",
+  },
+};
+
 const optSortBy: Fig.Option = {
   name: "--sort-by",
   description:
@@ -253,7 +272,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -408,6 +427,121 @@ const completionSpec: Fig.Spec = {
             optSortBy,
             optTraceToken,
             optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "revisions",
+          description:
+            "Manage ACL policies revisions of Memorystore for Redis Cluster instances",
+          subcommands: [
+            {
+              name: "describe",
+              description:
+                "Show metadata for a Memorystore for Redis Cluster ACL policy revision",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--acl-policy",
+                  description: "The ID of the ACL Policy",
+                  args: {
+                    name: "ACL_POLICY",
+                    description: "String",
+                  },
+                },
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                {
+                  name: "--region",
+                  description:
+                    "The name of the Redis region of the revision. Overrides the default redis/region property value for this command invocation",
+                  args: {
+                    name: "REGION",
+                    description: "String",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "REVISION",
+                description:
+                  "ID of the revision or fully qualified identifier for the revision",
+              },
+            },
+            {
+              name: "list",
+              description: "List Redis ACL Policy Revisions",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--acl-policy",
+                  description:
+                    "ID of the acl policy or fully qualified identifier for the acl policy",
+                  priority: 100,
+                  args: {
+                    name: "ACL_POLICY",
+                    description: "String",
+                  },
+                },
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optRegion2,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
           ],
@@ -946,6 +1080,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--labels",
               description: "List of label KEY=VALUE pairs to add",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -1088,6 +1223,14 @@ const completionSpec: Fig.Spec = {
                 description: "Int",
               },
             },
+            {
+              name: "--tags",
+              description: "List of tag KEY=VALUE pairs to add",
+              hidden: true,
+              args: {
+                name: "KEY=VALUE",
+              },
+            },
             optTraceToken,
             {
               name: "--transit-encryption-mode",
@@ -1116,6 +1259,15 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "ZONE_DISTRIBUTION_MODE",
                 suggestions: ["multi-zone", "single-zone"],
+              },
+            },
+            {
+              name: "--zones",
+              description:
+                "Specify the zones of a multi-zone cluster where Memorystore for Redis Cluster allocates resources. This flag isn't applicable for single-zone clusters",
+              args: {
+                name: "ZONES",
+                description: "List",
               },
             },
           ],
@@ -1164,6 +1316,46 @@ const completionSpec: Fig.Spec = {
                 name: "TTL",
               },
             },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CLUSTER",
+            description:
+              "ID of the cluster or fully qualified identifier for the cluster",
+          },
+        },
+        {
+          name: "create-token-auth-user",
+          description: "Create a token auth user for a Redis cluster",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRegion4,
+            {
+              name: "--token-auth-user",
+              description: "The name of the token auth user to be created",
+              args: {
+                name: "TOKEN_AUTH_USER",
+                description: "String",
+              },
+            },
+            optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
           ],
@@ -1525,6 +1717,355 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "token-auth-users",
+          description:
+            "Manage token auth users of Memorystore for Redis Cluster instances",
+          subcommands: [
+            {
+              name: "auth-tokens",
+              description:
+                "Manage auth tokens of Memorystore for Redis Cluster instances",
+              subcommands: [
+                {
+                  name: "delete",
+                  description:
+                    "Delete a Memorystore for Redis Cluster auth token",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optAsync,
+                    optBillingProject,
+                    optCluster,
+                    optConfiguration,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    optLogHttp,
+                    optNoAsync,
+                    optProject,
+                    optQuiet,
+                    {
+                      name: "--region",
+                      description:
+                        "The name of the Redis region of the auth token. Overrides the default redis/region property value for this command invocation",
+                      args: {
+                        name: "REGION",
+                        description: "String",
+                      },
+                    },
+                    {
+                      name: "--token-auth-user",
+                      description:
+                        "The name of the Redis cluster token auth user",
+                      args: {
+                        name: "TOKEN_AUTH_USER",
+                        description: "String",
+                      },
+                    },
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "AUTH_TOKEN",
+                    description:
+                      "ID of the auth token or fully qualified identifier for the auth token",
+                  },
+                },
+                {
+                  name: "describe",
+                  description:
+                    "Show metadata for a Memorystore for Redis Cluster auth token",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optBillingProject,
+                    optCluster,
+                    optConfiguration,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    optLogHttp,
+                    optProject,
+                    optQuiet,
+                    {
+                      name: "--region",
+                      description:
+                        "The name of the Redis region of the auth token. Overrides the default redis/region property value for this command invocation",
+                      args: {
+                        name: "REGION",
+                        description: "String",
+                      },
+                    },
+                    {
+                      name: "--token-auth-user",
+                      description:
+                        "The name of the Redis cluster token auth user",
+                      args: {
+                        name: "TOKEN_AUTH_USER",
+                        description: "String",
+                      },
+                    },
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "AUTH_TOKEN",
+                    description:
+                      "ID of the auth token or fully qualified identifier for the auth token",
+                  },
+                },
+                {
+                  name: "list",
+                  description: "List auth tokens for a token auth user",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optBillingProject,
+                    optCluster,
+                    optConfiguration,
+                    optFilter,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    optLimit,
+                    optLogHttp,
+                    optNoUri,
+                    optPageSize,
+                    optProject,
+                    optQuiet,
+                    optRegion6,
+                    optSortBy,
+                    {
+                      name: "--token-auth-user",
+                      description:
+                        "ID of the token auth user or fully qualified identifier for the token auth user",
+                      priority: 100,
+                      args: {
+                        name: "TOKEN_AUTH_USER",
+                        description: "String",
+                      },
+                    },
+                    optTraceToken,
+                    optUri,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                },
+              ],
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "create-auth-token",
+              description:
+                "Create an auth token for a token auth user of a Redis cluster",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optCluster,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optRegion6,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "USER",
+                description:
+                  "ID of the token auth user or fully qualified identifier for the token auth user",
+              },
+            },
+            {
+              name: "delete",
+              description:
+                "Delete a Memorystore for Redis Cluster token auth user",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optCluster,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                {
+                  name: "--force",
+                  description:
+                    "If set to true, the token auth user and its nested resources will be deleted. Enabled by default, use *--no-force* to disable",
+                },
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-force",
+                  description:
+                    "If set to true, the token auth user and its nested resources will be deleted",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                optRegion6,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "TOKEN_AUTH_USER",
+                description:
+                  "ID of the token auth user or fully qualified identifier for the token auth user",
+              },
+            },
+            {
+              name: "describe",
+              description:
+                "Show metadata for a Memorystore for Redis Cluster token auth user",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optCluster,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optRegion6,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "TOKEN_AUTH_USER",
+                description:
+                  "ID of the token auth user or fully qualified identifier for the token auth user",
+              },
+            },
+            {
+              name: "list",
+              description:
+                "List token auth users of a Redis cluster in a region",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                {
+                  name: "--cluster",
+                  description:
+                    "ID of the cluster or fully qualified identifier for the cluster",
+                  priority: 100,
+                  args: {
+                    name: "CLUSTER",
+                    description: "String",
+                  },
+                },
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optRegion4,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "update",
           description: "Update Memorystore Cluster for Redis instance",
           options: [
@@ -1548,6 +2089,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             optAsync,
+            {
+              name: "--auth-mode",
+              description:
+                "Available authorization mode of a Redis cluster. _AUTH_MODE_ must be one of:",
+              args: {
+                name: "AUTH_MODE",
+                suggestions: ["disabled", "token-auth"],
+              },
+            },
             {
               name: "--automated-backup-mode",
               description:
@@ -1705,6 +2255,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-labels",
               description:
                 "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -1714,6 +2265,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-redis-config",
               description:
                 "A list of Redis Cluster config parameters to remove. Removing a non-existent config parameter is silently ignored",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -1749,6 +2301,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-labels",
               description:
                 "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -1758,6 +2311,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-redis-config",
               description:
                 "A list of Redis Cluster config KEY=VALUE pairs to update. If a config parameter is already set, its value is modified; otherwise a new Redis config parameter is added",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
               },
@@ -1861,6 +2415,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--labels",
               description: "List of label KEY=VALUE pairs to add",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -1998,7 +2553,6 @@ const completionSpec: Fig.Spec = {
             {
               name: "--tags",
               description: "List of tag KEY=VALUE pairs to add",
-              hidden: true,
               args: {
                 name: "KEY=VALUE",
               },
@@ -2478,6 +3032,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-labels",
               description:
                 "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -2487,6 +3042,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-redis-config",
               description:
                 "A list of Redis config parameters to remove. Removing a non-existent config parameter is silently ignored",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -2523,6 +3079,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-labels",
               description:
                 "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -2532,6 +3089,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-redis-config",
               description:
                 "A list of Redis config KEY=VALUE pairs to update according to http://cloud.google.com/memorystore/docs/reference/redis-configs. If a config parameter is already set, its value is modified; otherwise a new Redis config parameter is added. Currently, the only supported parameters are:",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
               },

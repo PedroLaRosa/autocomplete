@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -87,7 +87,7 @@ const optAttributeMapping: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -117,7 +117,7 @@ const optConditionFromFile: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -193,8 +193,7 @@ const optDisplayName2: Fig.Option = {
 const optExtendedAttributesFilter: Fig.Option = {
   name: "--extended-attributes-filter",
   description:
-    "(DEPRECATED) The filter used to request specific records from the IdP. By default, all of the groups that are associated with a user are fetched. For Microsoft Entra ID, you can add `$search` query parameters using [Keyword Query Language] (https://learn.microsoft.com/en-us/sharepoint/dev/general-development/keyword-query-language-kql-syntax-reference). To learn more about `$search` querying in Microsoft Entra ID, see [Use the `$search` query parameter] (https://learn.microsoft.com/en-us/graph/search-query-parameter)",
-  deprecated: true,
+    "The filter used to request specific records from the IdP. By default, all of the groups that are associated with a user are fetched. For Microsoft Entra ID, you can add `$search` query parameters using [Keyword Query Language](https://learn.microsoft.com/en-us/sharepoint/dev/general-development/keyword-query-language-kql-syntax-reference). To learn more about `$search` querying in Microsoft Entra ID, see [Use the `$search` query parameter](https://learn.microsoft.com/en-us/graph/search-query-parameter)",
   args: {
     name: "EXTENDED_ATTRIBUTES_FILTER",
     description: "String",
@@ -204,7 +203,7 @@ const optExtendedAttributesFilter: Fig.Option = {
 const optExtraAttributesFilter: Fig.Option = {
   name: "--extra-attributes-filter",
   description:
-    "The filter used to request specific records from the IdP. By default, all of the groups that are associated with a user are fetched. For Microsoft Entra ID, you can add `$search` query parameters using [Keyword Query Language] (https://learn.microsoft.com/en-us/sharepoint/dev/general-development/keyword-query-language-kql-syntax-reference). To learn more about `$search` querying in Microsoft Entra ID, see [Use the `$search` query parameter] (https://learn.microsoft.com/en-us/graph/search-query-parameter)",
+    "The filter used to request specific records from the IdP. By default, all of the groups that are associated with a user are fetched. For Microsoft Entra ID, you can add `$search` query parameters using [Keyword Query Language](https://learn.microsoft.com/en-us/sharepoint/dev/general-development/keyword-query-language-kql-syntax-reference). To learn more about `$search` querying in Microsoft Entra ID, see [Use the `$search` query parameter](https://learn.microsoft.com/en-us/graph/search-query-parameter)",
   args: {
     name: "EXTRA_ATTRIBUTES_FILTER",
     description: "String",
@@ -235,7 +234,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -293,7 +292,7 @@ const optGoogleCloudResource: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -591,7 +590,11 @@ const optScimUsage: Fig.Option = {
     "Specifies whether the workforce identity pool provider uses SCIM-managed groups instead of the `google.groups` attribute mapping for authorization checks",
   args: {
     name: "SCIM_USAGE",
-    suggestions: ["enabled-for-groups", "scim-usage-unspecified"],
+    suggestions: [
+      "enabled-for-groups",
+      "enabled-for-users-groups",
+      "scim-usage-unspecified",
+    ],
   },
 };
 
@@ -644,7 +647,6 @@ const optUserOutputEnabled: Fig.Option = {
 const optVendorType: Fig.Option = {
   name: "--vendor-type",
   description: "The vendor type of the third-party identity provider",
-  hidden: true,
   args: {
     name: "VENDOR_TYPE",
     suggestions: [
@@ -657,7 +659,6 @@ const optVendorType: Fig.Option = {
       "okta",
       "one-login",
       "ping-federate",
-      "vendor-type-unspecified",
     ],
   },
 };
@@ -665,7 +666,7 @@ const optVendorType: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -674,6 +675,17 @@ const optVerbosity: Fig.Option = {
 };
 
 const optWorkforcePool: Fig.Option = {
+  name: "--workforce-pool",
+  description:
+    "ID of the workforce pool or fully qualified identifier for the workforce pool",
+  priority: 100,
+  args: {
+    name: "WORKFORCE_POOL",
+    description: "String",
+  },
+};
+
+const optWorkforcePool2: Fig.Option = {
   name: "--workforce-pool",
   description:
     "The ID to use for the workforce pool, which becomes the final component of the resource name. This value must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified",
@@ -700,12 +712,10 @@ const completionSpec: Fig.Spec = {
     {
       name: "access-policies",
       description: "Manage Access Policy resources",
-      hidden: true,
       subcommands: [
         {
           name: "create",
           description: "Create AccessPolicy instance",
-          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -778,7 +788,6 @@ const completionSpec: Fig.Spec = {
         {
           name: "delete",
           description: "Delete AccessPolicy instance",
-          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -844,7 +853,6 @@ const completionSpec: Fig.Spec = {
         {
           name: "describe",
           description: "Get AccessPolicy instance",
-          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -877,7 +885,6 @@ const completionSpec: Fig.Spec = {
         {
           name: "list",
           description: "List AccessPolicy instances",
-          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -911,7 +918,6 @@ const completionSpec: Fig.Spec = {
         {
           name: "search-policy-bindings",
           description: "Search accessPolicies",
-          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -948,7 +954,6 @@ const completionSpec: Fig.Spec = {
         {
           name: "update",
           description: "Update AccessPolicy instance",
-          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1152,6 +1157,16 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             {
+              name: "--allowed-custom-claims",
+              description:
+                "A list of custom claim keys that the OAuth client is allowed to receive. Only the custom claims in this list, as mapped by the workforce identity pool provider's attribute mapping, are returned for the OAuth client. If the OAuth client has no allowed custom claims configured, no custom claims are returned. Setting this flag replaces any existing custom claims configuration of the OAuth client",
+              hidden: true,
+              args: {
+                name: "ALLOWED_CUSTOM_CLAIMS",
+                description: "List",
+              },
+            },
+            {
               name: "--allowed-grant-types",
               description:
                 "A list of OAuth grant types that are allowed for the OAuth client",
@@ -1236,6 +1251,15 @@ const completionSpec: Fig.Spec = {
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
+            {
+              name: "--user-type",
+              description: "The intended user scope of the OAuth client",
+              hidden: true,
+              args: {
+                name: "USER_TYPE",
+                suggestions: ["cross-org", "in-org"],
+              },
+            },
             optVerbosity,
           ],
           args: {
@@ -1607,6 +1631,16 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             {
+              name: "--allowed-custom-claims",
+              description:
+                "A list of custom claim keys that the OAuth client is allowed to receive. Only the custom claims in this list, as mapped by the workforce identity pool provider's attribute mapping, are returned for the OAuth client. If the OAuth client has no allowed custom claims configured, no custom claims are returned. Setting this flag replaces any existing custom claims configuration of the OAuth client",
+              hidden: true,
+              args: {
+                name: "ALLOWED_CUSTOM_CLAIMS",
+                description: "List",
+              },
+            },
+            {
               name: "--allowed-grant-types",
               description:
                 "A list of OAuth grant types that are allowed for the OAuth client",
@@ -1634,6 +1668,18 @@ const completionSpec: Fig.Spec = {
               },
             },
             optBillingProject,
+            {
+              name: "--clear-allowed-custom-claims",
+              description:
+                "Clear the list of allowed custom claims of the OAuth client",
+              hidden: true,
+            },
+            {
+              name: "--clear-user-type",
+              description:
+                "Clear the user type of the OAuth client, resetting it to its default",
+              hidden: true,
+            },
             optConfiguration,
             {
               name: "--description",
@@ -1669,6 +1715,18 @@ const completionSpec: Fig.Spec = {
             optLocation7,
             optLogHttp,
             {
+              name: "--no-clear-allowed-custom-claims",
+              description:
+                "Clear the list of allowed custom claims of the OAuth client",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-user-type",
+              description:
+                "Clear the user type of the OAuth client, resetting it to its default",
+              hidden: true,
+            },
+            {
               name: "--no-disabled",
               description:
                 "Disables the OAuth client. You cannot use a disabled OAuth client for login. Include `--no-disabled` to enable a disabled OAuth client",
@@ -1678,6 +1736,15 @@ const completionSpec: Fig.Spec = {
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
+            {
+              name: "--user-type",
+              description: "The intended user scope of the OAuth client",
+              hidden: true,
+              args: {
+                name: "USER_TYPE",
+                suggestions: ["cross-org", "in-org"],
+              },
+            },
             optVerbosity,
           ],
           args: {
@@ -2067,7 +2134,6 @@ const completionSpec: Fig.Spec = {
               name: "--target-resource",
               description:
                 "The full resource name that's used for access policy bindings",
-              hidden: true,
               args: {
                 name: "TARGET_RESOURCE",
                 description: "String",
@@ -4427,6 +4493,7 @@ const completionSpec: Fig.Spec = {
               name: "--allowed-services",
               description:
                 "Services allowed for web sign-in with the workforce pool. The flag accepts multiple values with the key as `domain` and value as the domain of the service allowed for web sign-in. If not set, by default all the services are allowed",
+              isRepeatable: true,
               args: {
                 name: "ALLOWED_SERVICES",
                 description: "Dict",
@@ -4676,7 +4743,8 @@ const completionSpec: Fig.Spec = {
           ],
           args: {
             name: "AUDIENCE",
-            description: "The workforce pool provider resource name",
+            description:
+              'The workforce pool provider resource name in the format "<pool>/<provider>" or "locations/<location>/workforcePools/<pool>/providers/<provider>"',
           },
         },
         {
@@ -4746,7 +4814,8 @@ const completionSpec: Fig.Spec = {
           ],
           args: {
             name: "AUDIENCE",
-            description: "Workforce pool provider resource name",
+            description:
+              'The workforce pool provider resource name in the format "<pool>/<provider>" or "locations/<location>/workforcePools/<pool>/providers/<provider>"',
           },
         },
         {
@@ -4846,6 +4915,304 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "installed-apps",
+          description: "Create and manage Workforce Pool Installed Apps",
+          hidden: true,
+          subcommands: [
+            {
+              name: "create",
+              description: "Create a workforce pool installed app",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--all-scopes-granted",
+                  description:
+                    "Whether all scopes supported by Workforce Identity Federation are granted for the installed app",
+                  priority: 100,
+                },
+                optBillingProject,
+                {
+                  name: "--client-id",
+                  description: "OAuth client ID of the app to be installed",
+                  priority: 100,
+                  args: {
+                    name: "CLIENT_ID",
+                    description: "String",
+                  },
+                },
+                optConfiguration,
+                {
+                  name: "--description",
+                  description:
+                    "Description of the workforce pool installed app. Cannot exceed 256 characters in length",
+                  args: {
+                    name: "DESCRIPTION",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--display-name",
+                  description:
+                    "Display name for the workforce pool installed app. Cannot exceed 32 characters in length",
+                  args: {
+                    name: "DISPLAY_NAME",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                {
+                  name: "--no-all-scopes-granted",
+                  description:
+                    "Whether all scopes supported by Workforce Identity Federation are granted for the installed app",
+                  hidden: true,
+                  priority: 100,
+                },
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optWorkforcePool2,
+              ],
+              args: {
+                name: "INSTALLED_APP",
+                description:
+                  "ID of the workforce pool installed app or fully qualified identifier for the workforce pool installed app",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete a workforce pool installed app",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optWorkforcePool2,
+              ],
+              args: {
+                name: "INSTALLED_APP",
+                description:
+                  "ID of the workforce pool installed app or fully qualified identifier for the workforce pool installed app",
+              },
+            },
+            {
+              name: "describe",
+              description: "Describe a workforce pool installed app",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optWorkforcePool2,
+              ],
+              args: {
+                name: "INSTALLED_APP",
+                description:
+                  "ID of the workforce pool installed app or fully qualified identifier for the workforce pool installed app",
+              },
+            },
+            {
+              name: "list",
+              description: "List workforce pool installed apps",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLocation2,
+                optLogHttp,
+                {
+                  name: "--no-show-deleted",
+                  description:
+                    "Show soft-deleted workforce pool installed apps by specifying this flag",
+                  hidden: true,
+                },
+                optPageSize,
+                optProject,
+                optQuiet,
+                {
+                  name: "--show-deleted",
+                  description:
+                    "Show soft-deleted workforce pool installed apps by specifying this flag",
+                },
+                optSortBy,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optWorkforcePool,
+              ],
+            },
+            {
+              name: "undelete",
+              description: "Undelete a workforce pool installed app",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optWorkforcePool2,
+              ],
+              args: {
+                name: "INSTALLED_APP",
+                description:
+                  "ID of the workforce pool installed app or fully qualified identifier for the workforce pool installed app",
+              },
+            },
+            {
+              name: "update",
+              description: "Update a workforce pool installed app",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--all-scopes-granted",
+                  description:
+                    "Whether all scopes supported by Workforce Identity Federation are granted for the installed app",
+                },
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--description",
+                  description:
+                    "Description of the workforce pool installed app. Cannot exceed 256 characters in length",
+                  args: {
+                    name: "DESCRIPTION",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--display-name",
+                  description:
+                    "Display name for the workforce pool installed app. Cannot exceed 32 characters in length",
+                  args: {
+                    name: "DISPLAY_NAME",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                {
+                  name: "--no-all-scopes-granted",
+                  description:
+                    "Whether all scopes supported by Workforce Identity Federation are granted for the installed app",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optWorkforcePool2,
+              ],
+              args: {
+                name: "INSTALLED_APP",
+                description:
+                  "ID of the workforce pool installed app or fully qualified identifier for the workforce pool installed app",
+              },
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "list",
           description: "List the workforce pools for an organization",
           options: [
@@ -4930,7 +5297,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "OPERATION",
@@ -4985,8 +5352,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--attribute-sync-interval",
                   description:
-                    "An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `attribute_sync_interval` is not configured, attributes are synced after a default interval of 12 hours (43200 seconds)",
-                  hidden: true,
+                    "An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `--attribute-sync-interval` is not configured, attributes are synced after a default interval of 30 minutes (1800s)",
                   args: {
                     name: "ATTRIBUTE_SYNC_INTERVAL",
                   },
@@ -5019,8 +5385,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-client-id",
                   description:
-                    "(DEPRECATED) The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products",
-                  deprecated: true,
+                    "The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products. The --extended-attributes-client-id flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   priority: 100,
                   args: {
                     name: "EXTENDED_ATTRIBUTES_CLIENT_ID",
@@ -5030,8 +5395,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-client-secret-value",
                   description:
-                    "(DEPRECATED) The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products",
-                  deprecated: true,
+                    "The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products. The --extended-attributes-client-secret-value flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   priority: 100,
                   args: {
                     name: "EXTENDED_ATTRIBUTES_CLIENT_SECRET_VALUE",
@@ -5042,8 +5406,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-issuer-uri",
                   description:
-                    "(DEPRECATED) OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document",
-                  deprecated: true,
+                    "OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document. The --extended-attributes-issuer-uri flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   priority: 100,
                   args: {
                     name: "EXTENDED_ATTRIBUTES_ISSUER_URI",
@@ -5053,8 +5416,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-type",
                   description:
-                    "(DEPRECATED) Represents the identity provider and type of claims that should be fetched",
-                  deprecated: true,
+                    "Represents the identity provider and type of claims that should be fetched. The --extended-attributes-type flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead. _EXTENDED_ATTRIBUTES_TYPE_ must be (only one value is supported): *azure-ad-groups-id*",
                   priority: 100,
                   args: {
                     name: "EXTENDED_ATTRIBUTES_TYPE",
@@ -5183,7 +5545,7 @@ const completionSpec: Fig.Spec = {
                     ],
                   },
                 },
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "PROVIDER",
@@ -5218,8 +5580,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-client-id",
                   description:
-                    "(DEPRECATED) The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products",
-                  deprecated: true,
+                    "The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products. The --extended-attributes-client-id flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   priority: 100,
                   args: {
                     name: "EXTENDED_ATTRIBUTES_CLIENT_ID",
@@ -5229,8 +5590,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-client-secret-value",
                   description:
-                    "(DEPRECATED) The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products",
-                  deprecated: true,
+                    "The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products. The --extended-attributes-client-secret-value flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   priority: 100,
                   args: {
                     name: "EXTENDED_ATTRIBUTES_CLIENT_SECRET_VALUE",
@@ -5241,8 +5601,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-issuer-uri",
                   description:
-                    "(DEPRECATED) OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document",
-                  deprecated: true,
+                    "OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document. The --extended-attributes-issuer-uri flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   priority: 100,
                   args: {
                     name: "EXTENDED_ATTRIBUTES_ISSUER_URI",
@@ -5252,8 +5611,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-type",
                   description:
-                    "(DEPRECATED) Represents the identity provider and type of claims that should be fetched",
-                  deprecated: true,
+                    "Represents the identity provider and type of claims that should be fetched. The --extended-attributes-type flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead. _EXTENDED_ATTRIBUTES_TYPE_ must be (only one value is supported): *azure-ad-groups-id*",
                   priority: 100,
                   args: {
                     name: "EXTENDED_ATTRIBUTES_TYPE",
@@ -5336,13 +5694,54 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optVendorType,
                 optVerbosity,
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "PROVIDER",
                 description:
                   "ID of the workforce pool provider or fully qualified identifier for the workforce pool provider",
               },
+            },
+            {
+              name: "create-workspace-link",
+              description:
+                "Create a new Workspace Link workforce pool provider",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optAttributeCondition,
+                {
+                  name: "--attribute-mapping",
+                  description:
+                    "Maps claims from the authentication credentials issued by the IdP into Google Cloud IAM attributes, for example subject, segment",
+                  priority: 100,
+                  args: {
+                    name: "KEY=VALUE",
+                    description: "Dict",
+                  },
+                },
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation2,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optWorkforcePool,
+              ],
             },
             {
               name: "delete",
@@ -5369,7 +5768,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "PROVIDER",
@@ -5400,7 +5799,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "PROVIDER",
@@ -5467,7 +5866,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "KEY",
@@ -5501,7 +5900,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "KEY",
@@ -5533,7 +5932,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "KEY",
@@ -5589,7 +5988,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                 },
                 {
@@ -5631,7 +6030,7 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
-                        optWorkforcePool,
+                        optWorkforcePool2,
                       ],
                       args: {
                         name: "OPERATION",
@@ -5687,7 +6086,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "KEY",
@@ -5755,16 +6154,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                {
-                  name: "--workforce-pool",
-                  description:
-                    "ID of the workforce pool or fully qualified identifier for the workforce pool",
-                  priority: 100,
-                  args: {
-                    name: "WORKFORCE_POOL",
-                    description: "String",
-                  },
-                },
+                optWorkforcePool,
               ],
             },
             {
@@ -5796,7 +6186,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "OPERATION",
@@ -5884,7 +6274,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "SCIM_TENANT",
@@ -5928,7 +6318,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "SCIM_TENANT",
@@ -5961,7 +6351,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "SCIM_TENANT",
@@ -6018,7 +6408,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                 },
                 {
@@ -6061,7 +6451,7 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
-                        optWorkforcePool,
+                        optWorkforcePool2,
                       ],
                       args: {
                         name: "TOKEN",
@@ -6095,7 +6485,7 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
-                        optWorkforcePool,
+                        optWorkforcePool2,
                       ],
                       args: {
                         name: "TOKEN",
@@ -6129,7 +6519,7 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
-                        optWorkforcePool,
+                        optWorkforcePool2,
                       ],
                       args: {
                         name: "TOKEN",
@@ -6187,7 +6577,7 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
-                        optWorkforcePool,
+                        optWorkforcePool2,
                       ],
                     },
                     {
@@ -6226,7 +6616,7 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
-                        optWorkforcePool,
+                        optWorkforcePool2,
                       ],
                       args: {
                         name: "TOKEN",
@@ -6281,7 +6671,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "SCIM_TENANT",
@@ -6341,7 +6731,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "SCIM_TENANT",
@@ -6396,7 +6786,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "PROVIDER",
@@ -6424,8 +6814,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--attribute-sync-interval",
                   description:
-                    "An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `attribute_sync_interval` is not configured, attributes are synced after a default interval of 12 hours (43200 seconds)",
-                  hidden: true,
+                    "An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `--attribute-sync-interval` is not configured, attributes are synced after a default interval of 30 minutes (1800s)",
                   args: {
                     name: "ATTRIBUTE_SYNC_INTERVAL",
                   },
@@ -6434,7 +6823,6 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--clear-attribute-sync-interval",
                   description: "Clear the attribute sync interval",
-                  hidden: true,
                 },
                 {
                   name: "--clear-client-secret",
@@ -6479,8 +6867,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-client-id",
                   description:
-                    "(DEPRECATED) The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products",
-                  deprecated: true,
+                    "The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products. The --extended-attributes-client-id flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   args: {
                     name: "EXTENDED_ATTRIBUTES_CLIENT_ID",
                     description: "String",
@@ -6489,8 +6876,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-client-secret-value",
                   description:
-                    "(DEPRECATED) The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products",
-                  deprecated: true,
+                    "The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products. The --extended-attributes-client-secret-value flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   args: {
                     name: "EXTENDED_ATTRIBUTES_CLIENT_SECRET_VALUE",
                     description: "String",
@@ -6500,8 +6886,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-issuer-uri",
                   description:
-                    "(DEPRECATED) OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document",
-                  deprecated: true,
+                    "OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document. The --extended-attributes-issuer-uri flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   args: {
                     name: "EXTENDED_ATTRIBUTES_ISSUER_URI",
                     description: "String",
@@ -6510,8 +6895,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-type",
                   description:
-                    "(DEPRECATED) Represents the identity provider and type of claims that should be fetched",
-                  deprecated: true,
+                    "Represents the identity provider and type of claims that should be fetched. The --extended-attributes-type flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead. _EXTENDED_ATTRIBUTES_TYPE_ must be (only one value is supported): *azure-ad-groups-id*",
                   args: {
                     name: "EXTENDED_ATTRIBUTES_TYPE",
                     description: "List",
@@ -6658,7 +7042,7 @@ const completionSpec: Fig.Spec = {
                     ],
                   },
                 },
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "PROVIDER",
@@ -6705,8 +7089,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-client-id",
                   description:
-                    "(DEPRECATED) The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products",
-                  deprecated: true,
+                    "The OAuth 2.0 client ID for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products. The --extended-attributes-client-id flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   args: {
                     name: "EXTENDED_ATTRIBUTES_CLIENT_ID",
                     description: "String",
@@ -6715,8 +7098,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-client-secret-value",
                   description:
-                    "(DEPRECATED) The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products",
-                  deprecated: true,
+                    "The OAuth 2.0 client secret for retrieving extended attributes from the identity provider. Required to get extended group memberships for a subset of Google Cloud products. The --extended-attributes-client-secret-value flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   args: {
                     name: "EXTENDED_ATTRIBUTES_CLIENT_SECRET_VALUE",
                     description: "String",
@@ -6726,8 +7108,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-issuer-uri",
                   description:
-                    "(DEPRECATED) OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document",
-                  deprecated: true,
+                    "OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document. The --extended-attributes-issuer-uri flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead",
                   args: {
                     name: "EXTENDED_ATTRIBUTES_ISSUER_URI",
                     description: "String",
@@ -6736,8 +7117,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--extended-attributes-type",
                   description:
-                    "(DEPRECATED) Represents the identity provider and type of claims that should be fetched",
-                  deprecated: true,
+                    "Represents the identity provider and type of claims that should be fetched. The --extended-attributes-type flag is restricted. We suggest you use [SCIM](https://docs.cloud.google.com/iam/docs/configure-scim-oidc-saml) instead. _EXTENDED_ATTRIBUTES_TYPE_ must be (only one value is supported): *azure-ad-groups-id*",
                   args: {
                     name: "EXTENDED_ATTRIBUTES_TYPE",
                     description: "List",
@@ -6830,7 +7210,7 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optVendorType,
                 optVerbosity,
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "PROVIDER",
@@ -6927,7 +7307,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "SUBJECT",
@@ -6972,7 +7352,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
-                    optWorkforcePool,
+                    optWorkforcePool2,
                   ],
                   args: {
                     name: "OPERATION",
@@ -7005,7 +7385,6 @@ const completionSpec: Fig.Spec = {
             {
               name: "revoke-sessions",
               description: "Revoke all sessions for a workforce pool subject",
-              hidden: true,
               options: [
                 optAccessTokenFile,
                 optAccount,
@@ -7028,7 +7407,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "SUBJECT",
@@ -7061,7 +7440,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
-                optWorkforcePool,
+                optWorkforcePool2,
               ],
               args: {
                 name: "SUBJECT",
@@ -7090,6 +7469,38 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+        {
+          name: "suggest-workspace-link-attribute-mapping",
+          description:
+            "Suggest workspace link attribute mappings for a workforce pool",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation2,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "WORKFORCE_POOL",
+            description:
+              "ID of the workforce pool or fully qualified identifier for the workforce pool",
+          },
         },
         {
           name: "undelete",
@@ -7197,6 +7608,16 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--workspace-link-state",
+              description:
+                "The state of the workspace link config for this workforce pool. Valid values are `LINKED` and `UNLINKED`",
+              hidden: true,
+              args: {
+                name: "WORKSPACE_LINK_STATE",
+                suggestions: ["linked", "unlinked"],
+              },
+            },
           ],
           args: {
             name: "WORKFORCE_POOL",
@@ -7461,6 +7882,24 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             {
+              name: "--actor-token-field-name",
+              description:
+                "The field name in the JSON credential source file containing the actor token. Must be used with `--credential-source-file` and `--credential-source-field-name`",
+              args: {
+                name: "ACTOR_TOKEN_FIELD_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--actor-token-type",
+              description:
+                "The type of actor token being used for authorization. This defaults to urn:ietf:params:oauth:token-type:jwt",
+              args: {
+                name: "ACTOR_TOKEN_TYPE",
+                description: "String",
+              },
+            },
+            {
               name: "--app-id-uri",
               description:
                 "The custom Application ID URI for the Azure access token",
@@ -7491,7 +7930,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--credential-cert-path",
-              description: "Path of the X.509 certificate file",
+              description:
+                "Path of the X.509 certificate file. Can be used standalone for X.509 certificate-based credentials or combined with `--credential-source-file` for certificate-bound token exchanges",
               args: {
                 name: "CREDENTIAL_CERT_PATH",
                 description: "String",
@@ -9577,6 +10017,15 @@ const completionSpec: Fig.Spec = {
                 optAccessTokenFile,
                 optAccount,
                 {
+                  name: "--actor-providers",
+                  description:
+                    "List of the resource names of workload identity pool providers in the same pool that are authorized to issue actor tokens for this provider. An actor token represents the identity of the acting party to whom authority is delegated. At most three actor providers can be specified",
+                  args: {
+                    name: "ACTOR_PROVIDERS",
+                    description: "List",
+                  },
+                },
+                {
                   name: "--allowed-audiences",
                   description:
                     "Acceptable values for the `aud` field (audience) in the OIDC token. Token exchange requests are rejected if the token audience does not match one of the configured values. Each audience may be at most 256 characters. A maximum of 10 audiences may be configured",
@@ -9600,6 +10049,15 @@ const completionSpec: Fig.Spec = {
                 optConfiguration,
                 optDescription,
                 optDisabled2,
+                {
+                  name: "--discovery-uri",
+                  description:
+                    "URL to fetch the OIDC discovery document from, overriding the default URL derived from `--issuer-uri`. If not set, `--discovery-uri` defaults to `--issuer-uri` with `/.well-known/openid-configuration` appended, according to the OpenID Connect Discovery 1.0 specification",
+                  args: {
+                    name: "DISCOVERY_URI",
+                    description: "String",
+                  },
+                },
                 optDisplayName,
                 optFlagsFile,
                 optFlatten,
@@ -10289,6 +10747,15 @@ const completionSpec: Fig.Spec = {
                 optAccessTokenFile,
                 optAccount,
                 {
+                  name: "--actor-providers",
+                  description:
+                    "List of the resource names of workload identity pool providers in the same pool that are authorized to issue actor tokens for this provider. An actor token represents the identity of the acting party to whom authority is delegated. At most three actor providers can be specified",
+                  args: {
+                    name: "ACTOR_PROVIDERS",
+                    description: "List",
+                  },
+                },
+                {
                   name: "--allowed-audiences",
                   description:
                     "Acceptable values for the `aud` field (audience) in the OIDC token. Token exchange requests are rejected if the token audience does not match one of the configured values. Each audience may be at most 256 characters. A maximum of 10 audiences may be configured",
@@ -10303,6 +10770,15 @@ const completionSpec: Fig.Spec = {
                 optConfiguration,
                 optDescription,
                 optDisabled2,
+                {
+                  name: "--discovery-uri",
+                  description:
+                    "URL to fetch the OIDC discovery document from, overriding the default URL derived from `--issuer-uri`. If not set, `--discovery-uri` defaults to `--issuer-uri` with `/.well-known/openid-configuration` appended, according to the OpenID Connect Discovery 1.0 specification",
+                  args: {
+                    name: "DISCOVERY_URI",
+                    description: "String",
+                  },
+                },
                 optDisplayName,
                 optFlagsFile,
                 optFlatten,
