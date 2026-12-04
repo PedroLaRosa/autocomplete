@@ -1,6 +1,8 @@
-// Amplify Gen 2 CLI (ampx) v1.10.0 (npm @aws-amplify/backend-cli latest, published 2026-09-10; synced 2026-11-20). Source: static read of the published npm tarballs
-// @aws-amplify/backend-cli@1.10.0 (yargs command and option definitions under lib/commands), @aws-amplify/client-config@1.11.1 (outputs formats and versions)
-// and @aws-amplify/model-generator@1.2.5 (graphql-client-code targets). The binary was not run; the parser source was read instead.
+// Amplify Gen 2 CLI (ampx) v1.10.1 (npm @aws-amplify/backend-cli "latest", published 2026-11-25, 2026-12-04). Source: static read of the published
+// npm tarballs @aws-amplify/backend-cli@1.10.1 (yargs command and option definitions under lib/commands, cross-checked against the command tree in
+// lib/known_commands.js), @aws-amplify/client-config@1.11.1 (outputs formats and versions) and @aws-amplify/model-generator@1.2.5 (graphql-client-code
+// targets). The binary was not run; the parser source was read instead. 1.10.1 only changed telemetry, so the command tree is the same as in 1.10.0.
+// Left out on purpose: the `[value]` positional of `ampx secret set`, which the CLI ignores (secrets are read from a hidden prompt or stdin).
 
 const outputsFormats = ["mjs", "json", "json-mobile", "ts", "dart"];
 
