@@ -1,9 +1,11 @@
-// Pulumi v3.277.0 (latest stable git tag of github.com/pulumi/pulumi, matches the Homebrew formula, 2026-11-19).
-// Source: the generated CLI reference (pulumi/docs content/docs/iac/cli/commands, cobra output of 2026-11-18)
-// cross-checked statically against the v3.277.0 cobra sources (pkg/cmd/pulumi: command names, aliases, flags,
-// constrictor argument lists). The binary was not run. Hidden commands and flags are left out, except the hidden
-// --json alias and the deprecated --copilot flag; `pulumi do` provider subcommands are built at runtime and not listed.
-
+// Pulumi v3.279.0 (latest stable tag pkg/v3.279.0 on the Go module proxy, matches the Homebrew formula, 2026-12-04).
+// Source: `pulumi help` for every command path and the hidden `generate-cli-spec` dump of a v3.279.0 binary built
+// from the tagged source (run with PULUMI_EXPERIMENTAL=1), plus a diff of the v3.277.0 and v3.279.0 cobra sources
+// (pkg/cmd/pulumi and the bundled ESC CLI in pkg/cmd/esc). Flags shown only with PULUMI_EXPERIMENTAL (--remote*,
+// --plan) are listed. Hidden commands and flags are left out, except the ones marked hidden here (the --json alias,
+// `state edit` and `policy exception`, which show only with PULUMI_EXPERIMENTAL, and the deprecated
+// `env change-request` alias) and the deprecated --copilot flag; `pulumi do` provider subcommands are built at
+// runtime and not listed.
 const stacksGenerator: Fig.Generator = {
   cache: {
     cacheByDirectory: true,
@@ -65,6 +67,12 @@ const utcOption: Fig.Option = {
 };
 
 const idArg: Fig.Arg = { name: "id" };
+
+const policyExceptionRequestOrgOption: Fig.Option = {
+  name: "--org",
+  description: "The organization that owns the request",
+  args: { name: "org" },
+};
 
 const jsonOption: Fig.Option = {
   name: ["-j", "--json"],
@@ -636,6 +644,125 @@ const optionGroup: Fig.Option[] = [
   suppressPermalinkOption,
   suppressProgressOption,
   suppressStreamLogsOption,
+];
+
+const envApprovalOrganizationOption: Fig.Option = {
+  name: ["-o", "--organization"],
+  description:
+    "The organization that owns the change request (defaults to your default organization)",
+  isPersistent: true,
+  args: { name: "organization" },
+};
+
+const envApprovalSubcommands: Fig.Subcommand[] = [
+  {
+    name: "apply",
+    description: "[EXPERIMENTAL] Apply a change request",
+    args: changeRequestIdArg,
+    options: [
+      {
+        name: "--dry-run",
+        description: "Show the proposed change without applying it",
+      },
+      outputOption2,
+      {
+        name: ["-y", "--yes"],
+        description: "Skip the confirmation prompt",
+        isDangerous: true,
+      },
+    ],
+  },
+  {
+    name: "approve",
+    description: "[EXPERIMENTAL] Approve a change request",
+    args: changeRequestIdArg,
+    options: [
+      {
+        name: "--dry-run",
+        description: "Show the proposed change without approving it",
+      },
+      {
+        name: ["-m", "--message"],
+        description: "A comment to add with the approval",
+        args: { name: "message" },
+      },
+      {
+        name: ["-y", "--yes"],
+        description: "Skip the confirmation prompt",
+        isDangerous: true,
+      },
+    ],
+  },
+  {
+    name: "close",
+    description: "[EXPERIMENTAL] Close a change request",
+    args: changeRequestIdArg,
+    options: [
+      {
+        name: ["-m", "--message"],
+        description: "A comment explaining why the change request was closed",
+        args: { name: "message" },
+      },
+    ],
+  },
+  {
+    name: "comment",
+    description: "[EXPERIMENTAL] Comment on a change request",
+    args: changeRequestIdArg,
+    options: [
+      {
+        name: ["-m", "--message"],
+        description: "The comment",
+        args: { name: "message" },
+      },
+    ],
+  },
+  {
+    name: "diff",
+    description: "[EXPERIMENTAL] Show the change a change request proposes",
+    args: changeRequestIdArg,
+  },
+  {
+    name: "get",
+    description: "[EXPERIMENTAL] Show a change request",
+    args: changeRequestIdArg,
+    options: [outputOption2],
+  },
+  {
+    name: ["list", "ls"],
+    description: "[EXPERIMENTAL] List change requests",
+    options: [
+      outputOption2,
+      {
+        name: "--status",
+        description:
+          "Only list change requests with this status: open (draft, pending, or ready), applied, closed, or all",
+        args: {
+          name: "status",
+          default: "open",
+          suggestions: ["open", "applied", "closed", "all"],
+        },
+      },
+    ],
+  },
+  {
+    name: "log",
+    description: "[EXPERIMENTAL] Show a change request's events",
+    args: changeRequestIdArg,
+    options: [outputOption2],
+  },
+  {
+    name: "rebase",
+    description:
+      "[EXPERIMENTAL] Rebase a draft onto the environment's current revision",
+    args: changeRequestIdArg,
+    options: [outputOption2],
+  },
+  {
+    name: "unapprove",
+    description: "[EXPERIMENTAL] Remove your approval from a change request",
+    args: changeRequestIdArg,
+  },
 ];
 
 const completionSpec: Fig.Spec = {
@@ -2026,130 +2153,19 @@ const completionSpec: Fig.Spec = {
       ],
       subcommands: [
         {
+          name: "approval",
+          description: "[EXPERIMENTAL] Manage approval requests",
+          options: [envApprovalOrganizationOption],
+          subcommands: envApprovalSubcommands,
+        },
+        {
           name: "change-request",
-          description: "[EXPERIMENTAL] Manage change requests",
-          options: [
-            {
-              name: ["-o", "--organization"],
-              description:
-                "The organization that owns the change request (defaults to your default organization)",
-              isPersistent: true,
-              args: { name: "organization" },
-            },
-          ],
-          subcommands: [
-            {
-              name: "apply",
-              description: "[EXPERIMENTAL] Apply a change request",
-              args: changeRequestIdArg,
-              options: [
-                {
-                  name: "--dry-run",
-                  description: "Show the proposed change without applying it",
-                },
-                outputOption2,
-                {
-                  name: ["-y", "--yes"],
-                  description: "Skip the confirmation prompt",
-                  isDangerous: true,
-                },
-              ],
-            },
-            {
-              name: "approve",
-              description: "[EXPERIMENTAL] Approve a change request",
-              args: changeRequestIdArg,
-              options: [
-                {
-                  name: "--dry-run",
-                  description: "Show the proposed change without approving it",
-                },
-                {
-                  name: ["-m", "--message"],
-                  description: "A comment to add with the approval",
-                  args: { name: "message" },
-                },
-                {
-                  name: ["-y", "--yes"],
-                  description: "Skip the confirmation prompt",
-                  isDangerous: true,
-                },
-              ],
-            },
-            {
-              name: "close",
-              description: "[EXPERIMENTAL] Close a change request",
-              args: changeRequestIdArg,
-              options: [
-                {
-                  name: ["-m", "--message"],
-                  description:
-                    "A comment explaining why the change request was closed",
-                  args: { name: "message" },
-                },
-              ],
-            },
-            {
-              name: "comment",
-              description: "[EXPERIMENTAL] Comment on a change request",
-              args: changeRequestIdArg,
-              options: [
-                {
-                  name: ["-m", "--message"],
-                  description: "The comment",
-                  args: { name: "message" },
-                },
-              ],
-            },
-            {
-              name: "diff",
-              description:
-                "[EXPERIMENTAL] Show the change a change request proposes",
-              args: changeRequestIdArg,
-            },
-            {
-              name: "get",
-              description: "[EXPERIMENTAL] Show a change request",
-              args: changeRequestIdArg,
-              options: [outputOption2],
-            },
-            {
-              name: ["list", "ls"],
-              description: "[EXPERIMENTAL] List change requests",
-              options: [
-                outputOption2,
-                {
-                  name: "--status",
-                  description:
-                    "Only list change requests with this status: open (draft, pending, or ready), applied, closed, or all",
-                  args: {
-                    name: "status",
-                    default: "open",
-                    suggestions: ["open", "applied", "closed", "all"],
-                  },
-                },
-              ],
-            },
-            {
-              name: "log",
-              description: "[EXPERIMENTAL] Show a change request's events",
-              args: changeRequestIdArg,
-              options: [outputOption2],
-            },
-            {
-              name: "rebase",
-              description:
-                "[EXPERIMENTAL] Rebase a draft onto the environment's current revision",
-              args: changeRequestIdArg,
-              options: [outputOption2],
-            },
-            {
-              name: "unapprove",
-              description:
-                "[EXPERIMENTAL] Remove your approval from a change request",
-              args: changeRequestIdArg,
-            },
-          ],
+          description:
+            "[EXPERIMENTAL] Manage approval requests (use env approval instead)",
+          hidden: true,
+          deprecated: true,
+          options: [envApprovalOrganizationOption],
+          subcommands: envApprovalSubcommands,
         },
         {
           name: "clone",
@@ -2233,6 +2249,7 @@ const completionSpec: Fig.Spec = {
                 "The file that contains the updated environment, if any. Pass - to read from standard input",
               args: { name: "file", template: "filepaths" },
             },
+            outputOption2,
             reasonOption,
             showSecretsOption2,
           ],
@@ -2793,6 +2810,7 @@ const completionSpec: Fig.Spec = {
                 "If set, the value is read from the specified file. Pass - to read from standard input",
               args: { name: "file", template: "filepaths" },
             },
+            outputOption2,
             {
               name: "--plaintext",
               description: "True to leave the value in plaintext",
@@ -3054,7 +3072,7 @@ const completionSpec: Fig.Spec = {
               name: "rollback",
               description: "Roll back to a specific version",
               args: environmentNameArg3,
-              options: [draftOption, reasonOption],
+              options: [draftOption, outputOption2, reasonOption],
             },
             {
               name: "tag",
@@ -3972,6 +3990,21 @@ const completionSpec: Fig.Spec = {
           args: { name: "stack-name", generators: stacksGenerator },
         },
         yesOption2,
+      ],
+    },
+    {
+      name: "notifications",
+      description: "Manage the notifications Pulumi shows after commands",
+      subcommands: [
+        {
+          name: "dismiss",
+          description: "Stop showing a notification",
+          args: {
+            name: "id-prefix",
+            description:
+              "The ID shown in the notification's heading, such as 3fa in WARNING [ID: 3fa]",
+          },
+        },
       ],
     },
     {
@@ -5005,6 +5038,109 @@ const completionSpec: Fig.Spec = {
           description: "[EXPERIMENTAL] Manage policy exceptions",
           hidden: true,
           subcommands: [
+            {
+              name: "approval",
+              description:
+                "[EXPERIMENTAL] Review requests for policy exceptions",
+              subcommands: [
+                {
+                  name: "approve",
+                  description:
+                    "[EXPERIMENTAL] Approve a request for a policy exception",
+                  args: idArg,
+                  options: [
+                    {
+                      name: "--dry-run",
+                      description: "Show the request without approving it",
+                    },
+                    {
+                      name: ["-m", "--message"],
+                      description: "A comment to add with the approval",
+                      args: { name: "message" },
+                    },
+                    policyExceptionRequestOrgOption,
+                    {
+                      name: ["-y", "--yes"],
+                      description: "Skip the confirmation prompt",
+                      isDangerous: true,
+                    },
+                  ],
+                },
+                {
+                  name: "close",
+                  description:
+                    "[EXPERIMENTAL] Close a request for a policy exception without creating it",
+                  args: idArg,
+                  options: [
+                    {
+                      name: ["-m", "--message"],
+                      description: "Why the request is closed",
+                      args: { name: "message" },
+                    },
+                    policyExceptionRequestOrgOption,
+                    {
+                      name: ["-y", "--yes"],
+                      description: "Skip the confirmation prompt",
+                      isDangerous: true,
+                    },
+                  ],
+                },
+                {
+                  name: "comment",
+                  description:
+                    "[EXPERIMENTAL] Comment on a request for a policy exception",
+                  args: idArg,
+                  options: [
+                    {
+                      name: ["-m", "--message"],
+                      description: "The comment",
+                      args: { name: "message" },
+                    },
+                    policyExceptionRequestOrgOption,
+                  ],
+                },
+                {
+                  name: "get",
+                  description:
+                    "[EXPERIMENTAL] Show a request for a policy exception",
+                  args: idArg,
+                  options: [policyExceptionRequestOrgOption, outputOption],
+                },
+                {
+                  name: ["list", "ls"],
+                  description:
+                    "[EXPERIMENTAL] List requests for policy exceptions",
+                  options: [
+                    policyExceptionRequestOrgOption,
+                    outputOption,
+                    {
+                      name: "--status",
+                      description:
+                        "Only list requests with this status: open (draft, pending or ready), applied, closed, or all",
+                      args: {
+                        name: "status",
+                        default: "open",
+                        suggestions: ["open", "applied", "closed", "all"],
+                      },
+                    },
+                  ],
+                },
+                {
+                  name: "log",
+                  description:
+                    "[EXPERIMENTAL] Show the history of a request for a policy exception",
+                  args: idArg,
+                  options: [policyExceptionRequestOrgOption, outputOption],
+                },
+                {
+                  name: "unapprove",
+                  description:
+                    "[EXPERIMENTAL] Remove an approval from a request for a policy exception",
+                  args: idArg,
+                  options: [policyExceptionRequestOrgOption],
+                },
+              ],
+            },
             {
               name: "get",
               description:
@@ -6798,6 +6934,18 @@ const completionSpec: Fig.Spec = {
               args: { name: "stack-name", generators: stacksGenerator },
             },
             {
+              name: ["-x", "--exclude"],
+              description:
+                "Specify a resource URN to leave in the source stack. Multiple resources can be specified using --exclude urn1 --exclude urn2. Wildcards (*, **) are also supported",
+              isRepeatable: true,
+              args: { name: "urn" },
+            },
+            {
+              name: "--force",
+              description:
+                "Use the existing provider in the destination stack for moved resources, even if its inputs differ from the provider in the source stack",
+            },
+            {
               name: "--include-parents",
               description:
                 "Include all the parents of the moved resources as well",
@@ -6841,19 +6989,22 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["remove", "delete", "rm"],
-          description: "Deletes one or more resources from a stack's state",
+          description: "Removes one or more resources from a stack's state",
           args: resourceUrnArg,
           options: [
-            { name: "--all", description: "Delete all resources in the stack" },
+            {
+              name: "--all",
+              description: "Remove all resources from the stack's state",
+            },
             {
               name: "--force",
-              description: "Force deletion of protected resources",
+              description: "Force removal of protected resources",
               isDangerous: true,
             },
             stackOption,
             {
               name: "--target-dependents",
-              description: "Delete the URN and all its dependents",
+              description: "Remove the URN and all its dependents",
             },
             yesOption,
           ],
