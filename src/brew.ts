@@ -1,6 +1,7 @@
-// Homebrew v7.0.15 (latest stable git tag of Homebrew/brew, 2026-11-19). Source: static read of the tagged source tree, nothing was executed:
+// Homebrew v7.0.19 (latest stable git tag and GitHub release of Homebrew/brew, 2026-12-04). Source: static read of the tagged source tree, nothing was executed:
 // completions/zsh/_brew (generated from the CLI parser: commands, flags, conflicts, descriptions), Library/Homebrew/{cmd,dev-cmd,bundle,services,analytics,completions,developer}/**/*.rb
-// (short flags, aliases, flag arguments, named_args) and docs/Manpage.md. Hidden, disabled and deprecated flags and the typo aliases instal/uninstal are left out;
+// (short flags, aliases, flag arguments, named_args) and docs/Manpage.md; for 7.0.19 the zsh/fish/bash completions and Manpage.md were diffed against 7.0.15 and the
+// changed parsers (fetch, bump*, test-bot, determine-test-runners, generate-cask-ci-matrix) re-read. Hidden, disabled and deprecated flags and the typo aliases instal/uninstal are left out;
 // the commands upstream lists only when HOMEBREW_DEVELOPER is set are marked hidden. The removed `brew cask` subcommand and flags dropped upstream were deleted.
 
 const servicesGenerator = (action: string): Fig.Generator => ({
@@ -539,6 +540,19 @@ const writeOnlyOption: Fig.Option = {
   exclusiveOn: ["--dry-run"],
 };
 
+const writePrToOption = (
+  description: string,
+  exclusiveOn: string[]
+): Fig.Option => ({
+  name: "--write-pr-to",
+  description,
+  args: {
+    name: "directory",
+    template: "folders",
+  },
+  exclusiveOn,
+});
+
 const installDependenciesOption: Fig.Option = {
   name: "--install-dependencies",
   description: "Install missing dependencies required to update resources",
@@ -552,6 +566,22 @@ const tapOption: Fig.Option = {
     generators: repositoriesGenerator(),
   },
 };
+
+// `brew test-bot` steps that are mutually exclusive with each other
+const testBotSteps = [
+  "--only-cleanup-before",
+  "--only-setup",
+  "--only-tap-syntax",
+  "--only-casks",
+  "--only-formulae",
+  "--only-packages-detect",
+  "--only-formulae-dependents",
+  "--only-cleanup-after",
+  "--skip-setup",
+];
+
+const otherTestBotSteps = (step: string): string[] =>
+  testBotSteps.filter((name) => name !== step);
 
 const completionSpec: Fig.Spec = {
   name: "brew",
@@ -2954,24 +2984,23 @@ const completionSpec: Fig.Spec = {
         quietOption,
         {
           name: ["-v", "--verbose"],
-          description:
-            "Do a verbose VCS checkout, if the URL represents a VCS. This is useful for seeing if an existing VCS cache has been updated",
+          description: "Print download locations and show VCS checkout details",
         },
         helpOption,
         {
           name: "--os",
           description:
-            "Download for the given operating system. (Pass all to download for all operating systems.)",
+            "Download for macos, linux, a macOS release name (e.g. tahoe) or all operating systems",
           args: {
             name: "os",
-            suggestions: ["all"],
+            suggestions: ["macos", "linux", "all"],
           },
           exclusiveOn: ["--bottle-tag", "--all-platforms"],
         },
         {
           name: "--arch",
           description:
-            "Download for the given CPU architecture. (Pass all to download for all architectures.)",
+            "Download for the given CPU architecture. Use arm for ARM64, intel for x86-64 or all for both",
           args: {
             name: "arch",
             suggestions: ["all", "arm", "intel"],
@@ -2986,7 +3015,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--bottle-tag",
-          description: "Download a bottle for given tag",
+          description: "Download a bottle for the given tag (e.g. arm64_tahoe)",
           args: {
             name: "tag",
           },
@@ -4217,7 +4246,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--no-pull-requests",
           description: "Do not retrieve pull requests from GitHub",
-          exclusiveOn: ["--open-pr"],
+          exclusiveOn: ["--open-pr", "--write-pr-to"],
         },
         {
           name: "--no-autobump",
@@ -4259,8 +4288,12 @@ const completionSpec: Fig.Spec = {
           name: "--open-pr",
           description:
             "Open a pull request for the new version if none have been opened yet",
-          exclusiveOn: ["--no-pull-requests"],
+          exclusiveOn: ["--no-pull-requests", "--write-pr-to"],
         },
+        writePrToOption(
+          "With --formula or --cask, write one JSON file per proposed pull request in directory for later publication",
+          ["--no-pull-requests", "--open-pr"]
+        ),
         {
           name: "--start-with",
           description:
@@ -4285,11 +4318,16 @@ const completionSpec: Fig.Spec = {
       },
       options: [
         ...commonOptions,
-        dryRunOption,
+        { ...dryRunOption, exclusiveOn: ["--write-pr-to"] },
+        writePrToOption(
+          "Write the proposed cask changes and pull request details as JSON in directory for publication in a separate step",
+          ["--dry-run", "--write-only"]
+        ),
         {
           name: "--write-only",
           description:
             "Make the expected file modifications without taking any Git actions",
+          exclusiveOn: ["--write-pr-to"],
         },
         {
           name: "--commit",
@@ -4415,8 +4453,12 @@ const completionSpec: Fig.Spec = {
       },
       options: [
         ...commonOptions,
-        dryRunOption2,
-        writeOnlyOption,
+        { ...dryRunOption2, exclusiveOn: ["--write-pr-to", "--write-only"] },
+        writePrToOption(
+          "Write the proposed formula changes and pull request details as JSON in directory for publication in a separate step",
+          ["--dry-run", "--write-only"]
+        ),
+        { ...writeOnlyOption, exclusiveOn: ["--write-pr-to", "--dry-run"] },
         {
           name: "--commit",
           description:
@@ -5437,7 +5479,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "tap-new",
-      description: "Generate the template files for a new tap",
+      description:
+        "Generate a new tap with GitHub Actions workflows for testing formulae and casks",
       args: {
         name: "tap",
         generators: repositoriesGenerator(),
@@ -5496,9 +5539,9 @@ const completionSpec: Fig.Spec = {
       description:
         "Tests the full lifecycle of a Homebrew change to a tap (Git repository)",
       args: {
-        name: "formula",
+        name: "formula|cask",
         isOptional: true,
-        generators: generateAllFormulae,
+        generators: [generateAllFormulae, generateAllCasks],
       },
       options: [
         debugOption,
@@ -5521,15 +5564,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--skip-setup",
           description: "Don't check if the local system is set up correctly",
-          exclusiveOn: [
-            "--only-cleanup-before",
-            "--only-setup",
-            "--only-tap-syntax",
-            "--only-formulae",
-            "--only-formulae-detect",
-            "--only-formulae-dependents",
-            "--only-cleanup-after",
-          ],
+          exclusiveOn: otherTestBotSteps("--skip-setup"),
         },
         {
           name: "--build-from-source",
@@ -5567,7 +5602,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--tap",
           description:
-            "Use the Git repository of the given tap. Defaults to the core tap for syntax checking",
+            "Use the given tap. Defaults to the current tap, or the core tap for syntax checking",
           args: {
             name: "tap",
             generators: repositoriesGenerator(),
@@ -5604,15 +5639,15 @@ const completionSpec: Fig.Spec = {
         {
           name: "--skip-online-checks",
           description:
-            "Don't pass --online to brew audit and skip brew livecheck",
+            "Skip online audit checks and livecheck, including for new packages",
         },
         {
           name: "--skip-new",
-          description: "Don't pass --new to brew audit for new formulae",
+          description: "Don't pass --new to brew audit for new packages",
         },
         {
           name: "--skip-new-strict",
-          description: "Don't pass --strict to brew audit for new formulae",
+          description: "Don't pass --strict to brew audit for new packages",
           dependsOn: ["--skip-new"],
         },
         {
@@ -5622,7 +5657,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--skip-livecheck",
-          description: "Don't test livecheck",
+          description: "Skip livecheck for formulae and casks",
         },
         {
           name: "--skip-checksum-only-audit",
@@ -5637,44 +5672,28 @@ const completionSpec: Fig.Spec = {
           description: "Don't audit the revision",
         },
         {
+          name: "--except",
+          description:
+            "Skip the listed brew audit methods for formulae and casks",
+          args: {
+            name: "except",
+          },
+        },
+        {
           name: "--only-cleanup-before",
           description:
             "Only run the pre-cleanup step. Needs --cleanup, except in GitHub Actions",
-          exclusiveOn: [
-            "--only-setup",
-            "--only-tap-syntax",
-            "--only-formulae",
-            "--only-formulae-detect",
-            "--only-formulae-dependents",
-            "--only-cleanup-after",
-            "--skip-setup",
-          ],
+          exclusiveOn: otherTestBotSteps("--only-cleanup-before"),
         },
         {
           name: "--only-setup",
           description: "Only run the local system setup check step",
-          exclusiveOn: [
-            "--only-cleanup-before",
-            "--only-tap-syntax",
-            "--only-formulae",
-            "--only-formulae-detect",
-            "--only-formulae-dependents",
-            "--only-cleanup-after",
-            "--skip-setup",
-          ],
+          exclusiveOn: otherTestBotSteps("--only-setup"),
         },
         {
           name: "--only-tap-syntax",
           description: "Only run the tap syntax check step",
-          exclusiveOn: [
-            "--only-cleanup-before",
-            "--only-setup",
-            "--only-formulae",
-            "--only-formulae-detect",
-            "--only-formulae-dependents",
-            "--only-cleanup-after",
-            "--skip-setup",
-          ],
+          exclusiveOn: otherTestBotSteps("--only-tap-syntax"),
         },
         {
           name: "--stable",
@@ -5682,32 +5701,36 @@ const completionSpec: Fig.Spec = {
           dependsOn: ["--only-tap-syntax"],
         },
         {
-          name: "--only-formulae",
-          description: "Only run the formulae steps",
+          name: "--only-casks",
+          description: "Only fetch, audit and test changed or named casks",
           exclusiveOn: [
-            "--only-cleanup-before",
-            "--only-setup",
-            "--only-tap-syntax",
-            "--only-formulae-detect",
-            "--only-formulae-dependents",
-            "--only-cleanup-after",
-            "--skip-setup",
+            "--only-bottles-fetch",
+            ...otherTestBotSteps("--only-casks"),
           ],
         },
         {
-          name: "--only-formulae-detect",
-          description: "Only run the formulae detection steps",
+          name: "--skip-install",
+          description:
+            "With --only-casks, fetch and audit casks without installing them",
+          dependsOn: ["--only-casks"],
+        },
+        {
+          name: "--only-formulae",
+          description: "Only run the formulae steps",
+          exclusiveOn: otherTestBotSteps("--only-formulae"),
+        },
+        {
+          name: ["--only-packages-detect", "--only-formulae-detect"],
+          description:
+            "Only detect added, modified and deleted formulae and casks",
           exclusiveOn: [
             "--testing-formulae",
             "--added-formulae",
             "--deleted-formulae",
-            "--only-cleanup-before",
-            "--only-setup",
-            "--only-tap-syntax",
-            "--only-formulae",
-            "--only-formulae-dependents",
-            "--only-cleanup-after",
-            "--skip-setup",
+            "--testing-casks",
+            "--added-casks",
+            "--only-bottles-fetch",
+            ...otherTestBotSteps("--only-packages-detect"),
           ],
         },
         {
@@ -5715,60 +5738,64 @@ const completionSpec: Fig.Spec = {
           description: "Only run the formulae dependents steps",
           exclusiveOn: [
             "--skip-dependents",
-            "--only-cleanup-before",
-            "--only-setup",
-            "--only-tap-syntax",
-            "--only-formulae",
-            "--only-formulae-detect",
-            "--only-cleanup-after",
-            "--skip-setup",
+            ...otherTestBotSteps("--only-formulae-dependents"),
           ],
         },
         {
           name: "--only-bottles-fetch",
           description:
             "Only run the bottles fetch steps. This optional post-upload test checks that all the bottles were uploaded correctly. It is not run unless requested and only needs to be run on a single machine. The bottle commit to be tested must be on the tested branch",
+          exclusiveOn: ["--only-packages-detect", "--only-casks"],
         },
         {
           name: "--only-cleanup-after",
           description:
             "Only run the post-cleanup step. Needs --cleanup, except in GitHub Actions",
-          exclusiveOn: [
-            "--only-cleanup-before",
-            "--only-setup",
-            "--only-tap-syntax",
-            "--only-formulae",
-            "--only-formulae-detect",
-            "--only-formulae-dependents",
-            "--skip-setup",
-          ],
+          exclusiveOn: otherTestBotSteps("--only-cleanup-after"),
         },
         {
           name: "--testing-formulae",
           description:
-            "Use these testing formulae rather than running the formulae detection steps",
+            "Use these testing formulae rather than running package detection",
           args: {
             name: "testing-formulae",
           },
-          exclusiveOn: ["--only-formulae-detect"],
+          exclusiveOn: ["--only-packages-detect"],
         },
         {
           name: "--added-formulae",
           description:
-            "Use these added formulae rather than running the formulae detection steps",
+            "Use these added formulae rather than running package detection",
           args: {
             name: "added-formulae",
           },
-          exclusiveOn: ["--only-formulae-detect"],
+          exclusiveOn: ["--only-packages-detect"],
         },
         {
           name: "--deleted-formulae",
           description:
-            "Use these deleted formulae rather than running the formulae detection steps",
+            "Use these deleted formulae rather than running package detection",
           args: {
             name: "deleted-formulae",
           },
-          exclusiveOn: ["--only-formulae-detect"],
+          exclusiveOn: ["--only-packages-detect"],
+        },
+        {
+          name: "--testing-casks",
+          description:
+            "Use these testing casks rather than running package detection",
+          args: {
+            name: "testing-casks",
+          },
+          exclusiveOn: ["--only-packages-detect"],
+        },
+        {
+          name: "--added-casks",
+          description: "Treat these testing casks as newly added",
+          args: {
+            name: "added-casks",
+          },
+          exclusiveOn: ["--only-packages-detect"],
         },
         {
           name: "--skipped-or-failed-formulae",
@@ -6412,30 +6439,53 @@ const completionSpec: Fig.Spec = {
     {
       name: "determine-test-runners",
       description:
-        "Determines the runners used to test formulae or their dependents",
+        "Determine the runners used to test casks, formulae or formula dependents",
       hidden: true,
       args: [
         {
-          name: "testing-formulae",
+          name: "testing-formulae|testing-casks",
           isOptional: true,
         },
         {
-          name: "deleted-formulae",
+          name: "deleted-formulae|added-casks",
           isOptional: true,
         },
       ],
       options: [
         ...commonOptions,
         {
+          name: "--cask",
+          description: "Select runners for the listed casks",
+          exclusiveOn: ["--all-supported", "--dependents"],
+        },
+        {
+          name: "--url",
+          description: "Apply CI labels from the given pull request URL",
+          args: {
+            name: "url",
+          },
+          dependsOn: ["--cask"],
+        },
+        {
+          name: "--skip-install",
+          description: "Skip installing casks",
+          dependsOn: ["--cask"],
+        },
+        {
+          name: "--new",
+          description: "Run new cask checks for all listed casks",
+          dependsOn: ["--cask"],
+        },
+        {
           name: "--all-supported",
           description:
             "Instead of selecting runners based on the chosen formula, return all supported runners",
-          exclusiveOn: ["--dependents"],
+          exclusiveOn: ["--dependents", "--cask"],
         },
         {
           name: "--dependents",
           description: "Determine runners for testing dependents",
-          exclusiveOn: ["--all-supported"],
+          exclusiveOn: ["--all-supported", "--cask"],
         },
       ],
     },
@@ -6954,7 +7004,23 @@ const completionSpec: Fig.Spec = {
         {
           name: ["--cask", "--casks"],
           description: "Treat all named arguments as cask tokens",
-          exclusiveOn: ["--url"],
+          exclusiveOn: ["--url", "--testing-casks", "--syntax-only"],
+        },
+        {
+          name: "--testing-casks",
+          description:
+            "Use these detected casks instead of comparing Git revisions",
+          args: {
+            name: "testing-casks",
+          },
+          exclusiveOn: ["--cask", "--syntax-only"],
+        },
+        {
+          name: "--added-casks",
+          description: "Run new cask checks for these detected additions",
+          args: {
+            name: "added-casks",
+          },
         },
         {
           name: "--skip-install",
@@ -6969,7 +7035,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--syntax-only",
           description: "Only run syntax checks",
-          exclusiveOn: ["--skip-install", "--new"],
+          exclusiveOn: ["--testing-casks", "--cask", "--skip-install", "--new"],
         },
       ],
     },
