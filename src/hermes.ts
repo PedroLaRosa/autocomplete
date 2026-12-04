@@ -1,5 +1,7 @@
-// Generated from the argparse tree of NousResearch/hermes-agent v0.22.7 (b200f5bc)
-// (hermes_cli/_parser.py, hermes_cli/subcommands/*, kanban/project/portal/send/lsp parsers, pm/cli.py).
+// Hermes Agent v0.23.6 (GitHub release NousResearch/hermes-agent v0.23.6, 2026-12-04). Source: the v0.23.6
+// argparse tree (hermes_cli/_parser.py, hermes_cli/subcommands/*, kanban/project/portal/send/lsp parsers,
+// pm/cli.py), read statically from the release's source and diffed against v0.22.7.
+// Left out: hidden commands/flags (no help or help=SUPPRESS) and plugin-provided top-level commands.
 const completionSpec: Fig.Spec = {
   name: "hermes",
   description: "Hermes Agent by Nous Research - the self-improving AI agent",
@@ -171,7 +173,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--max-turns",
           description:
-            "Maximum tool-calling iterations per conversation turn (default: 500, or agent.max_turns in config)",
+            "Maximum tool-calling iterations per conversation turn (default: unlimited, or agent.max_turns in config)",
           args: {
             name: "n",
           },
@@ -351,6 +353,22 @@ const completionSpec: Fig.Spec = {
         {
           name: "clear",
           description: "Remove all fallback entries",
+        },
+        {
+          name: "check",
+          description:
+            "Check each fallback entry is usable, without starting an agent session (exit 1 if not)",
+          options: [
+            {
+              name: "--live",
+              description:
+                "Also send one minimal inference request per entry (on that entry's own provider/model)",
+            },
+            {
+              name: "--json",
+              description: "Print the results as JSON",
+            },
+          ],
         },
       ],
     },
@@ -1090,6 +1108,58 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "attach",
+          description:
+            "Attach a local client: the gateway's WebSocket URL and a single-use session ticket",
+          options: [
+            {
+              name: "--json",
+              description: "Emit one JSON result (default)",
+            },
+            {
+              name: "--start",
+              description: "Start the gateway when none serves this profile",
+              exclusiveOn: ["--recover"],
+            },
+            {
+              name: "--recover",
+              description:
+                "Discover first; start (or replace an older Hermes's) gateway only when it is not ready",
+              exclusiveOn: ["--start"],
+            },
+            {
+              name: "--timeout",
+              description:
+                "Start deadline in seconds for --start/--recover (default: 60)",
+              args: {
+                name: "timeout",
+              },
+            },
+          ],
+        },
+        {
+          name: "tickets",
+          description:
+            "Mint single-use HTTP and WebSocket tickets for a client that reaches the gateway over SSH",
+          options: [
+            {
+              name: "--json",
+              description: "Emit JSON lines (default)",
+            },
+            {
+              name: "--probe",
+              description:
+                "Print the protocol version and the ticket purposes; start nothing",
+              exclusiveOn: ["--serve"],
+            },
+            {
+              name: "--serve",
+              description: "Answer ticket requests on stdin until it closes",
+              exclusiveOn: ["--probe"],
+            },
+          ],
+        },
+        {
           name: "start",
           description: "Start the installed systemd/launchd background service",
           options: [
@@ -1280,6 +1350,71 @@ const completionSpec: Fig.Spec = {
             {
               name: ["-y", "--yes"],
               description: "Apply without confirmation",
+            },
+            {
+              name: "--backends",
+              description:
+                "Report serve/dashboard background services and their ownership; changes no service",
+            },
+            {
+              name: "--json",
+              description:
+                "With --backends: machine-readable output (the report, the plan, a run's result, --status)",
+              dependsOn: ["--backends"],
+            },
+            {
+              name: "--apply",
+              description:
+                "With --backends: move this home from the old dashboard/serve backend to the gateway's Webapp on the same address",
+              dependsOn: ["--backends"],
+            },
+            {
+              name: "--restore",
+              description:
+                "With --backends: undo a finished backend migration from its manifest",
+              dependsOn: ["--backends"],
+            },
+            {
+              name: "--status",
+              description:
+                "With --backends: state of the last or ongoing backend migration",
+              dependsOn: ["--backends"],
+            },
+            {
+              name: "--address",
+              description:
+                "With --backends --apply: the old backend on this address (several found: the others still block)",
+              args: {
+                name: "host:port",
+              },
+              dependsOn: ["--backends", "--apply"],
+            },
+            {
+              name: "--keep-webapp-address",
+              description:
+                "With --backends --apply: retire the old backend but keep the Webapp on its current address",
+              dependsOn: ["--backends", "--apply"],
+            },
+            {
+              name: "--force-interrupt",
+              description:
+                "With --backends --apply: proceed although a turn is running on the old backend or a gateway of this home runs outside its service",
+              dependsOn: ["--backends", "--apply"],
+            },
+            {
+              name: "--expect",
+              description:
+                "With --backends --apply: change nothing (exit 8) unless the backend found now is the one whose expect_token the --dry-run --json plan printed",
+              args: {
+                name: "token",
+              },
+              dependsOn: ["--backends", "--apply"],
+            },
+            {
+              name: "--detach",
+              description:
+                "With --backends --apply or --restore: run outside this process group / systemd cgroup and return at once",
+              dependsOn: ["--backends"],
             },
           ],
         },
@@ -1477,6 +1612,17 @@ const completionSpec: Fig.Spec = {
     {
       name: "whatsapp",
       description: "Set up WhatsApp integration",
+      options: [
+        {
+          name: "--passkey-browser",
+          description:
+            "Local Chrome/Edge executable for interactive passkey verification",
+          args: {
+            name: "executable",
+            template: "filepaths",
+          },
+        },
+      ],
     },
     {
       name: "whatsapp-cloud",
@@ -1694,6 +1840,11 @@ const completionSpec: Fig.Spec = {
                 "Openai-codex only: sign in with the browser authorization-code flow on http://localhost:1455/auth/callback instead of the default device-code flow",
             },
             {
+              name: "--force-consent",
+              description:
+                "Force the OAuth consent prompt to issue a fresh refresh token",
+            },
+            {
               name: "--timeout",
               description: "OAuth/network timeout in seconds",
               args: {
@@ -1806,6 +1957,35 @@ const completionSpec: Fig.Spec = {
         {
           name: "logout",
           description: "Log out a provider and clear stored auth state",
+          options: [
+            {
+              name: "--sub",
+              description:
+                "Target account subject ID (for multi-account providers)",
+              args: {
+                name: "sub",
+              },
+            },
+          ],
+          args: {
+            name: "provider",
+            description: "Provider id",
+          },
+        },
+        {
+          name: "disconnect",
+          description:
+            "Revoke provider account access and clear local credentials",
+          options: [
+            {
+              name: "--sub",
+              description:
+                "Target account subject ID (for multi-account providers)",
+              args: {
+                name: "sub",
+              },
+            },
+          ],
           args: {
             name: "provider",
             description: "Provider id",
@@ -1920,6 +2100,18 @@ const completionSpec: Fig.Spec = {
                 name: "catch_up",
                 suggestions: ["on", "off"],
               },
+            },
+            {
+              name: "--wrap-response",
+              description:
+                "Wrap this job's output in the cron header/footer, overriding the global cron.wrap_response",
+              exclusiveOn: ["--no-wrap-response"],
+            },
+            {
+              name: "--no-wrap-response",
+              description:
+                "Deliver this job's output raw, without the cron header/footer",
+              exclusiveOn: ["--wrap-response"],
             },
             {
               name: "--skill",
@@ -2116,6 +2308,24 @@ const completionSpec: Fig.Spec = {
                 name: "catch_up",
                 suggestions: ["on", "off"],
               },
+            },
+            {
+              name: "--wrap-response",
+              description:
+                "Wrap this job's output in the cron header/footer, overriding the global cron.wrap_response",
+              exclusiveOn: ["--no-wrap-response", "--inherit-wrap-response"],
+            },
+            {
+              name: "--no-wrap-response",
+              description:
+                "Deliver this job's output raw, without the cron header/footer",
+              exclusiveOn: ["--wrap-response", "--inherit-wrap-response"],
+            },
+            {
+              name: "--inherit-wrap-response",
+              description:
+                "Remove this job's override so it follows the global cron.wrap_response again",
+              exclusiveOn: ["--wrap-response", "--no-wrap-response"],
             },
             {
               name: "--skill",
@@ -2479,7 +2689,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--deliver",
               description:
-                "Delivery target: log, telegram, discord, slack, etc",
+                "Delivery target name: log, telegram, discord, slack, etc",
               args: {
                 name: "deliver",
               },
@@ -2496,6 +2706,15 @@ const completionSpec: Fig.Spec = {
               description: "HMAC secret (auto-generated if omitted)",
               args: {
                 name: "secret",
+              },
+            },
+            {
+              name: "--signature",
+              description:
+                "Signature scheme this route accepts; every other header family is rejected",
+              args: {
+                name: "signature",
+                suggestions: ["generic", "github", "gitlab", "linear"],
               },
             },
             {
@@ -4765,12 +4984,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "share",
           description:
-            "Upload debug report to a paste service and print a shareable URL",
+            "Upload an allowlisted debug summary to a public paste (full logs: --nous)",
           options: [
             {
               name: "--lines",
               description:
-                "Number of log lines to include per log file (default: 200)",
+                "Log lines per file: scanned for the public summary's error counts, included verbatim (redacted) with --nous / --local (default: 200)",
               args: {
                 name: "lines",
               },
@@ -4795,7 +5014,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-redact",
               description:
-                "Disable upload-time secret redaction (default: redact)",
+                "Disable secret redaction of the logs sent with --nous or printed with --local (default: redact)",
             },
             {
               name: "--nous",
@@ -4944,6 +5163,17 @@ const completionSpec: Fig.Spec = {
         {
           name: ["-f", "--force"],
           description: "Overwrite existing files without confirmation",
+        },
+        {
+          name: "--keep-host",
+          description:
+            "Replace this agent with the backup but keep what its host set up: its Nous Portal sign-in, model/provider, tool-gateway, dashboard and scheduler settings, and NOUS_*/HERMES_* keys",
+        },
+        {
+          name: "--messaging-off",
+          description:
+            "With --keep-host: every messaging bot the backup runs arrives switched off, token and settings kept",
+          dependsOn: ["--keep-host"],
         },
       ],
       args: {
@@ -5721,6 +5951,17 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: ["auto-update", "autoupdate"],
+          description:
+            "Show or set unattended plugin updates (plugins.auto_apply)",
+          args: {
+            name: "state",
+            description: "Omit to show the current setting",
+            suggestions: ["on", "off"],
+            isOptional: true,
+          },
+        },
+        {
           name: "adopt",
           description:
             "Adopt a self-cloned plugin dir into provenance tracking",
@@ -5824,6 +6065,34 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "idle-tasks",
+          description:
+            "List plugin idle tasks (ctx.register_idle_task) or pause/resume one",
+          options: [
+            {
+              name: "--pause",
+              description: "Stop running TASK until resumed",
+              args: {
+                name: "task",
+              },
+              exclusiveOn: ["--resume"],
+            },
+            {
+              name: "--resume",
+              description: "Resume a paused TASK",
+              args: {
+                name: "task",
+              },
+              exclusiveOn: ["--pause"],
+            },
+          ],
+          args: {
+            name: "name",
+            description: "Plugin id (required with --pause/--resume)",
+            isOptional: true,
+          },
+        },
+        {
           name: "doctor",
           description: "Validate a plugin with the real runtime contracts",
           options: [
@@ -5901,6 +6170,14 @@ const completionSpec: Fig.Spec = {
             description: "Plugin name or key to show",
           },
         },
+        {
+          name: ["config", "configure", "settings"],
+          description: "View and edit a plugin's settings",
+          args: {
+            name: "name",
+            description: "Plugin name or key to configure",
+          },
+        },
       ],
     },
     {
@@ -5915,7 +6192,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "usage",
           description:
-            "Show usage telemetry for ALL skills (built-in, hub, agent) with provenance",
+            "Show usage telemetry for ALL skills (built-in, hub, agent, plugin) with provenance",
           options: [
             {
               name: "--sort",
@@ -5931,7 +6208,7 @@ const completionSpec: Fig.Spec = {
               description: "Only show skills of this origin",
               args: {
                 name: "provenance",
-                suggestions: ["agent", "bundled", "hub", "external"],
+                suggestions: ["agent", "bundled", "hub", "external", "plugin"],
               },
             },
             {
@@ -6295,6 +6572,31 @@ const completionSpec: Fig.Spec = {
         {
           name: "doctor",
           description: "Check pet setup + terminal graphics support",
+        },
+      ],
+    },
+    {
+      name: "clipboard",
+      description: "Read this machine's clipboard (device-local)",
+      subcommands: [
+        {
+          name: "image",
+          description: "Write the clipboard image to a file as PNG",
+          options: [
+            {
+              name: "--out",
+              description: "File to write",
+              args: {
+                name: "path",
+                template: "filepaths",
+              },
+              isRequired: true,
+            },
+            {
+              name: "--json",
+              description: "Print one JSON object on stdout",
+            },
+          ],
         },
       ],
     },
@@ -6882,6 +7184,11 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "source",
               },
+            },
+            {
+              name: "--all",
+              description:
+                "Show every source (cron, webhook, push, kanban, tool, one-shot) and sessions with no messages",
             },
             {
               name: "--limit",
@@ -7920,6 +8227,11 @@ const completionSpec: Fig.Spec = {
                 name: "limit",
               },
             },
+            {
+              name: "--all",
+              description:
+                "Show every source (cron, webhook, push, kanban, tool, one-shot) and sessions with no messages",
+            },
           ],
         },
         {
@@ -8310,8 +8622,8 @@ const completionSpec: Fig.Spec = {
               description: "Also refresh uv.lock + venv (uv update + sync)",
             },
             {
-              name: "--npm",
-              description: "Also refresh package-lock.json (npm update)",
+              name: "--pnpm",
+              description: "Also refresh pnpm-lock.yaml (pnpm update)",
             },
             {
               name: "--termux",
@@ -8388,7 +8700,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--force",
           description:
-            "Windows: proceed with the update even when another hermes.exe is detected",
+            "Linux/macOS: stop every gateway this update owns NOW instead of waiting for in-flight work to finish; Windows: proceed when another hermes.exe is detected",
         },
         {
           name: "--force-venv",
@@ -8543,6 +8855,16 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-alias",
               description: "Skip wrapper script creation",
+            },
+            {
+              name: "--isolated-auth",
+              description:
+                "Copy the logins (auth.json) once instead of sharing the default profile's",
+            },
+            {
+              name: "--no-credentials",
+              description:
+                "Copy no API keys, logins or model from the launch profile (run `<name> setup` afterwards; not with --clone*, which copies the source's keys)",
             },
             {
               name: "--no-skills",
@@ -8829,6 +9151,26 @@ const completionSpec: Fig.Spec = {
             },
           ],
         },
+        {
+          name: "password",
+          description:
+            "Set or change the dashboard username and password (also the gateway Webapp's sign-in)",
+          options: [
+            {
+              name: "--username",
+              description:
+                "Username to sign in with (default: the configured one, else 'admin')",
+              args: {
+                name: "username",
+              },
+            },
+            {
+              name: "--password-stdin",
+              description:
+                "Read the password from the first line of standard input (for scripts and UIs)",
+            },
+          ],
+        },
       ],
       options: [
         {
@@ -9008,7 +9350,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--skip-build",
           description:
-            "Skip npm install/package and launch the existing unpacked app from apps/desktop/release",
+            "Skip pnpm install/package and launch the existing unpacked app from apps/desktop/release",
         },
         {
           name: "--local",
@@ -9144,6 +9486,15 @@ const completionSpec: Fig.Spec = {
       name: "--usage-file",
       description:
         "One-shot mode only: after the run, write a JSON usage report (estimated cost, token counts, model, api_calls) to PATH",
+      args: {
+        name: "path",
+        template: "filepaths",
+      },
+    },
+    {
+      name: "--cpu-profile",
+      description:
+        "Profile this process with cProfile and write PATH (pstats) plus PATH.txt (top functions) on exit",
       args: {
         name: "path",
         template: "filepaths",
