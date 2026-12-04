@@ -1,6 +1,8 @@
-// Flutter v3.50.0 (stable per flutter_infra_release releases_linux.json, tag 3.50.0 = ab2912035e released 2026-11-11, 2026-11-19).
-// Source: flutter_tools Dart arg parsers read statically from a shallow clone at tag 3.50.0 (commands/*.dart, runner/flutter_command{,_runner}.dart, runner/options/*, web/web_options.dart, features.dart); not run (downloaded binaries cannot be executed here).
-// Options that are hidden unless "-v --help" is given are marked hidden: true. The "pub get/upgrade/add/remove" flags come from dart-lang/pub (fe19066, 2026-11-04, lib/src/command), which flutter forwards to;
+// Flutter v3.50.1 (stable per flutter_infra_release releases_linux.json, tag 3.50.1 = ae9b586f34 released 2026-11-20, 2026-12-04). Source: flutter_tools Dart arg parsers at tag 3.50.1
+// read statically from raw.githubusercontent.com (executable.dart and its imports under commands/, runner/ incl. runner/options/*, web/web_options.dart, features.dart) and diffed against 3.50.0:
+// the 3.50.1 hotfix changes no commands or flags (only screenshot.dart error handling). Not run (downloaded binaries cannot be executed here).
+// Options that are hidden unless "-v --help" is given are marked hidden: true. The "pub get/upgrade/add/remove" flags come from dart-lang/pub (fe19066, 2026-11-04, lib/src/command;
+// 3.50.1 ships the same Dart 3.14.0 as 3.50.0), which flutter forwards to;
 // the other "pub" subcommands are forwarded to dart pub as-is and are listed without flags. "flutter build" extension targets and "flutter config" extension settings are dynamic and not included.
 
 import { filepaths } from "@tabsmith/autocomplete-generators";
