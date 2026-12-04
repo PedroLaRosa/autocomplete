@@ -1,6 +1,6 @@
-// Qodana CLI v2026.2.4 (latest non-nightly git tag of JetBrains/qodana-cli, 2026-11-19). Source: cobra command definitions in internal/cmd/*.go and internal/platform/cmd/scan_options.go, linter list in internal/platform/product/product.go (read from a shallow clone at tag v2026.2.4, binary not run).
-// The `completion` command is cobra's built-in one (internal/cmd/root.go special-cases it), its shell list is not taken from qodana source.
-// The CLI runs `scan` when no command is given. Flags that are only available outside the Qodana container (--linter, --within-docker, --image, --env, --volume, --user, --skip-pull) are included.
+// Qodana CLI v2026.3.2 (GitHub "Latest" release of JetBrains/qodana-cli and the JetBrains/homebrew-utils formula, 2026-12-04). Source: cobra command definitions in internal/cmd/*.go and internal/platform/cmd/scan_options.go, linter list in internal/platform/product/product.go (fetched from raw.githubusercontent.com at tag v2026.3.2 and diffed against v2026.2.4, binary not run).
+// The `completion` and `help` commands are cobra's built-in ones (internal/cmd/root.go special-cases them), the completion shell list is not taken from qodana source.
+// The CLI still runs `scan` when no command is given, but since 2026.3 it warns that this is deprecated and will be rejected in the next release. Flags that are only available outside the Qodana container (--linter, --within-docker, --image, --env, --volume, --user, --skip-pull) are included.
 // The Qodana CLI repo: https://github.com/JetBrains/qodana-cli
 const icon = "fig://template?badge=🔧";
 
@@ -165,7 +165,17 @@ const completionSpec: Fig.Spec = {
           description:
             "Run Qodana without a container using the given product code (add -EAP to get EAP versions), use --linter with --within-docker=false instead",
           deprecated: true,
-          exclusiveOn: ["-l", "--linter"],
+          exclusiveOn: [
+            "-l",
+            "--linter",
+            "--skip-pull",
+            "-v",
+            "--volume",
+            "-u",
+            "--user",
+            "-e",
+            "--env",
+          ],
           args: {
             name: "code",
             suggestions: [
@@ -178,6 +188,7 @@ const completionSpec: Fig.Spec = {
               "QDNET",
               "QDCPP",
               "QDGO",
+              "QDPOLY",
             ],
           },
         },
@@ -264,11 +275,13 @@ const completionSpec: Fig.Spec = {
           name: "--full-history",
           description:
             "Go through the full commit history and run the analysis on each commit, starting from --commit if given (can take a long time)",
+          exclusiveOn: ["--script"],
         },
         {
           name: "--commit",
           description:
-            "Base changes commit to reset to, resets git and starts a diff run that analyzes only files changed since the given commit",
+            "Commit to start a diff run from, only files changed between this commit and --diff-end are analysed (with --full-history, the full history analysis starts from this commit)",
+          exclusiveOn: ["--script", "--diff-start"],
           args: {
             name: "commit",
           },
@@ -279,6 +292,15 @@ const completionSpec: Fig.Spec = {
             "Set the number of problems that will serve as a quality gate. If this number is reached, the inspection run is terminated with a non-zero exit code",
           args: {
             name: "number",
+          },
+        },
+        {
+          name: "--report-coverage-problems",
+          description:
+            "Report coverage problems, overrides coverage.reportProblems in qodana.yaml",
+          args: {
+            name: "bool",
+            suggestions: ["true", "false"],
           },
         },
         {
@@ -334,6 +356,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--script",
           description: 'Override the run scenario (default "default")',
+          exclusiveOn: ["--full-history", "--commit", "--diff-start"],
           args: {
             name: "script",
           },
@@ -400,6 +423,7 @@ const completionSpec: Fig.Spec = {
           name: "--diff-start",
           description:
             "Commit to start a diff run from, only files changed between --diff-start and --diff-end are analysed",
+          exclusiveOn: ["--commit", "--script"],
           args: {
             name: "commit",
           },
@@ -411,12 +435,6 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "commit",
           },
-        },
-        {
-          name: "--force-local-changes-script",
-          description:
-            "Override the default run scenario for diff runs to always use the local-changes script",
-          hidden: true,
         },
         {
           name: "--reverse",
@@ -435,6 +453,11 @@ const completionSpec: Fig.Spec = {
           name: "--no-statistics",
           description:
             "[qodana-clang/qodana-dotnet] Disable sending anonymous statistics",
+        },
+        {
+          name: "--air-gapped",
+          description:
+            "Run in a network with no access to the internet: the linter does not update the statistics schema and does not upload statistics",
         },
         {
           name: "--compile-commands",
@@ -710,6 +733,25 @@ const completionSpec: Fig.Spec = {
           description: "Generate the autocompletion script for zsh",
         },
       ],
+    },
+    {
+      name: "help",
+      description: "Help about any command",
+      args: {
+        name: "command",
+        isOptional: true,
+        suggestions: [
+          "init",
+          "scan",
+          "show",
+          "send",
+          "pull",
+          "view",
+          "contributors",
+          "cloc",
+          "completion",
+        ],
+      },
     },
   ],
 };
