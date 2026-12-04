@@ -1,9 +1,12 @@
-// Symfony CLI v5.22.2 (GitHub tag symfony-cli/symfony-cli, same as Homebrew symfony-cli 5.22.2, 2026-11-20). Source: static read of the Go sources at that tag:
+// Symfony CLI v5.23.0 (GitHub tag symfony-cli/symfony-cli v5.23.0, same as Homebrew symfony-cli 5.23.0, 2026-12-04). Source: static read of the Go sources at that tag:
 // commands/*.go and local/project/flags.go (local commands, flags, args), local/upsun/commands.go (the generated "cloud:*" proxy commands with their flags and aliases),
 // symfony-cli/console v1.2.4 (global flags, help, version and completion commands) and fabpot/local-php-security-checker v2.1.3 (security:check formats).
-// Descriptions of the proxied "cloud:*" options and arguments come from the PHP sources of the wrapped Upsun CLI (upsun/cli v5.17.0, legacy/src, read statically);
+// Descriptions of the proxied "cloud:*" options and arguments come from the PHP sources of the wrapped Upsun CLI (upsun/cli v5.17.0, legacy/src, read statically;
+// the sources behind the options new in 5.23.0 are unchanged in upsun/cli v5.19.0, whose config gives the flexible/fixed organization types);
 // options with no unambiguous description there have none (a few generated flag names, e.g. --verify-tls, --sensitive, --inheritable, have no exact PHP twin at v5.17.0
 // and borrow the description of the matching field). Hidden aliases are not listed and the internal cloud commands _complete, bot, welcome and winky are omitted.
+// cloud:project:list --org-type and cloud:resources:set --disk left the generated flags in 5.23.0 but stay as hidden options: cloud commands pass flags through to
+// the Upsun CLI, which still accepts them (as an alias of --type and a deprecated alias of --storage).
 // Nothing was run: the sandbox does not allow executing downloaded binaries.
 
 const dirOption: Fig.Option = {
@@ -3164,8 +3167,13 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
-      name: ["cloud:organization:subscription:list", "cloud:org:subs"],
-      description: "List subscriptions within an organization",
+      name: [
+        "cloud:organization:subscription:list",
+        "cloud:org:subs",
+        "cloud:org:projects",
+      ],
+      description:
+        "List projects and their subscriptions within an organization",
       options: [
         columnsOption2,
         countOption,
@@ -3351,6 +3359,11 @@ const completionSpec: Fig.Spec = {
           description: "The initial project title",
           args: { name: "title", default: "Untitled Project" },
         },
+        {
+          name: "--type",
+          description: "The organization type (flexible or fixed)",
+          args: { name: "type", suggestions: ["flexible", "fixed"] },
+        },
         noOption,
         yesOption,
       ],
@@ -3505,6 +3518,11 @@ const completionSpec: Fig.Spec = {
           name: "--title",
           description: "Filter by title (case-insensitive search)",
           args: { name: "title" },
+        },
+        {
+          name: "--type",
+          description: "Filter by organization type",
+          args: { name: "type", suggestions: ["flexible", "fixed"] },
         },
         noOption,
         yesOption,
@@ -3713,6 +3731,12 @@ const completionSpec: Fig.Spec = {
             "Set the profile size (CPU and memory) of apps, workers, tasks, or services",
           isRepeatable: true,
           args: { name: "size" },
+        },
+        {
+          name: "--storage",
+          description: "Set the storage size (in MB) of apps or services",
+          isRepeatable: true,
+          args: { name: "storage" },
         },
         {
           name: "--task",
