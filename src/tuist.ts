@@ -1,7 +1,10 @@
-// Tuist v4.218.1 (git tag 4.218.1 of tuist/tuist, same version as the Homebrew cask, 2026-11-20).
-// Source: static read of the Swift ArgumentParser definitions under cli/Sources of that tag
-// (TuistCommand plus every command module); the binary is macOS-only and was not run. The macOS
-// command set (`#if os(macOS)` branches) is modelled and hidden commands/options are marked hidden.
+// Tuist v4.218.10 (latest stable git tag of tuist/tuist, same version as the Homebrew cask, 2026-12-04).
+// Source: static read of the Swift ArgumentParser definitions under cli/Sources (TuistCommand plus
+// every command module), walked at 4.218.1 and re-checked at 4.218.10: none of the 22 commits in
+// 4.218.1...4.218.10 touches a command definition, and TuistCommand plus the build, cache,
+// cargo, coverage, generate, test and xcodebuild command files are byte-identical. The binary is
+// macOS-only and was not run. The macOS command set (`#if os(macOS)` branches) is modelled and
+// hidden commands/options are marked hidden.
 // Not modelled: the TUIST_* environment variables behind most options, the template-specific
 // options of `tuist scaffold <template>` (loaded from the template at runtime) and external
 // `tuist-<name>` plugin tasks.
