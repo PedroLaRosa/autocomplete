@@ -1,6 +1,6 @@
-// PHPUnit v13.4.8 (Packagist and GitHub tag 13.4.8, 2026-11-20). Source: src/TextUI/Help.php,
-// src/TextUI/Configuration/Cli/Builder.php and DEPRECATIONS.md at tag 13.4.8, read statically
-// (the binary was not executed); the PHAR-only options come from build/templates/phar-autoload.php.in
+// PHPUnit v13.5.1 (Packagist and GitHub tag 13.5.1, 2026-12-04). Source: src/TextUI/Help.php,
+// src/TextUI/Configuration/Cli/Builder.php, DEPRECATIONS.md and ChangeLog-13.5.md at tag 13.5.1, read
+// statically (the binary was not executed); the PHAR-only options come from build/templates/phar-autoload.php.in
 
 const parseList = (out: string): Fig.Suggestion[] =>
   out
@@ -169,6 +169,11 @@ const completionSpec: Fig.Spec = {
     {
       name: "--validate-configuration",
       description: "Validate XML configuration file",
+    },
+    {
+      name: "--show-effective-configuration",
+      description:
+        "Show effective configuration without running bootstrap, extensions, or tests",
     },
     {
       name: "--generate-baseline",
@@ -400,9 +405,16 @@ const completionSpec: Fig.Spec = {
       exclusiveOn: ["--reverse-order"],
     },
     {
+      name: "--random-seed",
+      description:
+        "Use the specified seed for PHP's Mt19937 random number generator (mt_rand(), rand(), shuffle(), ...) and for random test order",
+      args: { name: "N" },
+    },
+    {
       name: "--random-order-seed",
       description:
-        "Use the specified random seed when running tests in random order",
+        "Use the specified random seed when running tests in random order (deprecated, use --random-seed)",
+      deprecated: true,
       args: { name: "N" },
     },
     {
@@ -457,21 +469,37 @@ const completionSpec: Fig.Spec = {
     {
       name: "--stderr",
       description: "Write to STDERR instead of STDOUT",
+      exclusiveOn: ["--json"],
     },
     {
       name: "--no-progress",
       description: "Disable output of test execution progress",
+      exclusiveOn: ["--json"],
     },
     {
       name: "--no-results",
       description: "Disable output of test results",
+      exclusiveOn: ["--json"],
     },
     {
       name: "--no-output",
       description: "Disable all output",
-      exclusiveOn: ["--compact", "--teamcity", "--testdox", "--debug"],
+      exclusiveOn: [
+        "--compact",
+        "--teamcity",
+        "--testdox",
+        "--testdox-summary",
+        "--debug",
+        "--json",
+      ],
     },
     ...displayOptions,
+    {
+      name: "--triggering-tests-limit",
+      description:
+        "Group and limit the tests listed for each issue to <n> entries",
+      args: { name: "n" },
+    },
     {
       name: "--reverse-list",
       description: "Print defects in reverse order",
@@ -480,30 +508,59 @@ const completionSpec: Fig.Spec = {
       name: "--compact",
       description:
         "Replace default progress and result output with compact format",
-      exclusiveOn: ["--teamcity", "--testdox", "--debug", "--no-output"],
+      exclusiveOn: [
+        "--teamcity",
+        "--testdox",
+        "--testdox-summary",
+        "--debug",
+        "--no-output",
+        "--json",
+      ],
+    },
+    {
+      name: "--json",
+      description:
+        "Replace all output with the result of the test run as a single JSON document",
+      exclusiveOn: [
+        "--no-output",
+        "--no-progress",
+        "--no-results",
+        "--stderr",
+        "--compact",
+        "--teamcity",
+        "--testdox",
+        "--testdox-summary",
+        "--debug",
+      ],
+    },
+    {
+      name: "--details-limit",
+      description:
+        "For --compact and --json: limit each message, stack trace, and test output to <n> characters",
+      args: { name: "n" },
     },
     {
       name: "--teamcity",
       description:
         "Replace default progress and result output with TeamCity format",
-      exclusiveOn: ["--compact", "--no-output"],
+      exclusiveOn: ["--compact", "--no-output", "--json"],
     },
     {
       name: "--testdox",
       description: "Replace default result output with TestDox format",
-      exclusiveOn: ["--compact", "--no-output"],
+      exclusiveOn: ["--compact", "--no-output", "--json"],
     },
     {
       name: "--testdox-summary",
       description:
         "Repeat TestDox output for tests with errors, failures, or issues",
-      exclusiveOn: ["--compact", "--no-output"],
+      exclusiveOn: ["--compact", "--no-output", "--json"],
     },
     {
       name: "--debug",
       description:
         "Replace default progress and result output with debugging information",
-      exclusiveOn: ["--compact", "--no-output"],
+      exclusiveOn: ["--compact", "--no-output", "--json"],
     },
     {
       name: "--with-telemetry",
@@ -512,6 +569,10 @@ const completionSpec: Fig.Spec = {
     },
 
     // Logging
+    fileOption(
+      "--log-json",
+      "Write result of the test run as a single JSON document to file"
+    ),
     fileOption("--log-junit", "Write test results in JUnit XML format to file"),
     fileOption(
       "--log-otr",
@@ -581,6 +642,11 @@ const completionSpec: Fig.Spec = {
       "--coverage-jsonl",
       "Write code coverage report in JSONL format to directory"
     ),
+    {
+      name: "--gaps-only",
+      description:
+        "Option for code coverage report in JSONL format: only report what is not covered",
+    },
     fileOption("--coverage-php", "Write serialized code coverage data to file"),
     {
       name: "--coverage-text",
