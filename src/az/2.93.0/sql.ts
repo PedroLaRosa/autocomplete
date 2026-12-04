@@ -1811,6 +1811,12 @@ const completion: Fig.Spec = {
                   args: { name: "remove", isVariadic: true },
                 },
                 {
+                  name: "--required-fields",
+                  description:
+                    "List of fields to include in audit events when auditing and the Azure Monitor target are enabled. Use NULL alone (case-insensitive) to clear the selection by sending JSON null. Omit this argument to keep the current selection",
+                  args: { name: "required-fields", isVariadic: true },
+                },
+                {
                   name: ["--resource-group", "-g"],
                   description:
                     "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
@@ -11894,6 +11900,12 @@ const completion: Fig.Spec = {
                   description:
                     "Remove a property or an element from a list. Example: --remove property.list <indexToRemove> OR --remove propertyToRemove",
                   args: { name: "remove", isVariadic: true },
+                },
+                {
+                  name: "--required-fields",
+                  description:
+                    "List of fields to include in audit events when auditing and the Azure Monitor target are enabled. Use NULL alone (case-insensitive) to clear the selection by sending JSON null. Omit this argument to keep the current selection",
+                  args: { name: "required-fields", isVariadic: true },
                 },
                 {
                   name: ["--resource-group", "-g"],

@@ -648,6 +648,55 @@ const completion: Fig.Spec = {
           ],
         },
         {
+          name: "rename",
+          description:
+            "Submit a request to rename an existing MySQL flexible server",
+          options: [
+            {
+              name: "--new-name",
+              description:
+                "New name for the existing server. The subscription, resource group, and location do not change",
+              args: { name: "new-name" },
+              isRequired: true,
+            },
+            acquirePolicyToken,
+            changeReference,
+            {
+              name: "--ids",
+              description:
+                "One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments",
+              args: { name: "ids", isVariadic: true },
+            },
+            {
+              name: ["--name", "-n"],
+              description:
+                "Name of the server. The name can contain only lowercase letters, numbers, and the hyphen (-) character. Minimum 3 characters and maximum 63 characters",
+              args: { name: "name" },
+            },
+            {
+              name: "--no-wait",
+              description:
+                "Accepted for compatibility. Rename always returns the initial response without waiting for completion",
+            },
+            {
+              name: ["--resource-group", "-g"],
+              description:
+                "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+              args: { name: "resource-group" },
+            },
+            {
+              name: "--subscription",
+              description:
+                "Name or ID of subscription. You can configure the default subscription using az account set -s NAME_OR_ID",
+              args: { name: "subscription" },
+            },
+            {
+              name: ["--yes", "-y"],
+              description: "Do not prompt for confirmation",
+            },
+          ],
+        },
+        {
           name: "restart",
           description: "Restart a flexible server",
           options: [

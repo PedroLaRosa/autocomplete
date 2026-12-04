@@ -14383,6 +14383,591 @@ const completion: Fig.Spec = {
       ],
     },
     {
+      name: "authentication-policy",
+      description:
+        "Manage authentication policies for identity integration of Application Gateway",
+      subcommands: [
+        {
+          name: "create",
+          description:
+            "Create an authentication policy with the specified name within a resource group",
+          options: [
+            {
+              name: ["--authentication-properties", "--auth-props"],
+              description:
+                'The authentication provider configuration for the policy. Support shorthand-syntax, json-file and yaml-file. Try "??" to show more',
+              args: { name: "authentication-properties", isVariadic: true },
+              isRequired: true,
+            },
+            {
+              name: ["--authentication-policy-name", "--name", "-n"],
+              description: "The name of the authentication policy",
+              args: { name: "authentication-policy-name" },
+              isRequired: true,
+            },
+            {
+              name: ["--resource-group", "-g"],
+              description:
+                "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+              args: { name: "resource-group" },
+              isRequired: true,
+            },
+            acquirePolicyToken,
+            changeReference,
+            {
+              name: ["--location", "-l"],
+              description: "Resource location",
+              args: { name: "location" },
+            },
+            {
+              name: ["--mi-user-assigned", "--user-assigned"],
+              description:
+                'Set the user managed identities. Support shorthand-syntax, json-file and yaml-file. Try "??" to show more',
+              args: {
+                name: "mi-user-assigned",
+                isOptional: true,
+                isVariadic: true,
+              },
+            },
+            {
+              name: "--no-wait",
+              description:
+                "Do not wait for the long-running operation to finish",
+              args: {
+                name: "no-wait",
+                suggestions: [
+                  "0",
+                  "1",
+                  "f",
+                  "false",
+                  "n",
+                  "no",
+                  "t",
+                  "true",
+                  "y",
+                  "yes",
+                ],
+                isOptional: true,
+              },
+            },
+            {
+              name: ["--on-unauthenticated-request", "--on-unauth-req"],
+              description:
+                "The action to take when a request is unauthenticated. When omitted, user sign-in policies default to authenticate and JWT validation policies default to deny",
+              args: {
+                name: "on-unauthenticated-request",
+                suggestions: ["allow", "authenticate", "deny"],
+              },
+            },
+            {
+              name: "--tags",
+              description:
+                'Resource tags. Support shorthand-syntax, json-file and yaml-file. Try "??" to show more',
+              args: { name: "tags", isVariadic: true },
+            },
+            {
+              name: ["--user-trust-provider-type", "--trust-provider-type"],
+              description:
+                "The type of the user trust provider. Only Microsoft Entra (entra) is supported",
+              args: {
+                name: "user-trust-provider-type",
+                suggestions: ["entra"],
+              },
+            },
+          ],
+        },
+        {
+          name: "delete",
+          description: "Delete the specified authentication policy",
+          options: [
+            acquirePolicyToken,
+            {
+              name: ["--authentication-policy-name", "--name", "-n"],
+              description: "The name of the authentication policy",
+              args: { name: "authentication-policy-name" },
+            },
+            changeReference,
+            {
+              name: "--ids",
+              description:
+                "One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments",
+              args: { name: "ids", isVariadic: true },
+            },
+            {
+              name: "--no-wait",
+              description:
+                "Do not wait for the long-running operation to finish",
+              args: {
+                name: "no-wait",
+                suggestions: [
+                  "0",
+                  "1",
+                  "f",
+                  "false",
+                  "n",
+                  "no",
+                  "t",
+                  "true",
+                  "y",
+                  "yes",
+                ],
+                isOptional: true,
+              },
+            },
+            {
+              name: ["--resource-group", "-g"],
+              description:
+                "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+              args: { name: "resource-group" },
+            },
+            {
+              name: "--subscription",
+              description:
+                "Name or ID of subscription. You can configure the default subscription using az account set -s NAME_OR_ID",
+              args: { name: "subscription" },
+            },
+            {
+              name: ["--yes", "-y"],
+              description: "Do not prompt for confirmation",
+            },
+          ],
+        },
+        {
+          name: "list",
+          description: "List all the authentication policies in a subscription",
+          options: [
+            {
+              name: "--max-items",
+              description:
+                "Total number of items to return in the command's output. If the total number of items available is more than the value specified, a token is provided in the command's output. To resume pagination, provide the token value in --next-token argument of a subsequent command",
+              args: { name: "max-items" },
+            },
+            {
+              name: "--next-token",
+              description:
+                "Token to specify where to start paginating. This is the token value from a previously truncated response",
+              args: { name: "next-token" },
+            },
+            {
+              name: ["--resource-group", "-g"],
+              description:
+                "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+              args: { name: "resource-group" },
+            },
+          ],
+        },
+        {
+          name: "show",
+          description:
+            "Get the authentication policy with specified name within a resource group",
+          options: [
+            {
+              name: ["--authentication-policy-name", "--name", "-n"],
+              description: "The name of the authentication policy",
+              args: { name: "authentication-policy-name" },
+            },
+            {
+              name: "--ids",
+              description:
+                "One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments",
+              args: { name: "ids", isVariadic: true },
+            },
+            {
+              name: ["--resource-group", "-g"],
+              description:
+                "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+              args: { name: "resource-group" },
+            },
+            {
+              name: "--subscription",
+              description:
+                "Name or ID of subscription. You can configure the default subscription using az account set -s NAME_OR_ID",
+              args: { name: "subscription" },
+            },
+          ],
+        },
+        {
+          name: "update",
+          description:
+            "Update an authentication policy with the specified name within a resource group",
+          options: [
+            acquirePolicyToken,
+            {
+              name: "--add",
+              description:
+                "Add an object to a list of objects by specifying a path and key value pairs. Example: --add property.listProperty <key=value, string or JSON string>",
+              args: { name: "add", isVariadic: true },
+            },
+            {
+              name: ["--authentication-properties", "--auth-props"],
+              description:
+                'The authentication provider configuration for the policy. Support shorthand-syntax, json-file and yaml-file. Try "??" to show more',
+              args: { name: "authentication-properties", isVariadic: true },
+            },
+            {
+              name: ["--authentication-policy-name", "--name", "-n"],
+              description: "The name of the authentication policy",
+              args: { name: "authentication-policy-name" },
+            },
+            changeReference,
+            {
+              name: "--force-string",
+              description:
+                "When using 'set' or 'add', preserve string literals instead of attempting to convert to JSON",
+              args: {
+                name: "force-string",
+                suggestions: [
+                  "0",
+                  "1",
+                  "f",
+                  "false",
+                  "n",
+                  "no",
+                  "t",
+                  "true",
+                  "y",
+                  "yes",
+                ],
+                isOptional: true,
+              },
+            },
+            {
+              name: "--ids",
+              description:
+                "One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments",
+              args: { name: "ids", isVariadic: true },
+            },
+            {
+              name: ["--location", "-l"],
+              description: "Resource location",
+              args: { name: "location" },
+            },
+            {
+              name: "--no-wait",
+              description:
+                "Do not wait for the long-running operation to finish",
+              args: {
+                name: "no-wait",
+                suggestions: [
+                  "0",
+                  "1",
+                  "f",
+                  "false",
+                  "n",
+                  "no",
+                  "t",
+                  "true",
+                  "y",
+                  "yes",
+                ],
+                isOptional: true,
+              },
+            },
+            {
+              name: ["--on-unauthenticated-request", "--on-unauth-req"],
+              description:
+                "The action to take when a request is unauthenticated. When omitted, user sign-in policies default to authenticate and JWT validation policies default to deny",
+              args: {
+                name: "on-unauthenticated-request",
+                suggestions: ["allow", "authenticate", "deny"],
+              },
+            },
+            {
+              name: "--remove",
+              description:
+                "Remove a property or an element from a list. Example: --remove property.list <indexToRemove> OR --remove propertyToRemove",
+              args: { name: "remove", isVariadic: true },
+            },
+            {
+              name: ["--resource-group", "-g"],
+              description:
+                "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+              args: { name: "resource-group" },
+            },
+            {
+              name: "--set",
+              description:
+                "Update an object by specifying a property path and value to set. Example: --set property1.property2=<value>",
+              args: { name: "set", isVariadic: true },
+            },
+            {
+              name: "--subscription",
+              description:
+                "Name or ID of subscription. You can configure the default subscription using az account set -s NAME_OR_ID",
+              args: { name: "subscription" },
+            },
+            {
+              name: "--tags",
+              description:
+                'Resource tags. Support shorthand-syntax, json-file and yaml-file. Try "??" to show more',
+              args: { name: "tags", isVariadic: true },
+            },
+            {
+              name: ["--user-trust-provider-type", "--trust-provider-type"],
+              description:
+                "The type of the user trust provider. Only Microsoft Entra (entra) is supported",
+              args: {
+                name: "user-trust-provider-type",
+                suggestions: ["entra"],
+              },
+            },
+          ],
+        },
+        {
+          name: "wait",
+          description:
+            "Place the CLI in a waiting state until a condition is met",
+          options: [
+            acquirePolicyToken,
+            {
+              name: ["--authentication-policy-name", "--name", "-n"],
+              description: "The name of the authentication policy",
+              args: { name: "authentication-policy-name" },
+            },
+            changeReference,
+            {
+              name: "--created",
+              description:
+                "Wait until created with 'provisioningState' at 'Succeeded'",
+            },
+            {
+              name: "--custom",
+              description:
+                "Wait until the condition satisfies a custom JMESPath query. E.g. provisioningState!='InProgress', instanceView.statuses[?code=='PowerState/running']",
+              args: { name: "custom" },
+            },
+            { name: "--deleted", description: "Wait until deleted" },
+            { name: "--exists", description: "Wait until the resource exists" },
+            {
+              name: "--ids",
+              description:
+                "One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments",
+              args: { name: "ids", isVariadic: true },
+            },
+            {
+              name: "--interval",
+              description: "Polling interval in seconds",
+              args: { name: "interval" },
+            },
+            {
+              name: ["--resource-group", "-g"],
+              description:
+                "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+              args: { name: "resource-group" },
+            },
+            {
+              name: "--subscription",
+              description:
+                "Name or ID of subscription. You can configure the default subscription using az account set -s NAME_OR_ID",
+              args: { name: "subscription" },
+            },
+            {
+              name: "--timeout",
+              description: "Maximum wait in seconds",
+              args: { name: "timeout" },
+            },
+            {
+              name: "--updated",
+              description:
+                "Wait until updated with provisioningState at 'Succeeded'",
+            },
+          ],
+        },
+        {
+          name: "identity",
+          description: "Manage managed identities of an authentication policy",
+          subcommands: [
+            {
+              name: "assign",
+              description: "Assign user-assigned managed identities",
+              options: [
+                {
+                  name: ["--authentication-policy-name", "--name", "-n"],
+                  description: "The name of the authentication policy",
+                  args: { name: "authentication-policy-name" },
+                  isRequired: true,
+                },
+                {
+                  name: ["--resource-group", "-g"],
+                  description:
+                    "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+                  args: { name: "resource-group" },
+                  isRequired: true,
+                },
+                acquirePolicyToken,
+                changeReference,
+                {
+                  name: ["--mi-user-assigned", "--user-assigned"],
+                  description:
+                    'Set the user managed identities. Support shorthand-syntax, json-file and yaml-file. Try "??" to show more',
+                  args: {
+                    name: "mi-user-assigned",
+                    isOptional: true,
+                    isVariadic: true,
+                  },
+                },
+                {
+                  name: "--no-wait",
+                  description:
+                    "Do not wait for the long-running operation to finish",
+                  args: {
+                    name: "no-wait",
+                    suggestions: [
+                      "0",
+                      "1",
+                      "f",
+                      "false",
+                      "n",
+                      "no",
+                      "t",
+                      "true",
+                      "y",
+                      "yes",
+                    ],
+                    isOptional: true,
+                  },
+                },
+              ],
+            },
+            {
+              name: "remove",
+              description: "Remove user-assigned managed identities",
+              options: [
+                {
+                  name: ["--authentication-policy-name", "--name", "-n"],
+                  description: "The name of the authentication policy",
+                  args: { name: "authentication-policy-name" },
+                  isRequired: true,
+                },
+                {
+                  name: ["--resource-group", "-g"],
+                  description:
+                    "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+                  args: { name: "resource-group" },
+                  isRequired: true,
+                },
+                acquirePolicyToken,
+                changeReference,
+                {
+                  name: ["--mi-user-assigned", "--user-assigned"],
+                  description:
+                    'Set the user managed identities. Support shorthand-syntax, json-file and yaml-file. Try "??" to show more',
+                  args: {
+                    name: "mi-user-assigned",
+                    isOptional: true,
+                    isVariadic: true,
+                  },
+                },
+                {
+                  name: "--no-wait",
+                  description:
+                    "Do not wait for the long-running operation to finish",
+                  args: {
+                    name: "no-wait",
+                    suggestions: [
+                      "0",
+                      "1",
+                      "f",
+                      "false",
+                      "n",
+                      "no",
+                      "t",
+                      "true",
+                      "y",
+                      "yes",
+                    ],
+                    isOptional: true,
+                  },
+                },
+              ],
+            },
+            {
+              name: "show",
+              description: "Show the details of managed identities",
+              options: [
+                {
+                  name: ["--authentication-policy-name", "--name", "-n"],
+                  description: "The name of the authentication policy",
+                  args: { name: "authentication-policy-name" },
+                  isRequired: true,
+                },
+                {
+                  name: ["--resource-group", "-g"],
+                  description:
+                    "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+                  args: { name: "resource-group" },
+                  isRequired: true,
+                },
+              ],
+            },
+            {
+              name: "wait",
+              description:
+                "Place the CLI in a waiting state until a condition is met",
+              options: [
+                acquirePolicyToken,
+                {
+                  name: ["--authentication-policy-name", "--name", "-n"],
+                  description: "The name of the authentication policy",
+                  args: { name: "authentication-policy-name" },
+                },
+                changeReference,
+                {
+                  name: "--created",
+                  description:
+                    "Wait until created with 'provisioningState' at 'Succeeded'",
+                },
+                {
+                  name: "--custom",
+                  description:
+                    "Wait until the condition satisfies a custom JMESPath query. E.g. provisioningState!='InProgress', instanceView.statuses[?code=='PowerState/running']",
+                  args: { name: "custom" },
+                },
+                { name: "--deleted", description: "Wait until deleted" },
+                {
+                  name: "--exists",
+                  description: "Wait until the resource exists",
+                },
+                {
+                  name: "--ids",
+                  description:
+                    "One or more resource IDs (space-delimited). It should be a complete resource ID containing all information of 'Resource Id' arguments. You should provide either --ids or other 'Resource Id' arguments",
+                  args: { name: "ids", isVariadic: true },
+                },
+                {
+                  name: "--interval",
+                  description: "Polling interval in seconds",
+                  args: { name: "interval" },
+                },
+                {
+                  name: ["--resource-group", "-g"],
+                  description:
+                    "Name of resource group. You can configure the default group using az configure --defaults group=<name>",
+                  args: { name: "resource-group" },
+                },
+                {
+                  name: "--subscription",
+                  description:
+                    "Name or ID of subscription. You can configure the default subscription using az account set -s NAME_OR_ID",
+                  args: { name: "subscription" },
+                },
+                {
+                  name: "--timeout",
+                  description: "Maximum wait in seconds",
+                  args: { name: "timeout" },
+                },
+                {
+                  name: "--updated",
+                  description:
+                    "Wait until updated with provisioningState at 'Succeeded'",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "cross-region-lb",
       description: "Manage and configure cross-region load balancers",
       subcommands: [

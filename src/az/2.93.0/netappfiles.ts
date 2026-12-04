@@ -4024,7 +4024,7 @@ const completion: Fig.Spec = {
                 "Specifies the type of LDAP server for flexcache volume",
               args: {
                 name: "ldap-server-type",
-                suggestions: ["ActiveDirectory", "OpenLDAP"],
+                suggestions: ["ActiveDirectory", "OpenLdap"],
               },
             },
             {
@@ -4087,6 +4087,15 @@ const completion: Fig.Spec = {
                 "Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume",
               args: {
                 name: "smb-non-browsable",
+                suggestions: ["Disabled", "Enabled"],
+              },
+            },
+            {
+              name: "--smb-oplocks",
+              description:
+                "Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol cache",
+              args: {
+                name: "smb-oplocks",
                 suggestions: ["Disabled", "Enabled"],
               },
             },
@@ -4589,6 +4598,15 @@ const completion: Fig.Spec = {
                 "Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume",
               args: {
                 name: "smb-non-browsable",
+                suggestions: ["Disabled", "Enabled"],
+              },
+            },
+            {
+              name: "--smb-oplocks",
+              description:
+                "Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol cache",
+              args: {
+                name: "smb-oplocks",
                 suggestions: ["Disabled", "Enabled"],
               },
             },
@@ -6947,6 +6965,15 @@ const completion: Fig.Spec = {
               },
             },
             {
+              name: "--ldap-server-type",
+              description:
+                "Specifies the type of LDAP server for a given NFS volume",
+              args: {
+                name: "ldap-server-type",
+                suggestions: ["ActiveDirectory", "OpenLdap"],
+              },
+            },
+            {
               name: ["--location", "-l"],
               description:
                 "The geo-location where the resource lives When not specified, the location of the resource group will be used",
@@ -7149,6 +7176,15 @@ const completion: Fig.Spec = {
                 "Enables non browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume",
               args: {
                 name: "smb-non-browsable",
+                suggestions: ["Disabled", "Enabled"],
+              },
+            },
+            {
+              name: "--smb-oplocks",
+              description:
+                "Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol volume",
+              args: {
+                name: "smb-oplocks",
                 suggestions: ["Disabled", "Enabled"],
               },
             },
@@ -8545,6 +8581,15 @@ const completion: Fig.Spec = {
                 "Enables non browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume",
               args: {
                 name: "smb-non-browsable",
+                suggestions: ["Disabled", "Enabled"],
+              },
+            },
+            {
+              name: "--smb-oplocks",
+              description:
+                "Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol volume",
+              args: {
+                name: "smb-oplocks",
                 suggestions: ["Disabled", "Enabled"],
               },
             },
