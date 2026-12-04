@@ -1,11 +1,14 @@
-// Dart SDK v3.14.1 (latest stable per storage.googleapis.com dart-archive
-// channels/stable and dart-lang/sdk tag 3.14.1, released 2026-11-17; verified
-// 2026-11-20). Source: arg parsers read statically at that tag (not run):
-// pkg/dartdev (all commands, global flags), pkg/dds (devtools), dart2js usage
-// text (pkg/compiler), pub and dart_style at the revisions pinned in DEPS,
-// perf_witness and tools/experimental_features.yaml. Hidden server commands
-// (development-service, language-server, tooling-daemon) only list --help
-// because their flags come from other packages.
+// Dart SDK v3.14.2 (latest stable per storage.googleapis.com dart-archive
+// channels/stable/release/latest/VERSION and dart-lang/sdk tag 3.14.2,
+// released 2026-12-01; 2026-12-04). Source: arg parsers read statically (not
+// run): pkg/dartdev (all commands, global flags), pkg/dds (devtools), dart2js
+// usage text (pkg/compiler), pub and dart_style at the revisions pinned in
+// DEPS, perf_witness and tools/experimental_features.yaml, walked at 3.14.1;
+// 3.14.1...3.14.2 only changes the macOS Process runtime, CHANGELOG and
+// tools/VERSION, DEPS is identical and the dartdev command files match, so
+// the tree carries over. Hidden server commands (development-service,
+// language-server, tooling-daemon) only list --help because their flags come
+// from other packages.
 
 const dartEntryPoint: Fig.Arg = {
   name: "dart-entry-point",
