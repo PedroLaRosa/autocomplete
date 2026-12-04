@@ -34,6 +34,15 @@ const scopeOption = (description: string): Fig.Option => ({
   },
 });
 
+// Example file names from the --filename help, not an exhaustive list
+const iacFilenameExamples = [
+  "main.tf",
+  "terragrunt.hcl",
+  "template.yaml",
+  "deployment.yaml",
+  "azuredeploy.json",
+];
+
 const pathArg = (description: string): Fig.Arg => ({
   name: "path",
   description,
@@ -107,6 +116,11 @@ const globalOptions: Fig.Option[] = [
   hiddenStringOption(
     "--pricing-endpoint",
     "The pricing endpoint to use for prices",
+    "url"
+  ),
+  hiddenStringOption(
+    "--costdev-endpoint",
+    "The cost.dev endpoint AI policies read models from",
     "url"
   ),
   hiddenStringOption("--claude-path", "Path to the Claude CLI binary", "path"),
@@ -531,7 +545,45 @@ const completion: Fig.Subcommand = {
       name: "price",
       description: "Read IaC from stdin, scan it, and print the cost estimate",
       hidden: true,
-      options: [currencyOption, sshKeyFileOption, includeWarningsOption],
+      options: [
+        currencyOption,
+        {
+          name: "--filename",
+          description:
+            "The name the file would have in the repository, which its format is detected from",
+          args: {
+            name: "filename",
+            default: "main.tf",
+            suggestions: iacFilenameExamples,
+          },
+        },
+        sshKeyFileOption,
+        includeWarningsOption,
+      ],
+    },
+    {
+      name: "check",
+      description:
+        "Read a snippet from stdin and check it against the organization's policies",
+      hidden: true,
+      options: [
+        {
+          name: "--filename",
+          description:
+            "The name the file would have in the repository, which its format is detected from",
+          isRequired: true,
+          args: {
+            name: "filename",
+            suggestions: [
+              ...iacFilenameExamples,
+              "app.py",
+              "index.ts",
+              "main.go",
+              "Main.java",
+            ],
+          },
+        },
+      ],
     },
     {
       name: "policies",
@@ -823,6 +875,8 @@ const completion: Fig.Subcommand = {
 const versions: Fig.VersionDiffMap = {};
 
 versions["2.19.1"] = {};
+
+versions["2.22.1"] = {};
 
 export { versions };
 export default completion;
