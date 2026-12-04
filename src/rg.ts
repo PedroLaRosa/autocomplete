@@ -1,5 +1,6 @@
-// ripgrep v15.2.0 (`rg --version` and GitHub latest release, 2026-11-19). Source: `rg --help`
-// and crates/core/flags/defs.rs at tag 15.2.0 (short names, aliases, negations)
+// ripgrep v16.0.0 (crates.io max_stable_version and Homebrew formula, 2026-12-04). Source:
+// crates/core/flags/defs.rs (flags, short names, aliases, negations, choices) and
+// crates/printer/src/hyperlink/aliases.rs at tag 16.0.0, which generate `rg --help`
 const sortbyArg: Fig.Arg = {
   name: "Sortby",
   default: "none",
@@ -299,6 +300,10 @@ const completionSpec: Fig.Spec = {
             name: "complete-powershell",
             description: "Generate a PowerShell completion script",
           },
+          {
+            name: "complete-nushell",
+            description: "Generate a nushell completion script",
+          },
         ],
       },
     },
@@ -315,6 +320,15 @@ const completionSpec: Fig.Spec = {
       name: "--glob-case-insensitive",
       description: "Processes glob patterns given with the -g/--glob flag",
       dependsOn: ["-g", "--glob"],
+    },
+    {
+      name: ["-G", "--glob-not"],
+      description:
+        "Excludes files and directories that match the given glob (same as -g with a ! prefix)",
+      isRepeatable: true,
+      args: {
+        name: "GLOB",
+      },
     },
     {
       name: "--heading",
@@ -355,6 +369,7 @@ const completionSpec: Fig.Spec = {
           "vscode",
           "vscode-insiders",
           "vscodium",
+          "zed",
         ],
       },
     },
@@ -387,6 +402,26 @@ const completionSpec: Fig.Spec = {
       description: "Process ignores files case insensitively",
     },
     {
+      name: "--in",
+      description:
+        "Reads paths to search from the given file, one path per line (- for stdin)",
+      isRepeatable: true,
+      args: {
+        name: "Inputfile",
+        template: "filepaths",
+      },
+    },
+    {
+      name: "--in0",
+      description:
+        "Reads paths to search from the given file, terminated by NUL bytes (- for stdin)",
+      isRepeatable: true,
+      args: {
+        name: "Inputfile",
+        template: "filepaths",
+      },
+    },
+    {
       name: "--include-zero",
       description:
         "Prints the number of matches for each file when used with --count or --count-matches",
@@ -410,6 +445,14 @@ const completionSpec: Fig.Spec = {
     {
       name: ["-x", "--line-regexp"],
       description: "Only shows matches surrounded by line boundaries",
+    },
+    {
+      name: "--max-bytes",
+      description:
+        "Limits the number of bytes searched per file or stream to NUM",
+      args: {
+        name: "NUM",
+      },
     },
     {
       name: ["-M", "--max-columns"],
@@ -650,7 +693,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["-j", "--threads"],
-      description: "The approximate number of threads to use",
+      description:
+        "The approximate number of threads to use (overrides RIPGREP_THREADS)",
       args: {
         name: "NUM",
       },
