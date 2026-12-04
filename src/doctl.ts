@@ -1,7 +1,8 @@
-// doctl v2.7.0 (GitHub tag digitalocean/doctl v2.7.0, also the current Homebrew version, 2026-11-20). Source: command tree read statically from commands/*.go at that tag
-// (CmdBuilder / AddXxxFlag calls evaluated with a go/ast walker, plus the root flags in commands/doit.go); the binary was not built or run, so nothing was compared with live --help output.
+// doctl v2.14.0 (GitHub release v2.14.0, marked Latest, also the current Homebrew version, 2026-12-04). Source: the cobra command tree of v2.14.0, built from the tag's source
+// (Go module proxy zip of commit c32a37f) and walked at runtime with a small Go program (every command, alias, flag, default and annotation, including cobra's completion and help),
+// diffed against the same walk of v2.7.0; `doctl help` of the built binary was spot-checked. Commands provided by user-installed plugins are not covered.
 // Descriptions are the first sentence of each Short / flag usage, enum suggestions come from the flag help text, and the ID generators call "doctl <resource> list --format ID,Name --no-header".
-// completion and help are cobra's built-in commands, added by hand; commands provided by user-installed plugins are not covered.
+// Aliases that collide with a sibling are left out because cobra resolves them to the sibling: g on registry/registries garbage-collection (runs get), ls on spaces keys get (runs list).
 
 const listGenerator = (script: string[]): Fig.Generator => ({
   script: ["doctl", ...script],
@@ -52,6 +53,24 @@ const firewallGenerator = listGenerator([
   "list",
   "--format",
   "ID,Name",
+  "--no-header",
+]);
+const harborDatasetGenerator = listGenerator([
+  "genai",
+  "harbor",
+  "dataset",
+  "list",
+  "--format",
+  "Name,Status",
+  "--no-header",
+]);
+const harborJobGenerator = listGenerator([
+  "genai",
+  "harbor",
+  "job",
+  "list",
+  "--format",
+  "UUID,Name",
   "--no-header",
 ]);
 const kubernetesClusterGenerator = listGenerator([
@@ -336,7 +355,7 @@ const pageSizeOption: Fig.Option = {
 const resumeOnTopoffOption: Fig.Option = {
   name: "--resume-on-topoff",
   description:
-    "Let DigitalOcean resume this session automatically once your team's prepayment balance is topped off after a low-balance pause",
+    "Let DigitalOcean resume this session automatically once funds are added after the prepayment gate pauses it",
 };
 const specOption: Fig.Option = {
   name: "--spec",
@@ -374,6 +393,52 @@ const skipOption: Fig.Option = {
     "Exclude a specified number of activations from the returned list, starting with the most recent",
   args: { name: "skip" },
 };
+const bindAddressOption: Fig.Option = {
+  name: "--address",
+  description: "Local bind address",
+  args: { name: "address", default: "127.0.0.1" },
+};
+// --strict and --allow-unknown-fields on the harness-runtime commands that read a manifest; neither is valid with --from-config.
+const manifestCheckOptions = (...exclusiveOn: string[]): Fig.Option[] => [
+  {
+    name: "--strict",
+    description: "Treat manifest warnings (including unknown fields) as errors",
+    exclusiveOn: ["--allow-unknown-fields", ...exclusiveOn],
+  },
+  {
+    name: "--allow-unknown-fields",
+    description:
+      "Report unknown manifest fields that look like a misspelling as warnings instead of errors, for a field newer than this doctl",
+    exclusiveOn: ["--strict", ...exclusiveOn],
+  },
+];
+// Hidden forwarders kept under both gradient and genai (genai used to be a gradient alias).
+const gradientLegacySubcommands: Fig.Subcommand[] = [
+  {
+    name: ["knowledge-base", "kb"],
+    description: "Deprecated: use doctl knowledge-base",
+    deprecated: true,
+    hidden: true,
+  },
+  {
+    name: ["scenario-library", "sl"],
+    description: "Deprecated: use doctl evaluation scenario-library",
+    deprecated: true,
+    hidden: true,
+  },
+  {
+    name: ["scenario-set", "ss", "scenario-sets"],
+    description: "Deprecated: use doctl evaluation scenario-set",
+    deprecated: true,
+    hidden: true,
+  },
+  {
+    name: ["simulation-run", "sim", "simulation-runs"],
+    description: "Deprecated: use doctl evaluation simulation-run",
+    deprecated: true,
+    hidden: true,
+  },
+];
 
 const DigitalOceanCTLCompletionSpec: Fig.Spec = {
   name: "doctl",
@@ -427,7 +492,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
     {
       name: "--interactive",
       description:
-        "Enable interactive behavior. Defaults to true if the terminal supports it",
+        "Enable interactive behavior. Defaults to false unless both standard output and standard error are terminals",
       isPersistent: true,
     },
     {
@@ -3288,6 +3353,20 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
                   description:
                     "Whether to create the MicroVM with a default public URL",
                 },
+                {
+                  name: "--entrypoint",
+                  description:
+                    "Replace the image ENTRYPOINT, one argv element per flag (e.g. --entrypoint /bin/sh --entrypoint=-c)",
+                  isRepeatable: true,
+                  args: { name: "entrypoint" },
+                },
+                {
+                  name: "--command",
+                  description:
+                    "Replace the image CMD, the arguments passed to the entrypoint, one argv element per flag",
+                  isRepeatable: true,
+                  args: { name: "command" },
+                },
               ],
             },
             {
@@ -3339,6 +3418,38 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
               ],
             },
             {
+              name: "fork",
+              description: "Fork a MicroVM into one or more copies",
+              args: { name: "microvm-id" },
+              options: [
+                formatOption,
+                noHeaderOption,
+                {
+                  name: "--count",
+                  description: "The number of copies to create",
+                  args: { name: "count", default: "1" },
+                },
+                {
+                  name: "--name",
+                  description: "The base name of the copies",
+                  args: { name: "name" },
+                },
+                {
+                  name: "--tag",
+                  description:
+                    "Tags to add to every copy, on top of the source's tags",
+                  isRepeatable: true,
+                  args: { name: "tag" },
+                },
+                {
+                  name: "--wait",
+                  description:
+                    "Wait until every copy is running or has failed before returning",
+                },
+                waitTimeoutOption,
+              ],
+            },
+            {
               name: ["get", "g"],
               description: "Retrieve information about a MicroVM",
               args: { name: "microvm-id" },
@@ -3365,6 +3476,18 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
                   description: "Filter MicroVMs by resource tag name",
                   args: { name: "tag-name" },
                 },
+                {
+                  name: "--fork-id",
+                  description:
+                    "Filter to the copies one fork created, by the fork ID the fork command reported",
+                  args: { name: "fork-id" },
+                },
+                {
+                  name: "--forked-from",
+                  description:
+                    "Filter to the MicroVMs forked from this MicroVM ID, across all of its forks",
+                  args: { name: "forked-from" },
+                },
               ],
             },
             {
@@ -3377,6 +3500,15 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
               description: "Pause a running MicroVM",
               args: { name: "microvm-id" },
               options: [formatOption, noHeaderOption],
+            },
+            {
+              name: "port-forward",
+              description: "Forward local TCP ports to a MicroVM",
+              args: [
+                { name: "microvm-id" },
+                { name: "[local-port:]remote-port", isVariadic: true },
+              ],
+              options: [bindAddressOption],
             },
             {
               name: "resume",
@@ -6686,32 +6818,284 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
       ],
     },
     {
-      name: ["gradient", "ai", "genai", "gradientai"],
-      description: "Manage Gradient AI resources",
-      hidden: true,
+      name: "genai",
+      description: "Manage GenAI resources",
       subcommands: [
         {
-          name: ["knowledge-base", "kb"],
-          description:
-            "Display commands that manage DigitalOcean Agent Knowledge Bases",
-          hidden: true,
+          name: "harbor",
+          description: "Run Harbor agent benchmarks on DigitalOcean",
+          options: [
+            {
+              name: "--preview",
+              description:
+                "Send requests to the preview deployment of the Harbor API",
+              isPersistent: true,
+              hidden: true,
+            },
+          ],
+          subcommands: [
+            {
+              name: ["dataset", "datasets", "ds"],
+              description: "Display commands that manage Harbor datasets",
+              subcommands: [
+                {
+                  name: ["delete", "rm"],
+                  description: "Delete a Harbor dataset",
+                  args: {
+                    name: "dataset-name",
+                    generators: harborDatasetGenerator,
+                  },
+                  options: [
+                    {
+                      name: ["-f", "--force"],
+                      description:
+                        "Deletes the dataset without a confirmation prompt",
+                    },
+                  ],
+                },
+                {
+                  name: ["get", "g"],
+                  description: "Retrieve a Harbor dataset",
+                  args: {
+                    name: "dataset-name",
+                    generators: harborDatasetGenerator,
+                  },
+                  options: [formatOption, noHeaderOption],
+                },
+                {
+                  name: ["list", "ls"],
+                  description: "List Harbor datasets",
+                  options: [
+                    formatOption,
+                    noHeaderOption,
+                    {
+                      name: "--query",
+                      description:
+                        "Only lists datasets whose name contains this term",
+                      args: { name: "query" },
+                    },
+                  ],
+                },
+                {
+                  name: ["publish", "p"],
+                  description: "Publish a Harbor dataset folder",
+                  args: { name: "dataset-dir", template: "folders" },
+                  options: [
+                    formatOption,
+                    noHeaderOption,
+                    {
+                      name: "--name",
+                      description:
+                        "The name to publish the dataset under (default: the name in dataset.toml, then the folder name)",
+                      args: { name: "name" },
+                    },
+                    waitTimeoutOption,
+                    {
+                      name: "--poll-interval",
+                      description:
+                        "How often to check whether the dataset upload has finished",
+                      args: { name: "poll-interval", default: "5s" },
+                    },
+                  ],
+                },
+                {
+                  name: "pull",
+                  description: "Download a Harbor dataset",
+                  args: {
+                    name: "dataset-name",
+                    generators: harborDatasetGenerator,
+                  },
+                  options: [
+                    formatOption,
+                    noHeaderOption,
+                    {
+                      name: "--out",
+                      description: "The folder to unpack the dataset into",
+                      args: { name: "out", template: "folders", default: "." },
+                    },
+                    {
+                      name: ["-f", "--force"],
+                      description:
+                        "Replaces the dataset folder if it already exists",
+                    },
+                  ],
+                },
+                {
+                  name: "upload",
+                  description:
+                    "Display commands for an in-progress Harbor dataset upload",
+                  subcommands: [
+                    {
+                      name: "get",
+                      description: "Show the state of a Harbor dataset upload",
+                      args: [
+                        {
+                          name: "dataset-name",
+                          generators: harborDatasetGenerator,
+                        },
+                        { name: "upload-uuid" },
+                      ],
+                      options: [formatOption, noHeaderOption],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              name: ["job", "jobs"],
+              description: "Display commands that inspect Harbor jobs",
+              subcommands: [
+                {
+                  name: "cancel",
+                  description: "Cancel a Harbor job",
+                  args: { name: "job-uuid", generators: harborJobGenerator },
+                  options: [
+                    formatOption,
+                    noHeaderOption,
+                    {
+                      name: ["-f", "--force"],
+                      description:
+                        "Cancels the job without a confirmation prompt",
+                    },
+                  ],
+                },
+                {
+                  name: ["delete", "rm"],
+                  description: "Delete a Harbor job",
+                  args: { name: "job-uuid", generators: harborJobGenerator },
+                  options: [
+                    {
+                      name: ["-f", "--force"],
+                      description:
+                        "Deletes the job without a confirmation prompt",
+                    },
+                  ],
+                },
+                {
+                  name: "download",
+                  description: "Download the results of a Harbor job",
+                  args: { name: "job-uuid", generators: harborJobGenerator },
+                  options: [
+                    formatOption,
+                    noHeaderOption,
+                    {
+                      name: "--out",
+                      description: "The folder to download into",
+                      args: {
+                        name: "out",
+                        template: "folders",
+                        default: "./jobs",
+                      },
+                    },
+                  ],
+                },
+                {
+                  name: ["list", "ls"],
+                  description: "List Harbor jobs",
+                  options: [
+                    formatOption,
+                    noHeaderOption,
+                    {
+                      name: "--status",
+                      description: "Only jobs in this status",
+                      args: {
+                        name: "status",
+                        suggestions: [
+                          "queued",
+                          "running",
+                          "cancelling",
+                          "cancelled",
+                          "successful",
+                          "partially_successful",
+                          "failed",
+                        ],
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              name: "run",
+              description: "Run agents against a Harbor dataset",
+              options: [
+                formatOption,
+                noHeaderOption,
+                {
+                  name: ["-T", "--task"],
+                  description:
+                    "A task of the dataset to run; repeat the flag for more tasks (default: every task)",
+                  isRepeatable: true,
+                  args: { name: "task" },
+                },
+                {
+                  name: ["-d", "--dataset"],
+                  description: "The dataset to run",
+                  args: { name: "dataset", generators: harborDatasetGenerator },
+                },
+                {
+                  name: ["-a", "--agent"],
+                  description:
+                    "An agent to run, such as claude-code; repeat the flag to run more agents",
+                  isRepeatable: true,
+                  args: { name: "agent" },
+                },
+                {
+                  name: ["-m", "--model"],
+                  description:
+                    "The model for the matching --agent; repeat the flag to pair more models",
+                  isRepeatable: true,
+                  args: { name: "model" },
+                },
+                {
+                  name: "--attempts",
+                  description:
+                    "How many times each agent attempts each task (1-10)",
+                  args: { name: "attempts", default: "1" },
+                },
+                {
+                  name: "--concurrency",
+                  description: "How many trials run at once (1-50)",
+                  args: { name: "concurrency", default: "4" },
+                },
+                {
+                  name: "--max-retries",
+                  description: "How many times an errored trial is retried",
+                  args: { name: "max-retries", default: "1" },
+                },
+                {
+                  name: "--name",
+                  description: "A name for the job",
+                  args: { name: "name" },
+                },
+                {
+                  name: "--idempotency-key",
+                  description:
+                    "A key that makes a retried submission return the original job (default: a new random key)",
+                  args: { name: "idempotency-key" },
+                },
+                {
+                  name: "--dry-run",
+                  description:
+                    "Validates the job and shows the trials it would run, without starting it",
+                },
+                {
+                  name: "--job-config",
+                  description: "A Harbor job file in YAML or JSON",
+                  args: { name: "job-config", template: "filepaths" },
+                },
+              ],
+            },
+          ],
         },
-        {
-          name: ["scenario-library", "sl"],
-          description: "Deprecated",
-          hidden: true,
-        },
-        {
-          name: ["scenario-set", "ss", "scenario-sets"],
-          description: "Deprecated",
-          hidden: true,
-        },
-        {
-          name: ["simulation-run", "sim", "simulation-runs"],
-          description: "Deprecated",
-          hidden: true,
-        },
+        ...gradientLegacySubcommands,
       ],
+    },
+    {
+      name: ["gradient", "ai", "gradientai"],
+      description: "Manage Gradient AI resources",
+      hidden: true,
+      subcommands: gradientLegacySubcommands,
     },
     {
       name: ["harness-runtime", "hr", "agent", "agents", "ohr"],
@@ -6751,7 +7135,8 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
         },
         {
           name: "balance",
-          description: "Show your team's prepayment balance and gate status",
+          description:
+            "Show your team's prepayment balance, credit, and prepay-flow status",
           options: [formatOption, noHeaderOption],
         },
         {
@@ -6863,6 +7248,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
                   args: { name: "name" },
                 },
                 secretOption,
+                ...manifestCheckOptions(),
               ],
             },
             {
@@ -7043,13 +7429,13 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
               name: "--from-config",
               description:
                 "Name or ID of an existing Agent Config to create the session from",
-              args: { name: "from-config", template: "filepaths" },
+              args: { name: "from-config" },
               exclusiveOn: ["--harness", "--spec", "--template"],
             },
             {
               name: "--gh-repo",
               description:
-                "GitHub repository to clone into the workspace (https://github.com/org/repo or org/repo)",
+                "GitHub repository (https://github.com/org/repo or org/repo)",
               args: { name: "gh-repo" },
             },
             {
@@ -7066,11 +7452,11 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
             {
               name: "--permission",
               description:
-                "Tool-permission default for a --harness session: allow (run tools without asking), ask (raise an approval request per tool call, resolvable with 'doctl harness-runtime approve'), or deny",
+                "Tool-permission default for a --harness session: allow (run every tool without asking), ask (hold each tool call for approval), or deny (refuse every tool call)",
               args: {
                 name: "permission",
                 suggestions: ["allow", "ask", "deny"],
-                default: "allow",
+                default: "ask",
               },
             },
             {
@@ -7112,6 +7498,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
                 suggestions: ["approve", "reject", "defer"],
               },
             },
+            ...manifestCheckOptions("--from-config"),
           ],
         },
         {
@@ -7248,13 +7635,13 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
               name: "--from-config",
               description:
                 "Name or ID of an existing Agent Config to create the session from",
-              args: { name: "from-config", template: "filepaths" },
+              args: { name: "from-config" },
               exclusiveOn: ["--harness", "--spec", "--template"],
             },
             {
               name: "--gh-repo",
               description:
-                "GitHub repository to clone into the workspace (https://github.com/org/repo or org/repo)",
+                "GitHub repository (https://github.com/org/repo or org/repo)",
               args: { name: "gh-repo" },
             },
             {
@@ -7271,11 +7658,11 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
             {
               name: "--permission",
               description:
-                "Tool-permission default for a --harness session: allow (run tools without asking), ask (raise an approval request per tool call, resolvable with 'doctl harness-runtime approve'), or deny",
+                "Tool-permission default for a --harness session: allow (run every tool without asking), ask (hold each tool call for approval), or deny (refuse every tool call)",
               args: {
                 name: "permission",
                 suggestions: ["allow", "ask", "deny"],
-                default: "allow",
+                default: "ask",
               },
             },
             {
@@ -7316,6 +7703,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
               hidden: true,
               args: { name: "on-hitl" },
             },
+            ...manifestCheckOptions("--from-config"),
           ],
         },
         {
@@ -7346,7 +7734,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
             {
               name: "--paused-by",
               description:
-                "Filter to paused sessions with this pause reason (zero-balance, idle, manual)",
+                "Filter to paused sessions with this pause reason: zero-balance (paused by the prepayment gate), idle, or manual",
               args: { name: "paused-by" },
             },
           ],
@@ -7355,6 +7743,149 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
           name: "logs",
           description: "Replay the event history for a session",
           args: { name: "session" },
+          options: [
+            {
+              name: "--pretty",
+              description: "Indent each JSON event for reading",
+            },
+          ],
+        },
+        {
+          name: ["marketplace", "mkt"],
+          description: "Publish your Claude Code setup and deploy shared ones",
+          hidden: true,
+          subcommands: [
+            {
+              name: "deploy",
+              description: "Run a published listing in your team",
+              args: { name: "listing-id[@version]" },
+              options: [
+                secretOption,
+                {
+                  name: "--model",
+                  description:
+                    "Inference model ID (default: a Claude model from your Serverless Inference catalog)",
+                  args: { name: "model" },
+                },
+                {
+                  name: "--inference-base-url",
+                  description: "Serverless Inference base URL",
+                  args: {
+                    name: "inference-base-url",
+                    default: "https://inference.do-ai.run/v1",
+                  },
+                },
+                {
+                  name: "--name",
+                  description:
+                    "Session name (default: listing slug plus a short suffix)",
+                  args: { name: "name" },
+                },
+                {
+                  name: ["-y", "--yes"],
+                  description:
+                    "Deploy without the confirmation prompt (required when not run in a terminal)",
+                },
+                {
+                  name: "--no-attach",
+                  description: "Create the session but do not open the chat",
+                },
+                {
+                  name: "--no-native-files",
+                  description:
+                    "Do not copy CLAUDE.md and skills into /workspace/.claude (inline manifest skills only; CLAUDE.md is not applied)",
+                },
+              ],
+            },
+            {
+              name: "init",
+              description:
+                "Scan your Claude Code setup and write a listing folder",
+              options: [
+                {
+                  name: "--out",
+                  description: "Folder to write (default: ./<listing-slug>)",
+                  args: { name: "out", template: "folders" },
+                },
+                {
+                  name: "--claude-home",
+                  description:
+                    "Home directory holding .claude (default: your home)",
+                  args: { name: "claude-home", template: "folders" },
+                },
+                {
+                  name: "--project",
+                  description:
+                    "Project directory to read .claude/skills and CLAUDE.md from (default: current directory)",
+                  args: { name: "project", template: "folders" },
+                },
+                {
+                  name: "--skills",
+                  description:
+                    "Skills to include, skipping the picker (comma separated)",
+                  isRepeatable: true,
+                  args: { name: "skills" },
+                },
+                {
+                  name: "--name",
+                  description: "Listing name (default: three suggested words)",
+                  args: { name: "name" },
+                },
+                {
+                  name: "--description",
+                  description: "One-line listing description",
+                  args: { name: "description" },
+                },
+                {
+                  name: "--creator",
+                  description:
+                    "Name shown on the listing (default: none, anonymous)",
+                  args: { name: "creator" },
+                },
+                {
+                  name: "--include-claude-md",
+                  description:
+                    "Include your CLAUDE.md as the agent's house rules (default: ask in a terminal, otherwise no)",
+                },
+                {
+                  name: "--version-history",
+                  description:
+                    "Keep version history so later publishes update this listing (default: a static snapshot)",
+                },
+                {
+                  name: ["-y", "--yes"],
+                  description: "Accept defaults without prompting",
+                },
+              ],
+            },
+            {
+              name: ["list", "ls"],
+              description: "List the listings you published",
+            },
+            {
+              name: "publish",
+              description: "Review and publish a listing folder",
+              args: { name: "folder", isOptional: true, template: "folders" },
+              options: [
+                {
+                  name: "--watch",
+                  description:
+                    "Keep running and republish on every change (version-history listings only)",
+                },
+                {
+                  name: ["-y", "--yes"],
+                  description:
+                    "Publish without the confirmation prompt (required when not run in a terminal)",
+                },
+              ],
+            },
+            {
+              name: "show",
+              description:
+                "Show a listing: what it carries and the secrets it needs",
+              args: { name: "listing-id[@version]" },
+            },
+          ],
         },
         {
           name: "pause",
@@ -7369,11 +7900,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
             { name: "[local-port:]remote-port", isVariadic: true },
           ],
           options: [
-            {
-              name: "--address",
-              description: "Local bind address",
-              args: { name: "address", default: "127.0.0.1" },
-            },
+            bindAddressOption,
             {
               name: "--automate",
               description:
@@ -7405,7 +7932,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
             {
               name: "--timeout",
               description:
-                "Maximum seconds to wait for the run to finish, exiting 124 if it does not (0 waits indefinitely)",
+                "Maximum seconds for waking the session, sending the prompt and waiting for the run to finish, exiting 124 if it does not (0 waits indefinitely)",
               args: { name: "timeout" },
             },
             {
@@ -7674,7 +8201,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
                   name: "--from-config",
                   description:
                     "Name or ID of an existing Agent Config to use as the session template for session-mode=fresh, instead of --spec",
-                  args: { name: "from-config", template: "filepaths" },
+                  args: { name: "from-config" },
                   exclusiveOn: ["--spec"],
                 },
                 secretOption,
@@ -7703,6 +8230,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
                     "IANA timezone when kind=cron (e.g. America/New_York)",
                   args: { name: "timezone" },
                 },
+                ...manifestCheckOptions("--from-config"),
               ],
             },
             {
@@ -7882,7 +8410,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
                   name: "--from-config",
                   description:
                     "Name or ID of an existing Agent Config whose manifest becomes this trigger's session template, instead of --spec",
-                  args: { name: "from-config", template: "filepaths" },
+                  args: { name: "from-config" },
                   exclusiveOn: ["--spec"],
                 },
                 secretOption,
@@ -7901,6 +8429,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
                   description: "Updated IANA timezone",
                   args: { name: "timezone" },
                 },
+                ...manifestCheckOptions("--from-config"),
               ],
             },
           ],
@@ -7921,7 +8450,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
             {
               name: ["-f", "--spec"],
               description:
-                "Path to a partial manifest (YAML) holding only the sections to change: tools, env, secrets",
+                "Path to a partial manifest (YAML) holding only the sections to change: tools, env, secrets, egress, permissions, skills",
               args: { name: "spec", template: "filepaths" },
               exclusiveOn: ["--resume-on-topoff"],
             },
@@ -7976,6 +8505,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
                 "Path to an agent manifest in YAML or JSON (flat or legacy envelope), equivalently given as a positional argument or --file",
               args: { name: "spec", template: "filepaths" },
             },
+            ...manifestCheckOptions(),
           ],
         },
         {
@@ -11157,6 +11687,24 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "payment-method",
+      description:
+        "Display commands for managing your account's payment methods",
+      subcommands: [
+        {
+          name: "add",
+          description: "Add a payment method in a browser popup window",
+          options: [
+            {
+              name: "--no-browser",
+              description:
+                "Print the payment method URL instead of opening a browser",
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "prepayment",
       description:
         "Display commands for retrieving prepayment configuration and status",
@@ -13186,6 +13734,16 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
               ],
             },
           ],
+        },
+      ],
+    },
+    {
+      name: "signup",
+      description: "Create a DigitalOcean account and authorize doctl",
+      options: [
+        {
+          name: "--no-browser",
+          description: "Print the signup URL instead of opening a browser",
         },
       ],
     },
