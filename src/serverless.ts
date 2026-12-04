@@ -1,11 +1,13 @@
-// Serverless Framework v4.46.0 (npm "serverless" latest = tag sf-core@4.46.0, 2026-11-20). Source: static read of
-// github.com/serverless/serverless at sf-core@4.46.0: packages/serverless/lib/cli/commands-schema.js and
-// commands-options-schema.js, the CoreRunner / ComposeRunner CLI schemas in packages/sf-core, the built-in AppSync
-// plugin and docs/sf/providers/aws/cli-reference. The v4 binary was not downloaded or run.
+// Serverless Framework v4.48.0 (npm "serverless" latest = tag sf-core@4.48.0, 2026-12-04). Source: static read of
+// github.com/serverless/serverless at sf-core@4.48.0, diffed against sf-core@4.46.0:
+// packages/serverless/lib/cli/commands-schema.js and commands-options-schema.js, the CoreRunner / ComposeRunner / CFN
+// runner CLI schemas in packages/sf-core, the built-in AppSync plugin, docs/sf/providers/aws/cli-reference and
+// docs/sf/getting-started.md (update, run by the launcher). The v4 binary was not downloaded or run.
 // Removed in v4 and dropped here: create, dashboard, generate-event, install, output, param, slstats, studio, test,
 // --use-local-credentials. Not covered: undocumented create_domain / delete_domain (domains plugin), the SAM /
-// CloudFormation runner aliases (-st, -b), and commands added by a service's own plugins.
-// Region suggestions: botocore 1.44.7 endpoints.json (aws, aws-cn and aws-us-gov partitions).
+// CloudFormation runner aliases (-st, -b), the internal dev --session-process, and commands added by a service's own
+// plugins.
+// Region suggestions: botocore 1.44.19 endpoints.json (aws, aws-cn and aws-us-gov partitions).
 import YAML from "yaml";
 
 const regions = [
@@ -321,9 +323,6 @@ const completionSpec: Fig.Spec = {
           args: { name: "package", template: "folders" },
         },
         forceOption,
-        functionOption(
-          "Name of the function to deploy (same as deploy function)"
-        ),
         {
           name: "--aws-s3-accelerate",
           description:
@@ -952,6 +951,11 @@ const completionSpec: Fig.Spec = {
     {
       name: "logout",
       description: "Log out the current user",
+    },
+    {
+      name: "update",
+      description:
+        "Check for a new Serverless Framework release and install it now (the CLI otherwise checks every 24 hours)",
     },
     {
       name: "usage",
