@@ -1,6 +1,10 @@
-// Claude Code v2.1.319 (npm "latest", 2026-11-06). Source: `claude --help` on
-// every subcommand, plus flags/commands documented at
-// https://code.claude.com/docs/en/cli-reference that `--help` doesn't list.
+// Claude Code v2.1.337 (npm "latest", 2026-12-04). Source: `claude --help` on
+// every subcommand, the help text of the hidden self-hosted-runner, daemon and
+// remote-control commands in the native binary, plus flags/commands documented
+// at https://code.claude.com/docs/en/cli-reference and remote-control that
+// `--help` doesn't list. Left out on purpose: dev-only runner flags
+// (--debug-token-dir, --debug-dir, --scm-connector-host-rewrite), feature-gated
+// remote-control flags, and undocumented internal commands (hidden in --help).
 
 const modelSuggestions: Fig.Suggestion[] = [
   { name: "fable", description: "Fable model, for the hardest, longest tasks" },
@@ -104,6 +108,10 @@ const runnerConnectionOptions: Fig.Option[] = [
     args: { name: "url" },
   },
   {
+    name: "--no-agent-proxy-session-tokens",
+    description: "Runners register directly, not through the agent proxy",
+  },
+  {
     name: "--hooks-dir",
     description: "Directory of lifecycle hook scripts",
     args: { name: "path", template: "folders" },
@@ -133,12 +141,23 @@ const completionSpec: Fig.Spec = {
   args: { name: "prompt", description: "Your prompt", isOptional: true },
   subcommands: [
     {
+      name: "accept-program",
+      description:
+        "Let Claude Code run a moved or newly installed program, such as git or bwrap",
+      args: {
+        name: "path",
+        description: "With no path, list what changed",
+        isOptional: true,
+        template: "filepaths",
+      },
+    },
+    {
       name: "agents",
       description: "Manage background agents",
       options: [
         {
           name: "--add-dir",
-          description: "Additional directory to allow tool access to",
+          description: "Another directory Claude can access",
           isRepeatable: true,
           args: { name: "directory", template: "folders" },
         },
@@ -194,7 +213,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--plugin-dir",
-          description: "Load plugins from specified directory",
+          description: "Load plugins from this directory",
           isRepeatable: true,
           args: { name: "path", template: "filepaths" },
         },
@@ -242,10 +261,10 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--email",
-              description: "Pre-populate email address on the login page",
+              description: "Fill in the email address on the login page",
               args: { name: "email" },
             },
-            { name: "--sso", description: "Force SSO login flow" },
+            { name: "--sso", description: "Log in with SSO" },
           ],
         },
         {
@@ -257,7 +276,7 @@ const completionSpec: Fig.Spec = {
           description: "Show authentication status",
           options: [
             { name: "--json", description: "Output as JSON (default)" },
-            { name: "--text", description: "Output as human-readable text" },
+            { name: "--text", description: "Output as plain text" },
           ],
         },
         helpSubcommand,
@@ -269,7 +288,7 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "config",
-          description: "Print the effective auto mode config as JSON",
+          description: "Print the auto mode config in use as JSON",
         },
         {
           name: "critique",
@@ -277,7 +296,7 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--model",
-              description: "Override which model is used",
+              description: "Model to use",
               args: modelArg,
             },
           ],
@@ -296,7 +315,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "reset",
-          description: "Reset auto mode configuration to the shipped defaults",
+          description: "Reset auto mode to its defaults",
           options: [
             {
               name: ["-y", "--yes"],
@@ -362,6 +381,11 @@ const completionSpec: Fig.Spec = {
       description: "Run the enterprise auth/telemetry gateway",
       options: [
         {
+          name: "--check",
+          description: "Run these checks and exit without starting",
+          args: { name: "checks", isVariadic: true, suggestions: ["config"] },
+        },
+        {
           name: "--config",
           description: "Path to gateway YAML config",
           args: { name: "path", template: "filepaths" },
@@ -393,17 +417,17 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "install",
-      description: "Install Claude Code native build",
+      description: "Install the Claude Code native build",
       args: {
         name: "target",
-        description: "Version to install (stable, latest, or specific version)",
+        description: "Version to install (stable, latest, or a version number)",
         isOptional: true,
         suggestions: ["stable", "latest"],
       },
       options: [
         {
           name: "--force",
-          description: "Force installation even if already installed",
+          description: "Install even if already installed",
         },
       ],
     },
@@ -418,7 +442,7 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "add",
-          description: "Add an MCP server to Claude Code",
+          description: "Add an MCP server",
           args: [
             { name: "name" },
             { name: "commandOrUrl", template: "filepaths" },
@@ -447,7 +471,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: ["-H", "--header"],
-              description: "Set headers for HTTP/SSE servers",
+              description: "Set headers for HTTP/SSE servers, repeat for more",
               isRepeatable: true,
               args: { name: "header", isVariadic: true },
             },
@@ -463,6 +487,11 @@ const completionSpec: Fig.Spec = {
                 name: "transport",
                 suggestions: ["stdio", "sse", "http"],
               },
+            },
+            {
+              name: "--web",
+              description:
+                "Add the server to claude.ai as a connector, not to your config",
             },
           ],
         },
@@ -480,8 +509,16 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "add-json",
-          description: "Add an MCP server with a JSON string",
-          args: [{ name: "name" }, { name: "json" }],
+          description: "Add an MCP server with a JSON string, or - for stdin",
+          args: [
+            { name: "name" },
+            {
+              name: "json",
+              suggestions: [
+                { name: "-", description: "Read the JSON from stdin" },
+              ],
+            },
+          ],
           options: [
             {
               name: "--client-secret",
@@ -541,8 +578,38 @@ const completionSpec: Fig.Spec = {
           options: [
             { name: ["-d", "--debug"], description: "Enable debug mode" },
             {
+              name: "--port",
+              description:
+                "Port to listen on with --transport http (default 0: a free port)",
+              args: { name: "port" },
+            },
+            {
+              name: "--result-format",
+              description: "Tool result content (default: raw)",
+              args: {
+                name: "format",
+                suggestions: [
+                  { name: "raw", description: "JSON of the tool output" },
+                  {
+                    name: "rendered",
+                    description: "The text the model would see",
+                  },
+                ],
+              },
+            },
+            {
+              name: "--session-tunnel",
+              description:
+                "With --transport http: dial the session tunnel that relays tool calls",
+            },
+            {
+              name: "--transport",
+              description: "Transport for MCP JSON-RPC (default: stdio)",
+              args: { name: "transport", suggestions: ["stdio", "http"] },
+            },
+            {
               name: "--verbose",
-              description: "Override verbose mode setting from config",
+              description: "Override the verbose setting",
             },
           ],
         },
@@ -673,7 +740,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--keep-temp",
-              description: "Preserve scaffold dirs for debugging",
+              description: "Keep scaffold directories for debugging",
             },
             {
               name: "--max-cost-usd",
@@ -808,11 +875,6 @@ const completionSpec: Fig.Spec = {
               description: "Install from the marketplace at this source",
               args: { name: "source" },
             },
-            {
-              name: "--registry",
-              description: "For a <package>@npm install: npm registry to use",
-              args: { name: "url" },
-            },
             pluginScopeOption(
               ["user", "project", "local"],
               "Installation scope (default: user)"
@@ -910,6 +972,18 @@ const completionSpec: Fig.Spec = {
             {
               name: ["-y", "--yes"],
               description: "Skip the confirmation prompt",
+            },
+          ],
+        },
+        {
+          name: "restore-set-aside",
+          description:
+            "Give a plugin back the options and secrets set aside when its marketplace was replaced",
+          args: { name: "plugin" },
+          options: [
+            {
+              name: "--discard",
+              description: "Delete what is set aside instead of restoring it",
             },
           ],
         },
@@ -1014,20 +1088,20 @@ const completionSpec: Fig.Spec = {
       description: "Delete a project's Claude Code data from this computer",
       args: { name: "path", isOptional: true, template: "folders" },
       options: [
-        { name: "--all", description: "Purge state for every project" },
+        { name: "--all", description: "Delete data for every project" },
         {
           name: "--dry-run",
           description: "List what would be deleted without deleting anything",
         },
         {
           name: ["-i", "--interactive"],
-          description: "Prompt for each item before deleting",
+          description: "Ask before deleting each item",
         },
         { name: ["-y", "--yes"], description: "Skip confirmation prompt" },
       ],
     },
     {
-      name: "remote-control",
+      name: ["remote-control", "rc"],
       description:
         "Start a Remote Control server (no local interactive session)",
       options: [
@@ -1053,16 +1127,21 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--permission-mode",
-          description: "Permission mode for spawned sessions",
+          description: "Permission mode for new sessions",
           args: permissionModeArg,
         },
         {
+          name: "--settings",
+          description: "JSON settings file for new sessions",
+          args: { name: "file", template: "filepaths" },
+        },
+        {
           name: "--chrome",
-          description: "Enable Claude in Chrome for spawned sessions",
+          description: "Enable Claude in Chrome for new sessions",
         },
         {
           name: "--no-chrome",
-          description: "Disable Claude in Chrome for spawned sessions",
+          description: "Disable Claude in Chrome for new sessions",
         },
         {
           name: ["-d", "--debug"],
@@ -1110,7 +1189,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "rm",
-      description: "Delete a background session, and its worktree when safe",
+      description:
+        "Remove a background session and delete its worktree, if safe (the conversation is kept)",
       args: { name: "id" },
       options: [
         {
@@ -1154,6 +1234,18 @@ const completionSpec: Fig.Spec = {
               name: "--hook-timeout",
               description: "SIGTERM the hook after <sec> seconds",
               args: { name: "sec" },
+            },
+            {
+              name: "--hook-label",
+              description:
+                "Hand this session metadata entry to the hook as CLAUDE_RUNNER_META_<LABEL>",
+              isRepeatable: true,
+              args: { name: "label=values" },
+            },
+            {
+              name: "--health-host",
+              description: "Serve /healthz and /metrics on this host only",
+              args: { name: "host", suggestions: ["127.0.0.1"] },
             },
             {
               name: "--expected-spawn-seconds",
@@ -1273,12 +1365,18 @@ const completionSpec: Fig.Spec = {
           description: "Opt this runner into Anthropic-managed git",
         },
         {
+          name: "--use-anthropic-gh",
+          description: "Offer the built-in `gh api` where no gh is installed",
+          args: boolArg,
+        },
+        {
           name: "--configure-git",
           description: "Set global git identity to Claude and enable signing",
         },
         {
           name: "--push-outcome-on-release",
           description: "Push outcome branches on a non-completed session end",
+          args: boolArg,
         },
         {
           name: "--trust-workspace",
@@ -1296,9 +1394,39 @@ const completionSpec: Fig.Spec = {
           args: boolArg,
         },
         {
+          name: "--nested-model-access",
+          description:
+            "Let a session's commands run a `claude -p` that can use the model",
+          args: boolArg,
+        },
+        {
+          name: "--nested-model-call-budget",
+          description:
+            "Most model calls --nested-model-access forwards per session",
+          args: { name: "n" },
+        },
+        {
+          name: "--nested-model-allow",
+          description: "Models --nested-model-access forwards calls to",
+          isRepeatable: true,
+          args: { name: "models" },
+        },
+        {
+          name: "--repository-folder",
+          description: "Folder sessions use for a repository",
+          isRepeatable: true,
+          args: { name: "owner/repo=folder" },
+        },
+        {
           name: "--confine-repo-settings",
           description: "Repo-committed-settings confine guard mode",
           args: { name: "mode", suggestions: ["warn", "enforce", "off"] },
+        },
+        {
+          name: "--start-dir",
+          description: "Folder of a repository where Claude starts its work",
+          isRepeatable: true,
+          args: { name: "owner/repo=folder" },
         },
         {
           name: "--server-auto-mode-lists",
@@ -1314,6 +1442,10 @@ const completionSpec: Fig.Spec = {
           name: "--log-file",
           description: "Tee runner logs to a file in append mode",
           args: { name: "path", template: "filepaths" },
+        },
+        {
+          name: "--log-file-no-follow",
+          description: "Write no log file where --log-file is a link",
         },
         {
           name: "--exit-if-unused-min",
@@ -1387,7 +1519,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--no-post",
-          description: "Do not post the findings to the PR (default)",
+          description: "Don't post the findings to the PR (default)",
         },
         {
           name: "--post",
@@ -1417,7 +1549,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--add-dir",
-      description: "Additional directories to allow tool access to",
+      description: "More directories Claude can access",
       args: { name: "directories", isVariadic: true, template: "folders" },
     },
     {
@@ -1466,7 +1598,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--autocompact",
-      description: "Auto-compact window size (auto, or 100k-1M tokens)",
+      description: "Auto-compact window size (auto, or at least 100k tokens)",
       args: {
         name: "auto|tokens",
         suggestions: ["auto", "200k", "500k", "1M"],
@@ -1494,14 +1626,14 @@ const completionSpec: Fig.Spec = {
     {
       name: "--brief",
       description:
-        "Enable SendUserMessage tool for agent-to-user communication",
+        "Turn on the SendUserMessage tool, which Claude uses to message you",
     },
     {
       name: "--channels",
       description: "(Research preview) MCP servers to listen to for channels",
       args: { name: "plugin:name@marketplace", isVariadic: true },
     },
-    { name: "--chrome", description: "Enable Claude in Chrome integration" },
+    { name: "--chrome", description: "Turn on Claude in Chrome" },
     {
       name: "--cloud",
       description: "Create a cloud session, or attach to an existing one",
@@ -1510,6 +1642,11 @@ const completionSpec: Fig.Spec = {
     {
       name: ["-c", "--continue"],
       description: "Continue the most recent conversation in this directory",
+    },
+    {
+      name: "--correlation-id",
+      description: "With --environment, pass this ID to the spawn-runner hook",
+      args: { name: "id" },
     },
     {
       name: "--dangerously-load-development-channels",
@@ -1566,7 +1703,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--fallback-model",
-      description: "Fallback model(s) when the default is overloaded",
+      description: "Models to fall back to when the main model is busy",
       args: modelArg,
     },
     {
@@ -1638,22 +1775,29 @@ const completionSpec: Fig.Spec = {
       args: { name: "configs", isVariadic: true, template: "filepaths" },
     },
     {
+      name: "--metadata",
+      description:
+        "With --environment, label the new session for the orchestrator",
+      isRepeatable: true,
+      args: { name: "key=value" },
+    },
+    {
       name: "--model",
       description: "Model for the current session",
       args: modelArg,
     },
     {
       name: ["-n", "--name"],
-      description: "Set a display name for this session",
+      description: "Set a display name for this session (or new cloud session)",
       args: { name: "name" },
     },
     {
       name: "--no-chrome",
-      description: "Disable Claude in Chrome integration",
+      description: "Turn off Claude in Chrome",
     },
     {
       name: "--no-session-persistence",
-      description: "Disable session persistence (only works with --print)",
+      description: "Don't save sessions to disk (only works with --print)",
     },
     {
       name: "--output-format",
@@ -1796,17 +1940,17 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--tools",
-      description: "List of available tools from the built-in set",
+      description: "Built-in tools to make available",
       args: { name: "tools", isVariadic: true, suggestions: ["default", '""'] },
     },
     {
       name: "--verbose",
-      description: "Override verbose mode setting from config",
+      description: "Override the verbose setting",
     },
     { name: ["-v", "--version"], description: "Output the version number" },
     {
       name: ["-w", "--worktree"],
-      description: "Create a new git worktree for this session",
+      description: "Create a git worktree for this session (optionally named)",
       args: { name: "name", isOptional: true },
     },
   ],
