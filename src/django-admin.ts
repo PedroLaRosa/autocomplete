@@ -1,6 +1,7 @@
-// Django v6.1.3 (latest stable on PyPI, 2026-11-19). Source: the Django 6.1.3 wheel from PyPI, read statically (not executed):
+// Django v6.1.4 (latest stable on PyPI, 2026-12-04). Source: the Django 6.1.4 wheel from PyPI, read statically (not executed):
 // argparse definitions in django/core/management/{base,templates,__init__}.py, django/core/management/commands/*,
 // django/contrib/{auth,contenttypes,gis,sessions,staticfiles}/management/commands/* and DiscoverRunner.add_arguments in django/test/runner.py.
+// 6.1.4 changes none of these files versus 6.1.3 (diffed wheels), so the command tree is unchanged.
 // The docs site was not reachable, so descriptions are the commands' own help strings.
 const DJANGO_ICON_URL = "https://github.com/django.png";
 
