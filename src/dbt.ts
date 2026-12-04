@@ -1,6 +1,7 @@
-// dbt-core v1.12.7 (PyPI "dbt-core" latest stable) + dbt v2.0.11 (dbt-labs/dbt-core git tag v2.0.11), verified 2026-11-20.
-// Source: v1 core/dbt/cli/{main,params}.py at v1.12.7; v2 crates/dbt-clap-core/src/{lib,commands}.rs, crates/dbt-features/src/cli.rs
-// and crates/dbt-common/src/{io_args,node_selector}.rs at v2.0.11 (static source read, binaries not run).
+// dbt-core v1.12.8 (PyPI "dbt-core" latest stable, 2026-12-04) + dbt v2.0.15 (dbt-labs/dbt-core GitHub latest release, 2026-12-04).
+// Source: v1 core/dbt/cli/{main,params,flags,option_types}.py at v1.12.8; v2 crates/dbt-clap-core/src/{lib,commands,time_machine,tracing}.rs,
+// crates/dbt-features/src/cli.rs and crates/dbt-common/src/{io_args,node_selector,row_limit}.rs at v2.0.15 (static source read, binaries not run).
+// These parser files are byte-identical to v1.12.7 / v2.0.11, so the command tree is unchanged from the previous sync.
 // dbt v2 (Rust) is now the default `dbt` for new installs; its extra commands, flags and values say "(dbt v2)" / "Only in dbt v2".
 // Unlabelled options exist in dbt Core v1 (many are also accepted by v2 as hidden compat flags). Hidden/internal flags omitted.
 // Not covered: v2 `--host`/`--port` on non-docs commands, `internal`, and commands of the full proprietary dbt distribution.
