@@ -1,7 +1,8 @@
-// KubeVela vela CLI v1.11.1 (latest stable GitHub tag of kubevela/kubevela, released 2026-11-06; synced 2026-11-20). Source: cobra
-// command definitions in references/cli at tag v1.11.1, read statically (the binary was not run) and cross-checked flag by flag
-// against the kubevela.io v1.11 CLI reference pages for the generated help text. Not covered: `vela mcp` and `vela module`, which
-// exist only on master / v1.12.0-alpha.1 and not in the latest stable release.
+// KubeVela vela CLI v1.11.2 (Go module proxy @latest for kubevela/kubevela, tag v1.11.2 of 2026-11-20, same as Homebrew, 2026-12-04).
+// Source: `--help` of every command, walked recursively on the v1.11.2 binary from the oamdev/vela-cli:v1.11.2 image, including the
+// hidden workloads/export/registry/provider commands and the `def compatibility-check` subcommands the help template does not list,
+// compared flag by flag with this spec; references/cli is unchanged from v1.11.1. Not covered: `vela mcp` and `vela module`, which
+// exist only on master / v1.12.0 alphas and not in the latest stable release.
 
 // Flags shared by many commands
 const envOption: Fig.Option = {
