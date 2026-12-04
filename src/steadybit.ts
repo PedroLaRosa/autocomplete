@@ -1,6 +1,7 @@
-// Steadybit CLI v6.4.1 (GitHub release, 2026-10-29). Source: the cobra command
-// tree in internal/cli of https://github.com/steadybit/cli at v6.4.1 (the Go
-// rewrite; the npm `steadybit` package is deprecated)
+// Steadybit CLI v6.5.0 (Go module proxy, github.com/steadybit/cli/v6@v6.5.0,
+// 2026-12-04). Source: `steadybit help` walked recursively on a v6.5.0 build,
+// checked against the cobra command tree in internal/cli (the Go rewrite; the
+// npm `steadybit` package is deprecated)
 
 const formats = ["json", "yaml"];
 
@@ -180,6 +181,10 @@ const variableCommand = (what: string): Fig.Subcommand => ({
 });
 
 const team = (description: string) => many("--team", description, "team");
+const validateMembers = opt(
+  "--validate-members",
+  "Refuse a team whose file names a member that is no user of the tenant, instead of leaving such members out"
+);
 
 const configCommand: Fig.Subcommand = {
   name: "config",
@@ -1404,6 +1409,7 @@ const teamCommand: Fig.Subcommand = {
       list: [
         opt("--search", "Only list teams matching this", { name: "text" }),
       ],
+      apply: [validateMembers],
       delete: [
         opt(
           "--purge-experiments",
@@ -1588,13 +1594,14 @@ const completionSpec: Fig.Spec = {
     {
       name: "apply",
       description:
-        "Apply a project written by export: definitions, environments, teams, hubs, templates, services, experiments and schedules",
+        "Apply a project written by export: property definitions, environments, teams, hubs, templates, integrations and service profiles, then services, experiments and schedules",
       options: [
         projectDirectory,
         dryRun,
         deleteExperiments(
           "Delete provided experiments that changed service profiles no longer provide"
         ),
+        validateMembers,
       ],
     },
     auditLogCommand,
