@@ -1,7 +1,9 @@
-// rustc v1.100.0 (rustc --version of the preinstalled toolchain, 1.100.0 2026-11-09 = newest rust-lang/rust release tag, 2026-11-20).
-// Source: `rustc --help`, `rustc --help -v`, `rustc -C help`, `rustc -W help` and `rustc --print ...` run locally (stable channel), plus the
-// 1.100.0 rustc book (command-line-arguments, print-options, codegen-options) and compiler/rustc_session/src/config.rs read statically.
-// Unstable (nightly-only) options are limited to a few documented ones (-Z, --jobs*, unstable --print/--emit values); `-Z` values are not enumerated.
+// rustc v1.100.1 (static.rust-lang.org stable channel manifest dated 2026-11-27, matching RELEASES.md and the Homebrew rust formula, 2026-12-04).
+// Source: `rustc --help`, `rustc --help -v`, `rustc -C help`, `rustc -W help` and `rustc --print ...` run on the official 1.100.1
+// x86_64-unknown-linux-gnu rustc tarball, plus the 1.100.1 rustc book (command-line-arguments, print-options, codegen-options, json) and
+// compiler/rustc_session/src/{config.rs,config/print_request.rs,options.rs} at tag 1.100.1 (unchanged from 1.100.0).
+// Unstable (nightly-only) options are limited to a few documented ones (-Z, --jobs*, unstable --print/--emit/--json/-C panic values);
+// `-Z` values, the experimental sdylib crate type and the unstable --error-format values (pretty-json, human-unicode) are not enumerated.
 const targetListGenerator: Fig.Generator = {
   script: ["rustc", "--print", "target-list"],
   postProcess: (output) =>
@@ -309,6 +311,10 @@ const codegenOptions: CodegenOption[] = [
     description: "Panic strategy to compile crate with",
     values: [
       ["abort", "Terminate the process upon panic"],
+      [
+        "immediate-abort",
+        "Unstable: terminate the process upon panic without calling panic hooks",
+      ],
       ["unwind", "Unwind the stack upon panic"],
     ],
   },
@@ -702,6 +708,19 @@ const completionSpec: Fig.Spec = {
             description: "Unstable: JSON specifications of all targets",
           },
           {
+            name: "backend-has-mnemonic",
+            insertValue: "backend-has-mnemonic:",
+            description:
+              "Perma-unstable (for compiletest): whether the backend supports an asm! mnemonic, given as backend-has-mnemonic:MNEMONIC",
+            hidden: true,
+          },
+          {
+            name: "backend-has-zstd",
+            description:
+              "Perma-unstable (for compiletest): whether the backend supports zstd compression",
+            hidden: true,
+          },
+          {
             name: "check-cfg",
             description: "Unstable: list of check-cfg values",
           },
@@ -886,6 +905,10 @@ const completionSpec: Fig.Spec = {
             description: "Use the short rendering in JSON diagnostics",
           },
           {
+            name: "diagnostic-unicode",
+            description: "Use the Unicode human rendering in JSON diagnostics",
+          },
+          {
             name: "diagnostic-rendered-ansi",
             description: "Embed ANSI color codes in rendered diagnostics",
           },
@@ -899,9 +922,19 @@ const completionSpec: Fig.Spec = {
               "Include a report of code that may fail to compile in the future",
           },
           {
+            name: "unused-externs",
+            description:
+              "Report --extern crates that were never used (deny/forbid levels fail the build)",
+          },
+          {
+            name: "unused-externs-silent",
+            description:
+              "Report --extern crates that were never used, without failing the build",
+          },
+          {
             name: "timings",
             description:
-              "Emit a JSON message when a compilation section begins or ends",
+              "Unstable: emit a JSON message when a compilation section begins or ends",
           },
         ],
       },
