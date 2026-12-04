@@ -1,11 +1,13 @@
-// Yarn v4.18.1 (berry, npm @yarnpkg/cli latest = git tag @yarnpkg/cli/4.18.1, 2026-09-24)
-// and v1.22.22 (classic, newest tag of yarnpkg/yarn). Re-verified 2026-11-20 against both
-// by reading the sources statically (nothing was executed): berry command classes
-// (packages/plugin-*/sources/commands: `static paths` + `Option.*`) at the 4.18.1 tag, and
-// classic src/cli/index.js + src/cli/commands/*.js at v1.22.22. Every berry command path,
-// flag, arg shape and enum was diffed programmatically against this spec; the classic
-// per-command flags and subcommands were compared by hand. Still-accepted Yarn 1 aliases
-// (cache/licenses ls, owner/tag/team ls and rm, install -g/-S/...) are marked deprecated.
+// Yarn v4.19.0 (berry, npm @yarnpkg/cli + @yarnpkg/cli-dist latest, released 2026-11-21,
+// checked 2026-12-04) and v1.22.22 (classic, npm yarn latest, unchanged since 2024-03-09).
+// Source: the @yarnpkg/cli-dist 4.19.0 bundle's `yarn --clipanion=definitions` dump, plus
+// every `paths` entry (hidden commands included), `Option.*` declaration and enum in the
+// bundle, diffed against 4.18.1: the command surface is identical. Classic command list from
+// src/cli/commands/index.js at v1.22.22. Earlier full walk (2026-11-20): berry command
+// classes (packages/plugin-*/sources/commands) at 4.18.1, every path, flag, arg shape and
+// enum diffed programmatically; classic per-command flags and subcommands compared by hand.
+// Still-accepted Yarn 1 aliases (cache/licenses ls, owner/tag/team ls and rm,
+// install -g/-S/...) are marked deprecated.
 import { npmScriptsGenerator, npmSearchGenerator } from "./npm";
 
 export const yarnScriptParserDirectives: Fig.Arg["parserDirectives"] = {
