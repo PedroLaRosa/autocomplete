@@ -1,4 +1,4 @@
-// Amp CLI v0.0.1796126448-gd31b65 (npm "latest" of @ampcode/cli, which @sourcegraph/amp now wraps, 2026-12-01).
+// Amp CLI v0.0.1796414441-g59aa73 (npm "latest" of @ampcode/cli, which @sourcegraph/amp now wraps, 2026-12-04).
 // Source: `--help` on every command of the binary, the option choices and hidden flags in the command tree that
 // `amp completions zsh` embeds, and hidden commands found in its string table and confirmed with `--help`
 // (marked hidden: sync, status, app, install, agent, secrets proxy, skill import/update, threads import report,
@@ -751,7 +751,6 @@ const connectionId: Fig.Arg = {
   description:
     "Model provider key ID, or an alias for your sole subscription of that type",
   suggestions: [
-    "antigravity_sub",
     "google_ai_ultra",
     "github_copilot",
     "claude_sub",
@@ -1825,6 +1824,11 @@ const orb: Fig.Subcommand = {
             flag(
               "--print-token",
               "Write a new token to stdout instead of saving it"
+            ),
+            valued(
+              "--orb-provider-url",
+              'The https page that starts this provider, shown on a thread whose orb waits for it; pass "" to remove it',
+              "url"
             ),
           ],
         },
