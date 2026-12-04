@@ -1,4 +1,4 @@
-// xdg-open v1.2.1 (latest upstream release, tag v1.2.1 of xdg-utils, 2024-02-06; confirmed against nixpkgs master; 2026-11-19).
+// xdg-open v1.2.1 (latest upstream release, tag v1.2.1 of xdg-utils, 2024-02-06; confirmed against nixpkgs master; 2026-12-04).
 // Source: xdg-utils 1.2.1 release tarball read statically (scripts/xdg-open.in, scripts/desc/xdg-open.xml,
 // scripts/xdg-utils-common.in); the script was not executed.
 const completionSpec: Fig.Spec = {

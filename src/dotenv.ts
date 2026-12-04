@@ -1,4 +1,4 @@
-// dotenv v3.2.0 (RubyGems latest / GitHub tag v3.2.0, 2026-11-19). Source: static read of lib/dotenv/cli.rb (OptionParser definitions) and README.md at tag v3.2.0; the executable was not run.
+// dotenv v3.2.0 (RubyGems latest / GitHub tag v3.2.0, 2026-12-04). Source: static read of lib/dotenv/cli.rb (OptionParser definitions) and README.md at tag v3.2.0; the executable was not run.
 // This is the Ruby gem's `dotenv` executable.
 // https://github.com/bkeepers/dotenv
 const completionSpec: Fig.Spec = {
