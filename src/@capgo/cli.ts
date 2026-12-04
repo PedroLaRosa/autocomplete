@@ -1,7 +1,8 @@
-// Capgo CLI (@capgo/cli) v8.108.2 (npm "latest", published 2026-11-17, checked 2026-11-20).
-// Source: commander definitions in cli/src/index.ts of Cap-go/capgo at the npm gitHead (662544b), the README command
-// reference shipped in the npm package, and cli/src/{shared/email-preferences,versionHelpers,framework/mode}.ts for enum
-// values. Read statically from the sources, the CLI itself was not executed. The spec name stays "cli" (npm bin: capgo).
+// Capgo CLI (@capgo/cli) v8.122.0 (npm "latest", published 2026-12-04, checked 2026-12-04).
+// Source: commander definitions in cli/src/index.ts of Cap-go/capgo at the npm gitHead (1b9cb47), diffed against the
+// previous sync (662544b), the README command reference shipped in the npm package, and
+// cli/src/{shared/email-preferences,versionHelpers,framework/mode}.ts for enum values (unchanged). Read statically from
+// the sources, the CLI itself was not executed. The spec name stays "cli" (npm bin: capgo).
 
 const platforms = ["ios", "android"];
 
@@ -141,6 +142,19 @@ const forceCrc32ChecksumOption: Fig.Option = {
   description: "Force CRC32 checksum for upload (override auto-detection)",
 };
 
+const keyVaultOption = (description: string): Fig.Option => ({
+  name: "--key-vault",
+  description,
+});
+
+const vaultSecretFileOption = (
+  description = "File holding the OTA key vault secret (default: CAPGO_KEY_VAULT_SECRET)"
+): Fig.Option => ({
+  name: "--vault-secret-file",
+  description,
+  args: { name: "path", template: "filepaths" },
+});
+
 /** Builds a "--flag" / "--no-flag" pair that excludes each other */
 const toggle = (flag: string, on: string, off: string): Fig.Option[] => [
   { name: `--${flag}`, description: on, exclusiveOn: [`--no-${flag}`] },
@@ -149,7 +163,7 @@ const toggle = (flag: string, on: string, off: string): Fig.Option[] => [
 
 const optionalAppId: Fig.Arg = { name: "appId", isOptional: true };
 
-// --- init / run / star / doctor / login / get-qr ---------------------------
+// --- init / run / star / channel-self / doctor / login / get-qr -----------
 
 const initCommand: Fig.Subcommand = {
   name: ["init", "i"],
@@ -246,6 +260,26 @@ const starCommands: Fig.Subcommand[] = [
     ],
   },
 ];
+
+const channelSelfCommand: Fig.Subcommand = {
+  name: "channel-self",
+  description:
+    "Upgrade @capgo/capacitor-updater off the legacy channel override without changing its major version",
+  subcommands: [
+    {
+      name: "upgrade",
+      description:
+        "Install the current channel-override release of the same major",
+      options: [
+        packageJsonOption,
+        {
+          name: "--dry-run",
+          description: "Print the install command and do not run it",
+        },
+      ],
+    },
+  ],
+};
 
 const doctorCommand: Fig.Subcommand = {
   name: "doctor",
@@ -467,6 +501,10 @@ const bundleCommand: Fig.Subcommand = {
           description: "Private signing key (v2 system)",
           args: { name: "keyDataV2" },
         },
+        keyVaultOption(
+          "[Beta] Sign with the OTA private key stored in the Capgo key vault, decrypted in memory with CAPGO_KEY_VAULT_SECRET or --vault-secret-file (the API key needs app.upload_bundle)"
+        ),
+        vaultSecretFileOption(),
         {
           name: "--bundle-url",
           description: "Prints bundle URL into stdout",
@@ -817,6 +855,12 @@ const bundleCommand: Fig.Subcommand = {
             "Private signing key (v2 system), used with --for-upload",
           args: { name: "keyDataV2" },
         },
+        keyVaultOption(
+          "[Beta] With --for-upload: sign with the OTA private key stored in the Capgo key vault (needs an API key with app.upload_bundle and CAPGO_KEY_VAULT_SECRET or --vault-secret-file)"
+        ),
+        vaultSecretFileOption(),
+        apikeyOption,
+        apiHostOption,
         {
           name: "--no-key",
           description:
@@ -994,6 +1038,13 @@ const appCommand: Fig.Subcommand = {
         apiHostOption,
         filesHostOption,
       ],
+    },
+    {
+      name: ["prewarm", "warm"],
+      description:
+        "Load your app's live update state into every Capgo plugin region now",
+      args: optionalAppId,
+      options: [apikeyOption, apiHostOption],
     },
     {
       name: "setting",
@@ -1402,6 +1453,9 @@ const channelCommand: Fig.Subcommand = {
 
 // --- key ------------------------------------------------------------------
 
+const vaultSecretPromptDescription =
+  "File holding the vault secret (default: CAPGO_KEY_VAULT_SECRET, then a hidden prompt)";
+
 const keyCommand: Fig.Subcommand = {
   name: "key",
   description:
@@ -1441,6 +1495,79 @@ const keyCommand: Fig.Subcommand = {
       name: "delete_old",
       description:
         "Delete the old encryption key from the Capacitor config to ensure only the current key is used",
+    },
+    {
+      name: "vault",
+      description:
+        "[Beta] Optional OTA private key vault, end-to-end encrypted (Capgo stores only ciphertext)",
+      subcommands: [
+        {
+          name: "push",
+          description:
+            "Encrypt the OTA private key locally and store it on Capgo",
+          args: optionalAppId,
+          options: [
+            {
+              name: "--key",
+              description: "Private key path (default .capgo_key_v2)",
+              args: { name: "key", template: "filepaths" },
+            },
+            {
+              name: "--generate-secret",
+              description:
+                "Generate a new 256-bit vault secret and print it once (ignores CAPGO_KEY_VAULT_SECRET)",
+            },
+            vaultSecretFileOption(vaultSecretPromptDescription),
+            {
+              name: "--replace",
+              description: "Replace the key already stored for this app",
+            },
+            {
+              name: ["-f", "--force"],
+              description:
+                "Store even if the key does not match CapacitorUpdater.publicKey",
+            },
+            apikeyOption,
+            apiHostOption,
+          ],
+        },
+        {
+          name: "pull",
+          description: "Download and decrypt the OTA private key locally",
+          args: optionalAppId,
+          options: [
+            {
+              name: "--out",
+              description:
+                "Where to write the private key (default .capgo_key_v2)",
+              args: { name: "path", template: "filepaths" },
+            },
+            vaultSecretFileOption(vaultSecretPromptDescription),
+            {
+              name: ["-f", "--force"],
+              description: "Overwrite a different existing key file",
+            },
+            apikeyOption,
+            apiHostOption,
+          ],
+        },
+        {
+          name: "status",
+          description: "Show whether an OTA private key is stored",
+          args: optionalAppId,
+          options: [apikeyOption, apiHostOption],
+        },
+        {
+          name: "delete",
+          description: "Delete the stored OTA private key",
+          args: optionalAppId,
+          options: [
+            { name: ["-y", "--yes"], description: "Skip the confirmation" },
+            apikeyOption,
+            apiHostOption,
+          ],
+        },
+      ],
     },
   ],
 };
@@ -2675,6 +2802,18 @@ const buildCommand: Fig.Subcommand = {
         },
       ],
     },
+    {
+      name: "variants",
+      description: "List the macOS / Xcode variants iOS builds can use",
+      options: [
+        platformOption(
+          "Platform to list variants for: ios or android (default: ios)"
+        ),
+        { name: "--json", description: "Print the variants as JSON" },
+        apikeyOption,
+        apiHostOption,
+      ],
+    },
     buildCredentialsCommand,
   ],
 };
@@ -2942,6 +3081,7 @@ const completionSpec: Fig.Spec = {
     initCommand,
     runCommand,
     ...starCommands,
+    channelSelfCommand,
     doctorCommand,
     loginCommand,
     getQrCommand,
