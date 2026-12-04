@@ -1,7 +1,20 @@
-// Railway CLI v5.75.0 (railwayapp/cli git tag v5.75.0, Homebrew formula railway 5.75.0; synced 2026-11-19).
-// Source: clap-derive command definitions in src/main.rs and src/commands/** of the v5.75.0 tag, extracted
-// statically with a script (the binary was not run). Doc comments / `about` text give the descriptions.
+// Railway CLI v5.77.1 (npm @railway/cli "latest", crates.io railwayapp and Homebrew formula railway 5.77.1, 2026-12-04).
+// Source: clap-derive command definitions in src/main.rs and src/commands/** of the railwayapp 5.77.1 crate
+// (git e77dc8dc), diffed against 5.75.0 and checked with a static path/flag extractor (the binary was not run).
+// Doc comments / `about` text give the descriptions; `#[clap(skip)]` fields are not arguments.
 // Dynamic things not modelled: legacy `railway scale --<region> <n>` flags and interactive-only prompts.
+// Coding-tool slugs from coding_tools() in src/commands/skills.rs
+const codingTools: Fig.Suggestion[] = [
+  ["universal", "Universal (.agents)"],
+  ["claude-code", "Claude Code"],
+  ["codex", "OpenAI Codex"],
+  ["opencode", "OpenCode"],
+  ["copilot", "GitHub Copilot"],
+  ["factory-droid", "Factory Droid"],
+  ["cursor", "Cursor"],
+  ["pi", "Pi"],
+  ["antigravity", "Antigravity"],
+].map(([name, description]) => ({ name, description }));
 const jsonOption: Fig.Option = {
   name: "--json",
   description: "Output in JSON format",
@@ -128,6 +141,28 @@ const railwayOption: Fig.Option = {
   description: "Select Railway Agent (latest local TUI connected to the VM)",
 };
 const newOption: Fig.Option = { name: "--new", description: "Create a new VM" };
+// HarnessFlags in src/commands/cloud_agent/herdr/harness.rs
+const herdrHarnessOptions: Fig.Option[] = [
+  {
+    name: "--claude",
+    description: "Provision for Claude Code",
+    exclusiveOn: ["--codex", "--grok", "--railway"],
+  },
+  {
+    name: "--codex",
+    description: "Provision for OpenAI Codex",
+    exclusiveOn: ["--grok", "--railway"],
+  },
+  {
+    name: "--grok",
+    description: "Provision for xAI Grok",
+    exclusiveOn: ["--railway"],
+  },
+  {
+    name: "--railway",
+    description: "Provision for Railway's own agent (no sign-in needed)",
+  },
+];
 const bootstrapOption: Fig.Option = {
   name: "--bootstrap",
   description: "Create from a named bootstrap instead of the local default",
@@ -191,6 +226,48 @@ const agentOption: Fig.Option = {
     "Existing cloud agent for a local Codex/OpenCode client, by name or ID",
   exclusiveOn: ["--new"],
   args: { name: "name-or-id" },
+};
+// LaunchArgs flags, shared by `code`, `ca` and `ca start`; inside the VM
+// (`ca`, `ca start`) the local Codex/OpenCode client flags are hidden
+const launchOptions = (inVm: boolean): Fig.Option[] => {
+  const local = (option: Fig.Option): Fig.Option =>
+    inVm ? { ...option, hidden: true } : option;
+  return [
+    codexOption,
+    opencodeOption,
+    local(connectionJsonOption),
+    claudeOption,
+    grokOption,
+    railwayOption,
+    newOption,
+    bootstrapOption,
+    noBootstrapOption,
+    keepAwakeOption,
+    rmOption,
+    refreshAuthOption,
+    nameOption,
+    variableOption,
+    codeEndpointOption,
+    codePortOption,
+    envFileOption,
+    environmentOption,
+    projectOption2,
+    local(dirOption),
+    local(agentOption),
+  ];
+};
+// LaunchArgs' only positional; its other fields are #[clap(skip)] internals
+const launchAgentArgs: Fig.Arg = {
+  name: "agent-args",
+  description:
+    "Client action: remote, connect [AGENT], desktop-only (Codex); or agent arguments after --",
+  isOptional: true,
+  isVariadic: true,
+};
+// `ca` and `ca start` relabel it and hide the local-client flags
+const inVmAgentArgs: Fig.Arg = {
+  ...launchAgentArgs,
+  description: "Arguments to pass to the agent after --",
 };
 const envFileOption2: Fig.Option = {
   name: "--env-file",
@@ -435,7 +512,8 @@ const completionSpec: Fig.Spec = {
         {
           name: ["-y", "--accept", "--yes"],
           description:
-            "Start the environment's cloud agent VM, which is billed, without the notice and five-second wait that come before it is first created",
+            "No longer needed: nothing asks before starting an agent (kept for existing scripts)",
+          deprecated: true,
         },
       ],
     },
@@ -759,36 +837,20 @@ const completionSpec: Fig.Spec = {
           name: "setup",
           description:
             "Configure how cloud agents are launched (default agent, skills)",
-          subcommands: [
+          options: [
             {
-              name: "agent",
+              name: ["-y", "--yes"],
               description:
-                "Install Railway agent skills + MCP server into your editor and log in",
-              options: [
-                {
-                  name: ["-y", "--yes"],
-                  description:
-                    "Skip prompts and accept defaults: auto-detect installed editors, skip the login flow",
-                },
-                {
-                  name: "--remote",
-                  description:
-                    "Configure the remote MCP server via the CLI proxy (`railway mcp proxy` → mcp.railway.com, auth via `railway login`)",
-                  exclusiveOn: ["--local"],
-                },
-                {
-                  name: "--local",
-                  description:
-                    "Configure the local GraphQL-backed MCP server (`railway mcp local`) instead of the remote CLI proxy default",
-                  exclusiveOn: ["--remote", "--oauth"],
-                },
-                {
-                  name: "--oauth",
-                  description:
-                    "Use editor OAuth against https://mcp.railway.com directly (not the CLI proxy)",
-                  exclusiveOn: ["--local"],
-                },
-              ],
+                "Skip the prompts: keep existing preferences, else pick the first detected agent with skills sync off",
+            },
+            {
+              name: "--show",
+              description: "Print the current preferences and exit",
+            },
+            {
+              name: "--reset",
+              description:
+                "Clear saved preferences and any cached Claude auth token, then exit without prompting",
             },
           ],
         },
@@ -862,89 +924,8 @@ const completionSpec: Fig.Spec = {
           name: "start",
           description:
             "Launch a coding agent on a cloud agent VM, without the TUI",
-          options: [
-            codexOption,
-            opencodeOption,
-            connectionJsonOption,
-            claudeOption,
-            grokOption,
-            railwayOption,
-            newOption,
-            bootstrapOption,
-            noBootstrapOption,
-            keepAwakeOption,
-            rmOption,
-            refreshAuthOption,
-            nameOption,
-            variableOption,
-            codeEndpointOption,
-            codePortOption,
-            envFileOption,
-            environmentOption,
-            projectOption2,
-            dirOption,
-            agentOption,
-          ],
-          args: [
-            {
-              name: "boot-variables",
-              description:
-                "Internal create-time variables supplied by desktop setup",
-            },
-            {
-              name: "local-name-project",
-              description:
-                "Preserve directory-based naming when Desktop/the TUI pins a resolved target",
-              isOptional: true,
-            },
-            {
-              name: "agent-args",
-              description:
-                "Client action: remote, connect [AGENT], desktop-only (Codex); or agent arguments after --",
-              isOptional: true,
-              isVariadic: true,
-            },
-            {
-              name: "initial-prompt",
-              description: "A task to hand the agent as it starts",
-              isOptional: true,
-            },
-            {
-              name: "agent-id",
-              description: "Use exactly this agent",
-              isOptional: true,
-            },
-            {
-              name: "shell",
-              description:
-                "Launch no harness at all — just the VM's login shell",
-              suggestions: ["true", "false"],
-            },
-            {
-              name: "app-mode",
-              description:
-                "Provision for an external app rather than for a session this CLI opens: seed the credential and the skills, but leave the login shell alone",
-              suggestions: ["true", "false"],
-            },
-            {
-              name: "bootstrap-setup",
-              description:
-                "Temporary bootstrap setup VMs never become remembered launch targets",
-              suggestions: ["true", "false"],
-            },
-            {
-              name: "client-on-agent",
-              description:
-                "Explicit `remote` mode keeps both client and server inside the VM",
-              suggestions: ["true", "false"],
-            },
-            {
-              name: "resume-session-id",
-              description:
-                "Resume this exact harness conversation instead of starting a new one — the harness's own session id, from the platform's reported sessions",
-              isOptional: true,
-            },
-          ],
+          options: launchOptions(true),
+          args: inVmAgentArgs,
         },
         {
           name: ["list", "ls"],
@@ -1146,26 +1127,7 @@ const completionSpec: Fig.Spec = {
                   description: "Environment ID (skips the environment picker)",
                   args: { name: "environment" },
                 },
-                {
-                  name: "--claude",
-                  description: "Provision for Claude Code",
-                  exclusiveOn: ["--codex", "--grok", "--railway"],
-                },
-                {
-                  name: "--codex",
-                  description: "Provision for OpenAI Codex",
-                  exclusiveOn: ["--grok", "--railway"],
-                },
-                {
-                  name: "--grok",
-                  description: "Provision for xAI Grok",
-                  exclusiveOn: ["--railway"],
-                },
-                {
-                  name: "--railway",
-                  description:
-                    "Provision for Railway's own agent (no sign-in needed)",
-                },
+                ...herdrHarnessOptions,
                 {
                   name: "--open",
                   description:
@@ -1231,64 +1193,12 @@ const completionSpec: Fig.Spec = {
               name: "bootstrap",
               description:
                 "Prepare an agent's VM for herdr: integrations, config, workspace",
-              subcommands: [
-                {
-                  name: ["list", "ls"],
-                  description:
-                    "List saved bootstraps and their status in an environment",
-                  options: [environmentOption, projectOption2, jsonOption2],
-                },
-                {
-                  name: "save",
-                  description:
-                    "Save a running VM as a named bootstrap (or a new version of that name)",
-                  options: [
-                    {
-                      name: "--agent",
-                      description: "Running VM to capture, by name or ID",
-                      args: { name: "agent" },
-                    },
-                    {
-                      name: "--default",
-                      description:
-                        "Make this the local default after its capture succeeds",
-                    },
-                    {
-                      name: "--variable",
-                      description:
-                        "Set bootstrap variables (repeatable or comma-separated; supports service references)",
-                      isRepeatable: true,
-                      args: { name: "key=value[,key=value...]" },
-                    },
-                    {
-                      name: "--env-file",
-                      description:
-                        "Load bootstrap variables from a .env file (repeatable)",
-                      isRepeatable: true,
-                      args: { name: "path", template: "filepaths" },
-                    },
-                    environmentOption,
-                    projectOption2,
-                    jsonOption2,
-                  ],
-                  args: {
-                    name: "name",
-                    description:
-                      "Bootstrap name, unique within this environment",
-                  },
-                },
-                {
-                  name: "default",
-                  description:
-                    "Choose the default bootstrap for new VMs in an environment",
-                  options: [environmentOption, projectOption2, jsonOption2],
-                  args: {
-                    name: "name",
-                    description:
-                      "Name of a ready bootstrap in this environment",
-                  },
-                },
-              ],
+              options: herdrHarnessOptions,
+              args: {
+                name: "agent",
+                description: "Agent name or ID",
+                isOptional: true,
+              },
             },
             {
               name: "watch",
@@ -1513,88 +1423,8 @@ const completionSpec: Fig.Spec = {
           ],
         },
       ],
-      options: [
-        codexOption,
-        opencodeOption,
-        connectionJsonOption,
-        claudeOption,
-        grokOption,
-        railwayOption,
-        newOption,
-        bootstrapOption,
-        noBootstrapOption,
-        keepAwakeOption,
-        rmOption,
-        refreshAuthOption,
-        nameOption,
-        variableOption,
-        codeEndpointOption,
-        codePortOption,
-        envFileOption,
-        environmentOption,
-        projectOption2,
-        dirOption,
-        agentOption,
-      ],
-      args: [
-        {
-          name: "boot-variables",
-          description:
-            "Internal create-time variables supplied by desktop setup",
-        },
-        {
-          name: "local-name-project",
-          description:
-            "Preserve directory-based naming when Desktop/the TUI pins a resolved target",
-          isOptional: true,
-        },
-        {
-          name: "agent-args",
-          description:
-            "Client action: remote, connect [AGENT], desktop-only (Codex); or agent arguments after --",
-          isOptional: true,
-          isVariadic: true,
-        },
-        {
-          name: "initial-prompt",
-          description: "A task to hand the agent as it starts",
-          isOptional: true,
-        },
-        {
-          name: "agent-id",
-          description: "Use exactly this agent",
-          isOptional: true,
-        },
-        {
-          name: "shell",
-          description: "Launch no harness at all — just the VM's login shell",
-          suggestions: ["true", "false"],
-        },
-        {
-          name: "app-mode",
-          description:
-            "Provision for an external app rather than for a session this CLI opens: seed the credential and the skills, but leave the login shell alone",
-          suggestions: ["true", "false"],
-        },
-        {
-          name: "bootstrap-setup",
-          description:
-            "Temporary bootstrap setup VMs never become remembered launch targets",
-          suggestions: ["true", "false"],
-        },
-        {
-          name: "client-on-agent",
-          description:
-            "Explicit `remote` mode keeps both client and server inside the VM",
-          suggestions: ["true", "false"],
-        },
-        {
-          name: "resume-session-id",
-          description:
-            "Resume this exact harness conversation instead of starting a new one — the harness's own session id, from the platform's reported sessions",
-          isOptional: true,
-        },
-      ],
+      options: launchOptions(true),
+      args: inVmAgentArgs,
     },
     {
       name: "code",
@@ -1619,88 +1449,8 @@ const completionSpec: Fig.Spec = {
           },
         },
       ],
-      options: [
-        codexOption,
-        opencodeOption,
-        connectionJsonOption,
-        claudeOption,
-        grokOption,
-        railwayOption,
-        newOption,
-        bootstrapOption,
-        noBootstrapOption,
-        keepAwakeOption,
-        rmOption,
-        refreshAuthOption,
-        nameOption,
-        variableOption,
-        codeEndpointOption,
-        codePortOption,
-        envFileOption,
-        environmentOption,
-        projectOption2,
-        dirOption,
-        agentOption,
-      ],
-      args: [
-        {
-          name: "boot-variables",
-          description:
-            "Internal create-time variables supplied by desktop setup",
-        },
-        {
-          name: "local-name-project",
-          description:
-            "Preserve directory-based naming when Desktop/the TUI pins a resolved target",
-          isOptional: true,
-        },
-        {
-          name: "agent-args",
-          description:
-            "Client action: remote, connect [AGENT], desktop-only (Codex); or agent arguments after --",
-          isOptional: true,
-          isVariadic: true,
-        },
-        {
-          name: "initial-prompt",
-          description: "A task to hand the agent as it starts",
-          isOptional: true,
-        },
-        {
-          name: "agent-id",
-          description: "Use exactly this agent",
-          isOptional: true,
-        },
-        {
-          name: "shell",
-          description: "Launch no harness at all — just the VM's login shell",
-          suggestions: ["true", "false"],
-        },
-        {
-          name: "app-mode",
-          description:
-            "Provision for an external app rather than for a session this CLI opens: seed the credential and the skills, but leave the login shell alone",
-          suggestions: ["true", "false"],
-        },
-        {
-          name: "bootstrap-setup",
-          description:
-            "Temporary bootstrap setup VMs never become remembered launch targets",
-          suggestions: ["true", "false"],
-        },
-        {
-          name: "client-on-agent",
-          description:
-            "Explicit `remote` mode keeps both client and server inside the VM",
-          suggestions: ["true", "false"],
-        },
-        {
-          name: "resume-session-id",
-          description:
-            "Resume this exact harness conversation instead of starting a new one — the harness's own session id, from the platform's reported sessions",
-          isOptional: true,
-        },
-      ],
+      options: launchOptions(false),
+      args: launchAgentArgs,
     },
     {
       name: "completion",
@@ -2614,6 +2364,14 @@ const completionSpec: Fig.Spec = {
               args: { name: "rule-id" },
             },
             {
+              name: "--type",
+              description: "Flag type (inferred from value when omitted)",
+              args: {
+                name: "type",
+                suggestions: ["bool", "string", "number", "json"],
+              },
+            },
+            {
               name: "--force",
               description:
                 "Allow replacing an existing flag's type (clears rules)",
@@ -2951,19 +2709,32 @@ const completionSpec: Fig.Spec = {
             "Install Railway's MCP server config into AI coding tools (Claude Code, Cursor, OpenCode, Codex, Pi, Antigravity)",
           options: [
             {
-              name: "--remove",
-              description: "Unlink the plugin and delete its manifest",
+              name: "--agent",
+              description:
+                "Target specific agent(s) instead of all detected (e.g. --agent cursor)",
+              isRepeatable: true,
+              args: {
+                name: "agent",
+                suggestions: codingTools.filter((t) => t.name !== "universal"),
+              },
             },
             {
-              name: "--print",
+              name: "--remote",
               description:
-                "Print the manifest and exit without writing or linking",
-              exclusiveOn: ["--remove"],
+                "Configure the remote MCP server via the CLI proxy (`railway mcp proxy` → mcp.railway.com, auth via `railway login`); the default",
+              exclusiveOn: ["--local"],
             },
             {
-              name: "--no-keys",
+              name: "--local",
               description:
-                "Leave herdr's config.toml alone (no keybindings added or removed)",
+                "Configure the local GraphQL-backed MCP server (`railway mcp local`) instead of the remote CLI proxy default",
+              exclusiveOn: ["--remote", "--oauth"],
+            },
+            {
+              name: "--oauth",
+              description:
+                "Use editor OAuth against https://mcp.railway.com directly (not the CLI proxy); takes precedence over --remote",
+              exclusiveOn: ["--local"],
             },
           ],
         },
@@ -4655,7 +4426,7 @@ const completionSpec: Fig.Spec = {
             "Target specific agent(s) instead of all detected (e.g. --agent claude-code)",
           isPersistent: true,
           isRepeatable: true,
-          args: { name: "agent" },
+          args: { name: "agent", suggestions: codingTools },
         },
         {
           name: "--force",
