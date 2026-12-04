@@ -1,5 +1,6 @@
-// Qwen Code v0.29.1 (npm "latest" of @qwen-code/qwen-code, 2026-12-01). Source: `qwen <cmd> --help` walked
-// recursively on v0.29.1 (133 command paths); hidden root flags from packages/cli/src/config/config.ts at v0.29.1.
+// Qwen Code v0.29.4 (npm "latest" of @qwen-code/qwen-code, 2026-12-04). Source: `qwen <cmd> --help` walked
+// recursively on the v0.29.4 npm package (137 command paths); hidden root flags from the bundled yargs
+// definitions (packages/cli/src/config/config.ts) at v0.29.4.
 // Not listed: hidden plumbing commands qwen spawns itself (channel daemon-worker, channel managed-*,
 // agents session-send-mcp, managed-runtime-*) and the removed `auth` legacy subcommands, which only
 // print a removal notice.
@@ -762,6 +763,38 @@ const daemon: Fig.Subcommand = {
         daemonPort,
         json("Output a JSON object"),
         flag("--remove", "Remove the persisted token"),
+      ],
+    },
+    {
+      name: "link",
+      description:
+        "Manage the grants that let other daemons start sub-sessions here",
+      options: persistent([daemonPort]),
+      subcommands: [
+        {
+          name: "grant",
+          description:
+            "Let another daemon start sub-sessions here; prints the secret once",
+          args: {
+            name: "label",
+            description: "A name for the daemon this grant is for",
+          },
+          options: [
+            {
+              name: "--workspace",
+              description:
+                "A workspace path or id the grant reaches (default: every trusted workspace)",
+              isRepeatable: true,
+              args: { name: "path|id", template: "folders" },
+            },
+          ],
+        },
+        {
+          name: "revoke",
+          description: "Revoke a grant; its next request is refused",
+          args: { name: "label", description: "The grant to revoke" },
+        },
+        { name: "list", description: "List the grants other daemons hold" },
       ],
     },
   ],
@@ -1947,6 +1980,14 @@ const review: Fig.Subcommand = {
         flag(
           "--user-authorized",
           "Pass only when the user asked for this review to be published"
+        ),
+        flag(
+          "--comment-only",
+          "Authorized CI only: publish a new COMMENT review, never APPROVE or thread mutations"
+        ),
+        path(
+          "--prev-reviews",
+          "Authorized CI only: prior own-account PR reviews JSON for ledger continuity"
         ),
         host,
         flag(
