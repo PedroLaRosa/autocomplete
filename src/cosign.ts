@@ -1,6 +1,7 @@
-// Cosign v3.1.4 (Homebrew formula + upstream git tag, 2026-11-19). Source: cosign v3.1.4 checkout, read statically (binary not run):
+// Cosign v3.1.6 (Homebrew formula + Go module proxy tag v3.1.6, 2026-12-04). Source: cosign v3.1.6 module source, read statically (binary not run):
 // generated CLI reference (doc/*.md, `cosign --help` output of every command) cross-checked flag-by-flag against the cobra/pflag
-// definitions in cmd/cosign/cli. Deprecated flags/commands (hidden from --help) come from the Go source and are marked `deprecated`.
+// definitions in cmd/cosign/cli, and diffed against v3.1.4 (no command or flag changes; only verify internals and help formatting).
+// Deprecated flags/commands (hidden from --help) come from the Go source and are marked `deprecated`.
 // Not covered: the hidden `generate-fig-spec` helper. `piv-tool` / `pkcs11-tool` only exist in builds with the `pivkey` / `pkcs11key` tags.
 // Flag aliases (--cert, --cert-chain, --cert-oidc-issuer, --output-cert, --cert-identity) come from the global normalization func in commands.go.
 
