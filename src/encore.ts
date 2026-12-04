@@ -1,6 +1,7 @@
-// Encore v1.58.9 (latest git tag of encoredev/encore, tagged 2026-11-12, checked 2026-11-20). Source: cobra command
-// definitions read statically from cli/cmd/encore/** at that tag (the binary was not built or run). Internal hidden
-// commands (sqlc plugin, kubernetes exec-credentials, completion) are left out; `bits` is not linked into the binary.
+// Encore v1.58.10 (proxy.golang.org encr.dev@latest, tag v1.58.10 of 2026-11-23, 2026-12-04). Source: cobra command
+// definitions read statically from cli/cmd/encore/** in the v1.58.10 module zip (the binary was not built or run;
+// cli/ is byte-identical to v1.58.9). Internal hidden commands (sqlc plugin, kubernetes exec-credentials, completion)
+// are left out; `bits` is not linked into the binary.
 
 const languages = ["go", "ts"];
 
