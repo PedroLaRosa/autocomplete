@@ -1,5 +1,6 @@
-// Taskwarrior v3.5.0 (GitHub release 2026-08-16, checked 2026-11-20). Source: src/commands/Cmd*.cpp,
-// src/main.cpp, the default reports/aliases in src/Context.cpp and doc/man/task.1.in at tag v3.5.0
+// Taskwarrior v3.6.0 (GitHub release 2026-11-25 + Homebrew task.rb, 2026-12-04). Source: src/commands/Cmd*.cpp,
+// src/main.cpp, the default reports/aliases in src/Context.cpp, virtual tags in src/Task.cpp, doc/man/task.1.in and
+// doc/man/task-iterative.5.in at tag v3.6.0, and the named dates in libshared src/Datetime.cpp at its pinned commit
 const RECURRING_STRINGS = [
   "daily",
   "day",
@@ -30,6 +31,17 @@ const icon = "https://f-droid.org/repo/icons-640/kvj.taskw.3.png";
 // build out the available recurring strings
 const buildRecurringSuggestions = () => {
   return RECURRING_STRINGS.map((recur) => `recur:${recur}`);
+};
+
+// iterative tasks (experimental since 3.6.0, task-iterative(5)): iter takes the recur durations,
+// an ISO-8601 duration, an RRULE or a quoted phrase, and needs an iter_type
+const ITER_TYPES = ["fixed", "fixed+", "chained"];
+
+const buildIterSuggestions = () => {
+  return [
+    ...RECURRING_STRINGS.map((iter) => `iter:${iter}`),
+    ...ITER_TYPES.map((type) => `iter_type:${type}`),
+  ];
 };
 
 // build out the available project suggestions
@@ -84,6 +96,7 @@ const DEFAULT_TAGS = [
   "WAITING",
   "CHILD",
   "INSTANCE",
+  "ITERATIVE",
   "PARENT",
   "READY",
   "TOMORROW",
@@ -184,17 +197,16 @@ const DATE_STRINGS = [
   "december",
   "soy",
   "eoy",
+  "soq",
   "eoq",
   "som",
-  "socm",
   "eom",
-  "ecom",
   "sow",
-  "socw",
   "eow",
-  "eocw",
   "soww",
   "eoww",
+  "later",
+  "someday",
 ];
 
 // build the date suggestion attributes
@@ -290,6 +302,7 @@ const modifications: Fig.Generator = {
       ...buildPrioritiesSuggestions(),
       ...buildDateSuggestions(),
       ...buildRecurringSuggestions(),
+      ...buildIterSuggestions(),
     ];
     return filters;
   },
@@ -411,6 +424,12 @@ const completionSpec: Fig.Spec = {
         isVariadic: true,
         generators: filters,
       },
+    },
+    {
+      name: "burndown.annual",
+      description:
+        "Shows a graphical burndown chart, by year. Is affected by the context",
+      args: helperFilters,
     },
     {
       name: "calendar",
