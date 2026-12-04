@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -75,6 +75,12 @@ const optSortOrder: Fig.Option = {
   description: "The sort order to use, either 'asc' or 'desc'",
   args: { suggestions: ["ASC", "DESC"] },
 };
+const optMigrationId: Fig.Option = {
+  name: "--migration-id",
+  description: "The OCID of the migration",
+  args: { name: "migration-id" },
+  isRequired: true,
+};
 const optDefinedTags: Fig.Option = {
   name: "--defined-tags",
   description: "Defined tags for this resource",
@@ -84,12 +90,6 @@ const optFreeformTags: Fig.Option = {
   name: "--freeform-tags",
   description: "Free-form tags for this resource",
   args: { name: "json" },
-};
-const optMigrationId: Fig.Option = {
-  name: "--migration-id",
-  description: "The OCID of the migration",
-  args: { name: "migration-id" },
-  isRequired: true,
 };
 const optDisplayName: Fig.Option = {
   name: "--display-name",
@@ -114,7 +114,7 @@ const optBulkIncludeExcludeData: Fig.Option = {
   args: { name: "bulk-include-exclude-data" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -129,7 +129,7 @@ const optForce: Fig.Option = {
   description: "Perform update without prompting for confirmation",
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the resource being referenced",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -193,7 +193,7 @@ const optAdvisorReportCheckId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the resource being referenced",
   args: { name: "compartment-id" },
 };
@@ -208,33 +208,10 @@ const optForce2: Fig.Option = {
   name: "--force",
   description: "Perform deletion without prompting for confirmation",
 };
-const optNsgIds: Fig.Option = {
-  name: "--nsg-ids",
-  description:
-    "An array of Network Security Group OCIDs used to define network access for Connections",
-  args: { name: "json" },
-};
-const optReplicationPassword: Fig.Option = {
-  name: "--replication-password",
-  description:
-    "The password (credential) used when creating or updating this resource",
-  args: { name: "replication-password" },
-};
-const optReplicationUsername: Fig.Option = {
-  name: "--replication-username",
-  description:
-    "The username (credential) used when creating or updating this resource",
-  args: { name: "replication-username" },
-};
 const optSortBy2: Fig.Option = {
   name: "--sort-by",
   description: "The field to sort by",
   args: { suggestions: ["name"] },
-};
-const optSubnetId: Fig.Option = {
-  name: "--subnet-id",
-  description: "OCI resource ID",
-  args: { name: "subnet-id" },
 };
 const optAdvisorSettings: Fig.Option = {
   name: "--advisor-settings",
@@ -244,12 +221,6 @@ const optAssessmentId2: Fig.Option = {
   name: "--assessment-id",
   description: "The OCID of the resource being referenced",
   args: { name: "assessment-id" },
-};
-const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
-  description: "The OCID of the compartment",
-  args: { name: "compartment-id" },
-  isRequired: true,
 };
 const optDataTransferMediumDetails: Fig.Option = {
   name: "--data-transfer-medium-details",
@@ -279,10 +250,33 @@ const optInitialLoadSettings: Fig.Option = {
   name: "--initial-load-settings",
   args: { name: "json" },
 };
+const optNsgIds: Fig.Option = {
+  name: "--nsg-ids",
+  description:
+    "An array of Network Security Group OCIDs used to define network access for Connections",
+  args: { name: "json" },
+};
+const optReplicationPassword: Fig.Option = {
+  name: "--replication-password",
+  description:
+    "The password (credential) used when creating or updating this resource",
+  args: { name: "replication-password" },
+};
+const optReplicationUsername: Fig.Option = {
+  name: "--replication-username",
+  description:
+    "The username (credential) used when creating or updating this resource",
+  args: { name: "replication-username" },
+};
 const optSourceDatabaseConnectionId: Fig.Option = {
   name: "--source-database-connection-id",
   description: "The OCID of the resource being referenced",
   args: { name: "source-database-connection-id" },
+};
+const optSubnetId: Fig.Option = {
+  name: "--subnet-id",
+  description: "OCI resource ID",
+  args: { name: "subnet-id" },
 };
 const optTargetDatabaseConnectionId: Fig.Option = {
   name: "--target-database-connection-id",
@@ -322,11 +316,11 @@ const optAcceptableDowntime2: Fig.Option = {
     ],
   },
 };
-const optConnectionString: Fig.Option = {
-  name: "--connection-string",
-  description:
-    "Connect descriptor or Easy Connect Naming method used to connect to a database",
-  args: { name: "connection-string" },
+const optCompartmentId4: Fig.Option = {
+  name: ["--compartment-id", "-c"],
+  description: "The OCID of the compartment",
+  args: { name: "compartment-id" },
+  isRequired: true,
 };
 const optDatabaseDataSize: Fig.Option = {
   name: "--database-data-size",
@@ -365,11 +359,6 @@ const optDatabaseDataSize2: Fig.Option = {
     ],
   },
 };
-const optDatabaseId: Fig.Option = {
-  name: "--database-id",
-  description: "The OCID of the database being referenced",
-  args: { name: "database-id" },
-};
 const optDdlExpectation: Fig.Option = {
   name: "--ddl-expectation",
   description: "DDL expectation values",
@@ -381,27 +370,11 @@ const optDdlExpectation2: Fig.Option = {
   description: "DDL expectation values",
   args: { suggestions: ["DDL_EXPECTED", "DDL_NOT_EXPECTED"] },
 };
-const optDisplayName3: Fig.Option = {
-  name: "--display-name",
-  description: "A user-friendly name",
-  args: { name: "display-name" },
-  isRequired: true,
-};
 const optFilter: Fig.Option = {
   name: "--filter",
   description:
     "Free-text filter applied by the service to relevant fields for the report",
   args: { name: "filter" },
-};
-const optKeyId: Fig.Option = {
-  name: "--key-id",
-  description: "The OCID of the key used in cryptographic operations",
-  args: { name: "key-id" },
-  isRequired: true,
-};
-const optMigrationSettings: Fig.Option = {
-  name: "--migration-settings",
-  args: { name: "json" },
 };
 const optNetworkSpeedMegabitPerSecond: Fig.Option = {
   name: "--network-speed-megabit-per-second",
@@ -439,59 +412,13 @@ const optParameterFileName: Fig.Option = {
   args: { name: "parameter-file-name" },
   isRequired: true,
 };
-const optPassword: Fig.Option = {
-  name: "--password",
-  description:
-    "The password (credential) used when creating or updating this resource",
-  args: { name: "password" },
-  isRequired: true,
-};
 const optSourceDatabaseConnection2: Fig.Option = {
   name: "--source-database-connection",
   args: { name: "json" },
 };
-const optSshHost: Fig.Option = {
-  name: "--ssh-host",
-  description: "Name of the host the SSH key is valid for",
-  args: { name: "ssh-host" },
-};
-const optSshKey: Fig.Option = {
-  name: "--ssh-key",
-  description: "Private SSH key string",
-  args: { name: "ssh-key" },
-};
-const optSshSudoLocation: Fig.Option = {
-  name: "--ssh-sudo-location",
-  description: "Sudo location",
-  args: { name: "ssh-sudo-location" },
-};
-const optSshUser: Fig.Option = {
-  name: "--ssh-user",
-  description:
-    "The username (credential) used when creating or updating this resource",
-  args: { name: "ssh-user" },
-};
 const optTargetDatabaseConnection2: Fig.Option = {
   name: "--target-database-connection",
   args: { name: "json" },
-};
-const optUsername: Fig.Option = {
-  name: "--username",
-  description:
-    "The username (credential) used when creating or updating this resource",
-  args: { name: "username" },
-  isRequired: true,
-};
-const optVaultId: Fig.Option = {
-  name: "--vault-id",
-  description: "OCI resource ID",
-  args: { name: "vault-id" },
-  isRequired: true,
-};
-const optWallet: Fig.Option = {
-  name: "--wallet",
-  description: "The wallet contents used to make connections to a database",
-  args: { name: "wallet" },
 };
 const optWorkRequestId: Fig.Option = {
   name: "--work-request-id",
@@ -1412,12 +1339,40 @@ const completionSpec: Fig.Spec = {
           description:
             "Create a Database Connection resource that contains the details to connect to either a Source or Target",
           options: [
-            optDisplayName3,
+            {
+              name: "--display-name",
+              description: "A user-friendly name",
+              args: { name: "display-name" },
+              isRequired: true,
+            },
             optCompartmentId4,
-            optVaultId,
-            optKeyId,
-            optUsername,
-            optPassword,
+            {
+              name: "--vault-id",
+              description: "OCI resource ID",
+              args: { name: "vault-id" },
+              isRequired: true,
+            },
+            {
+              name: "--key-id",
+              description:
+                "The OCID of the key used in cryptographic operations",
+              args: { name: "key-id" },
+              isRequired: true,
+            },
+            {
+              name: "--username",
+              description:
+                "The username (credential) used when creating or updating this resource",
+              args: { name: "username" },
+              isRequired: true,
+            },
+            {
+              name: "--password",
+              description:
+                "The password (credential) used when creating or updating this resource",
+              args: { name: "password" },
+              isRequired: true,
+            },
             {
               name: "--technology-type",
               description: "The type of MySQL source or target connection",
@@ -1503,12 +1458,40 @@ const completionSpec: Fig.Spec = {
           description:
             "Create a Database Connection resource that contains the details to connect to either a Source or Target",
           options: [
-            optDisplayName3,
+            {
+              name: "--display-name",
+              description: "A user-friendly name",
+              args: { name: "display-name" },
+              isRequired: true,
+            },
             optCompartmentId4,
-            optVaultId,
-            optKeyId,
-            optUsername,
-            optPassword,
+            {
+              name: "--vault-id",
+              description: "OCI resource ID",
+              args: { name: "vault-id" },
+              isRequired: true,
+            },
+            {
+              name: "--key-id",
+              description:
+                "The OCID of the key used in cryptographic operations",
+              args: { name: "key-id" },
+              isRequired: true,
+            },
+            {
+              name: "--username",
+              description:
+                "The username (credential) used when creating or updating this resource",
+              args: { name: "username" },
+              isRequired: true,
+            },
+            {
+              name: "--password",
+              description:
+                "The password (credential) used when creating or updating this resource",
+              args: { name: "password" },
+              isRequired: true,
+            },
             {
               name: "--technology-type",
               description: "The Oracle technology type",
@@ -1522,16 +1505,52 @@ const completionSpec: Fig.Spec = {
             optNsgIds,
             optReplicationUsername,
             optReplicationPassword,
-            optConnectionString,
-            optWallet,
-            optDatabaseId,
-            optSshHost,
-            optSshKey,
-            optSshUser,
-            optSshSudoLocation,
+            {
+              name: "--connection-string",
+              description:
+                "Connect descriptor or Easy Connect Naming method used to connect to a database",
+              args: { name: "connection-string" },
+            },
+            {
+              name: "--wallet",
+              description:
+                "The wallet contents used to make connections to a database",
+              args: { name: "wallet" },
+            },
+            {
+              name: "--database-id",
+              description: "The OCID of the database being referenced",
+              args: { name: "database-id" },
+            },
+            {
+              name: "--ssh-host",
+              description: "Name of the host the SSH key is valid for",
+              args: { name: "ssh-host" },
+            },
+            {
+              name: "--ssh-key",
+              description: "Private SSH key string",
+              args: { name: "ssh-key" },
+            },
+            {
+              name: "--ssh-user",
+              description:
+                "The username (credential) used when creating or updating this resource",
+              args: { name: "ssh-user" },
+            },
+            {
+              name: "--ssh-sudo-location",
+              description: "Sudo location",
+              args: { name: "ssh-sudo-location" },
+            },
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
+            {
+              name: "--sshkey-file",
+              description: "Private ssh key file",
+              args: { name: "file", template: "filepaths" },
+            },
             optFromJson,
           ],
         },
@@ -1674,60 +1693,49 @@ const completionSpec: Fig.Spec = {
             },
             optReplicationUsername,
             optReplicationPassword,
-            optConnectionString,
-            optWallet,
-            optDatabaseId,
-            optSshHost,
-            optSshKey,
-            optSshUser,
-            optSshSudoLocation,
+            {
+              name: "--connection-string",
+              description:
+                "Connect descriptor or Easy Connect Naming method used to connect to a database",
+              args: { name: "connection-string" },
+            },
+            {
+              name: "--wallet",
+              description:
+                "The wallet contents used to make connections to a database",
+              args: { name: "wallet" },
+            },
+            {
+              name: "--database-id",
+              description: "The OCID of the database being referenced",
+              args: { name: "database-id" },
+            },
+            {
+              name: "--ssh-host",
+              description: "Name of the host the SSH key is valid for",
+              args: { name: "ssh-host" },
+            },
+            {
+              name: "--ssh-key",
+              description: "Private SSH key string",
+              args: { name: "ssh-key" },
+            },
+            {
+              name: "--ssh-user",
+              description:
+                "The username (credential) used when creating or updating this resource",
+              args: { name: "ssh-user" },
+            },
+            {
+              name: "--ssh-sudo-location",
+              description: "Sudo location",
+              args: { name: "ssh-sudo-location" },
+            },
             optIfMatch,
             optForce,
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-connection-create-oracle-connection-details",
-          description:
-            "Create a Database Connection resource that contains the details to connect to either a Source or Target",
-          options: [
-            optDisplayName3,
-            optCompartmentId4,
-            optVaultId,
-            optKeyId,
-            optUsername,
-            optPassword,
-            {
-              name: "--technology-type",
-              description: "The Oracle technology type",
-              args: { name: "technology-type" },
-              isRequired: true,
-            },
-            optDescription,
-            optFreeformTags,
-            optDefinedTags,
-            optSubnetId,
-            optNsgIds,
-            optReplicationUsername,
-            optReplicationPassword,
-            optConnectionString,
-            optWallet,
-            optDatabaseId,
-            optSshHost,
-            optSshKey,
-            optSshUser,
-            optSshSudoLocation,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            {
-              name: "--sshkey-file",
-              description: "Private ssh key file",
-              args: { name: "file", template: "filepaths" },
-            },
             optFromJson,
           ],
         },
@@ -2129,7 +2137,6 @@ const completionSpec: Fig.Spec = {
             optAssessmentId2,
             optFreeformTags,
             optDefinedTags,
-            optMigrationSettings,
             {
               name: "--source-container-database-connection-id",
               description: "The OCID of the resource being referenced",
@@ -2199,7 +2206,6 @@ const completionSpec: Fig.Spec = {
             optFreeformTags,
             optDefinedTags,
             optAssessmentId2,
-            optMigrationSettings,
             optDataTransferMediumDetails,
             optInitialLoadSettings,
             optAdvisorSettings,
@@ -2307,7 +2313,6 @@ const completionSpec: Fig.Spec = {
             optTargetDatabaseConnectionId,
             optFreeformTags,
             optDefinedTags,
-            optMigrationSettings,
             optDataTransferMediumDetails,
             optInitialLoadSettings,
             optAdvisorSettings,

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -80,7 +80,7 @@ const optAll: Fig.Option = {
   description: "Fetches all pages of results",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment Identifier",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -116,7 +116,7 @@ const optBatchingStrategy: Fig.Option = {
   args: { name: "json" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the Compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -140,7 +140,7 @@ const optForce2: Fig.Option = {
   description: "Perform deletion without prompting for confirmation",
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -181,7 +181,7 @@ const optSortBy: Fig.Option = {
   args: { suggestions: ["timeCreated", "displayName"] },
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
@@ -350,7 +350,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optFsuCollectionId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -387,7 +387,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optFsuDiscoveryId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -446,7 +446,7 @@ const completionSpec: Fig.Spec = {
             optGoalVersionDetails2,
             optDisplayName6,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the Compartment",
               args: { name: "compartment-id" },
             },
@@ -678,7 +678,7 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--gvd-software-image-id",
-              description: "Target database software image OCID. required",
+              description: "Target database software image OCID",
               args: { name: "gvd-software-image-id" },
               isRequired: true,
             },
@@ -869,7 +869,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--gvd-version",
               description:
-                "Target DB or GI version string for the Exadata Fleet Update Cycle. required",
+                "Target DB or GI version string for the Exadata Fleet Update Cycle",
               args: { name: "gvd-version" },
               isRequired: true,
             },

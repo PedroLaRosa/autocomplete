@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -116,7 +116,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the load balancer to",
               args: { name: "compartment-id" },
@@ -135,7 +135,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new load balancer in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the load balancer",
               args: { name: "compartment-id" },
@@ -313,7 +313,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists all load balancers in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the load balancers to list",
               args: { name: "compartment-id" },
@@ -1421,7 +1421,7 @@ const completionSpec: Fig.Spec = {
             "Lists the summary health statuses for all load balancers in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the load balancers to return health status information for",
               args: { name: "compartment-id" },
@@ -2226,7 +2226,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the available load balancer policies",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the load balancer policies to list",
               args: { name: "compartment-id" },
@@ -2251,7 +2251,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists all supported traffic protocols",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the load balancer protocols to list",
               args: { name: "compartment-id" },
@@ -2276,7 +2276,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the valid load balancer shapes",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the load balancer shapes to list",
               args: { name: "compartment-id" },

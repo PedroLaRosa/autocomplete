@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -45,7 +45,7 @@ const optFreeformTags: Fig.Option = {
   args: { name: "json" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment ID of the lock",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -75,6 +75,17 @@ const optLimit: Fig.Option = {
   description: "The maximum number of items to return",
   args: { name: "integer" },
 };
+const optLocks: Fig.Option = {
+  name: "--locks",
+  description: "Locks associated with this resource",
+  args: { name: "json" },
+};
+const optMediaAssetId: Fig.Option = {
+  name: "--media-asset-id",
+  description: "Unique MediaAsset identifier",
+  args: { name: "media-asset-id" },
+  isRequired: true,
+};
 const optPage: Fig.Option = {
   name: "--page",
   description:
@@ -91,22 +102,6 @@ const optSortOrder: Fig.Option = {
   description: "The sort order to use, either 'ASC' or 'DESC'",
   args: { suggestions: ["ASC", "DESC"] },
 };
-const optLocks: Fig.Option = {
-  name: "--locks",
-  description: "Locks associated with this resource",
-  args: { name: "json" },
-};
-const optMediaAssetId: Fig.Option = {
-  name: "--media-asset-id",
-  description: "Unique MediaAsset identifier",
-  args: { name: "media-asset-id" },
-  isRequired: true,
-};
-const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
-  description: "The ID of the compartment in which to list resources",
-  args: { name: "compartment-id" },
-};
 const optDisplayName: Fig.Option = {
   name: "--display-name",
   description:
@@ -120,6 +115,11 @@ const optForce: Fig.Option = {
 const optForce2: Fig.Option = {
   name: "--force",
   description: "Perform update without prompting for confirmation",
+};
+const optCompartmentId2: Fig.Option = {
+  name: ["--compartment-id", "-c"],
+  description: "The ID of the compartment in which to list resources",
+  args: { name: "compartment-id" },
 };
 const optRelatedResourceId: Fig.Option = {
   name: "--related-resource-id",
@@ -180,7 +180,7 @@ const optWaitForState2: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment Identifier",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -226,17 +226,11 @@ const optWaitForState4: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
   isRequired: true,
-};
-const optName: Fig.Option = {
-  name: "--name",
-  description:
-    "A filter to return only the resources with their system defined, unique name matching the given name",
-  args: { name: "name" },
 };
 const completionSpec: Fig.Spec = {
   name: "media-services",
@@ -925,7 +919,7 @@ const completionSpec: Fig.Spec = {
             "Run the MediaWorkflow according to the given mediaWorkflow definition and configuration",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "ID of the compartment in which the job should be created",
               args: { name: "compartment-id" },
@@ -969,7 +963,7 @@ const completionSpec: Fig.Spec = {
             "Run the MediaWorkflow according to the given mediaWorkflow definition and configuration",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "ID of the compartment in which the job should be created",
               args: { name: "compartment-id" },
@@ -1480,7 +1474,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment ID where the Ingest Workflow Job will be run",
               args: { name: "compartment-id" },
@@ -1838,7 +1832,12 @@ const completionSpec: Fig.Spec = {
             "Lists the SystemMediaWorkflows that can be used to run a job by name or as a template to create",
           options: [
             optCompartmentId2,
-            optName,
+            {
+              name: "--name",
+              description:
+                "A filter to return only the resources with their system defined, unique name matching the given name",
+              args: { name: "name" },
+            },
             optSortOrder,
             optPage,
             optLimit,
@@ -1914,38 +1913,12 @@ const completionSpec: Fig.Spec = {
           description: "Returns a list of MediaWorkflowTaskDeclarations",
           options: [
             optCompartmentId2,
-            optName,
             {
-              name: "--version-parameterconflict",
+              name: "--name",
               description:
-                "A filter to select MediaWorkflowTaskDeclaration by version",
-              args: { name: "integer" },
+                "A filter to return only the resources with their system defined, unique name matching the given name",
+              args: { name: "name" },
             },
-            {
-              name: "--is-current",
-              description:
-                "A filter to only select the newest version for each MediaWorkflowTaskDeclaration name",
-              args: { name: "boolean", suggestions: ["true", "false"] },
-            },
-            {
-              name: "--sort-by",
-              description: "The field to sort by",
-              args: { suggestions: ["name", "version"] },
-            },
-            optLimit,
-            optPage,
-            optSortOrder,
-            optAll,
-            optPageSize,
-            optFromJson,
-          ],
-        },
-        {
-          name: "list-media-workflow-task-declarations",
-          description: "Returns a list of MediaWorkflowTaskDeclarations",
-          options: [
-            optCompartmentId2,
-            optName,
             {
               name: "--is-current",
               description:

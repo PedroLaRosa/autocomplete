@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -92,7 +92,7 @@ const optStreamPoolId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
@@ -416,7 +416,7 @@ const completionSpec: Fig.Spec = {
               description: "Starts the provisioning of a new stream pool",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that contains the stream",
                   args: { name: "compartment-id" },
@@ -471,7 +471,7 @@ const completionSpec: Fig.Spec = {
               description: "List the stream pools for a given compartment ID",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "The OCID of the compartment",
                   args: { name: "compartment-id" },
                   isRequired: true,
@@ -555,7 +555,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that contains the stream",
                   args: { name: "compartment-id" },
@@ -603,7 +603,7 @@ const completionSpec: Fig.Spec = {
               description: "Lists the streams in the given compartment id",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "The OCID of the compartment",
                   args: { name: "compartment-id" },
                 },
@@ -661,7 +661,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "work-request-id" },
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "The OCID of the compartment",
                   args: { name: "compartment-id" },
                 },
@@ -710,7 +710,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that contains the connect harness",
                   args: { name: "compartment-id" },
@@ -747,7 +747,7 @@ const completionSpec: Fig.Spec = {
               description: "Lists the connectharness",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "The OCID of the compartment",
                   args: { name: "compartment-id" },
                   isRequired: true,

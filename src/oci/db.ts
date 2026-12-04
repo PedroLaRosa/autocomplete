@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -75,7 +75,7 @@ const optDatabaseId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment OCID",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -127,7 +127,7 @@ const optWaitForState2: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -273,6 +273,12 @@ const optWaitForState5: Fig.Option = {
   },
   isRepeatable: true,
 };
+const optCloudAutonomousVmClusterId: Fig.Option = {
+  name: "--cloud-autonomous-vm-cluster-id",
+  description: "The Cloud VM cluster OCID",
+  args: { name: "cloud-autonomous-vm-cluster-id" },
+  isRequired: true,
+};
 const optMaintenanceWindowDetails: Fig.Option = {
   name: "--maintenance-window-details",
   args: { name: "json" },
@@ -306,6 +312,12 @@ const optWaitForState6: Fig.Option = {
   },
   isRepeatable: true,
 };
+const optAutonomousVmClusterId: Fig.Option = {
+  name: "--autonomous-vm-cluster-id",
+  description: "The autonomous VM cluster OCID",
+  args: { name: "autonomous-vm-cluster-id" },
+  isRequired: true,
+};
 const optVmClusterId: Fig.Option = {
   name: "--vm-cluster-id",
   description: "The VM cluster OCID",
@@ -313,7 +325,7 @@ const optVmClusterId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment OCID",
   args: { name: "compartment-id" },
 };
@@ -334,14 +346,8 @@ const optAutonomousContainerDatabaseId2: Fig.Option = {
   description: "The Autonomous Container Database OCID",
   args: { name: "autonomous-container-database-id" },
 };
-const optCloudAutonomousVmClusterId: Fig.Option = {
-  name: "--cloud-autonomous-vm-cluster-id",
-  description: "The Cloud VM cluster OCID",
-  args: { name: "cloud-autonomous-vm-cluster-id" },
-  isRequired: true,
-};
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment to move the resource to",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -465,6 +471,12 @@ const optIsBackupRetentionLocked: Fig.Option = {
   description: "True if the Autonomous AI Database is backup retention locked",
   args: { name: "boolean", suggestions: ["true", "false"] },
 };
+const optIsDataGuardEnabled: Fig.Option = {
+  name: "--is-data-guard-enabled",
+  description: "Deprecated",
+  args: { name: "boolean", suggestions: ["true", "false"] },
+  deprecated: true,
+};
 const optIsDevTier: Fig.Option = {
   name: "--is-dev-tier",
   description:
@@ -572,7 +584,7 @@ const optCharacterSet: Fig.Option = {
   args: { name: "character-set" },
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment of the Autonomous AI Database",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -598,12 +610,6 @@ const optIsAutoScalingEnabled: Fig.Option = {
     "Indicates if auto scaling is enabled for the Autonomous AI Database CPU core count",
   args: { name: "boolean", suggestions: ["true", "false"] },
 };
-const optIsDataGuardEnabled: Fig.Option = {
-  name: "--is-data-guard-enabled",
-  description: "Deprecated",
-  args: { name: "boolean", suggestions: ["true", "false"] },
-  deprecated: true,
-};
 const optIsDedicated: Fig.Option = {
   name: "--is-dedicated",
   description: "True if the database is on dedicated Exadata infrastructure",
@@ -613,6 +619,12 @@ const optIsDstFileUpdateEnabled: Fig.Option = {
   name: "--is-dst-file-update-enabled",
   description:
     "Indicates if an automatic DST Time Zone file update is enabled for the Autonomous Container Database",
+  args: { name: "boolean", suggestions: ["true", "false"] },
+};
+const optIsExclusive: Fig.Option = {
+  name: "--is-exclusive",
+  description:
+    "If true, ACDs within this Cluster cannot use a different key management system than what is configured in AVM",
   args: { name: "boolean", suggestions: ["true", "false"] },
 };
 const optIsLocalDataGuardEnabled: Fig.Option = {
@@ -626,6 +638,11 @@ const optIsPreviewVersionWithServiceTermsAccepted: Fig.Option = {
   description:
     "If set to TRUE, indicates that an Autonomous AI Database preview version is being provisioned",
   args: { name: "boolean", suggestions: ["true", "false"] },
+};
+const optKeyStoreId: Fig.Option = {
+  name: "--key-store-id",
+  description: "The OCID of the key store of Oracle Vault",
+  args: { name: "key-store-id" },
 };
 const optNcharacterSet: Fig.Option = {
   name: "--ncharacter-set",
@@ -661,12 +678,6 @@ const optSchedulingPolicyId: Fig.Option = {
 const optTransportableTablespace: Fig.Option = {
   name: "--transportable-tablespace",
   args: { name: "json" },
-};
-const optAutonomousVmClusterId: Fig.Option = {
-  name: "--autonomous-vm-cluster-id",
-  description: "The autonomous VM cluster OCID",
-  args: { name: "autonomous-vm-cluster-id" },
-  isRequired: true,
 };
 const optBackupConfig: Fig.Option = {
   name: "--backup-config",
@@ -751,7 +762,7 @@ const optCloudAutonomousVmClusterId2: Fig.Option = {
   args: { name: "cloud-autonomous-vm-cluster-id" },
 };
 const optCompartmentId6: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment containing the Autonomous Container Database",
   args: { name: "compartment-id" },
@@ -782,11 +793,6 @@ const optDisplayName3: Fig.Option = {
   description: "The display name for the Autonomous Container Database",
   args: { name: "display-name" },
   isRequired: true,
-};
-const optKeyStoreId: Fig.Option = {
-  name: "--key-store-id",
-  description: "The OCID of the key store of Oracle Vault",
-  args: { name: "key-store-id" },
 };
 const optPatchModel: Fig.Option = {
   name: "--patch-model",
@@ -913,19 +919,19 @@ const optDbVersion3: Fig.Option = {
 };
 const optExternalCdbId: Fig.Option = {
   name: "--external-cdb-id",
-  description: "The ExternalContainerDatabase OCID. required",
+  description: "The ExternalContainerDatabase OCID",
   args: { name: "external-cdb-id" },
   isRequired: true,
 };
 const optExternalNonCdbId: Fig.Option = {
   name: "--external-non-cdb-id",
-  description: "The external non-container database OCID. required",
+  description: "The external non-container database OCID",
   args: { name: "external-non-cdb-id" },
   isRequired: true,
 };
 const optExternalPdbId: Fig.Option = {
   name: "--external-pdb-id",
-  description: "The ExternalPluggableDatabaseId OCID. required",
+  description: "The ExternalPluggableDatabaseId OCID",
   args: { name: "external-pdb-id" },
   isRequired: true,
 };
@@ -933,6 +939,12 @@ const optIsDefault: Fig.Option = {
   name: "--is-default",
   description: "Indicates if the subscription is UCM or not",
   args: { name: "boolean", suggestions: ["true", "false"] },
+};
+const optKeyStoreId2: Fig.Option = {
+  name: "--key-store-id",
+  description: "The OCID of the key store",
+  args: { name: "key-store-id" },
+  isRequired: true,
 };
 const optLifecycleState: Fig.Option = {
   name: "--lifecycle-state",
@@ -1067,7 +1079,7 @@ const optDomain: Fig.Option = {
 const optExternalDbConnectorId: Fig.Option = {
   name: "--external-db-connector-id",
   description:
-    "The OCID of the external database connector resource (ExternalDatabaseConnectorId). required",
+    "The OCID of the external database connector resource (ExternalDatabaseConnectorId)",
   args: { name: "external-db-connector-id" },
   isRequired: true,
 };
@@ -1101,12 +1113,6 @@ const optIsIncidentLogsEnabled: Fig.Option = {
   description:
     "Enables Oracle to receive Events service notifications for guest VM issues, collect incident logs and traces",
   args: { name: "boolean", suggestions: ["true", "false"] },
-};
-const optKeyStoreId2: Fig.Option = {
-  name: "--key-store-id",
-  description: "The OCID of the key store",
-  args: { name: "key-store-id" },
-  isRequired: true,
 };
 const optMaintenanceScheduleType: Fig.Option = {
   name: "--maintenance-schedule-type",
@@ -1197,7 +1203,7 @@ const optClusterName: Fig.Option = {
   args: { name: "cluster-name" },
 };
 const optCompartmentId7: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment the DB system belongs in",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -1253,7 +1259,7 @@ const optExecutionWindowId: Fig.Option = {
 };
 const optExternalDbConnectorId2: Fig.Option = {
   name: "--external-db-connector-id",
-  description: "The OCID of the external database connector. required",
+  description: "The OCID of the external database connector",
   args: { name: "external-db-connector-id" },
   isRequired: true,
 };
@@ -1366,6 +1372,13 @@ const optWaitForState14: Fig.Option = {
   name: "--wait-for-state",
   description:
     "Wait until the resource or work request reaches the given state",
+  args: { suggestions: ["ACTIVE", "DELETED", "NEEDS_ATTENTION"] },
+  isRepeatable: true,
+};
+const optWaitForState15: Fig.Option = {
+  name: "--wait-for-state",
+  description:
+    "Wait until the resource or work request reaches the given state",
   args: {
     suggestions: [
       "CREATED",
@@ -1383,7 +1396,7 @@ const optWaitForState14: Fig.Option = {
   },
   isRepeatable: true,
 };
-const optWaitForState15: Fig.Option = {
+const optWaitForState16: Fig.Option = {
   name: "--wait-for-state",
   description:
     "Wait until the resource or work request reaches the given state",
@@ -1646,14 +1659,14 @@ const optVmClusterId2: Fig.Option = {
   description: "The OCID of the VM cluster",
   args: { name: "vm-cluster-id" },
 };
-const optWaitForState16: Fig.Option = {
+const optWaitForState17: Fig.Option = {
   name: "--wait-for-state",
   description:
     "Wait until the resource or work request reaches the given state",
   args: { suggestions: ["ACTIVE", "FAILED", "DELETED"] },
   isRepeatable: true,
 };
-const optWaitForState17: Fig.Option = {
+const optWaitForState18: Fig.Option = {
   name: "--wait-for-state",
   description:
     "Wait until the resource or work request reaches the given state",
@@ -1669,7 +1682,7 @@ const optWaitForState17: Fig.Option = {
   },
   isRepeatable: true,
 };
-const optWaitForState18: Fig.Option = {
+const optWaitForState19: Fig.Option = {
   name: "--wait-for-state",
   description:
     "Wait until the resource or work request reaches the given state",
@@ -1737,7 +1750,7 @@ const optClusterPlacementGroupId2: Fig.Option = {
   args: { name: "cluster-placement-group-id" },
 };
 const optCompartmentId8: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
 };
@@ -1962,7 +1975,7 @@ const optSortBy4: Fig.Option = {
 };
 const optSourcePdbId: Fig.Option = {
   name: "--source-pdb-id",
-  description: "The OCID of the Source Pluggable Database. required",
+  description: "The OCID of the Source Pluggable Database",
   args: { name: "source-pdb-id" },
   isRequired: true,
 };
@@ -2003,13 +2016,6 @@ const optVmClusterId3: Fig.Option = {
   description: "The Vm Cluster Id to create this database under",
   args: { name: "vm-cluster-id" },
 };
-const optWaitForState19: Fig.Option = {
-  name: "--wait-for-state",
-  description:
-    "Wait until the resource or work request reaches the given state",
-  args: { suggestions: ["ACTIVE", "DELETED", "NEEDS_ATTENTION"] },
-  isRepeatable: true,
-};
 const optWaitForState20: Fig.Option = {
   name: "--wait-for-state",
   description:
@@ -2049,6 +2055,7 @@ const completionSpec: Fig.Spec = {
   subcommands: [
     {
       name: "backup",
+      description: "A database backup",
       subcommands: [
         {
           name: "cancel",
@@ -3157,6 +3164,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "patch",
+      description: "A Patch for a DB system or DB Home",
       subcommands: [
         {
           name: "get-db-home",
@@ -3260,7 +3268,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "activation-file", template: "filepaths" },
               isRequired: true,
             },
-            optWaitForState15,
+            optWaitForState16,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -3298,7 +3306,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "integer" },
             },
             optIfMatch,
-            optWaitForState15,
+            optWaitForState16,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -3440,7 +3448,7 @@ const completionSpec: Fig.Spec = {
             optFreeformTags,
             optDefinedTags,
             { name: "--ssl-inspection-configuration", args: { name: "json" } },
-            optWaitForState15,
+            optWaitForState16,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -3679,7 +3687,7 @@ const completionSpec: Fig.Spec = {
             optDefinedTags,
             optIfMatch,
             optForce2,
-            optWaitForState15,
+            optWaitForState16,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -3704,7 +3712,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optExadataInfrastructureId,
             optIfMatch,
-            optWaitForState15,
+            optWaitForState16,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -3734,7 +3742,7 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--pdb-id",
-              description: "The database OCID. required",
+              description: "The database OCID",
               args: { name: "pdb-id" },
               isRequired: true,
             },
@@ -3760,9 +3768,9 @@ const completionSpec: Fig.Spec = {
             optWaitForState6,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optCreatePdbBackup,
-            optCdbAdminPassword,
             optIsPdbAdminAccLocked,
+            optCdbAdminPassword,
+            optCreatePdbBackup,
             optFromJson,
           ],
         },
@@ -3980,7 +3988,7 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--pdb-id",
-              description: "The database OCID. required",
+              description: "The database OCID",
               args: { name: "pdb-id" },
               isRequired: true,
             },
@@ -4130,7 +4138,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--source-cdb-admin-password",
               description:
-                "The DB system administrator password of the source Container Database. required",
+                "The DB system administrator password of the source Container Database",
               args: { name: "source-cdb-admin-password" },
               isRequired: true,
             },
@@ -4168,7 +4176,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--source-cdb-admin-password",
               description:
-                "The DB system administrator password of the source Container Database. required",
+                "The DB system administrator password of the source Container Database",
               args: { name: "source-cdb-admin-password" },
               isRequired: true,
             },
@@ -4560,7 +4568,7 @@ const completionSpec: Fig.Spec = {
             "Create database software image in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment the database software image belongs in",
               args: { name: "compartment-id" },
@@ -4781,6 +4789,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "data-guard-association",
+      description: "The properties that define a Data Guard association",
       subcommands: [
         {
           name: "create",
@@ -5435,7 +5444,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "boolean", suggestions: ["true", "false"] },
             },
             optIfMatch,
-            optWaitForState14,
+            optWaitForState15,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -5475,7 +5484,7 @@ const completionSpec: Fig.Spec = {
             },
             optFreeformTags,
             optDefinedTags,
-            optWaitForState14,
+            optWaitForState15,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -5488,7 +5497,7 @@ const completionSpec: Fig.Spec = {
             optExecutionWindowId,
             optIfMatch,
             optForce,
-            optWaitForState14,
+            optWaitForState15,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -5555,7 +5564,7 @@ const completionSpec: Fig.Spec = {
             optFreeformTags,
             optDefinedTags,
             optIfMatch,
-            optWaitForState14,
+            optWaitForState15,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -5588,7 +5597,7 @@ const completionSpec: Fig.Spec = {
             optDefinedTags,
             optIfMatch,
             optForce2,
-            optWaitForState14,
+            optWaitForState15,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -5679,8 +5688,7 @@ const completionSpec: Fig.Spec = {
             optPageSize,
             {
               name: "--gi-version",
-              description:
-                "The Oracle Grid Infrastructure major version. required",
+              description: "The Oracle Grid Infrastructure major version",
               args: { name: "gi-version" },
               isRequired: true,
             },
@@ -5719,7 +5727,7 @@ const completionSpec: Fig.Spec = {
           deprecated: true,
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment the Autonomous Exadata Infrastructure belongs in",
               args: { name: "compartment-id" },
@@ -6330,7 +6338,7 @@ const completionSpec: Fig.Spec = {
             optBackupDestinationId,
             optIfMatch,
             optForce,
-            optWaitForState16,
+            optWaitForState17,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -6386,7 +6394,7 @@ const completionSpec: Fig.Spec = {
             optDefinedTags,
             optIfMatch,
             optForce2,
-            optWaitForState16,
+            optWaitForState17,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -6413,7 +6421,7 @@ const completionSpec: Fig.Spec = {
               deprecated: true,
             },
             { name: "--mount-type-details", args: { name: "json" } },
-            optWaitForState16,
+            optWaitForState17,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -6447,7 +6455,7 @@ const completionSpec: Fig.Spec = {
             },
             optFreeformTags,
             optDefinedTags,
-            optWaitForState16,
+            optWaitForState17,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -6497,7 +6505,7 @@ const completionSpec: Fig.Spec = {
               args: { suggestions: ["ROLLING", "NONROLLING"] },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the Maintenance Run",
               args: { name: "compartment-id" },
@@ -7727,11 +7735,7 @@ const completionSpec: Fig.Spec = {
                 "Indicates whether the Autonomous AI Database has a local (in-region) standby database",
               args: { name: "boolean", suggestions: ["true", "false"] },
             },
-            {
-              name: "--is-data-guard-enabled",
-              description: "Deprecated",
-              args: { name: "boolean", suggestions: ["true", "false"] },
-            },
+            optIsDataGuardEnabled,
             optPeerDbId,
             optDbVersion,
             {
@@ -7931,9 +7935,9 @@ const completionSpec: Fig.Spec = {
             optWaitForState3,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optDbName2,
-            optMaintenanceScheduleType,
             optIsAclEnabled,
+            optMaintenanceScheduleType,
+            optDbName2,
             optFromJson,
           ],
         },
@@ -7998,9 +8002,9 @@ const completionSpec: Fig.Spec = {
             optWaitForState3,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optDbName2,
-            optMaintenanceScheduleType,
             optIsAclEnabled,
+            optMaintenanceScheduleType,
+            optDbName2,
             optFromJson,
           ],
         },
@@ -9217,7 +9221,7 @@ const completionSpec: Fig.Spec = {
             },
             optFreeformTags,
             optDefinedTags,
-            optWaitForState18,
+            optWaitForState19,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -9332,7 +9336,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             optIfMatch,
-            optWaitForState18,
+            optWaitForState19,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -9365,7 +9369,7 @@ const completionSpec: Fig.Spec = {
             optDefinedTags,
             optIfMatch,
             optForce2,
-            optWaitForState18,
+            optWaitForState19,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -9377,7 +9381,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optExadataInfrastructureId,
             optVmClusterNetworkId,
-            optWaitForState18,
+            optWaitForState19,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -10802,6 +10806,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "database",
+      description:
+        "An Oracle database on a bare metal or virtual machine DB system",
       subcommands: [
         {
           name: "change-encryption-key-location-google-cloud-provider-encryption-key-details",
@@ -11519,7 +11525,7 @@ const completionSpec: Fig.Spec = {
             optWaitForState2,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optIsOlderVersionAcknowledged,
+            optOptions,
             {
               name: "--database-software-image-id",
               description:
@@ -11527,7 +11533,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "database-software-image-id" },
               isRequired: true,
             },
-            optOptions,
+            optIsOlderVersionAcknowledged,
             optFromJson,
           ],
         },
@@ -11540,9 +11546,9 @@ const completionSpec: Fig.Spec = {
             optWaitForState2,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optIsOlderVersionAcknowledged,
-            optDbVersion4,
             optOptions,
+            optDbVersion4,
+            optIsOlderVersionAcknowledged,
             optFromJson,
           ],
         },
@@ -11555,14 +11561,14 @@ const completionSpec: Fig.Spec = {
             optWaitForState2,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optIsOlderVersionAcknowledged,
+            optOptions,
             {
               name: "--db-home-id",
               description: "The OCID of the Database Home",
               args: { name: "db-home-id" },
               isRequired: true,
             },
-            optOptions,
+            optIsOlderVersionAcknowledged,
             optFromJson,
           ],
         },
@@ -11748,6 +11754,7 @@ const completionSpec: Fig.Spec = {
               description: "The OCID of the database software image",
               args: { name: "database-software-image-id" },
             },
+            optIsOlderVersionAcknowledged,
             optFromJson,
           ],
         },
@@ -11816,6 +11823,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "convert-to-new-pdb-precheck",
+          description:
+            "An Oracle database on a bare metal or virtual machine DB system",
           options: [
             optDatabaseId,
             optIfMatch,
@@ -11823,9 +11832,26 @@ const completionSpec: Fig.Spec = {
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             {
-              name: "--cdb-name",
+              name: "--pdb-admin-password",
+              description:
+                "A strong password for plugbable database ADMIN user of the container database after conversion",
+              args: { name: "pdb-admin-password" },
+            },
+            {
+              name: "--cdb-tde-password",
               description: "The database name",
-              args: { name: "cdb-name" },
+              args: { name: "cdb-tde-password" },
+            },
+            {
+              name: "--additional-cdb-params",
+              description: "Additional container database parameters",
+              args: { name: "additional-cdb-params" },
+            },
+            {
+              name: "--non-cdb-tde-password",
+              description:
+                "The existing TDE wallet password of the non-container database",
+              args: { name: "non-cdb-tde-password" },
               isRequired: true,
             },
             {
@@ -11836,33 +11862,18 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--non-cdb-tde-password",
-              description:
-                "The existing TDE wallet password of the non-container database",
-              args: { name: "non-cdb-tde-password" },
-              isRequired: true,
-            },
-            {
-              name: "--additional-cdb-params",
-              description: "Additional container database parameters",
-              args: { name: "additional-cdb-params" },
-            },
-            {
-              name: "--cdb-tde-password",
+              name: "--cdb-name",
               description: "The database name",
-              args: { name: "cdb-tde-password" },
-            },
-            {
-              name: "--pdb-admin-password",
-              description:
-                "A strong password for plugbable database ADMIN user of the container database after conversion",
-              args: { name: "pdb-admin-password" },
+              args: { name: "cdb-name" },
+              isRequired: true,
             },
             optFromJson,
           ],
         },
         {
           name: "convert-to-new-pdb",
+          description:
+            "An Oracle database on a bare metal or virtual machine DB system",
           options: [
             optDatabaseId,
             optIfMatch,
@@ -11870,9 +11881,26 @@ const completionSpec: Fig.Spec = {
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             {
-              name: "--cdb-name",
+              name: "--pdb-admin-password",
+              description:
+                "A strong password for plugbable database ADMIN user of the container database after conversion",
+              args: { name: "pdb-admin-password" },
+            },
+            {
+              name: "--cdb-tde-password",
               description: "The database name",
-              args: { name: "cdb-name" },
+              args: { name: "cdb-tde-password" },
+            },
+            {
+              name: "--additional-cdb-params",
+              description: "Additional container database parameters",
+              args: { name: "additional-cdb-params" },
+            },
+            {
+              name: "--non-cdb-tde-password",
+              description:
+                "The existing TDE wallet password of the non-container database",
+              args: { name: "non-cdb-tde-password" },
               isRequired: true,
             },
             {
@@ -11883,33 +11911,18 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--non-cdb-tde-password",
-              description:
-                "The existing TDE wallet password of the non-container database",
-              args: { name: "non-cdb-tde-password" },
-              isRequired: true,
-            },
-            {
-              name: "--additional-cdb-params",
-              description: "Additional container database parameters",
-              args: { name: "additional-cdb-params" },
-            },
-            {
-              name: "--cdb-tde-password",
+              name: "--cdb-name",
               description: "The database name",
-              args: { name: "cdb-tde-password" },
-            },
-            {
-              name: "--pdb-admin-password",
-              description:
-                "A strong password for plugbable database ADMIN user of the container database after conversion",
-              args: { name: "pdb-admin-password" },
+              args: { name: "cdb-name" },
+              isRequired: true,
             },
             optFromJson,
           ],
         },
         {
           name: "convert-to-pdb-sync-rollback",
+          description:
+            "An Oracle database on a bare metal or virtual machine DB system",
           options: [
             optDatabaseId,
             optIfMatch,
@@ -11921,6 +11934,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "convert-to-pdb-sync",
+          description:
+            "An Oracle database on a bare metal or virtual machine DB system",
           options: [
             optDatabaseId,
             optIfMatch,
@@ -12458,7 +12473,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where this backup should be created",
               args: { name: "compartment-id" },
@@ -12624,13 +12639,102 @@ const completionSpec: Fig.Spec = {
             "Moves an Autonomous VM cluster and its dependent resources to another compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Autonomous VM cluster to",
               args: { name: "compartment-id" },
               isRequired: true,
             },
             optAutonomousVmClusterId,
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "change-avm-key-management-system",
+          description:
+            "Update the Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs will",
+          options: [
+            {
+              name: "--key-management-system",
+              description: "The type of key management system used",
+              args: {
+                suggestions: [
+                  "THALES",
+                  "ORACLE_KEY_VAULT",
+                  "OCI_VAULT",
+                  "ORACLE_MANAGED_KEYS",
+                ],
+              },
+              isRequired: true,
+            },
+            optAutonomousVmClusterId,
+            optIsExclusive,
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "change-avm-key-management-system-oracle-managed-key-management-system-details",
+          description:
+            "Update the Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs will",
+          options: [
+            optAutonomousVmClusterId,
+            optIsExclusive,
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "change-avm-key-management-system-thales-key-management-system-details",
+          description:
+            "Update the Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs will",
+          options: [
+            optAutonomousVmClusterId,
+            optIsExclusive,
+            optKeyStoreId,
+            {
+              name: "--thales-hsm-port",
+              description: "Thales HSM Port",
+              args: { name: "integer" },
+            },
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "change-avm-key-management-system-oci-vault-key-management-system-details",
+          description:
+            "Update the Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs will",
+          options: [
+            optAutonomousVmClusterId,
+            optIsExclusive,
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "change-avm-key-management-system-oracle-key-vault-key-management-system-details",
+          description:
+            "Update the Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs will",
+          options: [
+            optAutonomousVmClusterId,
+            optIsExclusive,
             optIfMatch,
             optWaitForState,
             optMaxWaitSeconds,
@@ -12795,6 +12899,12 @@ const completionSpec: Fig.Spec = {
             optSortBy,
             optSortOrder,
             optLifecycleState,
+            {
+              name: "--kms-type",
+              description:
+                "A filter to return only resources that match the given kms exactly",
+              args: { suggestions: ["ORACLE_KEY_VAULT", "THALES"] },
+            },
             optDisplayName,
             optAll,
             optPageSize,
@@ -12933,7 +13043,7 @@ const completionSpec: Fig.Spec = {
             "Move the key store resource to the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the key store to",
               args: { name: "compartment-id" },
@@ -12961,13 +13071,58 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "create-key-store-key-store-type-from-thales-details",
+          description: "Creates a Key Store",
+          options: [
+            optCompartmentId2,
+            {
+              name: "--display-name",
+              description: "The user-friendly name for the key store",
+              args: { name: "display-name" },
+              isRequired: true,
+            },
+            {
+              name: "--type-details-connection-ips",
+              description:
+                "The list of Oracle Key Vault connection IP addresses",
+              args: { name: "json" },
+              isRequired: true,
+            },
+            {
+              name: "--type-details-admin-username",
+              description:
+                "The administrator username to connect to Oracle Key Vault",
+              args: { name: "type-details-admin-username" },
+              isRequired: true,
+            },
+            {
+              name: "--type-details-vault-id",
+              description: "The OCID of the Oracle Cloud Infrastructure vault",
+              args: { name: "type-details-vault-id" },
+              isRequired: true,
+            },
+            {
+              name: "--type-details-secret-id",
+              description: "The OCID of the Oracle Cloud Infrastructure secret",
+              args: { name: "type-details-secret-id" },
+              isRequired: true,
+            },
+            optFreeformTags,
+            optDefinedTags,
+            optWaitForState14,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
           name: "delete",
           description: "Deletes a key store",
           options: [
             optKeyStoreId2,
             optIfMatch,
             optForce,
-            optWaitForState19,
+            optWaitForState14,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -12977,6 +13132,47 @@ const completionSpec: Fig.Spec = {
           name: "get",
           description: "Gets information about the specified key store",
           options: [optKeyStoreId2, optFromJson],
+        },
+        {
+          name: "update-key-store-key-store-type-from-thales-details",
+          description: "Edit the key store",
+          options: [
+            optKeyStoreId2,
+            {
+              name: "--type-details-connection-ips",
+              description:
+                "The list of Oracle Key Vault connection IP addresses",
+              args: { name: "json" },
+              isRequired: true,
+            },
+            {
+              name: "--type-details-admin-username",
+              description:
+                "The administrator username to connect to Oracle Key Vault",
+              args: { name: "type-details-admin-username" },
+              isRequired: true,
+            },
+            {
+              name: "--type-details-vault-id",
+              description: "The OCID of the Oracle Cloud Infrastructure vault",
+              args: { name: "type-details-vault-id" },
+              isRequired: true,
+            },
+            {
+              name: "--type-details-secret-id",
+              description: "The OCID of the Oracle Cloud Infrastructure secret",
+              args: { name: "type-details-secret-id" },
+              isRequired: true,
+            },
+            optFreeformTags,
+            optDefinedTags,
+            optIfMatch,
+            optForce2,
+            optWaitForState14,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
         },
         {
           name: "create-oracle-key-vault-details",
@@ -12991,14 +13187,19 @@ const completionSpec: Fig.Spec = {
             },
             optFreeformTags,
             optDefinedTags,
-            optWaitForState19,
+            optWaitForState14,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             {
-              name: "--connection-ips",
-              description:
-                "The list of Oracle Key Vault connection IP addresses",
-              args: { name: "json" },
+              name: "--secret-id",
+              description: "The OCID of the Oracle Cloud Infrastructure secret",
+              args: { name: "secret-id" },
+              isRequired: true,
+            },
+            {
+              name: "--vault-id",
+              description: "The OCID of the Oracle Cloud Infrastructure vault",
+              args: { name: "vault-id" },
               isRequired: true,
             },
             {
@@ -13009,15 +13210,10 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--vault-id",
-              description: "The OCID of the Oracle Cloud Infrastructure vault",
-              args: { name: "vault-id" },
-              isRequired: true,
-            },
-            {
-              name: "--secret-id",
-              description: "The OCID of the Oracle Cloud Infrastructure secret",
-              args: { name: "secret-id" },
+              name: "--connection-ips",
+              description:
+                "The list of Oracle Key Vault connection IP addresses",
+              args: { name: "json" },
               isRequired: true,
             },
             optFromJson,
@@ -13032,14 +13228,19 @@ const completionSpec: Fig.Spec = {
             optDefinedTags,
             optIfMatch,
             optForce2,
-            optWaitForState19,
+            optWaitForState14,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             {
-              name: "--connection-ips",
-              description:
-                "The list of Oracle Key Vault connection IP addresses",
-              args: { name: "json" },
+              name: "--secret-id",
+              description: "The OCID of the Oracle Cloud Infrastructure secret",
+              args: { name: "secret-id" },
+              isRequired: true,
+            },
+            {
+              name: "--vault-id",
+              description: "The OCID of the Oracle Cloud Infrastructure vault",
+              args: { name: "vault-id" },
               isRequired: true,
             },
             {
@@ -13050,15 +13251,10 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--vault-id",
-              description: "The OCID of the Oracle Cloud Infrastructure vault",
-              args: { name: "vault-id" },
-              isRequired: true,
-            },
-            {
-              name: "--secret-id",
-              description: "The OCID of the Oracle Cloud Infrastructure secret",
-              args: { name: "secret-id" },
+              name: "--connection-ips",
+              description:
+                "The list of Oracle Key Vault connection IP addresses",
+              args: { name: "json" },
               isRequired: true,
             },
             optFromJson,
@@ -13071,6 +13267,12 @@ const completionSpec: Fig.Spec = {
             optCompartmentId,
             optLimit,
             optPage,
+            {
+              name: "--key-store-type",
+              description:
+                "A filter to return only resources that match the key store type given",
+              args: { suggestions: ["ORACLE_KEY_VAULT", "THALES"] },
+            },
             optAll,
             optPageSize,
             optFromJson,
@@ -13166,6 +13368,95 @@ const completionSpec: Fig.Spec = {
       name: "cloud-autonomous-vm-cluster",
       description: "Details of the cloud Autonomous VM cluster",
       subcommands: [
+        {
+          name: "change-cavm-key-management-system",
+          description:
+            "Update the Cloud Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs",
+          options: [
+            {
+              name: "--key-management-system",
+              description: "The type of key management system used",
+              args: {
+                suggestions: [
+                  "THALES",
+                  "ORACLE_KEY_VAULT",
+                  "OCI_VAULT",
+                  "ORACLE_MANAGED_KEYS",
+                ],
+              },
+              isRequired: true,
+            },
+            optCloudAutonomousVmClusterId,
+            optIsExclusive,
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "change-cavm-key-management-system-oracle-managed-key-management-system-details",
+          description:
+            "Update the Cloud Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs",
+          options: [
+            optCloudAutonomousVmClusterId,
+            optIsExclusive,
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "change-cavm-key-management-system-thales-key-management-system-details",
+          description:
+            "Update the Cloud Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs",
+          options: [
+            optCloudAutonomousVmClusterId,
+            optIsExclusive,
+            optKeyStoreId,
+            {
+              name: "--thales-hsm-port",
+              description: "Thales HSM Port",
+              args: { name: "integer" },
+            },
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "change-cavm-key-management-system-oci-vault-key-management-system-details",
+          description:
+            "Update the Cloud Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs",
+          options: [
+            optCloudAutonomousVmClusterId,
+            optIsExclusive,
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "change-cavm-key-management-system-oracle-key-vault-key-management-system-details",
+          description:
+            "Update the Cloud Autonomous VM Cluster's key management system details where TDE keys of this cluster's ACDs",
+          options: [
+            optCloudAutonomousVmClusterId,
+            optIsExclusive,
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
         {
           name: "change-compartment",
           description:
@@ -13357,6 +13648,14 @@ const completionSpec: Fig.Spec = {
             optSortBy,
             optSortOrder,
             optLifecycleState,
+            {
+              name: "--kms-type",
+              description:
+                "A filter to return only resources that match the given kms exactly",
+              args: {
+                suggestions: ["ORACLE_KEY_VAULT", "THALES", "OCI_VAULT"],
+              },
+            },
             optAvailabilityDomain2,
             optDisplayName,
             optAll,
@@ -14335,7 +14634,7 @@ const completionSpec: Fig.Spec = {
             "Moves a VM cluster and its dependent resources to another compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the VM cluster to",
               args: { name: "compartment-id" },
@@ -14804,7 +15103,7 @@ const completionSpec: Fig.Spec = {
             optCompartmentId8,
             optFreeformTags,
             optDefinedTags,
-            optWaitForState17,
+            optWaitForState18,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -14874,7 +15173,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAdvancedClusterFileSystemId,
             optIfMatch,
-            optWaitForState17,
+            optWaitForState18,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -14887,7 +15186,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAdvancedClusterFileSystemId,
             optIfMatch,
-            optWaitForState17,
+            optWaitForState18,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -14909,7 +15208,7 @@ const completionSpec: Fig.Spec = {
             optDefinedTags,
             optIfMatch,
             optForce2,
-            optWaitForState17,
+            optWaitForState18,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -14959,6 +15258,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "node",
+      description: "A server where Oracle Database software is running",
       subcommands: [
         {
           name: "get",
@@ -15102,6 +15402,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "system",
+      description:
+        "The Database Service supports several types of DB systems, ranging in size, price, and performance",
       subcommands: [
         {
           name: "change-cloud-db-system-subscription",
@@ -15411,16 +15713,16 @@ const completionSpec: Fig.Spec = {
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             {
-              name: "--snapshot-retention-period",
-              description:
-                "The retention period, in days, for the snapshot that allows you to perform a rollback of the upgrade",
-              args: { name: "integer" },
-            },
-            {
               name: "--force",
               description:
                 "If true, rollback time is updated even if operating system upgrade history contains errors",
               args: { name: "boolean", suggestions: ["true", "false"] },
+            },
+            {
+              name: "--snapshot-retention-period",
+              description:
+                "The retention period, in days, for the snapshot that allows you to perform a rollback of the upgrade",
+              args: { name: "integer" },
             },
             optFromJson,
           ],
@@ -15633,6 +15935,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             optPatchId,
+            optIsOlderVersionAcknowledged,
             optFromJson,
           ],
         },
@@ -15823,6 +16126,7 @@ const completionSpec: Fig.Spec = {
             optIsDiagnosticsEventsEnabled,
             optIsHealthMonitoringEnabled,
             optIsIncidentLogsEnabled,
+            optIsOlderVersionAcknowledged,
             optFromJson,
           ],
         },
@@ -15898,6 +16202,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "patch-history",
+      description: "The record of a patch action on a specified target",
       subcommands: [
         {
           name: "get-db-home",
@@ -16895,8 +17200,7 @@ const completionSpec: Fig.Spec = {
             optExternalDbConnectorId2,
             {
               name: "--external-pdb-id",
-              description:
-                "The OCID of the external pluggable database. required",
+              description: "The OCID of the external pluggable database",
               args: { name: "external-pdb-id" },
               isRequired: true,
             },
@@ -17089,8 +17393,7 @@ const completionSpec: Fig.Spec = {
             optExternalDbConnectorId2,
             {
               name: "--external-non-cdb-id",
-              description:
-                "The OCID of the external non-container database. required",
+              description: "The OCID of the external non-container database",
               args: { name: "external-non-cdb-id" },
               isRequired: true,
             },
@@ -17281,13 +17584,13 @@ const completionSpec: Fig.Spec = {
             "Details of operations performed to convert a non-container database to pluggable database",
           options: [
             optDatabaseId,
+            optFromJson,
             {
               name: "--history-id",
               description: "The database conversion history OCID",
               args: { name: "history-id" },
               isRequired: true,
             },
-            optFromJson,
           ],
         },
       ],

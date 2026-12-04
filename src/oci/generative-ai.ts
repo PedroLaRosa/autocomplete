@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -82,7 +82,7 @@ const optForce: Fig.Option = {
   description: "Perform update without prompting for confirmation",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -197,7 +197,7 @@ const optWaitForState3: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Owning compartment OCID for a ConversationStore",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -311,7 +311,7 @@ const optVectorStoreId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Owning compartment OCID for a SemanticStore",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -503,7 +503,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optHostedApplicationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the hosted application to",
               args: { name: "compartment-id" },
@@ -530,7 +530,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID for the Hosted Application",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -794,7 +794,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the SemanticStores given specific filter",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -1290,7 +1290,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optEndpointId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the endpoint to",
               args: { name: "compartment-id" },
@@ -1305,7 +1305,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates an endpoint",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID to create the endpoint in",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1409,7 +1409,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSemanticStoreId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the SemanticStore to",
               args: { name: "compartment-id" },
@@ -1716,7 +1716,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optModelId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID to create the model in",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1731,7 +1731,7 @@ const completionSpec: Fig.Spec = {
             "Creates a custom model by fine-tuning a base model with your own dataset",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID for fine-tuned models",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2010,7 +2010,7 @@ const completionSpec: Fig.Spec = {
             },
             optDisplayName,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID to create the hosted deployment in",
               args: { name: "compartment-id" },
@@ -2034,7 +2034,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDisplayName,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID to create the hosted deployment in",
               args: { name: "compartment-id" },
@@ -2210,7 +2210,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optImportedModelId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The destination compartment OCID",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2262,7 +2262,7 @@ const completionSpec: Fig.Spec = {
           description: "Import a model from ModelDataSource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID from which the model is imported",
               args: { name: "compartment-id" },
@@ -2299,6 +2299,7 @@ const completionSpec: Fig.Spec = {
                   "VIDEO_TEXT_TO_TEXT",
                 ],
               },
+              isRepeatable: true,
             },
             optFreeformTags,
             optDefinedTags,
@@ -2339,7 +2340,7 @@ const completionSpec: Fig.Spec = {
           description: "Import a model from ModelDataSource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID from which the model is imported",
               args: { name: "compartment-id" },
@@ -2376,6 +2377,7 @@ const completionSpec: Fig.Spec = {
                   "VIDEO_TEXT_TO_TEXT",
                 ],
               },
+              isRepeatable: true,
             },
             optFreeformTags,
             optDefinedTags,
@@ -2384,21 +2386,21 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--bucket-name",
-              description: "The name of the Object Storage bucket. required",
+              description: "The name of the Object Storage bucket",
               args: { name: "bucket-name" },
               isRequired: true,
             },
             {
               name: "--namespace",
               description:
-                "The namespace of the Object Storage where the files are stored. required",
+                "The namespace of the Object Storage where the files are stored",
               args: { name: "namespace" },
               isRequired: true,
             },
             {
               name: "--prefix-name",
               description:
-                "The prefix path (or folder) within the bucket where files are located. required",
+                "The prefix path (or folder) within the bucket where files are located",
               args: { name: "prefix-name" },
               isRequired: true,
             },
@@ -2588,7 +2590,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optHostedApplicationIamId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the hosted application to",
               args: { name: "compartment-id" },
@@ -2610,7 +2612,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID for the Hosted Application",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2688,7 +2690,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optGenerativeAiProjectId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the GenerativeAiProject to",
               args: { name: "compartment-id" },
@@ -2703,7 +2705,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a GenerativeAiProject",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Owning compartment OCID for a GenerativeAiProject",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2869,7 +2871,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optGenerativeAiPrivateEndpointId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the target compartment where the private endpoint is moved",
               args: { name: "compartment-id" },
@@ -2887,7 +2889,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a Generative AI private endpoint",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the private endpoint is created",
               args: { name: "compartment-id" },
@@ -3089,7 +3091,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optRoutingProfileId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the routing profile to",
               args: { name: "compartment-id" },
@@ -3105,7 +3107,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDisplayName3,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the routing profile",
               args: { name: "compartment-id" },
@@ -3180,7 +3182,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optApiKeyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the APIKey to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -3195,7 +3197,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDisplayName3,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID to create the apiKey in",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -3313,7 +3315,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDedicatedAiClusterId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the dedicated AI cluster to",
               args: { name: "compartment-id" },
@@ -3335,7 +3337,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID to create the dedicated AI cluster in",
               args: { name: "compartment-id" },
@@ -3431,7 +3433,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optHostedApplicationStorageId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the hosted application storage to",
               args: { name: "compartment-id" },
@@ -3447,7 +3449,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDisplayName3,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID to create the hosted application in",
               args: { name: "compartment-id" },

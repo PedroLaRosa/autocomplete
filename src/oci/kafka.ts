@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -77,7 +77,7 @@ const optKafkaClusterConfigId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -260,7 +260,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optKafkaClusterId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the KafkaCluster to",
               args: { name: "compartment-id" },
@@ -278,7 +278,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a KafkaCluster",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the KafkaCluster in",
               args: { name: "compartment-id" },
@@ -372,7 +372,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optKafkaClusterId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the superuser secret",
               args: { name: "compartment-id" },
@@ -621,7 +621,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optKafkaClusterConfigId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the KafkaClusterConfig to",
               args: { name: "compartment-id" },
@@ -636,7 +636,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a KafkaClusterConfig",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the KafkaClusterConfig in",
               args: { name: "compartment-id" },

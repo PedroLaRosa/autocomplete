@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -45,7 +45,7 @@ const optWaitForState: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -243,7 +243,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new costAnomaly Monitor",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -351,7 +351,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new CostAlert Subscription",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,

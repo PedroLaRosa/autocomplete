@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -11,7 +11,7 @@ const optServingMode: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of compartment in which to call the Generative AI service to chat",
   args: { name: "compartment-id" },
@@ -60,13 +60,13 @@ const optChatRequestTopP: Fig.Option = {
   args: { name: "chat-request-top-p" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment to apply guardrails",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment to call into the Generative AI service LLMs",
   args: { name: "compartment-id" },
@@ -134,7 +134,7 @@ const completionSpec: Fig.Spec = {
           description: "Generates a text response based on the user prompt",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of compartment in which to call the Generative AI service to generate text",
               args: { name: "compartment-id" },
@@ -219,7 +219,7 @@ const completionSpec: Fig.Spec = {
           description: "Generates a text response based on the user prompt",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of compartment in which to call the Generative AI service to generate text",
               args: { name: "compartment-id" },
@@ -373,7 +373,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optServingMode,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of compartment in which to call the Generative AI service to create text embeddings",
               args: { name: "compartment-id" },
@@ -410,6 +410,7 @@ const completionSpec: Fig.Spec = {
                   "base64",
                 ],
               },
+              isRepeatable: true,
             },
             {
               name: "--output-dimensions",
@@ -501,7 +502,7 @@ const completionSpec: Fig.Spec = {
             },
             optServingMode,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of compartment in which to call the Generative AI service to summarize text",
               args: { name: "compartment-id" },

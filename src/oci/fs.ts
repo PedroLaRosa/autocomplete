@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -158,7 +158,7 @@ const optAvailabilityDomain: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -280,7 +280,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optFilesystemSnapshotPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the file system snapshot policy to",
               args: { name: "compartment-id" },
@@ -304,7 +304,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the file system snapshot policy",
               args: { name: "compartment-id" },
@@ -486,7 +486,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optReplicationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the replication to",
               args: { name: "compartment-id" },
@@ -502,7 +502,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new replication in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the replication",
               args: { name: "compartment-id" },
@@ -663,7 +663,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optFileSystemId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the file system to",
               args: { name: "compartment-id" },
@@ -687,7 +687,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the file system in",
               args: { name: "compartment-id" },
@@ -1032,7 +1032,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOutboundConnectorId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the outbound connector to",
               args: { name: "compartment-id" },
@@ -1127,7 +1127,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the outbound connector",
               args: { name: "compartment-id" },
@@ -1353,7 +1353,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optMountTargetId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the mount target to",
               args: { name: "compartment-id" },
@@ -1377,7 +1377,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the mount target",
               args: { name: "compartment-id" },
@@ -1670,7 +1670,7 @@ const completionSpec: Fig.Spec = {
             "Lists export resources by compartment, file system, or export set",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
             },
@@ -1828,7 +1828,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "filesystem-snapshot-policy-id" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
             },

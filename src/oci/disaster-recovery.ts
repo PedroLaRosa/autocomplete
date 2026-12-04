@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -194,7 +194,7 @@ const completionSpec: Fig.Spec = {
             "Move the DR protection group identified by drProtectionGroupId to a different compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the DR protection group should be moved",
               args: { name: "compartment-id" },
@@ -213,7 +213,7 @@ const completionSpec: Fig.Spec = {
           description: "Create a DR protection group",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the DR protection group",
               args: { name: "compartment-id" },
@@ -284,7 +284,7 @@ const completionSpec: Fig.Spec = {
             "Get a summary list of all DR protection groups in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID (OCID) of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -990,7 +990,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the work requests in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID (OCID) of the compartment in which to list resources",
               args: { name: "compartment-id" },

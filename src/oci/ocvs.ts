@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -93,7 +93,7 @@ const optForce2: Fig.Option = {
   description: "Perform update without prompting for confirmation",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -153,7 +153,7 @@ const optClusterId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment as optional parameter",
   args: { name: "compartment-id" },
 };
@@ -229,7 +229,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optByolId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the BYOL to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -244,7 +244,7 @@ const completionSpec: Fig.Spec = {
             "Creates an Oracle Cloud VMware Solution Bring-You-Own-License (BYOL)",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment that contains the BYOL",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -467,7 +467,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optByolAllocationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the BYOL Allocation to",
               args: { name: "compartment-id" },
@@ -497,7 +497,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the BYOL Allocation",
               args: { name: "compartment-id" },
@@ -863,7 +863,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDatastoreId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Datastore to",
               args: { name: "compartment-id" },
@@ -878,7 +878,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a Oracle Cloud VMware Solution Datastore",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the Datastore",
               args: { name: "compartment-id" },
@@ -1050,7 +1050,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDatastoreClusterId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Datastore Cluster to",
               args: { name: "compartment-id" },
@@ -1072,7 +1072,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the Datastore Cluster",
               args: { name: "compartment-id" },
@@ -1478,7 +1478,11 @@ const completionSpec: Fig.Spec = {
             optCompartmentId2,
             optAll,
             optPageSize,
-            { name: "--compute-id", args: { name: "compute-id" } },
+            {
+              name: "--compute-id",
+              description: "The OCID of the Compute instance",
+              args: { name: "compute-id" },
+            },
             optFromJson,
           ],
         },
@@ -1638,7 +1642,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSddcId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the SDDC to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1653,7 +1657,7 @@ const completionSpec: Fig.Spec = {
             "Creates an Oracle Cloud VMware Solution software-defined data center (SDDC)",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to contain the SDDC",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1990,7 +1994,7 @@ const completionSpec: Fig.Spec = {
         "An error encountered while executing an operation that is tracked by a work request",
       subcommands: [
         {
-          name: "list",
+          name: "list-errors",
           description: "Lists the errors for the specified work request",
           options: [
             optWorkRequestId,

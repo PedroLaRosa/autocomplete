@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -43,7 +43,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAutoScalingConfigurationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the autoscaling configuration to",
               args: { name: "compartment-id" },
@@ -58,7 +58,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates an autoscaling configuration",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the autoscaling configuration",
               args: { name: "compartment-id" },
@@ -117,7 +117,7 @@ const completionSpec: Fig.Spec = {
             "Lists autoscaling configurations in the specifed compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the resource",
               args: { name: "compartment-id" },
@@ -287,6 +287,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--execution-schedule",
+              description: "The schedule for executing the autoscaling policy",
               args: { name: "execution-schedule" },
             },
             optFromJson,

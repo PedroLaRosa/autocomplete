@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -89,7 +89,7 @@ const optSortOrder: Fig.Option = {
   args: { suggestions: ["ASC", "DESC"] },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -121,7 +121,7 @@ const optAgentId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -156,7 +156,7 @@ const optAgentId2: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment to create the knowledge base in",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -234,7 +234,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAgentEndpointId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the endpoint to",
               args: { name: "compartment-id" },
@@ -259,7 +259,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the endpoint in",
               args: { name: "compartment-id" },
@@ -406,7 +406,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the data ingestion job in",
               args: { name: "compartment-id" },
@@ -511,7 +511,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAgentId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the agent to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -528,7 +528,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates an agent",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to create the agent in",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -642,7 +642,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optProvisionedCapacityId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the ProvisionedCapacity to",
               args: { name: "compartment-id" },
@@ -673,7 +673,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the endpoint in",
               args: { name: "compartment-id" },
@@ -803,7 +803,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optKnowledgeBaseId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the KnowledgeBase to",
               args: { name: "compartment-id" },
@@ -1153,7 +1153,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the data source in",
               args: { name: "compartment-id" },
@@ -1262,7 +1262,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the data source in",
               args: { name: "compartment-id" },

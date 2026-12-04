@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -82,7 +82,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityAttributeNamespaceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The Oracle Cloud ID (OCID) of the destination compartment",
               args: { name: "compartment-id" },
@@ -98,7 +98,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new security attribute namespace in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the tenancy containing the security attribute namespace",
               args: { name: "compartment-id" },
@@ -163,7 +163,7 @@ const completionSpec: Fig.Spec = {
             "Lists the security attribute namespaces in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -275,7 +275,7 @@ const completionSpec: Fig.Spec = {
             "Edits the specified list of security attributes for the selected resources",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the bulk edit request is submitted",
               args: { name: "compartment-id" },
@@ -416,7 +416,7 @@ const completionSpec: Fig.Spec = {
             "Lists the security attribute work requests in compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },

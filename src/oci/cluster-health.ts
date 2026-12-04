@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -91,7 +91,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDiagnosisStoreId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Diagnosis to",
               args: { name: "compartment-id" },
@@ -109,7 +109,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a Diagnosis Store",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the Diagnosis in",
               args: { name: "compartment-id" },
@@ -173,7 +173,7 @@ const completionSpec: Fig.Spec = {
           description: "Gets a list of Diagnosis Stores",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -358,7 +358,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the work requests in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },

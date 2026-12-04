@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -119,7 +119,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the work requests in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -149,7 +149,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOceInstanceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the OceInstance should be moved",
               args: { name: "compartment-id" },
@@ -167,7 +167,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new OceInstance",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment Identifier",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -214,7 +214,12 @@ const completionSpec: Fig.Spec = {
               description: "OceInstance description",
               args: { name: "description" },
             },
-            { name: "--identity-stripe", args: { name: "json" } },
+            {
+              name: "--identity-stripe",
+              description:
+                "Details of the identity stripe used for OceInstance",
+              args: { name: "json" },
+            },
             {
               name: "--instance-usage-type",
               description: "Instance type based on its usage",
@@ -361,7 +366,7 @@ const completionSpec: Fig.Spec = {
           description: "Returns a list of OceInstances",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },

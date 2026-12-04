@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -93,7 +93,7 @@ const optWaitForState: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "A filter to return only resources that exist in the compartment, identified by OCID",
   args: { name: "compartment-id" },
@@ -157,7 +157,7 @@ const optWaitForState3: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "Unique identifier (OCID) of the compartment in which the stack resides",
   args: { name: "compartment-id" },
@@ -204,7 +204,7 @@ const optTemplateId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment where you want to create the configuration source provider",
   args: { name: "compartment-id" },
@@ -266,7 +266,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optTemplateId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the configuration source provider to",
               args: { name: "compartment-id" },
@@ -342,7 +342,7 @@ const completionSpec: Fig.Spec = {
             "Creates a private template in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing this template",
               args: { name: "compartment-id" },
@@ -429,7 +429,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optStackId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the Stack should be moved",
               args: { name: "compartment-id" },
@@ -1189,7 +1189,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optPrivateEndpointId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the private endpoint to",
               args: { name: "compartment-id" },
@@ -1205,7 +1205,7 @@ const completionSpec: Fig.Spec = {
             "Creates a private endpoint in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing this private endpoint",
               args: { name: "compartment-id" },
@@ -1482,7 +1482,7 @@ const completionSpec: Fig.Spec = {
             "Lists the work requests in the specified compartment or for the specified resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "A filter to return only resources that exist in the compartment, identified by OCID",
               args: { name: "compartment-id" },
@@ -1558,7 +1558,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optConfigurationSourceProviderId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the configuration source provider to",
               args: { name: "compartment-id" },
@@ -2247,7 +2247,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--target-rollback-job-id",
               description:
-                "The OCID of a successful apply job to use for the plan rollback job. required",
+                "The OCID of a successful apply job to use for the plan rollback job",
               args: { name: "target-rollback-job-id" },
               isRequired: true,
             },

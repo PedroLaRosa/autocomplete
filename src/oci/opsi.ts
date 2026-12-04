@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -48,17 +48,17 @@ const optLimit: Fig.Option = {
   description: "For list pagination",
   args: { name: "integer" },
 };
-const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
-  description: "The OCID of the compartment",
-  args: { name: "compartment-id" },
-  isRequired: true,
-};
 const optSortOrder: Fig.Option = {
   name: "--sort-order",
   description:
     "The sort order to use, either ascending (ASC) or descending (DESC)",
   args: { suggestions: ["ASC", "DESC"] },
+};
+const optCompartmentId: Fig.Option = {
+  name: ["--compartment-id", "-c"],
+  description: "The OCID of the compartment",
+  args: { name: "compartment-id" },
+  isRequired: true,
 };
 const optDefinedTags: Fig.Option = {
   name: "--defined-tags",
@@ -133,7 +133,7 @@ const optDatabaseInsightId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
 };
@@ -398,21 +398,6 @@ const optId4: Fig.Option = {
   args: { name: "id" },
   isRepeatable: true,
 };
-const optQueryBindParams: Fig.Option = {
-  name: "--query-bind-params",
-  description: "List of bind parameters to be applied in the query",
-  args: { name: "json" },
-};
-const optQueryQueryExecutionTimeoutInSeconds: Fig.Option = {
-  name: "--query-query-execution-timeout-in-seconds",
-  description:
-    "Timeout (in seconds) to be set for the data object query execution",
-  args: { name: "query-query-execution-timeout-in-seconds" },
-};
-const optQueryTimeFilters: Fig.Option = {
-  name: "--query-time-filters",
-  args: { name: "json" },
-};
 const optResourceType: Fig.Option = {
   name: "--resource-type",
   description: "Filter by resource",
@@ -420,7 +405,7 @@ const optResourceType: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment Identifier of database",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -449,7 +434,7 @@ const optResourceMetric2: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
@@ -528,18 +513,6 @@ const optSortBy: Fig.Option = {
   description: "The field to sort by",
   args: { suggestions: ["timeCreated", "displayName"] },
 };
-const optWarehouseId: Fig.Option = {
-  name: "--warehouse-id",
-  description: "The OCID of a Warehouse",
-  args: { name: "warehouse-id" },
-  isRequired: true,
-};
-const optWarehouseType: Fig.Option = {
-  name: "--warehouse-type",
-  description: "Type of the Warehouse",
-  args: { suggestions: ["awrHubs"] },
-  isRequired: true,
-};
 const optCategoryName: Fig.Option = {
   name: "--category-name",
   description: "Optional value filter to match the finding category exactly",
@@ -567,16 +540,6 @@ const optConnectionCredentialDetails: Fig.Option = {
   name: "--connection-credential-details",
   args: { name: "json" },
   isRequired: true,
-};
-const optDataObjectIdentifier: Fig.Option = {
-  name: "--data-object-identifier",
-  description: "Unique OPSI data object identifier",
-  args: { name: "data-object-identifier" },
-};
-const optDataObjects: Fig.Option = {
-  name: "--data-objects",
-  description: "Details of OPSI data objects used in the query",
-  args: { name: "json" },
 };
 const optDatabaseResourceType: Fig.Option = {
   name: "--database-resource-type",
@@ -634,7 +597,7 @@ const optOpsiConfigurationId: Fig.Option = {
 };
 const optOpsiPrivateEndpointId2: Fig.Option = {
   name: "--opsi-private-endpoint-id",
-  description: "The OCID of the Operation Insights private endpoint. required",
+  description: "The OCID of the Operation Insights private endpoint",
   args: { name: "opsi-private-endpoint-id" },
   isRequired: true,
 };
@@ -643,50 +606,19 @@ const optPasswordSecretId: Fig.Option = {
   description: "The secret OCID mapping to the database credentials",
   args: { name: "password-secret-id" },
 };
-const optQueryFromClause: Fig.Option = {
-  name: "--query-from-clause",
-  description:
-    "Unique data object name that will be added into the FROM clause of the query",
-  args: { name: "query-from-clause" },
-};
-const optQueryGroupByList: Fig.Option = {
-  name: "--query-group-by-list",
-  description:
-    "List of items to be added into the GROUP BY clause of the query; items will be added with comma separation",
+const optQueryBindParams: Fig.Option = {
+  name: "--query-bind-params",
+  description: "List of bind parameters to be applied in the query",
   args: { name: "json" },
 };
-const optQueryHavingConditionsList: Fig.Option = {
-  name: "--query-having-conditions-list",
+const optQueryQueryExecutionTimeoutInSeconds: Fig.Option = {
+  name: "--query-query-execution-timeout-in-seconds",
   description:
-    "List of items to be added into the HAVING clause of the query; items will be added with AND separation",
-  args: { name: "json" },
+    "Timeout (in seconds) to be set for the data object query execution",
+  args: { name: "query-query-execution-timeout-in-seconds" },
 };
-const optQueryOrderByList: Fig.Option = {
-  name: "--query-order-by-list",
-  description:
-    "List of items to be added into the ORDER BY clause of the query; items will be added with comma separation",
-  args: { name: "json" },
-};
-const optQuerySelectList: Fig.Option = {
-  name: "--query-select-list",
-  description:
-    "List of items to be added into the SELECT clause of the query; items will be added with comma separation",
-  args: { name: "json" },
-};
-const optQueryStatement: Fig.Option = {
-  name: "--query-statement",
-  description:
-    "SQL query statement with standard Oracle supported SQL syntax. - When Warehouse (e.g",
-  args: { name: "query-statement" },
-};
-const optQueryWhereConditionsList: Fig.Option = {
-  name: "--query-where-conditions-list",
-  description:
-    "List of items to be added into the WHERE clause of the query; items will be added with AND separation",
-  args: { name: "json" },
-};
-const optResourceFilters: Fig.Option = {
-  name: "--resource-filters",
+const optQueryTimeFilters: Fig.Option = {
+  name: "--query-time-filters",
   args: { name: "json" },
 };
 const optRole: Fig.Option = {
@@ -713,13 +645,13 @@ const optUtilizationLevel: Fig.Option = {
   },
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment Identifier of Exadata insight",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId6: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment Identifier of host",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -809,6 +741,18 @@ const optSessionType: Fig.Option = {
     "The optional query parameter to filter ASH activities by FOREGROUND or BACKGROUND",
   args: { suggestions: ["FOREGROUND", "BACKGROUND", "ALL"] },
 };
+const optWarehouseId: Fig.Option = {
+  name: "--warehouse-id",
+  description: "The OCID of a Warehouse",
+  args: { name: "warehouse-id" },
+  isRequired: true,
+};
+const optWarehouseType: Fig.Option = {
+  name: "--warehouse-type",
+  description: "Type of the Warehouse",
+  args: { suggestions: ["awrHubs"] },
+  isRequired: true,
+};
 const completionSpec: Fig.Spec = {
   name: "opsi",
   description: "Ops Insights",
@@ -838,7 +782,7 @@ const completionSpec: Fig.Spec = {
             "Create a Enterprise Manager bridge in Operations Insights",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "Compartment identifier of the Enterprise Manager bridge",
               args: { name: "compartment-id" },
@@ -1040,19 +984,57 @@ const completionSpec: Fig.Spec = {
             "Queries an OPSI data object with the inputs provided and sends the result set back",
           options: [
             optCompartmentId,
-            optDataObjectIdentifier,
-            optDataObjects,
-            optResourceFilters,
+            {
+              name: "--data-object-identifier",
+              description: "Unique OPSI data object identifier",
+              args: { name: "data-object-identifier" },
+            },
+            {
+              name: "--data-objects",
+              description: "Details of OPSI data objects used in the query",
+              args: { name: "json" },
+            },
+            { name: "--resource-filters", args: { name: "json" } },
             optLimit,
             optPage,
             optQueryBindParams,
             optQueryQueryExecutionTimeoutInSeconds,
-            optQuerySelectList,
-            optQueryFromClause,
-            optQueryWhereConditionsList,
-            optQueryGroupByList,
-            optQueryHavingConditionsList,
-            optQueryOrderByList,
+            {
+              name: "--query-select-list",
+              description:
+                "List of items to be added into the SELECT clause of the query; items will be added with comma separation",
+              args: { name: "json" },
+            },
+            {
+              name: "--query-from-clause",
+              description:
+                "Unique data object name that will be added into the FROM clause of the query",
+              args: { name: "query-from-clause" },
+            },
+            {
+              name: "--query-where-conditions-list",
+              description:
+                "List of items to be added into the WHERE clause of the query; items will be added with AND separation",
+              args: { name: "json" },
+            },
+            {
+              name: "--query-group-by-list",
+              description:
+                "List of items to be added into the GROUP BY clause of the query; items will be added with comma separation",
+              args: { name: "json" },
+            },
+            {
+              name: "--query-having-conditions-list",
+              description:
+                "List of items to be added into the HAVING clause of the query; items will be added with AND separation",
+              args: { name: "json" },
+            },
+            {
+              name: "--query-order-by-list",
+              description:
+                "List of items to be added into the ORDER BY clause of the query; items will be added with comma separation",
+              args: { name: "json" },
+            },
             optQueryTimeFilters,
             optFromJson,
           ],
@@ -1063,55 +1045,27 @@ const completionSpec: Fig.Spec = {
             "Queries an OPSI data object with the inputs provided and sends the result set back",
           options: [
             optCompartmentId,
-            optDataObjectIdentifier,
-            optDataObjects,
-            optResourceFilters,
+            {
+              name: "--data-object-identifier",
+              description: "Unique OPSI data object identifier",
+              args: { name: "data-object-identifier" },
+            },
+            {
+              name: "--data-objects",
+              description: "Details of OPSI data objects used in the query",
+              args: { name: "json" },
+            },
+            { name: "--resource-filters", args: { name: "json" } },
             optLimit,
             optPage,
             optQueryBindParams,
             optQueryQueryExecutionTimeoutInSeconds,
-            optQueryStatement,
-            optQueryTimeFilters,
-            optFromJson,
-          ],
-        },
-        {
-          name: "query-opsi-data-object-data-data-object-templatized-query",
-          description:
-            "Queries an OPSI data object with the inputs provided and sends the result set back",
-          options: [
-            optCompartmentId,
-            optDataObjectIdentifier,
-            optDataObjects,
-            optResourceFilters,
-            optLimit,
-            optPage,
-            optQueryBindParams,
-            optQueryQueryExecutionTimeoutInSeconds,
-            optQuerySelectList,
-            optQueryFromClause,
-            optQueryWhereConditionsList,
-            optQueryGroupByList,
-            optQueryHavingConditionsList,
-            optQueryOrderByList,
-            optQueryTimeFilters,
-            optFromJson,
-          ],
-        },
-        {
-          name: "query-opsi-data-object-data-data-object-standard-query",
-          description:
-            "Queries an OPSI data object with the inputs provided and sends the result set back",
-          options: [
-            optCompartmentId,
-            optDataObjectIdentifier,
-            optDataObjects,
-            optResourceFilters,
-            optLimit,
-            optPage,
-            optQueryBindParams,
-            optQueryQueryExecutionTimeoutInSeconds,
-            optQueryStatement,
+            {
+              name: "--query-statement",
+              description:
+                "SQL query statement with standard Oracle supported SQL syntax. - When Warehouse (e.g",
+              args: { name: "query-statement" },
+            },
             optQueryTimeFilters,
             optFromJson,
           ],
@@ -2616,7 +2570,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optNewsReportId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource will be moved",
               args: { name: "compartment-id" },
@@ -2658,7 +2612,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "Compartment Identifier where the news report will be created",
               args: { name: "compartment-id" },
@@ -3051,7 +3005,12 @@ const completionSpec: Fig.Spec = {
             optPage,
             optQueryBindParams,
             optQueryQueryExecutionTimeoutInSeconds,
-            optQueryStatement,
+            {
+              name: "--query-statement",
+              description:
+                "SQL query statement with standard Oracle supported SQL syntax. - When Warehouse (e.g",
+              args: { name: "query-statement" },
+            },
             optQueryTimeFilters,
             optFromJson,
           ],
@@ -3067,49 +3026,42 @@ const completionSpec: Fig.Spec = {
             optPage,
             optQueryBindParams,
             optQueryQueryExecutionTimeoutInSeconds,
-            optQuerySelectList,
-            optQueryFromClause,
-            optQueryWhereConditionsList,
-            optQueryGroupByList,
-            optQueryHavingConditionsList,
-            optQueryOrderByList,
-            optQueryTimeFilters,
-            optFromJson,
-          ],
-        },
-        {
-          name: "query-warehouse-data-object-data-data-object-templatized-query",
-          description:
-            "Queries Warehouse data objects (e.g: views, tables) with the inputs provided and sends the result set back",
-          options: [
-            optWarehouseType,
-            optWarehouseId,
-            optLimit,
-            optPage,
-            optQueryBindParams,
-            optQueryQueryExecutionTimeoutInSeconds,
-            optQuerySelectList,
-            optQueryFromClause,
-            optQueryWhereConditionsList,
-            optQueryGroupByList,
-            optQueryHavingConditionsList,
-            optQueryOrderByList,
-            optQueryTimeFilters,
-            optFromJson,
-          ],
-        },
-        {
-          name: "query-warehouse-data-object-data-data-object-standard-query",
-          description:
-            "Queries Warehouse data objects (e.g: views, tables) with the inputs provided and sends the result set back",
-          options: [
-            optWarehouseType,
-            optWarehouseId,
-            optLimit,
-            optPage,
-            optQueryBindParams,
-            optQueryQueryExecutionTimeoutInSeconds,
-            optQueryStatement,
+            {
+              name: "--query-select-list",
+              description:
+                "List of items to be added into the SELECT clause of the query; items will be added with comma separation",
+              args: { name: "json" },
+            },
+            {
+              name: "--query-from-clause",
+              description:
+                "Unique data object name that will be added into the FROM clause of the query",
+              args: { name: "query-from-clause" },
+            },
+            {
+              name: "--query-where-conditions-list",
+              description:
+                "List of items to be added into the WHERE clause of the query; items will be added with AND separation",
+              args: { name: "json" },
+            },
+            {
+              name: "--query-group-by-list",
+              description:
+                "List of items to be added into the GROUP BY clause of the query; items will be added with comma separation",
+              args: { name: "json" },
+            },
+            {
+              name: "--query-having-conditions-list",
+              description:
+                "List of items to be added into the HAVING clause of the query; items will be added with AND separation",
+              args: { name: "json" },
+            },
+            {
+              name: "--query-order-by-list",
+              description:
+                "List of items to be added into the ORDER BY clause of the query; items will be added with comma separation",
+              args: { name: "json" },
+            },
             optQueryTimeFilters,
             optFromJson,
           ],
@@ -3658,7 +3610,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOpsiConfigurationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -5625,7 +5577,7 @@ const completionSpec: Fig.Spec = {
           description: "Enables a database in Operations Insights",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID of the Private service accessed database",
               args: { name: "compartment-id" },
@@ -5790,7 +5742,7 @@ const completionSpec: Fig.Spec = {
           description: "Enables a database in Operations Insights",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID of the External Database",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -5956,7 +5908,7 @@ const completionSpec: Fig.Spec = {
           description: "Enables a database in Operations Insights",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID of the Autonomous Database",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -6801,7 +6753,7 @@ const completionSpec: Fig.Spec = {
             "Moves a private endpoint from one compartment to another",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The new compartment OCID of the Private service accessed database",
               args: { name: "compartment-id" },
@@ -6826,7 +6778,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID of the Private service accessed database",
               args: { name: "compartment-id" },

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -21,7 +21,7 @@ const optAll: Fig.Option = {
   description: "Fetches all pages of results",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -239,7 +239,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAnnouncementSubscriptionId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which you want to move the announcement subscription",
               args: { name: "compartment-id" },
@@ -261,7 +261,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the announcement subscription",
               args: { name: "compartment-id" },
@@ -532,7 +532,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "boolean", suggestions: ["true", "false"] },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment for which you want to manage announcement email preferences",
               args: { name: "compartment-id" },
@@ -606,7 +606,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "boolean", suggestions: ["true", "false"] },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment for which you want to manage announcement email preferences",
               args: { name: "compartment-id" },

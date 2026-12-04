@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -82,7 +82,7 @@ const optLimit: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment OCID",
   args: { name: "compartment-id" },
 };
@@ -161,7 +161,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optProtectionPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the Protection Policy should be moved",
               args: { name: "compartment-id" },
@@ -192,7 +192,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment Identifier",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -462,7 +462,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optRecoveryServiceSubnetId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the Recovery Service subnet should be moved",
               args: { name: "compartment-id" },
@@ -494,7 +494,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -699,7 +699,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optProtectedDatabaseId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the protected database should be moved",
               args: { name: "compartment-id" },
@@ -776,7 +776,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the protected database",
               args: { name: "compartment-id" },

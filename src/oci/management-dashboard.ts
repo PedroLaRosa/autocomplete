@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -56,7 +56,7 @@ const optAll: Fig.Option = {
   description: "Fetches all pages of results",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -119,7 +119,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optManagementDashboardId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment to which the dashboard is being moved",
               args: { name: "compartment-id" },
@@ -175,7 +175,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment in which the dashboard resides",
               args: { name: "compartment-id" },
@@ -371,7 +371,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "description" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment in which the dashboard resides",
               args: { name: "compartment-id" },
@@ -512,7 +512,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optManagementSavedSearchId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment to which the saved search is being moved",
               args: { name: "compartment-id" },
@@ -556,7 +556,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment in which the saved search resides",
               args: { name: "compartment-id" },
@@ -751,7 +751,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "provider-name" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment in which the saved search resides",
               args: { name: "compartment-id" },

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -75,7 +75,7 @@ const optPageSize: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -227,7 +227,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAwsIdentityConnectorId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment to contain the Oracle DB AWS Identity Connector resource",
               args: { name: "compartment-id" },
@@ -251,7 +251,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains Oracle DB AWS Identity Connector resource",
               args: { name: "compartment-id" },
@@ -428,7 +428,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAwsKeyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment to contain the Oracle DB AWS Key resource",
               args: { name: "compartment-id" },
@@ -445,7 +445,7 @@ const completionSpec: Fig.Spec = {
           description: "Create DB AWS Key resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains Oracle DB AWS Key resource",
               args: { name: "compartment-id" },
@@ -656,7 +656,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAwsKeyPoolId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment to contain the Oracle DB AWS Key Pool resource",
               args: { name: "compartment-id" },
@@ -673,7 +673,7 @@ const completionSpec: Fig.Spec = {
           description: "Create DB AWS Key Pool resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The Compartment OCID that contains this Oracle DB AWS Pool resource",
               args: { name: "compartment-id" },
@@ -828,7 +828,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbGcpIdentityConnectorId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the Oracle DB GCP Identity Connector resource",
               args: { name: "compartment-id" },
@@ -852,7 +852,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the Oracle DB GCP Identity Connector resource",
               args: { name: "compartment-id" },
@@ -1052,7 +1052,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbGcpKeyRingId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID where the Oracle DB GCP Key Ring resource resides",
               args: { name: "compartment-id" },
@@ -1070,7 +1070,7 @@ const completionSpec: Fig.Spec = {
             "Creates DB GCP Key Rings based on the provided information and retrieves the associated keys",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID where the Oracle DB GCP Key Ring resource resides",
               args: { name: "compartment-id" },
@@ -1319,7 +1319,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optMultiCloudResourceDiscoveryId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment that contains Multicloud Resource Discovery resource",
               args: { name: "compartment-id" },
@@ -1340,7 +1340,7 @@ const completionSpec: Fig.Spec = {
             "Discovers Multicloud Resource and their associated resources based on the information provided",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains Multicloud Resource Discovery resource",
               args: { name: "compartment-id" },
@@ -1472,7 +1472,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optMultiCloudResourceDiscoveryId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains Multicloud Resource Discovery resource",
               args: { name: "compartment-id" },
@@ -1517,7 +1517,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureBlobContainerId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "He OCID of the compartment that contains the Oracle DB Azure Blob Container resource",
               args: { name: "compartment-id" },
@@ -1537,7 +1537,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates Oracle DB Azure Blob Container resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of Oracle DB Azure Blob Container resource",
               args: { name: "compartment-id" },
@@ -1644,7 +1644,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureBlobContainerId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the Oracle DB Azure Blob Container resource",
               args: { name: "compartment-id" },
@@ -1690,7 +1690,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureBlobMountId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the new compartment to contain the Oracle DB Azure Blob Mount resource",
               args: { name: "compartment-id" },
@@ -1710,7 +1710,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates Oracle DB Azure Blob Mount resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "TThe OCID of the compartment that contains Oracle DB Azure Blob Mount resource",
               args: { name: "compartment-id" },
@@ -1813,7 +1813,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureBlobMountId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains Oracle DB Azure Blob Mount resource",
               args: { name: "compartment-id" },
@@ -1859,7 +1859,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureConnectorId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment to contain the Oracle DB Azure Connector resource",
               args: { name: "compartment-id" },
@@ -1880,7 +1880,7 @@ const completionSpec: Fig.Spec = {
             "Creates Oracle DB Azure Connector resource and configured Azure Identity in Oracle Database resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains Oracle DB Azure Connector resource",
               args: { name: "compartment-id" },
@@ -2021,7 +2021,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureConnectorId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains Oracle DB Azure Connector resource",
               args: { name: "compartment-id" },
@@ -2140,7 +2140,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureVaultId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment to contain the Oracle DB Azure Vault resource",
               args: { name: "compartment-id" },
@@ -2160,7 +2160,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates DB Azure Vault resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains DB Azure Vault resource",
               args: { name: "compartment-id" },
@@ -2317,7 +2317,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureVaultId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains this Oracle DB Azure Vault resource",
               args: { name: "compartment-id" },
@@ -2394,7 +2394,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureVaultAssociationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment to contain the Oracle DB Azure Vault Association resource",
               args: { name: "compartment-id" },
@@ -2414,7 +2414,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates Oracle DB Azure Vault Association resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains Oracle DB Azure Vault Association resource",
               args: { name: "compartment-id" },
@@ -2511,7 +2511,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOracleDbAzureVaultAssociationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains Oracle DB Azure Vault Association resource",
               args: { name: "compartment-id" },

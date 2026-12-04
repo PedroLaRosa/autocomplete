@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -58,7 +58,7 @@ const optAll: Fig.Option = {
   description: "Fetches all pages of results",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of a compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -121,7 +121,7 @@ const optApplicationId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -526,7 +526,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists all Sql Endpoints in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to query resources",
               args: { name: "compartment-id" },
@@ -1326,7 +1326,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSqlEndpointId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -1344,7 +1344,7 @@ const completionSpec: Fig.Spec = {
           description: "Create a new Sql Endpoint",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The identifier of the compartment used with the SQL Endpoint",
               args: { name: "compartment-id" },

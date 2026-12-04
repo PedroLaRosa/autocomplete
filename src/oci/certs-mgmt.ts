@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -166,13 +166,13 @@ const optCaBundleId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "A filter that returns only resources that match the given compartment OCID",
   args: { name: "compartment-id" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment in which you want to create the CA",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -220,18 +220,18 @@ const optSubject: Fig.Option = {
 };
 const optVersionNumber: Fig.Option = {
   name: "--version-number",
-  description: "The version number of the certificate authority (CA). required",
+  description: "The version number of the certificate authority (CA)",
   args: { name: "integer" },
   isRequired: true,
 };
 const optVersionNumber2: Fig.Option = {
   name: "--version-number",
-  description: "The version number of the certificate. required",
+  description: "The version number of the certificate",
   args: { name: "integer" },
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment where you want to create the certificate",
   args: { name: "compartment-id" },
@@ -244,7 +244,7 @@ const optCurrentVersionNumber: Fig.Option = {
 };
 const optIssuerCertificateAuthorityId: Fig.Option = {
   name: "--issuer-certificate-authority-id",
-  description: "The OCID of the private CA. required",
+  description: "The OCID of the private CA",
   args: { name: "issuer-certificate-authority-id" },
   isRequired: true,
 };
@@ -407,7 +407,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCertificateAuthorityId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the CA should move",
               args: { name: "compartment-id" },
@@ -610,7 +610,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--certificate-pem",
               description:
-                "The externally signed certificate (in PEM format) for the imported root CA. required",
+                "The externally signed certificate (in PEM format) for the imported root CA",
               args: { name: "certificate-pem" },
               isRequired: true,
             },
@@ -637,8 +637,7 @@ const completionSpec: Fig.Spec = {
             optVersionName,
             {
               name: "--issuer-certificate-authority-id",
-              description:
-                "The OCID of the private, external issuer CA. required",
+              description: "The OCID of the private, external issuer CA",
               args: { name: "issuer-certificate-authority-id" },
               isRequired: true,
             },
@@ -670,7 +669,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--certificate-pem",
               description:
-                "The externally signed certificate (in PEM format) for the CA. required",
+                "The externally signed certificate (in PEM format) for the CA",
               args: { name: "certificate-pem" },
               isRequired: true,
             },
@@ -720,7 +719,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCertificateId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the certificate should move",
               args: { name: "compartment-id" },
@@ -791,21 +790,21 @@ const completionSpec: Fig.Spec = {
             {
               name: "--cert-chain-pem",
               description:
-                "The certificate chain (in PEM format) for the imported certificate. required",
+                "The certificate chain (in PEM format) for the imported certificate",
               args: { name: "cert-chain-pem" },
               isRequired: true,
             },
             {
               name: "--certificate-pem",
               description:
-                "The certificate (in PEM format) for the imported certificate. required",
+                "The certificate (in PEM format) for the imported certificate",
               args: { name: "certificate-pem" },
               isRequired: true,
             },
             {
               name: "--private-key-pem",
               description:
-                "The private key (in PEM format) for the imported certificate. required",
+                "The private key (in PEM format) for the imported certificate",
               args: { name: "private-key-pem" },
               isRequired: true,
             },
@@ -896,8 +895,7 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--csr-pem",
-              description:
-                "The certificate signing request (in PEM format). required",
+              description: "The certificate signing request (in PEM format)",
               args: { name: "csr-pem" },
               isRequired: true,
             },
@@ -924,21 +922,21 @@ const completionSpec: Fig.Spec = {
             {
               name: "--cert-chain-pem",
               description:
-                "The certificate chain (in PEM format) for the imported certificate. required",
+                "The certificate chain (in PEM format) for the imported certificate",
               args: { name: "cert-chain-pem" },
               isRequired: true,
             },
             {
               name: "--certificate-pem",
               description:
-                "The certificate (in PEM format) for the imported certificate. required",
+                "The certificate (in PEM format) for the imported certificate",
               args: { name: "certificate-pem" },
               isRequired: true,
             },
             {
               name: "--private-key-pem",
               description:
-                "The private key (in PEM format) for the imported certificate. required",
+                "The private key (in PEM format) for the imported certificate",
               args: { name: "private-key-pem" },
               isRequired: true,
             },
@@ -988,8 +986,7 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--csr-pem",
-              description:
-                "The certificate signing request (in PEM format). required",
+              description: "The certificate signing request (in PEM format)",
               args: { name: "csr-pem" },
               isRequired: true,
             },
@@ -1219,7 +1216,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCaBundleId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the CA bundle should move",
               args: { name: "compartment-id" },
@@ -1241,7 +1238,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment for the CA bundle",
               args: { name: "compartment-id" },
               isRequired: true,

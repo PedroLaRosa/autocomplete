@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -44,7 +44,7 @@ const optWaitIntervalSeconds: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of a table's compartment",
   args: { name: "compartment-id" },
 };
@@ -64,7 +64,7 @@ const optAll: Fig.Option = {
   description: "Fetches all pages of results",
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of a table's compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -85,7 +85,7 @@ const optWorkRequestId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the table's compartment",
   args: { name: "compartment-id" },
 };
@@ -494,7 +494,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment Identifier",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -647,7 +647,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optTableNameOrId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the table's current compartment",
               args: { name: "compartment-id" },
             },
@@ -707,7 +707,7 @@ const completionSpec: Fig.Spec = {
           description: "Execute a SQL query",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "Compartment OCID, to provide context for a table name in the given statement",
               args: { name: "compartment-id" },
