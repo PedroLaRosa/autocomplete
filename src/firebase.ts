@@ -1,7 +1,9 @@
-// Firebase CLI (firebase-tools) v15.37.0 (npm latest, 2026-11-19). Source: command and option definitions in lib/commands/*.js, global options in lib/index.js,
-// experiment gating in lib/experiments.js + lib/commands/index.js, and lib/bin/mcp.js of the npm tarball, parsed statically (the package was not executed).
+// Firebase CLI (firebase-tools) v15.38.1 (npm latest, 2026-12-04). Source: command and option definitions in lib/commands/*.js, global options in lib/index.js,
+// experiment gating in lib/experiments.js + lib/commands/index.js, and lib/bin/mcp.js of the npm tarball, parsed statically (the package was not executed);
+// diffed against v15.37.0: no command or option changes (only the private fdcsqlconnect experiment was added).
 // Commands behind experiments that are off by default and not public (ailogic:*, appcheck:apps|providers|services, crashlytics:events|issues|reports,
-// database:rules:*, functions:export, run:services:*, apphosting:builds|repos|rollouts:list, internaltesting:*) are intentionally omitted;
+// database:rules:*, functions:export, run:services:*, apphosting:builds|repos|rollouts:list, internaltesting:*) and deploy --allow-local-build-secrets
+// (apphostinglocalbuilds) are intentionally omitted;
 // public experiment commands (apps:init, apptesting:wata, functions:deletegcfartifacts) are listed with a note. ext:* (Firebase Extensions shutdown 2027-03-31)
 // and functions:config:get|set|unset|clone (legacy Runtime Config) are marked deprecated. projectAliasesGenerator now suggests the Project ID column.
 const projectAliasesGenerator: Fig.Generator = {
