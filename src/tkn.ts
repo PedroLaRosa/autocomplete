@@ -1,6 +1,7 @@
-// tkn v0.47.0 (latest tag on tektoncd/cli and the Homebrew tektoncd-cli formula, 2026-11-20).
+// tkn v0.47.1 (Go module proxy @latest for github.com/tektoncd/cli and the Homebrew tektoncd-cli formula, 2026-12-04).
 // Source: command tree and flags from pkg/cmd (cobra definitions, shared pkg/flags and pkg/formatted)
-// and the generated docs/cmd reference at tag v0.47.0, read statically (binary not run).
+// and the generated docs/cmd reference at tag v0.47.1, read statically (binary not run); v0.47.1 only
+// bumps dependencies, its pkg/ and docs/ trees are identical to v0.47.0.
 // Note: docs/cmd for the deprecated "hub" subcommands still shows an old "--type" default of tekton;
 // the pkg/cmd/hub source (default "artifact") is authoritative.
 
