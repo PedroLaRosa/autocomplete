@@ -1,7 +1,8 @@
-// Expo CLI v58.1.21 (npm @expo/cli "latest", shipped with expo 58.0.26, 2026-11-19).
-// Source: packages/@expo/cli/src/index.ts and each command's index.ts/help.ts
-// on the expo/expo sdk-58 branch. The local `npx expo` CLI replaced the global
-// expo-cli; its legacy commands live in expo-cli.ts.
+// Expo CLI v58.1.23 (npm @expo/cli "latest", shipped with expo 58.1.1, 2026-12-04).
+// Source: the @expo/cli 58.1.23 npm build (build/src/index.js command table and
+// each command's index.js arg spec), diffed against 58.1.21: no command or flag
+// changes. The local `npx expo` CLI replaced the global expo-cli; its legacy
+// commands live in expo-cli.ts.
 
 const _gen: Record<string, Fig.Generator> = {
   npm: {
