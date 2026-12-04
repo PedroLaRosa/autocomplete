@@ -1,4 +1,5 @@
-// Swift v6.4.2 (swift-6.4.2-RELEASE tag of swiftlang/swift-driver and swiftlang/swift-package-manager, 2026-11-19).
+// Swift v6.4.3 (swift-6.4.3-RELEASE tag of swiftlang/swift-driver and swiftlang/swift-package-manager, 2026-12-04).
+// 6.4.2 -> 6.4.3: swift-driver tags are identical and SwiftPM only bumped Sources/Basics/SwiftVersion.swift, so the tree is unchanged.
 // Source: static read of the release-tag sources, nothing was executed: swift-driver Sources/SwiftOptions/Options.swift
 // (the options `swift --help` prints: not hidden, not frontend-only, accepted by the interactive driver), the swift-argument-parser
 // declarations in swift-package-manager (Sources/Commands, CoreCommands, SwiftSDKCommand, PackageRegistryCommand,
