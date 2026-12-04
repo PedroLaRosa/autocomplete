@@ -1,7 +1,9 @@
 import { valueList } from "@tabsmith/autocomplete-generators";
 
-// Source: OpenCode 1 (anomalyco/opencode, npm `opencode-ai`) v1.19.5,
-// packages/opencode/src/index.ts and packages/opencode/src/cli/cmd/
+// OpenCode 1 v1.19.6 (npm `opencode-ai` "latest", 2026-12-04). Source: `opencode --help`
+// walked recursively on the 1.19.6 linux-x64 binary, cross-checked against
+// anomalyco/opencode v1.19.6 packages/opencode/src/index.ts and src/cli/cmd/
+// (hidden `generate` and `console` commands and hidden flags left out)
 // ponytail: OpenCode 2 (`@opencode/cli`, opencode.ai/v2) has a different CLI; give it its own spec when needed
 
 const builtinAgents: Fig.Suggestion[] = [
