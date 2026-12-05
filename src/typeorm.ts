@@ -1,5 +1,6 @@
-// TypeORM CLI v1.1.3 (npm latest, 2026-11-19). Source: installed typeorm@1.1.3 from npm, ran `typeorm --help`
-// and `typeorm <command> --help` for every command, and read the yargs builders in typeorm/commands/*.js.
+// TypeORM CLI v1.1.4 (npm latest, 2026-12-04). Source: installed typeorm@1.1.4 from npm, ran `typeorm --help`
+// and `typeorm <command> --help` for every command, read the yargs builders in typeorm/commands/*.js and
+// diffed them against 1.1.3 (only InitCommand's generated dependency versions changed; no CLI changes).
 // The typeorm-ts-node-commonjs and typeorm-ts-node-esm wrappers (same commands) are not listed separately.
 const cliOptions: Record<string, Fig.Option> = {
   help: { name: ["-h", "--help"], description: "Show help for command" },
