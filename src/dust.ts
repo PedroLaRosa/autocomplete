@@ -1,5 +1,5 @@
-// Dust v1.2.7 (latest tag of bootandy/dust, matches Homebrew formula, 2026-11-19).
-// Source: src/cli.rs (clap definition) and the generated completions/dust.fish at tag v1.2.7; binary not run.
+// Dust v1.2.8 (latest GitHub release of bootandy/dust, matches crates.io du-dust and the Homebrew formula, 2026-12-04).
+// Source: src/cli.rs (clap definition) and the generated completions/dust.fish at tag v1.2.8 (CLI unchanged since v1.2.7); binary not run.
 const sizeFormatSuggestions: Fig.Suggestion[] = [
   { name: "si", description: "SI prefix (powers of 1000)" },
   { name: "b", description: "Byte (B)" },
@@ -37,6 +37,7 @@ const completionSpec: Fig.Spec = {
     {
       name: ["--depth", "-d"],
       description: "Depth to show",
+      exclusiveOn: ["--file-types", "-t"],
       args: {
         name: "depth",
       },
@@ -156,6 +157,7 @@ const completionSpec: Fig.Spec = {
       description:
         'Exclude filepaths matching this regex. To ignore png files type: -v "\\.png$"',
       isRepeatable: true,
+      exclusiveOn: ["--filter", "-e", "--file-types", "-t"],
       args: {
         name: "regex",
       },
@@ -165,6 +167,7 @@ const completionSpec: Fig.Spec = {
       description:
         'Only include filepaths matching this regex. For png files type: -e "\\.png$"',
       isRepeatable: true,
+      exclusiveOn: ["--invert-filter", "-v", "--file-types", "-t"],
       args: {
         name: "regex",
       },
@@ -172,6 +175,16 @@ const completionSpec: Fig.Spec = {
     {
       name: ["--file-types", "-t"],
       description: "Show only these file types",
+      exclusiveOn: [
+        "--depth",
+        "-d",
+        "--only-dir",
+        "-D",
+        "--filter",
+        "-e",
+        "--invert-filter",
+        "-v",
+      ],
     },
     {
       name: ["--terminal-width", "-w"],
@@ -192,10 +205,12 @@ const completionSpec: Fig.Spec = {
     {
       name: ["--only-dir", "-D"],
       description: "Only directories will be displayed",
+      exclusiveOn: ["--only-file", "-F", "--file-types", "-t"],
     },
     {
       name: ["--only-file", "-F"],
       description: "Only files will be displayed (finds your largest files)",
+      exclusiveOn: ["--only-dir", "-D"],
     },
     {
       name: ["--output-format", "-o"],
@@ -243,6 +258,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "--files0-from",
       description: "Read NUL-terminated paths from FILE (use - for stdin)",
+      exclusiveOn: ["--files-from"],
       args: {
         name: "file",
         template: "filepaths",
@@ -251,6 +267,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "--files-from",
       description: "Read newline-terminated paths from FILE (use - for stdin)",
+      exclusiveOn: ["--files0-from"],
       args: {
         name: "file",
         template: "filepaths",
