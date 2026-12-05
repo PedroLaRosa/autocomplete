@@ -1,6 +1,6 @@
-// xargs (macOS 15.5 BSD xargs, shell_cmds-326 from the Apple OSS mirror, man page dated 2020-09-21, 2026-11-19).
-// Source: xargs.1 and xargs.c read from github.com/apple-oss-distributions/shell_cmds (not run on macOS; no option
-// changes in shell_cmds-329). GNU-only options (e.g. -a, -d, --process-slot-var) are not included.
+// xargs v329 (macOS 26.5 BSD xargs, Apple OSS shell_cmds-329 per distribution-macOS macos-265 release.json and the newest shell_cmds tag, man page dated 2020-09-21, 2026-12-04).
+// Source: xargs/xargs.1 and xargs/xargs.c (getopt "+0E:I:J:L:n:oP:pR:S:s:rtx" plus 8 long options) at shell_cmds-329, byte-identical to
+// shell_cmds-326 (macOS 15.5); man page and source only, not run on macOS. GNU-only options (e.g. -a, -d, --process-slot-var) are not included.
 const completionSpec: Fig.Spec = {
   name: "xargs",
   description:
