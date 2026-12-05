@@ -1,4 +1,5 @@
-// macOS cp (BSD, man page dated 2024-03-28, macOS 15.5, synced 2026-11-19). Source: `man cp`
+// cp (macOS 26.5 BSD, Apple OSS file_cmds-479 per distribution-macOS macos-265 release.json, cp.1 dated 2025-09-02, 2026-12-04). Source: apple-oss-distributions/file_cmds cp/cp.1 + cp/cp.c (getopt "HLPRacfilNnprSsvXx") at file_cmds-479; man page and source only, not run on macOS.
+// Option set unchanged since file_cmds-457 (cp.1 dated 2024-03-28); -c and -r wording refreshed. -R/-r and -l/-s are rejected together by cp.c. GNU-only long options are not listed
 const completionSpec: Fig.Spec = {
   name: "cp",
   description: "Copy files and directories",
@@ -38,12 +39,14 @@ const completionSpec: Fig.Spec = {
       name: "-R",
       description:
         "If source designates a directory, cp copies the directory and the entire subtree connected at that point. If source ends in a /, the contents of the directory are copied rather than the directory itself",
+      exclusiveOn: ["-r"],
     },
     {
       name: "-r",
       description:
-        "Historic recursive copy whose behavior is implementation-dependent; use -R instead",
+        "Historic recursive copy, same as -RL in this implementation; behavior differs between implementations, use -R instead",
       deprecated: true,
+      exclusiveOn: ["-R"],
     },
     {
       name: "-a",
@@ -53,7 +56,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "-c",
       description:
-        "Copy files using clonefile(2), falling back to copyfile(2) if the target filesystem does not support it",
+        "Copy files using clonefile(2), falling back to copyfile(2) if the source and target are on different filesystems or the target filesystem does not support cloning",
     },
     {
       name: "-f",
@@ -71,6 +74,7 @@ const completionSpec: Fig.Spec = {
       name: "-l",
       description:
         "Create hard links to regular files in a hierarchy instead of copying",
+      exclusiveOn: ["-s"],
     },
     {
       name: "-N",
@@ -94,6 +98,7 @@ const completionSpec: Fig.Spec = {
       name: "-s",
       description:
         "Create symbolic links to regular files in a hierarchy instead of copying",
+      exclusiveOn: ["-l"],
     },
     {
       name: "-v",
