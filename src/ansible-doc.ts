@@ -1,4 +1,4 @@
-// ansible-doc v2.22.0 (ansible-core latest on PyPI, 2026-11-19). Source: `ansible-doc --help` of ansible-core 2.22.0 run from a venv, plus ansible/cli/doc.py (argument parser); generator checked against `ansible-doc --list --json`
+// ansible-doc v2.22.1 (ansible-core latest on PyPI, 2026-12-04). Source: `ansible-doc --help` of ansible-core 2.22.1 run from a venv, plus ansible/cli/doc.py, cli/arguments/option_helpers.py and constants.py at v2.22.1 (unchanged from v2.22.0); generator checked against `ansible-doc --list --json`
 
 const allPluginsGenerator: Fig.Generator = {
   script: ["ansible-doc", "--list", "--json"],
