@@ -1,6 +1,7 @@
-// Homey CLI v4.6.3 (npm "latest", 2026-11-17). Source: bin/cmds/**/*.mjs and
-// lib/api/*.mjs in athombv/node-homey (bin/ unchanged through v4.6.4), manager
-// list from homey-api 3.21.3 assets/specifications/HomeyAPIV3{Local,Cloud}.json
+// Homey CLI v4.6.4 (npm "latest", 2026-12-04). Source: `homey <cmd> --help`
+// walked on v4.6.4 plus bin/cmds/**/*.mjs and lib/api/*.mjs from its npm tarball
+// (both unchanged since v4.6.3), manager list from homey-api 3.21.3 (latest
+// stable) assets/specifications/HomeyAPIV3{Local,Cloud}.json
 
 const homeysGenerator = (key: "id" | "name"): Fig.Generator => ({
   script: {
