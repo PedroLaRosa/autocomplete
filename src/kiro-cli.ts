@@ -2,9 +2,9 @@
 // "kiro-cli", 2026-12-04). Source: `kiro-cli help` walked over every command of the 3.8.2 x86_64 Linux build (run
 // offline), hidden commands and flags included (found from clap's "similar subcommand/argument" tips and the
 // binary's strings), setting keys from `kiro-cli settings list --all --format json`, and the macOS-only voice,
-// voice-serve and voice-cloud-setup commands from the strings of the universal macOS binary (not run; `-i` on
-// voice-cloud-setup is from kiro.dev cli/voice). Left out: clap's `help` subcommand, the `_acp-client` ACP test
-// client (not registered in the Linux build) and the Windows-only sandbox helpers. The q commands retired in 3.0
+// voice-serve and voice-cloud-setup commands and voice.* setting keys from the strings of the universal macOS
+// binary (not run; `-i` on voice-cloud-setup is from kiro.dev cli/voice). Left out: clap's `help` subcommand and
+// the Windows-only sandbox helpers. The q commands retired in 3.0
 // (translate, theme, inline, dashboard, autocomplete, setup, hook, debug, internal, launch, quit, restart,
 // completion) are gone.
 
@@ -137,6 +137,11 @@ const chatOptions: Fig.Option[] = [
     args: { name: "engine", suggestions: engines },
   },
   agentOption(),
+  {
+    ...agentOption("Old name of --agent (context profile)"),
+    name: "--profile",
+    hidden: true,
+  },
   modelOption,
   effortOption,
   ...trustOptions,
@@ -657,7 +662,24 @@ const settingKeys: Fig.Suggestion[] = [
   ],
   ["voice.language", "Voice language for transcription (string)"],
   ["voice.modelSize", "Whisper model size for voice transcription (string)"],
+  // macOS only (in the macOS binary's setting table, not listed on Linux)
+  [
+    "voice.silenceTimeout",
+    "Silence timeout in seconds for voice recording (number, default: 5)",
+  ],
+  [
+    "voice.partialPause",
+    "Pause duration in ms to trigger partial transcription (number, default: 500)",
+  ],
+  [
+    "voice.maxSessionTime",
+    "Maximum session time in seconds for voice recording (number)",
+  ],
   ["voice.serverUrl", "Voice server URL for remote transcription (string)"],
+  [
+    "voice.backend",
+    "Speech-to-text backend: local (on-device Whisper) or kiro (Kiro Voice) (string, default: local)",
+  ],
   [
     "voice.autoSubmit",
     "Auto-submit voice transcription without review (boolean, default: true)",
@@ -696,9 +718,10 @@ const nameOption = (description = "Server name"): Fig.Option => ({
   args: { name: "name" },
 });
 
-// Older releases took the agent name as --name; still accepted
+// Older releases took the agent name as -n/--name; still accepted
 const legacyAgentNameOption: Fig.Option = {
   ...nameOption("Agent name (same as the positional argument)"),
+  name: ["-n", "--name"],
   hidden: true,
 };
 
@@ -950,6 +973,19 @@ const completion: Fig.Spec = {
       ],
     },
     {
+      name: "acp-client",
+      description: "ACP test client",
+      hidden: true,
+      options: [
+        {
+          name: "--agent",
+          description: "Path to the ACP agent executable",
+          isRequired: true,
+          args: { name: "agent", template: "filepaths" },
+        },
+      ],
+    },
+    {
       name: "crew",
       description: "Launch Kiro Crew, installing it if needed",
       options: [
@@ -1023,7 +1059,7 @@ const completion: Fig.Spec = {
       subcommands: accountCommands,
     },
     {
-      name: "settings",
+      name: ["settings", "setting"],
       description: "Manage kiro-cli configuration settings",
       subcommands: [
         {
@@ -1041,7 +1077,7 @@ const completion: Fig.Spec = {
             },
             formatOption(),
             {
-              name: "--state",
+              name: ["-s", "--state"],
               description: "List state instead of settings",
               hidden: true,
             },
@@ -1062,7 +1098,7 @@ const completion: Fig.Spec = {
       ],
     },
     {
-      name: "diagnostic",
+      name: ["diagnostic", "diagnostics"],
       description: "Generate a system information report",
       options: [formatOption(), forceOption("Force limited diagnostic output")],
     },
