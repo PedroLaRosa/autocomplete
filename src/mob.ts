@@ -1,4 +1,4 @@
-// mob v5.4.2 (latest git tag of remotemobprogramming/mob, 2026-11-19). Source: `mob help` text (help/help.go), argument parsing (configuration/configuration.go) and command dispatch (mob.go) at v5.4.2; binary not run.
+// mob v5.4.4 (latest tag of remotemobprogramming/mob, Go module proxy and Homebrew formula, 2026-12-04). Source: `mob help` text (help/help.go), argument parsing (configuration/configuration.go) and command dispatch (mob.go) at 5.4.4; binary not run. Internal `squash-wip`/`sw` (git editor hook) left out.
 const branchOption: Fig.Option = {
   name: ["--branch", "-b"],
   description: "Set wip branch to 'mob/<base-branch>/<branch-postfix>'",
