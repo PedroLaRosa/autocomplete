@@ -1,5 +1,8 @@
-// chsh (macOS 15.5 chpass, man page dated 2021-05-25; util-linux v2.42.4, 2026-11-19). Source: `man chsh`
-// on macOS 15 and util-linux login-utils/chsh.c (master). -l and -u mean different things on each OS.
+// chsh util-linux v2.42.4 (latest util-linux git tag and Homebrew formula, 2026-12-04) and macOS 26.5 chpass
+// (system_cmds-1042.120.1, newest Apple OSS drop macos-265; chpass unchanged since macOS 15.5, man page dated
+// 2021-05-25). Source: util-linux login-utils/chsh.c and chsh.1.adoc at v2.42.4, Apple chpass/chpass.c and
+// chpass.1 at system_cmds-1042.120.1. -l and -u mean different things on each OS. macOS getopt also accepts
+// an undocumented -a (commented out of its man page), left out.
 
 // ponytail: /etc/shells is what both macOS and util-linux `chsh -l` read; `chsh -l` fails on macOS
 const shells: Fig.Generator = {
