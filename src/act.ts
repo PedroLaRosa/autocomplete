@@ -1,4 +1,4 @@
-// act v0.2.98 (GitHub release nektos/act, 2026-11-16). Source: cmd/root.go at v0.2.98 via `gh api`
+// act v0.2.99 (GitHub release nektos/act "Latest" and Go proxy @latest, 2026-12-04). Source: cmd/ at v0.2.99 from the Go module proxy zip (CLI surface unchanged since v0.2.98)
 const completionSpec: Fig.Spec = {
   name: "act",
   description:
