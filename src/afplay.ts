@@ -1,4 +1,4 @@
-// afplay v2.0 (banner of `afplay -h`, 2026-11-19). Source: Xcode 27.3 beta 2 man page mirror (keith/xcode-man-pages; afplay.1 is dated 2007-02-13 and documents only -h)
+// afplay v2.0 (banner of `afplay -h`, 2026-12-04). Source: Xcode 27.3 beta 2 man page mirror (keith/xcode-man-pages; afplay.1 is dated 2007-02-13 and documents only -h)
 // plus the `afplay -h` help text as transcribed in public write-ups. Apple does not publish afplay source and it was not run on macOS, so the option set was not re-checked against the shipped binary.
 const completionSpec: Fig.Spec = {
   name: "afplay",
