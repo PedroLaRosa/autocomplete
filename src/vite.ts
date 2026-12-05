@@ -1,5 +1,6 @@
-// Vite v8.3.8 (npm registry latest, 2026-11-19). Source: vite@8.3.8 npm package, `vite --help`, `vite build|optimize|preview|dev|serve --help` and the cac command definitions in dist/node/cli.js.
-// Removed since the previous spec: --https (dropped in Vite 3, now the server.https config option).
+// Vite v8.4.1 (npm registry latest, 2026-12-04). Source: vite@8.4.1 npm package, `vite --help`, `vite build|optimize|preview|dev|serve --help` and the cac command definitions in dist/node/cli.js.
+// Removed in earlier syncs: --https (dropped in Vite 3, now the server.https config option).
+// The `runner` config loader is still accepted but deprecated since 8.4 (removed in Vite 9).
 
 const serverOptions: Fig.Option[] = [
   {
@@ -98,14 +99,19 @@ const completionSpec: Fig.Spec = {
     {
       name: "--configLoader",
       description:
-        "How to load the config file: bundle it with Rolldown (default), process it on the fly with the runner (experimental) or load it with the native runtime (experimental)",
+        "How to load the config file: bundle it with Rolldown (default) or load it with the native runtime",
       isPersistent: true,
       args: {
         name: "loader",
         suggestions: [
           { name: "bundle", description: "Bundle the config with Rolldown" },
-          { name: "runner", description: "Process the config on the fly" },
           { name: "native", description: "Load using the native runtime" },
+          {
+            name: "runner",
+            description:
+              "Process the config on the fly (deprecated, use bundle or native)",
+            deprecated: true,
+          },
         ],
       },
     },
@@ -156,6 +162,12 @@ const completionSpec: Fig.Spec = {
             ].map((name) => ({ name })),
         },
       },
+    },
+    {
+      name: "--bypass-lock",
+      description:
+        "Disable the process lock that refuses to start a duplicate dev, build or preview process for the same project, config and mode",
+      isPersistent: true,
     },
     {
       name: ["-v", "--version"],
