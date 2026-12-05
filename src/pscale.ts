@@ -1,4 +1,4 @@
-// pscale v0.359.0 (planetscale/cli git tag v0.359.0, the Go module proxy @latest and the release in the Homebrew pscale formula, 2026-12-04). Source: static read of the cobra command definitions under internal/cmd/** at that tag, diffed against v0.355.0
+// pscale v0.360.0 (planetscale/cli git tag v0.360.0, the Go module proxy @latest, the Homebrew pscale formula and the Docker Hub planetscale/pscale tag, 2026-12-04). Source: static read of the cobra command definitions under internal/cmd/** at that tag, diffed against v0.355.0 and v0.359.0
 // (command tree, flags, aliases, hidden and deprecated markers, required and mutually exclusive flags, flag completion enums); the binary was not built or run.
 // Closed value sets that are only stated in a flag's help text were added as suggestions; dynamic completions (databases, branches, regions, cluster sizes, custom role slugs) are not modelled.
 
