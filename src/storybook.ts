@@ -489,12 +489,6 @@ const completionSpec: Fig.Spec = {
         { name: ["-l", "--list"], description: "List available migrations" },
         configDir("Directory of Storybook configurations to migrate"),
         { name: ["-s", "--skip-install"], description: "Skip installing deps" },
-        {
-          name: "--renderer",
-          description:
-            "The renderer package for the framework Storybook is using",
-          args: { name: "renderer-pkg-name" },
-        },
         { name: "--skip-doctor", description: "Skip doctor check" },
         {
           name: "--glob",
