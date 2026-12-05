@@ -900,7 +900,7 @@ const configSuggestions: Fig.Suggestion[] = [
     name: "browser.<tool>.cmd",
     insertValue: "browser.{cursor}.cmd",
     description:
-      "Specify the command to invoke the specified browser. The specified command is evaluated in shell with the URLs passed as arguments. (See git-web{litdd}browse[1].)",
+      "Specify the command to invoke the specified browser. The specified command is evaluated in shell with the URLs passed as arguments. (See git-web--browse(1).)",
   },
   {
     name: "browser.<tool>.path",
@@ -1295,7 +1295,7 @@ const configSuggestions: Fig.Suggestion[] = [
   {
     name: "core.fsmonitor",
     description:
-      "If set to true, enable the built-in file system monitor daemon for this working directory (git-fsmonitor{litdd}daemon[1])",
+      "If set to true, enable the built-in file system monitor daemon for this working directory (git-fsmonitor--daemon(1))",
   },
   {
     name: "core.fsmonitorHookVersion",
@@ -5272,7 +5272,9 @@ const diffOptions: Fig.Option[] = [
   {
     name: "--diff-filter",
     description:
-      "Select only files that are Added (A), Copied (C), Deleted (D), Modified (M), Renamed (R), have their type (i.e. regular file, symlink, submodule, ...) changed (T), are Unmerged (U), are Unknown (X), or have had their pairing Broken (B)",
+      "Select only files that are Added (A), Copied (C), Deleted (D), Modified (M), Renamed (R), have their type (i.e. regular file, symlink, submodule, ...) changed (T), are Unmerged (U), are Unknown (X), or have had their pairing Broken (B). Lowercase letters exclude",
+    requiresSeparator: true,
+    args: { name: "ACDMRTUXB" },
   },
   {
     name: "-S",
@@ -7353,8 +7355,20 @@ const completionSpec: Fig.Spec = {
         {
           name: "--empty",
           description:
-            "How to handle commits that are not empty to start and are not clean cherry-picks of any upstream commit, but which become empty after rebasing (because they contain a subset of already upstream changes). With drop (the default), commits that become empty are dropped. With keep, such commits are kept. With ask (implied by --interactive), the rebase will halt when an empty commit is applied allowing you to choose whether to drop it, edit files more, or just commit the empty changes. Other options, like --exec, will use the default of drop unless -i/--interactive is explicitly specified. Note that commits which start empty are kept (unless --no-keep-empty is specified), and commits which are clean cherry-picks (as determined by git log --cherry-mark ...) are detected and dropped as a preliminary step (unless --reapply-cherry-picks is passed)",
-          args: { name: "mode", suggestions: ["drop", "keep", "stop"] },
+            "How to handle commits that are not empty to start and are not clean cherry-picks of any upstream commit, but which become empty after rebasing (because they contain a subset of already upstream changes). With drop (the default), commits that become empty are dropped. With keep, such commits are kept (implied by --exec unless -i/--interactive is also given). With stop (implied by --interactive), the rebase will halt when an empty commit is applied allowing you to choose whether to drop it, edit files more, or just commit the empty changes; ask is a deprecated synonym of stop. Note that commits which start empty are kept (unless --no-keep-empty is specified), and commits which are clean cherry-picks (as determined by git log --cherry-mark ...) are detected and dropped as a preliminary step (unless --reapply-cherry-picks or --keep-base is passed)",
+          args: {
+            name: "mode",
+            suggestions: [
+              "drop",
+              "keep",
+              "stop",
+              {
+                name: "ask",
+                description: "Deprecated synonym of stop",
+                deprecated: true,
+              },
+            ],
+          },
           requiresSeparator: true,
         },
         {
@@ -17257,6 +17271,8 @@ const completionSpec: Fig.Spec = {
               name: "--max-new-filters",
               description:
                 "Maximum number of changed-path Bloom filters to compute",
+              requiresSeparator: true,
+              args: { name: "n" },
             },
             {
               name: "--progress",
@@ -20569,7 +20585,12 @@ const completionSpec: Fig.Spec = {
           name: "--unpack-unreachable",
           description:
             "When loosening unreachable objects, do not bother loosening any objects older than <when>",
-          args: { name: "when", suggestions: ["always", "never", "auto"] },
+          requiresSeparator: true,
+          args: {
+            name: "when",
+            description: "An approxidate, such as 2.weeks.ago or now",
+            suggestions: ["now"],
+          },
         },
         {
           name: ["-k", "--keep-unreachable"],
@@ -20588,7 +20609,12 @@ const completionSpec: Fig.Spec = {
           args: { name: "factor" },
         },
         {
-          name: ["-m", "--write-midx"],
+          name: "-m",
+          description:
+            "Write a multi-pack index (see git-multi-pack-index(1)) containing the non-redundant packs, in the default mode",
+        },
+        {
+          name: "--write-midx",
           description:
             "Write a multi-pack index (see git-multi-pack-index(1)) containing the non-redundant packs",
           requiresSeparator: true,
@@ -21712,8 +21738,12 @@ const completionSpec: Fig.Spec = {
                 "Store Git commit times in the local time zone instead of UTC",
             },
             {
-              name: "--parent",
+              name: ["-p", "--parent"],
               description: "Fetch only from the SVN parent of the current HEAD",
+            },
+            {
+              name: ["--fetch-all", "--all"],
+              description: "Fetch all SVN remotes, not just the current one",
             },
             {
               name: "--ignore-refs",
@@ -21841,10 +21871,6 @@ const completionSpec: Fig.Spec = {
                 "Store Git commit times in the local time zone instead of UTC",
             },
             {
-              name: "--parent",
-              description: "Fetch only from the SVN parent of the current HEAD",
-            },
-            {
               name: "--log-window-size",
               description:
                 "Fetch <n> log entries per request when scanning Subversion history",
@@ -21925,8 +21951,13 @@ const completionSpec: Fig.Spec = {
                 "Store Git commit times in the local time zone instead of UTC",
             },
             {
-              name: "--parent",
-              description: "Fetch only from the SVN parent of the current HEAD",
+              name: ["-v", "--verbose"],
+              description: "Be verbose",
+            },
+            {
+              name: ["--fetch-all", "--all"],
+              description:
+                "Fetch all SVN remotes; only the current one is rebased against",
             },
             {
               name: "--ignore-refs",
@@ -21978,7 +22009,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "mergeinfo" },
             },
             {
-              name: "--interactive",
+              name: ["-i", "--interactive"],
               description:
                 "Ask the user to confirm that a patch set should actually be sent to SVN",
             },
@@ -22012,12 +22043,28 @@ const completionSpec: Fig.Spec = {
               args: { name: "strategy" },
             },
             {
-              name: ["-p", "--rebase-merges"],
-              description: "Pass --rebase-merges to git rebase",
-            },
-            {
               name: ["-n", "--dry-run"],
               description: "Show what would be done without doing it",
+            },
+            {
+              name: ["-v", "--verbose"],
+              description: "Be verbose",
+            },
+            {
+              name: ["--fetch-all", "--all"],
+              description: "Fetch all SVN remotes, not just the current one",
+            },
+            {
+              name: ["-r", "--revision"],
+              description:
+                "SVN revision to commit against, instead of the one recorded in the parent commit's metadata",
+              args: { name: "revision" },
+            },
+            {
+              name: ["-C", "--copy-similarity"],
+              description:
+                "Copy detection similarity index passed to git diff-tree",
+              args: { name: "num" },
             },
           ],
         },
@@ -22029,6 +22076,7 @@ const completionSpec: Fig.Spec = {
             {
               name: ["-m", "--message"],
               description: "Commit message for creating the branch or tag",
+              args: { name: "message" },
             },
             {
               name: ["-t", "--tag"],
@@ -22044,11 +22092,13 @@ const completionSpec: Fig.Spec = {
             {
               name: "--username",
               description: "Specify the SVN username to perform the commit as",
+              args: { name: "user" },
             },
             {
               name: "--commit-url",
               description:
                 "Use the specified URL to connect to the destination Subversion repository",
+              args: { name: "URL" },
             },
             { name: "--parents", description: "Create parent folders" },
             {
@@ -22062,6 +22112,29 @@ const completionSpec: Fig.Spec = {
           description: "Create a tag in the SVN repository",
           args: { name: "name" },
           options: [
+            {
+              name: ["-m", "--message"],
+              description: "Commit message for creating the tag",
+              args: { name: "message" },
+            },
+            {
+              name: ["-d", "--destination"],
+              description:
+                "SVN location to create the tag in, when several tags paths are configured",
+              args: { name: "path" },
+            },
+            {
+              name: "--username",
+              description: "Specify the SVN username to perform the commit as",
+              args: { name: "user" },
+            },
+            {
+              name: "--commit-url",
+              description:
+                "Use the specified URL to connect to the destination Subversion repository",
+              args: { name: "URL" },
+            },
+            { name: "--parents", description: "Create parent folders" },
             {
               name: ["-n", "--dry-run"],
               description: "Show what would be done without doing it",
