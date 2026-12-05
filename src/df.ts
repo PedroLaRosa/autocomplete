@@ -1,4 +1,4 @@
-// df (macOS 15.5 BSD, `man df` dated 2023-02-22, 2026-11-19). Source: apple-oss-distributions file_cmds-457.120.3 df.1 + df.c getopt string, matches the Xcode 16.4 man page; not run on macOS
+// df file_cmds-479 (macOS 26.5 BSD, apple-oss-distributions distribution-macOS macos-265 release.json; newest published, no macOS 27 sources yet, 2026-12-04). Source: file_cmds-479 df/df.1 (`man df` dated 2023-02-22) + df.c getopt string, byte-identical to file_cmds-457.120.3 (macOS 15.5); not run on macOS
 const completionSpec: Fig.Spec = {
   name: "df",
   description: "Display free disk space",
