@@ -1,6 +1,11 @@
-// Cursor CLI v2026.10.22 (https://cursor.com/docs/cli/reference/parameters,
-// https://cursor.com/docs/cli/changelog). Hidden commands (`acp`, `sandbox`)
-// and hidden root flags (`-e`, `-k`, `--auth-token`) are intentionally omitted.
+// Cursor CLI v2026.12.04-3564be9 (Homebrew cask cursor-cli and Docker Hub
+// sbx/cursor-mixin tags, 2026-12-04). Source: the commander tree in the
+// release bundle's index.js (sbx/cursor-mixin:2026.12.04-3564be9), read
+// statically: every command, argument, option and choice list. Hidden
+// commands (acp, sandbox, dev, repo, local-worker, worker-server, worker
+// self-test, upgrade, set-channel, get-channel, install, record, per-model
+// shortcuts) and hidden root flags (-k, --auth-token, --token-command,
+// --data-dir and other internal ones) are intentionally omitted.
 
 const formatOption: Fig.Option = {
   name: "--format",
@@ -8,17 +13,21 @@ const formatOption: Fig.Option = {
   args: { name: "format", suggestions: ["text", "json"] },
 };
 
+const yesOption: Fig.Option = {
+  name: "--yes",
+  description: "Skip confirmation (required unless --dry-run)",
+};
+
+const dryRunOption = (what: string): Fig.Option => ({
+  name: "--dry-run",
+  description: `Print the ${what} request without executing`,
+});
+
 const promptArg: Fig.Arg = {
   name: "prompt",
   description: "Initial prompt for the agent",
   isOptional: true,
   isVariadic: true,
-};
-
-const resumeOption: Fig.Option = {
-  name: "--resume",
-  description: "Resume a chat session",
-  args: { name: "chatId", isOptional: true },
 };
 
 const sessionOptions: Fig.Option[] = [
@@ -36,10 +45,6 @@ const sessionOptions: Fig.Option[] = [
     description: "Stream partial output as text deltas (stream-json only)",
   },
   {
-    name: ["-c", "--cloud"],
-    description: "Start in cloud mode (open composer picker on launch)",
-  },
-  {
     name: "--mode",
     description: "Start in the given execution mode",
     args: {
@@ -54,7 +59,11 @@ const sessionOptions: Fig.Option[] = [
     name: "--plan",
     description: "Start in plan mode (shorthand for --mode=plan)",
   },
-  resumeOption,
+  {
+    name: "--resume",
+    description: "Resume a chat session",
+    args: { name: "chatId", isOptional: true },
+  },
   {
     name: "--continue",
     description: "Continue the previous session",
@@ -95,8 +104,8 @@ const sessionOptions: Fig.Option[] = [
   },
   {
     name: "--workspace",
-    description: "Workspace directory to use",
-    args: { name: "path", template: "folders" },
+    description: "Workspace directory or saved workspace name to use",
+    args: { name: "path-or-name", template: "folders" },
   },
   {
     name: "--add-dir",
@@ -126,7 +135,9 @@ const sessionOptions: Fig.Option[] = [
   },
   {
     name: "--image",
-    description: "Attach an image to the prompt",
+    description: "Attach an image to a headless prompt (internal)",
+    hidden: true,
+    isRepeatable: true,
     args: { name: "path", template: "filepaths" },
   },
 ];
@@ -138,6 +149,11 @@ const identifierArg: Fig.Arg = {
 
 const workerOptions: Fig.Option[] = [
   {
+    name: "--auth-token-file",
+    description: "File containing the worker auth token",
+    args: { name: "path", template: "filepaths" },
+  },
+  {
     name: "--worker-dir",
     description: "Workspace root to expose to agents",
     isRepeatable: true,
@@ -147,6 +163,11 @@ const workerOptions: Fig.Option[] = [
     name: "--management-addr",
     description: "Listen address for /healthz, /readyz and /metrics",
     args: { name: "address" },
+  },
+  {
+    name: "--bridge-http-version",
+    description: "HTTP version for the worker's stream to Cursor",
+    args: { name: "version", suggestions: ["2", "1.1"] },
   },
   {
     name: "--label",
@@ -166,7 +187,7 @@ const workerOptions: Fig.Option[] = [
   },
   {
     name: "--pool",
-    description: "Register for pool assignment (default pool: default)",
+    description: "Join a team Self-Hosted Pool (default pool: default)",
     args: { name: "name", isOptional: true },
   },
   {
@@ -180,58 +201,17 @@ const workerOptions: Fig.Option[] = [
     args: { name: "name" },
   },
   {
-    name: "--name",
-    description: "Display name (default: hostname)",
-    args: { name: "name" },
-  },
-  {
-    name: "--data-dir",
-    description: "Base directory for logs, artifacts and recordings",
-    args: { name: "path", template: "folders" },
-  },
-  {
-    name: "--debug",
-    description: "Print debug diagnostics before starting bridge mode",
-  },
-  {
-    name: "--computer-use",
-    description: "Let agents drive this machine's desktop",
-  },
-  {
-    name: "--display",
-    description: "Linux only: X11 display to use for --computer-use",
-    args: { name: "display" },
-  },
-  {
-    name: "--share-desktop",
-    description: "Linux only: let viewers watch or control the desktop",
-    args: {
-      name: "mode",
-      isOptional: true,
-      suggestions: ["view", "view_and_control"],
-    },
-  },
-  {
-    name: "--connect-workspace",
-    description: "Linux only: allow opening a live workspace",
-  },
-  {
-    name: "--auth-token",
-    description: "Pre-minted access token",
-    args: { name: "token" },
-  },
-  {
-    name: "--auth-token-file",
-    description: "File containing the auth token",
-    args: { name: "path", template: "filepaths" },
-  },
-  {
-    name: "--clone-git-repos",
-    description: "Check out the agent's GitHub repos on claim",
+    name: "--mint-scm-token",
+    description: "Receive short-lived SCM tokens during claimed runs",
   },
   {
     name: "--mint-github-token",
-    description: "Receive short-lived GitHub tokens during claimed runs",
+    description: "Legacy alias for --mint-scm-token",
+    deprecated: true,
+  },
+  {
+    name: "--clone-git-repos",
+    description: "Check out the agent's Git repos on claim",
   },
   {
     name: "--sync-dashboard-secrets",
@@ -248,24 +228,73 @@ const workerOptions: Fig.Option[] = [
     args: { name: "command" },
   },
   {
-    name: "--identity-socket",
-    description: "Serve a per-claim OIDC token socket to agents",
-  },
-  {
-    name: "--worker-id",
-    description: "Stable worker ID used with claim",
-    args: { name: "id" },
-  },
-  {
     name: "--mcp-tool-timeout",
     description: "Stdio MCP tool call timeout",
     isRepeatable: true,
     args: { name: "server[/tool]=seconds" },
   },
   {
-    name: ["-e", "--endpoint"],
-    description: "API endpoint",
-    args: { name: "url" },
+    name: "--identity-socket",
+    description: "Serve a per-claim OIDC token socket to agents",
+  },
+  {
+    name: "--computer-use",
+    description: "Let agents drive this machine's desktop",
+  },
+  {
+    name: "--no-computer-use",
+    description: "Disable agent computer use on this worker",
+  },
+  {
+    name: "--display",
+    description: "Linux only: X11 display to use for --computer-use",
+    args: { name: "display" },
+  },
+  {
+    name: "--share-desktop",
+    description: "Let viewers watch or control the desktop",
+    args: {
+      name: "mode",
+      isOptional: true,
+      suggestions: ["view", "view_and_control", "off"],
+    },
+  },
+  {
+    name: "--no-share-desktop",
+    description: "Disable desktop sharing on this worker",
+  },
+  {
+    name: "--connect-workspace",
+    description: "Linux only: allow opening a live workspace",
+  },
+  {
+    name: "--no-connect-workspace",
+    description: "Disable live workspace (cursor-server) on this worker",
+  },
+  {
+    name: "--name",
+    description: "Display name (default: hostname)",
+    args: { name: "name" },
+  },
+  {
+    name: "--data-dir",
+    description: "Base directory for logs, artifacts and recordings",
+    args: { name: "path", template: "folders" },
+  },
+  {
+    name: "--wait",
+    description: "Wait for another worker on this data directory to stop",
+    args: { name: "seconds", isOptional: true },
+  },
+  {
+    name: "--debug",
+    description: "Print debug diagnostics before starting bridge mode",
+  },
+  {
+    name: "--worker-id",
+    description: "Stable worker ID to register with",
+    hidden: true,
+    args: { name: "id" },
   },
 ];
 
@@ -273,6 +302,262 @@ const helpSubcommand: Fig.Subcommand = {
   name: "help",
   description: "Display help for command",
   args: { name: "command", isOptional: true, template: "help" },
+};
+
+const automationKeyArg: Fig.Arg = {
+  name: "keyOrId",
+  description: "Deploy key or automation UUID",
+};
+
+const managedBySuggestions = ["UI", "DEPLOY", "ANY", "all"];
+
+const automationsSubcommand: Fig.Subcommand = {
+  name: "automations",
+  description: "Validate and deploy declarative automation YAML files",
+  subcommands: [
+    {
+      name: "validate",
+      description: "Validate a declarative automation YAML file",
+      args: { name: "file", template: "filepaths" },
+    },
+    {
+      name: "deploy",
+      description: "Deploy a declarative automation YAML file",
+      args: { name: "file", template: "filepaths" },
+    },
+    {
+      name: "list",
+      description: "List automations visible to the authenticated user",
+      options: [
+        formatOption,
+        {
+          name: "--scope",
+          description: "Filter by automation scope",
+          args: {
+            name: "scope",
+            suggestions: [
+              "user",
+              "team_visible",
+              "team_editable_user",
+              "team_editable",
+              "team",
+              "all",
+            ],
+          },
+        },
+        {
+          name: "--managed-by",
+          description: "Filter by authoring mode",
+          args: { name: "managedBy", suggestions: managedBySuggestions },
+        },
+      ],
+    },
+    {
+      name: "get",
+      description: "Fetch a single automation",
+      args: automationKeyArg,
+      options: [
+        formatOption,
+        {
+          name: "--yaml",
+          description: "Emit the automation as a deploy-ready YAML document",
+        },
+      ],
+    },
+    {
+      name: "delete",
+      description: "Delete an automation",
+      args: automationKeyArg,
+      options: [yesOption, dryRunOption("delete")],
+    },
+    {
+      name: "adopt",
+      description: "Bind a deploy key to an existing automation",
+      args: automationKeyArg,
+      options: [
+        {
+          name: "--key",
+          description: "Deploy key to bind to the automation",
+          isRequired: true,
+          args: { name: "deployKey" },
+        },
+        {
+          name: "--managed-by",
+          description: "Authoring mode after adoption",
+          args: { name: "managedBy", suggestions: ["ANY", "DEPLOY"] },
+        },
+        dryRunOption("adopt"),
+      ],
+    },
+    {
+      name: "pull",
+      description: "Download visible automations as YAML deploy specs",
+      args: {
+        name: "directory",
+        isOptional: true,
+        template: "folders",
+        description: "Output directory (default: ./automations)",
+      },
+      options: [
+        {
+          name: "--include-ui",
+          description: "Include UI-managed automations",
+        },
+        {
+          name: "--stdout",
+          description: "Emit JSON-per-line records instead of writing to disk",
+        },
+      ],
+    },
+    {
+      name: "test",
+      description: "Trigger a test run with a synthetic sample payload",
+      args: automationKeyArg,
+      options: [
+        formatOption,
+        {
+          name: "--trigger",
+          description: "Which trigger kind to simulate",
+          isRequired: true,
+          args: {
+            name: "kind",
+            suggestions: [
+              "cron",
+              "pr",
+              "push",
+              "slack",
+              "linear",
+              "ci",
+              "webhook",
+              "slack-channel-created",
+              "pagerduty",
+              "sentry",
+            ],
+          },
+        },
+        {
+          name: "--payload-file",
+          description: "JSON file whose fields populate the sample payload",
+          args: { name: "file", template: "filepaths" },
+        },
+        {
+          name: "--payload",
+          description: "Inline JSON whose fields populate the sample payload",
+          args: { name: "json" },
+        },
+        {
+          name: "--trigger-index",
+          description: "Index of the trigger to test (0-based)",
+          args: { name: "n" },
+        },
+        {
+          name: "--test-repo",
+          description: "Workflow-level repo override for non-git triggers",
+          args: { name: "url" },
+        },
+        {
+          name: "--test-branch",
+          description: "Workflow-level branch override for non-git triggers",
+          args: { name: "name" },
+        },
+      ],
+    },
+    {
+      name: "runs",
+      description: "Inspect automation runs",
+      subcommands: [
+        {
+          name: "list",
+          description: "List recent runs for an automation",
+          args: automationKeyArg,
+          options: [
+            formatOption,
+            {
+              name: "--limit",
+              description: "Max number of runs to return (default 50)",
+              args: { name: "n" },
+            },
+            {
+              name: "--cursor",
+              description: "Pagination cursor (UUID of last run)",
+              args: { name: "cursor" },
+            },
+            {
+              name: "--kind",
+              description: "Which category of runs to list",
+              args: { name: "kind", suggestions: ["execution", "filter"] },
+            },
+          ],
+        },
+        {
+          name: "get",
+          description: "Fetch a single automation run",
+          args: { name: "backgroundComposerId" },
+          options: [formatOption],
+        },
+        helpSubcommand,
+      ],
+    },
+  ],
+};
+
+const cloudSubcommand: Fig.Subcommand = {
+  name: "cloud",
+  description: "Manage cloud agents",
+  subcommands: [
+    {
+      name: "list",
+      description: "List cloud agents",
+      options: [
+        formatOption,
+        {
+          name: ["-n", "--limit"],
+          description: "Maximum number of agents to return (default 20)",
+          args: { name: "number" },
+        },
+        {
+          name: "--repo",
+          description: "Filter by repository URL",
+          args: { name: "url" },
+        },
+        { name: "--team", description: "Include team-wide agents" },
+        {
+          name: "--status",
+          description: "Filter by status",
+          args: {
+            name: "status",
+            suggestions: [
+              "running",
+              "finished",
+              "error",
+              "creating",
+              "expired",
+              "archived",
+              "all",
+            ],
+          },
+        },
+      ],
+    },
+    {
+      name: "get",
+      description: "Fetch a single cloud agent by background composer ID",
+      args: { name: "id" },
+      options: [formatOption],
+    },
+    {
+      name: "transcript",
+      description: "Fetch a cloud agent's conversation transcript as JSONL",
+      args: { name: "id" },
+      options: [
+        formatOption,
+        {
+          name: "--stdout",
+          description: "Print the transcript to stdout instead of to disk",
+        },
+      ],
+    },
+  ],
 };
 
 const completionSpec: Fig.Spec = {
@@ -301,6 +586,8 @@ const completionSpec: Fig.Spec = {
       options: [formatOption],
     },
     { name: "models", description: "List available models for this account" },
+    automationsSubcommand,
+    cloudSubcommand,
     {
       name: "mcp",
       description: "Manage MCP servers",
@@ -329,12 +616,11 @@ const completionSpec: Fig.Spec = {
           description: "Disable an MCP server",
           args: identifierArg,
         },
-        helpSubcommand,
       ],
     },
     {
       name: "plugin",
-      description: "Manage plugins",
+      description: "Manage plugins and plugin marketplaces",
       subcommands: [
         {
           name: "marketplace",
@@ -342,30 +628,30 @@ const completionSpec: Fig.Spec = {
           subcommands: [
             {
               name: "add",
-              description: "Register a marketplace from a git URL",
-              args: { name: "git-url" },
+              description: "Add a marketplace from a git repository URL",
+              args: { name: "gitUrl" },
               options: [
                 {
                   name: "--git-ref",
-                  description: "Branch, tag, or commit to pin",
+                  description: "Branch, tag, or commit to index",
                   args: { name: "ref" },
                 },
               ],
             },
             {
               name: "list",
-              description: "List registered marketplaces",
+              description: "List plugin marketplaces visible to this account",
               options: [formatOption],
             },
             {
               name: "update",
-              description: "Re-index a marketplace from its repository",
-              args: { name: "marketplace" },
+              description: "Re-index a marketplace from its git repository",
+              args: { name: "nameOrUrl" },
             },
             {
               name: "remove",
-              description: "Remove a user-scoped marketplace",
-              args: { name: "marketplace" },
+              description: "Remove a marketplace by name or git URL",
+              args: { name: "nameOrUrl" },
             },
           ],
         },
@@ -373,19 +659,20 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "persist",
-      description: "Start a persistent session that survives disconnects",
-      options: [resumeOption],
+      description: "Start a session that survives terminal disconnects",
+      options: sessionOptions,
+      args: promptArg,
       subcommands: [
         {
           name: "attach",
-          description: "Reconnect to a persistent session",
-          args: { name: "session", isOptional: true },
+          description: "Attach to a persistent session",
+          args: { name: "session" },
         },
         { name: "list", description: "List persistent sessions" },
         {
           name: "stop",
           description: "Stop a persistent session",
-          args: { name: "session", isOptional: true },
+          args: { name: "session" },
         },
       ],
     },
@@ -393,56 +680,165 @@ const completionSpec: Fig.Spec = {
       name: "env",
       description: "Manage Cloud Agent environments",
       subcommands: [
-        { name: "list", description: "List environments and their IDs" },
+        {
+          name: "list",
+          description: "List environments and their IDs",
+          options: [
+            formatOption,
+            {
+              name: "--scope",
+              description: "Filter by environment scope",
+              args: {
+                name: "scope",
+                suggestions: ["personal", "team", "all"],
+              },
+            },
+            {
+              name: ["-n", "--limit"],
+              description: "Maximum number of environments",
+              args: { name: "number" },
+            },
+          ],
+        },
         {
           name: "get",
-          description: "Show saved environments for a repository",
+          description: "Show your personal environments for a repository",
           args: { name: "repoUrl" },
+          options: [formatOption],
         },
         {
           name: "deploy",
-          description: "Deploy an environment file",
-          // ponytail: unsure whether the file is positional; docs only say "files passed to"
-          args: { name: "file", isOptional: true, template: "filepaths" },
+          description: "Save an environment.json file for a repository",
+          args: { name: "file", template: "filepaths" },
           options: [
             {
-              name: "--env",
-              description: "Public ID of an existing environment to update",
-              args: { name: "id" },
-            },
-            {
-              name: "--name",
-              description: "Environment name",
-              args: { name: "name" },
-            },
-            {
               name: "--repo",
-              description: "Repository URL",
+              description: "Repository URL this environment applies to",
               args: { name: "url" },
             },
             {
+              name: "--team",
+              description: "Save as a team environment instead of personal",
+            },
+            {
               name: "--scm-repo-node-id",
-              description: "SCM repository node ID",
+              description: "GitHub node_id or GitLab project ID for the repo",
               args: { name: "id" },
+            },
+            {
+              name: "--git-enterprise-uuid",
+              description: "Git enterprise UUID for GHE or GitLab self-hosted",
+              args: { name: "uuid" },
+            },
+            {
+              name: "--name",
+              description: "Display name for the environment",
+              args: { name: "name" },
+            },
+            {
+              name: "--env",
+              description: "Public ID of an existing environment to update",
+              args: { name: "publicId" },
             },
           ],
         },
         {
           name: "delete",
           description: "Delete an environment by public ID",
-          args: { name: "id" },
+          args: { name: "publicId" },
+          options: [
+            {
+              name: "--team",
+              description: "The environment is a team environment",
+            },
+            yesOption,
+            dryRunOption("delete"),
+          ],
         },
       ],
     },
     {
       name: "team",
-      description: "Manage the active team",
-      subcommands: [{ name: "switch", description: "Switch the active team" }],
+      description: "View or switch the active team",
+      subcommands: [
+        {
+          name: "list",
+          description: "List the teams this account belongs to (default)",
+          options: [formatOption],
+        },
+        {
+          name: "switch",
+          description: "Switch the active team by ID or name",
+          args: { name: "team", isOptional: true },
+          options: [formatOption],
+        },
+        helpSubcommand,
+      ],
     },
-    { name: "bedrock", description: "Configure AWS Bedrock access" },
+    {
+      name: "bedrock",
+      description: "Configure AWS Bedrock access",
+      subcommands: [
+        {
+          name: "configure",
+          description: "Configure AWS Bedrock credentials, region, test model",
+          options: [
+            {
+              name: "--access-key",
+              description: "AWS Access Key ID",
+              args: { name: "key" },
+            },
+            {
+              name: "--secret-key",
+              description: "AWS Secret Access Key",
+              args: { name: "key" },
+            },
+            {
+              name: "--from-env",
+              description: "Read credentials from AWS_* environment variables",
+            },
+            {
+              name: "--region",
+              description: "AWS region (e.g. us-east-1)",
+              args: { name: "region" },
+            },
+            {
+              name: "--test-model",
+              description: "Bedrock model ID used for validation",
+              args: { name: "model" },
+            },
+          ],
+        },
+        {
+          name: "enable",
+          description: "Enable Bedrock mode (requires stored credentials)",
+        },
+        {
+          name: "use-team-role",
+          description: "Enable Bedrock configured by your team",
+        },
+        {
+          name: "status",
+          description: "Show Bedrock configuration and team-role availability",
+        },
+        {
+          name: "test",
+          description: "Validate stored Bedrock credentials with the backend",
+        },
+        {
+          name: "clear",
+          description: "Clear stored Bedrock credentials and disable mode",
+        },
+        {
+          name: "disable",
+          description: "Disable Bedrock mode but keep stored credentials",
+        },
+        helpSubcommand,
+      ],
+    },
     {
       name: "worker",
-      description: "Run a private cloud worker in your environment",
+      description: "Run a self-hosted Cloud Agent worker on this machine",
       options: workerOptions,
       subcommands: [
         {
@@ -465,22 +861,44 @@ const completionSpec: Fig.Spec = {
             {
               name: "--spawn",
               description: "Script to run per claim or missing warm worker",
+              isRequired: true,
               args: { name: "path", template: "filepaths" },
+            },
+            {
+              name: "--worker-endpoint",
+              description: "Worker backend URL for --identity-token-file",
+              args: { name: "url" },
             },
             {
               name: "--pool",
               description: "Pool to watch",
               isRepeatable: true,
+              exclusiveOn: ["--all-pools"],
               args: { name: "name" },
             },
             {
               name: "--all-pools",
               description: "Watch the team-wide pending-requests list",
+              exclusiveOn: ["--pool"],
             },
             {
               name: "--warm-idle",
               description: "Keep this many idle workers per pool",
               args: { name: "count" },
+            },
+            {
+              name: "--repository",
+              description: "Filter pending requests by repository",
+              args: { name: "url" },
+            },
+            {
+              name: "--grok-bot",
+              description: "Serve one Grok Bot pool (warm-idle only)",
+            },
+            {
+              name: "--state-dir",
+              description: "Directory for the pool's worker records",
+              args: { name: "dir", template: "folders" },
             },
             {
               name: "--session-token",
@@ -492,14 +910,14 @@ const completionSpec: Fig.Spec = {
               args: { name: "aud" },
             },
             {
-              name: "--repository",
-              description: "Filter pending requests by repository",
-              args: { name: "url" },
+              name: "--identity-token-file",
+              description: "Authenticate with an OIDC identity token file",
+              args: { name: "path", template: "filepaths" },
             },
             {
-              name: "--endpoint",
-              description: "Public API base URL",
-              args: { name: "url" },
+              name: "--team-id",
+              description: "Team that owns the pool (--identity-token-file)",
+              args: { name: "id" },
             },
           ],
         },
@@ -509,6 +927,24 @@ const completionSpec: Fig.Spec = {
     {
       name: "update",
       description: "Update Cursor Agent to the latest version",
+      options: [
+        {
+          name: "--channel",
+          description: "Update from this release channel",
+          args: {
+            name: "channel",
+            suggestions: [
+              "cursor",
+              "prod",
+              "lab",
+              {
+                name: "grok",
+                description: "Switch to the Grok CLI (when enabled)",
+              },
+            ],
+          },
+        },
+      ],
     },
     { name: "ls", description: "List previous chats and pick one to resume" },
     { name: "resume", description: "Resume the latest chat session" },
@@ -544,6 +980,12 @@ const completionSpec: Fig.Spec = {
       isPersistent: true,
       isRepeatable: true,
       args: { name: "header" },
+    },
+    {
+      name: ["-e", "--endpoint"],
+      description: "Target API endpoint URL (or CURSOR_API_ENDPOINT)",
+      isPersistent: true,
+      args: { name: "url" },
     },
     ...sessionOptions,
     {
