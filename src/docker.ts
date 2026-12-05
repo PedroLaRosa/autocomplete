@@ -2,7 +2,8 @@
 // of docker/cli v29.10.1 and docker/buildx v0.39.1 built from source and dumped (flags, aliases, hidden/deprecated).
 // `build`, `builder build`, `image build` and `bake` follow the buildx flags they forward to when buildx is installed.
 // Plugins outside docker/cli: buildx is inlined, compose loads docker-compose, sbom is kept as-is. `docker trust`
-// was removed in v29.0 (content trust is now an out-of-tree plugin).
+// left the core CLI in v29.0 but still ships as the docker-trust plugin (cmd/docker-trust at v29.10.1); it is kept
+// as deprecated because Docker Content Trust is being retired.
 const postProcessDockerPs: Fig.Generator["postProcess"] = (out) => {
   return out.split("\n").map((i) => {
     try {
@@ -2909,7 +2910,9 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
     name: "bake",
     description: "Build from a file",
     args: {
-      name: "string",
+      name: "TARGET",
+      isOptional: true,
+      isVariadic: true,
     },
     options: [
       {
@@ -4923,7 +4926,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "dap",
           description: "Start debug adapter protocol compatible debugger",
-          subcommands: [sharedCommands.buildxBuild],
+          subcommands: [
+            {
+              ...sharedCommands.buildxBuild,
+              args: { name: "string", isOptional: true },
+            },
+          ],
         },
         {
           name: "dial-stdio",
@@ -7785,6 +7793,12 @@ const completionSpec: Fig.Spec = {
             {
               name: "--autolock",
               description: "Change manager autolocking setting (true|false)",
+              requiresSeparator: true,
+              args: {
+                name: "bool",
+                isOptional: true,
+                suggestions: ["true", "false"],
+              },
             },
             {
               name: "--cert-expiry",
@@ -7929,6 +7943,140 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "string",
               },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "trust",
+      description:
+        "Manage trust on Docker images (docker-trust plugin; Docker Content Trust is being retired)",
+      deprecated: true,
+      subcommands: [
+        {
+          name: "inspect",
+          description: "Return low-level information about keys and signatures",
+          args: {
+            name: "IMAGE[:TAG]",
+            isVariadic: true,
+          },
+          options: [
+            {
+              name: "--pretty",
+              description: "Print the information in a human friendly format",
+            },
+          ],
+        },
+        {
+          name: "key",
+          description: "Manage keys for signing Docker images",
+          subcommands: [
+            {
+              name: "generate",
+              description: "Generate and load a signing key-pair",
+              args: {
+                name: "NAME",
+              },
+              options: [
+                {
+                  name: "--dir",
+                  description:
+                    "Directory to generate key in, defaults to current directory",
+                  args: {
+                    name: "string",
+                    template: "folders",
+                  },
+                },
+              ],
+            },
+            {
+              name: "load",
+              description: "Load a private key file for signing",
+              args: {
+                name: "KEYFILE",
+                template: "filepaths",
+              },
+              options: [
+                {
+                  name: "--name",
+                  description: 'Name for the loaded key (default "signer")',
+                  args: {
+                    name: "string",
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "revoke",
+          description: "Remove trust for an image",
+          args: imagesArg,
+          options: [
+            {
+              name: ["-y", "--yes"],
+              description: "Do not prompt for confirmation",
+            },
+          ],
+        },
+        {
+          name: "sign",
+          description: "Sign an image",
+          args: imagesArg,
+          options: [
+            {
+              name: "--local",
+              description: "Sign a locally tagged image",
+            },
+          ],
+        },
+        {
+          name: "signer",
+          description: "Manage entities who can sign Docker images",
+          subcommands: [
+            {
+              name: "add",
+              description: "Add a signer",
+              args: [
+                {
+                  name: "NAME",
+                },
+                {
+                  name: "REPOSITORY",
+                  isVariadic: true,
+                },
+              ],
+              options: [
+                {
+                  name: "--key",
+                  description: "Path to the signer's public key file",
+                  args: {
+                    name: "list",
+                    template: "filepaths",
+                  },
+                },
+              ],
+            },
+            {
+              name: "remove",
+              description: "Remove a signer",
+              args: [
+                {
+                  name: "NAME",
+                },
+                {
+                  name: "REPOSITORY",
+                  isVariadic: true,
+                },
+              ],
+              options: [
+                {
+                  name: ["-f", "--force"],
+                  description:
+                    "Do not prompt for confirmation before removing the most recent signer",
+                },
+              ],
             },
           ],
         },
