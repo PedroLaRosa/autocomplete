@@ -1,4 +1,4 @@
-// cdk8s-cli v2.207.87 (npm registry latest, 2026-11-20). Source: lib/cli/index.js and lib/cli/cmds/{init,import,synth}.js plus templates/ of the published npm package, read statically (not executed).
+// cdk8s-cli v2.207.91 (npm registry latest, 2026-12-04). Source: lib/cli/index.js and lib/cli/cmds/{init,import,synth}.js plus templates/ of the published npm package, read statically (not executed); diffed against v2.207.87, only dependency ranges changed.
 const importLanguages = ["typescript", "python", "java", "go", "csharp"];
 
 const outputDirectory: Fig.Arg = {
