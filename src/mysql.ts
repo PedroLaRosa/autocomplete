@@ -1,6 +1,7 @@
-// mysql v26.10.0 Innovation (github.com/mysql/mysql-server tag mysql-26.10.0, 2026-11-20; current LTS is 9.7.4). Source: static read of client/mysql.cc (my_long_options),
-// client/include/*opt-longopts.h, mysys/my_default.cc and sql-common/client.cc; the binary was not run.
+// mysql v26.10.0.1 Innovation (github.com/mysql/mysql-server tag mysql-26.10.0.1 and MYSQL_VERSION, Homebrew mysql.rb, 2026-12-04; current LTS is 9.7.4.1). Source: static read of client/mysql.cc (my_long_options),
+// client/include/*opt-longopts.h, mysys/my_default.cc and sql-common/client.cc at mysql-26.10.0.1 (byte-identical to mysql-26.10.0); the binary was not run.
 // Options that exist only in 26.x (--force-pqc, --use-pqc-sign, --tls-kex) are missing from 9.7 LTS and 8.4 LTS.
+// Left out: --build-completion-hash (debug builds only).
 const completionSpec: Fig.Spec = {
   name: "mysql",
   description: "Mysql is a terminal-based front-end to MySQL",
