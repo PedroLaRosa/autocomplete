@@ -1,7 +1,8 @@
-// Antigravity CLI v1.5.20 (latest GitHub release of google-antigravity/antigravity-cli, 2026-11-29). Source:
-// antigravity.google/docs/cli/reference.md (flag table), docs/plugins.md, docs/remote-control.md, docs/cli/acp.md,
-// CHANGELOG.md at 1.5.20, and subcommand descriptions read from the 1.5.20 binary's strings (it was not run).
+// Antigravity CLI v1.5.24 (latest GitHub release of google-antigravity/antigravity-cli and the Homebrew cask, 2026-12-04).
+// Source: `agy --help` of the 1.5.24 linux-x64 binary (root flags and subcommands), the subcommand help and flag
+// text read from that binary's strings (subcommands were not run), and CHANGELOG.md at 1.5.24.
 // Not listed: short aliases of `--type`, `--env`, `--header` and `--yes`; the binary has them but not their letters.
+// Also not listed: the listen-address flag of `mic-serve` and the PATH-target flag of `install` (names not recoverable).
 
 const pluginsGenerator: Fig.Generator = {
   script: ["agy", "plugin", "list", "--json"],
@@ -26,10 +27,46 @@ const pluginsGenerator: Fig.Generator = {
 const pluginArg: Fig.Arg = { name: "plugin", generators: pluginsGenerator };
 const mcpNameArg: Fig.Arg = { name: "name" };
 
+const conversationIdsArg: Fig.Arg = {
+  name: "conversation-id",
+  isOptional: true,
+  isVariadic: true,
+};
+
 const dryRun: Fig.Option = {
   name: "--dry-run",
-  description: "Show what would change without changing anything",
+  description: "Preview matched conversations without modifying disk",
 };
+
+const yes: Fig.Option = {
+  name: "--yes",
+  description: "Skip confirmation prompt",
+};
+
+const outputFormat: Fig.Option = {
+  name: "--output-format",
+  description: "Output format",
+  args: {
+    name: "format",
+    default: "text",
+    suggestions: ["text", "json", "stream-json"],
+  },
+};
+
+const subcommandNames = [
+  "acp",
+  "agents",
+  "changelog",
+  "conversations",
+  "install",
+  "mcp",
+  "mic-serve",
+  "models",
+  "plugin",
+  "remote-control",
+  "update",
+  "usage",
+];
 
 const completionSpec: Fig.Spec = {
   name: "agy",
@@ -47,10 +84,53 @@ const completionSpec: Fig.Spec = {
         },
       ],
     },
-    { name: "agents", description: "List available agents" },
-    { name: "models", description: "List available models" },
+    {
+      name: ["agents", "agent"],
+      description: "List available agents",
+      options: [outputFormat],
+    },
+    {
+      name: "models",
+      description: "List available models",
+      options: [outputFormat],
+    },
+    {
+      name: "usage",
+      description: "Show account quota usage",
+      options: [
+        outputFormat,
+        { name: "--json", description: "Shorthand for --output-format json" },
+      ],
+    },
     { name: "changelog", description: "Show changelog and release notes" },
     { name: "update", description: "Update the CLI to the latest version" },
+    {
+      name: "install",
+      description: "Configure environment paths and shell settings",
+      options: [
+        {
+          name: "--skip-path",
+          description: "Bypass appending the CLI to PATH in shell profiles",
+        },
+        {
+          name: "--skip-aliases",
+          description: "Bypass purging old aliases from shell profiles",
+        },
+      ],
+    },
+    {
+      name: "mic-serve",
+      description: "Serve this machine's microphone to a CLI on another host",
+    },
+    {
+      name: "help",
+      description: "Show help for subcommands",
+      args: {
+        name: "subcommand",
+        isOptional: true,
+        suggestions: subcommandNames,
+      },
+    },
     {
       name: "conversations",
       description: "Manage saved conversations",
@@ -58,27 +138,41 @@ const completionSpec: Fig.Spec = {
         {
           name: "list",
           description: "List saved conversations and disk usage",
+          options: [
+            {
+              name: "--limit",
+              description: "Maximum conversations to show (0 for all)",
+              args: { name: "count" },
+            },
+            {
+              name: "--sort",
+              description: "Sort order",
+              args: { name: "order", suggestions: ["size", "age"] },
+            },
+          ],
         },
         {
           name: "clean",
           description: "Delete old or specific saved conversations",
-          args: { name: "conversation-id", isOptional: true, isVariadic: true },
+          args: conversationIdsArg,
           options: [
             dryRun,
+            yes,
             {
               name: "--older-than",
-              description: "Delete conversations older than this age",
-              args: { name: "duration" },
+              description: "Match conversations older than duration",
+              args: { name: "duration", suggestions: ["30d", "2w", "24h"] },
             },
             {
               name: "--keep-recent",
-              description: "Keep this many of the most recent conversations",
+              description:
+                "Always keep the N most recently modified conversations",
               args: { name: "count" },
             },
             {
               name: "--min-size",
-              description: "Only delete conversations at least this large",
-              args: { name: "size" },
+              description: "Match conversations at least this size",
+              args: { name: "size", suggestions: ["50MB", "1GB"] },
             },
           ],
         },
@@ -86,21 +180,20 @@ const completionSpec: Fig.Spec = {
           name: "compact",
           description:
             "Shrink idle conversations, keeping the originals as backups",
+          args: conversationIdsArg,
           options: [
             dryRun,
-            {
-              name: "--yes",
-              description: "Compact without asking for confirmation",
-            },
+            yes,
             {
               name: "--undo",
-              description: "Restore a compacted conversation from its backup",
-              args: { name: "conversation-id" },
+              description:
+                "Restore the given conversations from their pre-compact backups",
               exclusiveOn: ["--delete-backups"],
             },
             {
               name: "--delete-backups",
-              description: "Delete compaction backups to free disk space",
+              description:
+                "Delete pre-compact backups (all, or only the given IDs)",
               exclusiveOn: ["--undo"],
             },
           ],
@@ -117,7 +210,7 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--type",
-              description: "Server type",
+              description: "Server type (detected from the URL when omitted)",
               args: { name: "type", suggestions: ["stdio", "http"] },
             },
             {
@@ -125,15 +218,25 @@ const completionSpec: Fig.Spec = {
               description: "Environment variable for a stdio server",
               isRepeatable: true,
               args: { name: "KEY=VALUE" },
+              exclusiveOn: ["--header"],
             },
             {
               name: "--header",
               description: "HTTP header for an http server",
               isRepeatable: true,
-              args: { name: "Header: value" },
+              args: { name: "Key: Value" },
+              exclusiveOn: ["--env"],
             },
           ],
-          args: [mcpNameArg, { name: "command-or-url", isCommand: true }],
+          args: [
+            { ...mcpNameArg, description: "Unique name for the server" },
+            {
+              name: "command-or-url",
+              description:
+                "Executable for a stdio server, or the URL for an http server",
+              isCommand: true,
+            },
+          ],
         },
         {
           name: "remove",
@@ -154,7 +257,7 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
-      name: "plugin",
+      name: ["plugin", "plugins"],
       description: "Install, inspect, validate and manage plugins",
       subcommands: [
         {
@@ -199,18 +302,34 @@ const completionSpec: Fig.Spec = {
               { name: "claude", description: "Claude Code plugins" },
             ],
           },
+          options: [
+            {
+              name: "--force",
+              description: "Re-import plugins that were already imported",
+            },
+          ],
         },
         {
           name: "validate",
           description: "Validate a plugin before installing or publishing it",
           args: {
-            name: "plugin",
-            description: "Plugin folder, plugin.json, .zip file or URL",
+            name: "target",
+            description:
+              "Plugin folder, plugin.json, .zip file or URL, or a marketplace.json (default: the current directory)",
+            isOptional: true,
             template: ["folders", "filepaths"],
           },
           options: [
-            { name: "--strict", description: "Treat warnings as errors" },
-            { name: "--json", description: "Output machine-readable findings" },
+            { name: "--strict", description: "Also fail on warnings" },
+            { name: "--json", description: "Print the report as JSON" },
+          ],
+        },
+        {
+          name: "link",
+          description: "Generate a link to a marketplace",
+          args: [
+            { name: "marketplace" },
+            { name: "target", template: "folders" },
           ],
         },
       ],
@@ -226,7 +345,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--name",
               description:
-                "Machine label shown in the Remote Control dashboard",
+                "Set this machine's instance name shown in Remote Control",
               args: { name: "label" },
             },
             {
@@ -312,7 +431,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--input-format",
-      description: "Input format for print mode",
+      description:
+        "Input format for print mode (stream-json needs --output-format stream-json)",
       args: {
         name: "format",
         default: "text",
@@ -351,7 +471,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--remote-agent",
-      description: "Run this session's conversations on Remote Agents",
+      description:
+        "Run this session's conversations on remote agents (--project names a remote project)",
     },
     {
       name: "--project",
@@ -364,8 +485,9 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--settings",
-      description: "Settings JSON file for this session",
-      args: { name: "file", template: "filepaths" },
+      description:
+        "Settings for this session only, never saved: a JSON object of settings.json keys, inline or as a file path",
+      args: { name: "json-or-file", template: "filepaths" },
     },
     {
       name: "--log-file",
