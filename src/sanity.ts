@@ -1,8 +1,14 @@
-// Sanity CLI v8.38.2 (@sanity/cli npm latest, shipped by the `sanity` package 6.27.0, 2026-12-04). Source: oclif.manifest.json of @sanity/cli 8.38.2 plus those of its
+// Sanity CLI v8.39.1 (@sanity/cli npm latest, shipped by the `sanity` package 6.27.0, 2026-12-04). Source: oclif.manifest.json of @sanity/cli 8.39.1 plus those of its
 // bundled oclif plugins @sanity/runtime-cli 17.26.0 (blueprints, functions) and @sanity/workflows-cli 0.39.0 (workflows), read from the npm tarballs together with the
 // dist sources (login providers, codemod names, topic aliases). Read statically, the CLI was not run. `help` comes from @oclif/plugin-help; `start` is a hidden alias of
 // `preview` and singular topic names (dataset, hook, ...) are accepted aliases. Hidden commands/flags are marked hidden; camelCase flag aliases are left out; project,
 // dataset and organization flag descriptions are shortened to one shared text. Dropped vs the v2-era spec: configcheck, uninstall, upgrade and the root `-h` (only --help is registered).
+
+const blueprintsOption: Fig.Option = {
+  name: ["--blueprints", "--with-blueprints"],
+  description: "Use Blueprints mode",
+  hidden: true,
+};
 
 const datasetOption: Fig.Option = {
   name: ["-d", "--dataset"],
@@ -126,6 +132,12 @@ const nameArg4: Fig.Arg = {
 const noAutoUpdatesOption: Fig.Option = {
   name: "--no-auto-updates",
   description: "Negate --auto-updates",
+};
+
+const noBlueprintsOption: Fig.Option = {
+  name: "--no-blueprints",
+  description: "Negate --blueprints",
+  hidden: true,
 };
 
 const noValidateResourcesOption: Fig.Option = {
@@ -263,12 +275,6 @@ const watchOption2: Fig.Option = {
   name: "--watch",
   description:
     "Wait for the sync to settle, exiting non-zero unless it completes: when it fails, is cancelled or is held for confirmation",
-};
-
-const withBlueprintsOption: Fig.Option = {
-  name: "--with-blueprints",
-  description: "Use Blueprint-aware behavior",
-  hidden: true,
 };
 
 const workflowResourceOption: Fig.Option = {
@@ -2244,7 +2250,8 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["custom", "private", "public"],
               },
             },
-            withBlueprintsOption,
+            blueprintsOption,
+            noBlueprintsOption,
           ],
           args: {
             name: "name",
@@ -2262,7 +2269,8 @@ const completionSpec: Fig.Spec = {
               description:
                 "Do not prompt for delete confirmation - forcefully delete",
             },
-            withBlueprintsOption,
+            blueprintsOption,
+            noBlueprintsOption,
           ],
           args: { name: "datasetName", description: "Dataset name to delete" },
           isDangerous: true,
@@ -2459,7 +2467,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "list",
           description: "List datasets for the project",
-          options: [projectOption, withBlueprintsOption],
+          options: [projectOption, blueprintsOption, noBlueprintsOption],
         },
         {
           name: "visibility",
@@ -2657,7 +2665,8 @@ const completionSpec: Fig.Spec = {
       description: "Run diagnostics on your Sanity project",
       options: [
         { name: ["-j", "--json"], description: "Output results as JSON" },
-        withBlueprintsOption,
+        blueprintsOption,
+        noBlueprintsOption,
       ],
       args: {
         name: "checks",
@@ -2744,7 +2753,8 @@ const completionSpec: Fig.Spec = {
               args: { name: "api-version" },
             },
             prettyOption,
-            withBlueprintsOption,
+            blueprintsOption,
+            noBlueprintsOption,
           ],
           args: {
             name: "query",
@@ -3462,6 +3472,13 @@ const completionSpec: Fig.Spec = {
             "Skip the Studio initialization and only print the selected project ID and dataset name to stdout",
         },
         {
+          name: ["--blueprints", "--with-blueprints"],
+          description: "Set up a Blueprint workspace",
+          hidden: true,
+          exclusiveOn: ["--bare", "--dashboard", "--env", "--template"],
+        },
+        noBlueprintsOption,
+        {
           name: "--coupon",
           description:
             "Optionally select a coupon for a new project (cannot be used with --project-plan)",
@@ -3646,12 +3663,6 @@ const completionSpec: Fig.Spec = {
           name: "--visibility",
           description: "Visibility mode for dataset",
           args: { name: "mode", suggestions: ["public", "private"] },
-        },
-        {
-          name: "--with-blueprints",
-          description: "Set up a Blueprint workspace",
-          hidden: true,
-          exclusiveOn: ["--bare", "--dashboard", "--env", "--template"],
         },
         yesOption2,
       ],
