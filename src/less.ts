@@ -15,7 +15,7 @@ const completionSpec: Fig.Spec = {
     {
       name: ["-?", "--help"],
       description:
-        'This option displays a summary of the commands accepted by less (the same as the h command).  (Depending on how your shell interprets the question mark, it may be necessary to quote the question mark, thus: "-\\?"',
+        'This option displays a summary of the commands accepted by less (the same as the h command).  (Depending on how your shell interprets the question mark, it may be necessary to quote the question mark, thus: "-\\?")',
     },
     {
       name: ["-a", "--search-skip-screen"],
@@ -119,8 +119,8 @@ given a color, the "E" color applies to error messages, and the
 refer to bold and underline text formed by overstriking with
 backspaces (see the -U option) and to non-content text (such as
 line numbers and prompts), but not to text formatted using ANSI
-escape sequences with the -R option (but see the note below for
-different behavior on Windows and MS-DOS).
+escape sequences with the -R option (on MS-DOS and Windows the
+lowercase letters affect those too, unless -Da is given).
 A lowercase letter may be followed by a + to indicate that the
 normal format change and the specified color should both be
 used.  For example, -Dug displays underlined text as green
@@ -246,7 +246,7 @@ the target line, and repeated backward searches begin at the
 target line, unless changed by -a or -A.  For example, if "-j4"
 is used, the target line is the fourth line on the screen, so
 forward searches begin at the fifth line on the screen.  However
-nonrepeated searches (invoked with "/" or "?")  always begin at
+nonrepeated searches (invoked with "/" or "?") always begin at
 the first or last line on the screen respectively`,
     },
     {
@@ -1089,7 +1089,7 @@ strings`,
 used to change the colors.  Colored text works only if the
 terminal supports ANSI color escape sequences (as defined in
 ECMA-48
-<https://www.ecma-international.org/publications-and-standards/standards/ecma-48)>`,
+<https://www.ecma-international.org/publications-and-standards/standards/ecma-48>)`,
     },
     {
       name: "--wheel-lines",
