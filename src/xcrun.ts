@@ -519,13 +519,23 @@ const xctrace: Fig.Subcommand = {
     {
       name: "remodel",
       description: "Remodel a trace using the installed packages and modelers",
-      options: [traceInput, traceOutput, tracePackage],
+      options: [
+        { ...traceInput, description: "Remodel the .trace file at this path" },
+        {
+          ...traceOutput,
+          description: "Save the remodeled trace to this path",
+        },
+        tracePackage,
+      ],
     },
     {
       name: "symbolicate",
       description: "Symbolicate a trace file using debug symbols (dSYM)",
       options: [
-        traceInput,
+        {
+          ...traceInput,
+          description: "Symbolicate addresses in the .trace file at this path",
+        },
         {
           ...traceOutput,
           description: "Save the symbolicated trace here (default: in place)",
