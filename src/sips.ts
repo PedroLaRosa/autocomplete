@@ -1,6 +1,6 @@
-// sips (macOS built-in tool, no standalone version; man page bundled with Xcode 27.3 beta 2, 2026-11-19).
-// Source: sips(1) from the keith/xcode-man-pages mirror (commit 6ddd0b2) plus the existing spec; NOT a live run on macOS.
-// Added -1/--oneLine, --cropOffset, --optimizeColorForSharing, -o/--out, -j/--js; renamed -padColor to --padColor; -i/--addIcon takes no argument.
+// sips (macOS built-in tool, no standalone version; man page bundled with Xcode 27.2 (27B52), the latest stable Xcode, 2026-12-04).
+// Source: sips(1) from the keith/xcode-man-pages mirror (commit 03c4382; byte-identical in Xcode 27.3 beta 2, commit 6ddd0b2) plus the existing spec; NOT a live run on macOS.
+// The 2026-11-19 sync added -1/--oneLine, --cropOffset, --optimizeColorForSharing, -o/--out, -j/--js; renamed -padColor to --padColor; -i/--addIcon takes no argument.
 // Property key suggestions now carry the value types from the man page's OPTIONS section.
 const propertySuggestions: Fig.Suggestion[] = [
   {
