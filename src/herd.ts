@@ -1,9 +1,9 @@
-// Laravel Herd v2.4.0 (Homebrew cask, 2026-12-04). Source: the v2.1.0 walk of
-// https://herd.laravel.com/docs/macos/advanced-usage/herd-cli.md plus the
-// workspaces, profiler, sharing, per-site services and changelog pages, and for
-// v2.4.0 the processes:* entries of that page as quoted by web search (closed
-// source, not installed here; herd.laravel.com was unreachable on 2026-12-04,
-// so other CLI changes in 2.2-2.4 are unverified)
+// Laravel Herd v2.4.0 (herd.laravel.com/api/versions appcast and Homebrew cask,
+// 2026-12-04). Source: https://herd.laravel.com/docs/macos/advanced-usage/herd-cli.md
+// at 2.4.0, the macOS changelog (herdphp.com/changelog redirects to it) and the
+// 2.0-2.4 appcast notes, plus the workspaces, Laravel Rust, Laravel Go, Rust, Go,
+// profiler, sharing and per-site services pages (closed source, not installed
+// here). Rust and Go are managed in the app's settings and have no CLI commands
 const icon =
   "data:image/svg+xml;base64,PHN2ZwogICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA0NDAgNTUwIj4KPHBhdGggZmlsbD0iI0Y5MzMyQiIgZD0iCiAgTSAwLjAwIDAuMDAKICBMIDE1MC4wNiAwLjAwCiAgTCAxNTAuMDIgMTk4LjI3CiAgQSAwLjU3IDAuNTcgMC4wIDAgMCAxNTAuNTggMTk4Ljg0CiAgQyAxNjcuNDcgMTk5LjAxIDE4NS4zNiAxOTguNDggMjAxLjQyIDE5OS41NgogIFEgMjQ3LjQzIDIwMi42NSAyODkuNzUgMjIxLjQ2CiAgUSAzNDYuNzMgMjQ3LjY5IDM4NS43MSAyOTYuNzUKICBRIDQxOS42NCAzNDAuMzQgNDMyLjkxIDM5NC4wMAogIEwgNDM3LjcxIDQxNy41MAogIEwgNDM3Ljc5IDQxOS41MAogIFEgNDM3LjgzIDQyNS4yOSA0MzkuNTUgNDMwLjgwCiAgTCA0NDAuMDAgNDQyLjMxCiAgTCA0NDAuMDAgNTUwLjAwCiAgTCAyOTAuMTkgNTUwLjAwCiAgUSAyODkuODkgNTA1LjAzIDI4OS45OCA0NjAuMDcKICBRIDI5MC4wMSA0NDcuMDYgMjg5LjA2IDQ0MC4xMgogIEMgMjgyLjUzIDM5Mi41MCAyNDQuNzAgMzU1LjM2IDE5Ni45NiAzNDkuNzUKICBDIDE4My4wMSAzNDguMTEgMTY1Ljc3IDM0OC45OCAxNTAuNTAgMzQ5LjA1CiAgQSAwLjUxIDAuNDkgMC4wIDAgMCAxNDkuOTkgMzQ5LjU0CiAgTCAxNDkuOTQgNTUwLjAwCiAgTCAwLjAwIDU1MC4wMAogIEwgMC4wMCAwLjAwCiAgWiIKLz4KPHBhdGggZmlsbD0iI0Y5MzMyQiIgZmlsbC1vcGFjaXR5PSIwLjcxOCIgZD0iCiAgTSAyOTEuMDYgMC4wMAogIEwgNDQwLjAwIDAuMDAKICBMIDQ0MC4wMCA0MTAuNTYKICBMIDQzOS43MSA0MTIuNTAKICBRIDQzOC4wMSA0MTUuMzQgNDM4LjQ2IDQxOC43NQogIFEgNDM4LjIxIDQxMy4yOSA0MzcuNzEgNDE3LjUwCiAgTCA0MzIuOTEgMzk0LjAwCiAgTCA0MzQuMDIgMzk1LjA2CiAgQSAxLjIyIDAuNTcgLTc2LjggMCAxIDQzNC4yMSAzOTUuOTgKICBDIDQzMy45OSAzOTcuOTIgNDM0Ljk5IDM5OS4zNiA0MzUuMjYgNDAwLjkyCiAgUSA0MzYuMzYgNDA3LjEyIDQzNy4zNiA0MTMuMzMKICBBIDAuNTEgMC4zOSA4NC42IDAgMCA0MzcuNzUgNDEzLjc1CiAgTCA0MzguMjYgNDEzLjc2CiAgQSAwLjgyIDAuNDggLTg0LjYgMCAwIDQzOC43OSA0MTMuMDIKICBRIDQzOS4wOCA0MTAuNTQgNDM5LjA5IDQwNC44MQogIFEgNDM5LjE5IDIwNC4xMyA0MzkuMTIgMi45NQogIEEgMS42OSAxLjY5IDAuMCAwIDAgNDM3LjQzIDEuMjYKICBMIDI5MC4wMyAxLjQyCiAgUSAyODkuNzcgMC4zNCAyOTEuMDYgMC4wMAogIFoiCi8+CjxwYXRoIGZpbGw9IiNGOTMzMkIiIGZpbGwtb3BhY2l0eT0iMC42NzEiIGQ9IgogIE0gNDMyLjkxIDM5NC4wMAogIFEgNDE5LjY0IDM0MC4zNCAzODUuNzEgMjk2Ljc1CiAgQyAzODQuNjEgMjkzLjA2IDM4MC45OCAyODkuODEgMzc4Ljc2IDI4Ny4xNQogIEMgMzU5LjI5IDI2My44MCAzMzEuOTQgMjQyLjQ4IDMwMy41MyAyMjcuNDUKICBRIDI5NS40NSAyMjMuMTcgMjkwLjMxIDIyMC44MAogIEwgMjkwLjE5IDIyMC42MgogIEEgMC43NiAwLjY1IDMxLjYgMCAxIDI5MC4wNiAyMjAuMjIKICBMIDI5MC4wMyAxLjQyCiAgTCA0MzcuNDMgMS4yNgogIEEgMS42OSAxLjY5IDAuMCAwIDEgNDM5LjEyIDIuOTUKICBRIDQzOS4xOSAyMDQuMTMgNDM5LjA5IDQwNC44MQogIFEgNDM5LjA4IDQxMC41NCA0MzguNzkgNDEzLjAyCiAgQSAwLjgyIDAuNDggLTg0LjYgMCAxIDQzOC4yNiA0MTMuNzYKICBMIDQzNy43NSA0MTMuNzUKICBBIDAuNTEgMC4zOSA4NC42IDAgMSA0MzcuMzYgNDEzLjMzCiAgUSA0MzYuMzYgNDA3LjEyIDQzNS4yNiA0MDAuOTIKICBDIDQzNC45OSAzOTkuMzYgNDMzLjk5IDM5Ny45MiA0MzQuMjEgMzk1Ljk4CiAgQSAxLjIyIDAuNTcgLTc2LjggMCAwIDQzNC4wMiAzOTUuMDYKICBMIDQzMi45MSAzOTQuMDAKICBaIgovPgo8cGF0aCBmaWxsPSIjRjkzMzJCIiBmaWxsLW9wYWNpdHk9IjAuNzg4IiBkPSIKICBNIDM4NS43MSAyOTYuNzUKICBRIDM0Ni43MyAyNDcuNjkgMjg5Ljc1IDIyMS40NgogIEwgMjkwLjMxIDIyMC44MAogIFEgMjk1LjQ1IDIyMy4xNyAzMDMuNTMgMjI3LjQ1CiAgQyAzMzEuOTQgMjQyLjQ4IDM1OS4yOSAyNjMuODAgMzc4Ljc2IDI4Ny4xNQogIEMgMzgwLjk4IDI4OS44MSAzODQuNjEgMjkzLjA2IDM4NS43MSAyOTYuNzUKICBaIgovPgo8cGF0aCBmaWxsPSIjRjkzMzJCIiBmaWxsLW9wYWNpdHk9IjAuOTgwIiBkPSIKICBNIDQzOS43MSA0MTIuNTAKICBMIDQzOS41NSA0MzAuODAKICBRIDQzNy44MyA0MjUuMjkgNDM3Ljc5IDQxOS41MAogIFEgNDM4LjQ2IDQyMS45NyA0MzguNDYgNDE4Ljc1CiAgUSA0MzguMDEgNDE1LjM0IDQzOS43MSA0MTIuNTAKICBaIgovPgo8cGF0aCBmaWxsPSIjRjkzMzJCIiBmaWxsLW9wYWNpdHk9IjAuNjcxIiBkPSIKICBNIDQzOC40NiA0MTguNzUKICBRIDQzOC40NiA0MjEuOTcgNDM3Ljc5IDQxOS41MAogIEwgNDM3LjcxIDQxNy41MAogIFEgNDM4LjIxIDQxMy4yOSA0MzguNDYgNDE4Ljc1CiAgWiIKLz4KICAgIDwvc3ZnPgo=";
 
@@ -111,7 +111,7 @@ const processArg: Fig.Arg = {
   suggestions: [
     {
       name: "app",
-      description: "The Laravel for Rust or Laravel for Go application",
+      description: "The application of a Laravel Rust or Laravel Go site",
     },
     { name: "dev", description: "The php artisan dev stack" },
     { name: "vite", description: "The Vite dev server" },
@@ -539,7 +539,7 @@ const completionSpec: Fig.Spec = {
     {
       icon: icon,
       name: "logs",
-      description: "Show the log viewer UI for the given site",
+      description: "Open the Log Viewer UI for the given site (Herd Pro)",
       options: combineOptions([
         {
           name: "--sites",
@@ -776,7 +776,7 @@ const completionSpec: Fig.Spec = {
       icon: icon,
       name: "processes",
       description:
-        "Show the site's dev processes: the php artisan dev stack, Vite, Pail and the queue worker",
+        "List the site's dev processes: the php artisan dev stack, Vite, Pail and the queue worker, or a Laravel Rust or Go app",
       options: combineOptions([
         siteOption,
         {
@@ -810,7 +810,7 @@ const completionSpec: Fig.Spec = {
       icon: icon,
       name: "processes:stop",
       description:
-        "Stop one of the site's dev processes (an app rebuilds on the next request)",
+        "Stop one of the site's dev processes (a Laravel Rust or Go app rebuilds and starts on the next request)",
       args: processArg,
       options: combineOptions(),
     },
@@ -881,7 +881,8 @@ const completionSpec: Fig.Spec = {
     {
       icon: icon,
       name: "secured",
-      description: "Secure the given domain with a trusted TLS certificate",
+      description:
+        "List all secured sites with their certificate expiration dates",
       options: combineOptions([
         {
           name: "--expiring",
@@ -979,7 +980,7 @@ const completionSpec: Fig.Spec = {
     {
       icon: icon,
       name: "site-information",
-      description: "Display information about the specified site",
+      description: "Display information about the specified site as JSON",
       args: {
         name: "path",
         isOptional: true,
@@ -1015,7 +1016,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       icon: icon,
-      // ponytail: only named in the 2.1.0 changelog; description inferred
+      // ponytail: only named in the 2.1.0 changelog ("Exceptions no longer go
+      // missing"); not on the 2.4.0 CLI page, so the description is inferred
       name: "site:error",
       description: "Show the latest exception of a site",
       options: combineOptions(),
@@ -1328,7 +1330,7 @@ const completionSpec: Fig.Spec = {
     {
       icon: icon,
       name: "init:fresh",
-      description: "Initialize a Herd manifest file",
+      description: "Initialize a fresh herd.yml manifest file",
       options: combineOptions(),
     },
   ],
