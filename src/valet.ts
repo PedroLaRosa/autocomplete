@@ -1,8 +1,9 @@
-// Laravel Valet v4.14.0 (latest laravel/valet tag and Packagist release, 2026-11-19). Source: cli/app.php and the `valet` wrapper script at tag v4.14.0, read statically (macOS-only tool, not run here).
-// Default `list`, `help`, `completion` commands and the global options come from symfony/console v8.1.11 (Application.php, ListCommand, HelpCommand, DumpCompletionCommand); `--silent` needs symfony/console 7.2 or newer.
+// Laravel Valet v4.15.0 (latest laravel/valet tag and Packagist release, 2026-12-04). Source: cli/app.php, cli/Valet/Brew.php and the `valet` wrapper script at tag v4.15.0, read statically (macOS-only tool, not run here).
+// Default `list`, `help`, `completion` commands and the global options come from symfony/console v8.2.0 (Application.php, ListCommand, HelpCommand, DumpCompletionCommand); `--silent` needs symfony/console 7.2 or newer and the hidden `help --show-hidden-options` 8.2 or newer.
 // `valet share` forwards every dash-prefixed argument to the selected share tool; only the ngrok agent v3 `ngrok http` flags (ngrok/ngrok-docs data/generated/cli.json) are listed, the deprecated OAuth/OIDC/header ones are left out, and Expose / cloudflared flags are not enumerated.
 
 const phpVersions = [
+  "php@8.6",
   "php@8.5",
   "php@8.4",
   "php@8.3",
@@ -367,6 +368,11 @@ const completionSpec: Fig.Spec = {
       options: [
         formatOption,
         { name: "--raw", description: "To output raw command help" },
+        {
+          name: "--show-hidden-options",
+          description: "Show hidden options",
+          hidden: true,
+        },
       ],
     },
     {
