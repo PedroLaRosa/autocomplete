@@ -1,7 +1,9 @@
-// GoReleaser v2.20.3 (git tag v2.20.3 of goreleaser/goreleaser, 2026-11-20). Source: cmd/*.go (cobra definitions),
-// internal/skips/skips.go and cmd/root.go at that tag, plus charmbracelet/fang v1.0.0 (adds --version and the
-// hidden "man" command; cobra's default "completion" command stays enabled). Read statically, the binary was not run.
-// Removed upstream since the previous spec: --debug, --rm-dist and the --skip-* flags (use --skip=<option>).
+// GoReleaser v2.20.4 (Go module proxy @latest for github.com/goreleaser/goreleaser/v2, tag v2.20.4, 2026-12-04).
+// Source: `goreleaser help <cmd>` walk and `__complete` output (--skip, --language values) of the v2.20.4 binary
+// built from the module proxy, cross-checked with cmd/*.go and internal/skips/skips.go of that module, which are
+// unchanged since v2.20.3 (cobra v1.10.2, charmbracelet/fang v1.0.0: fang adds --version and the hidden "man"
+// command; cobra's default "completion" command stays enabled).
+// Removed upstream in earlier releases: --debug, --rm-dist and the --skip-* flags (use --skip=<option>).
 
 const buildSkips = ["before", "post-hooks", "pre-hooks", "validate"];
 
