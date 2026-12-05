@@ -1324,7 +1324,13 @@ const completionSpec: Fig.Spec = {
             optPointOfContact,
             optPointOfContactPhoneNumber,
             optShippingPreference,
-            optSubscriptionId,
+            {
+              name: "--subscription-id",
+              description:
+                "ID provided to customer after successful subscription to Rover Stations",
+              args: { name: "subscription-id" },
+              isRequired: true,
+            },
             optLifecycleState,
             optLifecycleStateDetails,
             {
@@ -1566,6 +1572,7 @@ const completionSpec: Fig.Spec = {
               name: "--shape",
               description: "The shape of the node",
               args: { name: "shape" },
+              isRequired: true,
             },
             optPointOfContact,
             optPointOfContactPhoneNumber,

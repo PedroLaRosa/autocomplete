@@ -1347,7 +1347,7 @@ const completionSpec: Fig.Spec = {
       description: "An error encountered while executing a work request",
       subcommands: [
         {
-          name: "list-errors",
+          name: "list",
           description:
             "Return a (paginated) list of errors for a given work request",
           options: [
@@ -1363,7 +1363,7 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
-      name: "work-request-log",
+      name: "work-request-log-entry",
       description: "A log message from the execution of a work request",
       subcommands: [
         {

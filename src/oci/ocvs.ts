@@ -1994,7 +1994,7 @@ const completionSpec: Fig.Spec = {
         "An error encountered while executing an operation that is tracked by a work request",
       subcommands: [
         {
-          name: "list-errors",
+          name: "list",
           description: "Lists the errors for the specified work request",
           options: [
             optWorkRequestId,

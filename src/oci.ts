@@ -1,9 +1,9 @@
 // OCI CLI (oci-cli) v3.97.1 (PyPI oci-cli 3.97.1, released 2026-11-25, same version as Homebrew, 2026-12-04). Source: the oci-cli 3.97.1 wheel
-// installed in a venv and its click command tree introspected (all services loaded, then the CLI's final command processing applied as a real
-// invocation does: the -c shortcut for --compartment-id, optional os namespace, iam tenancy defaults), so groups, commands, options, aliases,
-// choices, required and repeatable flags are the CLI's own parser data; spot-checked against `oci <cmd> --help`; regions from oci SDK 2.193.0.
-// Every service is lazy-loaded from src/oci/<service>.ts. Limits: descriptions are shortened to the first sentence; parameter aliases that come
-// from the user's oci_cli_rc are left out; enum values are the CLI's own click choices, not live API values.
+// installed in a venv and its click command tree introspected one service at a time, loaded as a real `oci <service>` invocation loads it, then
+// the CLI's final command processing applied (the -c shortcut for --compartment-id, optional os namespace, iam tenancy defaults), so groups,
+// commands, options, aliases, choices, required and repeatable flags are the CLI's own parser data; spot-checked against `oci <cmd> --help`;
+// regions from oci SDK 2.193.0. Every service is lazy-loaded from src/oci/<service>.ts. Limits: descriptions are shortened to the first
+// sentence; parameter aliases that come from the user's oci_cli_rc are left out; enum values are the CLI's own click choices, not live API values.
 const ociRegions = [
   "ap-chuncheon-1",
   "ap-hyderabad-1",

@@ -1495,7 +1495,14 @@ const completionSpec: Fig.Spec = {
             {
               name: "--technology-type",
               description: "The Oracle technology type",
-              args: { name: "technology-type" },
+              args: {
+                suggestions: [
+                  "AMAZON_RDS_ORACLE",
+                  "OCI_AUTONOMOUS_DATABASE",
+                  "ORACLE_DATABASE",
+                  "ORACLE_EXADATA",
+                ],
+              },
               isRequired: true,
             },
             optDescription,
