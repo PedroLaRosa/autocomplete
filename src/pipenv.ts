@@ -1,5 +1,6 @@
-// Pipenv v2026.11.0 (PyPI "latest", 2026-11-09). Source: argparse tree in
-// pipenv/cli/options.py and command.py at tag v2026.11.0, docs/cli.md
+// Pipenv v2026.12.4 (PyPI "latest", 2026-12-04). Source: `--help` of the root
+// and every command of pipenv 2026.12.4 from PyPI, and its argparse tree in
+// pipenv/cli/options.py and command.py (no CLI changes since v2026.11.0)
 import { filepaths } from "@tabsmith/autocomplete-generators";
 import { packageList } from "./pip";
 
