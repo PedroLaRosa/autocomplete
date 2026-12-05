@@ -1,8 +1,10 @@
-// barnard59 v6.0.1 (npm latest, 2026-11-20), with plugin commands from barnard59-cube 2.0.1, barnard59-graph-store 7.0.1, barnard59-shacl 2.0.1 and barnard59-n3 0.2.0.
-// Source: read statically (CLI not executed) from the npm tarballs and zazuko/barnard59 @ f9612cb: packages/cli commander definitions
-// (cli.js, commonOptions.js, monitoringOptions.js, dynamicCommands.js) and each plugin's manifest.ttl + pipeline variable declarations
-// (every p:Variable becomes a --<name> option; required unless `p:required false`; an option with a default is never reported missing).
-// Plugin command groups (cube, graph-store, n3, shacl) only exist when the matching barnard59-<name> package is installed.
+// barnard59 v6.1.0 (npm latest, 2026-12-04), with plugin commands from barnard59-cube 2.0.2, barnard59-graph-store 8.0.0, barnard59-shacl 2.0.2 and barnard59-n3 0.2.1.
+// Source: `barnard59 help` / `<group> --help` / `<group> help <command>` walked on those npm releases installed together, cross-checked against
+// their packages: packages/cli commander definitions (cli.js, commonOptions.js, monitoringOptions.js, dynamicCommands.js) and each plugin's
+// manifest.ttl + pipeline variable declarations (every p:Variable becomes a --<name> option, a value-less switch when `sh:datatype xsd:boolean`;
+// required unless `p:required false`; an option with a default is never reported missing).
+// Plugin command groups (cube, graph-store, n3, shacl) only exist when the matching barnard59-<name> package is installed; project-local
+// commands registered through a manifest.ttl beside package.json are per-project and left out.
 
 const helpOption: Fig.Option = {
   name: ["-h", "--help"],
@@ -193,14 +195,25 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--graph",
-              description: "Named graph IRI, or DEFAULT for the default graph",
-              args: { name: "graph" },
+              description: "Target graph IRI or DEFAULT for the default graph",
+              isRequired: true,
+              args: { name: "graph", suggestions: ["DEFAULT"] },
             },
             {
               name: "--endpoint",
               description: "URL of the Graph Store endpoint",
               isRequired: true,
               args: { name: "endpoint" },
+            },
+            {
+              name: "--allow-empty",
+              description:
+                "Succeed without uploading if the source contains no RDF quads",
+            },
+            {
+              name: "--allow-clear",
+              description:
+                "Clear the target graph if the source contains no RDF quads (takes precedence over --allow-empty)",
             },
             {
               name: "--user",
@@ -228,7 +241,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--rules",
-              description: "Path of the N3 rules file",
+              description:
+                "Path of the N3 rules file, relative to the working directory or absolute",
               isRequired: true,
               args: { name: "rules", template: "filepaths" },
             },
