@@ -1,5 +1,8 @@
-// iconv (macOS 15 libiconv man page dated 2009-10-22 + GNU libiconv 1.18 man page, 2026-11-19). Source: apple-oss-distributions/libiconv iconv/iconv.1 and iconv.c (-c -f -l -s -t), GNU libiconv 1.18 iconv(1) (long options, --*-subst, --help, --version); read only, not run on macOS.
-// The GNU-only options were already in this spec and still exist in libiconv 1.18; macOS's own iconv does not accept them. Homebrew ships libiconv 1.19.1, whose docs could not be fetched.
+// iconv v1.19.1 (GNU libiconv 1.19.1 per the Homebrew and MSYS2 packages; Apple libiconv-115.120.2, newest apple-oss-distributions/libiconv tag, 2026-12-04).
+// Source: Apple libiconv-115.120.2 iconv/iconv.1 and iconv/iconv.c getopt_long table (-c, -f/--from-code, -l/--list, -s/--silent, -t/--to-code; identical to libiconv-109 and -113),
+// GNU libiconv 1.19.1 src/iconv.c usage() and argument loop plus NEWS (from the kiyolee/libiconv-win-build source mirror, as ftp.gnu.org and savannah are not reachable); read only, not run.
+// GNU 1.19 and 1.19.1 changed no iconv(1) options. --help, --version and the --*-subst options are GNU-only; macOS's own iconv rejects them.
+// Left out: GNU's acceptance of unambiguous long-option prefixes (--from, --sil) and its Windows-only, undocumented --binary (a no-op kept for iconv <= 1.9.1).
 const encodingGenerator: Fig.Generator = {
   script: ["bash", "-c", "iconv -l | command tr ' ' '\\n' | sort"],
   postProcess: (out) =>
