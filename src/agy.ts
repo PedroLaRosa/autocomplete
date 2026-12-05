@@ -1,8 +1,7 @@
-// Antigravity CLI v1.5.24 (latest GitHub release of google-antigravity/antigravity-cli and the Homebrew cask, 2026-12-04).
-// Source: `agy --help` of the 1.5.24 linux-x64 binary (root flags and subcommands), the subcommand help and flag
-// text read from that binary's strings (subcommands were not run), and CHANGELOG.md at 1.5.24.
-// Not listed: short aliases of `--type`, `--env`, `--header` and `--yes`; the binary has them but not their letters.
-// Also not listed: the listen-address flag of `mic-serve` and the PATH-target flag of `install` (names not recoverable).
+// Antigravity CLI v1.5.24 (latest GitHub release of google-antigravity/antigravity-cli, 2026-12-04). Source:
+// `agy --help` of the 1.5.24 linux-x64 binary (root flags and subcommands), the subcommand flag names, short aliases
+// and help text read statically from that binary (subcommands were not run), and CHANGELOG.md at 1.5.24.
+// Not listed: internal flags (`acp --worker`, `update --bg-updater`) and root flags that `agy --help` does not show.
 
 const pluginsGenerator: Fig.Generator = {
   script: ["agy", "plugin", "list", "--json"],
@@ -39,7 +38,7 @@ const dryRun: Fig.Option = {
 };
 
 const yes: Fig.Option = {
-  name: "--yes",
+  name: ["-y", "--yes"],
   description: "Skip confirmation prompt",
 };
 
@@ -80,7 +79,35 @@ const completionSpec: Fig.Spec = {
         {
           name: "--login",
           description:
-            "Sign in before starting so ACP sessions reuse the cached credentials",
+            "Log in with Google interactively, then exit (ACP terminal auth)",
+        },
+        {
+          name: "--agent",
+          description: "Agent for the ACP session",
+          args: { name: "agent" },
+        },
+        {
+          name: "--add-dir",
+          description: "Add a directory to the workspace",
+          isRepeatable: true,
+          args: { name: "path", template: "folders" },
+        },
+        {
+          name: "--sandbox",
+          description: "Run in a sandbox with terminal restrictions enabled",
+        },
+        {
+          name: "--dangerously-skip-permissions",
+          description: "Auto-approve all tool permission requests",
+        },
+        {
+          name: "--process-per-session",
+          description: "Serve each session from an isolated worker process",
+        },
+        {
+          name: "--log-file",
+          description: "Override the ACP log file path",
+          args: { name: "path", template: "filepaths" },
         },
       ],
     },
@@ -110,17 +137,29 @@ const completionSpec: Fig.Spec = {
       options: [
         {
           name: "--skip-path",
-          description: "Bypass appending the CLI to PATH in shell profiles",
+          description: "Skip appending the CLI to PATH in shell profiles",
         },
         {
           name: "--skip-aliases",
-          description: "Bypass purging old aliases from shell profiles",
+          description: "Skip purging aliases from shell profiles",
+        },
+        {
+          name: "--dir",
+          description: "Custom directory to configure PATH for",
+          args: { name: "path", template: "folders" },
         },
       ],
     },
     {
       name: "mic-serve",
       description: "Serve this machine's microphone to a CLI on another host",
+      options: [
+        {
+          name: "--addr",
+          description: "Address to listen on; keep it on loopback",
+          args: { name: "host:port", default: "127.0.0.1:4713" },
+        },
+      ],
     },
     {
       name: "help",
@@ -209,23 +248,23 @@ const completionSpec: Fig.Spec = {
           description: "Add or update an MCP server configuration",
           options: [
             {
-              name: "--type",
+              name: ["-t", "--type"],
               description: "Server type (detected from the URL when omitted)",
               args: { name: "type", suggestions: ["stdio", "http"] },
             },
             {
-              name: "--env",
+              name: ["-e", "--env"],
               description: "Environment variable for a stdio server",
               isRepeatable: true,
               args: { name: "KEY=VALUE" },
-              exclusiveOn: ["--header"],
+              exclusiveOn: ["-H", "--header"],
             },
             {
-              name: "--header",
+              name: ["-H", "--header"],
               description: "HTTP header for an http server",
               isRepeatable: true,
               args: { name: "Key: Value" },
-              exclusiveOn: ["--env"],
+              exclusiveOn: ["-e", "--env"],
             },
           ],
           args: [
@@ -350,7 +389,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--session",
-              description: "Scope the service to your active login session",
+              description:
+                "Register the daemon login-scoped (stops at logout) instead of starting at boot",
             },
           ],
         },
