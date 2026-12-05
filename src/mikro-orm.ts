@@ -1,5 +1,6 @@
-// MikroORM CLI v7.2.10 (@mikro-orm/cli, npm "latest" dist-tag, 2026-11-19). Source: static read of the yargs command
-// and option definitions in the published @mikro-orm/cli@7.2.10 package (cli.js, CLIConfigurator.js, commands/*.js); not run.
+// MikroORM CLI v7.2.13 (@mikro-orm/cli, npm "latest" dist-tag, 2026-12-04). Source: static read of the yargs command
+// and option definitions in the published @mikro-orm/cli@7.2.13 package (cli.js, CLIConfigurator.js, commands/*.js),
+// diffed against 7.2.10; not run.
 
 const runOption: Fig.Option = {
   name: ["-r", "--run"],
@@ -98,7 +99,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--out",
           description:
-            "Output path for the generated file (defaults to next to your ORM config)",
+            "Output path for the generated file (defaults to next to your ORM config; .mjs/.cjs pick the module format)",
           args: { name: "path", template: "filepaths" },
         },
       ],
