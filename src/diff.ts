@@ -1,5 +1,5 @@
-// diff (macOS 15.5 Apple diff, FreeBSD-based, `man diff` dated 2024-03-07; GNU diffutils 3.12, 2026-11-19). Source: Xcode 16.4 diff(1) man page (keith/xcode-man-pages) + FreeBSD usr.bin/diff option table for macOS flags, diffutils-3.12 diff.c and --help for GNU flags
-// Flags only found in GNU diff (-E, -v, --left-column, --from-file, --to-file, --horizon-lines, --line-format, --old/new/unchanged-*-format) were kept from the previous spec and are not documented in the macOS man page. Not run on macOS (Apple does not publish the diff source)
+// diff (macOS 27.2 Apple diff, FreeBSD-based, `man diff` dated 2025-01-07, unchanged from Xcode 26.4 to 27.3 beta 2; GNU diffutils 3.12 per Homebrew, Alpine edge, nixpkgs and conda-forge, 2026-12-04). Source: Xcode 27.2 diff(1) man page (keith/xcode-man-pages) + FreeBSD usr.bin/diff option table for macOS flags, diff(1) (help2man of --help) and Texinfo option summary from the conda-forge diffutils-3.12 build for GNU flags
+// Flags only found in GNU diff (-E, -Z, -v, --left-column, --from-file, --to-file, --suppress-blank-empty, --palette, --line-format, --old/new/unchanged-*-format) are not in the macOS man page; --horizon-lines is accepted by both but documented only by GNU. Left out: GNU --binary (no-op outside Windows) and the obsolete -NUM context syntax. Neither binary was run; Apple does not publish its diff source
 // https://www.gnu.org/software/diffutils
 const groupFormatOptions = (names: string[]) =>
   names.map<Fig.Option>((name) => ({
@@ -17,6 +17,7 @@ L  last line number
 N  number of lines = L-F+1
 E  F-1
 M  L+1
+%(A=B?T:E)  if A equals B then T else E
 %%  %
 %c'C'  the single character C
 %c'\OOO'  the character with octal code OOO`,
@@ -64,6 +65,10 @@ const completionSpec: Fig.Spec = {
     {
       name: ["-E", "--ignore-tab-expansion"],
       description: "Ignore changes due to tab expansion",
+    },
+    {
+      name: ["-Z", "--ignore-trailing-space"],
+      description: "Ignore white space at line end",
     },
     {
       name: ["-b", "--ignore-space-change"],
@@ -178,8 +183,16 @@ const completionSpec: Fig.Spec = {
       args: { name: "NUM" },
     },
     {
+      name: "--suppress-blank-empty",
+      description: "Suppress space or tab before empty output lines",
+    },
+    {
       name: ["-r", "--recursive"],
       description: "Recursively compare any subdirectories found",
+    },
+    {
+      name: "--no-dereference",
+      description: "Do not follow symbolic links",
     },
     { name: ["-N", "--new-file"], description: "Treat absent files as empty" },
     {
@@ -263,6 +276,17 @@ const completionSpec: Fig.Spec = {
         name: "when",
         isOptional: true,
         suggestions: ["never", "always", "auto"],
+      },
+    },
+    {
+      name: "--palette",
+      description: "Colors to use when --color is active",
+      dependsOn: ["--color"],
+      args: {
+        name: "PALETTE",
+        description:
+          "Colon-separated terminfo capabilities: ad (added lines), de (deleted lines), hd (chunk header), ln (line numbers)",
+        default: "rs=0:hd=1:ad=32:de=31:ln=36",
       },
     },
     { name: ["-v", "--version"], description: "Output version info" },
