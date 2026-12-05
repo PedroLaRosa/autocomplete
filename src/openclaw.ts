@@ -2855,7 +2855,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--kind",
-          description: "Filter by kind (, or)",
+          description: "Filter by kind (agent_run, tool_action, or message)",
           args: {
             name: "kind",
             suggestions: ["agent_run", "tool_action", "message"],
@@ -2863,7 +2863,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--status",
-          description: "Filter by status (, or)",
+          description:
+            "Filter by status (started, succeeded, failed, cancelled, timed_out, blocked, or unknown)",
           args: {
             name: "status",
             suggestions: [
@@ -2879,7 +2880,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--direction",
-          description: "Filter message direction (, or)",
+          description: "Filter message direction (inbound or outbound)",
           args: { name: "direction", suggestions: ["inbound", "outbound"] },
         },
         {
