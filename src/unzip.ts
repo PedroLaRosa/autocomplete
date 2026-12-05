@@ -1,4 +1,4 @@
-// unzip 6.00 (Info-ZIP UnZip 6.0 of 2009-04-20, the final upstream release, as shipped in macOS 15; apple-oss-distributions/zip tag zip-27, 2026-11-19). Source: unzip60/unzip.c (uz_opts) and unzip60/man/unzip.1 from the Apple mirror, plus `unzip -h` of Debian's UnZip 6.00 on Linux (not a live run on macOS).
+// UnZip v6.00 (Info-ZIP UnZip 6.0 of 2009-04-20, the final upstream release, as shipped in macOS; latest Apple source drop apple-oss-distributions/zip tag zip-33, whose unzip.c and unzip.1 are unchanged since zip-27, 2026-12-04). Source: unzip/unzip60/unzip.c (uz_opts) and unzip/unzip60/man/unzip.1 at zip-33, plus `unzip -h` of Debian's UnZip 6.00 on Linux (not a live run on macOS).
 // -O and -I (character set) exist only in Debian/Ubuntu's patched unzip, not in Info-ZIP/macOS; they replace the old mistyped "-0" option. VMS/OS2/DOS-only modifiers are left out.
 const completionSpec: Fig.Spec = {
   name: "unzip",
