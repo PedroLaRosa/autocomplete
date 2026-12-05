@@ -1,4 +1,4 @@
-// cat (macOS 15 BSD, `man cat` dated 2013-01-29, 2026-11-19). Source: apple-oss-distributions/text_cmds tag text_cmds-195 (2025-04-30 drop; cat/cat.1 and cat/cat.c flags "belnstuv"); not a live run on macOS. Spec already matched upstream
+// cat text_cmds-199 (macOS 26.5 BSD: latest apple-oss-distributions/text_cmds tag, 2026-04-13, pinned by distribution-macOS macos-265 release.json; no macOS 27 sources published yet, 2026-12-04). Source: text_cmds-199 cat/cat.1 (`man cat` dated 2013-01-29) and cat/cat.c getopt flags "belnstuv", byte-identical to text_cmds-195 and -197; not a live run on macOS. Spec already matched upstream
 const completionSpec: Fig.Spec = {
   name: "cat",
   description: "Concatenate and print files",
