@@ -1,4 +1,6 @@
-// dd (macOS 15.5 BSD, `man dd` dated 2021-05-19, 2026-11-19). Source: apple-oss-distributions file_cmds-457.120.3 dd.1 + args.c operand/conv tables, matches the Xcode 16.4 man page; not run on macOS
+// dd file_cmds-479 (macOS 26.5 BSD, apple-oss-distributions/distribution-macOS macos-265 release.json, 2026-12-04).
+// Source: file_cmds-479 dd/dd.1 (`man dd` dated 2021-05-19) + args.c operand/conv/iflag/oflag/status tables,
+// byte-identical to file_cmds-457.120.3 (macOS 15.5); not run on macOS
 const convValues: Fig.Suggestion[] = [
   {
     name: "ascii",
