@@ -8444,7 +8444,7 @@ const DigitalOceanCTLCompletionSpec: Fig.Spec = {
             {
               name: "--resume-on-topoff",
               description:
-                "Let DigitalOcean resume this session automatically once your team's prepayment balance is topped off after a low-balance pause",
+                "Let DigitalOcean resume this session automatically once funds are added after the prepayment gate pauses it",
               exclusiveOn: ["--spec"],
             },
             {
