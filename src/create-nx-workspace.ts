@@ -1,5 +1,5 @@
-// create-nx-workspace v24.0.6 (npm latest, 2026-11-19). Source: dist/bin/create-nx-workspace.js, dist/src/internal-utils/{yargs-options,prompts}.js, utils/preset/preset.js and create-workspace.js from the npm tarball (yargs definitions, choices lists, prompt choices); read statically, binary not run.
-// Changes vs the previous spec: removed --cli (gone), -h and the pre-v20 preset list; added workspaceType, template, aiAgents, formatter, linter, bundler, framework, useProjectJson, the git/analytics options and the current preset list.
+// create-nx-workspace v24.1.1 (npm latest, 2026-12-04). Source: dist/bin/create-nx-workspace.js, dist/src/internal-utils/{yargs-options,prompts}.js, utils/preset/preset.js and create-workspace.js from the npm tarball (yargs definitions, choices lists, prompt choices); read statically, binary not run.
+// v24.0.6 -> v24.1.1: bin and yargs-options.js are byte-identical, so no option or choice changes (only internals moved, e.g. `--aiAgents none` now also strips agent files a template ships).
 
 enum ICONS {
   npm = "fig://icon?type=npm",
