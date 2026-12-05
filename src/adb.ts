@@ -54,6 +54,11 @@ const packageManagerInstallOptions: Fig.Option[] = [
 const partialInstallOption: Fig.Option = {
   name: "-p",
   description: "Partial application install (install-multiple only)",
+  args: {
+    name: "PACKAGE_NAME",
+    description:
+      "Installed package to add splits to (pm install-create -p requires it)",
+  },
 };
 
 const installModeOptions: Fig.Option[] = [
