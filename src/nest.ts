@@ -1,7 +1,9 @@
-// Nest CLI (@nestjs/cli) v12.0.13 (npm latest and git tag 12.0.13, 2026-11-19). Source: nestjs/nest-cli 12.0.13
-// (bin/nest.ts, commands/*.command.ts, lib/schematics/nest.collection.ts) and the @nestjs/schematics 12.0.13 package
-// (collection.json aliases, resource `type` enum); the binary was not run. `nest generate` offers the default
-// @nestjs/schematics collection only, custom collections are not modelled.
+// Nest CLI (@nestjs/cli) v12.0.15 (npm latest and git tag 12.0.15, 2026-12-04). Source: the @nestjs/cli 12.0.15
+// npm package (bin/nest.js, commands/*.command.js, lib/schematics/nest.collection.js, lib/utils/agent-skills.js)
+// and the @nestjs/schematics 12.0.17 package (collection.json aliases, resource `type` enum); the binary was not
+// run. `nest generate` offers the default @nestjs/schematics collection only, custom collections are not modelled;
+// the angular-app and upgrade schematics are left out because `nest generate` filters them (upgrade runs via
+// `nest upgrade`).
 
 const dryRunOption: Fig.Option = {
   name: ["-d", "--dry-run"],
@@ -36,6 +38,12 @@ const collectionOption: Fig.Option = {
 const formatOption: Fig.Option = {
   name: "--format",
   description: "Format generated files using Prettier",
+};
+
+const noInteractiveOption: Fig.Option = {
+  name: "--no-interactive",
+  description:
+    "Never prompt: use the default for every question not answered by a flag (also the case without a TTY or under CI)",
 };
 
 const observeOptions = (on: string, off: string): Fig.Option[] => [
@@ -90,7 +98,8 @@ const generateOptions: Fig.Option[] = [
   collectionOption,
   {
     name: "--type",
-    description: "Transport layer type",
+    description:
+      "Transport layer of a resource (rest, graphql-code-first, graphql-schema-first, microservice, ws)",
     args: {
       name: "type",
       suggestions: [
@@ -104,13 +113,28 @@ const generateOptions: Fig.Option[] = [
   },
   {
     name: "--crud",
-    description: "Generate CRUD entry points",
+    description: "Generate CRUD entry points for a resource",
+    exclusiveOn: ["--no-crud"],
     args: {
       name: "value",
       isOptional: true,
       suggestions: ["true", "false"],
     },
   },
+  {
+    name: "--no-crud",
+    description: "Generate a resource without CRUD entry points",
+    exclusiveOn: ["--crud"],
+  },
+  {
+    name: "--prefix",
+    description:
+      "Import path prefix of a library (default: @app, or defaultLibraryPrefix in nest-cli.json)",
+    args: {
+      name: "prefix",
+    },
+  },
+  noInteractiveOption,
 ];
 
 // Options shared by `nest build` and `nest start`
@@ -176,13 +200,23 @@ const compilerOptions: Fig.Option[] = [
   },
   {
     name: "--type-check",
-    description: "Enable type checking (when SWC is used)",
+    description: "Enable type checking (when SWC or rspack is used)",
     exclusiveOn: ["--no-type-check"],
   },
   {
     name: "--no-type-check",
     description: "Disable type checking (when SWC is used)",
     exclusiveOn: ["--type-check"],
+  },
+  {
+    name: "--bundle-dependencies",
+    description: "Bundle node_modules into the output (when rspack is used)",
+    exclusiveOn: ["--no-bundle-dependencies"],
+  },
+  {
+    name: "--no-bundle-dependencies",
+    description: "Leave node_modules out of the output (when rspack is used)",
+    exclusiveOn: ["--bundle-dependencies"],
   },
   {
     name: "--emit-declarations",
@@ -280,7 +314,21 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["-t", "--skip-tests"],
-          description: "Do not generate testing files for the new project",
+          description:
+            "Create the project without tests: no spec or e2e files, no Vitest/Jest config, test scripts or test dependencies. Unlike --minimal, keeps the module, controller and service files",
+        },
+        {
+          name: "--type",
+          description:
+            "Module system: esm (tested with Vitest, the default) or cjs (tested with Jest)",
+          args: {
+            name: "type",
+            isOptional: true,
+            suggestions: [
+              { name: "esm", description: "ES modules, tested with Vitest" },
+              { name: "cjs", description: "CommonJS, tested with Jest" },
+            ],
+          },
         },
         formatOption,
         ...observeOptions(
@@ -290,7 +338,32 @@ const completionSpec: Fig.Spec = {
         {
           name: "--minimal",
           description:
-            "Generate an application whose code is one file, src/main.ts (TypeScript and ESM only)",
+            "Generate an application whose code is one file, src/main.ts, with no tests, linter or formatter (TypeScript and ESM only)",
+        },
+        noInteractiveOption,
+        {
+          name: "--skills",
+          description:
+            "Coding agents to add the official NestJS agent skills for, comma-separated",
+          exclusiveOn: ["--skip-skills"],
+          args: {
+            name: "agents",
+            suggestions: [
+              {
+                name: "all",
+                description: "Codex, Cursor and Claude Code (default)",
+              },
+              { name: "agents", description: ".agents/skills (Codex, Cursor)" },
+              { name: "claude", description: ".claude/skills (Claude Code)" },
+              { name: "cursor", description: ".cursor/skills (Cursor)" },
+              { name: "none", description: "No agent skills" },
+            ],
+          },
+        },
+        {
+          name: "--skip-skills",
+          description: "Do not add the NestJS agent skills",
+          exclusiveOn: ["--skills"],
         },
       ],
     },
