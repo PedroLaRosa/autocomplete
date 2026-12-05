@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -26,7 +26,7 @@ const optPageSize: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The unique identifier for the compartment",
   args: { name: "compartment-id" },
 };
@@ -36,7 +36,7 @@ const optSortOrder: Fig.Option = {
   args: { suggestions: ["ASC", "DESC"] },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The unique identifier for the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -420,7 +420,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment that associated instance is",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -494,7 +494,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "---search-query",
               description:
-                "The structured query describing which resources to search for. required",
+                "The structured query describing which resources to search for",
               args: { name: "search-query" },
               isRequired: true,
             },
@@ -511,7 +511,7 @@ const completionSpec: Fig.Spec = {
             optLimit,
             {
               name: "---search-text",
-              description: "The text to search for. required",
+              description: "The text to search for",
               args: { name: "search-text" },
               isRequired: true,
             },
@@ -532,7 +532,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optPublicationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the publication",
               args: { name: "compartment-id" },
@@ -575,7 +575,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the publication",
               args: { name: "compartment-id" },
@@ -636,7 +636,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the publication",
               args: { name: "compartment-id" },
@@ -789,7 +789,7 @@ const completionSpec: Fig.Spec = {
             "Accepts a terms of use agreement for a specific package version of a listing",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The unique identifier for the compartment where the agreement will be accepted",
               args: { name: "compartment-id" },
@@ -930,7 +930,7 @@ const completionSpec: Fig.Spec = {
             optListingId,
             optPackageVersion,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to export container image or helm chart",
               args: { name: "compartment-id" },

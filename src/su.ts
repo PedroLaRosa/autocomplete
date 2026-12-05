@@ -1,4 +1,4 @@
-// su (macOS 15 man page dated 2020-03-26, 2026-11-19). Source: apple-oss-distributions/shell_cmds su/su.1 and su.c getopt string "-flm" (the -c and -s options are compiled out on macOS); read only, not run on macOS.
+// su (macOS 15 man page dated 2020-03-26, 2026-12-04). Source: apple-oss-distributions/shell_cmds su/su.1 and su.c getopt string "-flm" (the -c and -s options are compiled out on macOS); read only, not run on macOS.
 // Linux (util-linux) su has additional options that are not described here.
 const completionSpec: Fig.Spec = {
   name: "su",

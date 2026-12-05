@@ -1,4 +1,5 @@
-// env (macOS 15.5 BSD env, man env(1), 2026-11-19). Source: man env
+// env (macOS 27.2 BSD env: Xcode 27.2 SDK env(1), unchanged since Xcode 16.3; newest published source is shell_cmds-329, the distribution-macOS macos-265 (macOS 26.5) pin, 2026-12-04). Source: env/env.c (getopt "-0C:iP:S:u:v") and env/env.1 (dated 2024-10-08) at the shell_cmds-329 tag, byte-identical to shell_cmds-326 (macOS 15.5/26.0), cross-checked with the Xcode 27.2 env(1) page (keith/xcode-man-pages); no option changes, not run on macOS
+// FreeBSD's -L/-U login-class options are compiled out on Apple (#ifndef __APPLE__), so they are not listed
 const enviromentVariables: Fig.Generator = {
   custom: async (_tokens, _executeCommand, generatorContext) => {
     return Object.keys(generatorContext.environmentVariables).map((envVar) => ({

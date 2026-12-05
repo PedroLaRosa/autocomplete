@@ -1,4 +1,4 @@
-// ghq v1.12.0 (latest tag of x-motemen/ghq via git ls-remote, matches the Homebrew formula, 2026-11-19).
+// ghq v1.12.0 (latest tag of x-motemen/ghq via git ls-remote, matches the Homebrew formula, 2026-12-04).
 // Source: commands.go (urfave/cli v3 definitions), main.go and misc/zsh/_ghq read statically from a shallow clone
 // of tag v1.12.0; the binary was not built or run.
 const vcsSuggestions = [

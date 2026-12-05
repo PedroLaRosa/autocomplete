@@ -4,6 +4,62 @@ const completionSpec: Fig.Spec = {
     "Amazon Relational Database Service  Amazon Relational Database Service (Amazon RDS) is a web service that makes it easier to set up, operate, and scale a relational database in the cloud. It provides cost-efficient, resizeable capacity for an industry-standard relational database and manages common database administration tasks, freeing up developers to focus on what makes their applications and businesses unique. Amazon RDS gives you access to the capabilities of a MySQL, MariaDB, PostgreSQL, Microsoft SQL Server, Oracle, Db2, or Amazon Aurora database server. These capabilities mean that the code, applications, and tools you already use today with your existing databases work with Amazon RDS without modification. Amazon RDS automatically backs up your database and maintains the database software that powers your DB instance. Amazon RDS is flexible: you can scale your DB instance's compute resources and storage capacity to meet your application's demand. As with all Amazon Web Services, there are no up-front investments, and you pay only for the resources you use. This interface reference for Amazon RDS contains documentation for a programming or command line interface you can use to manage Amazon RDS. Amazon RDS is asynchronous, which means that some interfaces might require techniques such as polling or callback functions to determine when a command has been applied. In this reference, the parameter descriptions indicate whether a command is applied immediately, on the next instance reboot, or during the maintenance window. The reference structure is as follows, and we list following some related topics from the user guide.  Amazon RDS API Reference    For the alphabetical list of API actions, see API Actions.   For the alphabetical list of data types, see Data Types.   For a list of common query parameters, see Common Parameters.   For descriptions of the error codes, see Common Errors.    Amazon RDS User Guide    For a summary of the Amazon RDS interfaces, see Available RDS Interfaces.   For more information about how to use the Query API, see Using the Query API",
   subcommands: [
     {
+      name: "add-db-cluster-to-db-cluster-group",
+      description:
+        "Adds an Aurora DB cluster to a DB cluster group. The DB cluster must use the same database engine as the DB cluster group. The DB cluster's maintenance window can't overlap the backup window of the DB cluster group, and its backup retention period must be at least the backup retention period of the DB cluster group",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description:
+            "The identifier of the DB cluster group to add the DB cluster to",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-identifier",
+          description:
+            "The identifier of the DB cluster to add to the DB cluster group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-group-upgrade-wave",
+          description:
+            "The upgrade wave to assign to the DB cluster in the DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number. To change the wave later, use ModifyDBCluster. Default: 1  Constraints: Must be a value from 1 to 10",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "add-role-to-db-cluster",
       description:
         "Associates an Identity and Access Management (IAM) role with a DB cluster",
@@ -226,7 +282,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--apply-action",
           description:
-            "The pending maintenance action to apply to this resource. Valid Values:    ca-certificate-rotation     db-upgrade     hardware-maintenance     os-upgrade     system-update    For more information about these actions, see Maintenance actions for Amazon Aurora or Maintenance actions for Amazon RDS",
+            "The pending maintenance action to apply to this resource. Valid Values:    ca-certificate-rotation     db-upgrade     hardware-maintenance     os-upgrade     serverless-platform-version-update     system-update    For more information about these actions, see Maintenance actions for Amazon Aurora or Maintenance actions for Amazon RDS",
           args: {
             name: "string",
           },
@@ -1042,6 +1098,84 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "create-branch",
+      description:
+        "Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and testing. Every branch has a time to live (TTL). When the TTL ends, Amazon RDS deletes the branch. A DB cluster can have up to 50 branches, or up to 10 branches for a free plan account. Branches that are being deleted count toward this quota. For the quota on branches per account, see Quotas for Amazon Aurora in the Amazon Aurora User Guide. CreateBranch returns the branch with the status creating",
+      options: [
+        {
+          name: "--branch-name",
+          description:
+            "The name of the branch. The name must be unique among the branches of the root DB cluster. Branch names aren't case-sensitive. Amazon RDS keeps the name in the case that you specify, but a DB cluster can't have two branches whose names differ only in case. The following constraints apply to this parameter:   Must contain from 1 to 63 alphanumeric characters or hyphens.   First character must be a letter.   Example: my-feature-branch",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--scaling-configuration",
+          description: "The capacity settings of the branch",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--source-branch-name",
+          description:
+            "The name or Amazon Resource Name (ARN) of the branch to create the branch from. The source branch must belong to the DB cluster that you specify in SourceDBClusterIdentifier. If you don't specify this parameter, Amazon RDS creates the branch from the DB cluster. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.   The source branch must be available.   The source branch can't itself have been created from a branch.   The source branch must expire in at least 3600 seconds (1 hour).   Can't be specified with TtlSeconds",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--source-db-cluster-identifier",
+          description:
+            "The identifier of the DB cluster to create the branch from. If you specify SourceBranchName, this is the root DB cluster of the source branch. You can specify either of the following:   The name of the DB cluster.   The Amazon Resource Name (ARN) of the DB cluster.   You can't specify the DB cluster of a branch. The following constraints apply to this parameter:   Must match the identifier of an existing DB cluster.   The DB cluster and its writer DB instance must be available.   A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--tags",
+          description: "Tags to assign to the branch",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--ttl-seconds",
+          description:
+            "The number of seconds after the branch is created that Amazon RDS deletes it. Default: 86400 (24 hours) The following constraints apply to this parameter:   Must be a value from 3600 (1 hour) to 7776000 (90 days).   Can't be specified with SourceBranchName. A branch created from a branch expires when its source branch expires",
+          args: {
+            name: "long",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "create-custom-db-engine-version",
       description: "Creates a custom DB engine version (CEV)",
       options: [
@@ -1283,7 +1417,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "create-db-cluster",
       description:
-        "Creates a new Amazon Aurora DB cluster or Multi-AZ DB cluster. If you create an Aurora DB cluster, the request creates an empty cluster. You must explicitly create the writer instance for your DB cluster using the CreateDBInstance operation. If you create a Multi-AZ DB cluster, the request creates a writer and two reader DB instances for you, each in a different Availability Zone. You can use the ReplicationSourceIdentifier parameter to create an Amazon Aurora DB cluster as a read replica of another DB cluster or Amazon RDS for MySQL or PostgreSQL DB instance. For more information about Amazon Aurora, see What is Amazon Aurora? in the Amazon Aurora User Guide. You can also use the ReplicationSourceIdentifier parameter to create a Multi-AZ DB cluster read replica with an RDS for MySQL or PostgreSQL DB instance as the source. For more information about Multi-AZ DB clusters, see Multi-AZ DB cluster deployments in the Amazon RDS User Guide. You can use the WithExpressConfiguration parameter to create an Aurora DB Cluster with express configuration and create cluster in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  You can use the AssociatedRoles parameter to associate one or more Amazon Web Services Identity and Access Management (IAM) roles with an Aurora DB cluster. Each associated role lets the DB cluster access other Amazon Web Services on your behalf, such as Amazon S3 for data import and export, or Amazon Web Services Lambda for invoking functions",
+        "Creates a new Amazon Aurora DB cluster or Multi-AZ DB cluster. If you create an Aurora DB cluster, the request creates an empty cluster. You must explicitly create the writer instance for your DB cluster using the CreateDBInstance operation. If you create a Multi-AZ DB cluster, the request creates a writer and two reader DB instances for you, each in a different Availability Zone. You can use the ReplicationSourceIdentifier parameter to create an Amazon Aurora DB cluster as a read replica of another DB cluster or Amazon RDS for MySQL or PostgreSQL DB instance. For more information about Amazon Aurora, see What is Amazon Aurora? in the Amazon Aurora User Guide. You can also use the ReplicationSourceIdentifier parameter to create a Multi-AZ DB cluster read replica with an RDS for MySQL or PostgreSQL DB instance as the source. For more information about Multi-AZ DB clusters, see Multi-AZ DB cluster deployments in the Amazon RDS User Guide. You can use the WithExpressConfiguration parameter to create an Aurora DB Cluster with express configuration and create cluster in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  To create an Aurora PostgreSQL DB cluster without VPC networking, see EnableVPCNetworking. You can use the AssociatedRoles parameter to associate one or more Amazon Web Services Identity and Access Management (IAM) roles with an Aurora DB cluster. Each associated role lets the DB cluster access other Amazon Web Services on your behalf, such as Amazon S3 for data import and export, or Amazon Web Services Lambda for invoking functions",
       options: [
         {
           name: "--availability-zones",
@@ -1336,7 +1470,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--vpc-security-group-ids",
           description:
-            "A list of EC2 VPC security groups to associate with this DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters",
+            "A list of EC2 VPC security groups to associate with this DB cluster. Valid only for DB clusters inside a VPC. Don't specify it when you set EnableVPCNetworking to false. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters",
           args: {
             name: "list",
           },
@@ -1344,7 +1478,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--db-subnet-group-name",
           description:
-            "A DB subnet group to associate with this DB cluster. This setting is required to create a Multi-AZ DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must match the name of an existing DB subnet group.   Example: mydbsubnetgroup",
+            "A DB subnet group to associate with this DB cluster. This setting is required to create a Multi-AZ DB cluster. Valid only for DB clusters inside a VPC. Don't specify it when you set EnableVPCNetworking to false. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must match the name of an existing DB subnet group.   Example: mydbsubnetgroup",
           args: {
             name: "string",
           },
@@ -1623,7 +1757,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--network-type",
           description:
-            "The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL",
+            "The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Don't specify it when you set EnableVPCNetworking to false. Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL",
           args: {
             name: "string",
           },
@@ -1775,14 +1909,34 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--enable-vpc-networking",
+          description:
+            "Specifies whether VPC networking is enabled for the DB cluster. Set to false to create a DB cluster without VPC networking. A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set EnableInternetAccessGateway and EnableIAMDatabaseAuthentication to true, and set MasterUserAuthenticationType to iam-db-auth. Default: true. With WithExpressConfiguration, the default is false. Valid for Cluster Type: Aurora PostgreSQL DB clusters only",
+        },
+        {
+          name: "--no-enable-vpc-networking",
+          description:
+            "Specifies whether VPC networking is enabled for the DB cluster. Set to false to create a DB cluster without VPC networking. A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set EnableInternetAccessGateway and EnableIAMDatabaseAuthentication to true, and set MasterUserAuthenticationType to iam-db-auth. Default: true. With WithExpressConfiguration, the default is false. Valid for Cluster Type: Aurora PostgreSQL DB clusters only",
+        },
+        {
           name: "--with-express-configuration",
           description:
-            "Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  Valid for Cluster Type: Aurora DB clusters",
+            "Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  By default, a DB cluster with express configuration doesn't use VPC networking. You connect to it over the internet through an internet access gateway. To create the DB cluster in a VPC instead, set EnableVPCNetworking to true and EnableInternetAccessGateway to false. You can also specify DBSubnetGroupName, VpcSecurityGroupIds, and NetworkType. If you don't specify DBSubnetGroupName, the DB cluster uses the default DB subnet group for your Amazon Web Services account, in your default VPC. A DB cluster with express configuration in a VPC takes longer to become available than one without VPC networking. Valid for Cluster Type: Aurora DB clusters",
         },
         {
           name: "--no-with-express-configuration",
           description:
-            "Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  Valid for Cluster Type: Aurora DB clusters",
+            "Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  By default, a DB cluster with express configuration doesn't use VPC networking. You connect to it over the internet through an internet access gateway. To create the DB cluster in a VPC instead, set EnableVPCNetworking to true and EnableInternetAccessGateway to false. You can also specify DBSubnetGroupName, VpcSecurityGroupIds, and NetworkType. If you don't specify DBSubnetGroupName, the DB cluster uses the default DB subnet group for your Amazon Web Services account, in your default VPC. A DB cluster with express configuration in a VPC takes longer to become available than one without VPC networking. Valid for Cluster Type: Aurora DB clusters",
+        },
+        {
+          name: "--enable-internet-access-gateway",
+          description:
+            "Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC. Set to true only when you set EnableVPCNetworking to false. A DB cluster can't use VPC networking and an internet access gateway at the same time. Default: false. With WithExpressConfiguration, the default is true. To create a DB cluster with express configuration in a VPC, set this parameter to false. Valid for Cluster Type: Aurora PostgreSQL DB clusters only",
+        },
+        {
+          name: "--no-enable-internet-access-gateway",
+          description:
+            "Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC. Set to true only when you set EnableVPCNetworking to false. A DB cluster can't use VPC networking and an internet access gateway at the same time. Default: false. With WithExpressConfiguration, the default is true. To create a DB cluster with express configuration in a VPC, set this parameter to false. Valid for Cluster Type: Aurora PostgreSQL DB clusters only",
         },
         {
           name: "--associated-roles",
@@ -1874,6 +2028,202 @@ const completionSpec: Fig.Spec = {
         {
           name: "--tags",
           description: "The tags to be assigned to the Amazon RDS resource",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "create-db-cluster-group",
+      description:
+        "Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster group, use AddDBClusterToDBClusterGroup to add DB clusters to it",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description:
+            "The identifier for the new DB cluster group. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--engine",
+          description:
+            "The database engine to use for the DB cluster group. All member DB clusters must use this engine. Valid Values:    aurora-mysql - Aurora MySQL-Compatible Edition    aurora-postgresql - Aurora PostgreSQL-Compatible Edition",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--preferred-maintenance-window",
+          description:
+            "The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap the preferred backup window. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--copy-tags-to-snapshot",
+          description:
+            "Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them",
+        },
+        {
+          name: "--no-copy-tags-to-snapshot",
+          description:
+            "Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them",
+        },
+        {
+          name: "--preferred-backup-window",
+          description:
+            "The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, which doesn't overlap the preferred maintenance window. Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--backup-retention-period",
+          description:
+            "The number of days for which automated backups of the DB cluster group are retained. Default: 1 Constraints: Must be a value from 1 to 35",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--deletion-protection",
+          description:
+            "Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled",
+        },
+        {
+          name: "--no-deletion-protection",
+          description:
+            "Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled",
+        },
+        {
+          name: "--enable-routing",
+          description:
+            "Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false",
+        },
+        {
+          name: "--no-enable-routing",
+          description:
+            "Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false",
+        },
+        {
+          name: "--routing-endpoint-configuration",
+          description:
+            "The settings of the routing endpoint. Specify this parameter only when EnableRouting is true, and include VpcSubnetIds",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--tags",
+          description: "Tags to assign to the DB cluster group",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--tag-specifications",
+          description:
+            "Tags to assign to resources associated with the DB cluster group",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--admin-username",
+          description:
+            "The name of the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUsername, you must also specify AdminUserPassword. Default: None. An admin user is required when you enable routing",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--admin-user-password",
+          description:
+            "The password for the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUserPassword, you must also specify AdminUsername. Default: None. An admin user is required when you enable routing",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "create-db-cluster-group-snapshot",
+      description:
+        "Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot of each member DB cluster",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description:
+            "The identifier of the DB cluster group to create a snapshot of",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-group-snapshot-identifier",
+          description:
+            "The identifier of the DB cluster group snapshot. This parameter is stored as a lowercase string",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--tags",
+          description: "Tags to assign to the DB cluster group snapshot",
           args: {
             name: "list",
           },
@@ -3641,6 +3991,95 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "create-data-group",
+      description:
+        "Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit. Creating a data group is asynchronous. The data group has the status creating until it becomes active",
+      options: [
+        {
+          name: "--db-cluster-identifier",
+          description:
+            "The identifier of the DB cluster to create the data group in",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--data-group-name",
+          description:
+            "The name of the data group. The name must be unique within the DB cluster. Constraints:   For Aurora PostgreSQL, must contain from 1 to 36 letters or numbers.   First character must be a letter.   The name isn't case-sensitive. Amazon RDS stores it in lowercase",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--kms-key-id",
+          description:
+            "The Amazon Web Services KMS key identifier for the key to use to encrypt the data group. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. If you don't specify a KMS key, the data group uses the same encryption as the DB cluster",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--additional-encryption-context",
+          description:
+            "An optional set of non-secret key-value pairs that contains additional contextual information about the data. For more information, see Encryption context in the Amazon Web Services Key Management Service Developer Guide. You can only include this parameter if you specify the KmsKeyId parameter",
+          args: {
+            name: "map",
+          },
+        },
+        {
+          name: "--enable-endpoint",
+          description:
+            "Specifies whether to create an endpoint for the data group. The data group endpoint stays the same when the data group moves to another DB cluster. If you enable the endpoint, you must also specify DataGroupEndpointName",
+        },
+        {
+          name: "--no-enable-endpoint",
+          description:
+            "Specifies whether to create an endpoint for the data group. The data group endpoint stays the same when the data group moves to another DB cluster. If you enable the endpoint, you must also specify DataGroupEndpointName",
+        },
+        {
+          name: "--data-group-endpoint-name",
+          description:
+            "The name of the data group endpoint. The name must be unique in your Amazon Web Services account in the current Amazon Web Services Region. Specify this parameter only when EnableEndpoint is true",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--tags",
+          description: "Tags to assign to the data group",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "create-event-subscription",
       description:
         "Creates an RDS event notification subscription. This operation requires a topic Amazon Resource Name (ARN) created by either the RDS console, the SNS console, or the SNS API. To obtain an ARN with SNS, you must create a topic in Amazon SNS and subscribe to the topic. The ARN is displayed in the SNS console. You can specify the type of source (SourceType) that you want to be notified of and provide a list of RDS sources (SourceIds) that triggers the events. You can also provide a list of event categories (EventCategories) for events that you want to be notified of. For example, you can specify SourceType = db-instance, SourceIds = mydbinstance1, mydbinstance2 and EventCategories = Availability, Backup. If you specify both the SourceType and SourceIds, such as SourceType = db-instance and SourceIds = myDBInstance1, you are notified of all the db-instance events for the specified source. If you specify a SourceType but do not specify SourceIds, you receive notice of the events for that source type for all your RDS sources. If you don't specify either the SourceType or the SourceIds, you are notified of events generated from all RDS sources belonging to your customer account. For more information about subscribing to an event for RDS DB engines, see  Subscribing to Amazon RDS event notification in the Amazon RDS User Guide. For more information about subscribing to an event for Aurora DB engines, see  Subscribing to Amazon RDS event notification in the Amazon Aurora User Guide",
@@ -3904,6 +4343,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--data-rules",
+          description:
+            "Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -4156,6 +4603,54 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "delete-branch",
+      description:
+        "Deletes a branch. Amazon RDS sets the status of the branch to deleting and deletes it asynchronously. You can't delete a branch that other branches were created from. Delete those branches first",
+      options: [
+        {
+          name: "--branch-name",
+          description:
+            "The name or Amazon Resource Name (ARN) of the branch to delete. The branch must belong to the DB cluster that you specify in DBClusterIdentifier. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-identifier",
+          description:
+            "The name of the root DB cluster of the branch. Constraints: Must match the name of an existing DB cluster",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "delete-custom-db-engine-version",
       description:
         "Deletes a custom engine version. To run this command, make sure you meet the following prerequisites:   The CEV must not be the default for RDS Custom. If it is, change the default before running this command.   The CEV must not be associated with an RDS Custom DB instance, RDS Custom instance snapshot, or automated backup of your RDS Custom instance.   Typically, deletion takes a few minutes.  The MediaImport service that imports files from Amazon S3 to create CEVs isn't integrated with Amazon Web Services CloudTrail. If you turn on data logging for Amazon RDS in CloudTrail, calls to the DeleteCustomDbEngineVersion event aren't logged. However, you might see calls from the API gateway that accesses your Amazon S3 bucket. These calls originate from the MediaImport service for the DeleteCustomDbEngineVersion event.  For more information, see Deleting a CEV in the Amazon RDS User Guide",
@@ -4206,7 +4701,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "delete-db-cluster",
       description:
-        "The DeleteDBCluster action deletes a previously provisioned DB cluster. When you delete a DB cluster, all automated backups for that DB cluster are deleted and can't be recovered. Manual DB cluster snapshots of the specified DB cluster are not deleted. If you're deleting a Multi-AZ DB cluster with read replicas, all cluster members are terminated and read replicas are promoted to standalone instances. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide",
+        "The DeleteDBCluster action deletes a previously provisioned DB cluster. When you delete a DB cluster, all automated backups for that DB cluster are deleted and can't be recovered. Manual DB cluster snapshots of the specified DB cluster are not deleted. If you're deleting a Multi-AZ DB cluster with read replicas, all cluster members are terminated and read replicas are promoted to standalone instances. To delete an Amazon Aurora DB cluster and all of its DB instances in a single call, set DeleteDBInstances to true. Otherwise, delete each DB instance in the DB cluster before you delete the DB cluster. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide",
       options: [
         {
           name: "--db-cluster-identifier",
@@ -4243,6 +4738,16 @@ const completionSpec: Fig.Spec = {
           name: "--no-delete-automated-backups",
           description:
             "Specifies whether to remove automated backups immediately after the DB cluster is deleted. This parameter isn't case-sensitive. The default is to remove automated backups immediately after the DB cluster is deleted, unless the Amazon Web Services Backup policy specifies a point-in-time restore rule",
+        },
+        {
+          name: "--delete-db-instances",
+          description:
+            "Specifies whether to delete all DB instances in the DB cluster together with the DB cluster. If you set this value to true, RDS deletes every DB instance in the DB cluster and then deletes the DB cluster. You don't need to call DeleteDBInstance for each DB instance first. If you set this value to false or don't specify it, RDS deletes the DB cluster only after you delete each of its DB instances. You must have permission to call DeleteDBInstance on every DB instance in the DB cluster. If RDS can't delete a DB instance in the DB cluster, the request fails and RDS doesn't delete the DB cluster or any of its DB instances. Constraints:   You can't specify this parameter for a DB cluster that is a member of an Aurora global database. Remove the DB cluster from the global database first.   You can't specify this parameter for an Aurora Limitless Database DB cluster.   Deletion protection must be turned off for the DB cluster.   No DB instance in the DB cluster can be in the deleting state or be switching over, be the blue DB instance of an active blue/green deployment, or have an active zero-ETL integration.   No DB instance in the DB cluster can be the source of an Aurora read replica DB cluster, or have a read replica that is being created or a cross-Region read replica that is being restored.   The DB cluster can't be in the stopping state.   If the DB cluster doesn't contain any DB instances, RDS deletes the DB cluster the same way as when you don't specify this parameter. Default: false  Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB clusters only",
+        },
+        {
+          name: "--no-delete-db-instances",
+          description:
+            "Specifies whether to delete all DB instances in the DB cluster together with the DB cluster. If you set this value to true, RDS deletes every DB instance in the DB cluster and then deletes the DB cluster. You don't need to call DeleteDBInstance for each DB instance first. If you set this value to false or don't specify it, RDS deletes the DB cluster only after you delete each of its DB instances. You must have permission to call DeleteDBInstance on every DB instance in the DB cluster. If RDS can't delete a DB instance in the DB cluster, the request fails and RDS doesn't delete the DB cluster or any of its DB instances. Constraints:   You can't specify this parameter for a DB cluster that is a member of an Aurora global database. Remove the DB cluster from the global database first.   You can't specify this parameter for an Aurora Limitless Database DB cluster.   Deletion protection must be turned off for the DB cluster.   No DB instance in the DB cluster can be in the deleting state or be switching over, be the blue DB instance of an active blue/green deployment, or have an active zero-ETL integration.   No DB instance in the DB cluster can be the source of an Aurora read replica DB cluster, or have a read replica that is being created or a cross-Region read replica that is being restored.   The DB cluster can't be in the stopping state.   If the DB cluster doesn't contain any DB instances, RDS deletes the DB cluster the same way as when you don't specify this parameter. Default: false  Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB clusters only",
         },
         {
           name: "--cli-input-json",
@@ -4320,6 +4825,133 @@ const completionSpec: Fig.Spec = {
           name: "--db-cluster-endpoint-identifier",
           description:
             "The identifier associated with the custom endpoint. This parameter is stored as a lowercase string",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "delete-db-cluster-group",
+      description:
+        "Deletes a DB cluster group. You can't delete a DB cluster group that has deletion protection enabled. Remove all DB clusters from the DB cluster group with RemoveDBClusterFromDBClusterGroup before you delete it",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description: "The identifier of the DB cluster group to delete",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--delete-automated-backups",
+          description:
+            "Specifies whether to remove the automated backups of the DB cluster group immediately after you delete the DB cluster group. If you keep them, Amazon RDS retains them and you can restore from them with RestoreDBClusterGroupToPointInTime. The default is to remove the automated backups immediately after the DB cluster group is deleted",
+        },
+        {
+          name: "--no-delete-automated-backups",
+          description:
+            "Specifies whether to remove the automated backups of the DB cluster group immediately after you delete the DB cluster group. If you keep them, Amazon RDS retains them and you can restore from them with RestoreDBClusterGroupToPointInTime. The default is to remove the automated backups immediately after the DB cluster group is deleted",
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "delete-db-cluster-group-automated-backup",
+      description: "Deletes the automated backups of a DB cluster group",
+      options: [
+        {
+          name: "--db-cluster-group-resource-id",
+          description:
+            "The resource ID of the DB cluster group whose automated backups you want to delete. The resource ID identifies the backups even after the DB cluster group is deleted",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "delete-db-cluster-group-snapshot",
+      description: "Deletes a DB cluster group snapshot",
+      options: [
+        {
+          name: "--db-cluster-group-snapshot-identifier",
+          description:
+            "The identifier of the DB cluster group snapshot to delete",
           args: {
             name: "string",
           },
@@ -4823,6 +5455,46 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "delete-data-group",
+      description:
+        "Deletes a data group. Before you delete a data group, drop the databases in it. You can delete a data group only when its status is active, create-failed, or inaccessible-encryption-credentials",
+      options: [
+        {
+          name: "--data-group-identifier",
+          description:
+            "The data group to delete. You can specify:   The data group identifier.   The data group ARN",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "delete-event-subscription",
       description: "Deletes an RDS event notification subscription",
       options: [
@@ -5170,6 +5842,102 @@ const completionSpec: Fig.Spec = {
           name: "--max-records",
           description:
             "The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, a pagination token called a marker is included in the response so you can retrieve the remaining results. Default: 100 Constraints:   Must be a minimum of 20.   Can't exceed 100",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "describe-branches",
+      description:
+        "Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region. Results are paginated. If more results are available, the response includes a Marker. To get the next page, call DescribeBranches again with that Marker",
+      options: [
+        {
+          name: "--branch-name",
+          description:
+            "The branch to describe. If you specify it, the response includes only that branch. Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with DBClusterIdentifier. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-identifier",
+          description:
+            "The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster. Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--filters",
+          description:
+            "A filter that specifies one or more branches to describe. Supported Filters:    root-db-cluster-identifier – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.    source-branch – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.    status – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see Status in Branch.   Each filter accepts up to 100 values",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--marker",
+          description:
+            "An optional pagination token from a previous DescribeBranches response. If you specify it, the response includes only records beyond the marker, up to the value that you specify in MaxRecords",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--max-records",
+          description:
+            "The maximum number of records to include in the response. If more records exist than the MaxRecords value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100",
           args: {
             name: "integer",
           },
@@ -5689,6 +6457,396 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "describe-db-cluster-group-automated-backup-members",
+      description:
+        "Returns the DB clusters that were members of a DB cluster group at a specified point in time, from the automated backups of the DB cluster group, and the time interval during which each DB cluster was a member. Use this operation to find the DB clusters that you can restore to that point in time. You must specify RestoreToTime, and either DBClusterGroupIdentifier or DBClusterGroupResourceId",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description: "The identifier of the DB cluster group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-group-resource-id",
+          description:
+            "The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-resource-id",
+          description:
+            "The resource ID of a DB cluster. If you specify it, Amazon RDS returns only the backup members for that DB cluster",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--restore-to-time",
+          description:
+            "The point in time for which to list the member DB clusters, in Universal Coordinated Time (UTC). Amazon RDS returns the DB clusters that were members of the DB cluster group at that time. This parameter is required. Constraints: Must be within the restore window of the automated backups of the DB cluster group",
+          args: {
+            name: "timestamp",
+          },
+        },
+        {
+          name: "--max-records",
+          description:
+            "The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--marker",
+          description:
+            "An optional pagination token provided by a previous DescribeDBClusterGroupAutomatedBackupMembers request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "describe-db-cluster-group-automated-backups",
+      description:
+        "Returns the automated backups of DB cluster groups, including retained automated backups of deleted DB cluster groups",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description:
+            "The user-supplied identifier of the DB cluster group. If you specify it, Amazon RDS returns the automated backups of DB cluster groups with this identifier, including retained automated backups of deleted DB cluster groups. You can't specify both DBClusterGroupIdentifier and DBClusterGroupResourceId",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-group-resource-id",
+          description:
+            "The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--filters",
+          description:
+            "A filter that specifies one or more automated backups to describe",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--max-records",
+          description:
+            "The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--marker",
+          description:
+            "An optional pagination token provided by a previous DescribeDBClusterGroupAutomatedBackups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "describe-db-cluster-group-snapshots",
+      description: "Returns information about DB cluster group snapshots",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description:
+            "The identifier of a DB cluster group. If you specify it, Amazon RDS returns only snapshots of that DB cluster group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-group-snapshot-identifier",
+          description:
+            "The identifier of a DB cluster group snapshot. If you specify it, Amazon RDS returns only information about that snapshot",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--snapshot-type",
+          description:
+            "The type of DB cluster group snapshots to return. Valid Values:    manual - Snapshots that you created.    automated - Snapshots that Amazon RDS created as automated backups.    awsbackup - Snapshots that Amazon Web Services Backup created",
+          args: {
+            name: "string",
+            suggestions: ["manual", "automated", "awsbackup"],
+          },
+        },
+        {
+          name: "--max-records",
+          description:
+            "The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--marker",
+          description:
+            "An optional pagination token provided by a previous DescribeDBClusterGroupSnapshots request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--filters",
+          description:
+            "A filter that specifies one or more DB cluster group snapshots to describe",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "describe-db-cluster-groups",
+      description: "Returns information about DB cluster groups",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description:
+            "The identifier of a DB cluster group. If you specify it, Amazon RDS returns only information about that DB cluster group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--filters",
+          description:
+            "A filter that specifies one or more DB cluster groups to describe",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--max-records",
+          description:
+            "The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--marker",
+          description:
+            "An optional pagination token provided by a previous DescribeDBClusterGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "describe-db-cluster-parameter-groups",
       description:
         "Returns a list of DBClusterParameterGroup descriptions. If a DBClusterParameterGroupName parameter is specified, the list will contain only the description of the specified DB cluster parameter group. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide",
@@ -5898,6 +7056,94 @@ const completionSpec: Fig.Spec = {
             "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "describe-db-cluster-snapshot-data-groups",
+      description:
+        "Returns information about the data groups in DB cluster snapshots",
+      options: [
+        {
+          name: "--db-cluster-snapshot-identifier",
+          description:
+            "The identifier of a DB cluster snapshot. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster snapshot",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--data-group-identifier",
+          description:
+            "The identifier of a data group. If you specify this parameter, Amazon RDS returns only the DB cluster snapshots that contain that data group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--max-records",
+          description:
+            "The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--marker",
+          description:
+            "An optional pagination token provided by a previous DescribeDBClusterSnapshotDataGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -7849,6 +9095,197 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "describe-data-group-restore-windows",
+      description:
+        "Returns the times to which you can restore a data group. Specify DataGroupIdentifier to return the restore windows of a data group. To return only the restore window that contains a specific time, also specify RestoreToTime. Or specify DBClusterAutomatedBackupsArn and RestoreToTime to return the data groups that an automated backup contains at that time",
+      options: [
+        {
+          name: "--data-group-identifier",
+          description:
+            "The data group to return restore windows for. You can specify:   The data group identifier.   The data group ARN",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-automated-backups-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the automated backup of the DB cluster to return data group restore windows for. If you specify this parameter, you must also specify RestoreToTime",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--restore-to-time",
+          description:
+            "The time to return restore windows for, in Universal Coordinated Time (UTC). If you specify DataGroupIdentifier, Amazon RDS returns the restore window of the data group that contains this time. If you specify DBClusterAutomatedBackupsArn, Amazon RDS returns the data groups that the automated backup contains at this time. Required if you specify DBClusterAutomatedBackupsArn",
+          args: {
+            name: "timestamp",
+          },
+        },
+        {
+          name: "--max-records",
+          description:
+            "The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--marker",
+          description:
+            "An optional pagination token provided by a previous DescribeDataGroupRestoreWindows request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "describe-data-groups",
+      description: "Returns information about data groups",
+      options: [
+        {
+          name: "--data-group-identifier",
+          description:
+            "The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:   The data group identifier.   The data group ARN",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-identifier",
+          description:
+            "The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--filters",
+          description:
+            "A filter that specifies one or more data groups to describe. Supported Filters:    datagroup-id – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.    datagroup-name – Accepts data group names. The results list only includes information about the data groups with these names.    db-cluster-id – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.    target-db-cluster-id – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.    datagroup-status – Accepts data group statuses. The results list only includes information about the data groups with these statuses",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--max-records",
+          description:
+            "The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--marker",
+          description:
+            "An optional pagination token provided by a previous DescribeDataGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "describe-engine-default-cluster-parameters",
       description:
         "Returns the default engine and system parameter information for the cluster database engine. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide",
@@ -8188,6 +9625,10 @@ const completionSpec: Fig.Spec = {
               "blue-green-deployment",
               "db-shard-group",
               "zero-etl",
+              "db-cluster-group",
+              "integration-s3tables",
+              "db-cluster-group-snapshot",
+              "data-group",
             ],
           },
         },
@@ -10222,7 +11663,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "modify-db-cluster",
       description:
-        "Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. You can change one or more settings by specifying these parameters and the new values in the request. For more information on Amazon Aurora DB clusters, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide",
+        "Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. You can change one or more settings by specifying these parameters and the new values in the request. To change the VPC networking configuration of an Aurora PostgreSQL DB cluster, see EnableVPCNetworking. To move an Aurora MySQL or Aurora PostgreSQL DB cluster to a different DB subnet group, in the same VPC or a different VPC, see DBSubnetGroupName. For more information on Amazon Aurora DB clusters, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide",
       options: [
         {
           name: "--db-cluster-identifier",
@@ -10269,7 +11710,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--vpc-security-group-ids",
           description:
-            "A list of EC2 VPC security groups to associate with this DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters",
+            "A list of EC2 VPC security groups to associate with this DB cluster. Valid only for DB clusters inside a VPC. For a DB cluster that uses an internet access gateway, specify this parameter only when you re-enable VPC networking. Set EnableVPCNetworking to true and EnableInternetAccessGateway to false. When you move the DB cluster to a different DB subnet group with DBSubnetGroupName, or re-enable VPC networking, the security groups must belong to the VPC of the DB subnet group. If you leave out this parameter in those requests, the DB cluster uses the default security group of that VPC, even for a move within the same VPC. To keep the current security groups, specify their IDs. If the VPC is a shared VPC, you must specify this parameter. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters",
           args: {
             name: "list",
           },
@@ -10475,7 +11916,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--network-type",
           description:
-            "The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL",
+            "The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). If the subnets in the DB subnet group support only the IPv4 protocol, you can't set this parameter to DUAL. If you don't specify this parameter when you move the DB cluster to a different DB subnet group with DBSubnetGroupName, the DB cluster uses IPV4, even if it currently uses DUAL. To keep dual-stack mode, specify DUAL. The new DB subnet group must support the network type. Don't specify it when you set EnableVPCNetworking to false. For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL",
           args: {
             name: "string",
           },
@@ -10639,6 +12080,42 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--enable-internet-access-gateway",
+          description:
+            "Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC. Set to true together with EnableVPCNetworking set to false to move the DB cluster out of its VPC. Set to false together with EnableVPCNetworking set to true to move the DB cluster into a VPC. A DB cluster can't use VPC networking and an internet access gateway at the same time. Valid for Cluster Type: Aurora PostgreSQL DB clusters only",
+        },
+        {
+          name: "--no-enable-internet-access-gateway",
+          description:
+            "Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC. Set to true together with EnableVPCNetworking set to false to move the DB cluster out of its VPC. Set to false together with EnableVPCNetworking set to true to move the DB cluster into a VPC. A DB cluster can't use VPC networking and an internet access gateway at the same time. Valid for Cluster Type: Aurora PostgreSQL DB clusters only",
+        },
+        {
+          name: "--enable-vpc-networking",
+          description:
+            "Specifies whether VPC networking is enabled for the DB cluster. Set to false to disable VPC networking for the DB cluster. A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set EnableInternetAccessGateway and EnableIAMDatabaseAuthentication to true, and set MasterUserAuthenticationType to iam-db-auth. Set to true to re-enable VPC networking for a DB cluster that uses an internet access gateway. You can also specify DBSubnetGroupName, VpcSecurityGroupIds, and NetworkType. The change is applied during the next maintenance window unless ApplyImmediately is enabled. To move a DB cluster that already uses VPC networking to a different DB subnet group, you don't need to set this parameter. Specify DBSubnetGroupName instead. Valid for Cluster Type: Aurora PostgreSQL DB clusters only",
+        },
+        {
+          name: "--no-enable-vpc-networking",
+          description:
+            "Specifies whether VPC networking is enabled for the DB cluster. Set to false to disable VPC networking for the DB cluster. A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set EnableInternetAccessGateway and EnableIAMDatabaseAuthentication to true, and set MasterUserAuthenticationType to iam-db-auth. Set to true to re-enable VPC networking for a DB cluster that uses an internet access gateway. You can also specify DBSubnetGroupName, VpcSecurityGroupIds, and NetworkType. The change is applied during the next maintenance window unless ApplyImmediately is enabled. To move a DB cluster that already uses VPC networking to a different DB subnet group, you don't need to set this parameter. Specify DBSubnetGroupName instead. Valid for Cluster Type: Aurora PostgreSQL DB clusters only",
+        },
+        {
+          name: "--db-subnet-group-name",
+          description:
+            "The DB subnet group for the DB cluster. Specify this parameter for one of these purposes:   To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses VPC networking to a different DB subnet group. The new DB subnet group can be in the same VPC or in a different VPC.   To enable VPC networking for an Aurora PostgreSQL DB cluster that uses an internet access gateway. Set EnableVPCNetworking to true and EnableInternetAccessGateway to false.   When you move a DB cluster to a different DB subnet group, you don't need to set EnableVPCNetworking. If you set it to false, Aurora rejects the request. Security groups in VpcSecurityGroupIds must belong to the VPC of the new DB subnet group. If you don't specify VpcSecurityGroupIds, the DB cluster uses the default security group of that VPC. If you don't specify NetworkType, the DB cluster uses IPV4. Both defaults apply even if the DB cluster stays in the same VPC. An outage occurs during the move. The DB cluster uses VPC networking before, during, and after the move, and the move doesn't turn on an internet access gateway. If you specify the DB subnet group that the DB cluster already uses, the DB cluster isn't moved. The change is applied during the next maintenance window unless ApplyImmediately is enabled. Aurora rejects the move if the DB cluster:   Is a member of an Aurora global database.   Uses Aurora Limitless Database.   Is a cross-Region or in-Region read replica, or is the source of one. Aurora Replicas in the DB cluster don't block the move.   Has enhanced binlog (Aurora MySQL), enhanced logical replication (Aurora PostgreSQL), or Babelfish turned on.   Is a target of an RDS Proxy.   Is part of a blue/green deployment.   Is the source of a zero-ETL integration.   Has a database activity stream that isn't stopped.   The move also fails if the DB cluster is switching to a different DB cluster parameter group, or if a change to enhanced binlog, enhanced logical replication, or Babelfish is pending in its DB cluster parameter group. Apply the change, and reboot if required, before you move the DB cluster. If the move fails, Aurora returns the DB cluster to its original DB subnet group and cancels the change. To try again, call ModifyDBCluster again. Aurora can't always return the DB cluster. If the move fails after Aurora starts to update the DB cluster endpoints, or if the rollback fails, the change doesn't complete. If Aurora can't restore the original network configuration, the DB instances in the DB cluster enter the incompatible-network state. In these cases, contact Amazon Web Services Support. Valid for Cluster Type: Aurora DB clusters only Default: If you don't specify this parameter when you enable VPC networking, the DB cluster uses the default DB subnet group for your Amazon Web Services account. Constraints: The DB subnet group must contain a subnet in each Availability Zone that the DB instances in the DB cluster are located in. Example: mydbsubnetgroup",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-group-upgrade-wave",
+          description:
+            "The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number. You can set this only for a DB cluster that belongs to a DB cluster group. Constraints: Must be a value from 1 to 10",
+          args: {
+            name: "integer",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -10699,6 +12176,140 @@ const completionSpec: Fig.Spec = {
             "List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "modify-db-cluster-group",
+      description: "Modifies the settings of a DB cluster group",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description: "The identifier of the DB cluster group to modify",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--preferred-maintenance-window",
+          description:
+            "The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--preferred-backup-window",
+          description:
+            "The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group or the preferred maintenance window of any member DB cluster",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--backup-retention-period",
+          description:
+            "The number of days for which automated backups of the DB cluster group are retained. Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--copy-tags-to-snapshot",
+          description:
+            "Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them",
+        },
+        {
+          name: "--no-copy-tags-to-snapshot",
+          description:
+            "Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them",
+        },
+        {
+          name: "--deletion-protection",
+          description:
+            "Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled",
+        },
+        {
+          name: "--no-deletion-protection",
+          description:
+            "Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled",
+        },
+        {
+          name: "--enable-routing",
+          description:
+            "Specifies whether to enable or disable routing for the DB cluster group. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration",
+        },
+        {
+          name: "--no-enable-routing",
+          description:
+            "Specifies whether to enable or disable routing for the DB cluster group. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration",
+        },
+        {
+          name: "--routing-endpoint-configuration",
+          description:
+            "The settings of the routing endpoint. Specify this parameter with EnableRouting set to true, including VpcSubnetIds, or to change Parameters while routing is enabled",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--engine-version",
+          description:
+            "The engine version to upgrade the member DB clusters of the DB cluster group to. Until the upgrade is applied, the version is shown in the PendingModifiedValues of the DB cluster group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--apply-immediately",
+          description:
+            "Specifies whether to apply the engine version upgrade as soon as possible, regardless of the PreferredMaintenanceWindow setting for the DB cluster group. If this parameter is disabled, the upgrade is applied during the next maintenance window. Default: false",
+        },
+        {
+          name: "--no-apply-immediately",
+          description:
+            "Specifies whether to apply the engine version upgrade as soon as possible, regardless of the PreferredMaintenanceWindow setting for the DB cluster group. If this parameter is disabled, the upgrade is applied during the next maintenance window. Default: false",
+        },
+        {
+          name: "--admin-username",
+          description:
+            "The name of the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUsername, you must also specify AdminUserPassword. Default: None. An admin user is required when you enable routing",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--admin-user-password",
+          description:
+            "The password for the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUserPassword, you must also specify AdminUsername. Default: None. An admin user is required when you enable routing",
+          args: {
+            name: "string",
           },
         },
         {
@@ -12005,6 +13616,64 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "modify-data-group",
+      description:
+        "Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it. You can modify a data group only when its status is active. To move a data group to another DB cluster, use MoveDataGroup",
+      options: [
+        {
+          name: "--data-group-identifier",
+          description:
+            "The data group to modify. You can specify:   The data group identifier.   The data group ARN",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--enable-endpoint",
+          description:
+            "Specifies whether to enable the data group endpoint. To enable the endpoint, specify true and DataGroupEndpointName. To disable it, specify false",
+        },
+        {
+          name: "--no-enable-endpoint",
+          description:
+            "Specifies whether to enable the data group endpoint. To enable the endpoint, specify true and DataGroupEndpointName. To disable it, specify false",
+        },
+        {
+          name: "--data-group-endpoint-name",
+          description:
+            "The name of the data group endpoint. The name must be unique in your Amazon Web Services account in the current Amazon Web Services Region. To rename an existing endpoint, specify the new name without EnableEndpoint",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "modify-event-subscription",
       description:
         "Modifies an existing RDS event notification subscription. You can't modify the source identifiers using this call. To change source identifiers for a subscription, use the AddSourceIdentifierToSubscription and RemoveSourceIdentifierFromSubscription calls. You can see a list of the event categories for a given source type (SourceType) in Events in the Amazon RDS User Guide or by using the DescribeEventCategories operation",
@@ -12185,6 +13854,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--data-rules",
+          description:
+            "New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -12272,6 +13949,63 @@ const completionSpec: Fig.Spec = {
           name: "--master-user-secret-kms-key-id",
           description:
             "The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager. This setting is valid only if both of the following conditions are met:   The tenant database doesn't manage the master user password in Amazon Web Services Secrets Manager. If the tenant database already manages the master user password in Amazon Web Services Secrets Manager, you can't change the KMS key used to encrypt the secret.   You're turning on ManageMasterUserPassword to manage the master user password in Amazon Web Services Secrets Manager. If you're turning on ManageMasterUserPassword and don't specify MasterUserSecretKmsKeyId, then the aws/secretsmanager KMS key is used to encrypt the secret. If the secret is in a different Amazon Web Services account, then you can't use the aws/secretsmanager KMS key to encrypt the secret, and you must use a self-managed KMS key.   The Amazon Web Services KMS key identifier is any of the following:   Key ARN   Key ID   Alias ARN   Alias name for the KMS key   To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN. A default KMS key exists for your Amazon Web Services account. Your Amazon Web Services account has a different default KMS key for each Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "move-data-group",
+      description:
+        "Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and Amazon Web Services Region. A move has two steps. First, run prepare-move. When the data group status is ready-to-move, run execute-move with the same target DB cluster to complete the move. To cancel a move before you execute it, run cancel-move",
+      options: [
+        {
+          name: "--data-group-identifier",
+          description:
+            "The data group to move. You can specify:   The data group identifier.   The data group ARN",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--move-operation",
+          description:
+            "The move step to run. Valid Values:    prepare-move – Prepares the target DB cluster for the data group. The data group status changes to preparing-for-move, and then to ready-to-move.    execute-move – Moves the data group to the target DB cluster. Specify the same TargetDBClusterIdentifier that you specified for prepare-move.    cancel-move – Cancels a move before you execute it, when the data group status is preparing-for-move or ready-to-move. The data group returns to active on its current DB cluster. You can't cancel a move after the status is move-in-progress",
+          args: {
+            name: "string",
+            suggestions: ["prepare-move", "execute-move", "cancel-move"],
+          },
+        },
+        {
+          name: "--target-db-cluster-identifier",
+          description:
+            "The identifier of the DB cluster to move the data group to. Required for prepare-move and execute-move. For execute-move, specify the same DB cluster that you specified for prepare-move",
           args: {
             name: "string",
           },
@@ -12630,6 +14364,54 @@ const completionSpec: Fig.Spec = {
           description: "One or more DB cluster identifiers",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "remove-db-cluster-from-db-cluster-group",
+      description:
+        "Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a standalone DB cluster",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description:
+            "The identifier of the DB cluster group to remove the DB cluster from",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-identifier",
+          description:
+            "The identifier of the DB cluster to remove from the DB cluster group",
+          args: {
+            name: "string",
           },
         },
         {
@@ -13727,6 +15509,354 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--data-group-restore-configurations",
+          description:
+            "A list of the data groups to restore, with optional encryption settings for each one. If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "restore-db-cluster-group-from-snapshot",
+      description:
+        "Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates a DB cluster for each member DB cluster in the snapshot. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description:
+            "The identifier for the new DB cluster group. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--member-cluster-provisioning-configuration",
+          description:
+            "The settings to use for every DB cluster that Amazon RDS creates in the restored DB cluster group. To use different settings for specific DB clusters, use MemberClusterOverrides",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--member-cluster-overrides",
+          description:
+            "A list of per-DB cluster settings that override MemberClusterProvisioningConfiguration for specific source DB clusters",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--preferred-maintenance-window",
+          description:
+            "The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap the preferred backup window. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--copy-tags-to-snapshot",
+          description:
+            "Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them",
+        },
+        {
+          name: "--no-copy-tags-to-snapshot",
+          description:
+            "Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them",
+        },
+        {
+          name: "--preferred-backup-window",
+          description:
+            "The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Default: The preferred backup window stored in the DB cluster group snapshot. Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--backup-retention-period",
+          description:
+            "The number of days for which automated backups of the restored DB cluster group are retained. Default: The backup retention period stored in the DB cluster group snapshot. Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--deletion-protection",
+          description:
+            "Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled",
+        },
+        {
+          name: "--no-deletion-protection",
+          description:
+            "Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled",
+        },
+        {
+          name: "--enable-routing",
+          description:
+            "Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false, even when routing is enabled on the source DB cluster group",
+        },
+        {
+          name: "--no-enable-routing",
+          description:
+            "Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false, even when routing is enabled on the source DB cluster group",
+        },
+        {
+          name: "--routing-endpoint-configuration",
+          description:
+            "The settings of the routing endpoint. Specify this parameter only when EnableRouting is true, and include VpcSubnetIds",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--tags",
+          description: "Tags to assign to the restored DB cluster group",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--tag-specifications",
+          description:
+            "Tags to assign to resources associated with the DB cluster group",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--admin-username",
+          description:
+            "The name of the admin user that the routing endpoint uses to connect to the member DB clusters. You can specify this parameter only when the source has no admin user. Otherwise, the restored DB cluster group uses the admin user of the source",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--admin-user-password",
+          description:
+            "The password for the admin user. If you specify this parameter without AdminUsername, it changes the password of the admin user that the restored DB cluster group inherits from the source",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--db-cluster-group-snapshot-identifier",
+          description:
+            "The identifier of the DB cluster group snapshot to restore from",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "restore-db-cluster-group-to-point-in-time",
+      description:
+        "Restores a DB cluster group to a specified point in time. Amazon RDS creates a new DB cluster group and a new DB cluster for each DB cluster that was a member of the source DB cluster group at that time. The source DB cluster group is not affected. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance",
+      options: [
+        {
+          name: "--db-cluster-group-identifier",
+          description:
+            "The identifier for the new DB cluster group. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--member-cluster-provisioning-configuration",
+          description:
+            "The settings to use for every DB cluster that Amazon RDS creates in the restored DB cluster group. To use different settings for specific DB clusters, use MemberClusterOverrides",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--member-cluster-overrides",
+          description:
+            "A list of per-DB cluster settings that override MemberClusterProvisioningConfiguration for specific source DB clusters",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--preferred-maintenance-window",
+          description:
+            "The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Default: The preferred maintenance window of the source DB cluster group. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--copy-tags-to-snapshot",
+          description:
+            "Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them",
+        },
+        {
+          name: "--no-copy-tags-to-snapshot",
+          description:
+            "Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them",
+        },
+        {
+          name: "--preferred-backup-window",
+          description:
+            "The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Default: The preferred backup window of the source DB cluster group. Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--backup-retention-period",
+          description:
+            "The number of days for which automated backups of the restored DB cluster group are retained. Default: The backup retention period of the source DB cluster group. Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--deletion-protection",
+          description:
+            "Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled",
+        },
+        {
+          name: "--no-deletion-protection",
+          description:
+            "Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled",
+        },
+        {
+          name: "--enable-routing",
+          description:
+            "Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false, even when routing is enabled on the source DB cluster group",
+        },
+        {
+          name: "--no-enable-routing",
+          description:
+            "Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false, even when routing is enabled on the source DB cluster group",
+        },
+        {
+          name: "--routing-endpoint-configuration",
+          description:
+            "The settings of the routing endpoint. Specify this parameter only when EnableRouting is true, and include VpcSubnetIds",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--tags",
+          description: "Tags to assign to the restored DB cluster group",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--tag-specifications",
+          description:
+            "Tags to assign to resources associated with the DB cluster group",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--admin-username",
+          description:
+            "The name of the admin user that the routing endpoint uses to connect to the member DB clusters. You can specify this parameter only when the source has no admin user. Otherwise, the restored DB cluster group uses the admin user of the source",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--admin-user-password",
+          description:
+            "The password for the admin user. If you specify this parameter without AdminUsername, it changes the password of the admin user that the restored DB cluster group inherits from the source",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--source-db-cluster-group-identifier",
+          description:
+            "The identifier of the source DB cluster group. Specify either SourceDBClusterGroupIdentifier or SourceDBClusterGroupResourceId",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--source-db-cluster-group-resource-id",
+          description:
+            "The resource ID of the source DB cluster group. Use the resource ID to restore from the retained automated backups of a deleted DB cluster group. Specify either SourceDBClusterGroupIdentifier or SourceDBClusterGroupResourceId",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--restore-to-time",
+          description:
+            "The date and time to restore the DB cluster group to, in Universal Coordinated Time (UTC). Constraints: Must be within the restore window of the source DB cluster group. Can't be specified if UseLatestRestorableTime is enabled",
+          args: {
+            name: "timestamp",
+          },
+        },
+        {
+          name: "--use-latest-restorable-time",
+          description:
+            "Specifies whether to restore the DB cluster group to the latest restorable backup time. Can't be specified if RestoreToTime is specified",
+        },
+        {
+          name: "--no-use-latest-restorable-time",
+          description:
+            "Specifies whether to restore the DB cluster group to the latest restorable backup time. Can't be specified if RestoreToTime is specified",
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -14097,6 +16227,14 @@ const completionSpec: Fig.Spec = {
           name: "--associated-roles",
           description:
             "A list of Amazon Web Services Identity and Access Management (IAM) roles to associate with the DB cluster when it's restored to a point in time. Each role grants the DB cluster permission to access other Amazon Web Services on your behalf. For each role, specify a role ARN and, optionally, the feature name (such as s3Import, s3Export, or Lambda). Valid for Cluster Type: Aurora DB clusters only",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--data-group-restore-configurations",
+          description:
+            "A list of the data groups to restore, with optional encryption settings for each one. If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers",
           args: {
             name: "list",
           },
@@ -15516,6 +17654,64 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
           },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "resync-integration",
+      description:
+        "Resynchronizes the data in an integration with an Amazon S3 Tables target. You can resynchronize all tables in the integration, or specify individual tables to resynchronize",
+      options: [
+        {
+          name: "--integration-identifier",
+          description:
+            "The unique identifier of the integration to resynchronize",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--tables",
+          description:
+            "The tables to resynchronize. Each entry is database.schema.table, database.schema.*, or database.*.*. You can specify up to 99 entries. Specify either Tables or FullResync, but not both",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--full-resync",
+          description:
+            "Specifies whether to resynchronize all tables in the integration. Specify either FullResync or Tables, but not both",
+        },
+        {
+          name: "--no-full-resync",
+          description:
+            "Specifies whether to resynchronize all tables in the integration. Specify either FullResync or Tables, but not both",
         },
         {
           name: "--cli-input-json",

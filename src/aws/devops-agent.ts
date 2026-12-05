@@ -123,6 +123,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--aws-source-mode",
+          description:
+            "Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization",
+          args: {
+            name: "string",
+            suggestions: ["standalone", "organization"],
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -2805,6 +2814,7 @@ const completionSpec: Fig.Spec = {
               "mcpserversigv4",
               "remoteagent",
               "remoteagentsigv4",
+              "agentspace",
             ],
           },
         },
@@ -3053,6 +3063,7 @@ const completionSpec: Fig.Spec = {
               "mcpserversigv4",
               "remoteagent",
               "remoteagentsigv4",
+              "agentspace",
             ],
           },
         },
@@ -3267,6 +3278,15 @@ const completionSpec: Fig.Spec = {
             "The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged",
           args: {
             name: "map",
+          },
+        },
+        {
+          name: "--aws-source-mode",
+          description:
+            "Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes",
+          args: {
+            name: "string",
+            suggestions: ["standalone", "organization"],
           },
         },
         {

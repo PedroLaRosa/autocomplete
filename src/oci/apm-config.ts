@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optApmDomainId: Fig.Option = {
   name: "--apm-domain-id",
   description: "The APM Domain ID the request is intended for",
@@ -187,7 +187,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--data-file-body",
-              description: "The data file to be uploaded. required",
+              description: "The data file to be uploaded",
               args: { name: "data-file-body" },
               isRequired: true,
             },

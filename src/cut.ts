@@ -1,4 +1,5 @@
-// cut (macOS 15 BSD, `man cut` dated 2017-08-03, 2026-11-19). Source: apple-oss-distributions/text_cmds tag text_cmds-195 (2025-04-30 drop; cut/cut.1 and cut/cut.c getopt "b:c:d:f:snw"); not a live run on macOS
+// cut text_cmds-199 (macOS 26 BSD cut, apple-oss-distributions/text_cmds latest tag text_cmds-199 of 2026-04-13, shipped in macOS 26.4 and 26.5 per distribution-macOS macos-265, 2026-12-04). Source: text_cmds-199 cut/cut.1 (dated 2017-08-03) and cut/cut.c getopt "b:c:d:f:snw", byte-identical to text_cmds-195 and -197, so the options are unchanged; not a live run on macOS.
+// -d, -s and -w are only valid with -f and -n only with -b, but they carry no dependsOn so `cut -d, -f1` (delimiter first) still completes
 const listArg = (description: string): Fig.Arg => ({
   name: "list",
   description: `${description}, as a comma or whitespace separated set of numbers and ranges (e.g. 1,3-5)`,

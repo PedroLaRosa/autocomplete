@@ -1,4 +1,4 @@
-// Emacs v31.1 (latest stable release; tag emacs-31.1 of the emacs-mirror/emacs GitHub mirror, matches Homebrew formula, 2026-11-19).
+// Emacs v31.1 (latest stable release; tag emacs-31.1 of the emacs-mirror/emacs GitHub mirror, matches Homebrew formula, 2026-12-04).
 // Source: usage_message[] ("emacs --help" text) and the standard_args option table in src/emacs.c, lisp/startup.el and etc/NEWS at emacs-31.1,
 // not a live run of the binary. No new command-line options were introduced in 31.1 itself; this sync fixes earlier errors (-nl, -nsl, -u, -t, --batch)
 // and adds the options that were missing. --dump-file, --fingerprint, --module-assertions and --seccomp only exist in builds that enable them.

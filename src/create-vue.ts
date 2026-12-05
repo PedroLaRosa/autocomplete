@@ -1,4 +1,4 @@
-// create-vue v3.24.0 (npm latest, 2026-11-29). Source: index.ts at the v3.24.0 tag (help text, node:util parseArgs
+// create-vue v3.24.0 (npm latest, 2026-12-04). Source: index.ts at the v3.24.0 tag (help text, node:util parseArgs
 // options, feature resolution) cross-checked against the npm tarball bundle.js, read statically (package not executed).
 // Every flag is a boolean (parseArgs strict, no short aliases, no --no-* negation); the only positional is DIRECTORY.
 const flag = (

@@ -1,10 +1,12 @@
-// MongoDB Shell mongosh v2.14.2 (GitHub release, 2026-11-11). Source: the
-// `--help` layout in packages/cli-repl/src/constants.ts and the option schema
-// in packages/arg-parser/src/cli-options.ts at tag v2.14.2. Options the
-// schema accepts but `--help` doesn't list are hidden; test-only ones
-// (smokeTests, perfTests, exposeAsyncRewriter, jsContext) are left out.
+// MongoDB Shell mongosh v2.14.3 (npm latest and GitHub release, 2026-12-04).
+// Source: the `--help` layout in packages/cli-repl/src/constants.ts and the
+// option schema in packages/arg-parser/src/cli-options.ts at tag v2.14.3
+// (unchanged from v2.14.2). Options the schema accepts but `--help` doesn't
+// list are hidden; test-only ones (smokeTests, perfTests,
+// exposeAsyncRewriter, jsContext), `db` (no CLI effect) and the rejected
+// gssapiHostName/sslFIPSMode are left out.
 
-const file = (name: string, description: string): Fig.Option => ({
+const file = (name: string | string[], description: string): Fig.Option => ({
   name,
   description,
   args: { name: "file", template: "filepaths" },
@@ -276,7 +278,23 @@ const completionSpec: Fig.Spec = {
         name: "--skipStartupWarnings",
         description: "Skip server startup warnings",
       },
-      file("--cryptSharedLibPath", "Path to the crypt_shared library"),
+      file(
+        ["--cryptSharedLibPath", "--csfleLibraryPath"],
+        "Path to the crypt_shared library"
+      ),
+      {
+        name: "--locale",
+        description: "Language for shell messages",
+        args: { name: "locale", suggestions: ["en_US", "de_DE"] },
+      },
+      {
+        name: "--browser",
+        description: "Command that opens the browser for OIDC auth",
+        args: {
+          name: "command",
+          suggestions: [{ name: "false", description: "Don't open a browser" }],
+        },
+      },
     ].map((o) => ({ ...o, hidden: true })),
 
     // Deprecated ssl* aliases

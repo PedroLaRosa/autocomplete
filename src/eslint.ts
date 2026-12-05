@@ -1,6 +1,6 @@
-// ESLint v10.15.0 (npm latest dist-tag, 2026-11-19).
-// Source: `eslint --help` of eslint@10.15.0 installed from npm into a scratch dir, plus lib/options.js, lib/cli.js,
-// lib/shared/flags.js and lib/cli-engine/formatters of that package.
+// ESLint v10.16.0 (npm latest dist-tag, 2026-12-04). Source: `eslint --help` of eslint@10.16.0 installed from npm
+// into a scratch dir, plus lib/options.js, lib/cli.js, lib/shared/flags.js and lib/cli-engine/formatters of that
+// package (unchanged from v10.15.0; the release only touched rules and config internals).
 // Removed the eslintrc-era options that no longer exist in v10 (--no-eslintrc, --env, --rulesdir, --ignore-path,
 // --resolve-plugins-relative-to) and the built-in formatters dropped in v9; added the options new since v8/v9.
 const completionSpec: Fig.Spec = {

@@ -1,4 +1,4 @@
-// Newman v6.2.3 (npm latest and git tag v6.2.3, released 2026-10-09, 2026-11-19). Source: postmanlabs/newman v6.2.3
+// Newman v6.2.3 (npm latest and git tag v6.2.3, released 2026-10-09, 2026-12-04). Source: postmanlabs/newman v6.2.3
 // (bin/newman.js commander definitions for `newman run`, README reporter options); the binary was not run.
 // Originally generated with @fig/complete-commander. Reporter options (--reporter-*) are parsed dynamically by newman and
 // only the built-in cli, json and junit reporter options documented in the README are listed.

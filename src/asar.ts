@@ -1,4 +1,5 @@
-// @electron/asar v4.3.2 (latest on npm, 2026-11-19). Source: npm tarball @electron/asar@4.3.2, bin/asar.mjs and lib/asar.js read statically (not run).
+// @electron/asar v4.3.4 (latest on npm, 2026-12-04). Source: npm tarball @electron/asar@4.3.4, bin/asar.mjs read and `asar [<cmd>] --help` walked from a scratch install.
+// bin/asar.mjs is byte-identical to v4.3.2; 4.3.3/4.3.4 only changed lib/filesystem.js (symlink lookup fixes), so the command tree is unchanged.
 // The CLI no longer uses commander: it is a small node:util parseArgs wrapper, so `-V` (not `--V`) is the version flag.
 const completionSpec: Fig.Spec = {
   name: "asar",

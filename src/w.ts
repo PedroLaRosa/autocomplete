@@ -1,4 +1,7 @@
-// w (macOS 15.5 BSD, man w, 2026-11-19). Source: `man w`
+// w shell_cmds-329 (macOS 26.5 BSD w: newest apple-oss-distributions/shell_cmds tag and the distribution-macOS macos-265 release.json pin, 2026-12-04).
+// Source: w/w.c getopt string "dhiflM:N:nsuw" and w/w.1 (dated 2025-09-11) at shell_cmds-329, cross-checked with the Xcode 27.3 beta 2 w(1) page
+// (keith/xcode-man-pages); option set unchanged since shell_cmds-326 (macOS 15.5). -d/-f/-l/-s/-u/-w/-M/-N are rejected ("no longer supported")
+// and left out. macOS w only (procps-ng w on Linux has other flags); man page and source only, not run on macOS
 const completionSpec: Fig.Spec = {
   name: "w",
   description: "Display who is logged in and what they are doing",

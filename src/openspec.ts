@@ -1,6 +1,7 @@
-// OpenSpec v2.2.0 (npm "latest" of @fission-ai/openspec, 2026-12-01). Source: `--help` on every
-// subcommand of `npx @fission-ai/openspec@2.2.0`, plus dist/cli/index.js, dist/core/completions/command-registry.js,
-// dist/core/config-schema.js and dist/core/openers.js for hidden commands, enums and config keys.
+// OpenSpec v2.3.0 (npm "latest" of @fission-ai/openspec, 2026-12-04). Source: `--help` on every
+// subcommand of `npx @fission-ai/openspec@2.3.0`, plus dist/cli/index.js, dist/core/completions/command-registry.js,
+// dist/core/config-schema.js, dist/core/openers.js and dist/core/lifecycle.js for hidden commands, enums,
+// config keys and lifecycle hook names.
 // Not listed: hidden options that only exist to reject input (--store-path, `new change` --initiative/--areas,
 // `workset` --json, `workset open` --json).
 
@@ -33,20 +34,49 @@ const jsonList =
 
 // Unlike `__complete`, these commands send a telemetry event and wait for its
 // flush on every run, so opt out for completion lookups.
-const quietList = (group: string): Fig.ExecuteCommandInput => ({
+const quiet = (...args: string[]): Fig.ExecuteCommandInput => ({
   command: "openspec",
-  args: [group, "list", "--json"],
+  args,
   env: { OPENSPEC_TELEMETRY: "0" },
 });
 
 const stores: Fig.Generator = {
-  script: quietList("store"),
+  script: quiet("store", "list", "--json"),
   postProcess: jsonList("stores", "id"),
 };
 
 const worksets: Fig.Generator = {
-  script: quietList("workset"),
+  script: quiet("workset", "list", "--json"),
   postProcess: jsonList("worksets", "name"),
+};
+
+// Built-in hooks (LIFECYCLE_HOOKS) that OpenSpec's own skills invoke
+const lifecycleHooks: Fig.Suggestion[] = ["create", "apply", "archive"].flatMap(
+  (operation) => [
+    {
+      name: `change.${operation}.before`,
+      description: `Before the ${operation} operation changes any files`,
+    },
+    {
+      name: `change.${operation}.completed`,
+      description: `After the ${operation} operation finishes`,
+    },
+  ]
+);
+
+// Custom hooks (custom.<name>) configured under `lifecycle:` in openspec/config.yaml
+const customHooks: Fig.Generator = {
+  script: quiet("lifecycle", "actions", "--json"),
+  postProcess: (output) => {
+    try {
+      return JSON.parse(output)
+        .hooks.map((item) => item.hook)
+        .filter((hook: string) => hook.startsWith("custom."))
+        .map((name: string) => ({ name }));
+    } catch (error) {
+      return [];
+    }
+  },
 };
 
 // Suggest each item of a comma-separated list
@@ -56,7 +86,7 @@ const commaList = (names: string[]): Fig.Generator => ({
   custom: async () => names.map((name) => ({ name })),
 });
 
-// ponytail: static list from `openspec init --help` in v2.2.0
+// ponytail: static list from `openspec init --help` in v2.3.0
 const toolIds = [
   "all",
   "none",
@@ -863,7 +893,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "instructions",
       description:
-        "Output enriched instructions for artifacts, apply, or archive",
+        "Output enriched instructions for artifacts, create, apply, or archive",
       args: {
         name: "artifact",
         isOptional: true,
@@ -872,6 +902,7 @@ const completionSpec: Fig.Spec = {
           "specs",
           "design",
           "tasks",
+          "create",
           "apply",
           "archive",
         ],
@@ -881,6 +912,30 @@ const completionSpec: Fig.Spec = {
         schemaOpt("Schema override (auto-detected from config.yaml)"),
         json,
         store,
+      ],
+    },
+    {
+      name: "lifecycle",
+      description: "Inspect lifecycle actions configured for workflow hooks",
+      subcommands: [
+        {
+          name: "actions",
+          description:
+            "List lifecycle actions by hook (read-only; runs nothing)",
+          options: [
+            {
+              name: "--at",
+              description: "Show the actions for one hook, in trigger order",
+              args: {
+                name: "hook",
+                suggestions: lifecycleHooks,
+                generators: customHooks,
+              },
+            },
+            json,
+            store,
+          ],
+        },
       ],
     },
     {

@@ -1,4 +1,4 @@
-// gron v0.7.1 (latest tag, 2026-11-19). Source: tomnomnom/gron at tag v0.7.1 (main.go usage text and flag
+// gron v0.7.1 (latest tag, 2026-12-04). Source: tomnomnom/gron at tag v0.7.1 (main.go usage text and flag
 // definitions, completions/gron.fish), read statically; the binary was not run. master (May 2025) adds
 // -x/--proxy and --noproxy but they are unreleased, so they are not included.
 const completionSpec: Fig.Spec = {

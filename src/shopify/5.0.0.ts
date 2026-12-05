@@ -34,6 +34,12 @@ const globalOptions: Fig.Option[] = [
   jsonSchemaOption,
 ];
 
+const allowCustomChecksOption: Fig.Option = {
+  name: ["--allow-custom-checks", "--no-allow-custom-checks"],
+  description:
+    "Allow custom Theme Check JavaScript to run with your user permissions. Only enable this for trusted themes and checks. Only command-line arguments or the process environment can enable this",
+};
+
 const allowMutationsOption: Fig.Option = {
   name: "--allow-mutations",
   description: "Allow GraphQL mutations to run against the target store",
@@ -319,10 +325,12 @@ const completion: Fig.Subcommand = {
             "Uploads the current theme as a development theme to the connected store, then prints theme editor and preview URLs to your terminal",
           options: [
             authAliasOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
             environmentOption,
+            jsonOption,
             {
               name: "--host",
               description:
@@ -489,6 +497,7 @@ const completion: Fig.Subcommand = {
               exclusiveOn: ["--init", "--version", "--print", "--list"],
             },
             pathThemeOption,
+            allowCustomChecksOption,
             {
               name: ["--auto-correct", "-a"],
               description: "Automatically fix offenses",
@@ -551,10 +560,27 @@ const completion: Fig.Subcommand = {
           description: "Shopify Liquid REPL (read-eval-print loop) tool",
           options: [
             authAliasOption,
+            jsonOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
             environmentOption,
+            {
+              name: "--script",
+              description:
+                "Liquid command to evaluate. Repeat to run commands in order and exit",
+              isRepeatable: true,
+              exclusiveOn: ["--script-file"],
+              args: { name: "script" },
+            },
+            {
+              name: "--script-file",
+              description:
+                "File containing one Liquid command per line. Evaluates the commands and exits",
+              exclusiveOn: ["--script"],
+              args: { name: "script-file", template: "filepaths" },
+            },
             {
               name: "--url",
               description: "The url to be used as context",
@@ -573,6 +599,7 @@ const completion: Fig.Subcommand = {
           options: [
             authAliasOption,
             jsonOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -637,6 +664,7 @@ const completion: Fig.Subcommand = {
           options: [
             authAliasOption,
             jsonOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -651,7 +679,15 @@ const completion: Fig.Subcommand = {
         {
           name: "language-server",
           description: "Start a Language Server Protocol server",
-          options: [authAliasOption],
+          options: [
+            authAliasOption,
+            allowCustomChecksOption,
+            {
+              name: ["--json", "-j"],
+              description:
+                "Accepted for consistency. Preserves native LSP output and stderr diagnostics",
+            },
+          ],
         },
         {
           name: "list",
@@ -660,6 +696,7 @@ const completion: Fig.Subcommand = {
           options: [
             authAliasOption,
             jsonOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -700,6 +737,7 @@ const completion: Fig.Subcommand = {
               options: [
                 authAliasOption,
                 jsonOption,
+                allowCustomChecksOption,
                 pathThemeOption,
                 passwordOption,
                 storeOption,
@@ -716,6 +754,7 @@ const completion: Fig.Subcommand = {
           options: [
             authAliasOption,
             jsonOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -754,6 +793,7 @@ const completion: Fig.Subcommand = {
               name: ["--json", "-j"],
               description: "Output the preview URL and identifier as JSON",
             },
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -787,6 +827,7 @@ const completion: Fig.Subcommand = {
           description: "Profile the Liquid rendering of a theme page",
           options: [
             authAliasOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -811,6 +852,7 @@ const completion: Fig.Subcommand = {
           options: [
             authAliasOption,
             jsonOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -832,6 +874,7 @@ const completion: Fig.Subcommand = {
           options: [
             authAliasOption,
             jsonOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -879,6 +922,12 @@ const completion: Fig.Subcommand = {
             "Uploads your local theme files to the connected store, overwriting the remote version if specified",
           options: [
             authAliasOption,
+            {
+              name: ["--allow-custom-checks", "--no-allow-custom-checks"],
+              description:
+                "Allow custom Theme Check JavaScript to run with your user permissions. Only enable this for trusted themes and checks. Only command-line arguments or the process environment can enable this. Requires --strict",
+              dependsOn: ["--strict"],
+            },
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -963,6 +1012,7 @@ const completion: Fig.Subcommand = {
           options: [
             authAliasOption,
             jsonOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -995,6 +1045,7 @@ const completion: Fig.Subcommand = {
           options: [
             authAliasOption,
             jsonOption,
+            allowCustomChecksOption,
             pathThemeOption,
             passwordOption,
             storeOption,
@@ -1766,6 +1817,7 @@ const completion: Fig.Subcommand = {
           description: "Open a local GraphiQL UI for your app and store",
           options: [
             authAliasOption,
+            jsonOption,
             pathOption,
             configOption,
             clientIdOption,
@@ -1932,6 +1984,135 @@ const completion: Fig.Subcommand = {
           ],
         },
         {
+          name: "logs",
+          description: "Lists historical app logs",
+          options: [
+            authAliasOption,
+            jsonOption,
+            pathOption,
+            configOption,
+            clientIdOption,
+            {
+              name: "--type",
+              description:
+                "Log type; repeat to select multiple. Defaults to all supported types",
+              isRepeatable: true,
+              args: {
+                name: "type",
+                suggestions: [
+                  "webhook",
+                  "graphql",
+                  "function",
+                  "app-event",
+                  "app-billing-event",
+                  "rest",
+                  "sidekick",
+                  "ui-extension",
+                ],
+              },
+            },
+            {
+              name: ["--store", "-s"],
+              description: "Exact store handle or myshopify.com domain/URL",
+              args: { name: "store" },
+            },
+            {
+              name: "--status",
+              description:
+                "Recorded result status; not inferred from HTTP codes or response bodies",
+              args: { name: "status", suggestions: ["success", "failure"] },
+            },
+            {
+              name: "--topic",
+              description: "Exact webhook topic; excludes non-webhook records",
+              args: { name: "topic" },
+            },
+            {
+              name: "--status-code",
+              description:
+                "Exact webhook or REST HTTP status code (100–599); no status classes",
+              args: { name: "status-code" },
+            },
+            {
+              name: "--operation-type",
+              description:
+                "Exact GraphQL operation type; excludes non-GraphQL records",
+              args: { name: "operation-type" },
+            },
+            {
+              name: "--operation-name",
+              description:
+                "Exact GraphQL operation name; excludes non-GraphQL records",
+              args: { name: "operation-name" },
+            },
+            {
+              name: "--request-id",
+              description:
+                "Exact GraphQL or REST request ID; excludes other record types",
+              args: { name: "request-id" },
+            },
+            {
+              name: "--function-handle",
+              description:
+                "Exact Function extension handle; excludes non-Function records",
+              args: { name: "function-handle" },
+            },
+            {
+              name: "--target",
+              description:
+                "Exact Function execution or UI extension target; excludes other record types",
+              args: { name: "target" },
+            },
+            {
+              name: "--event-handle",
+              description:
+                "Exact app event or app billing event handle; excludes other record types",
+              args: { name: "event-handle" },
+            },
+            {
+              name: "--method",
+              description: "Exact REST HTTP method; excludes non-REST records",
+              args: { name: "method" },
+            },
+            {
+              name: "--request-path",
+              description: "Exact REST request path; excludes non-REST records",
+              args: { name: "request-path" },
+            },
+            {
+              name: "--since",
+              description:
+                "Inclusive start: positive duration (s/m/h/d) or whole-second RFC 3339 timestamp",
+              args: { name: "since", default: "1h" },
+            },
+            {
+              name: "--until",
+              description:
+                "Exclusive whole-second RFC 3339 end; defaults to the current time",
+              args: { name: "until" },
+            },
+            {
+              name: "--limit",
+              description:
+                "Maximum number of records to return, from 1 through 1000",
+              args: { name: "limit", default: "20" },
+            },
+            {
+              name: "--sort",
+              description:
+                "Select the oldest/newest matches using server-side sorting. Omit for faster, less-throttled retrieval",
+              args: { name: "sort", suggestions: ["timestamp"] },
+            },
+            {
+              name: "--order",
+              description:
+                "Sort direction: asc (oldest first, default with --sort) or desc (newest first)",
+              dependsOn: ["--sort"],
+              args: { name: "order", suggestions: ["asc", "desc"] },
+            },
+          ],
+        },
+        {
           name: "release",
           description: "Release an app version",
           options: [
@@ -2011,7 +2192,7 @@ const completion: Fig.Subcommand = {
                 {
                   name: "--blocking",
                   description:
-                    "The minimum finding severity that causes a non-zero exit code: high, medium, or low. Defaults to none, which never fails on findings",
+                    "The minimum check severity that causes a non-zero exit code when the check has active findings: high, medium, or low. Suppressed and superseded findings never count. Defaults to none, which never fails on findings",
                   args: {
                     name: "blocking",
                     suggestions: ["high", "medium", "low", "none"],
@@ -2117,12 +2298,66 @@ const completion: Fig.Subcommand = {
                 {
                   name: "--blocking",
                   description:
-                    "The minimum finding severity that causes a non-zero exit code: high, medium, or low. Defaults to none, which never fails on findings",
+                    "The minimum check severity that causes a non-zero exit code when the check has active findings: high, medium, or low. Suppressed and superseded findings never count. Defaults to none, which never fails on findings",
                   args: {
                     name: "blocking",
                     suggestions: ["high", "medium", "low", "none"],
                     default: "none",
                   },
+                },
+                {
+                  name: "--fail-on-unresolved",
+                  description:
+                    "Exit with code 1 when a reviewed check is unresolved or has no result, whatever --blocking is",
+                },
+                {
+                  name: "--sarif",
+                  description:
+                    "Print the reviewed checks as SARIF 2.1.0 instead of the review, for code scanning tools. Redirect the output to save it to a file",
+                  exclusiveOn: ["--json"],
+                },
+                {
+                  name: "--suppress",
+                  description:
+                    "Suppress the finding with this number: save an entry for it to shopify.app-security.json. Requires --kind and --reason, unless the finding is the likely finding of a stale entry: then the command re-attaches that entry to it. They are optional too with --include-superseded on a finding that an entry already suppresses: its superseded findings get the kind and reason of that entry",
+                  exclusiveOn: ["--sarif"],
+                  args: { name: "suppress" },
+                },
+                {
+                  name: "--kind",
+                  description:
+                    "Why the finding is suppressed, with --suppress: false-positive or accepted-risk. Optional when --suppress re-attaches a stale entry, or saves only the superseded findings of a finding that an entry already suppresses: the entry's kind is kept unless you pass this flag",
+                  dependsOn: ["--suppress"],
+                  args: {
+                    name: "kind",
+                    suggestions: ["false-positive", "accepted-risk"],
+                  },
+                },
+                {
+                  name: "--reason",
+                  description:
+                    "The reason for the suppression, with --suppress. It is saved in shopify.app-security.json. Optional when --suppress re-attaches a stale entry, or saves only the superseded findings of a finding that an entry already suppresses: the entry's reason is kept unless you pass this flag",
+                  dependsOn: ["--suppress"],
+                  args: { name: "reason" },
+                },
+                {
+                  name: "--results-digest",
+                  description:
+                    "With --suppress, the results digest that the finding number was read with. The suppression is refused if the results changed since",
+                  dependsOn: ["--suppress"],
+                  args: { name: "results-digest" },
+                },
+                {
+                  name: "--include-superseded",
+                  description:
+                    "With --suppress, also suppress the superseded deterministic findings of the agent finding's check in the same file, which check --blocking still counts",
+                  dependsOn: ["--suppress"],
+                },
+                {
+                  name: "--interactive",
+                  description:
+                    "Go through the active findings one at a time, most severe first, then the superseded findings that check --blocking still counts, and choose Suppress, Continue or Quit for each, or Re-attach for the likely finding of a stale entry. Needs an interactive terminal",
+                  exclusiveOn: ["--json", "--sarif", "--suppress"],
                 },
                 jsonOption,
               ],
@@ -3422,6 +3657,7 @@ const completion: Fig.Subcommand = {
           name: "graphiql",
           description: "Open a local GraphiQL UI for a store",
           options: [
+            jsonOption,
             storeOption2,
             {
               name: "--port",

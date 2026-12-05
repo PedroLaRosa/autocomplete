@@ -1,4 +1,4 @@
-// Task Master v0.43.1 (npm "latest" of task-master-ai, 2026-12-01). Source: commander tree walked
+// Task Master v0.43.1 (npm "latest" of task-master-ai, 2026-12-04). Source: commander tree walked
 // in-process via setupCLI() from dist/commands-*.js; statuses and rule profiles from the bundle.
 // task-master-ai and task-master-mcp are the MCP server binaries, not this CLI.
 

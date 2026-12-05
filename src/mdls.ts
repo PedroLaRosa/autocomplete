@@ -1,4 +1,4 @@
-// mdls macOS man page (mdls(1) dated June 3, 2004; text taken from the Xcode 27.3 beta 2 export, 2026-11-19).
+// mdls macOS man page (mdls(1) dated June 3, 2004; text taken from the Xcode 27.3 beta 2 export, 2026-12-04).
 // Source: mdls.1 HTML in the keith/xcode-man-pages mirror, read statically (no live run on macOS). -plist and the
 // -- spellings are not in the man page; they are kept as they were (only third-party references seen, unverified)
 const completionSpec: Fig.Spec = {

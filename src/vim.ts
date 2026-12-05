@@ -1,4 +1,4 @@
-// Vim v9.2.1373 (newest vim/vim release tag v9.2.1373, 2026-11-18; checked 2026-11-19). Source: shallow clone at tag v9.2.1373, read statically (not run): usage() in src/main.c, command-line parsing in src/main.c, runtime/doc/vim.1 and runtime/doc/starting.txt.
+// Vim v9.2.1470 (newest vim/vim release tag, tagged 2026-12-03, same as the Homebrew vim formula, 2026-12-04). Source: usage() and command-line parsing in src/main.c, runtime/doc/vim.1 and runtime/doc/starting.txt at tag v9.2.1470, read statically (not run) and diffed against v9.2.1373: no command-line option changes.
 // Omitted on purpose: GUI toolkit / platform-only switches (-display, -geometry, -font, -iconic, -reverse, -xrm, --role, --socketid, --echo-wid, --gui-dialog-file, --prg-name, -P, --windowid, -register/-unregister, Amiga -dev), -nb (NetBeans) and the obsolete -F (Farsi, removed in 8.1.0932).
 const completionSpec: Fig.Spec = {
   name: "vim",

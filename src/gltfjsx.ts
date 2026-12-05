@@ -1,4 +1,4 @@
-// gltfjsx v6.5.3 (npm view gltfjsx version, 2026-11-19). Source: cli.js meow flags in pmndrs/gltfjsx
+// gltfjsx v6.5.3 (npm view gltfjsx version, 2026-12-04). Source: cli.js meow flags in pmndrs/gltfjsx
 const number = (name: string, defaultValue: string): Fig.Arg => ({
   name,
   default: defaultValue,

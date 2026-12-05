@@ -1,4 +1,4 @@
-// systemctl (systemd) v262.2 (latest upstream release tag, 2026-11-20). Source: systemd v262.2 sources read statically
+// systemctl (systemd) v262.2 (latest upstream release tag, 2026-12-04). Source: systemd v262.2 sources read statically
 // (not run; local systemd is 255.4 with no running manager): src/systemctl/systemctl.c option and verb tables, man/systemctl.xml,
 // shell-completion/bash/systemctl.in, plus src/shared/output-mode.c, src/basic/unit-def.c and src/basic/time-util.c for enum values.
 // Generator JSON keys (list-units: unit/load/active/sub/description; list-unit-files: unit_file/state/preset) match the v262.2 tables.

@@ -1,4 +1,8 @@
-// shortcuts (macOS 15.5 /usr/bin/shortcuts, 2026-11-19). Source: `shortcuts help <subcommand>` on macOS 15.5
+// shortcuts v27.2.1 (bundled with macOS, no --version of its own; macOS 27.2.1 26B131 is the latest stable per Apple Developer releases, 2026-12-04).
+// Source: shortcuts(1) from the keith/xcode-man-pages export of Xcode 27.2 (commit 03c4382; byte-identical in Xcode 27.3 beta 2, commit 6ddd0b2;
+// page dated 2021-09-08), checked against the existing spec from `shortcuts help <subcommand>` on macOS 15.5 (short aliases, sign mode default); NOT a live run on macOS 27.
+// No CLI changes found: blacktop/ipsw-diffs shows /usr/bin/shortcuts with unchanged section sizes from 26.6.2 to 26.7.1 and absent from the 27.0 beta 2 to 27.2 beta 1
+// change lists, and Apple's macOS 26, 27 and 27.2 release notes don't mention it. No binary diff covers macOS 15.5 to 27.0 beta 1.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const shortcut: Fig.Arg = {
@@ -29,6 +33,7 @@ const subcommands: Fig.Subcommand[] = [
         args: {
           name: "input-path",
           template: "filepaths",
+          suggestions: [{ name: "-", description: "Read input from stdin" }],
         },
         description: "The input to provide to the shortcut",
       },
@@ -37,6 +42,7 @@ const subcommands: Fig.Subcommand[] = [
         args: {
           name: "output-path",
           template: "filepaths",
+          suggestions: [{ name: "-", description: "Write output to stdout" }],
         },
         description: "Where to write the shortcut output, if applicable",
       },
@@ -72,7 +78,7 @@ const subcommands: Fig.Subcommand[] = [
           ],
         },
         description:
-          "What type to output data in, in Universal Type Identifier format",
+          "What type to output data in, in Uniform Type Identifier format",
       },
     ],
   },
@@ -151,7 +157,17 @@ const subcommands: Fig.Subcommand[] = [
         description: "The signing mode (default: people-who-know-me)",
         args: {
           name: "mode",
-          suggestions: ["people-who-know-me", "anyone"],
+          suggestions: [
+            {
+              name: "people-who-know-me",
+              description:
+                "Sign locally; only your devices or people with your contact info can import it",
+            },
+            {
+              name: "anyone",
+              description: "Notarize via iCloud so anyone can import it",
+            },
+          ],
         },
       },
     ],

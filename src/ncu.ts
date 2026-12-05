@@ -1,4 +1,4 @@
-// npm-check-updates v23.1.1 (GitHub release, 2026-11-19). Source: src/cli-options.ts
+// npm-check-updates v23.1.1 (GitHub release, 2026-12-04). Source: src/cli-options.ts
 // and src/bin/cli.ts at v23.1.1
 interface NcuOptions {
   cache: Fig.Option;

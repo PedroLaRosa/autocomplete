@@ -1,4 +1,4 @@
-// sudo v1.9.17p2 (upstream sudo-project/sudo v1.9.17p2 = Apple sudo-114.100.11 shipped in macOS 26, 2026-11-19). Source: src/parse_args.c option table + help() and docs/sudo.mdoc.in from apple-oss-distributions/sudo tag sudo-114.100.11; not run on macOS.
+// sudo v1.9.17p2 (upstream sudo-project/sudo v1.9.17p2 = Apple sudo-114.100.11 shipped in macOS 26, 2026-12-04). Source: src/parse_args.c option table + help() and docs/sudo.mdoc.in from apple-oss-distributions/sudo tag sudo-114.100.11; not run on macOS.
 // Linux-only SELinux (-r/-t), BSD auth (-a) and login class (-c) options are not built into macOS sudo and are omitted.
 const completionSpec: Fig.Spec = {
   name: "sudo",

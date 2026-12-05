@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -117,7 +117,7 @@ const optIdentityConfigurationId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -221,7 +221,7 @@ const optOsPatchVersion: Fig.Option = {
 };
 const optPatchVersion: Fig.Option = {
   name: "--patch-version",
-  description: "The version of the patch to be installed. required",
+  description: "The version of the patch to be installed",
   args: { name: "patch-version" },
   isRequired: true,
 };
@@ -362,7 +362,7 @@ const completionSpec: Fig.Spec = {
           description: "Create a detailed capacity report for BDS service",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID for the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -695,7 +695,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBdsCapacityReservationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the BDS capacity reservation to",
               args: { name: "compartment-id" },
@@ -717,7 +717,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the BDS capacity reservation",
               args: { name: "compartment-id" },
@@ -1614,7 +1614,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "certificate-authority-id" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment of the certificate authority connecting to this certificate configuration",
               args: { name: "compartment-id" },

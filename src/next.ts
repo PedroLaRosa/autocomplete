@@ -1,4 +1,5 @@
-// Next.js v16.4.6 (npm `next` latest, 2026-11-19). Source: `next <command> --help` walked recursively from the installed npm package (commander definitions in dist/bin/next)
+// Next.js v16.5.0 (npm `next` latest, 2026-12-04). Source: `next <command> --help` walked recursively from the installed npm package (commander definitions in dist/bin/next, bundler conflicts from dist/lib/bundler.js, `upgrade --ci` policies from dist/lib/upgrade/setup-ci.js)
+// Omitted on purpose: the hidden agent-only `internal` commands (report-agent-upgrade, agent-feedback-instructions, agent-feedback), the hidden `export` stub and `build --no-lint`, which only errors. The hidden default `experimental-request-insights legacy` command runs when no subcommand is given, so its options are deprecated options on the parent
 const icon = "https://nextjs.org/static/favicon/favicon-16x16.png";
 
 const portOption: Fig.Option = {
@@ -31,17 +32,23 @@ const inspectOption: Fig.Option = {
 
 const bundlerOptions = (
   turbopackDescription: string,
-  webpackDescription: string
+  webpackDescription: string,
+  customWebpackDescription: string
 ): Fig.Option[] => [
   {
     name: ["--turbo", "--turbopack"],
     description: turbopackDescription,
-    exclusiveOn: ["--webpack"],
+    exclusiveOn: ["--webpack", "--custom-webpack"],
   },
   {
     name: "--webpack",
     description: webpackDescription,
-    exclusiveOn: ["--turbo", "--turbopack"],
+    exclusiveOn: ["--turbo", "--turbopack", "--custom-webpack"],
+  },
+  {
+    name: "--custom-webpack",
+    description: customWebpackDescription,
+    exclusiveOn: ["--turbo", "--turbopack", "--webpack"],
   },
 ];
 
@@ -94,6 +101,22 @@ const jsonOption = (description: string): Fig.Option => ({
   description,
 });
 
+const requestInsightsDirArgument: Fig.Arg = {
+  name: "directory",
+  description:
+    "A directory containing the Next.js application (default: the current directory)",
+  template: "folders",
+  isOptional: true,
+};
+
+const requestInsightsUrlOption: Fig.Option = {
+  name: "--url",
+  description: "Override automatic dev server discovery",
+  args: {
+    name: "url",
+  },
+};
+
 const dirArgument: Fig.Arg = {
   name: "directory",
   description:
@@ -143,7 +166,11 @@ const completionSpec: Fig.Spec = {
           name: "--experimental-app-only",
           description: "Builds only App Router routes",
         },
-        ...bundlerOptions("Builds using Turbopack", "Builds using webpack"),
+        ...bundlerOptions(
+          "Builds using Turbopack",
+          "Builds using the bundled webpack",
+          "Builds using your project-installed webpack"
+        ),
         {
           name: "--experimental-build-mode",
           description: "Uses an experimental build mode",
@@ -269,7 +296,8 @@ const completionSpec: Fig.Spec = {
         inspectOption,
         ...bundlerOptions(
           "Starts development mode using Turbopack",
-          "Starts development mode using webpack"
+          "Starts development mode using the bundled webpack",
+          "Starts development mode using your project-installed webpack"
         ),
         portOption,
         hostnameOption,
@@ -348,6 +376,11 @@ const completionSpec: Fig.Spec = {
         },
         nextConfigStripTypesOption,
         cpuProfOption("dev/start"),
+        {
+          name: "--experimental-new-server",
+          description:
+            "Use the experimental Switchyard server (requires a Switchyard binary)",
+        },
       ],
     },
     {
@@ -415,7 +448,7 @@ const completionSpec: Fig.Spec = {
             name: "revision",
             suggestions: ["latest", "canary", "rc", "beta"],
           },
-          exclusiveOn: ["--agent"],
+          exclusiveOn: ["--agent", "--ci"],
         },
         {
           name: "--verbose",
@@ -430,7 +463,18 @@ const completionSpec: Fig.Spec = {
             isOptional: true,
             suggestions: ["security", "latest", "experimental-future"],
           },
-          exclusiveOn: ["--revision"],
+          exclusiveOn: ["--revision", "--ci"],
+        },
+        {
+          name: "--ci",
+          description:
+            "Set up scheduled GitHub upgrades with the security or latest policy. Prompts for the policy when omitted (security when non-interactive)",
+          args: {
+            name: "policy",
+            isOptional: true,
+            suggestions: ["security", "latest"],
+          },
+          exclusiveOn: ["--agent", "--revision"],
         },
       ],
     },
@@ -471,31 +515,90 @@ const completionSpec: Fig.Spec = {
     {
       name: "experimental-request-insights",
       description:
-        "Inspect experimental Request Insights from a running Next.js dev server",
+        "Diagnose slow or intermittent requests in a running Next.js dev server. Requires experimental.requestInsights in next.config",
       icon,
-      args: {
-        name: "directory",
-        description:
-          "A directory containing the Next.js application (default: the current directory)",
-        template: "folders",
-        isOptional: true,
-      },
       options: [
         {
           name: "--url",
           description:
-            "Override automatic discovery with the complete HTTP(S) URL of the running Next.js dev server",
+            "Legacy form without a subcommand: override automatic dev server discovery. Use `list --url` instead",
+          deprecated: true,
           args: {
             name: "url",
           },
         },
-        jsonOption("Print raw request insight JSON"),
+        {
+          name: "--json",
+          description:
+            "Legacy form without a subcommand: output the raw Request Insights snapshot as JSON. Use `list --json` instead",
+          deprecated: true,
+        },
         {
           name: "--limit",
-          description: "Maximum number of recent request summaries to print",
+          description:
+            "Legacy form without a subcommand: maximum number of requests to return (default: 20). Use `list --limit` instead",
+          deprecated: true,
           args: {
             name: "count",
           },
+        },
+      ],
+      subcommands: [
+        {
+          name: ["list", "ls"],
+          description: "List recent Request Insights",
+          args: requestInsightsDirArgument,
+          options: [
+            requestInsightsUrlOption,
+            jsonOption("Output request summaries as JSON"),
+            {
+              name: "--route",
+              description: "Match a route template or request URL pathname",
+              args: {
+                name: "route",
+              },
+            },
+            {
+              name: "--sort",
+              description: "Sort requests by newest or start time",
+              args: {
+                name: "order",
+                default: "newest",
+                suggestions: ["newest", "start"],
+              },
+            },
+            {
+              name: "--limit",
+              description: "Maximum number of requests to return (default: 10)",
+              args: {
+                name: "count",
+              },
+            },
+          ],
+        },
+        {
+          name: "get",
+          description: "Inspect one request by ID",
+          args: [
+            {
+              name: "request-id",
+              description: "A full request ID or unambiguous prefix",
+            },
+            requestInsightsDirArgument,
+          ],
+          options: [
+            requestInsightsUrlOption,
+            jsonOption("Output the complete request as JSON"),
+            {
+              name: "--kind",
+              description:
+                "Select the request or its Instant Insights entry when both share an ID",
+              args: {
+                name: "kind",
+                suggestions: ["request", "instant-insights"],
+              },
+            },
+          ],
         },
       ],
     },
@@ -639,7 +742,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "static-routes-info",
           description:
-            "Analyze a built Next.js app and report per-route bundle sizes across server and client categories",
+            "Analyze a built Next.js app and report per-route bundle sizes across server and client categories. Loads executable build manifests. Only analyze builds you trust",
           args: dirArgument,
           options: [
             jsonOption("Output as JSON instead of markdown"),

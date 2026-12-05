@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -39,7 +39,7 @@ const optAll: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -79,7 +79,7 @@ const optConditionFromFile: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -110,7 +110,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -130,7 +130,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -446,11 +446,20 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
     suggestions: ["debug", "info", "warning", "error", "critical", "none"],
+  },
+};
+
+const optVersion: Fig.Option = {
+  name: "--version",
+  description: "Version to use for signing",
+  args: {
+    name: "VERSION",
+    description: "String",
   },
 };
 
@@ -513,6 +522,14 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for asymmetric-decryption",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -573,6 +590,7 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        optVersion,
       ],
     },
     {
@@ -605,6 +623,15 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
+            {
+              name: "--project",
+              description:
+                "The project id in which the AutokeyConfig resource exists",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -614,7 +641,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "show-effective-config",
           description:
-            "Gets the effective Cloud KMS AutokeyConfig for a given project",
+            "Get the effective Cloud KMS AutokeyConfig for a given folder or project",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -622,6 +649,15 @@ const completionSpec: Fig.Spec = {
             optConfiguration,
             optFlagsFile,
             optFlatten,
+            {
+              name: "--folder",
+              description:
+                "The folder id in which the AutokeyConfig resource exists",
+              args: {
+                name: "FOLDER",
+                description: "String",
+              },
+            },
             optFormat,
             {
               name: "--help",
@@ -629,7 +665,15 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            {
+              name: "--project",
+              description:
+                "The project id in which the AutokeyConfig resource exists",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -742,6 +786,14 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for decapsulation",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -1464,6 +1516,14 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for encryption",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -1522,12 +1582,15 @@ const completionSpec: Fig.Spec = {
             {
               name: "--import-method",
               description:
-                "The wrapping method to be used for incoming key material. For more information about choosing an import method, see https://cloud.google.com/kms/docs/key-wrapping. _IMPORT_METHOD_ must be one of: *rsa-oaep-3072-sha1-aes-256*, *rsa-oaep-3072-sha256*, *rsa-oaep-3072-sha256-aes-256*, *rsa-oaep-4096-sha1-aes-256*, *rsa-oaep-4096-sha256*, *rsa-oaep-4096-sha256-aes-256*",
+                "The wrapping method to be used for incoming key material. For more information about choosing an import method, see https://cloud.google.com/kms/docs/key-wrapping. _IMPORT_METHOD_ must be one of: *hpke-kem-ml-kem-1024-hkdf-sha256-aes-256-gcm*, *hpke-kem-ml-kem-768-hkdf-sha256-aes-256-gcm*, *hpke-kem-xwing-hkdf-sha256-aes-256-gcm*, *rsa-oaep-3072-sha1-aes-256*, *rsa-oaep-3072-sha256*, *rsa-oaep-3072-sha256-aes-256*, *rsa-oaep-4096-sha1-aes-256*, *rsa-oaep-4096-sha256*, *rsa-oaep-4096-sha256-aes-256*",
               priority: 100,
               args: {
                 name: "IMPORT_METHOD",
                 description: "String",
                 suggestions: [
+                  "hpke-kem-ml-kem-1024-hkdf-sha256-aes-256-gcm",
+                  "hpke-kem-ml-kem-768-hkdf-sha256-aes-256-gcm",
+                  "hpke-kem-xwing-hkdf-sha256-aes-256-gcm",
                   "rsa-oaep-3072-sha1-aes-256",
                   "rsa-oaep-3072-sha256",
                   "rsa-oaep-3072-sha256-aes-256",
@@ -2157,6 +2220,36 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "delete",
+          description: "Delete a keyring",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation6,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "KEYRING",
+            description:
+              "ID of the keyring or fully qualified identifier for the keyring",
+          },
+        },
+        {
           name: "describe",
           description: "Get metadata for a keyring",
           options: [
@@ -2403,7 +2496,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--crypto-key-backend",
               description:
-                "The resource name of the backend environment where the key material for all CryptoKeyVersions associated with this CryptoKey reside and where all related cryptographic operations are performed. Currently only applicable for EXTERNAL_VPC and EkmConnection resource names",
+                "For keys with the `external-vpc` protection level, the name of the EkmConnection that is used to access the key material in your EKM",
               args: {
                 name: "CRYPTO_KEY_BACKEND",
                 description: "String",
@@ -2412,7 +2505,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--default-algorithm",
               description:
-                "The default algorithm for the crypto key. For more information about choosing an algorithm, see https://cloud.google.com/kms/docs/algorithms. _DEFAULT_ALGORITHM_ must be one of: *aes-128-cbc*, *aes-128-ctr*, *aes-128-gcm*, *aes-256-cbc*, *aes-256-ctr*, *aes-256-gcm*, *ec-sign-ed25519*, *ec-sign-p256-sha256*, *ec-sign-p384-sha384*, *ec-sign-secp256k1-sha256*, *external-symmetric-encryption*, *google-symmetric-encryption*, *hmac-sha1*, *hmac-sha224*, *hmac-sha256*, *hmac-sha384*, *hmac-sha512*, *kem-xwing*, *ml-kem-1024*, *ml-kem-768*, *pq-sign-hash-slh-dsa-sha2-128s-sha256*, *pq-sign-ml-dsa-44*, *pq-sign-ml-dsa-44-external-mu*, *pq-sign-ml-dsa-65*, *pq-sign-ml-dsa-65-external-mu*, *pq-sign-ml-dsa-87*, *pq-sign-ml-dsa-87-external-mu*, *pq-sign-slh-dsa-sha2-128s*, *rsa-decrypt-oaep-2048-sha1*, *rsa-decrypt-oaep-2048-sha256*, *rsa-decrypt-oaep-3072-sha1*, *rsa-decrypt-oaep-3072-sha256*, *rsa-decrypt-oaep-4096-sha1*, *rsa-decrypt-oaep-4096-sha256*, *rsa-decrypt-oaep-4096-sha512*, *rsa-sign-pkcs1-2048-sha256*, *rsa-sign-pkcs1-3072-sha256*, *rsa-sign-pkcs1-4096-sha256*, *rsa-sign-pkcs1-4096-sha512*, *rsa-sign-pss-2048-sha256*, *rsa-sign-pss-3072-sha256*, *rsa-sign-pss-4096-sha256*, *rsa-sign-pss-4096-sha512*, *rsa-sign-raw-pkcs1-2048*, *rsa-sign-raw-pkcs1-3072*, *rsa-sign-raw-pkcs1-4096*",
+                "The default algorithm for the crypto key. For more information about choosing an algorithm, see https://cloud.google.com/kms/docs/algorithms. _DEFAULT_ALGORITHM_ must be one of: *aes-128-cbc*, *aes-128-ctr*, *aes-128-gcm*, *aes-256-cbc*, *aes-256-ctr*, *aes-256-gcm*, *aes-256-kwp*, *ec-sign-ed25519*, *ec-sign-p256-sha256*, *ec-sign-p384-sha384*, *ec-sign-secp256k1-sha256*, *external-symmetric-encryption*, *google-symmetric-encryption*, *hmac-sha1*, *hmac-sha224*, *hmac-sha256*, *hmac-sha384*, *hmac-sha512*, *kem-ecdh-p256*, *kem-ecdh-p384*, *kem-xwing*, *ml-kem-1024*, *ml-kem-768*, *pq-sign-hash-slh-dsa-sha2-128s-sha256*, *pq-sign-ml-dsa-44*, *pq-sign-ml-dsa-44-external-mu*, *pq-sign-ml-dsa-65*, *pq-sign-ml-dsa-65-external-mu*, *pq-sign-ml-dsa-87*, *pq-sign-ml-dsa-87-external-mu*, *pq-sign-slh-dsa-sha2-128s*, *rsa-decrypt-oaep-2048-sha1*, *rsa-decrypt-oaep-2048-sha256*, *rsa-decrypt-oaep-3072-sha1*, *rsa-decrypt-oaep-3072-sha256*, *rsa-decrypt-oaep-4096-sha1*, *rsa-decrypt-oaep-4096-sha256*, *rsa-decrypt-oaep-4096-sha512*, *rsa-sign-pkcs1-2048-sha256*, *rsa-sign-pkcs1-3072-sha256*, *rsa-sign-pkcs1-4096-sha256*, *rsa-sign-pkcs1-4096-sha512*, *rsa-sign-pss-2048-sha256*, *rsa-sign-pss-3072-sha256*, *rsa-sign-pss-4096-sha256*, *rsa-sign-pss-4096-sha512*, *rsa-sign-raw-pkcs1-2048*, *rsa-sign-raw-pkcs1-3072*, *rsa-sign-raw-pkcs1-4096*",
               args: {
                 name: "DEFAULT_ALGORITHM",
                 description: "String",
@@ -2423,6 +2516,7 @@ const completionSpec: Fig.Spec = {
                   "aes-256-cbc",
                   "aes-256-ctr",
                   "aes-256-gcm",
+                  "aes-256-kwp",
                   "ec-sign-ed25519",
                   "ec-sign-p256-sha256",
                   "ec-sign-p384-sha384",
@@ -2434,6 +2528,8 @@ const completionSpec: Fig.Spec = {
                   "hmac-sha256",
                   "hmac-sha384",
                   "hmac-sha512",
+                  "kem-ecdh-p256",
+                  "kem-ecdh-p384",
                   "kem-xwing",
                   "ml-kem-1024",
                   "ml-kem-768",
@@ -2481,6 +2577,11 @@ const completionSpec: Fig.Spec = {
               name: "--help",
               description: "Display detailed help",
             },
+            {
+              name: "--hsm-trusted-wrapping",
+              description:
+                "Enable HSM trusted wrapping capabilities for the key",
+            },
             optImpersonateServiceAccount,
             {
               name: "--import-only",
@@ -2490,6 +2591,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--labels",
               description: "List of label KEY=VALUE pairs to add",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -2498,6 +2600,12 @@ const completionSpec: Fig.Spec = {
             optLocation5,
             optLogHttp,
             optNextRotationTime,
+            {
+              name: "--no-hsm-trusted-wrapping",
+              description:
+                "Enable HSM trusted wrapping capabilities for the key",
+              hidden: true,
+            },
             {
               name: "--no-import-only",
               description: "Restrict this key to imported versions only",
@@ -2529,12 +2637,13 @@ const completionSpec: Fig.Spec = {
             {
               name: "--purpose",
               description:
-                'The "purpose" of the key. _PURPOSE_ must be one of: *asymmetric-encryption*, *asymmetric-signing*, *encryption*, *key-encapsulation*, *mac*, *raw-encryption*',
+                'The "purpose" of the key. _PURPOSE_ must be one of: *aes-wrapping*, *asymmetric-encryption*, *asymmetric-signing*, *encryption*, *key-encapsulation*, *mac*, *raw-encryption*',
               priority: 100,
               args: {
                 name: "PURPOSE",
                 description: "String",
                 suggestions: [
+                  "aes-wrapping",
                   "asymmetric-encryption",
                   "asymmetric-signing",
                   "encryption",
@@ -2835,6 +2944,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "Version to make primary",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "KEY",
@@ -2900,7 +3018,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--default-algorithm",
               description:
-                "The default algorithm for the crypto key. For more information about choosing an algorithm, see https://cloud.google.com/kms/docs/algorithms. _DEFAULT_ALGORITHM_ must be one of: *aes-128-cbc*, *aes-128-ctr*, *aes-128-gcm*, *aes-256-cbc*, *aes-256-ctr*, *aes-256-gcm*, *ec-sign-ed25519*, *ec-sign-p256-sha256*, *ec-sign-p384-sha384*, *ec-sign-secp256k1-sha256*, *external-symmetric-encryption*, *google-symmetric-encryption*, *hmac-sha1*, *hmac-sha224*, *hmac-sha256*, *hmac-sha384*, *hmac-sha512*, *kem-xwing*, *ml-kem-1024*, *ml-kem-768*, *pq-sign-hash-slh-dsa-sha2-128s-sha256*, *pq-sign-ml-dsa-44*, *pq-sign-ml-dsa-44-external-mu*, *pq-sign-ml-dsa-65*, *pq-sign-ml-dsa-65-external-mu*, *pq-sign-ml-dsa-87*, *pq-sign-ml-dsa-87-external-mu*, *pq-sign-slh-dsa-sha2-128s*, *rsa-decrypt-oaep-2048-sha1*, *rsa-decrypt-oaep-2048-sha256*, *rsa-decrypt-oaep-3072-sha1*, *rsa-decrypt-oaep-3072-sha256*, *rsa-decrypt-oaep-4096-sha1*, *rsa-decrypt-oaep-4096-sha256*, *rsa-decrypt-oaep-4096-sha512*, *rsa-sign-pkcs1-2048-sha256*, *rsa-sign-pkcs1-3072-sha256*, *rsa-sign-pkcs1-4096-sha256*, *rsa-sign-pkcs1-4096-sha512*, *rsa-sign-pss-2048-sha256*, *rsa-sign-pss-3072-sha256*, *rsa-sign-pss-4096-sha256*, *rsa-sign-pss-4096-sha512*, *rsa-sign-raw-pkcs1-2048*, *rsa-sign-raw-pkcs1-3072*, *rsa-sign-raw-pkcs1-4096*",
+                "The default algorithm for the crypto key. For more information about choosing an algorithm, see https://cloud.google.com/kms/docs/algorithms. _DEFAULT_ALGORITHM_ must be one of: *aes-128-cbc*, *aes-128-ctr*, *aes-128-gcm*, *aes-256-cbc*, *aes-256-ctr*, *aes-256-gcm*, *aes-256-kwp*, *ec-sign-ed25519*, *ec-sign-p256-sha256*, *ec-sign-p384-sha384*, *ec-sign-secp256k1-sha256*, *external-symmetric-encryption*, *google-symmetric-encryption*, *hmac-sha1*, *hmac-sha224*, *hmac-sha256*, *hmac-sha384*, *hmac-sha512*, *kem-ecdh-p256*, *kem-ecdh-p384*, *kem-xwing*, *ml-kem-1024*, *ml-kem-768*, *pq-sign-hash-slh-dsa-sha2-128s-sha256*, *pq-sign-ml-dsa-44*, *pq-sign-ml-dsa-44-external-mu*, *pq-sign-ml-dsa-65*, *pq-sign-ml-dsa-65-external-mu*, *pq-sign-ml-dsa-87*, *pq-sign-ml-dsa-87-external-mu*, *pq-sign-slh-dsa-sha2-128s*, *rsa-decrypt-oaep-2048-sha1*, *rsa-decrypt-oaep-2048-sha256*, *rsa-decrypt-oaep-3072-sha1*, *rsa-decrypt-oaep-3072-sha256*, *rsa-decrypt-oaep-4096-sha1*, *rsa-decrypt-oaep-4096-sha256*, *rsa-decrypt-oaep-4096-sha512*, *rsa-sign-pkcs1-2048-sha256*, *rsa-sign-pkcs1-3072-sha256*, *rsa-sign-pkcs1-4096-sha256*, *rsa-sign-pkcs1-4096-sha512*, *rsa-sign-pss-2048-sha256*, *rsa-sign-pss-3072-sha256*, *rsa-sign-pss-4096-sha256*, *rsa-sign-pss-4096-sha512*, *rsa-sign-raw-pkcs1-2048*, *rsa-sign-raw-pkcs1-3072*, *rsa-sign-raw-pkcs1-4096*",
               args: {
                 name: "DEFAULT_ALGORITHM",
                 description: "String",
@@ -2911,6 +3029,7 @@ const completionSpec: Fig.Spec = {
                   "aes-256-cbc",
                   "aes-256-ctr",
                   "aes-256-gcm",
+                  "aes-256-kwp",
                   "ec-sign-ed25519",
                   "ec-sign-p256-sha256",
                   "ec-sign-p384-sha384",
@@ -2922,6 +3041,8 @@ const completionSpec: Fig.Spec = {
                   "hmac-sha256",
                   "hmac-sha384",
                   "hmac-sha512",
+                  "kem-ecdh-p256",
+                  "kem-ecdh-p384",
                   "kem-xwing",
                   "ml-kem-1024",
                   "ml-kem-768",
@@ -3002,6 +3123,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-labels",
               description:
                 "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -3017,6 +3139,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-labels",
               description:
                 "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -3046,7 +3169,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--ekm-connection-key-path",
                   description:
-                    'The path to the external key material on the EKM for keys with protection level "external-vpc"',
+                    "The path to the external key material on the EKM for keys with protection level `external-vpc`",
                   args: {
                     name: "EKM_CONNECTION_KEY_PATH",
                     description: "String",
@@ -3055,7 +3178,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--external-key-uri",
                   description:
-                    'The URI of the external key for keys with protection level "external"',
+                    "The URI of the external key for keys with protection level `external`",
                   args: {
                     name: "EXTERNAL_KEY_URI",
                     description: "String",
@@ -3256,6 +3379,57 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "export-trusted-key-wrapped",
+              description: "Export a trusted key wrapped CryptoKeyVersion",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optKey,
+                optKeyring2,
+                optLocation3,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--wrapped-key-file",
+                  description:
+                    "Path to the RSA/RSA+AES wrapped key file to store the wrapped key material",
+                  args: {
+                    name: "WRAPPED_KEY_FILE",
+                    description: "String",
+                    template: "filepaths",
+                  },
+                },
+                {
+                  name: "--wrapping-key-version",
+                  description:
+                    "The resource name of the CryptoKeyVersion to use as a wrapping key",
+                  priority: 100,
+                  args: {
+                    name: "WRAPPING_KEY_VERSION",
+                    description: "String",
+                  },
+                },
+              ],
+              args: {
+                name: "VERSION",
+                description: "Name of the version to export",
+              },
+            },
+            {
               name: "get-certificate-chain",
               description: "Get a certificate chain for a given version",
               options: [
@@ -3369,7 +3543,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--algorithm",
                   description:
-                    "The algorithm to assign to the new key version. For more information about supported algorithms, see https://cloud.google.com/kms/docs/algorithms. _ALGORITHM_ must be one of: *aes-128-cbc*, *aes-128-ctr*, *aes-128-gcm*, *aes-256-cbc*, *aes-256-ctr*, *aes-256-gcm*, *ec-sign-ed25519*, *ec-sign-p256-sha256*, *ec-sign-p384-sha384*, *ec-sign-secp256k1-sha256*, *google-symmetric-encryption*, *hmac-sha1*, *hmac-sha224*, *hmac-sha256*, *hmac-sha384*, *hmac-sha512*, *kem-xwing*, *ml-kem-1024*, *ml-kem-768*, *pq-sign-hash-slh-dsa-sha2-128s-sha256*, *pq-sign-ml-dsa-44*, *pq-sign-ml-dsa-44-external-mu*, *pq-sign-ml-dsa-65*, *pq-sign-ml-dsa-65-external-mu*, *pq-sign-ml-dsa-87*, *pq-sign-ml-dsa-87-external-mu*, *pq-sign-slh-dsa-sha2-128s*, *rsa-decrypt-oaep-2048-sha1*, *rsa-decrypt-oaep-2048-sha256*, *rsa-decrypt-oaep-3072-sha1*, *rsa-decrypt-oaep-3072-sha256*, *rsa-decrypt-oaep-4096-sha1*, *rsa-decrypt-oaep-4096-sha256*, *rsa-decrypt-oaep-4096-sha512*, *rsa-sign-pkcs1-2048-sha256*, *rsa-sign-pkcs1-3072-sha256*, *rsa-sign-pkcs1-4096-sha256*, *rsa-sign-pkcs1-4096-sha512*, *rsa-sign-pss-2048-sha256*, *rsa-sign-pss-3072-sha256*, *rsa-sign-pss-4096-sha256*, *rsa-sign-pss-4096-sha512*, *rsa-sign-raw-pkcs1-2048*, *rsa-sign-raw-pkcs1-3072*, *rsa-sign-raw-pkcs1-4096*",
+                    "The algorithm to assign to the new key version. For more information about supported algorithms, see https://cloud.google.com/kms/docs/algorithms. _ALGORITHM_ must be one of: *aes-128-cbc*, *aes-128-ctr*, *aes-128-gcm*, *aes-256-cbc*, *aes-256-ctr*, *aes-256-gcm*, *aes-256-kwp*, *ec-sign-ed25519*, *ec-sign-p256-sha256*, *ec-sign-p384-sha384*, *ec-sign-secp256k1-sha256*, *google-symmetric-encryption*, *hmac-sha1*, *hmac-sha224*, *hmac-sha256*, *hmac-sha384*, *hmac-sha512*, *kem-ecdh-p256*, *kem-ecdh-p384*, *kem-xwing*, *ml-kem-1024*, *ml-kem-768*, *pq-sign-hash-slh-dsa-sha2-128s-sha256*, *pq-sign-ml-dsa-44*, *pq-sign-ml-dsa-44-external-mu*, *pq-sign-ml-dsa-65*, *pq-sign-ml-dsa-65-external-mu*, *pq-sign-ml-dsa-87*, *pq-sign-ml-dsa-87-external-mu*, *pq-sign-slh-dsa-sha2-128s*, *rsa-decrypt-oaep-2048-sha1*, *rsa-decrypt-oaep-2048-sha256*, *rsa-decrypt-oaep-3072-sha1*, *rsa-decrypt-oaep-3072-sha256*, *rsa-decrypt-oaep-4096-sha1*, *rsa-decrypt-oaep-4096-sha256*, *rsa-decrypt-oaep-4096-sha512*, *rsa-sign-pkcs1-2048-sha256*, *rsa-sign-pkcs1-3072-sha256*, *rsa-sign-pkcs1-4096-sha256*, *rsa-sign-pkcs1-4096-sha512*, *rsa-sign-pss-2048-sha256*, *rsa-sign-pss-3072-sha256*, *rsa-sign-pss-4096-sha256*, *rsa-sign-pss-4096-sha512*, *rsa-sign-raw-pkcs1-2048*, *rsa-sign-raw-pkcs1-3072*, *rsa-sign-raw-pkcs1-4096*",
                   priority: 100,
                   args: {
                     name: "ALGORITHM",
@@ -3381,6 +3555,7 @@ const completionSpec: Fig.Spec = {
                       "aes-256-cbc",
                       "aes-256-ctr",
                       "aes-256-gcm",
+                      "aes-256-kwp",
                       "ec-sign-ed25519",
                       "ec-sign-p256-sha256",
                       "ec-sign-p384-sha384",
@@ -3391,6 +3566,173 @@ const completionSpec: Fig.Spec = {
                       "hmac-sha256",
                       "hmac-sha384",
                       "hmac-sha512",
+                      "kem-ecdh-p256",
+                      "kem-ecdh-p384",
+                      "kem-xwing",
+                      "ml-kem-1024",
+                      "ml-kem-768",
+                      "pq-sign-hash-slh-dsa-sha2-128s-sha256",
+                      "pq-sign-ml-dsa-44",
+                      "pq-sign-ml-dsa-44-external-mu",
+                      "pq-sign-ml-dsa-65",
+                      "pq-sign-ml-dsa-65-external-mu",
+                      "pq-sign-ml-dsa-87",
+                      "pq-sign-ml-dsa-87-external-mu",
+                      "pq-sign-slh-dsa-sha2-128s",
+                      "rsa-decrypt-oaep-2048-sha1",
+                      "rsa-decrypt-oaep-2048-sha256",
+                      "rsa-decrypt-oaep-3072-sha1",
+                      "rsa-decrypt-oaep-3072-sha256",
+                      "rsa-decrypt-oaep-4096-sha1",
+                      "rsa-decrypt-oaep-4096-sha256",
+                      "rsa-decrypt-oaep-4096-sha512",
+                      "rsa-sign-pkcs1-2048-sha256",
+                      "rsa-sign-pkcs1-3072-sha256",
+                      "rsa-sign-pkcs1-4096-sha256",
+                      "rsa-sign-pkcs1-4096-sha512",
+                      "rsa-sign-pss-2048-sha256",
+                      "rsa-sign-pss-3072-sha256",
+                      "rsa-sign-pss-4096-sha256",
+                      "rsa-sign-pss-4096-sha512",
+                      "rsa-sign-raw-pkcs1-2048",
+                      "rsa-sign-raw-pkcs1-3072",
+                      "rsa-sign-raw-pkcs1-4096",
+                    ],
+                  },
+                },
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                {
+                  name: "--hsm-trusted-wrapping",
+                  description:
+                    "Enable HSM trusted wrapping capabilities for the key",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--import-job",
+                  description: "Name of the import job to import from",
+                  priority: 100,
+                  args: {
+                    name: "IMPORT_JOB",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--key",
+                  description: "The containing key to import into",
+                  args: {
+                    name: "KEY",
+                    description: "String",
+                  },
+                },
+                optKeyring2,
+                optLocation3,
+                optLogHttp,
+                {
+                  name: "--no-hsm-trusted-wrapping",
+                  description:
+                    "Enable HSM trusted wrapping capabilities for the key",
+                  hidden: true,
+                },
+                optProject,
+                {
+                  name: "--public-key-file",
+                  description:
+                    "Path to the public key of the ImportJob, used to wrap the key for import. If missing, the public key will be fetched on your behalf",
+                  args: {
+                    name: "PUBLIC_KEY_FILE",
+                    description: "String",
+                    template: "filepaths",
+                  },
+                },
+                optQuiet,
+                {
+                  name: "--rsa-aes-wrapped-key-file",
+                  description:
+                    "(DEPRECATED) Path to the wrapped RSA AES key file to import",
+                  hidden: true,
+                  deprecated: true,
+                  args: {
+                    name: "RSA_AES_WRAPPED_KEY_FILE",
+                    description: "String",
+                    template: "filepaths",
+                  },
+                },
+                {
+                  name: "--target-key-file",
+                  description:
+                    "Path to the unwrapped target key to import into a Cloud KMS key version. If specified, the key will be securely wrapped before transmission to Google",
+                  args: {
+                    name: "TARGET_KEY_FILE",
+                    description: "String",
+                    template: "filepaths",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Version to re-import into. Omit this field for first-time import",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--wrapped-key-file",
+                  description:
+                    "Path to the RSA/RSA+AES wrapped key file to import",
+                  args: {
+                    name: "WRAPPED_KEY_FILE",
+                    description: "String",
+                    template: "filepaths",
+                  },
+                },
+              ],
+            },
+            {
+              name: "import-trusted-key-wrapped",
+              description: "Import a trusted key wrapped CryptoKeyVersion",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--algorithm",
+                  description:
+                    "The algorithm to assign to the new key version. For more information about supported algorithms, see https://cloud.google.com/kms/docs/algorithms. _ALGORITHM_ must be one of: *aes-128-cbc*, *aes-128-ctr*, *aes-128-gcm*, *aes-256-cbc*, *aes-256-ctr*, *aes-256-gcm*, *aes-256-kwp*, *ec-sign-ed25519*, *ec-sign-p256-sha256*, *ec-sign-p384-sha384*, *ec-sign-secp256k1-sha256*, *google-symmetric-encryption*, *hmac-sha1*, *hmac-sha224*, *hmac-sha256*, *hmac-sha384*, *hmac-sha512*, *kem-ecdh-p256*, *kem-ecdh-p384*, *kem-xwing*, *ml-kem-1024*, *ml-kem-768*, *pq-sign-hash-slh-dsa-sha2-128s-sha256*, *pq-sign-ml-dsa-44*, *pq-sign-ml-dsa-44-external-mu*, *pq-sign-ml-dsa-65*, *pq-sign-ml-dsa-65-external-mu*, *pq-sign-ml-dsa-87*, *pq-sign-ml-dsa-87-external-mu*, *pq-sign-slh-dsa-sha2-128s*, *rsa-decrypt-oaep-2048-sha1*, *rsa-decrypt-oaep-2048-sha256*, *rsa-decrypt-oaep-3072-sha1*, *rsa-decrypt-oaep-3072-sha256*, *rsa-decrypt-oaep-4096-sha1*, *rsa-decrypt-oaep-4096-sha256*, *rsa-decrypt-oaep-4096-sha512*, *rsa-sign-pkcs1-2048-sha256*, *rsa-sign-pkcs1-3072-sha256*, *rsa-sign-pkcs1-4096-sha256*, *rsa-sign-pkcs1-4096-sha512*, *rsa-sign-pss-2048-sha256*, *rsa-sign-pss-3072-sha256*, *rsa-sign-pss-4096-sha256*, *rsa-sign-pss-4096-sha512*, *rsa-sign-raw-pkcs1-2048*, *rsa-sign-raw-pkcs1-3072*, *rsa-sign-raw-pkcs1-4096*",
+                  priority: 100,
+                  args: {
+                    name: "ALGORITHM",
+                    description: "String",
+                    suggestions: [
+                      "aes-128-cbc",
+                      "aes-128-ctr",
+                      "aes-128-gcm",
+                      "aes-256-cbc",
+                      "aes-256-ctr",
+                      "aes-256-gcm",
+                      "aes-256-kwp",
+                      "ec-sign-ed25519",
+                      "ec-sign-p256-sha256",
+                      "ec-sign-p384-sha384",
+                      "ec-sign-secp256k1-sha256",
+                      "google-symmetric-encryption",
+                      "hmac-sha1",
+                      "hmac-sha224",
+                      "hmac-sha256",
+                      "hmac-sha384",
+                      "hmac-sha512",
+                      "kem-ecdh-p256",
+                      "kem-ecdh-p384",
                       "kem-xwing",
                       "ml-kem-1024",
                       "ml-kem-768",
@@ -3434,11 +3776,12 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 {
-                  name: "--import-job",
-                  description: "Name of the import job to import from",
+                  name: "--importing-key-version",
+                  description:
+                    "The resource name of the CryptoKeyVersion to use as an importing key",
                   priority: 100,
                   args: {
-                    name: "IMPORT_JOB",
+                    name: "IMPORTING_KEY_VERSION",
                     description: "String",
                   },
                 },
@@ -3454,42 +3797,19 @@ const completionSpec: Fig.Spec = {
                 optLocation3,
                 optLogHttp,
                 optProject,
-                {
-                  name: "--public-key-file",
-                  description:
-                    "Path to the public key of the ImportJob, used to wrap the key for import. If missing, the public key will be fetched on your behalf",
-                  args: {
-                    name: "PUBLIC_KEY_FILE",
-                    description: "String",
-                    template: "filepaths",
-                  },
-                },
                 optQuiet,
-                {
-                  name: "--rsa-aes-wrapped-key-file",
-                  description:
-                    "(DEPRECATED) Path to the wrapped RSA AES key file to import",
-                  hidden: true,
-                  deprecated: true,
-                  args: {
-                    name: "RSA_AES_WRAPPED_KEY_FILE",
-                    description: "String",
-                    template: "filepaths",
-                  },
-                },
-                {
-                  name: "--target-key-file",
-                  description:
-                    "Path to the unwrapped target key to import into a Cloud KMS key version. If specified, the key will be securely wrapped before transmission to Google",
-                  args: {
-                    name: "TARGET_KEY_FILE",
-                    description: "String",
-                    template: "filepaths",
-                  },
-                },
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Version to re-import into. Omit this field for first-time import",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
                 {
                   name: "--wrapped-key-file",
                   description:
@@ -3577,7 +3897,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--ekm-connection-key-path",
                   description:
-                    'The path to the external key material on the EKM for keys with protection level "external-vpc"',
+                    "The path to the external key material on the EKM for keys with protection level `external-vpc`. Required with the --crypto-key-backend flag when a key version is updated to the `external-vpc` protection level",
                   args: {
                     name: "EKM_CONNECTION_KEY_PATH",
                     description: "String",
@@ -3586,7 +3906,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--external-key-uri",
                   description:
-                    'The URI of the external key for keys with protection level "external"',
+                    "The URI of the external key for keys with protection level `external`",
                   args: {
                     name: "EXTERNAL_KEY_URI",
                     description: "String",
@@ -3770,6 +4090,7 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        optVersion,
       ],
     },
     {
@@ -3819,6 +4140,7 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        optVersion,
       ],
     },
     {
@@ -3950,6 +4272,15 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for decryption",
+          priority: 100,
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -4017,6 +4348,15 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for encryption",
+          priority: 100,
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -4295,6 +4635,15 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                {
+                  name: "--crypto-key-version-name",
+                  description:
+                    "ID to use for the crypto key version. This field is required for upgrade_key_trust operation type",
+                  args: {
+                    name: "CRYPTO_KEY_VERSION_NAME",
+                    description: "String",
+                  },
+                },
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -4345,6 +4694,15 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optTraceToken,
+                {
+                  name: "--two-factor-public-key-pem",
+                  description:
+                    "PEM file containing the two-factor public key. This field is required for upgrade_key_trust operation type",
+                  args: {
+                    name: "TWO_FACTOR_PUBLIC_KEY_PEM",
+                    description: "String",
+                  },
+                },
                 {
                   name: "--two-factor-public-key-pems",
                   description:

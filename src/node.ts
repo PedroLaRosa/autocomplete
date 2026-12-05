@@ -1,4 +1,4 @@
-// Node.js v26.13.1 (nodejs.org/dist/index.json: newest stable release, also the 26.x LTS "Lithium", 2026-11-20). Source: doc/api/cli.md, doc/node.1, doc/api/debugger.md and src/node_options.cc at tag v26.13.1, read statically (the v26 binary was not run); V8 flag descriptions from `node --v8-options` of the preinstalled v22.23.5.
+// Node.js v26.14.0 (nodejs.org/dist/index.json: newest stable release, also the 26.x LTS "Lithium", 2026-12-04). Source: `node --help`, `node inspect --help` and `node --v8-options` of the official v26.14.0 linux-x64 binary (run), cross-checked with doc/api/cli.md, doc/node.1, doc/api/debugger.md and src/node_options.cc at tag v26.14.0 (diffed against v26.13.1).
 // Not re-verified: the AdonisJS `node ace` subcommands in generateSpec are unchanged from the previous spec (AdonisJS is not part of Node.js).
 // Omitted on purpose: undocumented/internal options (--expose-internals, --inspect-brk-node, --debug-arraybuffer-allocations, ...), legacy aliases (--experimental-config-file, --experimental-strip-types, ...), positive forms of options that default to on, and --security-revert (v26 has no revertible CVEs).
 import { filepaths } from "@tabsmith/autocomplete-generators";
@@ -242,6 +242,7 @@ const completionSpec: Fig.Subcommand = {
     {
       name: "--build-snapshot",
       description: "Generate a startup snapshot blob when the process exits",
+      exclusiveOn: ["--inspect", "--inspect-brk", "--inspect-wait"],
     },
     {
       name: "--build-snapshot-config",
@@ -449,6 +450,11 @@ const completionSpec: Fig.Subcommand = {
     {
       name: "--experimental-stream-iter",
       description: "Enable the experimental node:stream/iter module",
+    },
+    {
+      name: "--experimental-strip-private-modules",
+      description:
+        'Enable type-stripping for TypeScript files under node_modules in packages marked "private": true',
     },
     {
       name: "--experimental-test-coverage",
@@ -929,6 +935,11 @@ const completionSpec: Fig.Subcommand = {
       description:
         "Require a minimum percentage of covered lines (experimental)",
       args: { name: "threshold" },
+    },
+    {
+      name: "--test-forbid-only",
+      description:
+        "Fail the test run if a test or suite uses the only option (takes precedence over --test-only)",
     },
     {
       name: "--test-force-exit",

@@ -1,5 +1,7 @@
-// cf (Cloud Foundry CLI) v8.19.1 (latest release tag of cloudfoundry/cli, matches the Homebrew cloudfoundry-cli formula, 2026-11-19).
-// Source: static read of the v8.19.1 checkout (command/common/command_list_v7.go, command/v7/*.go, command/plugin/*.go,
+// cf (Cloud Foundry CLI) v8.19.1 (newest cloudfoundry/cli tag, Go proxy @latest for code.cloudfoundry.org/cli/v8 and the Homebrew
+// core cloudfoundry-cli formula; GitHub's "Latest" release and cloudfoundry/homebrew-tap are still 8.19.0, whose command tree
+// and flag tags are identical, 2026-12-04).
+// Source: static read of the v8.19.1 module source (command/common/command_list_v7.go, command/v7/*.go, command/plugin/*.go,
 // command/flag/*.go go-flags struct tags plus Usage() text); the binary was not built or run. Names, aliases, descriptions,
 // flags and positional arguments come from those tags. Removed upstream and dropped here: files, password (now passwd).
 // v3-push is a hidden duplicate of push. The hidden update-service --upgrade flag (it only errors out) is omitted.

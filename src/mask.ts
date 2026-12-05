@@ -1,4 +1,4 @@
-// mask v0.11.7 (latest release tag mask/0.11.7 of jacobdeichert/mask, 2026-11-19). Source: static read of
+// mask v0.11.7 (latest release tag mask/0.11.7 of jacobdeichert/mask, 2026-12-04). Source: static read of
 // mask/src/main.rs (clap 2 definitions), mask-parser/src/{maskfile,parser}.rs and README.md at that tag; the binary
 // was not run. Commands, positional args and flags come from the maskfile at completion time via `mask --introspect`.
 

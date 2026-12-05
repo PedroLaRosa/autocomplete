@@ -1,4 +1,4 @@
-// speedtest-go v1.8.3 (GitHub release showwin/speedtest-go "Latest", 2026-11-29).
+// speedtest-go v1.8.3 (GitHub release showwin/speedtest-go "Latest", 2026-12-04).
 // Source: kingpin flag definitions in speedtest.go at tag v1.8.3, city labels
 // from speedtest/location.go, help text from README.md. Homebrew's
 // `speedtest-go` formula installs it as `speedtest`; the Ookla `speedtest`

@@ -1,4 +1,4 @@
-// minectl v0.62.0 (latest git tag of dirien/minectl, 2026-11-19). Source: cobra command definitions in cmd/minectl/*.go at v0.62.0 and provider ids from minectl-sdk v0.21.0 model.go; built binary not run.
+// minectl v0.62.0 (latest git tag of dirien/minectl, 2026-12-04). Source: cobra command definitions in cmd/minectl/*.go at v0.62.0 and provider ids from minectl-sdk v0.21.0 model.go; built binary not run.
 const completionSpec: Fig.Spec = {
   name: "minectl",
   description: "Create Minecraft Server on different cloud provider",

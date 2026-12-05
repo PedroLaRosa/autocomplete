@@ -1,4 +1,4 @@
-// GnuPG v2.5.24 (current stable: tag gnupg-2.5.24 of github.com/gpg/gnupg, matches Homebrew's gnupg formula, 2026-11-20).
+// GnuPG v2.5.24 (current stable: tag gnupg-2.5.24 of github.com/gpg/gnupg, matches Homebrew's gnupg formula, 2026-12-04).
 // Source: option table in g10/gpg.c and doc/gpg.texi of the gnupg-2.5.24 tag, read statically (not executed); the
 // generators were only checked against the locally installed gpg 2.4.4. Dropped since the old spec: --export-all,
 // --rfc1991, --emulate-md-encode-bug, --load-extension, --notation-data (now --set-notation), --gen-prime (compiled out

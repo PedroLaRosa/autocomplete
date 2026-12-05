@@ -1,4 +1,4 @@
-// tfenv v3.2.2 (GitHub tag + Homebrew formula, released 2026-04-28, checked 2026-11-20). Source: upstream
+// tfenv v3.2.2 (GitHub tag + Homebrew formula, released 2026-04-28, checked 2026-12-04). Source: upstream
 // libexec/ scripts (incl. the undocumented exec), lib/, bin/tfenv and README at tag v3.2.2
 const generators: Record<string, Fig.Generator> = {
   installedVersions: {

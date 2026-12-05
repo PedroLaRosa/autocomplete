@@ -1,6 +1,6 @@
-// pscale v0.355.0 (planetscale/cli git tag v0.355.0, the release in the Homebrew pscale formula, 2026-11-20). Source: static read of the cobra command definitions under internal/cmd/** at that tag
+// pscale v0.360.0 (planetscale/cli git tag v0.360.0, the Go module proxy @latest, the Homebrew pscale formula and the Docker Hub planetscale/pscale tag, 2026-12-04). Source: static read of the cobra command definitions under internal/cmd/** at that tag, diffed against v0.355.0 and v0.359.0
 // (command tree, flags, aliases, hidden and deprecated markers, required and mutually exclusive flags, flag completion enums); the binary was not built or run.
-// Closed value sets that are only stated in a flag's help text were added as suggestions; dynamic completions (databases, branches, regions, cluster sizes) are not modelled.
+// Closed value sets that are only stated in a flag's help text were added as suggestions; dynamic completions (databases, branches, regions, cluster sizes, custom role slugs) are not modelled.
 
 const budgetIdOption: Fig.Option = {
   name: "--budget-id",
@@ -292,6 +292,8 @@ const branchOptionalArg: Fig.Arg = { name: "branch", isOptional: true };
 const budgetIdArg: Fig.Arg = { name: "budget-id" };
 
 const changeIdArg: Fig.Arg = { name: "change-id" };
+
+const customRoleSlugArg: Fig.Arg = { name: "slug" };
 
 const databaseArg: Fig.Arg = { name: "database" };
 
@@ -2305,7 +2307,7 @@ const branchCommand: Fig.Subcommand = {
         {
           name: "--replicas",
           description:
-            "Number of additional replicas for a PostgreSQL restore. 0 creates a single-node branch; omit to use the target cluster size default",
+            "Number of replicas for a PostgreSQL branch. 0 is a single-node branch with no replicas; 2-8 is HA. Omit to use the cluster size default",
           args: { name: "int" },
         },
         minStorageOption,
@@ -2392,13 +2394,13 @@ const branchCommand: Fig.Subcommand = {
         {
           name: "--cluster-size",
           description:
-            "Postgres cluster size to apply when demoting (for example, PS-DEV). Use 'pscale size cluster list' to see valid sizes",
+            "Postgres or Neki cluster size to apply when demoting (for example, PS-DEV). Use 'pscale size cluster list' to see valid sizes",
           args: { name: "string" },
         },
         {
           name: "--replicas",
           description:
-            "Postgres replica count, not including the primary. 0 is a single node. 2 to 8 is high availability",
+            "Postgres or Neki replica count, not including the primary. 0 is a single node. 2 to 8 is high availability. Vitess ignores this option",
           args: { name: "int" },
         },
       ],
@@ -2669,7 +2671,7 @@ const branchCommand: Fig.Subcommand = {
         {
           name: "--replicas",
           description:
-            "Postgres replica count, not including the primary. 0 is a single node. 2 to 8 is high availability",
+            "Postgres or Neki replica count, not including the primary. 0 is a single node. 2 to 8 is high availability. Vitess ignores this option",
           args: { name: "int" },
         },
       ],
@@ -3448,6 +3450,13 @@ const databaseCommand: Fig.Subcommand = {
           args: { name: "string" },
           hidden: true,
         },
+        {
+          name: "--encryption-key-id",
+          description:
+            "For Postgres databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. It encrypts backups and EBS volumes (on Metal, backups only) and can't be changed after creation",
+          args: { name: "string" },
+          hidden: true,
+        },
         { name: "--wait", description: "Wait until the database is ready" },
       ],
     },
@@ -3564,12 +3573,13 @@ const databaseCommand: Fig.Subcommand = {
             },
             {
               name: "--schema",
-              description: "Postgres schema to restrict (omit for all schemas)",
+              description:
+                "PostgreSQL logical database name to allow (matches the connection database, not a schema; omit for all databases)",
               args: { name: "string" },
             },
             {
               name: "--role",
-              description: "Postgres role to restrict (omit for all roles)",
+              description: "PostgreSQL role to allow (omit for all roles)",
               args: { name: "string" },
             },
             {
@@ -3618,12 +3628,12 @@ const databaseCommand: Fig.Subcommand = {
             {
               name: "--schema",
               description:
-                "Postgres schema to restrict (empty for all schemas)",
+                "PostgreSQL logical database name to allow (matches the connection database, not a schema; empty for all databases)",
               args: { name: "string" },
             },
             {
               name: "--role",
-              description: "Postgres role to restrict (empty for all roles)",
+              description: "PostgreSQL role to allow (empty for all roles)",
               args: { name: "string" },
             },
             {
@@ -3793,6 +3803,11 @@ const databaseCommand: Fig.Subcommand = {
             "Allow the web console on the production branch (PostgreSQL and Vitess)",
         },
         {
+          name: "--multiple-admins-required-for-deletion",
+          description:
+            "Require approval from two admins to delete the database (PostgreSQL and Vitess)",
+        },
+        {
           name: "--insights-raw-queries",
           description:
             "Collect full SQL queries for Insights (Vitess only; PostgreSQL uses pgconf.pginsights.raw_queries)",
@@ -3874,7 +3889,6 @@ const dedicatedReadReplicaCommand: Fig.Subcommand = {
     {
       name: "detach",
       description: "Detach a dedicated read replica into a standalone branch",
-      hidden: true,
       args: [databaseArg, branchArg, nameArg],
       options: [
         {
@@ -4359,6 +4373,62 @@ const insightsCommand: Fig.Subcommand = {
                   args: { name: "ints" },
                   isRepeatable: true,
                   exclusiveOn: ["--fingerprint"],
+                },
+                {
+                  name: "--force",
+                  description: "Start the run without confirmation",
+                },
+              ],
+            },
+            {
+              name: "feedback",
+              description: "Rate a completed Insights Agent run",
+              args: [databaseArg, branchArg, numberArg],
+              options: [
+                {
+                  name: "--rating",
+                  description:
+                    "Whether the run was useful: useful or not_useful",
+                  args: {
+                    name: "string",
+                    suggestions: [
+                      { name: "useful", description: "Useful" },
+                      { name: "not_useful", description: "Not useful" },
+                    ],
+                  },
+                  isRequired: true,
+                },
+                {
+                  name: "--reason",
+                  description: "Why the run was not useful",
+                  args: {
+                    name: "string",
+                    suggestions: [
+                      {
+                        name: "wrong_diagnosis",
+                        description: "Wrong diagnosis",
+                      },
+                      {
+                        name: "fix_wont_work",
+                        description: "Fix wouldn't work",
+                      },
+                      { name: "too_risky", description: "Too risky" },
+                      {
+                        name: "already_known",
+                        description: "Already knew this",
+                      },
+                      {
+                        name: "doesnt_fit",
+                        description: "Doesn't fit our code or setup",
+                      },
+                      { name: "other", description: "Other" },
+                    ],
+                  },
+                },
+                {
+                  name: "--note",
+                  description: "A note about the run, up to 2000 characters",
+                  args: { name: "string" },
                 },
               ],
             },
@@ -5689,6 +5759,85 @@ const orgCommand: Fig.Subcommand = {
   description: "Manage organizations",
   subcommands: [
     {
+      name: ["custom-role", "custom-roles"],
+      description: "Manage organization custom roles",
+      options: [orgOption],
+      subcommands: [
+        {
+          name: "create",
+          description: "Create an organization custom role",
+          options: [
+            {
+              name: "--name",
+              description: "Name of the custom role",
+              args: { name: "string" },
+              isRequired: true,
+            },
+            {
+              name: "--description",
+              description: "Description of the custom role",
+              args: { name: "string" },
+            },
+            {
+              name: "--permissions",
+              description:
+                "Actions the role grants; must include show_organization. Repeat or comma-separate",
+              args: { name: "strings" },
+              isRequired: true,
+              isRepeatable: true,
+            },
+          ],
+        },
+        {
+          name: ["delete", "rm"],
+          description: "Delete an organization custom role",
+          isDangerous: true,
+          args: customRoleSlugArg,
+          options: [
+            {
+              name: "--force",
+              description: "Delete the custom role without confirmation",
+              isDangerous: true,
+            },
+          ],
+        },
+        {
+          name: ["list", "ls"],
+          description: "List custom roles in an organization",
+          options: [pageOption, perPageOption],
+        },
+        {
+          name: "show",
+          description: "Show an organization custom role",
+          args: customRoleSlugArg,
+        },
+        {
+          name: "update",
+          description: "Update an organization custom role",
+          args: customRoleSlugArg,
+          options: [
+            {
+              name: "--name",
+              description: "New name for the custom role",
+              args: { name: "string" },
+            },
+            {
+              name: "--description",
+              description: "New description for the custom role",
+              args: { name: "string" },
+            },
+            {
+              name: "--permissions",
+              description:
+                "Actions the role grants; must include show_organization. Repeat or comma-separate. Replaces the full set",
+              args: { name: "strings" },
+              isRepeatable: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: ["list", "ls"],
       description: "List the currently active organizations",
     },
@@ -5744,7 +5893,8 @@ const orgCommand: Fig.Subcommand = {
           options: [
             {
               name: "--role",
-              description: "Role to assign: admin, member, or analyst",
+              description:
+                "Role to assign: a built-in name (admin, member, analyst) or a custom role slug",
               args: {
                 name: "string",
                 suggestions: ["admin", "member", "analyst"],
@@ -5988,6 +6138,11 @@ const orgCommand: Fig.Subcommand = {
           description: "Monthly spend amount that triggers spend alerts",
           args: { name: "int" },
         },
+        {
+          name: "--multiple-admins-required-for-database-deletion",
+          description:
+            "Require approval from two admins to delete any database in the organization",
+        },
       ],
     },
   ],
@@ -6228,6 +6383,53 @@ const pgbouncerCommand: Fig.Subcommand = {
           description:
             "Show the latest resize request for a dedicated PgBouncer",
           args: [databaseArg, branchArg, nameArg],
+        },
+      ],
+    },
+    {
+      name: "restart",
+      description: "Restart a PgBouncer in place",
+      args: [
+        databaseArg,
+        branchArg,
+        {
+          name: "name",
+          suggestions: [
+            {
+              name: "primary",
+              description: "The local PgBouncer of the primary instance",
+            },
+          ],
+        },
+      ],
+      options: [
+        {
+          name: "--force",
+          description: "Restart a PgBouncer without confirmation",
+          isDangerous: true,
+        },
+        {
+          name: "--wait",
+          description: "Wait for the restart to finish before returning",
+        },
+        {
+          name: "--wait-timeout",
+          description:
+            "Maximum time to wait for the restart to finish with --wait",
+          args: { name: "duration", default: "30m0s" },
+        },
+      ],
+      subcommands: [
+        {
+          name: "status",
+          description:
+            "Show the latest restart of a PgBouncer, or the restart with the given ID",
+          args: [
+            databaseArg,
+            branchArg,
+            nameArg,
+            { name: "restart-id", isOptional: true },
+          ],
         },
       ],
     },
@@ -6935,7 +7137,7 @@ const trafficControlCommand: Fig.Subcommand = {
             {
               name: "--tag",
               description:
-                "Tag in the format key=<key>,value=<value>,source=<source> (repeatable)",
+                "Tag in the format key=<key>,value=<value>,source=<source> (repeatable). An empty value (value=) matches queries without the tag",
               args: { name: "string" },
               isRepeatable: true,
             },

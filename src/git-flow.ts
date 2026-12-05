@@ -1,5 +1,5 @@
 // git-flow-next v2.1.0 (GitHub release "Latest" of gittower/git-flow-next and Homebrew "git-flow-next",
-// which installs the git-flow binary, 2026-11-29). Source: the cobra command and flag definitions under
+// which installs the git-flow binary, 2026-12-04). Source: the cobra command and flag definitions under
 // cmd/ of the v2.1.0 source tarball, read statically (not run), cross-checked with docs/*.1.md.
 // Topic branch commands are registered at runtime from the repo's gitflow.branch.<type> config. This spec
 // covers the five types `git flow init` configures (feature, bugfix, release, hotfix, support); custom

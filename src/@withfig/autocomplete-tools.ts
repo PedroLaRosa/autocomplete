@@ -1,4 +1,4 @@
-// @withfig/autocomplete-tools v2.11.0 (npm "latest", 2026-11-19). Source: `--help`
+// @withfig/autocomplete-tools v2.11.0 (npm "latest", 2026-12-04). Source: `--help`
 // of every command in the installed @tabsmith/autocomplete-tools 2.11.0 fork,
 // checked against upstream cli/tools-cli/src/scripts
 import { filepaths } from "@tabsmith/autocomplete-generators";

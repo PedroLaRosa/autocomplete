@@ -6,7 +6,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "create-lifecycle-policy",
       description:
-        "Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle Manager supports the following policy types:   Custom EBS snapshot policy   Custom EBS-backed AMI policy   Cross-account copy event policy   Default policy for EBS snapshots   Default policy for EBS-backed AMIs   For more information, see  Default policies vs custom policies.  If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both",
+        "Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle Manager supports the following policy types:   Custom EBS snapshot policy   Custom EBS-backed AMI policy   Cross-account copy event policy   Default policy for EBS snapshots   Default policy for EBS-backed AMIs   MultiAvailabilityZone policy for EBS snapshots   For more information, see  Default policies vs custom policies.  If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both. If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure",
       options: [
         {
           name: "--execution-role-arn",
@@ -36,7 +36,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--policy-details",
           description:
-            "The configuration details of the lifecycle policy.  If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both",
+            "The configuration details of the lifecycle policy.  If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both. If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure",
           args: {
             name: "structure",
           },
@@ -59,6 +59,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--policy-class",
+          description:
+            "Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:    MULTI_AVAILABILITY_ZONE_POLICY - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region",
+          args: {
+            name: "string",
+            suggestions: ["MULTI_AVAILABILITY_ZONE_POLICY"],
+          },
+        },
+        {
           name: "--create-interval",
           description:
             "[Default policies only] Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1. Default: 1",
@@ -77,12 +86,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "--copy-tags",
           description:
-            "[Default policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false. Default: false",
+            "[Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false. Default: false",
         },
         {
           name: "--no-copy-tags",
           description:
-            "[Default policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false. Default: false",
+            "[Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false. Default: false",
         },
         {
           name: "--extend-deletion",
@@ -97,15 +106,23 @@ const completionSpec: Fig.Spec = {
         {
           name: "--cross-region-copy-targets",
           description:
-            "[Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter",
+            "[Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.  [MultiAvailabilityZone policies only] Use CrossRegionCopyConfiguration instead",
           args: {
             name: "list",
           },
         },
         {
+          name: "--cross-region-copy-configuration",
+          description:
+            "[MultiAvailabilityZone policies only] Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--exclusions",
           description:
-            "[Default policies only] Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters",
+            "[Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters",
           args: {
             name: "structure",
           },
@@ -226,6 +243,15 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
             suggestions: ["VOLUME", "INSTANCE", "ALL"],
+          },
+        },
+        {
+          name: "--policy-class",
+          description:
+            "Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:    MULTI_AVAILABILITY_ZONE_POLICY - To get only the MultiAvailabilityZone policy",
+          args: {
+            name: "string",
+            suggestions: ["MULTI_AVAILABILITY_ZONE_POLICY"],
           },
         },
         {
@@ -485,12 +511,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "--copy-tags",
           description:
-            "[Default policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI",
+            "[Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI",
         },
         {
           name: "--no-copy-tags",
           description:
-            "[Default policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI",
+            "[Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource to the snapshot or AMI",
         },
         {
           name: "--extend-deletion",
@@ -505,15 +531,23 @@ const completionSpec: Fig.Spec = {
         {
           name: "--cross-region-copy-targets",
           description:
-            "[Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter",
+            "[Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.  [MultiAvailabilityZone policies only] Use CrossRegionCopyConfiguration instead",
           args: {
             name: "list",
           },
         },
         {
+          name: "--cross-region-copy-configuration",
+          description:
+            "[MultiAvailabilityZone policies only] Specifies a new CrossRegionCopyConfiguration for the policy. The value you specify replaces the existing CrossRegionCopyConfiguration on the policy. To stop creating cross-Region copies, specify an empty configuration ({}). To leave the existing configuration unchanged, omit this parameter",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--exclusions",
           description:
-            "[Default policies only] Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters",
+            "[Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters",
           args: {
             name: "structure",
           },

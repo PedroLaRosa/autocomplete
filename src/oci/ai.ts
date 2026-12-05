@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -66,7 +66,7 @@ const optPageSize: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment that calls the API, inference will be served from pre trained model",
   args: { name: "compartment-id" },
@@ -98,7 +98,7 @@ const optFreeformTags: Fig.Option = {
   args: { name: "json" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -143,7 +143,7 @@ const optSortBy: Fig.Option = {
   args: { suggestions: ["timeCreated", "displayName"] },
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
@@ -458,7 +458,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates a new Project",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "The OCID for the project's compartment",
                   args: { name: "compartment-id" },
                   isRequired: true,
@@ -550,7 +550,7 @@ const completionSpec: Fig.Spec = {
                 "Creates a new model for training and train the model with date provided",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "The OCID for the models compartment",
                   args: { name: "compartment-id" },
                   isRequired: true,
@@ -666,7 +666,7 @@ const completionSpec: Fig.Spec = {
                 "Creates a new endpoint and deploy the trained model",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID compartment identifier for the endpoint",
                   args: { name: "compartment-id" },
@@ -958,7 +958,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment where the resource should be moved",
                   args: { name: "compartment-id" },
@@ -973,7 +973,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates a new language service async job",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment where you want to create the job",
                   args: { name: "compartment-id" },

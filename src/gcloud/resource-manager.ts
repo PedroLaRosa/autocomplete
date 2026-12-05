@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -34,7 +34,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -74,7 +74,7 @@ const optConditionFromFile: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -115,7 +115,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -128,6 +128,22 @@ const optFolder: Fig.Option = {
   args: {
     name: "FOLDER_ID",
     description: "String",
+  },
+};
+
+const optFolder2: Fig.Option = {
+  name: "--folder",
+  description: "Folder ID or full resource name of the boundary",
+  args: {
+    name: "FOLDER",
+  },
+};
+
+const optFolder3: Fig.Option = {
+  name: "--folder",
+  description: "Folder ID or full resource name of the capability_config",
+  args: {
+    name: "FOLDER",
   },
 };
 
@@ -144,7 +160,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -218,6 +234,22 @@ const optOrganization: Fig.Option = {
   },
 };
 
+const optOrganization2: Fig.Option = {
+  name: "--organization",
+  description: "Organization ID or full resource name of the boundary",
+  args: {
+    name: "ORGANIZATION",
+  },
+};
+
+const optOrganization3: Fig.Option = {
+  name: "--organization",
+  description: "Organization ID or full resource name of the capability_config",
+  args: {
+    name: "ORGANIZATION",
+  },
+};
+
 const optPageSize: Fig.Option = {
   name: "--page-size",
   description:
@@ -230,10 +262,28 @@ const optPageSize: Fig.Option = {
 const optProject: Fig.Option = {
   name: "--project",
   description:
+    "Project ID. Overrides the default *core/project* property value for this command invocation",
+  args: {
+    name: "PROJECT_ID",
+    description: "String",
+  },
+};
+
+const optProject2: Fig.Option = {
+  name: "--project",
+  description:
     "The Google Cloud project ID to use for this invocation. If omitted, then the current project is assumed; the current project can be listed using `gcloud config list --format='text(core.project)'` and can be set using `gcloud config set project PROJECTID`",
   args: {
     name: "PROJECT_ID",
     description: "String",
+  },
+};
+
+const optProject3: Fig.Option = {
+  name: "--project",
+  description: "Project number or full resource name of the capability_config",
+  args: {
+    name: "PROJECT",
   },
 };
 
@@ -299,7 +349,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -311,6 +361,361 @@ const completionSpec: Fig.Spec = {
   name: "resource-manager",
   description: "Manage Cloud Resources",
   subcommands: [
+    {
+      name: "boundaries",
+      description: "Manage Resource Manager boundaries",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a new boundary",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--display-name",
+              description: "Friendly display name to use for the boundary",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFolder2,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            optOrganization2,
+            optProject2,
+            optQuiet,
+            {
+              name: "--tag-key",
+              description:
+                "The namespaced name of the tag key (e.g. 123456789012/env)",
+              args: {
+                name: "TAG_KEY",
+                description: "String",
+              },
+            },
+            {
+              name: "--tag-value",
+              description: "The short name of the tag value (e.g. production)",
+              args: {
+                name: "TAG_VALUE",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "BOUNDARY",
+            description:
+              "ID of the boundary or fully qualified identifier for the boundary",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a boundary",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFolder2,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            optOrganization2,
+            optProject2,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "BOUNDARY",
+            description:
+              "ID of the boundary or fully qualified identifier for the boundary",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe a boundary",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFolder2,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization2,
+            optProject2,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "BOUNDARY",
+            description:
+              "ID of the boundary or fully qualified identifier for the boundary",
+          },
+        },
+        {
+          name: "list",
+          description: "List boundaries",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            {
+              name: "--folder",
+              description: "Folder ID",
+              args: {
+                name: "FOLDER_ID",
+              },
+            },
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optNoUri,
+            {
+              name: "--organization",
+              description: "Organization ID",
+              args: {
+                name: "ORGANIZATION_ID",
+              },
+            },
+            optPageSize,
+            optProject2,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update a boundary",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--display-name",
+              description: "Friendly display name to use for the boundary",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--etag",
+              description: "The etag of the boundary",
+              args: {
+                name: "ETAG",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFolder2,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            optOrganization2,
+            optProject2,
+            optQuiet,
+            {
+              name: "--tag-value",
+              description: "The short name of the tag value (e.g. production)",
+              args: {
+                name: "TAG_VALUE",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "BOUNDARY",
+            description:
+              "ID of the boundary or fully qualified identifier for the boundary",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject2,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "boundary-configs",
+      description: "Manage Resource Manager boundary configurations",
+      subcommands: [
+        {
+          name: "describe",
+          description: "Describe a boundary configuration",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFolder,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization,
+            optProject2,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update a boundary configuration",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            {
+              name: "--clear-tag-key",
+              description: "Clear the tag key from the boundary config",
+            },
+            optConfiguration,
+            {
+              name: "--etag",
+              description: "The etag of the boundary config",
+              args: {
+                name: "ETAG",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFolder,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-clear-tag-key",
+              description: "Clear the tag key from the boundary config",
+              hidden: true,
+            },
+            optOrganization,
+            optProject2,
+            optQuiet,
+            {
+              name: "--tag-key",
+              description:
+                "The namespaced name of the tag key (e.g. 123456789012/env)",
+              args: {
+                name: "TAG_KEY",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject2,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
     {
       name: "capabilities",
       description: "Manage Cloud Folder Capabilities",
@@ -332,7 +737,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -371,7 +776,7 @@ const completionSpec: Fig.Spec = {
               description: "Enable the Capability",
               priority: 100,
             },
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             {
@@ -406,7 +811,314 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "capability-configs",
+      description: "Manage Cloud Resource Manager CapabilityConfigs",
+      subcommands: [
+        {
+          name: "create",
+          description:
+            "Create a CapabilityConfig under a parent Organization, Folder, or Project",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            {
+              name: "--boundaries",
+              description:
+                "List of Boundaries associated with this CapabilityConfig",
+              args: {
+                name: "BOUNDARIES",
+                description: "List",
+              },
+            },
+            optConfiguration,
+            {
+              name: "--display-name",
+              description:
+                "Human-readable display name of the CapabilityConfig (4 to 30 characters)",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFolder3,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--management-project",
+              description:
+                "Management Project associated with this CapabilityConfig (e.g. projects/123456789012)",
+              args: {
+                name: "MANAGEMENT_PROJECT",
+                description: "String",
+              },
+            },
+            optNoAsync,
+            optOrganization3,
+            optProject3,
+            optQuiet,
+            optTraceToken,
+            {
+              name: "--types",
+              description:
+                "Comma-separated list of CapabilityConfig types (e.g. app-management, agent-management). _TYPES_ must be one of: *app-management*, *agent-management*",
+              priority: 100,
+              args: {
+                name: "TYPES",
+                description: "List",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CAPABILITY_CONFIG",
+            description:
+              "ID of the capability_config or fully qualified identifier for the capability_config",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a CapabilityConfig",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFolder3,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            optOrganization3,
+            optProject3,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CAPABILITY_CONFIG",
+            description:
+              "ID of the capability_config or fully qualified identifier for the capability_config",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe a CapabilityConfig",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFolder3,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization3,
+            optProject3,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CAPABILITY_CONFIG",
+            description:
+              "ID of the capability_config or fully qualified identifier for the capability_config",
+          },
+        },
+        {
+          name: "list",
+          description:
+            "List CapabilityConfigs that are direct children of a parent resource",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            {
+              name: "--folder",
+              description: "Folder ID or full resource name",
+              args: {
+                name: "FOLDER_ID",
+              },
+            },
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--limit",
+              description:
+                "Maximum number of resources to list. The default is *500*. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+              args: {
+                name: "LIMIT",
+                description: "Int",
+              },
+            },
+            optLogHttp,
+            optNoUri,
+            {
+              name: "--organization",
+              description: "Organization ID or full resource name",
+              args: {
+                name: "ORGANIZATION_ID",
+              },
+            },
+            {
+              name: "--page-size",
+              description:
+                "Some services group resource list output into pages. This flag specifies the maximum number of resources per page. The default is *100*. Paging may be applied before or after *--filter* and *--limit* depending on the service",
+              args: {
+                name: "PAGE_SIZE",
+                description: "Int",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project number or full resource name",
+              args: {
+                name: "PROJECT_NUMBER",
+              },
+            },
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update a CapabilityConfig",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            {
+              name: "--boundaries",
+              description:
+                "List of Boundaries associated with this CapabilityConfig",
+              args: {
+                name: "BOUNDARIES",
+                description: "List",
+              },
+            },
+            {
+              name: "--clear-boundaries",
+              description:
+                "Clear all Boundaries associated with this CapabilityConfig",
+            },
+            optConfiguration,
+            {
+              name: "--display-name",
+              description:
+                "Human-readable display name of the CapabilityConfig (4 to 30 characters)",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--etag",
+              description: "Etag string for optimistic concurrency control",
+              args: {
+                name: "ETAG",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFolder3,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-clear-boundaries",
+              description:
+                "Clear all Boundaries associated with this CapabilityConfig",
+              hidden: true,
+            },
+            optOrganization3,
+            optProject3,
+            optQuiet,
+            optTraceToken,
+            {
+              name: "--types",
+              description:
+                "Comma-separated list of CapabilityConfig types (e.g. app-management, agent-management). _TYPES_ must be one of: *app-management*, *agent-management*",
+              args: {
+                name: "TYPES",
+                description: "List",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CAPABILITY_CONFIG",
+            description:
+              "ID of the capability_config or fully qualified identifier for the capability_config",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -437,7 +1149,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optMember,
-            optProject,
+            optProject2,
             optQuiet,
             optRole,
             optTraceToken,
@@ -494,12 +1206,13 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optProject,
+            optProject2,
             optQuiet,
             {
               name: "--tags",
               description:
                 "List of tags KEY=VALUE pairs to bind. Each item must be expressed as `<tag-key-namespaced-name>=<tag-value-short-name>`",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -527,7 +1240,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -555,7 +1268,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -597,7 +1310,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optPageSize,
-            optProject,
+            optProject2,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -630,7 +1343,7 @@ const completionSpec: Fig.Spec = {
             optLimit,
             optLogHttp,
             optPageSize,
-            optProject,
+            optProject2,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -679,7 +1392,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
-            optProject,
+            optProject2,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -724,7 +1437,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -757,7 +1470,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMember2,
             optNoAll,
-            optProject,
+            optProject2,
             optQuiet,
             optRole2,
             optTraceToken,
@@ -787,7 +1500,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -822,7 +1535,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -860,7 +1573,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -886,7 +1599,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -917,6 +1630,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -954,6 +1668,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -984,6 +1699,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1029,6 +1745,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1059,6 +1776,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1089,6 +1807,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1129,6 +1848,7 @@ const completionSpec: Fig.Spec = {
             optNoUri,
             optOrganization,
             optPageSize,
+            optProject,
             optQuiet,
             {
               name: "--show-unset",
@@ -1161,6 +1881,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1187,7 +1908,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -1240,7 +1961,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 {
                   name: "--tag-value",
@@ -1295,7 +2016,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 {
                   name: "--tag-value",
@@ -1362,7 +2083,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -1386,7 +2107,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1451,7 +2172,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1488,7 +2209,7 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1548,7 +2269,7 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optPageSize,
-                optProject,
+                optProject2,
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -1577,7 +2298,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1609,7 +2330,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optMember,
-                optProject,
+                optProject2,
                 optQuiet,
                 optRole,
                 optTraceToken,
@@ -1662,7 +2383,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optProject,
+                optProject2,
                 {
                   name: "--purpose",
                   description:
@@ -1712,7 +2433,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optNoAsync,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1741,7 +2462,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1770,7 +2491,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1813,7 +2534,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -1845,7 +2566,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optMember2,
                 optNoAll,
-                optProject,
+                optProject2,
                 optQuiet,
                 optRole2,
                 optTraceToken,
@@ -1875,7 +2596,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1925,7 +2646,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optNoAsync,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1952,7 +2673,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1984,7 +2705,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optMember,
-                optProject,
+                optProject2,
                 optQuiet,
                 optRole,
                 optTraceToken,
@@ -2027,7 +2748,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -2058,7 +2779,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optNoAsync,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -2087,7 +2808,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -2116,7 +2837,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -2160,7 +2881,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -2192,7 +2913,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optMember2,
                 optNoAll,
-                optProject,
+                optProject2,
                 optQuiet,
                 optRole2,
                 optTraceToken,
@@ -2222,7 +2943,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -2263,7 +2984,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optNoAsync,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -2290,7 +3011,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -2312,7 +3033,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -2334,7 +3055,7 @@ const completionSpec: Fig.Spec = {
     },
     optImpersonateServiceAccount,
     optLogHttp,
-    optProject,
+    optProject2,
     optQuiet,
     optTraceToken,
     optUserOutputEnabled,

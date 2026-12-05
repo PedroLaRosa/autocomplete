@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -168,7 +168,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optServiceConnectorId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the connector to",
               args: { name: "compartment-id" },
@@ -192,7 +192,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the comparment to create the connector in",
               args: { name: "compartment-id" },
@@ -267,7 +267,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists connectors in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment for this request",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -373,7 +373,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the work requests in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment for this request",
               args: { name: "compartment-id" },
               isRequired: true,

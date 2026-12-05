@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -91,13 +91,13 @@ const optListingRevisionId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The unique identifier for the compartment",
   args: { name: "compartment-id" },
 };
@@ -250,7 +250,7 @@ const optTermVersionId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The unique identifier for the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -1179,7 +1179,7 @@ const completionSpec: Fig.Spec = {
             "Lists the leads in your compartment that belong to a listing",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The ID of the compartment in which to list leads",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1232,7 +1232,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optArtifactId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The unique identifier of the compartment for the artifact",
               args: { name: "compartment-id" },
@@ -1718,7 +1718,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optTermId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The id of the compartment which the term should be moved",
               args: { name: "compartment-id" },
@@ -1735,7 +1735,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new Term",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the publisher's compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1859,7 +1859,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optListingId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The id of the compartment which the listing should be moved",
               args: { name: "compartment-id" },
@@ -2141,7 +2141,7 @@ const completionSpec: Fig.Spec = {
             "Generates a new asynchronous Customer Instance Report export for the selected filters",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment for the export",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -3652,7 +3652,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The tenancy(compartment) OCID of the publisher",
               args: { name: "compartment-id" },
               isRequired: true,

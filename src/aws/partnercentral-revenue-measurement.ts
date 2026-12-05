@@ -26,11 +26,11 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--product-id",
+          name: "--products",
           description:
-            "The AWS Marketplace product identifier for this revenue share",
+            "The products in the marketplace revenue share, each with its typed account lists. 1 to 25 products",
           args: {
-            name: "string",
+            name: "list",
           },
         },
         {
@@ -71,7 +71,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "create-marketplace-revenue-share-allocation",
       description:
-        "Creates a new marketplace revenue share allocation for the specified product",
+        "Creates a new allocation under the specified marketplace revenue share",
       options: [
         {
           name: "--catalog",
@@ -82,9 +82,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--product-id",
+          name: "--marketplace-revenue-share-identifier",
           description:
-            "The AWS Marketplace product identifier for the parent revenue share",
+            "The parent marketplace revenue share, by ID (mrs-...) or ARN",
           args: {
             name: "string",
           },
@@ -93,6 +93,14 @@ const completionSpec: Fig.Spec = {
           name: "--client-token",
           description:
             "A unique token to ensure idempotency of the create request",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--marketplace-revenue-share-revision",
+          description:
+            "The revision of the parent marketplace revenue share that the caller last read, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH",
           args: {
             name: "string",
           },
@@ -108,7 +116,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--effective-until",
           description:
-            "The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD). Omit for open-ended allocations",
+            "The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD)",
           args: {
             name: "string",
           },
@@ -208,6 +216,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--context",
+          description:
+            "Program-defined key-value attributes for the revenue attribution",
+          args: {
+            name: "map",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -249,9 +265,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--product-id",
+          name: "--identifier",
           description:
-            "The AWS Marketplace product identifier of the revenue share to retrieve",
+            "The marketplace revenue share to retrieve, by ID (mrs-...) or ARN",
           args: {
             name: "string",
           },
@@ -261,7 +277,7 @@ const completionSpec: Fig.Spec = {
           description:
             "The revision of the marketplace revenue share to retrieve. Omit to return the latest revision",
           args: {
-            name: "integer",
+            name: "string",
           },
         },
         {
@@ -305,9 +321,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--product-id",
+          name: "--marketplace-revenue-share-identifier",
           description:
-            "The AWS Marketplace product identifier of the parent revenue share",
+            "The parent marketplace revenue share, by ID (mrs-...) or ARN",
           args: {
             name: "string",
           },
@@ -531,15 +547,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--product-id",
+          name: "--marketplace-revenue-share-identifier",
           description:
-            "The AWS Marketplace product identifier for the parent revenue share",
+            "The parent marketplace revenue share, by ID (mrs-...) or ARN",
           args: {
             name: "string",
           },
         },
         {
-          name: "--status",
+          name: "--status-filter",
           description: "Filter by allocation status",
           args: {
             name: "string",
@@ -562,6 +578,21 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--after-effective-until",
+          description: "Inclusive lower bound for EffectiveUntil date filter",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--before-effective-until",
+          description:
+            "Exclusive upper bound for EffectiveUntil date filter (half-open range)",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--sort-by",
           description:
             "The field to sort marketplace revenue share allocations by",
@@ -572,7 +603,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--sort-order",
-          description: "The direction to sort results. Defaults to DESCENDING",
+          description: "The direction to sort results. Defaults to ASCENDING",
           args: {
             name: "string",
             suggestions: ["ASCENDING", "DESCENDING"],
@@ -665,9 +696,17 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--identifiers",
+          description:
+            "Filter results to only include these marketplace revenue shares, by ID or ARN. 1 to 100 identifiers. When several filters are sent, a share must match all of them",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--product-ids",
           description:
-            "Filter results to only include shares with these product identifiers",
+            "Filter results to the marketplace revenue shares that contain any of these products. 1 to 10 product IDs or product ARNs. Shares the caller does not own are never returned",
           args: {
             name: "list",
           },
@@ -675,7 +714,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--product-codes",
           description:
-            "Filter results to only include shares with these product codes",
+            "Filter results to the marketplace revenue shares that contain a product with any of these product codes. 1 to 10 product codes",
           args: {
             name: "list",
           },
@@ -715,7 +754,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--created-after",
           description:
-            "Filter results to only include marketplace revenue shares created after this timestamp",
+            "Filter results to marketplace revenue shares created at or after this timestamp (inclusive)",
           args: {
             name: "timestamp",
           },
@@ -723,7 +762,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--created-before",
           description:
-            "Filter results to only include marketplace revenue shares created before this timestamp",
+            "Filter results to marketplace revenue shares created before this timestamp (exclusive)",
           args: {
             name: "timestamp",
           },
@@ -1017,6 +1056,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--context-filters",
+          description:
+            "Filter results by context. Filters are combined with AND; values within a filter are combined with OR",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -1276,9 +1323,82 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "update-marketplace-revenue-share",
+      description:
+        "Replaces the products of a marketplace revenue share. The request carries the complete desired set of products and their typed account lists; a product not listed is removed and its account lists cleared, and an empty Products list closes the marketplace revenue share. Closing is one-way",
+      options: [
+        {
+          name: "--catalog",
+          description:
+            "The catalog that the marketplace revenue share belongs to",
+          args: {
+            name: "string",
+            suggestions: ["AWS", "Sandbox"],
+          },
+        },
+        {
+          name: "--identifier",
+          description:
+            "The marketplace revenue share to update, by ID (mrs-...) or ARN",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "A unique token to ensure idempotency of the update request",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--revision",
+          description:
+            "The current revision of the marketplace revenue share, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--products",
+          description:
+            "The complete desired set of products in the marketplace revenue share, each with its typed account lists. 0 to 25 products; an empty list closes the marketplace revenue share",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "update-marketplace-revenue-share-allocation",
       description:
-        "Updates an existing marketplace revenue share allocation. Supports modifying effective dates, revenue share percentage, and status with time-based mutability rules",
+        "Updates an existing marketplace revenue share allocation. Supports modifying the revenue share percentage and status only, with time-based mutability rules",
       options: [
         {
           name: "--catalog",
@@ -1289,9 +1409,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--product-id",
+          name: "--marketplace-revenue-share-identifier",
           description:
-            "The AWS Marketplace product identifier for the parent revenue share",
+            "The parent marketplace revenue share, by ID (mrs-...) or ARN",
           args: {
             name: "string",
           },
@@ -1315,22 +1435,6 @@ const completionSpec: Fig.Spec = {
           name: "--client-token",
           description:
             "A unique token to ensure idempotency of the update request",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--effective-from",
-          description:
-            "The new effective start date. Must be the first day of a month. Only modifiable on future-dated allocations",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--effective-until",
-          description:
-            "The new effective end date. Must be the last day of a month and on or after today",
           args: {
             name: "string",
           },
@@ -1420,6 +1524,14 @@ const completionSpec: Fig.Spec = {
             "The current revision of the revenue attribution. Must match the server's current value",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--context",
+          description:
+            "Full-replacement context map. Omit to leave the stored context unchanged; pass an empty map to clear it",
+          args: {
+            name: "map",
           },
         },
         {

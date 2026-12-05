@@ -1,6 +1,6 @@
-// VimR v0.67.0 (build 20261010.130648; Homebrew cask vimr + GitHub tag v0.67.0-20261010.130648, 2026-11-19).
-// Source: static read of the `vimr` command line tool (a Python argparse script, VimR/VimR/vimr) at that tag.
-// VimR is a macOS app, so nothing was run.
+// VimR v0.68.0 (build 20261201.222947; Homebrew cask vimr + appcast.xml + GitHub tag v0.68.0-20261201.222947, 2026-12-04).
+// Source: static read of the `vimr` command line tool (a Python argparse script, VimR/VimR/vimr) at that tag;
+// unchanged since v0.67.0. VimR is a macOS app, so nothing was run.
 const completionSpec: Fig.Spec = {
   name: "vimr",
   description: "VimR — Neovim GUI for macOS in Swift",

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -37,10 +37,6 @@ const optParentRef: Fig.Option = {
   name: "--parent-ref",
   args: { name: "json" },
 };
-const optRegistryMetadata: Fig.Option = {
-  name: "--registry-metadata",
-  args: { name: "json" },
-};
 const optLimit: Fig.Option = {
   name: "--limit",
   description:
@@ -51,6 +47,10 @@ const optPage: Fig.Option = {
   name: "--page",
   description: "For list pagination",
   args: { name: "page" },
+};
+const optRegistryMetadata: Fig.Option = {
+  name: "--registry-metadata",
+  args: { name: "json" },
 };
 const optAll: Fig.Option = {
   name: "--all",
@@ -82,15 +82,19 @@ const optName2: Fig.Option = {
   description: "Used to filter by the name of the object",
   args: { name: "name" },
 };
-const optForce: Fig.Option = {
-  name: "--force",
-  description: "Perform update without prompting for confirmation",
-};
 const optFields: Fig.Option = {
   name: "--fields",
   description: "Specifies the fields to get for an object",
   args: { name: "fields" },
   isRepeatable: true,
+};
+const optForce: Fig.Option = {
+  name: "--force",
+  description: "Perform update without prompting for confirmation",
+};
+const optForce2: Fig.Option = {
+  name: "--force",
+  description: "Perform deletion without prompting for confirmation",
 };
 const optName3: Fig.Option = {
   name: "--name",
@@ -98,37 +102,45 @@ const optName3: Fig.Option = {
   args: { name: "name" },
   isRequired: true,
 };
-const optForce2: Fig.Option = {
-  name: "--force",
-  description: "Perform deletion without prompting for confirmation",
-};
 const optIdentifier: Fig.Option = {
   name: "--identifier",
   description:
     "Value can only contain upper case letters, underscore, and numbers",
   args: { name: "identifier" },
-  isRequired: true,
 };
 const optIdentifier2: Fig.Option = {
   name: "--identifier",
   description:
     "Value can only contain upper case letters, underscore, and numbers",
   args: { name: "identifier" },
+  isRequired: true,
 };
 const optModelVersion: Fig.Option = {
   name: "--model-version",
-  description: "The object's model version",
+  description: "The model version of an object",
   args: { name: "model-version" },
 };
 const optModelVersion2: Fig.Option = {
   name: "--model-version",
-  description: "The model version of an object",
+  description: "The object's model version",
+  args: { name: "model-version" },
+};
+const optModelVersion3: Fig.Option = {
+  name: "--model-version",
+  description:
+    "This is a version number that is used by the service to upgrade objects if needed through releases of",
   args: { name: "model-version" },
 };
 const optParameters: Fig.Option = {
   name: "--parameters",
   description: "An array of parameters",
   args: { name: "json" },
+};
+const optTaskKey: Fig.Option = {
+  name: "--task-key",
+  description: "The task key",
+  args: { name: "task-key" },
+  isRequired: true,
 };
 const optInputPorts: Fig.Option = {
   name: "--input-ports",
@@ -144,26 +156,22 @@ const optOutputPorts: Fig.Option = {
   description: "An array of output ports",
   args: { name: "json" },
 };
-const optTaskKey: Fig.Option = {
-  name: "--task-key",
-  description: "The task key",
-  args: { name: "task-key" },
-  isRequired: true,
-};
 const optIsConcurrentAllowed: Fig.Option = {
   name: "--is-concurrent-allowed",
   description: "Whether the same task can be executed concurrently",
   args: { name: "boolean", suggestions: ["true", "false"] },
 };
-const optModelVersion3: Fig.Option = {
-  name: "--model-version",
+const optIsDaylightAdjEnabled: Fig.Option = {
+  name: "--is-daylight-adj-enabled",
   description:
-    "This is a version number that is used by the service to upgrade objects if needed through releases of",
-  args: { name: "model-version" },
+    "A flag to indicate whether daylight adjustment should be considered or not",
+  args: { name: "is-daylight-adj-enabled", suggestions: ["true", "false"] },
 };
-const optConfigProviderDelegate: Fig.Option = {
-  name: "--config-provider-delegate",
-  args: { name: "json" },
+const optMaxWaitSeconds: Fig.Option = {
+  name: "--max-wait-seconds",
+  description:
+    "Maximum time to wait for the --wait-for-state state (default 1200)",
+  args: { name: "integer" },
 };
 const optObjectVersion: Fig.Option = {
   name: "--object-version",
@@ -171,16 +179,6 @@ const optObjectVersion: Fig.Option = {
     "The version of the object that is used to track changes in the object instance",
   args: { name: "integer" },
   isRequired: true,
-};
-const optIsDaylightAdjEnabled: Fig.Option = {
-  name: "--is-daylight-adj-enabled",
-  args: { name: "is-daylight-adj-enabled" },
-};
-const optMaxWaitSeconds: Fig.Option = {
-  name: "--max-wait-seconds",
-  description:
-    "Maximum time to wait for the --wait-for-state state (default 1200)",
-  args: { name: "integer" },
 };
 const optTimezone: Fig.Option = {
   name: "--timezone",
@@ -203,20 +201,14 @@ const optModelType: Fig.Option = {
   description: "The type of the object",
   args: { name: "model-type" },
 };
-const optRegistryMetadata2: Fig.Option = {
-  name: "--registry-metadata",
+const optConfigProviderDelegate: Fig.Option = {
+  name: "--config-provider-delegate",
   args: { name: "json" },
-  isRequired: true,
 };
 const optFrequency: Fig.Option = {
   name: "--frequency",
-  args: { name: "frequency" },
-};
-const optIdentifier4: Fig.Option = {
-  name: "--identifier",
-  description:
-    "Value can only contain upper case letters, underscore and numbers",
-  args: { name: "identifier" },
+  description: "The frequency of the schedule",
+  args: { suggestions: ["HOURLY", "DAILY", "MONTHLY", "WEEKLY", "CUSTOM"] },
 };
 const optConnectionKey: Fig.Option = {
   name: "--connection-key",
@@ -224,10 +216,10 @@ const optConnectionKey: Fig.Option = {
   args: { name: "connection-key" },
   isRequired: true,
 };
-const optKey: Fig.Option = {
-  name: "--key",
-  description: "Generated key that can be used in API calls to identify task",
-  args: { name: "key" },
+const optRegistryMetadata2: Fig.Option = {
+  name: "--registry-metadata",
+  args: { name: "json" },
+  isRequired: true,
 };
 const optFrequencyDetailsTime: Fig.Option = {
   name: "--frequency-details-time",
@@ -261,11 +253,16 @@ const optWaitForState: Fig.Option = {
   },
   isRepeatable: true,
 };
-const optKey2: Fig.Option = {
+const optIdentifier4: Fig.Option = {
+  name: "--identifier",
+  description:
+    "Value can only contain upper case letters, underscore and numbers",
+  args: { name: "identifier" },
+};
+const optKey: Fig.Option = {
   name: "--key",
   description: "Generated key that can be used in API calls to identify task",
   args: { name: "key" },
-  isRequired: true,
 };
 const optObjectVersion4: Fig.Option = {
   name: "--object-version",
@@ -282,17 +279,19 @@ const optScheduleKey: Fig.Option = {
 };
 const optInterval: Fig.Option = {
   name: "--interval",
+  description:
+    "This hold the repeatability aspect of a schedule. i.e. in a monhtly frequency",
   args: { name: "interval" },
 };
 const optMetadata: Fig.Option = { name: "--metadata", args: { name: "json" } };
-const optKey3: Fig.Option = {
+const optKey2: Fig.Option = {
   name: "--key",
   description:
     "Generated key that can be used in API calls to identify schedule",
   args: { name: "key" },
   isRequired: true,
 };
-const optKey4: Fig.Option = {
+const optKey3: Fig.Option = {
   name: "--key",
   description:
     "Generated key that can be used in API calls to identify schedule",
@@ -305,12 +304,6 @@ const optNameContains: Fig.Option = {
   args: { name: "name-contains" },
 };
 const optDataFlow: Fig.Option = { name: "--data-flow", args: { name: "json" } };
-const optDisApplicationId: Fig.Option = {
-  name: "--dis-application-id",
-  description: "The OCID of the DIS Application",
-  args: { name: "dis-application-id" },
-  isRequired: true,
-};
 const optFlowConfigValues: Fig.Option = {
   name: "--flow-config-values",
   args: { name: "json" },
@@ -320,6 +313,12 @@ const optIdentifier5: Fig.Option = {
   description: "Used to filter by the identifier of the published object",
   args: { name: "identifier" },
   isRepeatable: true,
+};
+const optKey4: Fig.Option = {
+  name: "--key",
+  description: "Generated key that can be used in API calls to identify task",
+  args: { name: "key" },
+  isRequired: true,
 };
 const optKey5: Fig.Option = {
   name: "--key",
@@ -333,9 +332,11 @@ const optSchemaResourceName: Fig.Option = {
   args: { name: "schema-resource-name" },
   isRequired: true,
 };
-const optConfigProvider: Fig.Option = {
-  name: "--config-provider",
-  args: { name: "config-provider" },
+const optDisApplicationId: Fig.Option = {
+  name: "--dis-application-id",
+  description: "The OCID of the DIS Application",
+  args: { name: "dis-application-id" },
+  isRequired: true,
 };
 const optExpandReferences: Fig.Option = {
   name: "--expand-references",
@@ -347,13 +348,6 @@ const optExternalKey: Fig.Option = {
   description: "The external key for the object",
   args: { name: "external-key" },
 };
-const optFilter: Fig.Option = {
-  name: "--filter",
-  description:
-    "This filter parameter can be used to filter by model specific queryable fields of the object <br><br><B>",
-  args: { name: "filter" },
-  isRepeatable: true,
-};
 const optIdentifier6: Fig.Option = {
   name: "--identifier",
   description: "Used to filter by the identifier of the object",
@@ -364,7 +358,6 @@ const optKey6: Fig.Option = {
   description: "Used to filter by the key of the object",
   args: { name: "key" },
 };
-const optPipeline: Fig.Option = { name: "--pipeline", args: { name: "json" } };
 const optType: Fig.Option = {
   name: "--type",
   description: "Used to filter by the object type of the object",
@@ -376,43 +369,19 @@ const optAggregatorKey: Fig.Option = {
   description: "Used to filter by the project or the folder object",
   args: { name: "aggregator-key" },
 };
-const optApiCallMode: Fig.Option = {
-  name: "--api-call-mode",
-  description: "The REST invocation pattern to use",
-  args: {
-    suggestions: ["SYNCHRONOUS", "ASYNC_OCI_WORKREQUEST", "ASYNC_GENERIC"],
-  },
-};
-const optAuthConfig: Fig.Option = {
-  name: "--auth-config",
-  args: { name: "json" },
-};
-const optAuthDetails: Fig.Option = {
-  name: "--auth-details",
-  args: { name: "json" },
-};
-const optCancelEndpoint: Fig.Option = {
-  name: "--cancel-endpoint",
-  args: { name: "json" },
-};
-const optCancelMethodType: Fig.Option = {
-  name: "--cancel-method-type",
-  description: "The REST method to use for canceling the original request",
-  args: { suggestions: ["GET", "POST", "PATCH", "DELETE", "PUT"] },
-};
 const optCategoryName: Fig.Option = {
   name: "--category-name",
   description: "The category name",
   args: { name: "category-name" },
 };
+const optConfigProvider: Fig.Option = {
+  name: "--config-provider",
+  args: { name: "json" },
+};
 const optConnectionProperties: Fig.Option = {
   name: "--connection-properties",
   description: "The properties for the connection",
   args: { name: "json" },
-};
-const optCredentialFileContent: Fig.Option = {
-  name: "--credential-file-content",
-  args: { name: "credential-file-content" },
 };
 const optDefinedTags: Fig.Option = {
   name: "--defined-tags",
@@ -434,20 +403,17 @@ const optDisplayName: Fig.Option = {
   description: "Free form text without any restriction on permitted characters",
   args: { name: "display-name" },
 };
+const optFilter: Fig.Option = {
+  name: "--filter",
+  description:
+    "This filter parameter can be used to filter by model specific queryable fields of the object <br><br><B>",
+  args: { name: "filter" },
+  isRepeatable: true,
+};
 const optFreeformTags: Fig.Option = {
   name: "--freeform-tags",
   description: "Free-form tags for this resource",
   args: { name: "json" },
-};
-const optHeaders: Fig.Option = {
-  name: "--headers",
-  description: "Headers data for the request",
-  args: { name: "json" },
-};
-const optJsonData: Fig.Option = {
-  name: "--json-data",
-  description: "JSON data for payload body",
-  args: { name: "json-data" },
 };
 const optLifecycleState: Fig.Option = {
   name: "--lifecycle-state",
@@ -468,20 +434,11 @@ const optLogo: Fig.Option = {
   description: "Base64 encoded image to represent logo of the object",
   args: { name: "logo" },
 };
-const optMethodType: Fig.Option = {
-  name: "--method-type",
-  description: "The REST method to use",
-  args: { suggestions: ["GET", "POST", "PATCH", "DELETE", "PUT"] },
-};
 const optModelType2: Fig.Option = {
   name: "--model-type",
   description: "The type of the object",
   args: { name: "model-type" },
   isRequired: true,
-};
-const optPollRestCallConfig: Fig.Option = {
-  name: "--poll-rest-call-config",
-  args: { name: "json" },
 };
 const optStatus: Fig.Option = {
   name: "--status",
@@ -494,10 +451,10 @@ const optTaskRunKey: Fig.Option = {
   args: { name: "task-run-key" },
   isRequired: true,
 };
-const optTypedExpressions: Fig.Option = {
-  name: "--typed-expressions",
-  description: "List of typed expressions",
-  args: { name: "json" },
+const optUsername: Fig.Option = {
+  name: "--username",
+  description: "The user name for the connection",
+  args: { name: "username" },
 };
 const optWaitForState2: Fig.Option = {
   name: "--wait-for-state",
@@ -589,16 +546,12 @@ const optNodes2: Fig.Option = {
   description: "An array of nodes",
   args: { name: "json" },
 };
-const optOperation: Fig.Option = {
-  name: "--operation",
-  description: "Describes the shape of the execution result",
-  args: { name: "json" },
-};
 const optOtherTypeLabel: Fig.Option = {
   name: "--other-type-label",
   description: "Specifies other type label",
   args: { name: "other-type-label" },
 };
+const optPipeline: Fig.Option = { name: "--pipeline", args: { name: "json" } };
 const optPipelineKey: Fig.Option = {
   name: "--pipeline-key",
   description: "The pipeline key",
@@ -629,7 +582,6 @@ const optRuntimePipelineKey: Fig.Option = {
   args: { name: "runtime-pipeline-key" },
   isRequired: true,
 };
-const optScript: Fig.Option = { name: "--script", args: { name: "json" } };
 const optShape: Fig.Option = { name: "--shape", args: { name: "json" } };
 const optShapeId: Fig.Option = {
   name: "--shape-id",
@@ -640,12 +592,6 @@ const optSignatures: Fig.Option = {
   name: "--signatures",
   description: "An array of function signature",
   args: { name: "json" },
-};
-const optSqlScriptType: Fig.Option = {
-  name: "--sql-script-type",
-  description:
-    "Indicates whether the task is invoking a custom SQL script or stored procedure",
-  args: { suggestions: ["STORED_PROCEDURE", "SQL_CODE"] },
 };
 const optTaskScheduleKey: Fig.Option = {
   name: "--task-schedule-key",
@@ -662,12 +608,6 @@ const optTimeStartedInMillis: Fig.Option = {
   name: "--time-started-in-millis",
   description: "Specifies start time of a copy object request",
   args: { name: "integer" },
-};
-const optTimeUpatedLessThan: Fig.Option = {
-  name: "--time-upated-less-than",
-  description:
-    "This parameter allows users to get objects which were updated before a certain time",
-  args: { name: "datetime" },
 };
 const optType2: Fig.Option = {
   name: "--type",
@@ -799,7 +739,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the workspace to",
               args: { name: "compartment-id" },
@@ -824,7 +764,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the workspace",
               args: { name: "compartment-id" },
@@ -902,7 +842,12 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--is-private-network",
-              args: { name: "is-private-network" },
+              description:
+                "Specifies whether the private network connection is enabled or disabled",
+              args: {
+                name: "is-private-network",
+                suggestions: ["true", "false"],
+              },
               isRequired: true,
             },
             optFromJson,
@@ -980,7 +925,7 @@ const completionSpec: Fig.Spec = {
           description: "Retrieves a list of Data Integration workspaces",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the resources you want to list",
               args: { name: "compartment-id" },
@@ -1132,11 +1077,11 @@ const completionSpec: Fig.Spec = {
               args: { name: "key" },
             },
             optModelType,
-            optModelVersion2,
+            optModelVersion,
             optName,
             optDescription,
-            { name: "--config-provider", args: { name: "json" } },
-            optIdentifier2,
+            optConfigProvider,
+            optIdentifier,
             {
               name: "--task-schedule-key",
               description: "Optional task schedule key reference",
@@ -1226,7 +1171,7 @@ const completionSpec: Fig.Spec = {
             },
             optStatus,
             optModelType,
-            optModelVersion2,
+            optModelVersion,
             optName,
             optDescription,
             optObjectVersion2,
@@ -1338,10 +1283,10 @@ const completionSpec: Fig.Spec = {
               description: "The type of the object",
               args: { suggestions: ["DIS_USER_DEFINED_FUNCTION"] },
             },
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optName,
-            optIdentifier2,
+            optIdentifier,
             optObjectVersion2,
             optSignatures,
             optExpr,
@@ -1444,7 +1389,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optDisApplicationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the DIS Application to",
               args: { name: "compartment-id" },
@@ -1463,9 +1408,9 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment that this resource belongs to",
               args: { name: "compartment-id" },
@@ -1475,7 +1420,7 @@ const completionSpec: Fig.Spec = {
               description: "Currently not used on application creation",
               args: { name: "key" },
             },
-            optModelVersion,
+            optModelVersion2,
             {
               name: "--model-type",
               description: "The type of the application",
@@ -1519,7 +1464,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment for which the list of DIS Applications is to be retrieved",
               args: { name: "compartment-id" },
@@ -1558,7 +1503,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             optObjectVersion,
-            optModelVersion,
+            optModelVersion2,
             optName,
             optDescription,
             {
@@ -1567,7 +1512,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "integer" },
             },
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optParentRef,
             optMetadata,
             optDisplayName,
@@ -1676,6 +1621,7 @@ const completionSpec: Fig.Spec = {
             optForce2,
             {
               name: "--con-validation-key",
+              description: "The key of the connection validation",
               args: { name: "con-validation-key" },
               isRequired: true,
             },
@@ -1690,6 +1636,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             {
               name: "--con-validation-key",
+              description: "The key of the connection validation",
               args: { name: "con-validation-key" },
               isRequired: true,
             },
@@ -1728,8 +1675,8 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
-            optModelVersion2,
+            optIdentifier2,
+            optModelVersion,
             {
               name: "--description",
               description: "A user defined description for the project",
@@ -1812,7 +1759,7 @@ const completionSpec: Fig.Spec = {
             },
             optModelType2,
             optObjectVersion,
-            optModelVersion2,
+            optModelVersion,
             optName,
             {
               name: "--description",
@@ -1820,7 +1767,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "description" },
             },
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optParentRef,
             optRegistryMetadata,
             optIfMatch,
@@ -1876,7 +1823,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the work requests in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the resources you want to list",
               args: { name: "compartment-id" },
@@ -2124,7 +2071,7 @@ const completionSpec: Fig.Spec = {
             optForeignKeys,
             optResourceName,
             optDataFormat,
-            optIdentifier2,
+            optIdentifier,
             optIfMatch,
             optFromJson,
           ],
@@ -2194,7 +2141,7 @@ const completionSpec: Fig.Spec = {
             optConnectionKey,
             optSchemaResourceName,
             optKey7,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optName,
             optDescription,
@@ -2223,7 +2170,7 @@ const completionSpec: Fig.Spec = {
             optResourceName,
             optDataFormat,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optIfMatch,
             optFromJson,
           ],
@@ -2237,7 +2184,7 @@ const completionSpec: Fig.Spec = {
             optConnectionKey,
             optSchemaResourceName,
             optKey7,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optName,
             optDescription,
@@ -2256,7 +2203,7 @@ const completionSpec: Fig.Spec = {
             optResourceName,
             optDataFormat,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             {
               name: "--sql-query",
               description: "SqlQuery",
@@ -2285,10 +2232,10 @@ const completionSpec: Fig.Spec = {
               args: { name: "key" },
             },
             optModelType,
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optName,
-            optIdentifier2,
+            optIdentifier,
             optObjectVersion2,
             optNodes2,
             optParameters,
@@ -2326,6 +2273,7 @@ const completionSpec: Fig.Spec = {
             optForce2,
             {
               name: "--df-validation-key",
+              description: "The key of the dataflow validation",
               args: { name: "df-validation-key" },
               isRequired: true,
             },
@@ -2340,6 +2288,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             {
               name: "--df-validation-key",
+              description: "The key of the dataflow validation",
               args: { name: "df-validation-key" },
               isRequired: true,
             },
@@ -2401,13 +2350,13 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             optName3,
-            optIdentifier,
+            optIdentifier2,
             {
               name: "--key",
               description: "Currently not used on data asset creation",
               args: { name: "key" },
             },
-            optModelVersion2,
+            optModelVersion,
             {
               name: "--description",
               description: "User-defined description of the data asset",
@@ -2421,24 +2370,63 @@ const completionSpec: Fig.Spec = {
               args: { name: "json" },
             },
             optRegistryMetadata,
-            { name: "--service-name", args: { name: "service-name" } },
-            { name: "--driver-class", args: { name: "driver-class" } },
-            optCredentialFileContent,
-            {
-              name: "--default-connection",
-              args: { name: "default-connection" },
-            },
-            { name: "--url", args: { name: "url" } },
-            { name: "--tenancy-id", args: { name: "tenancy-id" } },
-            { name: "--namespace", args: { name: "namespace" } },
-            { name: "--host", args: { name: "host" } },
-            { name: "--port", args: { name: "port" } },
-            { name: "--sid", args: { name: "sid" } },
             {
               name: "--data-asset-type",
               description:
                 "The data asset type for the generic JDBC data asset",
               args: { name: "data-asset-type" },
+            },
+            {
+              name: "--sid",
+              description: "The Oracle Database SID",
+              args: { name: "sid" },
+            },
+            {
+              name: "--port",
+              description: "The Oracle Database port",
+              args: { name: "port" },
+            },
+            {
+              name: "--host",
+              description: "The Oracle Database hostname",
+              args: { name: "host" },
+            },
+            {
+              name: "--namespace",
+              description:
+                "The namespace for the specified Oracle Object storage resource",
+              args: { name: "namespace" },
+            },
+            {
+              name: "--tenancy-id",
+              description: "The OCI tenancy OCID",
+              args: { name: "tenancy-id" },
+            },
+            {
+              name: "--url",
+              description: "The Oracle Object storage URL",
+              args: { name: "url" },
+            },
+            {
+              name: "--default-connection",
+              args: { name: "default-connection" },
+            },
+            {
+              name: "--credential-file-content",
+              description:
+                "The credential file content from a Autonomous Data Warehouse wallet",
+              args: { name: "credential-file-content" },
+            },
+            {
+              name: "--driver-class",
+              description: "The Autonomous Data Warehouse driver class",
+              args: { name: "driver-class" },
+            },
+            {
+              name: "--service-name",
+              description:
+                "The Autonomous Data Warehouse instance service name",
+              args: { name: "service-name" },
             },
             optFromJson,
           ],
@@ -2515,7 +2503,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             optObjectVersion,
-            optModelVersion2,
+            optModelVersion,
             optName,
             {
               name: "--description",
@@ -2523,7 +2511,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "description" },
             },
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optExternalKey,
             {
               name: "--asset-properties",
@@ -2533,24 +2521,63 @@ const completionSpec: Fig.Spec = {
             optRegistryMetadata,
             optIfMatch,
             optForce,
-            { name: "--service-name", args: { name: "service-name" } },
-            { name: "--driver-class", args: { name: "driver-class" } },
-            optCredentialFileContent,
-            {
-              name: "--default-connection",
-              args: { name: "default-connection" },
-            },
-            { name: "--url", args: { name: "url" } },
-            { name: "--tenancy-id", args: { name: "tenancy-id" } },
-            { name: "--namespace", args: { name: "namespace" } },
-            { name: "--host", args: { name: "host" } },
-            { name: "--port", args: { name: "port" } },
-            { name: "--sid", args: { name: "sid" } },
             {
               name: "--data-asset-type",
               description:
                 "The data asset type for the generic JDBC data asset",
               args: { name: "data-asset-type" },
+            },
+            {
+              name: "--sid",
+              description: "The Oracle Database SID",
+              args: { name: "sid" },
+            },
+            {
+              name: "--port",
+              description: "The Oracle Database port",
+              args: { name: "port" },
+            },
+            {
+              name: "--host",
+              description: "The Oracle Database hostname",
+              args: { name: "host" },
+            },
+            {
+              name: "--namespace",
+              description:
+                "The namespace for the specified Oracle Object storage resource",
+              args: { name: "namespace" },
+            },
+            {
+              name: "--tenancy-id",
+              description: "The OCI tenancy OCID",
+              args: { name: "tenancy-id" },
+            },
+            {
+              name: "--url",
+              description: "The Oracle Object storage URL",
+              args: { name: "url" },
+            },
+            {
+              name: "--default-connection",
+              args: { name: "default-connection" },
+            },
+            {
+              name: "--credential-file-content",
+              description:
+                "The credential file content from a Autonomous Data Warehouse wallet",
+              args: { name: "credential-file-content" },
+            },
+            {
+              name: "--driver-class",
+              description: "The Autonomous Data Warehouse driver class",
+              args: { name: "driver-class" },
+            },
+            {
+              name: "--service-name",
+              description:
+                "The Autonomous Data Warehouse instance service name",
+              args: { name: "service-name" },
             },
             optFromJson,
           ],
@@ -2670,7 +2697,7 @@ const completionSpec: Fig.Spec = {
             optModelType,
             optObjectVersion3,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optNodes,
             {
               name: "--parameters",
@@ -2752,7 +2779,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             {
               name: "--model-type",
               description: "The type of the connection",
@@ -2785,18 +2812,39 @@ const completionSpec: Fig.Spec = {
                 "Generated key that can be used in API calls to identify connection",
               args: { name: "key" },
             },
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optDescription2,
             optObjectStatus,
             optConnectionProperties,
             optRegistryMetadata,
-            { name: "--username", args: { name: "username" } },
-            { name: "--password", args: { name: "password" } },
-            optCredentialFileContent,
-            { name: "--user-id", args: { name: "user-id" } },
-            { name: "--finger-print", args: { name: "finger-print" } },
-            { name: "--pass-phrase", args: { name: "pass-phrase" } },
+            {
+              name: "--pass-phrase",
+              description: "The passphrase for the connection",
+              args: { name: "pass-phrase" },
+            },
+            {
+              name: "--finger-print",
+              description: "The fingerprint for the user",
+              args: { name: "finger-print" },
+            },
+            {
+              name: "--user-id",
+              description: "The OCI user OCID for the user to connect to",
+              args: { name: "user-id" },
+            },
+            {
+              name: "--credential-file-content",
+              description:
+                "The credential file content from an Oracle Object Storage wallet",
+              args: { name: "credential-file-content" },
+            },
+            {
+              name: "--password",
+              description: "The password for the connection",
+              args: { name: "password" },
+            },
+            optUsername,
             optFromJson,
           ],
         },
@@ -2806,24 +2854,20 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             {
               name: "--key",
               description:
                 "Generated key that can be used in API calls to identify connection",
               args: { name: "key" },
             },
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optDescription2,
             optObjectStatus,
             optConnectionProperties,
             optRegistryMetadata,
-            {
-              name: "--username",
-              description: "The user name for the connection",
-              args: { name: "username" },
-            },
+            optUsername,
             { name: "--password-secret", args: { name: "json" } },
             optFromJson,
           ],
@@ -2909,22 +2953,43 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             optObjectVersion,
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optName,
             optDescription2,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optConnectionProperties,
             optRegistryMetadata,
             optIfMatch,
             optForce,
-            { name: "--username", args: { name: "username" } },
-            { name: "--password", args: { name: "password" } },
-            optCredentialFileContent,
-            { name: "--user-id", args: { name: "user-id" } },
-            { name: "--finger-print", args: { name: "finger-print" } },
-            { name: "--pass-phrase", args: { name: "pass-phrase" } },
+            {
+              name: "--pass-phrase",
+              description: "The passphrase for the connection",
+              args: { name: "pass-phrase" },
+            },
+            {
+              name: "--finger-print",
+              description: "The fingerprint for the user",
+              args: { name: "finger-print" },
+            },
+            {
+              name: "--user-id",
+              description: "The OCI user OCID for the user to connect to",
+              args: { name: "user-id" },
+            },
+            {
+              name: "--credential-file-content",
+              description:
+                "The credential file content from an Oracle Object Storage wallet",
+              args: { name: "credential-file-content" },
+            },
+            {
+              name: "--password",
+              description: "The password for the connection",
+              args: { name: "password" },
+            },
+            optUsername,
             optFromJson,
           ],
         },
@@ -2942,19 +3007,15 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             optObjectVersion,
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optName,
             optDescription2,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optConnectionProperties,
             optRegistryMetadata,
-            {
-              name: "--username",
-              description: "The user name for the connection",
-              args: { name: "username" },
-            },
+            optUsername,
             { name: "--password-secret", args: { name: "json" } },
             optIfMatch,
             optForce,
@@ -3070,7 +3131,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optKey,
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optName,
             optDescription,
@@ -3083,7 +3144,7 @@ const completionSpec: Fig.Spec = {
             optOpConfigValues,
             optMetadata,
             optPipeline,
-            optConfigProvider,
+            { name: "--config-provider", args: { name: "config-provider" } },
             optFromJson,
           ],
         },
@@ -3093,7 +3154,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optKey,
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optName,
             optDescription,
@@ -3116,7 +3177,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optKey,
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optName,
             optDescription,
@@ -3342,7 +3403,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             {
               name: "--key",
@@ -3433,7 +3494,7 @@ const completionSpec: Fig.Spec = {
             optName,
             optDescription,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optNodes,
             {
               name: "--parameters",
@@ -3466,8 +3527,8 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optName3,
-            optIdentifier,
-            optKey4,
+            optIdentifier2,
+            optKey3,
             optModelVersion3,
             optDescription,
             optObjectVersion3,
@@ -3527,7 +3588,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optScheduleKey,
-            optKey3,
+            optKey2,
             optObjectVersion4,
             optModelVersion3,
             optModelType,
@@ -3535,7 +3596,7 @@ const completionSpec: Fig.Spec = {
             optName,
             optDescription,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             { name: "--frequency-details", args: { name: "json" } },
             optTimezone,
             optRegistryMetadata,
@@ -3552,20 +3613,22 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optName3,
-            optIdentifier,
-            optKey4,
+            optIdentifier2,
+            optKey3,
             optModelVersion3,
             optDescription,
             optObjectVersion3,
             optObjectStatus,
             optTimezone,
             optRegistryMetadata,
-            optIsDaylightAdjEnabled,
-            optFrequency,
             {
               name: "--custom-expression",
+              description:
+                "This holds the complete cron expression for this schedule, for example",
               args: { name: "custom-expression" },
             },
+            optFrequency,
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3576,7 +3639,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optScheduleKey,
-            optKey3,
+            optKey2,
             optObjectVersion4,
             optModelVersion3,
             optModelType,
@@ -3584,17 +3647,19 @@ const completionSpec: Fig.Spec = {
             optName,
             optDescription,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optTimezone,
             optRegistryMetadata,
             optIfMatch,
             optForce,
-            optIsDaylightAdjEnabled,
-            optFrequency,
             {
               name: "--custom-expression",
+              description:
+                "This holds the complete cron expression for this schedule, for example",
               args: { name: "custom-expression" },
             },
+            optFrequency,
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3605,8 +3670,8 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optName3,
-            optIdentifier,
-            optKey4,
+            optIdentifier2,
+            optKey3,
             optModelVersion3,
             optDescription,
             optObjectVersion3,
@@ -3614,9 +3679,9 @@ const completionSpec: Fig.Spec = {
             optTimezone,
             optRegistryMetadata,
             optFrequencyDetailsTime,
-            optIsDaylightAdjEnabled,
-            optFrequency,
             optInterval,
+            optFrequency,
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3627,7 +3692,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optScheduleKey,
-            optKey3,
+            optKey2,
             optObjectVersion4,
             optModelVersion3,
             optModelType,
@@ -3635,15 +3700,15 @@ const completionSpec: Fig.Spec = {
             optName,
             optDescription,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optTimezone,
             optRegistryMetadata,
             optIfMatch,
             optFrequencyDetailsTime,
             optForce,
-            optIsDaylightAdjEnabled,
-            optFrequency,
             optInterval,
+            optFrequency,
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3654,8 +3719,8 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optName3,
-            optIdentifier,
-            optKey4,
+            optIdentifier2,
+            optKey3,
             optModelVersion3,
             optDescription,
             optObjectVersion3,
@@ -3663,9 +3728,9 @@ const completionSpec: Fig.Spec = {
             optTimezone,
             optRegistryMetadata,
             optFrequencyDetailsTime,
-            optIsDaylightAdjEnabled,
-            optFrequency,
             optInterval,
+            optFrequency,
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3676,7 +3741,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optScheduleKey,
-            optKey3,
+            optKey2,
             optObjectVersion4,
             optModelVersion3,
             optModelType,
@@ -3684,15 +3749,15 @@ const completionSpec: Fig.Spec = {
             optName,
             optDescription,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optTimezone,
             optRegistryMetadata,
             optIfMatch,
             optFrequencyDetailsTime,
             optForce,
-            optIsDaylightAdjEnabled,
-            optFrequency,
             optInterval,
+            optFrequency,
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3703,8 +3768,8 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optName3,
-            optIdentifier,
-            optKey4,
+            optIdentifier2,
+            optKey3,
             optModelVersion3,
             optDescription,
             optObjectVersion3,
@@ -3712,9 +3777,14 @@ const completionSpec: Fig.Spec = {
             optTimezone,
             optRegistryMetadata,
             optFrequencyDetailsTime,
-            optIsDaylightAdjEnabled,
+            {
+              name: "--days",
+              description:
+                "A list of days of the week to be scheduled. i.e. execute on Monday and Thursday",
+              args: { name: "json" },
+            },
             optFrequency,
-            { name: "--days", args: { name: "json" } },
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3725,7 +3795,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optScheduleKey,
-            optKey3,
+            optKey2,
             optObjectVersion4,
             optModelVersion3,
             optModelType,
@@ -3733,15 +3803,20 @@ const completionSpec: Fig.Spec = {
             optName,
             optDescription,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optTimezone,
             optRegistryMetadata,
             optIfMatch,
             optFrequencyDetailsTime,
             optForce,
-            optIsDaylightAdjEnabled,
+            {
+              name: "--days",
+              description:
+                "A list of days of the week to be scheduled. i.e. execute on Monday and Thursday",
+              args: { name: "json" },
+            },
             optFrequency,
-            { name: "--days", args: { name: "json" } },
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3752,8 +3827,8 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optName3,
-            optIdentifier,
-            optKey4,
+            optIdentifier2,
+            optKey3,
             optModelVersion3,
             optDescription,
             optObjectVersion3,
@@ -3761,11 +3836,40 @@ const completionSpec: Fig.Spec = {
             optTimezone,
             optRegistryMetadata,
             optFrequencyDetailsTime,
-            optIsDaylightAdjEnabled,
-            { name: "--day-of-week", args: { name: "day-of-week" } },
-            optFrequency,
+            {
+              name: "--week-of-month",
+              description:
+                "This holds the week of the month in which the schedule should be triggered",
+              args: {
+                suggestions: [
+                  "FIRST",
+                  "SECOND",
+                  "THIRD",
+                  "FOURTH",
+                  "FIFTH",
+                  "LAST",
+                ],
+              },
+            },
             optInterval,
-            { name: "--week-of-month", args: { name: "week-of-month" } },
+            optFrequency,
+            {
+              name: "--day-of-week",
+              description:
+                "This holds the day of the week on which the schedule should be triggered",
+              args: {
+                suggestions: [
+                  "SUNDAY",
+                  "MONDAY",
+                  "TUESDAY",
+                  "WEDNESDAY",
+                  "THURSDAY",
+                  "FRIDAY",
+                  "SATURDAY",
+                ],
+              },
+            },
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3776,7 +3880,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optScheduleKey,
-            optKey3,
+            optKey2,
             optObjectVersion4,
             optModelVersion3,
             optModelType,
@@ -3784,17 +3888,46 @@ const completionSpec: Fig.Spec = {
             optName,
             optDescription,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optTimezone,
             optRegistryMetadata,
             optIfMatch,
             optFrequencyDetailsTime,
             optForce,
-            optIsDaylightAdjEnabled,
-            { name: "--day-of-week", args: { name: "day-of-week" } },
-            optFrequency,
+            {
+              name: "--week-of-month",
+              description:
+                "This holds the week of the month in which the schedule should be triggered",
+              args: {
+                suggestions: [
+                  "FIRST",
+                  "SECOND",
+                  "THIRD",
+                  "FOURTH",
+                  "FIFTH",
+                  "LAST",
+                ],
+              },
+            },
             optInterval,
-            { name: "--week-of-month", args: { name: "week-of-month" } },
+            optFrequency,
+            {
+              name: "--day-of-week",
+              description:
+                "This holds the day of the week on which the schedule should be triggered",
+              args: {
+                suggestions: [
+                  "SUNDAY",
+                  "MONDAY",
+                  "TUESDAY",
+                  "WEDNESDAY",
+                  "THURSDAY",
+                  "FRIDAY",
+                  "SATURDAY",
+                ],
+              },
+            },
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3805,8 +3938,8 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optName3,
-            optIdentifier,
-            optKey4,
+            optIdentifier2,
+            optKey3,
             optModelVersion3,
             optDescription,
             optObjectVersion3,
@@ -3820,9 +3953,9 @@ const completionSpec: Fig.Spec = {
                 "A list of days of the month to be scheduled. i.e. excute every 2nd,3rd, 10th of the month",
               args: { name: "json" },
             },
-            optIsDaylightAdjEnabled,
-            optFrequency,
             optInterval,
+            optFrequency,
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3833,7 +3966,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optScheduleKey,
-            optKey3,
+            optKey2,
             optObjectVersion4,
             optModelVersion3,
             optModelType,
@@ -3841,7 +3974,7 @@ const completionSpec: Fig.Spec = {
             optName,
             optDescription,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optTimezone,
             optRegistryMetadata,
             optIfMatch,
@@ -3853,9 +3986,9 @@ const completionSpec: Fig.Spec = {
               args: { name: "json" },
             },
             optForce,
-            optIsDaylightAdjEnabled,
-            optFrequency,
             optInterval,
+            optFrequency,
+            optIsDaylightAdjEnabled,
             optFromJson,
           ],
         },
@@ -3873,7 +4006,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             {
               name: "--key",
@@ -3881,7 +4014,7 @@ const completionSpec: Fig.Spec = {
                 "Generated key that can be used in API calls to identify data flow",
               args: { name: "key" },
             },
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optNodes2,
             optParameters,
@@ -3950,10 +4083,10 @@ const completionSpec: Fig.Spec = {
             },
             optModelType2,
             optObjectVersion,
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optName,
-            optIdentifier2,
+            optIdentifier,
             optNodes2,
             optParameters,
             optDescription,
@@ -3979,7 +4112,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             {
               name: "--key",
@@ -3987,7 +4120,7 @@ const completionSpec: Fig.Spec = {
                 "Generated key that can be used in API calls to identify user defined function",
               args: { name: "key" },
             },
-            optModelVersion2,
+            optModelVersion,
             optParentRef,
             optSignatures,
             optExpr,
@@ -4045,8 +4178,8 @@ const completionSpec: Fig.Spec = {
             optUserDefinedFunctionKey,
             optParentRef,
             optName,
-            optIdentifier2,
-            optModelVersion2,
+            optIdentifier,
+            optModelVersion,
             optObjectVersion2,
             optSignatures,
             optExpr,
@@ -4071,14 +4204,14 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             {
               name: "--key",
               description: "Currently not used on folder creation",
               args: { name: "key" },
             },
-            optModelVersion2,
+            optModelVersion,
             {
               name: "--description",
               description: "A user defined description for the folder",
@@ -4141,7 +4274,7 @@ const completionSpec: Fig.Spec = {
             },
             optModelType2,
             optObjectVersion,
-            optModelVersion2,
+            optModelVersion,
             optName,
             {
               name: "--description",
@@ -4150,7 +4283,7 @@ const completionSpec: Fig.Spec = {
             },
             optCategoryName,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optParentRef,
             optRegistryMetadata,
             optIfMatch,
@@ -4217,9 +4350,9 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optTaskKey,
-            optKey2,
+            optKey4,
             optObjectVersion,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optName,
             optDescription,
@@ -4229,12 +4362,12 @@ const completionSpec: Fig.Spec = {
             optOutputPorts,
             optParameters,
             optOpConfigValues,
-            optConfigProviderDelegate,
             optIsConcurrentAllowed,
             optRegistryMetadata,
             optPipeline,
             optIfMatch,
             optForce,
+            optConfigProvider,
             optFromJson,
           ],
         },
@@ -4245,34 +4378,10 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             optKey,
-            optModelVersion,
-            optParentRef,
-            optDescription,
-            optObjectStatus,
-            optInputPorts,
-            optOutputPorts,
-            optParameters,
-            optOpConfigValues,
-            optConfigProviderDelegate,
-            optIsConcurrentAllowed,
-            optPipeline,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-task-create-task-from-pipeline-task",
-          description:
-            "Creates a new task ready for performing data integrations",
-          options: [
-            optWorkspaceId,
-            optName3,
-            optIdentifier,
-            optRegistryMetadata2,
-            optKey,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optDescription,
             optObjectStatus,
@@ -4282,33 +4391,6 @@ const completionSpec: Fig.Spec = {
             optOpConfigValues,
             optIsConcurrentAllowed,
             optPipeline,
-            optConfigProvider,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-task-update-task-from-pipeline-task",
-          description: "Updates a specific task",
-          options: [
-            optWorkspaceId,
-            optTaskKey,
-            optKey2,
-            optObjectVersion,
-            optModelVersion,
-            optParentRef,
-            optName,
-            optDescription,
-            optObjectStatus,
-            optIdentifier4,
-            optInputPorts,
-            optOutputPorts,
-            optParameters,
-            optOpConfigValues,
-            optIsConcurrentAllowed,
-            optRegistryMetadata,
-            optPipeline,
-            optIfMatch,
-            optForce,
             optConfigProvider,
             optFromJson,
           ],
@@ -4320,10 +4402,10 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             optKey,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optDescription,
             optObjectStatus,
@@ -4332,10 +4414,19 @@ const completionSpec: Fig.Spec = {
             optParameters,
             optOpConfigValues,
             optIsConcurrentAllowed,
-            optScript,
-            optSqlScriptType,
-            optOperation,
-            optConfigProvider,
+            { name: "--script", args: { name: "json" } },
+            {
+              name: "--sql-script-type",
+              description:
+                "Indicates whether the task is invoking a custom SQL script or stored procedure",
+              args: { suggestions: ["STORED_PROCEDURE", "SQL_CODE"] },
+            },
+            {
+              name: "--operation",
+              description: "Describes the shape of the execution result",
+              args: { name: "json" },
+            },
+            { name: "--config-provider", args: { name: "config-provider" } },
             optFromJson,
           ],
         },
@@ -4345,38 +4436,9 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optTaskKey,
-            optKey2,
+            optKey4,
             optObjectVersion,
-            optModelVersion,
-            optParentRef,
-            optName,
-            optDescription,
-            optObjectStatus,
-            optIdentifier4,
-            optInputPorts,
-            optOutputPorts,
-            optParameters,
-            optOpConfigValues,
-            optConfigProviderDelegate,
-            optIsConcurrentAllowed,
-            optRegistryMetadata,
-            optScript,
-            optSqlScriptType,
-            optOperation,
-            optIfMatch,
-            optForce,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-task-update-task-from-sql-task",
-          description: "Updates a specific task",
-          options: [
-            optWorkspaceId,
-            optTaskKey,
-            optKey2,
-            optObjectVersion,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optName,
             optDescription,
@@ -4388,9 +4450,18 @@ const completionSpec: Fig.Spec = {
             optOpConfigValues,
             optIsConcurrentAllowed,
             optRegistryMetadata,
-            optScript,
-            optSqlScriptType,
-            optOperation,
+            { name: "--script", args: { name: "json" } },
+            {
+              name: "--sql-script-type",
+              description:
+                "Indicates whether the task is invoking a custom SQL script or stored procedure",
+              args: { suggestions: ["STORED_PROCEDURE", "SQL_CODE"] },
+            },
+            {
+              name: "--operation",
+              description: "Describes the shape of the execution result",
+              args: { name: "json" },
+            },
             optIfMatch,
             optForce,
             optConfigProvider,
@@ -4404,10 +4475,10 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             optKey,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optDescription,
             optObjectStatus,
@@ -4417,61 +4488,50 @@ const completionSpec: Fig.Spec = {
             optOpConfigValues,
             optConfigProviderDelegate,
             optIsConcurrentAllowed,
-            optAuthDetails,
-            optAuthConfig,
-            { name: "--endpoint-parameterconflict", args: { name: "json" } },
-            optMethodType,
-            optHeaders,
-            optJsonData,
-            optApiCallMode,
-            optCancelEndpoint,
-            optCancelMethodType,
-            { name: "--execute-rest-call-config", args: { name: "json" } },
-            { name: "--cancel-rest-call-config", args: { name: "json" } },
-            optPollRestCallConfig,
-            optTypedExpressions,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-task-create-task-from-rest-task",
-          description:
-            "Creates a new task ready for performing data integrations",
-          options: [
-            optWorkspaceId,
-            optName3,
-            optIdentifier,
-            optRegistryMetadata2,
-            optKey,
-            optModelVersion,
-            optParentRef,
-            optDescription,
-            optObjectStatus,
-            optInputPorts,
-            optOutputPorts,
-            optParameters,
-            optOpConfigValues,
-            optConfigProviderDelegate,
-            optIsConcurrentAllowed,
-            optAuthDetails,
-            optAuthConfig,
-            optMethodType,
-            optHeaders,
-            optJsonData,
-            optApiCallMode,
-            optCancelEndpoint,
-            optCancelMethodType,
-            optPollRestCallConfig,
-            optTypedExpressions,
-            { name: "--apiendpoint", args: { name: "apiendpoint" } },
+            { name: "--auth-details", args: { name: "json" } },
+            { name: "--auth-config", args: { name: "json" } },
             {
-              name: "--execute-rest-config",
-              args: { name: "execute-rest-config" },
+              name: "--method-type",
+              description: "The REST method to use",
+              args: { suggestions: ["GET", "POST", "PATCH", "DELETE", "PUT"] },
             },
             {
-              name: "--cancel-rest-config",
-              args: { name: "cancel-rest-config" },
+              name: "--headers",
+              description: "Headers data for the request",
+              args: { name: "json" },
             },
+            {
+              name: "--json-data",
+              description: "JSON data for payload body",
+              args: { name: "json-data" },
+            },
+            {
+              name: "--api-call-mode",
+              description: "The REST invocation pattern to use",
+              args: {
+                suggestions: [
+                  "SYNCHRONOUS",
+                  "ASYNC_OCI_WORKREQUEST",
+                  "ASYNC_GENERIC",
+                ],
+              },
+            },
+            { name: "--cancel-endpoint", args: { name: "json" } },
+            {
+              name: "--cancel-method-type",
+              description:
+                "The REST method to use for canceling the original request",
+              args: { suggestions: ["GET", "POST", "PATCH", "DELETE", "PUT"] },
+            },
+            { name: "--poll-rest-call-config", args: { name: "json" } },
+            {
+              name: "--typed-expressions",
+              description: "List of typed expressions",
+              args: { name: "json" },
+            },
+            { name: "--cancel-rest-config", args: { name: "json" } },
+            { name: "--execute-rest-config", args: { name: "json" } },
+            { name: "--apiendpoint", args: { name: "json" } },
             optFromJson,
           ],
         },
@@ -4481,9 +4541,9 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optTaskKey,
-            optKey2,
+            optKey4,
             optObjectVersion,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optName,
             optDescription,
@@ -4496,76 +4556,57 @@ const completionSpec: Fig.Spec = {
             optConfigProviderDelegate,
             optIsConcurrentAllowed,
             optRegistryMetadata,
-            optAuthDetails,
-            optAuthConfig,
-            { name: "--endpoint-parameterconflict", args: { name: "json" } },
-            optMethodType,
-            optHeaders,
+            { name: "--auth-details", args: { name: "json" } },
+            { name: "--auth-config", args: { name: "json" } },
+            {
+              name: "--method-type",
+              description: "The REST method to use",
+              args: { suggestions: ["GET", "POST", "PATCH", "DELETE", "PUT"] },
+            },
+            {
+              name: "--headers",
+              description: "Headers data for the request",
+              args: { name: "json" },
+            },
             {
               name: "--additional-properties",
               description: "Header value",
               args: { name: "additional-properties" },
             },
-            optJsonData,
-            optApiCallMode,
-            optCancelEndpoint,
-            optCancelMethodType,
-            { name: "--execute-rest-call-config", args: { name: "json" } },
-            { name: "--cancel-rest-call-config", args: { name: "json" } },
-            optPollRestCallConfig,
-            optTypedExpressions,
+            {
+              name: "--json-data",
+              description: "JSON data for payload body",
+              args: { name: "json-data" },
+            },
+            {
+              name: "--api-call-mode",
+              description: "The REST invocation pattern to use",
+              args: {
+                suggestions: [
+                  "SYNCHRONOUS",
+                  "ASYNC_OCI_WORKREQUEST",
+                  "ASYNC_GENERIC",
+                ],
+              },
+            },
+            { name: "--cancel-endpoint", args: { name: "json" } },
+            {
+              name: "--cancel-method-type",
+              description:
+                "The REST method to use for canceling the original request",
+              args: { suggestions: ["GET", "POST", "PATCH", "DELETE", "PUT"] },
+            },
+            { name: "--poll-rest-call-config", args: { name: "json" } },
+            {
+              name: "--typed-expressions",
+              description: "List of typed expressions",
+              args: { name: "json" },
+            },
             optIfMatch,
             optForce,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-task-update-task-from-rest-task",
-          description: "Updates a specific task",
-          options: [
-            optWorkspaceId,
-            optTaskKey,
-            optKey2,
-            optObjectVersion,
-            optModelVersion,
-            optParentRef,
-            optName,
-            optDescription,
-            optObjectStatus,
-            optIdentifier4,
-            optInputPorts,
-            optOutputPorts,
-            optParameters,
-            optOpConfigValues,
-            optConfigProviderDelegate,
-            optIsConcurrentAllowed,
-            optRegistryMetadata,
-            optAuthDetails,
-            optAuthConfig,
-            optMethodType,
-            optHeaders,
-            {
-              name: "--additional-properties",
-              description: "Header value",
-              args: { name: "additional-properties" },
-            },
-            optJsonData,
-            optApiCallMode,
-            optCancelEndpoint,
-            optCancelMethodType,
-            optPollRestCallConfig,
-            optTypedExpressions,
-            optIfMatch,
-            optForce,
-            { name: "--apiendpoint", args: { name: "apiendpoint" } },
-            {
-              name: "--execute-rest-config",
-              args: { name: "execute-rest-config" },
-            },
-            {
-              name: "--cancel-rest-config",
-              args: { name: "cancel-rest-config" },
-            },
+            { name: "--cancel-rest-config", args: { name: "json" } },
+            { name: "--execute-rest-config", args: { name: "json" } },
+            { name: "--apiendpoint", args: { name: "json" } },
             optFromJson,
           ],
         },
@@ -4576,10 +4617,10 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             optKey,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optDescription,
             optObjectStatus,
@@ -4600,10 +4641,10 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             optKey,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optDescription,
             optObjectStatus,
@@ -4639,9 +4680,9 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optTaskKey,
-            optKey2,
+            optKey4,
             optObjectVersion,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optName,
             optDescription,
@@ -4666,9 +4707,9 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optTaskKey,
-            optKey2,
+            optKey4,
             optObjectVersion,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optName,
             optDescription,
@@ -4710,10 +4751,10 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             optKey,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optDescription,
             optObjectStatus,
@@ -4735,9 +4776,9 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optTaskKey,
-            optKey2,
+            optKey4,
             optObjectVersion,
-            optModelVersion,
+            optModelVersion2,
             optParentRef,
             optName,
             optDescription,
@@ -4893,13 +4934,13 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             {
               name: "--key",
               description: "Currently not used on application creation",
               args: { name: "key" },
             },
-            optModelVersion,
+            optModelVersion2,
             {
               name: "--model-type",
               description: "The type of the application",
@@ -4952,7 +4993,7 @@ const completionSpec: Fig.Spec = {
               description: "The object's key",
               args: { name: "key" },
             },
-            optModelVersion,
+            optModelVersion2,
             optDescription,
             optObjectStatus,
             optRegistryMetadata,
@@ -5185,7 +5226,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             optObjectVersion,
-            optModelVersion,
+            optModelVersion2,
             optName,
             optDescription,
             {
@@ -5194,7 +5235,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "integer" },
             },
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             optParentRef,
             optMetadata,
             optDisplayName,
@@ -5232,14 +5273,14 @@ const completionSpec: Fig.Spec = {
           options: [
             optWorkspaceId,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             optRegistryMetadata2,
             {
               name: "--key",
               description: "Currently not used on FunctionLibrary creation",
               args: { name: "key" },
             },
-            optModelVersion2,
+            optModelVersion,
             {
               name: "--description",
               description: "A user defined description for the FunctionLibrary",
@@ -5306,8 +5347,8 @@ const completionSpec: Fig.Spec = {
             },
             optCategoryName,
             optObjectStatus,
-            optIdentifier2,
-            optModelVersion2,
+            optIdentifier,
+            optModelVersion,
             optObjectVersion2,
             optRegistryMetadata,
             optIfMatch,
@@ -5329,7 +5370,7 @@ const completionSpec: Fig.Spec = {
             optWorkspaceId,
             optApplicationKey,
             optName3,
-            optIdentifier,
+            optIdentifier2,
             {
               name: "--key",
               description:
@@ -5470,7 +5511,7 @@ const completionSpec: Fig.Spec = {
             optName,
             optDescription,
             optObjectStatus,
-            optIdentifier2,
+            optIdentifier,
             { name: "--schedule-ref", args: { name: "json" } },
             optConfigProviderDelegate,
             {
@@ -5642,13 +5683,18 @@ const completionSpec: Fig.Spec = {
             optSortOrder,
             optSortBy,
             optFilter,
-            optTimeUpatedLessThan,
+            {
+              name: "--time-upated-less-than",
+              description:
+                "This parameter allows users to get objects which were updated before a certain time",
+              args: { name: "datetime" },
+            },
             optAll,
             optPageSize,
             {
-              name: "--time-upated-lte",
+              name: "--time-updated-gte",
               description:
-                "This parameter allows users to get objects which were updated before and at a certain time",
+                "This parameter allows users to get objects which were updated after and at a certain time",
               args: { name: "datetime" },
             },
             {
@@ -5658,9 +5704,9 @@ const completionSpec: Fig.Spec = {
               args: { name: "datetime" },
             },
             {
-              name: "--time-updated-gte",
+              name: "--time-upated-lte",
               description:
-                "This parameter allows users to get objects which were updated after and at a certain time",
+                "This parameter allows users to get objects which were updated before and at a certain time",
               args: { name: "datetime" },
             },
             optFromJson,
@@ -5680,49 +5726,17 @@ const completionSpec: Fig.Spec = {
             optSortBy,
             optFilter,
             {
-              name: "--time-updated-greater-than",
+              name: "--time-upated-less-than",
               description:
-                "This parameter allows users to get objects which were updated after a certain time",
+                "This parameter allows users to get objects which were updated before a certain time",
               args: { name: "datetime" },
             },
+            optAll,
+            optPageSize,
             {
-              name: "--time-updated-greater-than-or-equal-to",
+              name: "--time-updated-gte",
               description:
                 "This parameter allows users to get objects which were updated after and at a certain time",
-              args: { name: "datetime" },
-            },
-            optTimeUpatedLessThan,
-            {
-              name: "--time-upated-less-than-or-equal-to",
-              description:
-                "This parameter allows users to get objects which were updated before and at a certain time",
-              args: { name: "datetime" },
-            },
-            optAll,
-            optPageSize,
-            optFromJson,
-          ],
-        },
-        {
-          name: "list-dis-application-task-run-lineages",
-          description:
-            "This endpoint can be used to list Task Run Lineages within a given time window",
-          options: [
-            optWorkspaceId,
-            optDisApplicationId,
-            optFields,
-            optPage,
-            optLimit,
-            optSortOrder,
-            optSortBy,
-            optFilter,
-            optTimeUpatedLessThan,
-            optAll,
-            optPageSize,
-            {
-              name: "--time-upated-lte",
-              description:
-                "This parameter allows users to get objects which were updated before and at a certain time",
               args: { name: "datetime" },
             },
             {
@@ -5732,9 +5746,9 @@ const completionSpec: Fig.Spec = {
               args: { name: "datetime" },
             },
             {
-              name: "--time-updated-gte",
+              name: "--time-upated-lte",
               description:
-                "This parameter allows users to get objects which were updated after and at a certain time",
+                "This parameter allows users to get objects which were updated before and at a certain time",
               args: { name: "datetime" },
             },
             optFromJson,

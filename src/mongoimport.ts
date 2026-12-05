@@ -1,4 +1,4 @@
-// mongoimport v100.20.1 (MongoDB Database Tools, mongodb/mongo-tools git tag 100.20.1 = newest stable tag, 2026-11-20).
+// mongoimport v100.20.1 (MongoDB Database Tools, mongodb/mongo-tools git tag 100.20.1 = newest stable tag, 2026-12-04).
 // Source: option struct tags in mongoimport/options.go and common/options/options.go plus the flag validation in
 // mongoimport/mongoimport.go, read statically from a clone of the tag (binary not run). Descriptions follow
 // https://www.mongodb.com/docs/database-tools/mongoimport where the tool's own help text is terse.

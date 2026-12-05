@@ -1,8 +1,8 @@
-// Argo Workflows v4.1.6 (latest stable git tag and Homebrew formula, verified
-// 2026-11-20). Source: docs/cli/*.md at tag v4.1.6 of argoproj/argo-workflows,
-// cross-checked against the cobra definitions in cmd/argo/commands (same
-// commands and flags; required flags taken from the Go source, output enums
-// from the generated docs)
+// Argo Workflows v4.1.7 (Go module proxy @latest and Homebrew formula,
+// 2026-12-04). Source: docs/cli/*.md in the v4.1.7 module zip of
+// argoproj/argo-workflows, cross-checked against the cobra definitions in
+// cmd/argo/commands (required flags taken from the Go source, output enums
+// from the generated docs). v4.1.7 has the same commands and flags as v4.1.6
 
 const sharedArgs = {
   WORKFLOW: {

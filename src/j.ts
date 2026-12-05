@@ -1,4 +1,4 @@
-// j (autojump shell function) v22.5.3 (latest tag release-v22.5.3 of wting/autojump; master still reports VERSION 22.5.3; 2026-11-19).
+// j (autojump shell function) v22.5.3 (latest tag release-v22.5.3 of wting/autojump; master still reports VERSION 22.5.3; 2026-12-04).
 // Source: bin/autojump (argparse definitions, set_defaults data path) and the j() function in bin/autojump.bash from a shallow checkout; nothing was run.
 // Changes vs the previous spec: name is "j" again (it was overridden by the autojump spread), the directory argument is optional like autojump's nargs='*',
 // the generator reads the database from the per-OS location autojump uses (~/Library on macOS, $XDG_DATA_HOME or ~/.local/share elsewhere) and ignores blank lines.

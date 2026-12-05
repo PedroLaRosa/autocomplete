@@ -1,4 +1,4 @@
-// wasm-pack v0.15.1 (GitHub release wasm-bindgen/wasm-pack, crates.io + Homebrew formula, 2026-11-19). Source: clap definitions in src/lib.rs, src/command/{mod,build,test}.rs, src/command/publish/access.rs and src/install/mode.rs at tag v0.15.1 (read statically, binary not run). Upstream moved from rustwasm/wasm-pack to wasm-bindgen/wasm-pack.
+// wasm-pack v0.15.1 (GitHub release wasm-bindgen/wasm-pack, crates.io + Homebrew formula, 2026-12-04). Source: clap definitions in src/lib.rs, src/command/{mod,build,test}.rs, src/command/publish/access.rs and src/install/mode.rs at tag v0.15.1 (read statically, binary not run). Upstream moved from rustwasm/wasm-pack to wasm-bindgen/wasm-pack.
 const modeFlag = (values: string[], description: string): Fig.Option => ({
   name: ["--mode", "-m"],
   description,

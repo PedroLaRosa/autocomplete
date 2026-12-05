@@ -1,10 +1,23 @@
-// Remotion v4.0.545 (npm @remotion/cli latest 4.0.545 and git tag v4.0.545, 2026-11-19). Source: the machine-readable help tables
-// in packages/cli/src/print-help.ts (remotion), packages/lambda/src/cli/help.ts (remotion lambda) and
-// packages/cloudrun/src/cli/help.ts (remotion cloudrun), plus the option definitions in packages/renderer/src/options/,
-// all parsed statically from the v4.0.545 sources (the CLI binary was not run).
-// Enum values (codecs, pixel formats, regions, ...) come from the same sources. Cloud Run is alpha and no longer
-// actively developed upstream. The old `install` command and the removed flags --ffmpeg-executable, --ffprobe-executable,
-// --enable-extensions, --quality and --architecture are gone.
+// Remotion v4.0.548 (npm @remotion/cli latest 4.0.548 and git tag v4.0.548, 2026-12-04). Source: the machine-readable help tables
+// in the 4.0.548 npm tarballs, @remotion/cli dist/print-help.js (remotion), @remotion/lambda dist/cli/help.js (remotion lambda)
+// and @remotion/cloudrun dist/cli/help.js (remotion cloudrun), plus the option definitions in @remotion/renderer
+// dist/options/ and the whisper/elements argument parsers, read statically and diffed against 4.0.545 (the CLI binary was not run).
+// Enum values (codecs, pixel formats, regions, ...) come from the same sources; Whisper model names from
+// @remotion/whisper-webgpu 4.0.548. Cloud Run is alpha and no longer actively developed upstream. The old `install` command
+// and the removed flags --ffmpeg-executable, --ffprobe-executable, --enable-extensions, --quality and --architecture are gone.
+
+// Whisper models of @remotion/whisper-webgpu 4.0.548 (getAvailableModels()).
+const whisperModels: Fig.Suggestion[] = [
+  ["tiny", "Multilingual, 120 MB download"],
+  ["tiny.en", "English-only, 120 MB download"],
+  ["base", "Multilingual, 206 MB download"],
+  ["base.en", "English-only, 206 MB download"],
+  ["small", "Multilingual, 586 MB download"],
+  ["small.en", "English-only, 586 MB download (default)"],
+  ["medium", "Multilingual, 1.7 GB download"],
+  ["medium.en", "English-only, 1.7 GB download"],
+  ["large-v3-turbo", "Multilingual, 1.6 GB download"],
+].map(([name, description]) => ({ name, description }));
 
 const opts = {
   props: {
@@ -140,6 +153,30 @@ const opts = {
       suggestions: ["codex", "cursor", "copilot", "claude-code"],
     },
   },
+  doubleClickAction: {
+    name: "--double-click-action",
+    description:
+      "What double-clicking a layer, effect or property in the Studio does",
+    args: {
+      name: "action",
+      default: "open-in-editor",
+      suggestions: [
+        {
+          name: "open-in-editor",
+          description: "Open its source code in the editor (default)",
+        },
+        {
+          name: "open-in-agent",
+          description: "Open the preferred coding agent",
+        },
+        {
+          name: "copy-context",
+          description:
+            "Copy the item name, file path and line number to the clipboard",
+        },
+      ],
+    },
+  },
   rspack: {
     name: "--rspack",
     description: "Use Rspack instead of Webpack as the bundler",
@@ -167,7 +204,8 @@ const opts = {
   },
   browserArgs: {
     name: "--browser-args",
-    description: "Pass command line arguments to the browser",
+    description:
+      "Command line arguments for the browser that opens the Studio, defaults to $BROWSER_ARGS",
     args: {
       name: "arguments",
     },
@@ -612,7 +650,8 @@ const opts = {
   },
   output: {
     name: "--output",
-    description: "Set the output path instead of using a positional argument",
+    description:
+      "Output file path of the video or still, instead of the positional argument",
     args: {
       name: "path",
       template: "filepaths",
@@ -789,6 +828,52 @@ const opts = {
   dryRun: {
     name: "--dry-run",
     description: "Preview the installation without changing files",
+  },
+  displayName: {
+    name: "--display-name",
+    description: "Name of the library in the Studio",
+    args: {
+      name: "name",
+    },
+  },
+  whisperOutput: {
+    name: "--output",
+    description:
+      "JSON output path, - for stdout (default: <media-name>-captions.json, or <media-name>-transcript.json with --raw)",
+    args: {
+      name: "path",
+      template: "filepaths",
+      suggestions: [{ name: "-", description: "Write to stdout" }],
+    },
+  },
+  whisperRaw: {
+    name: "--raw",
+    description:
+      "Write the Whisper result with text, word timestamps and model",
+  },
+  whisperModel: {
+    name: "--model",
+    description: "Whisper model (default: small.en, or small with --language)",
+    args: {
+      name: "name",
+      suggestions: whisperModels,
+    },
+  },
+  whisperLanguage: {
+    name: "--language",
+    description:
+      "Spoken language name or code, required for multilingual models",
+    args: {
+      name: "language",
+    },
+  },
+  whisperYes: {
+    name: ["--yes", "-y"],
+    description: "Remove all models without asking for confirmation",
+  },
+  whisperInstalled: {
+    name: "--installed",
+    description: "Show only installed models",
   },
   canvasCaptureImportComposition: {
     name: "--composition",
@@ -1255,6 +1340,16 @@ const opts = {
   },
 } satisfies Record<string, Fig.Option>;
 
+// Still renders (remotion still, lambda still, cloudrun still) still accept these but ignore them.
+const deprecatedStillLicensing: Fig.Option[] = [
+  opts.licenseKey,
+  opts.isProduction,
+].map((option) => ({
+  ...option,
+  description: "Deprecated for still renders, which are no longer tracked",
+  deprecated: true,
+}));
+
 const completionSpec: Fig.Spec = {
   name: "remotion",
   description: "Create videos programmatically in React",
@@ -1287,6 +1382,7 @@ const completionSpec: Fig.Spec = {
         opts.allowHtmlInCanvas,
         opts.editor,
         opts.codingAgent,
+        opts.doubleClickAction,
         opts.rspack,
         opts.webpackPoll,
         opts.noOpen,
@@ -1509,8 +1605,7 @@ const completionSpec: Fig.Spec = {
         opts.disableAskAi,
         opts.disableKeyboardShortcuts,
         opts.quiet,
-        opts.licenseKey,
-        opts.isProduction,
+        ...deprecatedStillLicensing,
       ],
     },
     {
@@ -1736,8 +1831,7 @@ const completionSpec: Fig.Spec = {
             opts.deleteAfter,
             opts.lambdaForcePathStyle,
             opts.lambdaStorageClass,
-            opts.licenseKey,
-            opts.isProduction,
+            ...deprecatedStillLicensing,
             opts.binariesDirectory,
             opts.quiet,
           ],
@@ -2126,8 +2220,7 @@ const completionSpec: Fig.Spec = {
             opts.mediaCacheSizeInBytes,
             opts.preferredEffectBackend,
             opts.offthreadvideoCacheSizeInBytes,
-            opts.licenseKey,
-            opts.isProduction,
+            ...deprecatedStillLicensing,
           ],
         },
         {
@@ -2374,7 +2467,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "elements",
-      description: "Install Elements from Element Libraries",
+      description: "Add Element Libraries and install their Elements",
       subcommands: [
         {
           name: "use",
@@ -2393,6 +2486,15 @@ const completionSpec: Fig.Spec = {
             opts.packageManager,
             opts.log,
           ],
+        },
+        {
+          name: "add-library",
+          description: "Add an Element Library to the Remotion config file",
+          args: {
+            name: "url",
+            description: "URL of the Element Library",
+          },
+          options: [opts.displayName, opts.config, opts.log],
         },
       ],
     },
@@ -2463,6 +2565,63 @@ const completionSpec: Fig.Spec = {
             opts.mediaDir,
             opts.binariesDirectory,
           ],
+        },
+      ],
+    },
+    {
+      name: "whisper",
+      description: "Transcribe media and manage local Whisper models",
+      subcommands: [
+        {
+          name: "transcribe",
+          description: "Transcribe an audio or video file using Whisper",
+          args: {
+            name: "media-file",
+            description: "Audio or video file to transcribe",
+            template: "filepaths",
+          },
+          options: [
+            opts.whisperOutput,
+            opts.whisperRaw,
+            opts.whisperModel,
+            opts.whisperLanguage,
+            {
+              ...opts.overwrite,
+              description: "Overwrite existing output files (default: true)",
+            },
+            opts.binariesDirectory,
+            opts.log,
+            opts.quiet,
+          ],
+        },
+        {
+          name: "install",
+          description: "Download a Whisper model to the local cache",
+          args: {
+            name: "model",
+            suggestions: whisperModels,
+          },
+          options: [opts.log, opts.quiet],
+        },
+        {
+          name: "rm",
+          description: "Remove a Whisper model from the local cache",
+          args: {
+            name: "model",
+            suggestions: whisperModels,
+          },
+          options: [opts.log],
+        },
+        {
+          name: "rmall",
+          description: "Remove all Whisper models from the local cache",
+          options: [opts.whisperYes, opts.log],
+        },
+        {
+          name: "ls",
+          description:
+            "List available Whisper models and their local cache status",
+          options: [opts.whisperInstalled, opts.log],
         },
       ],
     },

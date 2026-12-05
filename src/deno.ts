@@ -1,4 +1,4 @@
-// Deno v2.9.8 (latest stable release: tag v2.9.8 of denoland/deno, same as the Homebrew formula; 2026-11-19).
+// Deno v2.9.8 (latest stable release: tag v2.9.8 of denoland/deno, same as the Homebrew formula; 2026-12-04).
 // Source: the Deno CLI's own arg-parser tables (libs/cli_parser/src/defs.rs and permission_help.rs, convert.rs,
 // runtime/permissions/lib.rs, cli/tools/upgrade.rs, cli/schemas/lint-*.json) read from a source checkout of v2.9.8;
 // the `deno` binary was not run, so `--help` output was not compared. Generators in src/deno/: lint rules from

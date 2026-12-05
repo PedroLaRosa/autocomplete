@@ -1,8 +1,10 @@
-// Bundler v4.1.0 (RubyGems.org gem bundler, released 2026-11-16, checked 2026-11-20). Source: bundler-4.1.0.gem
-// downloaded and unpacked, then read statically (lib/bundler/cli.rb and cli/{config,doctor,plugin}.rb Thor
-// definitions, lib/bundler/man/*.ronn man pages); the gem was not executed.
+// Bundler v4.1.1 (RubyGems.org gem bundler, released 2026-11-25, checked 2026-12-04). Source: bundler-4.1.1.gem
+// downloaded and unpacked; its Thor tree (Bundler::CLI and the Config, Doctor and Plugin subcommand classes)
+// was dumped by loading lib/bundler/cli.rb, cross-checked with `bundle cli_help`, the group help listings
+// and lib/bundler/man/*.ronn. 4.1.1 has the same command tree as 4.1.0.
 // Options flagged "(removed)" in the Thor banners (--deployment, --frozen, --path, --without, ...) are no
-// longer accepted by Bundler 4 and were dropped; `bundle viz` was moved to the bundler-graph plugin.
+// longer accepted by Bundler 4 and were dropped; `bundle viz` was moved to the bundler-graph plugin. Hidden
+// commands (cli_help, install_or_cli_help, inject, config base) and Thor's -t/--tree and -D mappings are left out.
 // In `bundle add` the man page documents `-r` for --require, but Thor resolves `-r` to the global --retry
 // first, so only --require is listed.
 
@@ -219,6 +221,22 @@ const doctorSslOptions: Fig.Option[] = [
   },
 ];
 
+// Thor adds `tree` to every command class, and `help` to each subcommand group
+const treeSubcommand: Fig.Subcommand = {
+  name: "tree",
+  description: "Print a tree of all available commands",
+};
+
+const groupHelpSubcommand = (commands: string[]): Fig.Subcommand => ({
+  name: "help",
+  description: "Describe subcommands or one specific subcommand",
+  args: {
+    name: "command",
+    isOptional: true,
+    suggestions: [...commands, "tree"],
+  },
+});
+
 const completionSpec: Fig.Spec = {
   name: "bundle",
   description: "Ruby Dependency Management",
@@ -408,6 +426,8 @@ const completionSpec: Fig.Spec = {
           ],
           args: { name: "name", suggestions: configKeys },
         },
+        treeSubcommand,
+        groupHelpSubcommand(["get", "list", "set", "unset"]),
       ],
     },
     {
@@ -444,6 +464,7 @@ const completionSpec: Fig.Spec = {
           "pristine",
           "remove",
           "show",
+          "tree",
           "update",
           "version",
         ],
@@ -1001,6 +1022,8 @@ const completionSpec: Fig.Spec = {
           description: "Diagnose SSL problems",
           options: doctorSslOptions,
         },
+        treeSubcommand,
+        groupHelpSubcommand(["diagnose", "ssl"]),
       ],
     },
     {
@@ -1076,8 +1099,11 @@ const completionSpec: Fig.Spec = {
           name: "list",
           description: "List the installed plugins and available commands",
         },
+        treeSubcommand,
+        groupHelpSubcommand(["install", "list", "uninstall"]),
       ],
     },
+    treeSubcommand,
     {
       name: "version",
       description: "Print Bundler version information",

@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -47,7 +47,7 @@ const optBackupVault2: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -63,7 +63,7 @@ const optClearLabels: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -103,7 +103,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -123,7 +123,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -133,6 +133,7 @@ const optImpersonateServiceAccount: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -313,6 +314,7 @@ const optRemoveLabels: Fig.Option = {
   name: "--remove-labels",
   description:
     "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
@@ -354,6 +356,7 @@ const optUpdateLabels: Fig.Option = {
   name: "--update-labels",
   description:
     "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -375,7 +378,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -1181,6 +1184,14 @@ const completionSpec: Fig.Spec = {
                 optLocation3,
                 optLogHttp,
                 optNoAsync,
+                {
+                  name: "--ontap-source",
+                  description: "ONTAP source for the backup",
+                  args: {
+                    name: "ONTAP_SOURCE",
+                    description: "Dict",
+                  },
+                },
                 optProject,
                 optQuiet,
                 optSourceSnapshot,
@@ -2468,7 +2479,7 @@ const completionSpec: Fig.Spec = {
                 "The scale type of the Storage Pool. `default` scale type is for standard capacity and performance. `scaleout` scale type is for higher capacity and performance. _SCALE_TYPE_ must be one of: *default*, *scaleout*",
               args: {
                 name: "SCALE_TYPE",
-                suggestions: ["default", "scaleout"],
+                suggestions: ["default", "scaleout", "scaleout-24"],
               },
             },
             {
@@ -2654,6 +2665,114 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "list-backup-configs",
+          description:
+            "List backup configurations for all volumes in an ONTAP-mode Storage Pool",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation11,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "STORAGE_POOL",
+            description:
+              "ID of the storage_pool or fully qualified identifier for the storage_pool",
+          },
+        },
+        {
+          name: "restore-volume",
+          description:
+            "Restore a backup to a volume in a specified ONTAP-mode Storage Pool",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            {
+              name: "--backup",
+              description:
+                "ID of the backup or fully qualified identifier for the backup",
+              priority: 100,
+              args: {
+                name: "BACKUP",
+                description: "String",
+              },
+            },
+            optBackupVault2,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--file-list",
+              description:
+                "List of files to be restored in the form of their absolute path as in source volume",
+              args: {
+                name: "FILE_LIST",
+                description: "List",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation11,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--restore-destination-path",
+              description:
+                "Name of the absolute directory path in the destination volume",
+              args: {
+                name: "RESTORE_DESTINATION_PATH",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--volume-uuid",
+              description: "The UUID of the ONTAP-mode volume to restore to",
+              priority: 100,
+              args: {
+                name: "VOLUME_UUID",
+                description: "String",
+              },
+            },
+          ],
+          args: {
+            name: "STORAGE_POOL",
+            description:
+              "ID of the storage_pool or fully qualified identifier for the storage_pool",
+          },
+        },
+        {
           name: "switch",
           description: "Switch a Regional Cloud NetApp Flex Storage Pool zone",
           options: [
@@ -2787,6 +2906,58 @@ const completionSpec: Fig.Spec = {
               description: "String indicating active zone of the Storage Pool",
               args: {
                 name: "ZONE",
+                description: "String",
+              },
+            },
+          ],
+          args: {
+            name: "STORAGE_POOL",
+            description:
+              "ID of the storage_pool or fully qualified identifier for the storage_pool",
+          },
+        },
+        {
+          name: "update-backup-config",
+          description:
+            "Update backup config of a volume in an ONTAP-mode Storage Pool",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            {
+              name: "--backup-config",
+              description:
+                "Backup Config contains backup related config on a volume in ONTAP-mode Storage Pool",
+              priority: 100,
+              args: {
+                name: "BACKUP_CONFIG",
+                description: "Dict",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation11,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--volume-uuid",
+              description: "The UUID of the volume to update backup config for",
+              priority: 100,
+              args: {
+                name: "VOLUME_UUID",
                 description: "String",
               },
             },
@@ -2939,7 +3110,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--export-policy",
               description:
-                "Export Policy of a Cloud NetApp Files Volume. This will be a field similar to network in which export policy fields can be specified as such: `--export-policy=allowed-clients=ALLOWED_CLIENTS_IP_ADDRESSES, has-root-access=HAS_ROOT_ACCESS_BOOL,access=ACCESS_TYPE,nfsv3=NFSV3, nfsv4=NFSV4,kerberos-5-read-only=KERBEROS_5_READ_ONLY, kerberos-5-read-write=KERBEROS_5_READ_WRITE, kerberos-5i-read-only=KERBEROS_5I_READ_ONLY, kerberos-5i-read-write=KERBEROS_5I_READ_WRITE, kerberos-5p-read-only=KERBEROS_5P_READ_ONLY, kerberos-5p-read-write=KERBEROS_5P_READ_WRITE, squash-mode=SQUASH_MODE,anon-uid=ANON_UID`",
+                "Export Policy of a Cloud NetApp Files Volume. This will be a field similar to network in which export policy fields can be specified as such: `--export-policy=allowed-clients=ALLOWED_CLIENTS_IP_ADDRESSES,has-root-access=HAS_ROOT_ACCESS_BOOL,access-type=ACCESS_TYPE,nfsv3=NFSV3,nfsv4=NFSV4,kerberos-5-read-only=KERBEROS_5_READ_ONLY,kerberos-5-read-write=KERBEROS_5_READ_WRITE,kerberos-5i-read-only=KERBEROS_5I_READ_ONLY,kerberos-5i-read-write=KERBEROS_5I_READ_WRITE,kerberos-5p-read-only=KERBEROS_5P_READ_ONLY,kerberos-5p-read-write=KERBEROS_5P_READ_WRITE,squash-mode=SQUASH_MODE,anon-uid=ANON_UID`",
+              isRepeatable: true,
               args: {
                 name: "EXPORT_POLICY",
                 description: "Dict",
@@ -3282,6 +3454,37 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "VOLUME",
+            description:
+              "ID of the volume or fully qualified identifier for the volume",
+          },
+        },
+        {
+          name: "get-split-status",
+          description:
+            "Retrieves the split status of a Cloud NetApp clone volume",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation12,
+            optLogHttp,
             optProject,
             optQuiet,
             optTraceToken,
@@ -4353,6 +4556,39 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "start-split",
+          description:
+            "Starts splitting a Cloud NetApp clone volume from its source volume",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation12,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "VOLUME",
+            description:
+              "ID of the volume or fully qualified identifier for the volume",
+          },
+        },
+        {
           name: "update",
           description: "Update a Cloud NetApp Volume",
           options: [
@@ -4426,7 +4662,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--export-policy",
               description:
-                "Export Policy of a Cloud NetApp Files Volume. This will be a field similar to network in which export policy fields can be specified as such: `--export-policy=allowed-clients=ALLOWED_CLIENTS_IP_ADDRESSES, has-root-access=HAS_ROOT_ACCESS_BOOL,access=ACCESS_TYPE,nfsv3=NFSV3, nfsv4=NFSV4,kerberos-5-read-only=KERBEROS_5_READ_ONLY, kerberos-5-read-write=KERBEROS_5_READ_WRITE, kerberos-5i-read-only=KERBEROS_5I_READ_ONLY, kerberos-5i-read-write=KERBEROS_5I_READ_WRITE, kerberos-5p-read-only=KERBEROS_5P_READ_ONLY, kerberos-5p-read-write=KERBEROS_5P_READ_WRITE, squash-mode=SQUASH_MODE,anon-uid=ANON_UID`",
+                "Export Policy of a Cloud NetApp Files Volume. This will be a field similar to network in which export policy fields can be specified as such: `--export-policy=allowed-clients=ALLOWED_CLIENTS_IP_ADDRESSES,has-root-access=HAS_ROOT_ACCESS_BOOL,access-type=ACCESS_TYPE,nfsv3=NFSV3,nfsv4=NFSV4,kerberos-5-read-only=KERBEROS_5_READ_ONLY,kerberos-5-read-write=KERBEROS_5_READ_WRITE,kerberos-5i-read-only=KERBEROS_5I_READ_ONLY,kerberos-5i-read-write=KERBEROS_5I_READ_WRITE,kerberos-5p-read-only=KERBEROS_5P_READ_ONLY,kerberos-5p-read-write=KERBEROS_5P_READ_WRITE,squash-mode=SQUASH_MODE,anon-uid=ANON_UID`",
+              isRepeatable: true,
               args: {
                 name: "EXPORT_POLICY",
                 description: "Dict",

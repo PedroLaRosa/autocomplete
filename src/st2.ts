@@ -1,4 +1,4 @@
-// StackStorm st2 v3.9.0 (st2client 3.9.0 on PyPI, uploaded 2026-01-08, and StackStorm/st2 tag v3.9.0; checked 2026-11-19). Source: argparse command tree of the st2client 3.9.0 package (st2client/shell.py, st2client/commands/*.py), walked programmatically and spot-checked with `st2 <command> --help`; the CLI was actually run, not man pages.
+// StackStorm st2 v3.9.0 (st2client 3.9.0 on PyPI, uploaded 2026-01-08, and StackStorm/st2 tag v3.9.0; checked 2026-12-04). Source: argparse command tree of the st2client 3.9.0 package (st2client/shell.py, st2client/commands/*.py), walked programmatically and spot-checked with `st2 <command> --help`; the CLI was actually run, not man pages.
 // Left out on purpose: the generic `clone` stubs that `st2 <resource> --help` lists for apikey, key, policy, rule, rule-enforcement, trigger and action-alias, because upstream only raises "not implemented" for them (only `action clone` works). exclusiveOn mirrors the mutually exclusive argparse groups.
 import { existingUsersandGroups } from "./chown";
 

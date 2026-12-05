@@ -1,4 +1,4 @@
-// Git Profile v1.9.2 (gh release view -R dotzero/git-profile, 2026-11-19). Source: cmd/*.go at v1.9.2
+// Git Profile v1.9.2 (gh release view -R dotzero/git-profile, 2026-12-04). Source: cmd/*.go at v1.9.2
 // https://github.com/dotzero/git-profile
 const profiles: Fig.Generator = {
   script: ["git-profile", "list"],

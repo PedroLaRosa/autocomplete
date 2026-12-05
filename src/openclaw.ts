@@ -1,10 +1,12 @@
-// OpenClaw CLI (npm: openclaw, repo: github.com/openclaw/openclaw).
-// Generated from the commander registrations at tag v2026.10.10 (src/cli, src/commands and the
-// bundled browser, canvas, file-transfer, mcp-relay, memory-core, memory-wiki, oc-path,
-// onepassword, policy, reef, vault and workboard plugins).
+// OpenClaw v2026.12.2 (npm dist-tag latest, 2026-12-04). Source: the commander tree of the
+// published openclaw@2026.12.2 package (npm: openclaw, repo: github.com/openclaw/openclaw), dumped
+// with lazy subcommands registered eagerly: src/cli, src/commands and the bundled browser, canvas,
+// crabbox, file-transfer, mcp-relay, memory-core, memory-wiki, oc-path, onepassword, policy, reef,
+// vault and workboard plugins. Hidden commands (crestodian, update admit/migrate/..., etc.) are left out.
 // ponytail: channel names are a static list of known channel plugins. Installed third-party
 // channels, per-channel `channels add` setup flags, `--auth-choice` values and API-key flags of
-// non-bundled providers are resolved at runtime from plugin manifests, so they are omitted.
+// non-bundled providers (the external provider catalog) are resolved at runtime from plugin
+// manifests, so they are omitted.
 
 const channels: string[] = [
   "telegram",
@@ -84,7 +86,7 @@ const onboardAuthOptions: Fig.Option[] = [
   {
     name: "--secret-input-mode",
     description:
-      "Credential persistence mode: plaintext|ref (default: plaintext)",
+      "Credential input mode: plaintext (direct entry) or ref (external reference); supported channel credentials entered directly are saved in the secret store (default: plaintext)",
     args: { name: "mode", suggestions: ["plaintext", "ref"] },
   },
   {
@@ -185,6 +187,16 @@ const onboardAuthOptions: Fig.Option[] = [
     args: { name: "token" },
   },
   {
+    name: "--bifrost-api-key",
+    description: "Bifrost virtual key",
+    args: { name: "key" },
+  },
+  {
+    name: "--requesty-api-key",
+    description: "Requesty API key",
+    args: { name: "key" },
+  },
+  {
     name: "--custom-base-url",
     description: "Custom provider base URL",
     args: { name: "url" },
@@ -195,8 +207,14 @@ const onboardAuthOptions: Fig.Option[] = [
     args: { name: "key" },
   },
   {
+    name: "--custom-no-auth",
+    description:
+      "Use no auth for a custom OpenAI Chat Completions endpoint (sends no Authorization header)",
+  },
+  {
     name: "--custom-model-id",
-    description: "Custom provider model ID",
+    description:
+      "Custom provider model ID (omit to discover OpenAI-compatible endpoint models)",
     args: { name: "id" },
   },
   {
@@ -567,14 +585,19 @@ const gatewayServiceCommandsOptions: Fig.Option[] = [
   },
   { name: "--deep", description: "Scan system-level services" },
   { name: "--json", description: "Output JSON" },
+  {
+    name: "--runtime-intent-only",
+    description:
+      "Output local service runtime intent as JSON without shared-state or RPC reads",
+  },
 ];
 
 const gatewayInstallOptions: Fig.Option[] = [
   { name: "--port", description: "Gateway port", args: { name: "port" } },
   {
     name: "--runtime",
-    description: "Daemon runtime (node|bun). Default: node",
-    args: { name: "runtime", suggestions: ["node", "bun"] },
+    description: "Daemon runtime (node|bun|standalone). Default: node",
+    args: { name: "runtime", suggestions: ["node", "bun", "standalone"] },
   },
   {
     name: "--runtime-path",
@@ -681,7 +704,8 @@ const modelsAuthOrderSetOptions: Fig.Option[] = [
   },
   {
     name: "--agent",
-    description: "Agent id (default: configured default agent)",
+    description:
+      "Agent id (default: the only configured agent; required when multiple agents are configured)",
     args: { name: "id" },
   },
 ];
@@ -770,6 +794,42 @@ const usersGatewayOptions: Fig.Option[] = [
   { name: "--json", description: "Output JSON" },
 ];
 
+const devicesGatewayOptions: Fig.Option[] = [
+  {
+    name: "--url",
+    description:
+      "Gateway WebSocket URL (defaults to gateway.remote.url when configured)",
+    args: { name: "url" },
+  },
+  {
+    name: "--token",
+    description: "Gateway token (if required)",
+    args: { name: "token" },
+  },
+  {
+    name: "--password",
+    description: "Gateway password (password auth)",
+    args: { name: "password" },
+  },
+  { name: "--timeout", description: "Timeout in ms", args: { name: "ms" } },
+  { name: "--json", description: "Output JSON" },
+];
+
+const idGatewayOptions: Fig.Option[] = [
+  {
+    name: "--url",
+    description: "Gateway WebSocket URL (must be this machine's Gateway)",
+    args: { name: "url" },
+  },
+  {
+    name: "--token",
+    description: "Gateway token (if required)",
+    args: { name: "token" },
+  },
+  { name: "--timeout", description: "Timeout in ms", args: { name: "ms" } },
+  { name: "--json", description: "Output JSON" },
+];
+
 const nodeCommandOptions: Fig.Option[] = [
   {
     name: "--commands",
@@ -833,6 +893,65 @@ const tuiOptions: Fig.Option[] = [
     name: "--tls-fingerprint",
     description: "Expected Gateway TLS certificate fingerprint",
     args: { name: "sha256" },
+  },
+];
+
+const cronJobPolicyOptions: Fig.Option[] = [
+  {
+    name: "--active-hours-start",
+    description: "Execution window start (inclusive)",
+    args: { name: "HH:MM" },
+  },
+  {
+    name: "--active-hours-end",
+    description: "Execution window end (exclusive; 24:00 allowed)",
+    args: { name: "HH:MM" },
+  },
+  {
+    name: "--active-hours-timezone",
+    description: "Execution window timezone (IANA|user|local)",
+    args: { name: "zone" },
+  },
+  {
+    name: "--access",
+    description: "Access for agent turns (standard|daybreak_blue|daybreak_red)",
+    args: {
+      name: "program",
+      suggestions: ["standard", "daybreak_blue", "daybreak_red"],
+    },
+  },
+  {
+    name: "--idle-only",
+    description: "Yield scheduled execution to foreground work",
+  },
+  { name: "--no-idle-only", description: "Do not require an idle agent" },
+  {
+    name: "--skip-if-scratch-empty",
+    description:
+      "Skip agent turns with present, empty scratch (missing scratch still runs)",
+  },
+  {
+    name: "--no-skip-if-scratch-empty",
+    description: "Run agent turns even with empty scratch",
+  },
+  {
+    name: "--include-reasoning",
+    description: "Include reasoning in agent job delivery",
+  },
+  {
+    name: "--no-include-reasoning",
+    description: "Keep reasoning out of agent job delivery",
+  },
+  {
+    name: "--delivery-target",
+    description:
+      "Dynamic delivery target (owner: positively identified owner DM)",
+    args: { name: "target" },
+  },
+  {
+    name: "--direct-policy",
+    description: "Direct-message delivery policy (allow|block)",
+    args: { name: "policy", suggestions: ["allow", "block"] },
   },
 ];
 
@@ -987,6 +1106,14 @@ const skillsCliOptions: Fig.Option[] = [
   { name: "--json", description: "Output as JSON" },
 ];
 
+const skillsWorkshopAgentOptions: Fig.Option[] = [
+  {
+    name: "--agent",
+    description: "Target agent (defaults to cwd-inferred, then default agent)",
+    args: { name: "id" },
+  },
+];
+
 const wikiSearchConfigOptions: Fig.Option[] = [
   {
     name: "--backend",
@@ -1040,6 +1167,23 @@ const pathResolveOptions: Fig.Option[] = [
     description: "Override the file slot's resolved path",
     args: { name: "file", template: "filepaths" },
   },
+];
+
+const workboardStatuses = [
+  "triage",
+  "backlog",
+  "todo",
+  "scheduled",
+  "ready",
+  "running",
+  "review",
+  "blocked",
+  "done",
+];
+
+const mcpRelayOptions: Fig.Option[] = [
+  ...gatewayClientOptions,
+  { name: "--json", description: "Emit JSON" },
 ];
 
 const globalOptions: Fig.Option[] = [
@@ -1156,8 +1300,8 @@ const completionSpec: Fig.Spec = {
         { name: "--skip-daemon", description: "Skip gateway service install" },
         {
           name: "--daemon-runtime",
-          description: "Daemon runtime: node|bun (default: node)",
-          args: { name: "runtime", suggestions: ["node", "bun"] },
+          description: "Daemon runtime: node|bun|standalone (default: node)",
+          args: { name: "runtime", suggestions: ["node", "bun", "standalone"] },
         },
         { name: "--skip-channels", description: "Skip channel setup" },
         { name: "--skip-skills", description: "Skip skills setup" },
@@ -1210,6 +1354,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "--json",
           description: "Output system overview or onboarding summary as JSON",
+        },
+        {
+          name: "--terminal-path",
+          description:
+            "Expose an app-managed CLI in new terminals; do not run setup",
+          args: { name: "launcher" },
         },
       ],
     },
@@ -1318,8 +1468,8 @@ const completionSpec: Fig.Spec = {
         { name: "--skip-daemon", description: "Skip gateway service install" },
         {
           name: "--daemon-runtime",
-          description: "Daemon runtime: node|bun (default: node)",
-          args: { name: "runtime", suggestions: ["node", "bun"] },
+          description: "Daemon runtime: node|bun|standalone (default: node)",
+          args: { name: "runtime", suggestions: ["node", "bun", "standalone"] },
         },
         { name: "--skip-channels", description: "Skip channel setup" },
         { name: "--skip-skills", description: "Skip skills setup" },
@@ -1634,6 +1784,158 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "templates",
+      description: "Author and add OpenClaw Templates",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a minimal local Template project",
+          options: [
+            {
+              name: "--name",
+              description: "Set the package name",
+              args: { name: "name" },
+            },
+            {
+              name: "--agent-id",
+              description: "Set the portable agent id",
+              args: { name: "id" },
+            },
+            { name: "--json", description: "Print JSON" },
+          ],
+          args: {
+            name: "path",
+            description: "New project directory",
+            template: "folders",
+            isOptional: true,
+          },
+        },
+        {
+          name: "draft",
+          description: "Prepare a private Template draft without publishing",
+          options: [{ name: "--json", description: "Print JSON" }],
+          args: {
+            name: "workspace",
+            description: "Agent workspace for the private draft",
+            template: "folders",
+          },
+        },
+        {
+          name: "validate",
+          description: "Validate a local Template project",
+          options: [{ name: "--json", description: "Print JSON" }],
+          args: {
+            name: "path",
+            description: "Project directory",
+            template: "folders",
+            isOptional: true,
+          },
+        },
+        {
+          name: "dev",
+          description:
+            "Build and preview a local Template without network or mutation",
+          options: [
+            {
+              name: "--agent-id",
+              description: "Preview with an unused local agent id",
+              args: { name: "id" },
+            },
+            {
+              name: "--workspace",
+              description: "Preview with a new workspace path",
+              args: { name: "path", template: "folders" },
+            },
+            { name: "--json", description: "Print JSON" },
+          ],
+          args: {
+            name: "path",
+            description: "Project directory",
+            template: "folders",
+            isOptional: true,
+          },
+        },
+        {
+          name: "build",
+          description: "Build a reproducible Template package artifact",
+          options: [
+            {
+              name: "--out",
+              description: "New .tgz artifact to create",
+              args: { name: "artifact", template: "filepaths" },
+              isRequired: true,
+            },
+            { name: "--json", description: "Print JSON" },
+          ],
+          args: {
+            name: "path",
+            description: "Project directory",
+            template: "folders",
+            isOptional: true,
+          },
+        },
+        {
+          name: "inspect",
+          description:
+            "Validate a Template package or local development manifest",
+          options: [{ name: "--json", description: "Print JSON" }],
+          args: {
+            name: "source",
+            description:
+              "Path to a canonical Template package directory or CLAW.md",
+            template: "filepaths",
+          },
+        },
+        {
+          name: "add",
+          description: "Add a new agent and its requirements from a Template",
+          options: [
+            {
+              name: "--dry-run",
+              description: "Preview all actions without mutating state",
+            },
+            {
+              name: "--accept-capabilities",
+              description: "Accept required plugin capabilities",
+            },
+            {
+              name: "--acknowledge-clawhub-risk",
+              description: "Acknowledge ClawHub trust warnings",
+            },
+            {
+              name: "--agent-id",
+              description:
+                "Override the requested id with an unused local agent id",
+              args: { name: "id" },
+            },
+            {
+              name: "--workspace",
+              description: "Override the derived new workspace path",
+              args: { name: "path", template: "folders" },
+            },
+            { name: "--json", description: "Print JSON" },
+          ],
+          args: {
+            name: "source",
+            description:
+              "ClawHub Template (@publisher/slug), local package directory, or CLAW.md",
+          },
+        },
+        {
+          name: "release",
+          description:
+            "Make an agent added by an older Template lifecycle an ordinary agent",
+          options: [
+            { name: "--yes", description: "Confirm without prompting" },
+          ],
+          args: {
+            name: "agent-id",
+            description: "Template-managed agent to release",
+          },
+        },
+      ],
+    },
+    {
       name: "backup",
       description:
         "Create, verify, and restore backup archives and SQLite snapshots",
@@ -1695,6 +1997,21 @@ const completionSpec: Fig.Spec = {
               name: "--no-include-workspace",
               description: "Exclude workspace directories from the backup",
             },
+            {
+              name: "--local-companion",
+              description:
+                "Local restart checkpoint without PostgreSQL rows; not disaster recovery",
+            },
+            {
+              name: "--exclude-worktree-templates",
+              description:
+                "Omit registered regenerable worktree templates, not live checkouts",
+            },
+            {
+              name: "--exclude-migration-backups",
+              description:
+                "Omit Doctor's retained pre-migration database originals",
+            },
           ],
         },
         {
@@ -1740,6 +2057,17 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             { name: "--json", description: "Output JSON" },
+            {
+              name: "--local-companion",
+              description:
+                "Require a local-companion checkpoint; never import PostgreSQL rows",
+            },
+            {
+              name: "--postgres-connection-env",
+              description:
+                "Import PostgreSQL stores through the DSN in this environment variable, not the archived connection",
+              args: { name: "name" },
+            },
           ],
           args: { name: "archive", template: "filepaths" },
         },
@@ -1866,7 +2194,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "git",
           description:
-            "Create and restore reproducible versioned SQLite dumps in Git",
+            "Create and restore reproducible database exports in Git",
           subcommands: [
             {
               name: "init",
@@ -1901,7 +2229,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--all",
                   description:
-                    "Back up the shared database and every registered agent database",
+                    "Back up shared state, every configured agent, and discovered PostgreSQL stores",
                 },
                 {
                   name: "--global",
@@ -1944,8 +2272,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "verify",
-              description:
-                "Restore and verify one database snapshot from a Git ref",
+              description: "Verify one database snapshot from a Git ref",
               options: [
                 {
                   name: "--repository",
@@ -1968,12 +2295,18 @@ const completionSpec: Fig.Spec = {
                   args: { name: "id" },
                 },
                 { name: "--json", description: "Output JSON" },
+                {
+                  name: "--store",
+                  description:
+                    "Verify one plugin store by its recorded Git backup identity",
+                  args: { name: "id" },
+                },
               ],
             },
             {
               name: "restore",
               description:
-                "Restore one database snapshot from a Git ref to a fresh SQLite file",
+                "Restore one database snapshot from a Git ref to a fresh database path",
               options: [
                 {
                   name: "--repository",
@@ -2003,6 +2336,12 @@ const completionSpec: Fig.Spec = {
                   args: { name: "id" },
                 },
                 { name: "--json", description: "Output JSON" },
+                {
+                  name: "--store",
+                  description:
+                    "Restore one plugin store by its recorded Git backup identity",
+                  args: { name: "id" },
+                },
               ],
             },
           ],
@@ -2101,12 +2440,105 @@ const completionSpec: Fig.Spec = {
     {
       name: "database",
       description:
-        "Inspect database compatibility, manage ownership, and port workboard stores",
+        "Inspect database compatibility, manage ownership, and port database stores",
       subcommands: [
+        {
+          name: "prepare-state",
+          description:
+            "Initialize an exact PostgreSQL shared-state target or validate its readiness",
+          options: [
+            {
+              name: "--expected-store-id",
+              description: "Exact store ID from the existing state anchor",
+              args: { name: "uuid" },
+              isRequired: true,
+            },
+            {
+              name: "--expected-namespace",
+              description: "Exact configured state namespace",
+              args: { name: "namespace" },
+              isRequired: true,
+            },
+            { name: "--json", description: "Emit machine-readable JSON" },
+          ],
+        },
+        {
+          name: "migration-capture",
+          description:
+            "Preserve exact offline or externally quiesced SQLite state for migration",
+          subcommands: [
+            {
+              name: "capabilities",
+              options: [
+                { name: "--json", description: "Emit machine-readable JSON" },
+              ],
+            },
+            {
+              name: "create",
+              options: [
+                {
+                  name: "--base-archive",
+                  description:
+                    "Fresh verified filesystem archive for the same stopped source (offline capture)",
+                  args: { name: "archive", template: "filepaths" },
+                },
+                {
+                  name: "--externally-quiesced",
+                  description:
+                    "Capture from an existing host-held Gateway suspension without stopping it",
+                },
+                {
+                  name: "--request-id",
+                  description:
+                    "Request ID of the existing non-drain suspension",
+                  args: { name: "id" },
+                },
+                {
+                  name: "--suspension-id",
+                  description: "Existing ready suspension ID",
+                  args: { name: "id" },
+                },
+                {
+                  name: "--output",
+                  description:
+                    "New private capture directory outside the source roots",
+                  args: { name: "directory", template: "folders" },
+                  isRequired: true,
+                },
+                { name: "--json", description: "Emit machine-readable JSON" },
+              ],
+            },
+            {
+              name: "restore",
+              options: [
+                {
+                  name: "--target",
+                  description:
+                    "Empty private staging directory outside live state",
+                  args: { name: "directory", template: "folders" },
+                  isRequired: true,
+                },
+                {
+                  name: "--manifest-sha256",
+                  description:
+                    "Manifest digest returned by the exact capture producer",
+                  args: { name: "digest" },
+                  isRequired: true,
+                },
+                { name: "--json", description: "Emit machine-readable JSON" },
+              ],
+              args: {
+                name: "capture",
+                description: "Completed exact migration capture directory",
+                template: "folders",
+              },
+            },
+          ],
+        },
         {
           name: "port",
           description:
-            "Port all existing workboard stores offline between SQLite and PostgreSQL",
+            "Port existing database stores offline between SQLite and PostgreSQL",
           options: [
             {
               name: "--to",
@@ -2133,6 +2565,40 @@ const completionSpec: Fig.Spec = {
                 "Restore an interrupted port's complete original set",
               args: { name: "manifest", template: "filepaths" },
             },
+            {
+              name: "--family",
+              description: "Port one database family",
+              args: {
+                name: "family",
+                suggestions: [
+                  "state",
+                  "agent",
+                  "workboard",
+                  "logbook",
+                  "team-reports",
+                ],
+              },
+            },
+          ],
+        },
+        {
+          name: "restore-session-dependencies",
+          description:
+            "Restore selected session skill and repository dependencies while offline",
+          options: [
+            {
+              name: "--input",
+              description: "Sealed dependency bundle directory",
+              args: { name: "directory", template: "folders" },
+              isRequired: true,
+            },
+            {
+              name: "--sha256",
+              description: "SHA-256 of the selected request.json",
+              args: { name: "digest" },
+              isRequired: true,
+            },
+            { name: "--json", description: "Emit machine-readable JSON" },
           ],
         },
         {
@@ -2389,7 +2855,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--kind",
-          description: "Filter by kind (, or)",
+          description: "Filter by kind (agent_run, tool_action, or message)",
           args: {
             name: "kind",
             suggestions: ["agent_run", "tool_action", "message"],
@@ -2397,7 +2863,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--status",
-          description: "Filter by status (, or)",
+          description:
+            "Filter by status (started, succeeded, failed, cancelled, timed_out, blocked, or unknown)",
           args: {
             name: "status",
             suggestions: [
@@ -2413,7 +2880,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--direction",
-          description: "Filter message direction (, or)",
+          description: "Filter message direction (inbound or outbound)",
           args: { name: "direction", suggestions: ["inbound", "outbound"] },
         },
         {
@@ -2460,7 +2927,7 @@ const completionSpec: Fig.Spec = {
         { name: "--yes", description: "Accept defaults without prompting" },
         {
           name: "--repair",
-          description: "Apply recommended repairs without prompting",
+          description: "Apply recommended repairs",
         },
         {
           name: "--fix",
@@ -2567,6 +3034,23 @@ const completionSpec: Fig.Spec = {
             "With --lint: run only the specified check id (repeatable)",
           args: { name: "id" },
           isRepeatable: true,
+        },
+        {
+          name: "--client-credentials",
+          description:
+            "Prepare local client credentials and runtime intent (requires --repair --non-interactive)",
+          args: { name: "source", isOptional: true },
+        },
+        {
+          name: "--replace-model",
+          description:
+            "With --fix: explicitly replace model refs using {from,to,accessProgram} (repeatable)",
+          args: { name: "json" },
+          isRepeatable: true,
+        },
+        {
+          name: "--full-integrity-check",
+          description: "Run full database integrity checks during migrations",
         },
       ],
     },
@@ -3021,12 +3505,14 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--before",
-              description: "Read/search before id",
+              description:
+                "Read/search before id (Matrix: nextBatch/prevBatch token from a previous read)",
               args: { name: "id" },
             },
             {
               name: "--after",
-              description: "Read/search after id",
+              description:
+                "Read/search after id (Matrix: nextBatch/prevBatch token from a previous read)",
               args: { name: "id" },
             },
             {
@@ -4435,8 +4921,21 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--code",
-              description: "Authorization code from the OAuth redirect",
+              description:
+                "Authorization code from an offline CLI OAuth redirect",
               args: { name: "code" },
+            },
+            {
+              name: "--issuer",
+              description:
+                "Exact iss value from that offline redirect (with --code)",
+              args: { name: "iss" },
+            },
+            {
+              name: "--callback-url",
+              description:
+                "Complete a running Gateway's sign-in with the full redirect URL",
+              args: { name: "url" },
             },
           ],
           args: { name: "name", description: "MCP server name" },
@@ -4593,12 +5092,20 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--timeout",
-              description: "Agent deadline in seconds",
+              description:
+                "Per-attempt deadline in seconds (default agents.defaults.timeoutSeconds, 48 hours; 0 disables it)",
               args: { name: "seconds" },
             },
             {
               name: "--json",
               description: "Emit the stable agent-exec JSON envelope",
+            },
+            {
+              name: "--config-override",
+              description:
+                "Overlay a JSON object on this run's config (repeatable; does not save changes)",
+              args: { name: "json" },
+              isRepeatable: true,
             },
           ],
           args: { name: "message", isOptional: true },
@@ -4612,8 +5119,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--message-file",
-          description:
-            "Read the agent message body from a UTF-8 file (max 4 MiB)",
+          description: "Read UTF-8 from a file, or - for stdin (max 4 MiB)",
           args: { name: "path", template: "filepaths" },
         },
         {
@@ -4703,7 +5209,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--timeout",
           description:
-            "Override agent command timeout (seconds, default 600 or config value)",
+            "Per-attempt deadline in seconds (default agents.defaults.timeoutSeconds, 48 hours; 0 disables it)",
           args: { name: "seconds" },
         },
       ],
@@ -4896,6 +5402,20 @@ const completionSpec: Fig.Spec = {
             },
             { name: "--json", description: "Output JSON summary" },
           ],
+        },
+        {
+          name: "render-blobster",
+          description: "Render a validated Blobster design JSON to SVG or PNG",
+          options: [
+            {
+              name: "--out",
+              description: "Output file path (.svg or .png)",
+              args: { name: "path", template: "filepaths" },
+              isRequired: true,
+            },
+            { name: "--json", description: "Output JSON summary" },
+          ],
+          args: { name: "design" },
         },
         {
           name: "delete",
@@ -5990,7 +6510,8 @@ const completionSpec: Fig.Spec = {
               options: [
                 {
                   name: "--agent",
-                  description: "Agent id (default: configured default agent)",
+                  description:
+                    "Agent id (default: the only configured agent; required when multiple agents are configured)",
                   args: { name: "id" },
                 },
               ],
@@ -6001,7 +6522,8 @@ const completionSpec: Fig.Spec = {
               options: [
                 {
                   name: "--agent",
-                  description: "Agent id (default: the only configured agent)",
+                  description:
+                    "Agent id (default: the only configured agent; required when multiple agents are configured)",
                   args: { name: "id" },
                 },
               ],
@@ -6017,7 +6539,8 @@ const completionSpec: Fig.Spec = {
               options: [
                 {
                   name: "--agent",
-                  description: "Agent id (default: configured default agent)",
+                  description:
+                    "Agent id (default: the only configured agent; required when multiple agents are configured)",
                   args: { name: "id" },
                 },
                 { name: "--yes", description: "Skip the confirmation prompt" },
@@ -6034,7 +6557,8 @@ const completionSpec: Fig.Spec = {
               options: [
                 {
                   name: "--agent",
-                  description: "Agent id (default: configured default agent)",
+                  description:
+                    "Agent id (default: the only configured agent; required when multiple agents are configured)",
                   args: { name: "id" },
                 },
                 {
@@ -6076,7 +6600,8 @@ const completionSpec: Fig.Spec = {
               options: [
                 {
                   name: "--agent",
-                  description: "Agent id (default: configured default agent)",
+                  description:
+                    "Agent id (default: the only configured agent; required when multiple agents are configured)",
                   args: { name: "id" },
                 },
                 {
@@ -6093,7 +6618,8 @@ const completionSpec: Fig.Spec = {
               options: [
                 {
                   name: "--agent",
-                  description: "Agent id (default: configured default agent)",
+                  description:
+                    "Agent id (default: the only configured agent; required when multiple agents are configured)",
                   args: { name: "id" },
                 },
                 {
@@ -6122,7 +6648,8 @@ const completionSpec: Fig.Spec = {
               options: [
                 {
                   name: "--agent",
-                  description: "Agent id (default: configured default agent)",
+                  description:
+                    "Agent id (default: the only configured agent; required when multiple agents are configured)",
                   args: { name: "id" },
                 },
                 {
@@ -6145,7 +6672,8 @@ const completionSpec: Fig.Spec = {
               options: [
                 {
                   name: "--agent",
-                  description: "Agent id (default: configured default agent)",
+                  description:
+                    "Agent id (default: the only configured agent; required when multiple agents are configured)",
                   args: { name: "id" },
                 },
                 {
@@ -6257,6 +6785,78 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "tools",
+      description: "Inspect and manage learned tool usage",
+      subcommands: [
+        {
+          name: "usage",
+          description: "Manage the usage-ranked tool index (admin only)",
+          subcommands: [
+            {
+              name: "status",
+              description: "Show current decayed scores and the last import",
+              options: [
+                {
+                  name: "--agent",
+                  description: "Agent ID",
+                  args: { name: "id" },
+                },
+                { name: "--json", description: "Output JSON" },
+                ...gatewayClientOptions,
+                {
+                  name: "--session",
+                  description:
+                    "Also inspect this session's frozen ranking snapshot",
+                  args: { name: "key" },
+                },
+                {
+                  name: "--limit",
+                  description: "Number of top tools (1–100)",
+                  args: { name: "count" },
+                },
+              ],
+            },
+            {
+              name: "import",
+              description:
+                "Import uncounted historical usage from retained transcripts",
+              options: [
+                {
+                  name: "--agent",
+                  description: "Agent ID",
+                  args: { name: "id" },
+                },
+                { name: "--json", description: "Output JSON" },
+                ...gatewayClientOptions,
+                {
+                  name: "--since",
+                  description: "Days of retained history (1–90)",
+                  args: { name: "days" },
+                },
+                {
+                  name: "--dry-run",
+                  description: "Preview without changing learned usage",
+                },
+              ],
+            },
+            {
+              name: "reset",
+              description: "Clear learned usage and discard pending counts",
+              options: [
+                {
+                  name: "--agent",
+                  description: "Agent ID",
+                  args: { name: "id" },
+                },
+                { name: "--json", description: "Output JSON" },
+                ...gatewayClientOptions,
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "telemetry",
       description: "Inspect and manage anonymous usage telemetry",
       subcommands: [
@@ -6349,6 +6949,16 @@ const completionSpec: Fig.Spec = {
                   args: { name: "id" },
                 },
                 { name: "--json", description: "Output JSON" },
+                {
+                  name: "--prompt-file",
+                  description:
+                    "Prompt file relative to the current directory (max 1 MiB)",
+                  args: { name: "path", template: "filepaths" },
+                },
+                {
+                  name: "--prompt-stdin",
+                  description: "Read a UTF-8 prompt from stdin (max 1 MiB)",
+                },
               ],
             },
             {
@@ -7743,15 +8353,21 @@ const completionSpec: Fig.Spec = {
       description:
         "Device pairing and auth tokens (for mobile app setup codes, use `openclaw qr` instead)",
       subcommands: [
-        { name: "list", description: "List pending and paired devices" },
+        {
+          name: "list",
+          description: "List pending and paired devices",
+          options: devicesGatewayOptions,
+        },
         {
           name: "join-code",
           description:
             "Mint a single-use node onboarding URL (not a mobile app setup code; use `openclaw qr` for that)",
+          options: devicesGatewayOptions,
         },
         {
           name: "remove",
           description: "Remove a paired device entry",
+          options: devicesGatewayOptions,
           args: { name: "deviceId", description: "Paired device id" },
         },
         {
@@ -7763,6 +8379,7 @@ const completionSpec: Fig.Spec = {
               description: "Also reject all pending pairing requests",
             },
             { name: "--yes", description: "Confirm destructive clear" },
+            ...devicesGatewayOptions,
           ],
         },
         {
@@ -7774,6 +8391,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "Show the most recent pending request to approve explicitly",
             },
+            ...devicesGatewayOptions,
           ],
           args: {
             name: "requestId",
@@ -7784,6 +8402,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "reject",
           description: "Reject a pending device pairing request",
+          options: devicesGatewayOptions,
           args: { name: "requestId", description: "Pending request id" },
         },
         {
@@ -7802,6 +8421,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "label" },
               isRequired: true,
             },
+            ...devicesGatewayOptions,
           ],
         },
         {
@@ -7830,6 +8450,7 @@ const completionSpec: Fig.Spec = {
               name: "--no-scopes",
               description: "Rotate with an empty scope set",
             },
+            ...devicesGatewayOptions,
           ],
         },
         {
@@ -7848,6 +8469,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "role" },
               isRequired: true,
             },
+            ...devicesGatewayOptions,
           ],
         },
       ],
@@ -7893,9 +8515,110 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "id",
+      description: "OpenClaw ID remote access of this machine's Gateway",
+      subcommands: [
+        {
+          name: "status",
+          description: "Show remote access, the claw's keys and publication",
+          options: idGatewayOptions,
+        },
+        {
+          name: "rebind",
+          description:
+            "Move this claw to new keys with its recovery kit (on this machine only)",
+          options: [
+            {
+              name: "--kit-stdin",
+              description:
+                "Read the recovery kit from stdin instead of a hidden prompt",
+            },
+            {
+              name: "--code",
+              description: "One-time link code from your OpenClaw ID account",
+              args: { name: "link-code" },
+            },
+            {
+              name: "--binding-seq",
+              description:
+                "Binding number to sign when Discovery can't be read (above every known binding)",
+              args: { name: "n" },
+            },
+            {
+              name: "--yes",
+              description: "Skip the confirmation (needs --kit-stdin)",
+            },
+            {
+              name: "--cancel",
+              description: "Delete keys staged by an unfinished move",
+            },
+            ...idGatewayOptions,
+          ],
+        },
+        {
+          name: "publish",
+          description: "Publish this claw to Discovery now",
+          options: [
+            {
+              name: "--code",
+              description: "One-time link code from your OpenClaw ID account",
+              args: { name: "code" },
+            },
+            ...idGatewayOptions,
+          ],
+        },
+        {
+          name: "unlink",
+          description:
+            "Unlink this claw from OpenClaw ID for good: members are removed and the name is retired (on this machine only)",
+          options: [
+            { name: "--yes", description: "Skip the confirmation" },
+            ...idGatewayOptions,
+          ],
+        },
+      ],
+    },
+    {
       name: "node",
       description: "Run and manage the headless node host service",
       subcommands: [
+        {
+          name: "join",
+          description: "Enroll this node with an OpenClaw ID invitation",
+          options: [
+            {
+              name: "--commands",
+              description:
+                "Advertise only these exact command ids (comma-separated; repeatable)",
+              args: { name: "ids" },
+              isRepeatable: true,
+            },
+            {
+              name: "--all-commands",
+              description:
+                "Advertise the full default command surface and forget any saved --commands allowlist",
+            },
+            {
+              name: "--service",
+              description: "Install and run the node host as an OS service",
+            },
+            {
+              name: "--discovery-url",
+              description:
+                "Discovery API origin (overrides the origin carried by the invitation link)",
+              args: { name: "url" },
+            },
+            {
+              name: "--display-name",
+              description: "Override node display name",
+              args: { name: "name" },
+            },
+          ],
+          args: {
+            name: "link",
+            description: "Invitation link (openclaw-node://...)",
+          },
+        },
         {
           name: "run",
           description: "Run the headless node host (foreground)",
@@ -7943,7 +8666,17 @@ const completionSpec: Fig.Spec = {
           name: "identity",
           description:
             "Print the node host device identity (device id + public key)",
-          options: [{ name: "--json", description: "Output JSON" }],
+          options: [
+            { name: "--json", description: "Output JSON" },
+            {
+              name: "--identity",
+              description: "Identity key: primary, node, or shareExtension",
+              args: {
+                name: "key",
+                suggestions: ["primary", "node", "shareExtension"],
+              },
+            },
+          ],
         },
         {
           name: "install",
@@ -7963,8 +8696,12 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--runtime",
-              description: "Service runtime (node|bun). Default: node",
-              args: { name: "runtime", suggestions: ["node", "bun"] },
+              description:
+                "Service runtime (node|bun|standalone). Default: node",
+              args: {
+                name: "runtime",
+                suggestions: ["node", "bun", "standalone"],
+              },
             },
             {
               name: "--runtime-path",
@@ -8037,6 +8774,11 @@ const completionSpec: Fig.Spec = {
           description: "Override the node display name",
           args: { name: "name" },
         },
+        {
+          name: "--discovery-url",
+          description: "Discovery API origin for an openclaw-node invitation",
+          args: { name: "url" },
+        },
       ],
       args: {
         name: "target",
@@ -8078,6 +8820,33 @@ const completionSpec: Fig.Spec = {
               description: "Only recreate browser containers",
             },
             { name: "--force", description: "Skip confirmation prompt" },
+          ],
+        },
+        {
+          name: "recover",
+          description:
+            "Preserve a selected guest artifact blocking workspace size reconciliation",
+          options: [
+            {
+              name: "--session",
+              description: "Exact managed workspace session key",
+              args: { name: "key", template: "folders" },
+              isRequired: true,
+            },
+            {
+              name: "--path",
+              description:
+                "Selected retained file relative to the guest workspace",
+              args: { name: "relative" },
+              isRequired: true,
+            },
+            {
+              name: "--recovery-id",
+              description:
+                "Reuse the recorded ID to inspect a previous attempt",
+              args: { name: "uuid" },
+            },
+            { name: "--json", description: "Output result as JSON" },
           ],
         },
         {
@@ -8157,6 +8926,11 @@ const completionSpec: Fig.Spec = {
               args: { name: "file", template: "filepaths" },
             },
             { name: "--json", description: "Output JSON" },
+            {
+              name: "--retry-preserved",
+              description:
+                "Retry a preserved checkout after repairing its cause",
+            },
           ],
           args: { name: "id", description: "Managed worktree id" },
         },
@@ -8584,7 +9358,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--command",
               description:
-                "Command payload run as sh -lc <shell> on the Gateway",
+                "Command payload run through the Gateway host shell (sh -lc, or cmd.exe on Windows)",
               args: { name: "shell" },
             },
             {
@@ -8600,7 +9374,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--command-env",
               description:
-                "Environment override for command payloads (repeatable)",
+                "Environment override for command payloads (repeatable; edit replaces all stored overrides)",
               args: { name: "KEY=VALUE" },
               isRepeatable: true,
             },
@@ -8631,7 +9405,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--model",
               description:
-                "Model override for agent jobs (provider/model or alias)",
+                "Model override for agent jobs (provider/model or alias; append @<profileId> to choose the job's account)",
               args: { name: "model" },
             },
             {
@@ -8717,6 +9491,7 @@ const completionSpec: Fig.Spec = {
             },
             { name: "--disabled", description: "Create job disabled" },
             ...gatewayClientOptions,
+            ...cronJobPolicyOptions,
           ],
           args: [
             {
@@ -8774,6 +9549,20 @@ const completionSpec: Fig.Spec = {
         {
           name: "get",
           description: "Get an automation as JSON",
+          options: [
+            {
+              name: "--json",
+              description:
+                "Explicit machine-output spelling (command results are JSON by default)",
+            },
+            ...gatewayClientOptions,
+          ],
+          args: { name: "id", description: "Job id" },
+        },
+        {
+          name: "bind",
+          description:
+            "Link a key-only automation to its parent conversation (ask the agent in that conversation)",
           options: [
             {
               name: "--json",
@@ -9094,7 +9883,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--command",
               description:
-                "Command payload run as sh -lc <shell> on the Gateway",
+                "Command payload run through the Gateway host shell (sh -lc, or cmd.exe on Windows)",
               args: { name: "shell" },
             },
             {
@@ -9110,7 +9899,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--command-env",
               description:
-                "Environment override for command payloads (repeatable)",
+                "Environment override for command payloads (repeatable; edit replaces all stored overrides)",
               args: { name: "KEY=VALUE" },
               isRepeatable: true,
             },
@@ -9141,7 +9930,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--model",
               description:
-                "Model override for agent jobs (provider/model or alias)",
+                "Model override for agent jobs (provider/model or alias; append @<profileId> to choose the job's account)",
               args: { name: "model" },
             },
             {
@@ -9331,6 +10120,32 @@ const completionSpec: Fig.Spec = {
               args: { name: "id" },
             },
             ...gatewayClientOptions,
+            ...cronJobPolicyOptions,
+            {
+              name: "--clear-active-hours",
+              description: "Remove the entire execution window",
+            },
+            {
+              name: "--clear-access",
+              description: "Remove the per-job Access selection",
+            },
+            {
+              name: "--clear-idle-only",
+              description: "Remove the per-job idle-only policy",
+            },
+            {
+              name: "--clear-delivery-target",
+              description: "Remove dynamic owner targeting",
+            },
+            {
+              name: "--clear-direct-policy",
+              description: "Remove the per-job direct-message policy",
+            },
+            {
+              name: "--failure-alert-thread-id",
+              description: "Thread ID for failure alerts",
+              args: { name: "id" },
+            },
           ],
           args: { name: "id", description: "Job id" },
         },
@@ -9472,9 +10287,18 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--preset",
-              description:
-                "Query preset: double-sends, retry-storms, cache-busting, ws-duplicate-frames, missing-ack, error-bursts",
-              args: { name: "name" },
+              description: "Query preset",
+              args: {
+                name: "name",
+                suggestions: [
+                  "double-sends",
+                  "retry-storms",
+                  "cache-busting",
+                  "ws-duplicate-frames",
+                  "missing-ack",
+                  "error-bursts",
+                ],
+              },
               isRequired: true,
             },
             { name: "--json", description: "Print machine-readable JSON" },
@@ -9678,6 +10502,23 @@ const completionSpec: Fig.Spec = {
       options: qrCliOptions,
     },
     {
+      name: "pair",
+      description: "Approve a browser showing a pairing code",
+      options: [
+        {
+          name: "--yes",
+          description: "Approve without asking; details are still printed",
+        },
+        { name: "--json", description: "Output JSON (requires --yes)" },
+        ...gatewayClientOptions,
+      ],
+      args: {
+        name: "code",
+        description:
+          "Code shown in the browser, for example work:ABCD-EFGH or ABCD-EFGH",
+      },
+    },
+    {
       name: "clawbot",
       description: "Legacy clawbot command aliases",
       subcommands: [
@@ -9787,7 +10628,8 @@ const completionSpec: Fig.Spec = {
             { name: "--all", description: "Inspect all plugins" },
             {
               name: "--runtime",
-              description: "Load plugin runtime for hooks/tools/diagnostics",
+              description:
+                "Load plugin runtime in this CLI process; include running Gateway status when available",
             },
             { name: "--json", description: "Print JSON" },
           ],
@@ -9820,7 +10662,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--wait",
               description:
-                "Wait for admitted work without a deadline; Ctrl-C cancels the wait",
+                "Wait up to 10 minutes for admitted work; blocks new agent runs; Ctrl-C cancels",
             },
             {
               name: "--json",
@@ -9852,7 +10694,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "install",
           description:
-            "Install a plugin or hook pack (path, archive, npm spec, git repo, clawhub:package, or marketplace entry)",
+            "Install a plugin or hook pack (ClawHub by default; npm:, git:, path, archive, or marketplace)",
           options: [
             {
               name: ["-l", "--link"],
@@ -9985,6 +10827,19 @@ const completionSpec: Fig.Spec = {
               name: "--entry",
               description: "Plugin entry module relative to --root",
               args: { name: "path", template: "filepaths" },
+            },
+            { name: "--json", description: "Print JSON" },
+          ],
+        },
+        {
+          name: "lint",
+          description:
+            "Inspect runtime compatibility without executing plugin code",
+          options: [
+            {
+              name: "--root",
+              description: "Plugin package root",
+              args: { name: "path", template: "folders" },
             },
             { name: "--json", description: "Print JSON" },
           ],
@@ -11249,7 +12104,10 @@ const completionSpec: Fig.Spec = {
             {
               name: "list",
               description: "List learned skills and archived skills",
-              options: [{ name: "--json", description: "Output as JSON" }],
+              options: [
+                { name: "--json", description: "Output as JSON" },
+                ...skillsWorkshopAgentOptions,
+              ],
             },
             {
               name: "changes",
@@ -11261,6 +12119,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "n" },
                 },
                 { name: "--json", description: "Output as JSON" },
+                ...skillsWorkshopAgentOptions,
               ],
             },
             {
@@ -11279,6 +12138,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "id" },
                 },
                 { name: "--json", description: "Output as JSON" },
+                ...skillsWorkshopAgentOptions,
               ],
               args: { name: "name", description: "Skill name" },
             },
@@ -11293,6 +12153,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "text" },
                 },
                 { name: "--json", description: "Output as JSON" },
+                ...skillsWorkshopAgentOptions,
               ],
               args: { name: "name", description: "Skill name" },
             },
@@ -11306,6 +12167,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "id" },
                 },
                 { name: "--json", description: "Output as JSON" },
+                ...skillsWorkshopAgentOptions,
               ],
               args: { name: "name", description: "Skill name" },
             },
@@ -11367,6 +12229,52 @@ const completionSpec: Fig.Spec = {
       name: "update",
       description: "Update OpenClaw and inspect update channel status",
       subcommands: [
+        {
+          name: "check-release",
+          description:
+            "Check a staged release without changing configuration or state",
+          options: [{ name: "--json", description: "Output result as JSON" }],
+        },
+        {
+          name: "publish-app",
+          description:
+            "Publish this app-seeded release for the Gateway's next start (run by OpenClaw.app)",
+          options: [
+            {
+              name: "--service-runtime",
+              description: "Stable Bun executable the converted service runs",
+              args: { name: "path", template: "filepaths" },
+            },
+            { name: "--json", description: "Output result as JSON" },
+          ],
+        },
+        {
+          name: "plugins",
+          description:
+            "Update installed plugins for this release (run by openclaw update)",
+          options: [
+            {
+              name: "--channel",
+              description: "Update channel the plugins follow",
+              args: {
+                name: "channel",
+                suggestions: ["stable", "extended-stable", "beta", "dev"],
+              },
+              isRequired: true,
+            },
+            {
+              name: "--timeout",
+              description: "Budget for plugin maintenance in seconds",
+              args: { name: "seconds" },
+              isRequired: true,
+            },
+            {
+              name: "--accept-capabilities",
+              description: "Accept widened plugin capabilities",
+            },
+            { name: "--json", description: "Output result as JSON" },
+          ],
+        },
         {
           name: "adopt-immutable",
           description:
@@ -11475,6 +12383,13 @@ const completionSpec: Fig.Spec = {
               description:
                 "Acknowledge permanent loss of the selected rollback originals",
             },
+            {
+              name: "--include-unmanifested",
+              description:
+                "Explicitly select one known unmanifested original or orphan capture (repeatable)",
+              args: { name: "path", template: "filepaths" },
+              isRepeatable: true,
+            },
           ],
         },
         {
@@ -11509,6 +12424,11 @@ const completionSpec: Fig.Spec = {
               description:
                 "Skip updater restart (package Gateways may restart themselves)",
             },
+            {
+              name: "--full-integrity-check",
+              description:
+                "Run full database integrity checks during migrations",
+            },
           ],
         },
         {
@@ -11524,6 +12444,11 @@ const completionSpec: Fig.Spec = {
               description: "Set an overall update budget in seconds",
               args: { name: "seconds" },
             },
+            {
+              name: "--full-integrity-check",
+              description:
+                "Unavailable for prepared-release updates; use openclaw doctor --fix --full-integrity-check",
+            },
           ],
         },
         {
@@ -11533,7 +12458,8 @@ const completionSpec: Fig.Spec = {
             { name: "--json", description: "Output result as JSON" },
             {
               name: "--timeout",
-              description: "Timeout for update checks in seconds (default: 3)",
+              description:
+                "Check timeout (default: shared 30s; longer values extend it)",
               args: { name: "seconds" },
             },
           ],
@@ -11572,7 +12498,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--timeout",
-          description: "Set a per-step deadline in seconds",
+          description: "Set an overall update budget in seconds",
           args: { name: "seconds" },
         },
         {
@@ -11594,11 +12520,16 @@ const completionSpec: Fig.Spec = {
         {
           name: "--reapply-local-overrides",
           description:
-            "Replay trusted packaged dist edits when the target baseline is unchanged",
+            "Compatibility option; prepared releases require saving and manually reapplying local dist edits",
         },
         {
           name: "--accept-capabilities",
           description: "Accept widened plugin capabilities",
+        },
+        {
+          name: "--full-integrity-check",
+          description:
+            "Unavailable for prepared-release updates; use openclaw doctor --fix --full-integrity-check",
         },
       ],
     },
@@ -13084,6 +14015,75 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "crabbox",
+      description: "Run model-backed commands and manage Crabbox warm images",
+      subcommands: [
+        {
+          name: "warm-images",
+          description:
+            "Inspect local warm-image ownership or acknowledge manual provider cleanup",
+          options: [
+            {
+              name: "--json",
+              description: "Print local warm-image records as JSON",
+            },
+            {
+              name: "--recover",
+              description:
+                "Clear the exact capture or legacy allocation shown by inspection after manual cleanup",
+              args: { name: "selector" },
+            },
+            {
+              name: "--acknowledge-provider-cleanup",
+              description:
+                "Confirm owning processes and recovered workers are stopped and provider artifacts are reconciled",
+            },
+          ],
+        },
+        {
+          name: "run",
+          description:
+            "Run a foreground command on an exclusive Linux lease using a protected model credential",
+          options: [
+            {
+              name: "--id",
+              description: "Existing, exclusively owned Crabbox lease",
+              args: { name: "lease" },
+              isRequired: true,
+            },
+            {
+              name: "--model",
+              description: "Configured OpenAI-compatible API-key model",
+              args: { name: "provider/model" },
+              isRequired: true,
+            },
+            {
+              name: "--provider",
+              description:
+                "Crabbox backend override; otherwise use the lease's provider",
+              args: { name: "provider" },
+            },
+            {
+              name: "--binary",
+              description:
+                "Preferred Crabbox binary (managed release used if outdated)",
+              args: { name: "path", template: "filepaths" },
+            },
+            {
+              name: "--timeout",
+              description: "Total command and setup deadline in seconds",
+              args: { name: "seconds" },
+            },
+          ],
+          args: {
+            name: "command",
+            description: "Remote executable and arguments, following --",
+            isVariadic: true,
+          },
+        },
+      ],
+    },
+    {
       name: "memory",
       description: "Search, inspect, and reindex memory files",
       subcommands: [
@@ -14020,7 +15020,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--status",
               description: "Filter by status",
-              args: { name: "status" },
+              args: { name: "status", suggestions: workboardStatuses },
             },
             {
               name: "--include-archived",
@@ -14041,7 +15041,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--status",
               description: "Initial status",
-              args: { name: "status" },
+              args: { name: "status", suggestions: workboardStatuses },
             },
             {
               name: "--priority",
@@ -14076,7 +15076,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--status",
               description: "Target status",
-              args: { name: "status" },
+              args: { name: "status", suggestions: workboardStatuses },
               isRequired: true,
             },
             { name: "--json", description: "Print JSON" },
@@ -14117,19 +15117,23 @@ const completionSpec: Fig.Spec = {
           name: "status",
           description:
             "Show the running Gateway's relay connection and grant count",
+          options: mcpRelayOptions,
         },
         {
           name: "pair",
           description:
             "Issue a single-use pairing code for a remote MCP client",
+          options: mcpRelayOptions,
         },
         {
           name: "grants",
           description: "List the running Gateway's MCP client grants",
+          options: mcpRelayOptions,
         },
         {
           name: "revoke",
           description: "Revoke a client grant locally and notify the relay",
+          options: mcpRelayOptions,
           args: { name: "grantId" },
         },
       ],

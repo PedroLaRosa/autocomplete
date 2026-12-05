@@ -1,4 +1,4 @@
-// Taplo CLI (taplo-cli) v0.10.0 (crates.io latest = Homebrew = GitHub tag release-taplo-cli-0.10.0, 2026-11-20).
+// Taplo CLI (taplo-cli) v0.10.0 (crates.io latest = Homebrew = GitHub tag release-taplo-cli-0.10.0, 2026-12-04).
 // Source: clap derive definitions in taplo-cli-0.10.0 (src/args.rs, src/commands/*.rs) and the formatter
 // option list in crates/taplo/src/formatter/mod.rs, read statically from the crate/repo (binary not run).
 // Official release builds use the default cargo features, so lint, lsp, completions and toml-test are all present.

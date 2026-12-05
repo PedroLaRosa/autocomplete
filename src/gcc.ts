@@ -1,4 +1,4 @@
-// GCC v16.2.0 (git tag releases/gcc-16.2.0 of gcc-mirror/gcc, same as the Homebrew gcc formula; DATESTAMP 20260807, i.e. released 2026-08-07; checked 2026-11-20). Source: that tag, read statically (the gcc binary was not run):
+// GCC v16.2.0 (git tag releases/gcc-16.2.0 of gcc-mirror/gcc, same as the Homebrew gcc formula; DATESTAMP 20260807, i.e. released 2026-08-07; checked 2026-12-04). Source: that tag, read statically (the gcc binary was not run):
 // gcc/common.opt, gcc/c-family/c.opt, gcc/params.opt, gcc/analyzer/analyzer.opt, gcc/lto/lang.opt, gcc/config/linux.opt, gcc/config/gnu-user.opt and gcc/config/i386/i386.opt for option names, argument kinds, enum values and --help text;
 // gcc/doc/invoke.texi (plus cppopts.texi, cppdiropts.texi) for driver options, descriptions of options without --help text and the -march/-mtune CPU names.
 // Scope: language-independent and C/Objective-C options plus the x86 back end's -m options. Other back ends and Fortran/D/Ada/Go-only options are left out; C++-only options live in src/g++.ts, which builds on gccBase.

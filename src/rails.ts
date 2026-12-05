@@ -1,4 +1,4 @@
-// Rails v8.1.4.1 (RubyGems rails gem and git tag v8.1.4.1, released 2026-11-04; re-verified 2026-11-20). Source: railties v8.1.4.1 lib/rails/commands/* (all Thor commands), generators (app_base.rb, app_generator.rb, plugin_generator.rb, base.rb), commands/help/USAGE; rake tasks from railties/activerecord v8.1.4.1 and rake 13.4.2 lib/rake/application.rb (rake CLI options). Not run: read statically
+// Rails v8.1.4.1 (RubyGems rails gem and git tag v8.1.4.1, released 2026-11-04; re-verified 2026-12-04). Source: railties v8.1.4.1 lib/rails/commands/* (all Thor commands), generators (app_base.rb, app_generator.rb, plugin_generator.rb, base.rb), commands/help/USAGE; rake tasks from railties/activerecord v8.1.4.1 and rake 13.4.2 lib/rake/application.rb (rake CLI options). Not run: read statically
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const RB_ICON =

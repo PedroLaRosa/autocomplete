@@ -1,7 +1,8 @@
-// Vercel CLI v66.5.0 (npm "latest", published 2026-11-19, checked 2026-11-20).
+// Vercel CLI v68.6.0 (npm "latest", published 2026-12-03, checked 2026-12-04).
 // Source: command structs (`commandsStructs`, `globalCommandOptions`) read
-// statically (parsed, never executed) from the @vercel/cli-support@66.5.0
-// bundle, the JS build of the CLI, and diffed against 66.2.0. Hidden
+// statically (parsed, never executed) from the @vercel/cli-support@68.6.0
+// bundle, the JS build of the CLI, diffed against 66.5.0, and cross-checked
+// against the 610 help pages in vercel@68.6.0's help.json. Hidden
 // experimental commands (`board`) are only stubbed.
 
 // `--json` output shapes ({envs:[{key}]}, {domains:[{name}]}, {teams:[{slug}]})
@@ -531,6 +532,224 @@ const cursorOption: Fig.Option = {
     name: "string",
   },
   deprecated: true,
+};
+
+const confirmNameOption: Fig.Option = {
+  name: "--confirm-name",
+  description: "Approve the removal by naming the rule ID",
+  args: {
+    name: "name",
+  },
+};
+
+const capabilityOption: Fig.Option = {
+  name: "--capability",
+  description:
+    "Model capability, such as tool-use, reasoning, or vision, repeatable",
+  args: {
+    name: "capability",
+    // MODEL_CAPABILITIES in the CLI source: the values the API accepts.
+    suggestions: [
+      "audio-input",
+      "explicit-caching",
+      "file-input",
+      "image-generation",
+      "implicit-caching",
+      "music",
+      "reasoning",
+      "sound-effects",
+      "structured-output",
+      "tool-use",
+      "video-generation",
+      "vision",
+      "web-search",
+      "websocket-realtime",
+    ],
+  },
+  isRepeatable: true,
+};
+
+const effectsDigestOption: Fig.Option = {
+  name: "--effects-digest",
+  description: "The effects digest from the preview",
+  args: {
+    name: "digest",
+  },
+};
+
+const remoteOption: Fig.Option = {
+  name: "--remote",
+  description:
+    "Git remote of the repository (default: the only remote; prompts when multiple exist)",
+  args: {
+    name: "name",
+  },
+};
+
+const valueOption: Fig.Option = {
+  name: "--value",
+  description: "Value of the variable; pass `-` to read it from stdin",
+  args: {
+    name: "value",
+  },
+};
+
+const driveOption: Fig.Option = {
+  name: "--drive",
+  description: "Name of the drive that owns the snapshot (required)",
+  args: {
+    name: "drive",
+  },
+};
+
+const snapshotOption: Fig.Option = {
+  name: "--snapshot",
+  description: "Drive snapshot to read from (default: the live drive)",
+  args: {
+    name: "snapshot",
+  },
+};
+
+const sourceProjectOption: Fig.Option = {
+  name: "--source-project",
+  description: "Project that owns the flags (default: linked project)",
+  args: {
+    name: "name-or-id",
+  },
+};
+
+const projectOption4: Fig.Option = {
+  name: ["-p", "--project"],
+  description: "Deprecated alias for `--source-project`",
+  args: {
+    name: "name-or-id",
+  },
+  deprecated: true,
+};
+
+const bodyOption: Fig.Option = {
+  name: "--body",
+  description: "Deprecated alias for `--file`",
+  args: {
+    name: "path",
+    template: "filepaths",
+  },
+  deprecated: true,
+};
+
+const nameOption2: Fig.Option = {
+  name: "--name",
+  description: "Name of the OIDC policy",
+  args: {
+    name: "name",
+  },
+};
+
+const accessOption2: Fig.Option = {
+  name: "--access",
+  description:
+    "Access to Vercel Container Registry: read or read-write (vercel-container-registry only)",
+  args: {
+    name: "access",
+    suggestions: ["read", "read-write"],
+  },
+};
+
+const ssoOption: Fig.Option = {
+  name: "--sso",
+  description: "Apply action to Vercel Authentication",
+};
+
+const scanOption: Fig.Option = {
+  name: "--scan",
+  description:
+    "Only list vulnerabilities this scan found, by its scan ID, in whatever status the other filters allow",
+  args: {
+    name: "scan",
+  },
+};
+
+const projectOption5: Fig.Option = {
+  name: ["-p", "--project"],
+  description:
+    "Scan the code this project deploys from its GitHub repository (default: linked project)",
+  args: {
+    name: "name-or-id",
+  },
+};
+
+const repositoryOption: Fig.Option = {
+  name: "--repository",
+  description:
+    "Scan a whole GitHub repository (<owner>/<repo>), including code that no project deploys",
+  args: {
+    name: "repository",
+  },
+};
+
+const skipCacheOption: Fig.Option = {
+  name: "--skip-cache",
+  description: "Also scan code that an earlier deep scan already covered",
+};
+
+const noWaitOption: Fig.Option = {
+  name: "--no-wait",
+  description:
+    "Don't wait for the plan: exit once the scan is accepted, with its ID",
+};
+
+const timeoutOption: Fig.Option = {
+  name: "--timeout",
+  description:
+    "How long to wait for the plan, as a duration with a unit such as 30s or 2m (default: 5m)",
+  args: {
+    name: "duration",
+  },
+};
+
+const networkOption: Fig.Option = {
+  name: "--network",
+  description:
+    "Complete dedicated Secure Compute network ID; mutually exclusive with --project",
+  args: {
+    name: "network",
+  },
+};
+
+const noWaitOption2: Fig.Option = {
+  name: "--no-wait",
+  description: "Return once the API accepts the change",
+};
+
+const timeoutOption2: Fig.Option = {
+  name: "--timeout",
+  description: "Maximum time to wait, such as 30s or 5m (default: 5m)",
+  args: {
+    name: "duration",
+  },
+};
+
+const privateDnsOption: Fig.Option = {
+  name: "--private-dns",
+  description:
+    "Enable private DNS; use --no-private-dns to disable it on update",
+};
+
+const confirmNameOption2: Fig.Option = {
+  name: "--confirm-name",
+  description: "Approve the change by naming the full endpoint ID",
+  args: {
+    name: "name",
+  },
+};
+
+const revisionOption: Fig.Option = {
+  name: "--revision",
+  description:
+    "Act only on this revision, as `inspect` prints it (`sha256:…`, or at least its first 6 characters); fails if the request has changed since (default: the current revision)",
+  args: {
+    name: "revision",
+  },
 };
 
 const completionSpec: Fig.Spec = {
@@ -1063,7 +1282,18 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "id",
               },
-              options: [yesOption, formatOption, jsonOption],
+              options: [
+                {
+                  name: "--confirm-name",
+                  description: "Approve the revoke by naming the API key ID",
+                  args: {
+                    name: "name",
+                  },
+                },
+                yesOption2,
+                formatOption,
+                jsonOption,
+              ],
             },
           ],
         },
@@ -1094,6 +1324,14 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 {
+                  name: "--increase",
+                  description:
+                    "Dollars to add to the current budget, or to the scope's default budget if it has none (team, project, and user budgets)",
+                  args: {
+                    name: "usd",
+                  },
+                },
+                {
                   name: "--limit",
                   description: "Deprecated alias for `--amount`",
                   args: {
@@ -1104,7 +1342,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--refresh-period",
                   description:
-                    "Budget refresh cadence: daily, weekly, monthly, or none (default: monthly)",
+                    "Budget refresh cadence: daily, weekly, monthly, or none (default: monthly; with --increase, the current cadence)",
                   args: {
                     name: "period",
                     suggestions: ["daily", "weekly", "monthly", "none"],
@@ -1188,7 +1426,15 @@ const completionSpec: Fig.Spec = {
                 },
               ],
               options: [
-                yesOption,
+                {
+                  name: "--confirm-name",
+                  description:
+                    "Approve the removal by naming what the budget is on: the team, project, user, or API key, or the scope with --default",
+                  args: {
+                    name: "name",
+                  },
+                },
+                yesOption2,
                 {
                   name: "--message",
                   description:
@@ -1259,7 +1505,17 @@ const completionSpec: Fig.Spec = {
                   args: {
                     name: "scope",
                   },
-                  options: [yesOption, formatOption],
+                  options: [
+                    {
+                      name: "--confirm-name",
+                      description: "Approve the removal by naming the scope",
+                      args: {
+                        name: "name",
+                      },
+                    },
+                    yesOption2,
+                    formatOption,
+                  ],
                 },
               ],
               hidden: true,
@@ -1380,7 +1636,12 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "ruleId",
               },
-              options: [yesOption, formatOption, jsonOption],
+              options: [
+                confirmNameOption,
+                yesOption2,
+                formatOption,
+                jsonOption,
+              ],
             },
           ],
         },
@@ -1848,6 +2109,7 @@ const completionSpec: Fig.Spec = {
                         name: "provider",
                       },
                     },
+                    capabilityOption,
                     {
                       name: "--label",
                       description:
@@ -1924,6 +2186,15 @@ const completionSpec: Fig.Spec = {
                       args: {
                         name: "number",
                       },
+                    },
+                    {
+                      ...capabilityOption,
+                      description:
+                        "Model capability, such as tool-use, reasoning, or vision, repeatable. Replaces every capability",
+                    },
+                    {
+                      name: "--no-capability",
+                      description: "Remove every capability",
                     },
                     {
                       name: "--label",
@@ -2592,7 +2863,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "alerts",
-      description: "List alert groups or inspect a group",
+      description: "List alert groups, inspect, acknowledge, or mute them",
       options: [
         {
           name: "--type",
@@ -2616,13 +2887,37 @@ const completionSpec: Fig.Spec = {
             "Show team-wide alerts (ignore linked project auto-scoping)",
         },
         {
+          name: "--view",
+          description:
+            "List only `acknowledged` or `muted` alert groups, newest event first",
+          args: {
+            name: "view",
+            suggestions: ["acknowledged", "muted"],
+          },
+        },
+        {
           name: "--ai",
           description:
             "Print AI-focused sections (title, resolved time, summary, key findings) instead of table output",
         },
-        sinceOption3,
+        {
+          name: ["-s", "--since"],
+          description:
+            "Start time: ISO 8601 or relative, like 1h or 7d (default: 24h ago, or the last 3 months with --view)",
+          args: {
+            name: "time",
+          },
+        },
         untilOption,
         limitOption,
+        {
+          name: "--next",
+          description:
+            "Show the next page using the cursor from the previous output (with --view)",
+          args: {
+            name: "cursor",
+          },
+        },
         formatOption,
         jsonOption,
       ],
@@ -2653,6 +2948,80 @@ const completionSpec: Fig.Spec = {
               description:
                 "Use team-wide scope (ignore linked project auto-scoping)",
             },
+          ],
+        },
+        {
+          name: "acknowledge",
+          description: "Acknowledge an alert group",
+          args: {
+            name: "group",
+          },
+          options: [formatOption, jsonOption],
+        },
+        {
+          name: "unacknowledge",
+          description: "Remove the acknowledgement from an alert group",
+          args: {
+            name: "group",
+          },
+          options: [formatOption, jsonOption],
+        },
+        {
+          name: "mute",
+          description: "Mute an alert group's detections",
+          args: {
+            name: "group",
+          },
+          options: [
+            {
+              name: "--confirm-name",
+              description:
+                "Approve changing mute rules for this alert group ID",
+              args: {
+                name: "name",
+              },
+            },
+            effectsDigestOption,
+            {
+              name: "--duration",
+              description:
+                "How long the mute lasts, from 1m to 365d (for example 1h, 8h, 7d), or `forever` (default: 24h)",
+              args: {
+                name: "duration",
+                suggestions: ["1h", "8h", "24h", "7d", "forever"],
+              },
+            },
+            {
+              name: "--detection",
+              description:
+                "Mute only this detection's pattern instead of every detection in the group",
+              args: {
+                name: "detection",
+              },
+            },
+            formatOption,
+            jsonOption,
+          ],
+        },
+        {
+          name: "unmute",
+          description:
+            "Remove every mute created from an alert group, including rules created by other users",
+          args: {
+            name: "group",
+          },
+          options: [
+            {
+              name: "--confirm-name",
+              description:
+                "Approve removing mute rules for this alert group ID",
+              args: {
+                name: "name",
+              },
+            },
+            effectsDigestOption,
+            formatOption,
+            jsonOption,
           ],
         },
       ],
@@ -2859,7 +3228,7 @@ const completionSpec: Fig.Spec = {
             {
               name: ["-s", "--since"],
               description:
-                "Start time: YYYY-MM-DD (midnight LA time), ISO 8601, or relative, like 7d (default: start of the current billing cycle)",
+                "Start time: YYYY-MM-DD (midnight LA time), ISO 8601, or relative, like 7d (default: start of the current billing cycle, or 30 days ago on Hobby)",
               args: {
                 name: "time",
               },
@@ -2897,19 +3266,23 @@ const completionSpec: Fig.Spec = {
             {
               name: "--group-by",
               description:
-                "Group usage by a dimension instead of aggregated totals (project, region)",
+                "Group usage by a dimension instead of aggregated totals (project, region, team)",
               args: {
                 name: "dimension",
+                suggestions: ["project", "region", "team"],
+              },
+            },
+            {
+              name: "--organization",
+              description:
+                "Show usage for the whole organization, by organization slug or ID, from any team",
+              args: {
+                name: "organization",
               },
             },
             formatOption,
             jsonOption,
           ],
-        },
-        {
-          name: "contract",
-          description: "Show contract information for all billing periods",
-          options: [formatOption, jsonOption],
         },
         {
           name: ["budgets", "budget"],
@@ -3026,7 +3399,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--pause",
                   description:
-                    "Pause at 100% of the budget amount: all projects for a team budget, or the project for a project budget",
+                    "Pause at 100% of the budget amount: all projects for a team budget, the project for a project budget, or the product's usage for a product that can pause",
                 },
                 {
                   name: "--no-pause",
@@ -3076,7 +3449,15 @@ const completionSpec: Fig.Spec = {
                     name: "product",
                   },
                 },
-                yesOption,
+                {
+                  name: "--confirm-name",
+                  description:
+                    "Approve the removal by naming what the budget is on: the team, organization, project, or product",
+                  args: {
+                    name: "name",
+                  },
+                },
+                yesOption2,
                 formatOption,
                 jsonOption,
               ],
@@ -3236,6 +3617,11 @@ const completionSpec: Fig.Spec = {
                   args: {
                     name: "number",
                   },
+                },
+                {
+                  name: ["-a", "--all"],
+                  description:
+                    "Include void invoices with the default statuses",
                 },
                 nextOption,
                 jsonOption,
@@ -4145,7 +4531,11 @@ const completionSpec: Fig.Spec = {
           description:
             "Mark cached content matching a tag or source image as stale for background revalidation",
           options: [
-            yesOption,
+            {
+              name: ["-y", "--yes"],
+              description:
+                "Accepted for scripts. Invalidating never asks for confirmation",
+            },
             projectOption,
             {
               name: "--tag",
@@ -4436,7 +4826,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "logs",
           description:
-            "Show task logs for a Vercel CI run (default: the run for the current commit)",
+            "Show task logs for a Vercel CI run, or its setup log if setup failed (default: the run for the current commit)",
           args: {
             name: "run",
             isOptional: true,
@@ -4502,7 +4892,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "grep",
           description:
-            "Search the task logs of recent Vercel CI runs for the current repository (default: the last 20 runs on the current branch)",
+            "Search the task and setup logs of recent Vercel CI runs for the current repository (default: the last 20 runs on the current branch)",
           args: {
             name: "text",
           },
@@ -4573,6 +4963,70 @@ const completionSpec: Fig.Spec = {
             },
             formatOption,
             jsonOption,
+          ],
+        },
+        {
+          name: "env",
+          description:
+            "Manage the environment variables Vercel CI runs use for the current repository",
+          subcommands: [
+            {
+              name: ["list", "ls"],
+              description:
+                "List the environment variables Vercel CI runs use for the current repository",
+              options: [remoteOption, jsonOption],
+            },
+            {
+              name: "add",
+              description:
+                "Add an environment variable to the Vercel CI runs of the current repository",
+              args: {
+                name: "name",
+              },
+              options: [
+                {
+                  name: "--type",
+                  description:
+                    "Store the variable as `secret` (write-only) or `config` (readable through the API) (default: secret)",
+                  args: {
+                    name: "type",
+                    suggestions: ["secret", "config"],
+                  },
+                },
+                valueOption,
+                remoteOption,
+                jsonOption,
+              ],
+            },
+            {
+              name: "update",
+              description:
+                "Replace the value of a Vercel CI environment variable of the current repository",
+              args: {
+                name: "name",
+              },
+              options: [valueOption, remoteOption, jsonOption],
+            },
+            {
+              name: ["remove", "rm"],
+              description:
+                "Remove an environment variable from the Vercel CI runs of the current repository",
+              args: {
+                name: "name",
+              },
+              options: [
+                {
+                  name: "--confirm-name",
+                  description: "Approve the removal by naming the variable",
+                  args: {
+                    name: "name",
+                  },
+                },
+                yesOption2,
+                remoteOption,
+                jsonOption,
+              ],
+            },
           ],
         },
       ],
@@ -5121,6 +5575,162 @@ const completionSpec: Fig.Spec = {
             },
           ],
         },
+        {
+          name: "snapshot",
+          description: "Create a named, read-only snapshot of a drive",
+          args: [
+            {
+              name: "drive",
+            },
+            {
+              name: "snapshot",
+            },
+          ],
+          options: [projectOption, jsonOption],
+        },
+        {
+          name: "snapshots",
+          description: "Manage drive snapshots",
+          options: [projectOption, jsonOption],
+          subcommands: [
+            {
+              name: ["list", "ls"],
+              description: "List snapshots for a drive",
+              args: {
+                name: "drive",
+              },
+              options: [
+                projectOption,
+                jsonOption,
+                {
+                  name: ["-n", "--limit"],
+                  description:
+                    "Number of snapshots to return, up to 50 (default: 50)",
+                  args: {
+                    name: "number",
+                  },
+                },
+                nextOption,
+                {
+                  name: "--name-prefix",
+                  description: "Filter snapshots by name prefix",
+                  args: {
+                    name: "prefix",
+                  },
+                },
+                {
+                  name: "--sort-by",
+                  description: "Sort by name or createdAt (default: name)",
+                  args: {
+                    name: "field",
+                    suggestions: ["name", "createdAt"],
+                  },
+                },
+                {
+                  name: "--sort-order",
+                  description: "Sort order: asc or desc (default: desc)",
+                  args: {
+                    name: "order",
+                    suggestions: ["asc", "desc"],
+                  },
+                },
+              ],
+            },
+            {
+              name: "fork",
+              description: "Create a writable drive from a snapshot",
+              args: [
+                {
+                  name: "snapshot",
+                },
+                {
+                  name: "name",
+                },
+              ],
+              options: [projectOption, jsonOption, driveOption],
+            },
+            {
+              name: ["delete", "rm", "del"],
+              description: "Permanently delete a drive snapshot",
+              args: {
+                name: "snapshot",
+              },
+              options: [
+                projectOption,
+                jsonOption,
+                driveOption,
+                {
+                  name: "--confirm-name",
+                  description:
+                    "Approve deletion by repeating the snapshot name",
+                  args: {
+                    name: "name",
+                  },
+                  isRepeatable: true,
+                },
+                effectsDigestOption,
+              ],
+            },
+          ],
+        },
+        {
+          name: "files",
+          description: "Read files in a drive",
+          options: [jsonOption],
+          subcommands: [
+            {
+              name: ["list", "ls"],
+              description: "List files and directories in a drive",
+              args: [
+                {
+                  name: "drive",
+                  description: "Name of the drive",
+                },
+                {
+                  name: "path",
+                  description: "Directory to list (default: /)",
+                  isOptional: true,
+                },
+              ],
+              options: [
+                projectOption,
+                jsonOption,
+                {
+                  name: "--recursive",
+                  description: "List everything below the directory",
+                },
+                snapshotOption,
+                {
+                  name: ["-n", "--limit"],
+                  description:
+                    "Number of entries to return, up to 10000 (default: 1000)",
+                  args: {
+                    name: "number",
+                  },
+                },
+                nextOption,
+              ],
+            },
+            {
+              name: "inspect",
+              description:
+                "Show the type, size, mode, modification time, and link target of a file in a drive",
+              args: [
+                {
+                  name: "drive",
+                  description: "Name of the drive",
+                },
+                {
+                  name: "path",
+                  description:
+                    "Path of the file in the drive, such as /data/report.csv",
+                },
+              ],
+              options: [projectOption, jsonOption, snapshotOption],
+            },
+          ],
+          hidden: true,
+        },
       ],
       options: [jsonOption],
     },
@@ -5453,10 +6063,13 @@ const completionSpec: Fig.Spec = {
           options: [
             projectOption,
             {
-              name: ["-y", "--yes"],
-              description:
-                "Skip the confirmation prompt when deleting a deploy hook",
+              name: "--confirm-name",
+              description: "Approve the deletion by naming the deploy hook ID",
+              args: {
+                name: "name",
+              },
             },
+            yesOption2,
           ],
         },
       ],
@@ -6065,7 +6678,7 @@ const completionSpec: Fig.Spec = {
     {
       name: ["drains", "drain"],
       description:
-        "Manage drains for logs, traces, analytics, and speed insights",
+        "Manage drains for logs, traces, analytics, Speed Insights, Connect, and audit logs",
       subcommands: [
         {
           name: ["list", "ls"],
@@ -6093,7 +6706,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--show-full-url",
               description:
-                "Show the full endpoint URL, which can hold credentials (default: host only)",
+                "Show the full URL of an HTTP endpoint, which can hold credentials (default: host only)",
             },
             jsonOption,
           ],
@@ -6112,7 +6725,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--url",
               description:
-                "Endpoint that receives the data (http or https) (required)",
+                "Where to send the data: an http or https URL, or s3://bucket/prefix for Amazon S3 (required)",
               args: {
                 name: "url",
               },
@@ -6120,23 +6733,32 @@ const completionSpec: Fig.Spec = {
             {
               name: "--type",
               description:
-                "Data to send: logs, traces, analytics, or speed-insights (required)",
+                "Data to send: logs, traces, analytics, speed-insights, connect, or audit-logs (required)",
               args: {
                 name: "type",
-                suggestions: ["logs", "traces", "analytics", "speed-insights"],
+                suggestions: [
+                  "logs",
+                  "traces",
+                  "analytics",
+                  "speed-insights",
+                  "connect",
+                  "audit-logs",
+                ],
               },
             },
             {
               name: "--encoding",
               description:
-                "Body encoding: json or ndjson, or json or proto for traces (default: json)",
+                "Data encoding: json or ndjson; traces sent to an HTTP endpoint take json or proto (default: json)",
               args: {
                 name: "encoding",
+                suggestions: ["json", "ndjson", "proto"],
               },
             },
             {
               name: "--header",
-              description: "Header sent with each request (repeatable)",
+              description:
+                "Header sent with each request to an HTTP endpoint (repeatable)",
               args: {
                 name: "key:value",
               },
@@ -6145,9 +6767,64 @@ const completionSpec: Fig.Spec = {
             {
               name: "--secret",
               description:
-                "Secret that signs each request in the x-vercel-signature header; use - to read it from stdin",
+                "Secret that signs each request to an HTTP endpoint in the x-vercel-signature header; use - to read it from stdin",
               args: {
                 name: "value",
+              },
+            },
+            {
+              name: "--region",
+              description:
+                "AWS region of the S3 bucket, like us-east-1 (required for Amazon S3)",
+              args: {
+                name: "region",
+              },
+            },
+            {
+              name: "--role-arn",
+              description:
+                "ARN of the IAM role Vercel assumes to write to the S3 bucket (required for Amazon S3)",
+              args: {
+                name: "arn",
+              },
+            },
+            {
+              name: "--compression",
+              description:
+                "Compression of the S3 objects: gzip (adds .gz to object keys) or none (default: gzip; none for audit-logs)",
+              args: {
+                name: "compression",
+                suggestions: ["gzip", "none"],
+              },
+            },
+            {
+              name: "--encryption",
+              description:
+                "Server-side encryption of the S3 objects: AES256, aws:kms, or aws:kms:dsse (default: AES256)",
+              args: {
+                name: "encryption",
+                suggestions: ["AES256", "aws:kms", "aws:kms:dsse"],
+              },
+            },
+            {
+              name: "--kms-key-arn",
+              description:
+                "ARN of the KMS key for aws:kms or aws:kms:dsse encryption (default: the AWS managed aws/s3 key)",
+              args: {
+                name: "arn",
+              },
+            },
+            {
+              name: "--object-acl",
+              description:
+                "Canned ACL of the S3 objects: private, bucket-owner-read, or bucket-owner-full-control (default: none)",
+              args: {
+                name: "acl",
+                suggestions: [
+                  "private",
+                  "bucket-owner-read",
+                  "bucket-owner-full-control",
+                ],
               },
             },
             {
@@ -6189,7 +6866,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--sample-rate",
               description:
-                "Percentage of data to send, from 1 to 100 (default: 100)",
+                "Percentage of data to send, greater than 0 and at most 100 (default: 100)",
               args: {
                 name: "percent",
               },
@@ -6213,7 +6890,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--url",
-              description: "Endpoint that receives the data (http or https)",
+              description:
+                "New URL of the destination: http or https for an HTTP endpoint, s3://bucket/prefix for Amazon S3",
               args: {
                 name: "url",
               },
@@ -6221,27 +6899,96 @@ const completionSpec: Fig.Spec = {
             {
               name: "--encoding",
               description:
-                "Body encoding: json or ndjson, or json or proto for traces (default: the current encoding)",
+                "Data encoding: json or ndjson; traces sent to an HTTP endpoint take json or proto (default: the current encoding)",
               args: {
                 name: "encoding",
+                suggestions: ["json", "ndjson", "proto"],
               },
             },
             {
               name: "--header",
               description:
-                "Header sent with each request; replaces all headers",
+                "Header sent with each request to an HTTP endpoint; replaces all headers",
               args: {
                 name: "key:value",
               },
               isRepeatable: true,
             },
             {
+              name: ["-y", "--yes"],
+              description:
+                "Send the stored headers to the new endpoint without asking",
+            },
+            {
               name: "--secret",
               description:
-                "Replace the signing secret; use - to read it from stdin",
+                "Replace the signing secret of an HTTP endpoint; use - to read it from stdin",
               args: {
                 name: "value",
               },
+            },
+            {
+              name: "--region",
+              description: "AWS region of the S3 bucket, like us-east-1",
+              args: {
+                name: "region",
+              },
+            },
+            {
+              name: "--role-arn",
+              description:
+                "ARN of the IAM role Vercel assumes to write to the S3 bucket",
+              args: {
+                name: "arn",
+              },
+            },
+            {
+              name: "--compression",
+              description:
+                "Compression of the S3 objects: gzip (adds .gz to object keys) or none",
+              args: {
+                name: "compression",
+                suggestions: ["gzip", "none"],
+              },
+            },
+            {
+              name: "--encryption",
+              description:
+                "Server-side encryption of the S3 objects: AES256, aws:kms, or aws:kms:dsse",
+              args: {
+                name: "encryption",
+                suggestions: ["AES256", "aws:kms", "aws:kms:dsse"],
+              },
+            },
+            {
+              name: "--kms-key-arn",
+              description:
+                "ARN of the KMS key for aws:kms or aws:kms:dsse encryption",
+              args: {
+                name: "arn",
+              },
+            },
+            {
+              name: "--no-kms-key",
+              description:
+                "Remove the KMS key; S3 encrypts with the AWS managed aws/s3 key",
+            },
+            {
+              name: "--object-acl",
+              description:
+                "Canned ACL of the S3 objects: private, bucket-owner-read, or bucket-owner-full-control",
+              args: {
+                name: "acl",
+                suggestions: [
+                  "private",
+                  "bucket-owner-read",
+                  "bucket-owner-full-control",
+                ],
+              },
+            },
+            {
+              name: "--no-object-acl",
+              description: "Remove the object ACL",
             },
             {
               name: ["-p", "--project"],
@@ -6276,7 +7023,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--sample-rate",
-              description: "Percentage of data to send, from 1 to 100",
+              description:
+                "Percentage of data to send, greater than 0 and at most 100",
               args: {
                 name: "percent",
               },
@@ -6315,9 +7063,13 @@ const completionSpec: Fig.Spec = {
           },
           options: [
             {
-              name: ["-y", "--yes"],
-              description: "Delete without a confirmation prompt",
+              name: "--confirm-name",
+              description: "Approve the deletion by naming the drain ID",
+              args: {
+                name: "name",
+              },
             },
+            yesOption2,
             jsonOption,
           ],
         },
@@ -7064,7 +7816,15 @@ const completionSpec: Fig.Spec = {
                     name: "notes",
                   },
                 },
-                yesOption,
+                {
+                  name: "--confirm-name",
+                  description:
+                    "Approve the block by naming the IP address or CIDR range",
+                  args: {
+                    name: "name",
+                  },
+                },
+                yesOption2,
               ],
             },
             {
@@ -7085,7 +7845,15 @@ const completionSpec: Fig.Spec = {
                     name: "hostname",
                   },
                 },
-                yesOption,
+                {
+                  name: "--confirm-name",
+                  description:
+                    "Approve the removal by naming the blocked IP address or CIDR range",
+                  args: {
+                    name: "name",
+                  },
+                },
+                yesOption2,
               ],
             },
           ],
@@ -7245,6 +8013,15 @@ const completionSpec: Fig.Spec = {
                     name: "rate-limit-action",
                     suggestions: ["log", "deny", "challenge", "rate_limit"],
                   },
+                },
+                {
+                  name: "--rate-limit-response-condition",
+                  description:
+                    "Count only the responses that match this condition, as JSON (repeatable)",
+                  args: {
+                    name: "rate-limit-response-condition",
+                  },
+                  isRepeatable: true,
                 },
                 {
                   name: "--redirect-url",
@@ -7412,6 +8189,20 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 {
+                  name: "--rate-limit-response-condition",
+                  description:
+                    "Replace the response conditions of the rule, as JSON (repeatable)",
+                  args: {
+                    name: "rate-limit-response-condition",
+                  },
+                  isRepeatable: true,
+                },
+                {
+                  name: "--no-rate-limit-response-condition",
+                  description:
+                    "Remove the response conditions of the rule, so it counts every matching request",
+                },
+                {
                   name: "--redirect-url",
                   description: "Redirect URL or path",
                   args: {
@@ -7448,7 +8239,12 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "name-or-id",
               },
-              options: [projectOption, teamLevelOption, yesOption],
+              options: [
+                projectOption,
+                teamLevelOption,
+                confirmNameOption,
+                yesOption2,
+              ],
             },
             {
               name: ["move", "reorder"],
@@ -7475,7 +8271,14 @@ const completionSpec: Fig.Spec = {
                   name: "--last",
                   description: "Move to last position",
                 },
-                yesOption,
+                {
+                  name: "--confirm-name",
+                  description: "Approve the move by naming the rule ID",
+                  args: {
+                    name: "name",
+                  },
+                },
+                yesOption2,
               ],
             },
           ],
@@ -8067,6 +8870,14 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "state",
                 suggestions: ["active", "archived"],
+              },
+            },
+            {
+              name: ["-q", "--query"],
+              description:
+                "Search flags by slug or description (case-insensitive)",
+              args: {
+                name: "text",
               },
             },
             {
@@ -9546,8 +10357,7 @@ const completionSpec: Fig.Spec = {
                 projectOption,
                 {
                   name: "--type",
-                  description:
-                    "The type of SDK key (server, client, or mobile)",
+                  description: "The type of SDK key: server (default: server)",
                   args: {
                     name: "type",
                   },
@@ -9628,7 +10438,7 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "consumer-project",
               },
-              options: [projectOption],
+              options: [sourceProjectOption, projectOption4, jsonOption],
             },
             {
               name: ["remove", "rm"],
@@ -9638,7 +10448,8 @@ const completionSpec: Fig.Spec = {
                 name: "consumer-project",
               },
               options: [
-                projectOption,
+                sourceProjectOption,
+                projectOption4,
                 {
                   name: "--confirm-name",
                   description:
@@ -9648,6 +10459,7 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 yesOption2,
+                jsonOption,
               ],
             },
           ],
@@ -9655,6 +10467,17 @@ const completionSpec: Fig.Spec = {
         {
           name: "prepare",
           description: "Prepare flag definition fallbacks for the build",
+          options: [
+            {
+              name: ["-o", "--output"],
+              description:
+                "Also write each datafile as a snapshot to this directory, such as .vercel/output/snapshots/vercel-flags",
+              args: {
+                name: "path",
+                template: "folders",
+              },
+            },
+          ],
         },
         {
           name: "datafile",
@@ -9681,24 +10504,33 @@ const completionSpec: Fig.Spec = {
         {
           name: "override",
           description:
-            "Encrypt flag overrides into a secure token for the vercel-flag-overrides cookie",
+            "Create a token with flag overrides for the vercel-flag-overrides cookie",
           args: {
             name: "flag=value",
             isOptional: true,
           },
           options: [
+            projectOption,
+            {
+              name: ["-e", "--environment"],
+              description:
+                "The environment Vercel signs the overrides for (default: development)",
+              args: {
+                name: "environment",
+                suggestions: ["production", "preview", "development"],
+              },
+            },
             {
               name: "--expiration",
               description:
-                "Expiration time for the encrypted token (default: 1y)",
+                "Expiration time for the token (default: 1y encrypted, 1h signed; signed tokens last at most 1d)",
               args: {
                 name: "time",
               },
             },
             {
               name: "--decrypt",
-              description:
-                "Decrypt an encrypted override token and print the JSON",
+              description: "Print the overrides of a token as JSON",
               args: {
                 name: "token",
               },
@@ -9885,6 +10717,24 @@ const completionSpec: Fig.Spec = {
             },
             nextOption,
           ],
+        },
+        {
+          name: "prepare",
+          description:
+            "Write snapshots of the Global Configs connected through environment variables for the build",
+          options: [
+            {
+              name: ["-o", "--output"],
+              description:
+                "Directory to write the snapshots to (default: .vercel/output/snapshots/global-config)",
+              args: {
+                name: "path",
+                template: "folders",
+              },
+            },
+            jsonOption,
+          ],
+          hidden: true,
         },
       ],
     },
@@ -10952,10 +11802,13 @@ const completionSpec: Fig.Spec = {
           },
           options: [
             {
-              name: ["-y", "--yes"],
-              description:
-                "Skip the confirmation prompt when deleting an issuer",
+              name: "--confirm-name",
+              description: "Approve the deletion by naming the issuer ID",
+              args: {
+                name: "name",
+              },
             },
+            yesOption2,
           ],
         },
         {
@@ -11070,9 +11923,13 @@ const completionSpec: Fig.Spec = {
           ],
           options: [
             {
-              name: ["-y", "--yes"],
-              description: "Skip the confirmation prompt when revoking a key",
+              name: "--confirm-name",
+              description: "Approve the revocation by naming the key ID",
+              args: {
+                name: "name",
+              },
             },
+            yesOption2,
           ],
         },
         {
@@ -11156,9 +12013,13 @@ const completionSpec: Fig.Spec = {
           ],
           options: [
             {
-              name: ["-y", "--yes"],
-              description: "Skip the confirmation prompt when removing a grant",
+              name: "--confirm-name",
+              description: "Approve the removal by naming the project ID",
+              args: {
+                name: "name",
+              },
             },
+            yesOption2,
           ],
         },
       ],
@@ -11262,7 +12123,11 @@ const completionSpec: Fig.Spec = {
           name: "--prod",
           deprecated: true,
         },
-        yesOption,
+        {
+          name: ["-y", "--yes"],
+          description:
+            "Accepted for scripts. Listing never asks for confirmation",
+        },
         confirmOption,
         formatOption,
         jsonOption,
@@ -11521,17 +12386,88 @@ const completionSpec: Fig.Spec = {
             },
           ],
         },
+        {
+          name: "function-invocations",
+          description: "Display function invocations",
+          options: [
+            {
+              name: "--deployment",
+              description: "Filter to a deployment ID or URL",
+              args: {
+                name: "deployment",
+              },
+            },
+            {
+              name: ["-e", "--environment"],
+              description:
+                "Filter by environment, including custom environments",
+              args: {
+                name: "environment",
+                suggestions: ["production", "preview", "development"],
+              },
+            },
+            {
+              name: ["-q", "--query"],
+              description:
+                "Filter function invocations with KQL-inspired syntax",
+              args: {
+                name: "expression",
+              },
+            },
+            formatOption,
+            jsonOption4,
+            {
+              name: ["-n", "--limit"],
+              description:
+                "Limit returned invocations (default: 100, max: 10000)",
+              args: {
+                name: "number",
+              },
+            },
+            {
+              name: "--next",
+              description:
+                "Continue a previous query from its summary's next value",
+              args: {
+                name: "cursor",
+              },
+            },
+            {
+              name: ["-p", "--project"],
+              description: "Select a project (default: linked project)",
+              args: {
+                name: "name-or-id",
+              },
+            },
+            {
+              name: ["-s", "--since"],
+              description:
+                "Start time: ISO 8601, relative, or now (default: 30m before the end)",
+              args: {
+                name: "time",
+              },
+            },
+            {
+              name: ["-u", "--until"],
+              description:
+                "End time: ISO 8601, relative, or now (default: now)",
+              args: {
+                name: "time",
+              },
+            },
+            {
+              name: ["-f", "--follow"],
+              description: "Deprecated; logs always returns a bounded result",
+              deprecated: true,
+            },
+          ],
+        },
       ],
     },
     {
       name: "mcp",
       description: "Set up MCP agents for Vercel",
       options: [
-        {
-          name: "--project",
-          description:
-            "Set up project-specific MCP access for the currently linked project",
-        },
         {
           name: "--clients",
           description: "Comma-separated list of MCP clients to set up",
@@ -11759,13 +12695,23 @@ const completionSpec: Fig.Spec = {
             formatOption,
             jsonOption,
             {
-              name: "--body",
-              description: "Read the monitor body from a JSON file",
+              name: "--file",
+              description:
+                "Read the monitor body from a JSON file, or - for stdin",
               args: {
                 name: "path",
                 template: "filepaths",
               },
             },
+            {
+              name: "--data",
+              description:
+                "Pass the monitor body as inline JSON, or - for stdin",
+              args: {
+                name: "json",
+              },
+            },
+            bodyOption,
           ],
         },
         {
@@ -11833,13 +12779,23 @@ const completionSpec: Fig.Spec = {
             formatOption,
             jsonOption,
             {
-              name: "--body",
-              description: "Read the partial update body from a JSON file",
+              name: "--file",
+              description:
+                "Read the partial update body from a JSON file, or - for stdin",
               args: {
                 name: "path",
                 template: "filepaths",
               },
             },
+            {
+              name: "--data",
+              description:
+                "Pass the partial update body as inline JSON, or - for stdin",
+              args: {
+                name: "json",
+              },
+            },
+            bodyOption,
           ],
         },
         {
@@ -11977,6 +12933,162 @@ const completionSpec: Fig.Spec = {
           ],
         },
       ],
+    },
+    {
+      name: ["oidc-policies", "oidc-policy"],
+      description:
+        "Manage OIDC policies, which let workloads such as CI/CD jobs exchange OIDC tokens for short-lived Vercel access tokens",
+      subcommands: [
+        {
+          name: ["list", "ls"],
+          description: "List the team's OIDC policies",
+          options: [
+            {
+              name: "--app",
+              description:
+                "Only list policies for one app: vercel-cli, turborepo-cli, or vercel-container-registry",
+              args: {
+                name: "app",
+                suggestions: [
+                  "vercel-cli",
+                  "turborepo-cli",
+                  "vercel-container-registry",
+                ],
+              },
+            },
+            jsonOption,
+          ],
+        },
+        {
+          name: "inspect",
+          description: "Show an OIDC policy",
+          args: {
+            name: "oidc-policy",
+          },
+          options: [jsonOption],
+        },
+        {
+          name: "create",
+          description:
+            "Create an OIDC policy that lets matching workloads exchange their OIDC tokens for short-lived access tokens",
+          options: [
+            {
+              name: "--app",
+              description:
+                "App whose access tokens the policy issues: vercel-cli, turborepo-cli, or vercel-container-registry (default: vercel-cli)",
+              args: {
+                name: "app",
+                suggestions: [
+                  "vercel-cli",
+                  "turborepo-cli",
+                  "vercel-container-registry",
+                ],
+              },
+            },
+            nameOption2,
+            {
+              name: "--issuer",
+              description:
+                "Issuer URL of the OIDC tokens to trust, such as https://token.actions.githubusercontent.com",
+              args: {
+                name: "url",
+              },
+            },
+            {
+              name: "--claim",
+              description:
+                "Claim a token must present (repeatable; repeat a name to allow more values)",
+              args: {
+                name: "name=value",
+              },
+              isRepeatable: true,
+            },
+            {
+              name: "--command",
+              description:
+                'Vercel CLI command the policy allows, such as "deploy" or "env pull (production)" (repeatable; vercel-cli only)',
+              args: {
+                name: "command",
+              },
+              isRepeatable: true,
+            },
+            accessOption2,
+            {
+              name: ["-p", "--project"],
+              description:
+                "Projects the policy applies to, comma-separated; not for turborepo-cli (default: all projects)",
+              args: {
+                name: "name-or-id",
+              },
+            },
+            jsonOption,
+          ],
+        },
+        {
+          name: "update",
+          description:
+            "Change an OIDC policy. Each option replaces that part of the policy; omitted parts stay unchanged",
+          args: {
+            name: "oidc-policy",
+          },
+          options: [
+            nameOption2,
+            {
+              name: "--claim",
+              description:
+                "Replace the claims. Claim a token must present (repeatable; repeat a name to allow more values)",
+              args: {
+                name: "name=value",
+              },
+              isRepeatable: true,
+            },
+            {
+              name: "--command",
+              description:
+                'Replace the commands. Vercel CLI command the policy allows, such as "deploy" or "env pull (production)" (repeatable; vercel-cli only)',
+              args: {
+                name: "command",
+              },
+              isRepeatable: true,
+            },
+            accessOption2,
+            {
+              name: ["-p", "--project"],
+              description:
+                "Replace the projects the policy applies to, comma-separated; not for turborepo-cli",
+              args: {
+                name: "name-or-id",
+              },
+            },
+            {
+              name: "--all-projects",
+              description:
+                "Apply the policy to all projects, current and future",
+            },
+            jsonOption,
+          ],
+        },
+        {
+          name: ["delete", "rm", "del"],
+          description:
+            "Delete an OIDC policy. Matching workloads can no longer exchange their OIDC tokens",
+          args: {
+            name: "oidc-policy",
+          },
+          options: [
+            {
+              name: "--confirm-name",
+              description: "Approve the deletion by naming the OIDC policy ID",
+              args: {
+                name: "name",
+              },
+            },
+            jsonOption,
+            yesOption2,
+          ],
+        },
+      ],
+      hidden: true,
     },
     {
       name: "open",
@@ -12377,6 +13489,92 @@ const completionSpec: Fig.Spec = {
           options: [formatOption, jsonOption],
         },
         {
+          name: "buy",
+          description:
+            "Buy a paid add-on for a project (`speed-insights-plus`, `password-protection`, `priority`)",
+          options: [jsonOption],
+          subcommands: [
+            {
+              name: "speed-insights-plus",
+              description: "Buy Speed Insights Plus for a project",
+              args: {
+                name: "name",
+              },
+              options: [jsonOption],
+            },
+            {
+              name: "password-protection",
+              description: "Buy Password Protection for a project",
+              args: {
+                name: "name",
+              },
+              options: [
+                jsonOption,
+                {
+                  name: "--protection-password",
+                  description:
+                    "Password that visitors must enter (max 72 characters)",
+                  args: {
+                    name: "password",
+                  },
+                },
+              ],
+            },
+            {
+              name: "priority",
+              description: "Buy Priority for a project",
+              args: {
+                name: "name",
+              },
+              options: [jsonOption],
+            },
+          ],
+        },
+        {
+          name: "cancel",
+          description:
+            "Cancel a paid add-on for a project (`speed-insights-plus`, `password-protection`, `priority`)",
+          options: [jsonOption],
+          subcommands: [
+            {
+              name: "speed-insights-plus",
+              description:
+                "Cancel Speed Insights Plus for a project, with no confirmation",
+              args: {
+                name: "name",
+              },
+              options: [jsonOption],
+            },
+            {
+              name: "password-protection",
+              description:
+                "Cancel Password Protection for a project, with no confirmation",
+              args: {
+                name: "name",
+              },
+              options: [jsonOption],
+            },
+            {
+              name: "priority",
+              description: "Cancel Priority for a project",
+              args: {
+                name: "name",
+              },
+              options: [
+                jsonOption,
+                {
+                  name: "--confirm-name",
+                  description:
+                    "Approve by naming what this acts on, without its team",
+                  args: {
+                    name: "name",
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
           name: "checks",
           description: "List, add, or remove deployment checks for a project",
           args: {
@@ -12601,24 +13799,24 @@ const completionSpec: Fig.Spec = {
                 jsonOption,
                 {
                   name: ["-y", "--yes"],
-                  description: "Accepted for scripts",
+                  description:
+                    "Accepted for scripts. Enabling these settings never prompts",
                 },
-                {
-                  name: "--sso",
-                  description: "Apply action to SSO protection",
-                },
+                ssoOption,
                 {
                   name: "--password",
                   description:
-                    "Apply action to password protection (requires eligible plan/permissions)",
+                    "Deprecated. Buy Password Protection with `vercel project buy password-protection`",
+                  deprecated: true,
                 },
                 {
                   name: "--protection-password",
                   description:
-                    "Password value when enabling password protection (max 72 characters)",
+                    "Deprecated. Pass it to `vercel project buy password-protection`",
                   args: {
                     name: "password",
                   },
+                  deprecated: true,
                 },
                 {
                   name: "--customer-support-code-visibility",
@@ -12669,24 +13867,22 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["-y", "--yes"],
                   description:
-                    "Skip confirmation prompts (disabling never prompts)",
+                    "Accepted for scripts. Disabling never asks for confirmation",
                 },
-                {
-                  name: "--sso",
-                  description: "Apply action to SSO protection",
-                },
+                ssoOption,
                 {
                   name: "--password",
                   description:
-                    "Apply action to password protection (requires eligible plan/permissions)",
+                    "Deprecated. Cancel Password Protection with `vercel project cancel password-protection <name>`",
+                  deprecated: true,
                 },
                 {
                   name: "--protection-password",
-                  description:
-                    "Password value when enabling password protection (max 72 characters)",
+                  description: "Not used when disabling",
                   args: {
                     name: "password",
                   },
+                  deprecated: true,
                 },
                 {
                   name: "--customer-support-code-visibility",
@@ -12760,29 +13956,36 @@ const completionSpec: Fig.Spec = {
         {
           name: "speed-insights",
           description:
-            "Upgrade to Speed Insights Plus or downgrade to the free tier",
+            "Deprecated. Buy Speed Insights Plus with `vercel project buy speed-insights-plus <name>`, and cancel it with `vercel project cancel speed-insights-plus <name>`",
           options: [formatOption, jsonOption],
           subcommands: [
             {
               name: "enable",
-              description: "Upgrade a project to Speed Insights Plus",
+              description:
+                "Deprecated, and buys nothing. Buy Speed Insights Plus with `vercel project buy speed-insights-plus <name>`",
               args: {
                 name: "name",
                 isOptional: true,
               },
               options: [formatOption, jsonOption],
+              deprecated: true,
+              hidden: true,
             },
             {
               name: "disable",
               description:
-                "Downgrade a project to the Speed Insights free tier",
+                "Deprecated. Cancel Speed Insights Plus with `vercel project cancel speed-insights-plus <name>`",
               args: {
                 name: "name",
                 isOptional: true,
               },
               options: [formatOption, jsonOption],
+              deprecated: true,
+              hidden: true,
             },
           ],
+          deprecated: true,
+          hidden: true,
         },
         {
           name: "pause",
@@ -12838,28 +14041,37 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["priority", "priority-project"],
-          description: "Upgrade a project to Priority, or remove that upgrade",
+          description:
+            "Deprecated. Buy Priority with `vercel project buy priority <name>`, and cancel it with `vercel project cancel priority <name>`",
           options: [formatOption, jsonOption],
           subcommands: [
             {
               name: "enable",
-              description: "Upgrade a project to Priority",
+              description:
+                "Deprecated, and buys nothing. Buy Priority with `vercel project buy priority <name>`",
               args: {
                 name: "name",
                 isOptional: true,
               },
               options: [formatOption, jsonOption],
+              deprecated: true,
+              hidden: true,
             },
             {
               name: "disable",
-              description: "Remove the Priority upgrade from a project",
+              description:
+                "Deprecated. Cancel Priority with `vercel project cancel priority <name>`",
               args: {
                 name: "name",
                 isOptional: true,
               },
               options: [formatOption, jsonOption],
+              deprecated: true,
+              hidden: true,
             },
           ],
+          deprecated: true,
+          hidden: true,
         },
         {
           name: ["resume", "unpause"],
@@ -13964,9 +15176,14 @@ const completionSpec: Fig.Spec = {
           options: [
             projectOption,
             {
-              name: ["-y", "--yes"],
-              description: "Skip the confirmation prompt when removing",
+              name: "--confirm-name",
+              description: "Approve the removal by naming each route ID",
+              args: {
+                name: "name",
+              },
+              isRepeatable: true,
             },
+            yesOption2,
           ],
         },
         {
@@ -14010,9 +15227,13 @@ const completionSpec: Fig.Spec = {
               description: "Move to the last position (lowest priority)",
             },
             {
-              name: ["-y", "--yes"],
-              description: "Skip the confirmation prompt when moving",
+              name: "--confirm-name",
+              description: "Approve the move by naming the route ID",
+              args: {
+                name: "name",
+              },
             },
+            yesOption2,
           ],
         },
         {
@@ -14473,9 +15694,13 @@ const completionSpec: Fig.Spec = {
             gitBranchOption,
             userOption,
             {
-              name: ["-y", "--yes"],
-              description: "Skip the confirmation prompt when deleting",
+              name: "--confirm-name",
+              description: "Approve the deletion by naming the schedule",
+              args: {
+                name: "name",
+              },
             },
+            yesOption2,
             formatOption,
             jsonOption,
             localOption,
@@ -14634,6 +15859,7 @@ const completionSpec: Fig.Spec = {
                 name: "branch",
               },
             },
+            scanOption,
             {
               name: "--status",
               description:
@@ -14705,6 +15931,7 @@ const completionSpec: Fig.Spec = {
                     name: "branch",
                   },
                 },
+                scanOption,
                 {
                   name: "--status",
                   description:
@@ -14788,6 +16015,81 @@ const completionSpec: Fig.Spec = {
                 name: "vulnerability",
                 description:
                   "The vulnerability: <project>/<number>, <owner>/<repo>/<number> for a repository, or its ID",
+              },
+              options: [jsonOption],
+            },
+          ],
+        },
+        {
+          name: ["scans", "scan"],
+          description: "Prepare, start, cancel, and read Security Review scans",
+          options: [
+            projectOption5,
+            repositoryOption,
+            skipCacheOption,
+            noWaitOption,
+            timeoutOption,
+            jsonOption,
+          ],
+          subcommands: [
+            {
+              name: "prepare",
+              description: "Plan a deep scan and estimate its cost",
+              options: [
+                projectOption5,
+                repositoryOption,
+                skipCacheOption,
+                noWaitOption,
+                timeoutOption,
+                jsonOption,
+              ],
+            },
+            {
+              name: "start",
+              description: "Start a prepared deep scan",
+              args: {
+                name: "scan",
+                description:
+                  "The scan ID, as `vercel security scans prepare` prints it (default: the scan prepared for the project)",
+                isOptional: true,
+              },
+              options: [
+                {
+                  name: ["-p", "--project"],
+                  description:
+                    "Without a scan ID, start the scan prepared for this project (default: linked project)",
+                  args: {
+                    name: "name-or-id",
+                  },
+                },
+                {
+                  name: "--timeout",
+                  description:
+                    "Without a scan ID, how long to wait for the plan of a scan that is still preparing, as a duration with a unit such as 30s or 2m (default: 5m)",
+                  args: {
+                    name: "duration",
+                  },
+                },
+                jsonOption,
+              ],
+            },
+            {
+              name: "inspect",
+              description: "Show a scan in full",
+              args: {
+                name: "scan",
+                description:
+                  "The scan ID, as `vercel security scans prepare` prints it",
+              },
+              options: [jsonOption],
+            },
+            {
+              name: "cancel",
+              description: "Cancel a deep scan",
+              args: {
+                name: "scan",
+                description:
+                  "The scan ID, as `vercel security scans prepare` prints it",
               },
               options: [jsonOption],
             },
@@ -15443,6 +16745,11 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["timeline", "tree", "waterfall"],
               },
             },
+            {
+              name: "--full",
+              description:
+                "Show every span on its own row, instead of capping the span tree at 96 rows and grouping repeated sibling spans",
+            },
           ],
         },
         {
@@ -15763,6 +17070,139 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "networking",
+      description: "Manage networking",
+      options: [jsonOption],
+      subcommands: [
+        {
+          name: "privatelink",
+          description: "Manage AWS PrivateLink endpoints",
+          options: [jsonOption],
+          subcommands: [
+            {
+              name: "context",
+              description: "Show PrivateLink prerequisites",
+              options: [projectOption, networkOption, jsonOption],
+            },
+            {
+              name: ["list", "ls"],
+              description: "List PrivateLink endpoints",
+              options: [
+                projectOption,
+                networkOption,
+                jsonOption,
+                limitOption,
+                nextOption,
+              ],
+            },
+            {
+              name: "inspect",
+              description: "Inspect an endpoint",
+              args: {
+                name: "endpoint",
+                description: "Full, exact endpoint ID",
+              },
+              options: [
+                projectOption,
+                networkOption,
+                jsonOption,
+                {
+                  name: "--wait",
+                  description: "Wait until the endpoint is available",
+                },
+                {
+                  name: "--timeout",
+                  description:
+                    "Maximum time to wait, such as 30s or 5m (default: 5m); requires --wait",
+                  args: {
+                    name: "duration",
+                  },
+                },
+              ],
+            },
+            {
+              name: "create",
+              description: "Create an interface endpoint",
+              args: {
+                name: "name",
+                description:
+                  "Endpoint name (1–255 characters); prompted interactively when omitted",
+                isOptional: true,
+              },
+              options: [
+                projectOption,
+                networkOption,
+                jsonOption,
+                noWaitOption2,
+                timeoutOption2,
+                privateDnsOption,
+                {
+                  name: "--aws-service-name",
+                  description:
+                    "AWS endpoint service name, including AWS-owned Interface services",
+                  args: {
+                    name: "aws-service-name",
+                  },
+                },
+                {
+                  name: "--region",
+                  description:
+                    "Required Vercel region for project endpoints; forbidden with --network",
+                  args: {
+                    name: "region",
+                  },
+                },
+              ],
+            },
+            {
+              name: "update",
+              description: "Rename an endpoint or change private DNS",
+              args: {
+                name: "endpoint",
+                description: "Full, exact endpoint ID",
+              },
+              options: [
+                projectOption,
+                networkOption,
+                jsonOption,
+                confirmNameOption2,
+                yesOption2,
+                privateDnsOption,
+                {
+                  name: "--no-private-dns",
+                  description: "Disable private DNS explicitly",
+                },
+                {
+                  name: "--name",
+                  description: "New endpoint name (1–255 characters)",
+                  args: {
+                    name: "name",
+                  },
+                },
+              ],
+            },
+            {
+              name: ["delete", "rm", "del"],
+              description: "Delete an endpoint",
+              args: {
+                name: "endpoint",
+                description: "Full, exact endpoint ID",
+              },
+              options: [
+                projectOption,
+                networkOption,
+                jsonOption,
+                noWaitOption2,
+                timeoutOption2,
+                confirmNameOption2,
+                yesOption2,
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: ["webhooks", "webhook"],
       description: "Manage webhooks",
       subcommands: [
@@ -15814,10 +17254,13 @@ const completionSpec: Fig.Spec = {
           },
           options: [
             {
-              name: ["-y", "--yes"],
-              description:
-                "Skip the confirmation prompt when deleting a webhook",
+              name: "--confirm-name",
+              description: "Approve the deletion by naming the webhook ID",
+              args: {
+                name: "name",
+              },
             },
+            yesOption2,
           ],
         },
       ],
@@ -16040,7 +17483,19 @@ const completionSpec: Fig.Spec = {
                   name: "imageId",
                 },
               ],
-              options: [projectOption, yesOption, formatOption, jsonOption],
+              options: [
+                projectOption,
+                {
+                  name: "--confirm-name",
+                  description: "Approve the deletion by naming the image ID",
+                  args: {
+                    name: "name",
+                  },
+                },
+                yesOption2,
+                formatOption,
+                jsonOption,
+              ],
             },
           ],
         },
@@ -16834,6 +18289,167 @@ const completionSpec: Fig.Spec = {
               ],
             },
           ],
+        },
+        {
+          name: "requests",
+          description:
+            "Request connectors for review, and approve or reject requests from your team",
+          subcommands: [
+            {
+              name: ["list", "ls"],
+              description:
+                "List connector requests in the team's queue, newest first",
+              options: [
+                {
+                  name: "--status",
+                  description:
+                    "Only list requests with this status: pending, approved, rejected, withdrawn, provisioning, provisioned, or provisioning-unknown",
+                  args: {
+                    name: "status",
+                    suggestions: [
+                      "pending",
+                      "approved",
+                      "rejected",
+                      "withdrawn",
+                      "provisioning",
+                      "provisioned",
+                      "provisioning-unknown",
+                    ],
+                  },
+                },
+                {
+                  name: "--mine",
+                  description: "Only list requests you submitted",
+                },
+                {
+                  name: ["-p", "--project"],
+                  description:
+                    "Only list requests for this project, by name or ID (default: every project and team-level request)",
+                  args: {
+                    name: "name-or-id",
+                  },
+                },
+                nextOption,
+                jsonOption,
+              ],
+            },
+            {
+              name: "inspect",
+              description:
+                "Show a connector request: its target, status, review and the actions you can take",
+              args: {
+                name: "request",
+              },
+              options: [jsonOption],
+            },
+            {
+              name: "create",
+              description:
+                "Request a connector for a reviewer to approve and create, for the linked project, another project (--project), or the team (--no-project)",
+              options: [
+                {
+                  name: "--name",
+                  description: "Name of the requested connector (required)",
+                  args: {
+                    name: "name",
+                  },
+                },
+                {
+                  name: "--data",
+                  description:
+                    "Connect manifest to request, as JSON (required)",
+                  args: {
+                    name: "json",
+                  },
+                },
+                {
+                  name: "--reason",
+                  description: "Why you need the connector, shown to reviewers",
+                  args: {
+                    name: "text",
+                  },
+                },
+                {
+                  name: ["-p", "--project"],
+                  description:
+                    "Request the connector for this project, by name or ID (default: linked project)",
+                  args: {
+                    name: "name-or-id",
+                  },
+                },
+                {
+                  name: "--no-project",
+                  description:
+                    "Request a team-level connector, not linked to a project",
+                },
+                {
+                  name: ["-e", "--environment"],
+                  description:
+                    "Project environment to request access for, by system name, custom slug or custom ID",
+                  args: {
+                    name: "environment",
+                    suggestions: ["production", "preview", "development"],
+                  },
+                  isRepeatable: true,
+                },
+                {
+                  name: "--git-branch",
+                  description: "Limit a preview request to one Git branch",
+                  args: {
+                    name: "branch",
+                  },
+                },
+                jsonOption,
+              ],
+            },
+            {
+              name: "approve",
+              description: "Approve a pending connector request",
+              args: {
+                name: "request",
+              },
+              options: [
+                {
+                  name: "--reason",
+                  description: "Note for the requester (max 100 characters)",
+                  args: {
+                    name: "text",
+                  },
+                },
+                revisionOption,
+                jsonOption,
+              ],
+            },
+            {
+              name: "reject",
+              description:
+                "Reject a pending connector request, or revoke an approval before the connector is created",
+              args: {
+                name: "request",
+              },
+              options: [
+                {
+                  name: "--reason",
+                  description:
+                    "Why the request was rejected (max 100 characters)",
+                  args: {
+                    name: "text",
+                  },
+                },
+                revisionOption,
+                jsonOption,
+              ],
+            },
+            {
+              name: "withdraw",
+              description: "Withdraw a pending connector request you submitted",
+              args: {
+                name: "request",
+              },
+              options: [revisionOption, jsonOption],
+            },
+          ],
+          hidden: true,
         },
       ],
     },

@@ -1,9 +1,9 @@
-// OCI CLI (oci-cli) v3.96.3 (PyPI oci-cli 3.96.3, released 2026-11-17, same version as Homebrew; checked 2026-11-20). Source: the oci-cli 3.96.3 wheel,
-// read statically (nothing was executed): the click command tree (groups, commands, options, choices, required flags and the renames/removals done in
-// the *_extended.py modules) rebuilt from services/*/src/*/generated/*.py, the *_extended.py files and oci_cli/cli_root.py, cross-checked against the
-// shipped bin/*.psm1 completion modules and CHANGELOG.rst; regions from oci SDK 2.192.0. Every service is lazy-loaded from src/oci/<service>.ts.
-// Limits: descriptions are shortened to the first sentence; parameter aliases that come from the user's oci_cli_rc (-c, -bn, ...) are left out;
-// enum values are the CLI's own click choices, not live API values.
+// OCI CLI (oci-cli) v3.97.1 (PyPI oci-cli 3.97.1, released 2026-11-25, same version as Homebrew, 2026-12-04). Source: the oci-cli 3.97.1 wheel
+// installed in a venv and its click command tree introspected one service at a time, loaded as a real `oci <service>` invocation loads it, then
+// the CLI's final command processing applied (the -c shortcut for --compartment-id, optional os namespace, iam tenancy defaults), so groups,
+// commands, options, aliases, choices, required and repeatable flags are the CLI's own parser data; spot-checked against `oci <cmd> --help`;
+// regions from oci SDK 2.193.0. Every service is lazy-loaded from src/oci/<service>.ts. Limits: descriptions are shortened to the first
+// sentence; parameter aliases that come from the user's oci_cli_rc are left out; enum values are the CLI's own click choices, not live API values.
 const ociRegions = [
   "ap-chuncheon-1",
   "ap-hyderabad-1",
@@ -1404,7 +1404,18 @@ const completionSpec: Fig.Spec = {
     {
       name: "--auth",
       description: "The type of auth to use for the API request",
-      args: { name: "auth", suggestions: [] },
+      args: {
+        name: "auth",
+        suggestions: [
+          "api_key",
+          "instance_principal",
+          "security_token",
+          "instance_obo_user",
+          "resource_principal",
+          "oke_workload_identity",
+          "pkcs11",
+        ],
+      },
       isPersistent: true,
     },
     {

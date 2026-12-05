@@ -1,5 +1,6 @@
-// glibc ldd v2.44 (latest stable glibc release, glibc_2.44.orig.tar.xz from archive.ubuntu.com, 2026-11-19). Source: static read of
-// elf/ldd.bash.in (the whole option parser and --help text), identical to glibc master; not run. Linux/glibc-only tool
+// glibc ldd v2.44 (latest stable glibc release, tag glibc-2.44 of 2026-07-24 on the gitlab.com/gnutools/glibc mirror; master is
+// 2.44.9000, 2026-12-04). Source: static read of elf/ldd.bash.in at glibc-2.44 (the whole option parser and --help text),
+// identical to glibc master; not run. Linux/glibc-only tool
 // (on macOS use `otool -L`). The script also accepts unambiguous abbreviations of the long options and `--` to end options.
 const completionSpec: Fig.Spec = {
   name: "ldd",

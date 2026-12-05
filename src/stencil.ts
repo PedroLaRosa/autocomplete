@@ -1,5 +1,5 @@
-// Stencil v4.45.4 (npm @stencil/core "latest", 2026-11-19).
-// Source: the shipped CLI in @stencil/core 4.45.4 (cli/index.cjs: task dispatch, taskHelp, flag lists) cross-checked with docs/config/cli.md of stenciljs/site.
+// Stencil v4.45.6 (npm @stencil/core "latest", 2026-12-04).
+// Source: the shipped CLI in @stencil/core 4.45.6 (cli/index.cjs: task dispatch, taskHelp, flag lists; identical to 4.45.4 apart from the version banner) cross-checked with docs/config/cli.md of stenciljs/site.
 // Not covered: v5.0.0-rc.* (pre-release: adds init/add/migrate, drops the test task) and the Jest flags that `stencil test` passes through.
 const portOption: Fig.Option = {
   name: ["--port", "-p"],

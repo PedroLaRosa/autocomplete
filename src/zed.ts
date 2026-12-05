@@ -1,4 +1,4 @@
-// Zed v1.29.2 (GitHub release, 2026-11-18). Source: clap `Args` in crates/cli/src/main.rs and crates/cli/src/completions.rs at v1.29.2
+// Zed v1.31.0 (GitHub release v1.31.0, Homebrew cask zed, 2026-12-04). Source: clap `Args` in crates/cli/src/main.rs and crates/cli/src/completions.rs at v1.31.0
 const completionSpec: Fig.Spec = {
   name: "zed",
   description: "A lightning-fast, collaborative code editor written in Rust",
@@ -80,6 +80,11 @@ const completionSpec: Fig.Spec = {
       name: "--system-specs",
       description:
         "Not supported in Zed CLI; prints the command to run on the Zed binary",
+    },
+    {
+      name: "--debug-state",
+      description:
+        "Print a JSON snapshot of the running Zed's GPUI and platform state for debugging",
     },
     {
       name: "--dev-container",

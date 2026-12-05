@@ -1,4 +1,4 @@
-// Mosh v1.4.0 (GitHub tag mosh-1.4.0 and Homebrew formula, latest release, 2026-11-20). Source: usage text and
+// Mosh v1.4.0 (GitHub tag mosh-1.4.0 and Homebrew formula, latest release, 2026-12-04). Source: usage text and
 // GetOptions in scripts/mosh.pl and man/mosh.1 at mosh-1.4.0 (both unchanged on master). Option values may be given as
 // "--opt value" or "--opt=value" (Perl Getopt::Long), so no option is marked requiresEquals
 import { knownHosts, configHosts } from "./ssh";

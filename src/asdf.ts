@@ -1,4 +1,4 @@
-// asdf v0.20.2 (latest git tag asdf-vm/asdf and Homebrew formula, 2026-11-20). Source: statically read the v0.20.2 source (internal/cli/cli.go with urfave/cli v3.13.0, internal/cli/set, internal/help/help.txt, internal/completions/asdf.{zsh,fish,bash}, docs/manage and docs/guide/upgrading-to-v0-16.md); the binary was not built or run.
+// asdf v0.20.2 (latest git tag asdf-vm/asdf and Homebrew formula, 2026-12-04). Source: statically read the v0.20.2 source (internal/cli/cli.go with urfave/cli v3.13.0, internal/cli/set, internal/help/help.txt, internal/completions/asdf.{zsh,fish,bash}, docs/manage and docs/guide/upgrading-to-v0-16.md); the binary was not built or run.
 // The Go rewrite (v0.16+) removed the old bash commands plugin-add/plugin-list/plugin-list-all/plugin-remove/plugin-update, list-all, local, global, shell, shim/shim-versions (now shimversions) and update (it only prints a removal notice), so they are gone from this spec.
 
 const PRIORITY_TOP_THRESHOLD = 76;

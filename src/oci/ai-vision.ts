@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -78,7 +78,7 @@ const optForce: Fig.Option = {
   description: "Perform update without prompting for confirmation",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -93,7 +93,7 @@ const optStreamJobId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment that calls the API",
   args: { name: "compartment-id" },
 };
@@ -136,7 +136,7 @@ const optStreamSourceId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment identifier from the requester",
   args: { name: "compartment-id" },
 };
@@ -181,13 +181,13 @@ const optWorkRequestId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "OCID of compartment",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment identifier",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -308,7 +308,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optStreamSourceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the streamSource should be moved",
               args: { name: "compartment-id" },
@@ -515,7 +515,7 @@ const completionSpec: Fig.Spec = {
             },
             optOutputLocation,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment identifier from the requester",
               args: { name: "compartment-id" },
             },
@@ -546,7 +546,7 @@ const completionSpec: Fig.Spec = {
             optOutputLocation,
             optInputLocationObjectLocations,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment identifier from the requester",
               args: { name: "compartment-id" },
             },
@@ -633,7 +633,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optVisionPrivateEndpointId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the visionPrivateEndpoint should be moved",
               args: { name: "compartment-id" },
@@ -731,7 +731,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optProjectId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the project should be moved",
               args: { name: "compartment-id" },
@@ -1162,7 +1162,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optStreamJobId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the streamJob should be moved",
               args: { name: "compartment-id" },
@@ -1198,7 +1198,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1230,7 +1230,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1516,7 +1516,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optStreamGroupId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the streamGroup should be moved",
               args: { name: "compartment-id" },
@@ -1631,7 +1631,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optModelId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the model should be moved",
               args: { name: "compartment-id" },

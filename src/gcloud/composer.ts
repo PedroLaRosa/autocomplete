@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -28,7 +28,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -38,7 +38,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -91,7 +91,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -111,7 +111,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -204,7 +204,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -279,6 +279,7 @@ const completionSpec: Fig.Spec = {
               name: "--airflow-configs",
               description:
                 "A list of Airflow software configuration override KEY=VALUE pairs to set. For information on how to structure KEYs and VALUEs, run `$ {top_command} help composer environments update`",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -513,6 +514,7 @@ const completionSpec: Fig.Spec = {
               name: "--env-variables",
               description:
                 "A comma-delimited list of environment variable `NAME=VALUE` pairs to provide to the Airflow scheduler, worker, and webserver processes. NAME may contain upper and lowercase letters, digits, and underscores, but they may not begin with a digit. To include commas as part of a `VALUE`, see `{top_command} topic escaping` for information about overriding the delimiter",
+              isRepeatable: true,
               args: {
                 name: "NAME=VALUE",
                 description: "Dict",
@@ -585,6 +587,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--labels",
               description: "List of label KEY=VALUE pairs to add",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -767,6 +770,7 @@ const completionSpec: Fig.Spec = {
               name: "--oauth-scopes",
               description:
                 "The set of Google API scopes to be made available on all of the node VMs. Defaults to ['https://www.googleapis.com/auth/cloud-platform']. Cannot be updated",
+              isRepeatable: true,
               args: {
                 name: "SCOPE",
                 description: "List",
@@ -899,6 +903,7 @@ const completionSpec: Fig.Spec = {
               name: "--tags",
               description:
                 "The set of instance tags applied to all node VMs. Tags are used to identify valid sources or targets for network firewalls. Each tag within the list must comply with RFC 1035. Cannot be updated",
+              isRepeatable: true,
               args: {
                 name: "TAG",
                 description: "List",
@@ -1382,12 +1387,12 @@ const completionSpec: Fig.Spec = {
             {
               name: "SUBCOMMAND",
               description:
-                "The Airflow CLI subcommand to run. Available subcommands include (listed with Airflow versions that support): backfill [**, 2.0.0), clear [**, 2.0.0), connections [**, 3.2.0), dag_state [**, 2.0.0), dags [1.10.14, 3.2.0), db [2.3.0, 3.0.0), delete_dag [1.10.1, 2.0.0), kerberos [**, 3.2.0), kubernetes [2.1.4, 3.2.0), list-import-errors [**, 3.0.0), list_dag_runs [1.10.2, 2.0.0), list_dags [**, 2.0.0), list_tasks [**, 2.0.0), next_execution [1.10.2, 2.0.0), pause [**, 2.0.0), pool [**, 2.0.0), pools [1.10.14, 3.2.0), render [**, 2.0.0), roles [2.0.0, 3.2.0), run [**, 2.0.0), sync-perm [1.10.14, 3.2.0), sync_perm [1.10.2, 2.0.0), task_failed_deps [**, 2.0.0), task_state [**, 2.0.0), tasks [1.10.14, 3.2.0), test [**, 2.0.0), trigger_dag [**, 2.0.0), unpause [**, 2.0.0), upgrade_check [1.10.15, 2.0.0), users [1.10.14, 3.2.0), variables [**, 3.2.0), version [**, 3.2.0) (see https://airflow.apache.org/docs/apache-airflow/stable/cli-and-env-variables-ref.html for more info)",
+                "The Airflow CLI subcommand to run. Available subcommands include (listed with Airflow versions that support): backfill [**, 3.4.0), clear [**, 2.0.0), config [2.11.0, 3.4.0), connections [**, 3.4.0), dag_state [**, 2.0.0), dags [1.10.14, 3.4.0), db [2.3.0, 3.4.0), delete_dag [1.10.1, 2.0.0), kerberos [**, 3.4.0), kubernetes [2.1.4, 3.4.0), list-import-errors [**, 3.0.0), list_dag_runs [1.10.2, 2.0.0), list_dags [**, 2.0.0), list_tasks [**, 2.0.0), next_execution [1.10.2, 2.0.0), pause [**, 2.0.0), pool [**, 2.0.0), pools [1.10.14, 3.4.0), render [**, 2.0.0), roles [2.0.0, 3.4.0), run [**, 2.0.0), sync-perm [1.10.14, 3.4.0), sync_perm [1.10.2, 2.0.0), task_failed_deps [**, 2.0.0), task_state [**, 2.0.0), tasks [1.10.14, 3.4.0), test [**, 2.0.0), trigger_dag [**, 2.0.0), unpause [**, 2.0.0), upgrade_check [1.10.15, 2.0.0), users [1.10.14, 3.4.0), variables [**, 3.4.0), version [**, 3.4.0) (see https://airflow.apache.org/docs/apache-airflow/stable/cli-and-env-variables-ref.html for more info)",
             },
             {
               name: "SUBCOMMAND_NESTED",
               description:
-                "Additional subcommand in case it is nested. The following is a list of allowed nested subcommands: - db: check, trim - all other subcommands: all nested subcommands are allowed",
+                "Additional subcommand in case it is nested. The following is a list of allowed nested subcommands: - config: lint - db: check, trim - all other subcommands: all nested subcommands are allowed",
               isOptional: true,
             },
             {
@@ -2437,6 +2442,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-rollback-image-version",
+              description:
+                "Roll back the environment to the previous image version in-place, supported in Composer 3 environments or greater",
+              hidden: true,
+            },
+            {
               name: "--no-support-web-server-plugins",
               description:
                 "Enable the support for web server plugins, supported in Composer 3 or greater",
@@ -2467,6 +2478,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--remove-airflow-configs",
               description: "A list of Airflow config override keys to remove",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -2475,6 +2487,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--remove-env-variables",
               description: "A list of environment variables to remove",
+              isRepeatable: true,
               args: {
                 name: "NAME",
                 description: "List",
@@ -2484,6 +2497,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-labels",
               description:
                 "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -2492,10 +2506,16 @@ const completionSpec: Fig.Spec = {
             {
               name: "--remove-pypi-packages",
               description: "A list of PyPI package names to remove",
+              isRepeatable: true,
               args: {
                 name: "PACKAGE",
                 description: "List",
               },
+            },
+            {
+              name: "--rollback-image-version",
+              description:
+                "Roll back the environment to the previous image version in-place, supported in Composer 3 environments or greater",
             },
             {
               name: "--scheduler-count",
@@ -2605,6 +2625,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-airflow-configs",
               description:
                 "A list of Airflow config override KEY=VALUE pairs to set. If a config override exists, its value is updated; otherwise, a new config override is created",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -2614,6 +2635,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-env-variables",
               description:
                 "A list of environment variable NAME=VALUE pairs to set and provide to the Airflow scheduler, worker, and webserver processes. If an environment variable exists, its value is updated; otherwise, a new environment variable is created",
+              isRepeatable: true,
               args: {
                 name: "NAME=VALUE",
                 description: "Dict",
@@ -2623,6 +2645,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-labels",
               description:
                 "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -2652,6 +2675,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-web-server-allow-ip",
               description:
                 "Specifies a list of IPv4 or IPv6 ranges that will be allowed to access the Airflow web server. By default, all IPs are allowed to access the web server",
+              isRepeatable: true,
               args: {
                 name: "UPDATE_WEB_SERVER_ALLOW_IP",
                 description: "Dict",

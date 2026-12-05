@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -100,7 +100,7 @@ const optSortOrder: Fig.Option = {
   args: { suggestions: ["ASC", "DESC"] },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -116,7 +116,7 @@ const optAddressListId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
@@ -186,7 +186,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new HTTP Redirect on the WAF edge",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the HTTP Redirects compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -354,7 +354,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new Web Application Acceleration and Security (WAAS) policy in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the WAAS policy",
               args: { name: "compartment-id" },
@@ -689,7 +689,7 @@ const completionSpec: Fig.Spec = {
           description: "Allows an SSL certificate to be added to a WAAS policy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the SSL certificate",
               args: { name: "compartment-id" },
@@ -1095,7 +1095,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new custom protection rule in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the custom protection rule",
               args: { name: "compartment-id" },
@@ -1791,7 +1791,7 @@ const completionSpec: Fig.Spec = {
             "Creates an address list in a set compartment and allows it to be used in a WAAS policy and referenced",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the address list",
               args: { name: "compartment-id" },
@@ -2214,6 +2214,7 @@ const completionSpec: Fig.Spec = {
                   "PROPFIND",
                 ],
               },
+              isRepeatable: true,
             },
             {
               name: "--media-types",

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -192,7 +192,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecretId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -213,7 +213,7 @@ const completionSpec: Fig.Spec = {
             "Lists all secrets in the specified vault and compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -358,7 +358,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new secret according to the details of the request",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the secret",
               args: { name: "compartment-id" },

@@ -1,4 +1,4 @@
-// Ollama v0.40.16 (latest stable GitHub release, cross-checked with Homebrew formula, 2026-11-19). Source: cobra command definitions in cmd/cmd.go and cmd/launch/launch.go at tag v0.40.16 (read from source, binary not run).
+// Ollama v0.40.21 (latest stable GitHub release, cross-checked with Homebrew formula and Go module proxy, 2026-12-04). Source: cobra command definitions in cmd/cmd.go, cmd/launch/launch.go and cmd/launch/registry.go at tag v0.40.21 (read from source, binary not run).
 const modelGenerator = (command: string): Fig.Generator => ({
   script: ["bash", "-c", `ollama ${command} | awk 'NR > 1 { print $1 }'`],
   postProcess: (out) =>
@@ -47,7 +47,7 @@ const subcommandNames = [
 const integrations: Fig.Suggestion[] = [
   { name: "claude", description: "Claude Code" },
   {
-    name: "claude-desktop",
+    name: ["claude-desktop", "claude-app"],
     description: "Claude Desktop (only --restore is supported)",
   },
   {

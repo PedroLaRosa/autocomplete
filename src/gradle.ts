@@ -1,9 +1,10 @@
-// Gradle v9.9.2 (services.gradle.org/versions/current, 2026-11-20). Source: gradle/gradle tag v9.9.2 read statically, not run:
-// CLI option definitions in platforms/core-runtime (*BuildOptions.java, HelpRenderer.java, property converters),
-// built-in task @Option declarations (help/tasks/dependencies/dependencyInsight/properties/init/wrapper/test/updateDaemonJvm/report tasks),
-// userguide reference/runtime-configuration/command_line_interface.adoc and releases/upgrading/upgrading_major_version_9.adoc.
+// Gradle v9.9.3 (services.gradle.org/versions/current, 2026-12-04). Source: `gradle --help` of the 9.9.3 bin distribution,
+// the @Option annotations in its jars (javap; help/tasks/properties/dependency reports/init/wrapper/updateDaemonJvm/Test/JavaExec),
+// the tasks its auto-applied plugins register, and a class-level diff against the 9.9.2 distribution (no CLI or task option changes);
+// earlier syncs also read the userguide reference/runtime-configuration/command_line_interface.adoc.
 // -b/--build-file and -c/--settings-file were removed in Gradle 9.0 and are no longer listed.
-// Built-in tasks that only exist when a plugin is applied (e.g. build/run/check/clean/test) are modelled as subcommands without per-task options except test.
+// Built-in tasks that only exist when a plugin is applied (e.g. build/run/check/clean/test) are modelled as subcommands without per-task options except test and run.
+// Software-model report tasks (model, dependentComponents) and the IDE-only prepareKotlinBuildScriptModel are left out.
 
 const consoleModeArg: Fig.Arg = {
   name: "mode",
@@ -129,7 +130,7 @@ const sharedOptions: Fig.Option[] = [
   {
     name: "--develocity-plugin-version",
     description:
-      "Version of the Develocity plugin to auto-apply. Used only if --develocity-url or --scan triggers auto-application of the Develocity plugin",
+      "Version of the Develocity plugin to auto-apply, must be 4.4.0 or higher if --develocity-url is specified as well. Used only if --develocity-url or --scan triggers auto-application of the Develocity plugin",
     args: {
       name: "version",
     },
@@ -545,7 +546,20 @@ const completionSpec: Fig.Spec = {
     {
       name: "run",
       description: "Run applications",
-      options: taskOptions,
+      options: [
+        {
+          name: "--args",
+          description: "Command line arguments passed to the main class",
+          args: {
+            name: "arguments",
+          },
+        },
+        ...toggleOptions(
+          "debug-jvm",
+          "Enable debugging for the process. The process is started suspended and listening on port 5005"
+        ),
+        ...taskOptions,
+      ],
     },
     {
       name: "check",
@@ -625,6 +639,11 @@ const completionSpec: Fig.Spec = {
       name: "buildEnvironment",
       description:
         "Visualises the buildscript dependencies of the selected project",
+      options: taskOptions,
+    },
+    {
+      name: "javaToolchains",
+      description: "Displays the detected java toolchains",
       options: taskOptions,
     },
     {

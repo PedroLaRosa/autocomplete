@@ -1,4 +1,4 @@
-// osquery v5.24.1 (GitHub release osquery/osquery, 2026-10-29). Source: macOS
+// osquery v5.24.1 (GitHub release osquery/osquery, 2026-12-04). Source: macOS
 // tables from specs/CMakeLists.txt and the non-hidden FLAG/CLI_FLAG/SHELL_FLAG
 // declarations in the 5.24.1 source tree (not installed here)
 import { valueList } from "@tabsmith/autocomplete-generators";

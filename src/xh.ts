@@ -1,4 +1,4 @@
-// xh v0.26.3 (latest GitHub release of ducaale/xh, 2026-11-30). Source: doc/xh.1.md and src/cli.rs at the v0.26.3 tag (binary not run).
+// xh v0.26.3 (latest GitHub release of ducaale/xh, 2026-12-04). Source: doc/xh.1.md and src/cli.rs at the v0.26.3 tag (binary not run).
 // Not listed: the hidden `--no-OPTION` that resets each option, and the `--unstable-m-sig-*` flags, which only exist
 // in builds with the non-default http-message-signatures feature. `xhs` (https by default) is a separate binary.
 

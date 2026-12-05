@@ -1,4 +1,4 @@
-// ansible-playbook v2.22.0 (ansible-core latest on PyPI, 2026-11-19). Source: `ansible-playbook --help` of ansible-core 2.22.0 run from a venv, plus ansible/cli/arguments/option_helpers.py for the deprecated --inventory-file alias (removed in 2.23)
+// ansible-playbook v2.22.1 (ansible-core latest on PyPI, 2026-12-04). Source: `ansible-playbook --help` of ansible-core 2.22.1 run from a venv, plus ansible/cli/arguments/option_helpers.py for the deprecated --inventory-file alias (removed in 2.23)
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const completionSpec: Fig.Spec = {

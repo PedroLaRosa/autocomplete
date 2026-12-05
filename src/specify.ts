@@ -1,8 +1,8 @@
-// Spec Kit specify v1.4.5 (latest GitHub release of github/spec-kit, 2026-11-25). Source: the Typer/Click
-// command tree walked in-process (`uvx --from git+https://github.com/github/spec-kit.git@v1.4.5`), plus
-// src/specify_cli/command_init.py and _agent_config.py at the v1.4.5 tag.
+// Spec Kit specify v1.4.8 (latest GitHub release of github/spec-kit = specify-cli 1.4.8 on PyPI, 2026-12-04).
+// Source: the Typer/Click command tree walked in-process from the specify-cli 1.4.8 wheel (all 111 command
+// paths with their options and arguments; identical to v1.4.5), plus INTEGRATION_REGISTRY from the same wheel.
 // `--ai` was removed in v1.x in favor of `--integration`; integration keys are baked from
-// INTEGRATION_REGISTRY (= AGENT_CONFIG keys, 43 in v1.4.5). ponytail: re-bake on sync.
+// INTEGRATION_REGISTRY (= AGENT_CONFIG keys, 43 in v1.4.8). ponytail: re-bake on sync.
 
 const integrations: Fig.Suggestion[] = [
   ["agy", "Antigravity"],

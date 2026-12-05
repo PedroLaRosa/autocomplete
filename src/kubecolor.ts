@@ -1,5 +1,5 @@
-// Kubecolor v0.8.0 (latest tag of kubecolor/kubecolor, same as Homebrew, 2026-11-19).
-// Source: static read of command/config.go, command/color_level.go, command/complete.go, config/paging.go and config/preset.go at tag v0.8.0; the binary was not run.
+// Kubecolor v0.9.0 (latest tag of kubecolor/kubecolor on the Go module proxy, same as Homebrew, 2026-12-04).
+// Source: static read of command/config.go, command/color_level.go, command/complete.go, config/paging.go and config/preset.go in the v0.9.0 module zip, diffed against v0.8.0 (no flag changes; v0.9.0 only adds output colors); the binary was not run.
 // Kubecolor wraps kubectl, so every other command and flag comes from ./kubectl. The project moved from hidetatz/kubecolor (formerly dty1er/kubecolor, last tag v0.0.25) to kubecolor/kubecolor.
 // Kubecolor strips its own flags from anywhere in the argument list; value flags only parse the --flag=value form.
 import kubectlSpec from "./kubectl";

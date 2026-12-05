@@ -21,6 +21,7 @@ const completionSpec: Fig.Spec = {
               "GitLab",
               "GitLabSelfManaged",
               "AzureDevOps",
+              "GitHubEnterpriseCloudDataResidency",
             ],
           },
         },
@@ -42,6 +43,14 @@ const completionSpec: Fig.Spec = {
           name: "--host-arn",
           description:
             "The Amazon Resource Name (ARN) of the host associated with the connection to be created",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--provider-endpoint",
+          description:
+            "The endpoint of the ghe.com tenant where your organization resides. Provide this parameter only when ProviderType is GitHubEnterpriseCloudDataResidency. Leave this parameter empty for all other provider types",
           args: {
             name: "string",
           },
@@ -98,6 +107,7 @@ const completionSpec: Fig.Spec = {
               "GitLab",
               "GitLabSelfManaged",
               "AzureDevOps",
+              "GitHubEnterpriseCloudDataResidency",
             ],
           },
         },
@@ -818,6 +828,14 @@ const completionSpec: Fig.Spec = {
       description: "Lists the connections associated with your account",
       options: [
         {
+          name: "--host-arn-filter",
+          description:
+            "Filters the list of connections to those associated with a specified host",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--provider-type-filter",
           description:
             "Filters the list of connections to those associated with a specified provider, such as Bitbucket",
@@ -830,15 +848,8 @@ const completionSpec: Fig.Spec = {
               "GitLab",
               "GitLabSelfManaged",
               "AzureDevOps",
+              "GitHubEnterpriseCloudDataResidency",
             ],
-          },
-        },
-        {
-          name: "--host-arn-filter",
-          description:
-            "Filters the list of connections to those associated with a specified host",
-          args: {
-            name: "string",
           },
         },
         {

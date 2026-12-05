@@ -1,4 +1,4 @@
-// elm-review v2.13.5 (npm "latest", 2025-12-30). Source: lib/flags.js and
+// elm-review v2.13.5 (npm "latest", 2026-12-04). Source: lib/flags.js and
 // lib/help.js at tag v2.13.5 of https://github.com/jfmengels/node-elm-review
 
 const reportType: Fig.Suggestion[] = [

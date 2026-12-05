@@ -1,4 +1,4 @@
-// Cline CLI v3.0.76 (npm "latest" of cline, 2026-12-01). Source: `--help` on every command and connector,
+// Cline CLI v3.0.76 (npm "latest" of cline, 2026-12-04). Source: `--help` on every command and connector,
 // plus commander definitions in apps/cli/src/main.ts, apps/cli/src/commands/** and apps/cli/src/connectors/**
 // at the cli-v3.0.76 tag of cline/cline.
 // Hidden upstream and kept hidden here: root `dashboard` (old spelling of `hub dashboard`) and --team-name.

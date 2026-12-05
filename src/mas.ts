@@ -1,4 +1,4 @@
-// mas v7.0.0 (GitHub release, 2026-05-04). Source: Sources/mas/Commands/**/*.swift
+// mas v7.0.0 (GitHub release, 2026-12-04). Source: Sources/mas/Commands/**/*.swift
 // at tag v7.0.0 in mas-cli/mas (not installed here)
 
 // `mas list --json` prints one JSON object per installed app

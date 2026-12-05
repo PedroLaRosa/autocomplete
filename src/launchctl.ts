@@ -1,4 +1,4 @@
-// launchctl (launchd 7.0.0, macOS 15.5 `launchctl version`, 2026-11-19). Source: `launchctl help <subcommand>` and man launchctl
+// launchctl v7.0.0 (`launchctl version` string "Darwin Bootstrapper Control Interface Version 7.0.0", unchanged through the macOS 27.2 binaries in blacktop/ipsw-diffs; latest stable macOS 27.2.1 26B131, 2026-12-04). Source: `launchctl help <subcommand>` on macOS 15.5 and man launchctl (Xcode export); launchctl string diffs for macOS 26.3-26.7.1 and 27.0 beta 1-27.2 beta 1 and Apple's macOS 26/27 release notes show no CLI changes. No diff of macOS 15.5 to 26.x exists, so that gap is unverified
 const serviceOrDomain: Fig.Arg = {
   name: "service",
   description: "Service or domain target",

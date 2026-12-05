@@ -1,4 +1,4 @@
-// hostname (macOS BSD hostname from Apple OSS shell_cmds-329, man page dated 2020-10-05, 2026-11-19). Source: apple-oss-distributions/shell_cmds hostname/hostname.1 + hostname.c (usage: hostname [-f] [-s | -d] [name-of-host]). Not run on macOS.
+// hostname (macOS BSD hostname from Apple OSS shell_cmds-329, man page dated 2020-10-05, 2026-12-04). Source: apple-oss-distributions/shell_cmds hostname/hostname.1 + hostname.c (usage: hostname [-f] [-s | -d] [name-of-host]). Not run on macOS.
 const completionSpec: Fig.Spec = {
   name: "hostname",
   description: "Set or print name of current host system",

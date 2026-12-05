@@ -1,9 +1,8 @@
-// Helmfile v1.8.4 (latest stable git tag, 2026-11-19). Source: helmfile/helmfile at tag v1.8.4, read statically:
-// cmd/*.go (cobra command and pflag definitions, extracted with a script), cmd/root.go (persistent flags),
-// pkg/config (enum validation), docs/cli.md, plus the go.szostok.io/version v1.2.0 module for `version`.
-// The binary was not built or run. `charts`, `delete` and `secrets` no longer exist in cmd/root.go and were
-// removed; `create`, `doctor`, `print-env`, `show-dag` and `unittest` were added. `completion` and `help`
-// are the cobra built-ins.
+// Helmfile v1.8.6 (Go module proxy @latest and Homebrew formula, 2026-12-04). Source: helmfile/helmfile at tag
+// v1.8.6, read statically: cmd/*.go (cobra command and pflag definitions, compared with a script),
+// cmd/root.go (persistent flags), pkg/config (enum validation), docs/cli.md, plus the go.szostok.io/version
+// v1.2.0 module for `version`. The binary was not built or run. cmd/ and pkg/config are unchanged since
+// v1.8.4. `completion` and `help` are the cobra built-ins.
 
 const logLevels = [
   "debug",
@@ -778,6 +777,11 @@ const completionSpec: Fig.Spec = {
         {
           name: "--fail-fast",
           description: "Fail fast on the first test failure",
+        },
+        {
+          name: "--color",
+          description:
+            "Enforce colored output even when stdout is not a tty (ignored on Helm 4 due to flag parsing issues)",
         },
         {
           name: "--debug-plugin",

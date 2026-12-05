@@ -1,4 +1,4 @@
-// codesign (macOS Xcode 27.2 (27B52) man page, 2026-11-19). Source: codesign(1) from the keith/xcode-man-pages mirror (commit 03c4382, identical in the 27.3 beta); man page only, not run on macOS.
+// codesign (macOS Xcode 27.2 (27B52) man page, 2026-12-04). Source: codesign(1) from the keith/xcode-man-pages mirror (commit 03c4382, identical in the 27.3 beta); man page only, not run on macOS.
 // The tool source is not published by Apple, so undocumented options are not covered. Options whose value is optional (--timestamp, --strict, --preserve-metadata, --extract-certificates, --verbose) are modelled with an "=" separator as the man page requires.
 // --resource-rules is no longer documented in the current man page and is kept as deprecated.
 import { valueList, filepaths } from "@tabsmith/autocomplete-generators";

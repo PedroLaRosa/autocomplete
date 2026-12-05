@@ -1,4 +1,4 @@
-// Rugby v2.10.3 (latest git tag of swiftyfinch/Rugby, 2026-11-20). Source: tag 2.10.3 (2025-04-16) Swift ArgumentParser sources
+// Rugby v2.10.3 (latest git tag of swiftyfinch/Rugby, 2026-12-04). Source: tag 2.10.3 (2025-04-16) Swift ArgumentParser sources
 // (Sources/Rugby/Commands/**, Core/CommandParsing) and Docs/commands-help, read statically; macOS-only tool, not built or run here.
 // `main` has no CLI changes since 2.10.3. Output modes follow the parser (fold, multiline, raw, silence); upstream help says "silent" but the parser rejects it.
 // Print plans list if there is .rugby/plans.yml file

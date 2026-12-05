@@ -1,5 +1,6 @@
-// create-video v4.0.545 (npm latest, 2026-11-19). Source: npm tarball dist/help.js, select-template.js, templates.js and
-// init.js (built-in help text, minimist flag config, template catalog), read statically (package not executed).
+// create-video v4.0.548 (npm latest, 2026-12-04). Source: npm tarball dist/help.js, select-template.js, templates.js and
+// init.js (built-in help text, minimist flag config, template catalog), read statically (package not executed);
+// diffed against v4.0.545 (only a docs URL changed, no flag or template changes).
 // Notes: template flags are generated from the template catalog; --editor-starter is accepted by the CLI but not
 // listed in its help (it is a paid template and only prints the purchase link).
 const TEMPLATES: { id: string; name: string; description: string }[] = [

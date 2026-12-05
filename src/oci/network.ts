@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -76,7 +76,7 @@ const optForce: Fig.Option = {
   description: "Perform update without prompting for confirmation",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -548,7 +548,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSubnetId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the subnet to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -564,7 +564,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new subnet in the specified VCN",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to contain the subnet",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -866,7 +866,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optPublicIpId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the public IP to",
               args: { name: "compartment-id" },
@@ -880,7 +880,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a public IP",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the public IP",
               args: { name: "compartment-id" },
@@ -1026,7 +1026,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optByoipRangeId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the destination compartment for the BYOIP CIDR block move",
               args: { name: "compartment-id" },
@@ -1040,7 +1040,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a subrange of the BYOIP CIDR block",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the BYOIP CIDR block",
               args: { name: "compartment-id" },
@@ -1224,7 +1224,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCaptureFilterId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the destination compartment for the VTAP capture filter move",
               args: { name: "compartment-id" },
@@ -1243,7 +1243,7 @@ const completionSpec: Fig.Spec = {
             "Creates a virtual test access point (VTAP) capture filter in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the capture filter",
               args: { name: "compartment-id" },
@@ -1451,7 +1451,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optByoasnId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the destination compartment for the BYOASN resource move",
               args: { name: "compartment-id" },
@@ -1473,7 +1473,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the BYOASN Resource",
               args: { name: "compartment-id" },
@@ -1580,7 +1580,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDrgId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the DRG to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1597,7 +1597,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new dynamic routing gateway (DRG) in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to contain the DRG",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1719,7 +1719,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCpeId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the CPE object to",
               args: { name: "compartment-id" },
@@ -1734,7 +1734,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new virtual customer-premises equipment (CPE) object in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to contain the CPE",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1822,7 +1822,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCrossConnectId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the cross-connect to",
               args: { name: "compartment-id" },
@@ -1836,7 +1836,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new cross-connect",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the cross-connect",
               args: { name: "compartment-id" },
@@ -2448,7 +2448,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optIgId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the internet gateway to",
               args: { name: "compartment-id" },
@@ -2462,7 +2462,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new internet gateway for the specified VCN",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the internet gateway",
               args: { name: "compartment-id" },
@@ -2572,7 +2572,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optIpscId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the IPSec connection to",
               args: { name: "compartment-id" },
@@ -2587,7 +2587,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new IPSec connection between the specified DRG and CPE",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the IPSec connection",
               args: { name: "compartment-id" },
@@ -2756,7 +2756,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityListId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the security list to",
               args: { name: "compartment-id" },
@@ -2770,7 +2770,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new security list for the specified VCN",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the security list",
               args: { name: "compartment-id" },
@@ -2881,7 +2881,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDrgNatPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the DrgNatPolicy to",
               args: { name: "compartment-id" },
@@ -2896,7 +2896,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new DRG NAT policy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the DRG NAT policy",
               args: { name: "compartment-id" },
@@ -3024,7 +3024,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optRemotePeeringConnectionId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the remote peering connection to",
               args: { name: "compartment-id" },
@@ -3060,7 +3060,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new remote peering connection (RPC) for the specified DRG",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to contain the RPC",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -3143,7 +3143,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optNatGatewayId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the NAT gateway to",
               args: { name: "compartment-id" },
@@ -3157,7 +3157,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new NAT gateway for the specified VCN",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the NAT gateway",
               args: { name: "compartment-id" },
@@ -3847,7 +3847,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optVirtualCircuitId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the virtual circuit to",
               args: { name: "compartment-id" },
@@ -3862,7 +3862,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new virtual circuit to use with Oracle Cloud Infrastructure FastConnect",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the virtual circuit",
               args: { name: "compartment-id" },
@@ -3898,6 +3898,7 @@ const completionSpec: Fig.Spec = {
                   "GLOBAL",
                 ],
               },
+              isRepeatable: true,
             },
             {
               name: "--bgp-admin-state",
@@ -4074,6 +4075,7 @@ const completionSpec: Fig.Spec = {
                   "GLOBAL",
                 ],
               },
+              isRepeatable: true,
             },
             {
               name: "--bgp-admin-state",
@@ -4165,7 +4167,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optLocalPeeringGatewayId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the local peering gateway to",
               args: { name: "compartment-id" },
@@ -4195,7 +4197,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new local peering gateway (LPG) for the specified VCN",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the local peering gateway (LPG)",
               args: { name: "compartment-id" },
@@ -4349,7 +4351,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optVlanId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the VLAN to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -4374,7 +4376,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to contain the VLAN",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -4777,7 +4779,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optPublicIpPoolId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the destination compartment for the public IP pool move",
               args: { name: "compartment-id" },
@@ -4791,7 +4793,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a public IP pool",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the public IP pool",
               args: { name: "compartment-id" },
@@ -4893,7 +4895,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optRtId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the route table to",
               args: { name: "compartment-id" },
@@ -4907,7 +4909,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new route table for the specified VCN",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the route table",
               args: { name: "compartment-id" },
@@ -5009,7 +5011,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optVtapId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the destination compartment for the VTAP move",
               args: { name: "compartment-id" },
@@ -5028,7 +5030,7 @@ const completionSpec: Fig.Spec = {
             "Creates a virtual test access point (VTAP) in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the Vtap resource",
               args: { name: "compartment-id" },
@@ -5318,7 +5320,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optVcnId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the VCN to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -5334,7 +5336,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new virtual cloud network (VCN)",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to contain the VCN",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -5765,7 +5767,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDhcpId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the set of DHCP options to",
               args: { name: "compartment-id" },
@@ -5780,7 +5782,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new set of DHCP options for the specified VCN",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the set of DHCP options",
               args: { name: "compartment-id" },
@@ -6009,7 +6011,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optServiceGatewayId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the service gateway to",
               args: { name: "compartment-id" },
@@ -6024,7 +6026,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new service gateway in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the service gateway",
               args: { name: "compartment-id" },
@@ -6197,7 +6199,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCrossConnectGroupId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the cross-connect group to",
               args: { name: "compartment-id" },
@@ -6212,7 +6214,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new cross-connect group to use with Oracle Cloud Infrastructure FastConnect",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the cross-connect group",
               args: { name: "compartment-id" },
@@ -6471,7 +6473,7 @@ const completionSpec: Fig.Spec = {
             "Moves a network security group into a different compartment within the same tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the network security group to",
               args: { name: "compartment-id" },
@@ -6487,7 +6489,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new network security group for the specified VCN",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the network security group",
               args: { name: "compartment-id" },
@@ -6534,7 +6536,7 @@ const completionSpec: Fig.Spec = {
             "Lists either the network security groups in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
             },
@@ -6735,6 +6737,7 @@ const completionSpec: Fig.Spec = {
               name: "--resource-type-list",
               description: "List of VCN resource types",
               args: { suggestions: ["Resource"] },
+              isRepeatable: true,
             },
             {
               name: "--search-keyword",

@@ -1,5 +1,6 @@
-// Molecule v26.11.0 (GitHub release ansible/molecule, 2026-11-05). Source:
-// src/molecule/shell.py, click_cfg.py and command/*.py at that tag
+// Molecule v26.12.0 (PyPI molecule, 2026-12-04). Source: `molecule <cmd> --help`
+// for every command of the 26.12.0 wheel, plus shell.py, click_cfg.py and
+// command/*.py (unchanged since 26.11.0); driver list from molecule-plugins 26.11.0
 
 // Click `--x/--no-x` boolean pair
 const toggle = (name: string, description: string): Fig.Option[] => [

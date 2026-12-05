@@ -1,4 +1,4 @@
-// readlink (macOS 15 BSD, stat.1 dated 2017-06-22 in Apple OSS file_cmds-457.140.3 and file_cmds-479, 2026-11-19).
+// readlink (macOS 15 BSD, stat.1 dated 2017-06-22 in Apple OSS file_cmds-457.140.3 and file_cmds-479, 2026-12-04).
 // Source: stat.1 + stat.c (readlink mode: getopt "fn") from apple-oss-distributions/file_cmds; man page / OSS mirror only, not run on macOS.
 // The old spec described stat's -f format option; in readlink mode -f takes no argument and canonicalizes the path.
 const completionSpec: Fig.Spec = {

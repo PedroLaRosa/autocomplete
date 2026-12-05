@@ -1,4 +1,15 @@
-// networkQuality (macOS 15.5 built-in, 2026-11-19). Source: `networkQuality -h` and man networkQuality(8)
+// networkQuality macOS 27.2.1 (built into macOS Golden Gate 27.2.1, the latest stable macOS, released 2026-11-09; man page from the Xcode 27.2 (27B52) macOS SDK, 2026-12-04).
+// Source: networkQuality(8) from the keith/xcode-man-pages mirror (commit 03c4382, byte-identical in Xcode 27.3 beta 2), cross-checked with
+// zsh-completions' _networkQuality (written for macOS 26, same option set). Man page only: the binary is closed source and was not run on macOS.
+// -f takes a comma-separated list, so its values come from a generator that completes after each ","
+const protocolSelections: Fig.Suggestion[] = [
+  { name: "h1", description: "Enforce HTTP/1.1" },
+  { name: "h2", description: "Enforce HTTP/2" },
+  { name: "h3", description: "Enforce HTTP/3 (QUIC)" },
+  { name: "L4S", description: "Force-enable L4S" },
+  { name: "noL4S", description: "Force-disable L4S" },
+];
+
 const completionSpec: Fig.Spec = {
   name: "networkQuality",
   description: "Measure the different aspects of network quality",
@@ -11,7 +22,7 @@ const completionSpec: Fig.Spec = {
       name: "-B",
       description: "Run against specified Bonjour instance",
       args: {
-        name: "bonjour instance",
+        name: "Bonjour name",
       },
     },
     {
@@ -20,9 +31,9 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "-C",
-      description: "Override configuration URL or path (with scheme file://)",
+      description: "Use custom configuration URL or path (with scheme file://)",
       args: {
-        name: "configuration_url",
+        name: "configuration URL/path",
       },
     },
     {
@@ -41,21 +52,20 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "-f",
-      description: "Enforce protocol selections (comma-separated list)",
+      description:
+        "Force usage of a specific protocol selection (comma-separated list)",
       args: {
-        name: "protocols",
-        suggestions: [
-          { name: "h1", description: "Force-enable HTTP/1.1" },
-          { name: "h2", description: "Force-enable HTTP/2" },
-          { name: "h3", description: "Force-enable HTTP/3 (QUIC)" },
-          { name: "L4S", description: "Force-enable L4S" },
-          { name: "noL4S", description: "Force-disable L4S" },
-        ],
+        name: "option[,option,...]",
+        generators: {
+          getQueryTerm: ",",
+          custom: async () => protocolSelections,
+        },
       },
     },
     {
       name: "-I",
-      description: "Bind test to interface",
+      description:
+        "Bind test to interface (the default interface if not specified)",
       args: {
         name: "interface",
         generators: {
@@ -73,7 +83,14 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "-k",
-      description: "Disable certificate validation",
+      description: "Disable verification of the server identity via TLS",
+    },
+    {
+      name: "-M",
+      description: "Maximum runtime in seconds",
+      args: {
+        name: "max run time",
+      },
     },
     {
       name: "-p",
@@ -90,7 +107,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "-S",
       description:
-        "Start and run server on specified port. Other specified options ignored",
+        "Run a local networkQuality server on the specified port and print its config URL for -C (self-signed, so clients need -k)",
       args: {
         name: "port",
       },

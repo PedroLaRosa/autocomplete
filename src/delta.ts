@@ -1,4 +1,4 @@
-// delta v0.23.0 (latest GitHub release of dandavison/delta, 2026-11-28; the installed binary is 0.19.2, so it was not run).
+// delta v0.23.0 (latest GitHub release of dandavison/delta, 2026-12-04; the installed binary is 0.19.2, so it was not run).
 // Source: src/cli.rs, src/subcommands/ and src/features/mod.rs at tag 0.23.0; `delta tui` options from src/cli.rs of the
 // delta-gitu fork it embeds (dandavison/gitu, crate delta-gitu 0.1.28).
 // Hidden upstream and kept hidden: --tui/--gitu (aliases for `delta tui`), --agent-instructions (experimental, refused

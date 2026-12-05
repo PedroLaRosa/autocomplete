@@ -1,4 +1,4 @@
-// Elm v0.19.3 (GitHub tag elm/compiler 0.19.3, npm "elm" 0.19.3-0, 2026-11-19; 0.19.4-beta ignored). Source:
+// Elm v0.19.3 (GitHub tag elm/compiler 0.19.3, npm "elm" 0.19.3-0, 2026-12-04; 0.19.4-beta ignored). Source:
 // terminal/src/Main.hs, terminal/src/Make.hs, terminal/impl/Terminal.hs and terminal/impl/Terminal/Helpers.hs at
 // tag 0.19.3 of https://github.com/elm/compiler (Haskell command definitions read statically, not run).
 import { filepaths } from "@tabsmith/autocomplete-generators";

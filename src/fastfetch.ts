@@ -1,4 +1,4 @@
-// fastfetch v2.72.0 (latest GitHub release of fastfetch-cli/fastfetch, 2026-11-29). Source: doc/help.json
+// fastfetch v2.72.0 (latest GitHub release of fastfetch-cli/fastfetch, 2026-12-04). Source: doc/help.json
 // at the 2.72.0 tag (the data behind `--help`), checked against the parsers in src/fastfetch.c and
 // src/options/*.c, which add --help-raw, --player-name, the --multithreading alias and the values of
 // --list-logos/--list-modules/--list-presets. Module names from src/modules/*/*.c, bundled presets from

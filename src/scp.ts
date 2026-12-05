@@ -1,4 +1,4 @@
-// scp (OpenSSH v10.6, openssh-portable tag V_10_6_P2, 2026-11-19). Source: scp.1 man page and scp.c getopt/usage from the tagged source tree.
+// scp (OpenSSH v10.6, openssh-portable tag V_10_6_P2, 2026-12-04). Source: scp.1 man page and scp.c getopt/usage from the tagged source tree.
 // Not run against a live scp binary. Transfers use the SFTP protocol by default; -O selects the legacy SCP protocol.
 import { knownHosts, configHosts, sshConfigKeywords } from "./ssh";
 

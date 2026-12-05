@@ -5897,7 +5897,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--parameters",
           description:
-            "Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation",
+            "Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation. To supply the parameters in a file in S3 instead, use parametersUri. Specify either parameters or parametersUri, not both",
           args: {
             name: "structure",
           },
@@ -6013,7 +6013,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--engine-settings",
           description:
-            "Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles)",
+            "Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration)",
           args: {
             name: "structure",
           },
@@ -6025,6 +6025,24 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
             suggestions: ["SERVICE_DEFINED", "NONE_WITH_OVERWRITE"],
+          },
+        },
+        {
+          name: "--requester-pays-enabled",
+          description:
+            "Specifies whether the workflow run that this request starts can read inputs from Amazon S3 buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is false",
+        },
+        {
+          name: "--no-requester-pays-enabled",
+          description:
+            "Specifies whether the workflow run that this request starts can read inputs from Amazon S3 buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is false",
+        },
+        {
+          name: "--parameters-uri",
+          description:
+            "The S3 URI of a JSON file that contains the run parameters. Use this field instead of parameters when your parameters are too large for the request. Specify either parameters or parametersUri, not both. Amazon Web Services HealthOmics validates the file after StartRun returns. If the file isn't valid, Amazon Web Services HealthOmics fails the run with the failure reason INVALID_RUN_PARAMETERS. For more information about permissions, limits, and other requirements, see Amazon Web Services HealthOmics run inputs and Amazon Web Services HealthOmics service quotas in the Amazon Web Services HealthOmics User Guide",
+          args: {
+            name: "string",
           },
         },
         {

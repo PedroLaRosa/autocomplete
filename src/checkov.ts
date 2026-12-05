@@ -1,4 +1,4 @@
-// Checkov v3.4.6 (PyPI latest, 2026-11-20). Source: checkov/common/util/ext_argument_parser.py, OUTPUT_CHOICES in runner_registry.py and checkov_runners in check_type.py at tag 3.4.6, read statically (not run)
+// Checkov v3.4.14 (PyPI latest, 2026-12-04). Source: checkov/common/util/ext_argument_parser.py, OUTPUT_CHOICES in runner_registry.py and checkov_runners in check_type.py from the 3.4.14 wheel, read statically (not run); all three are unchanged since 3.4.6
 const branches: Fig.Generator = {
   script: ["git", "branch", "--no-color"],
   postProcess: (output) => {

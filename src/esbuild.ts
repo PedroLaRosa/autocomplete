@@ -1,4 +1,4 @@
-// esbuild v0.28.2 (npm latest and git tag v0.28.2, 2026-11-20). Source: static read of the v0.28.2 Go source
+// esbuild v0.28.2 (npm latest and git tag v0.28.2, 2026-12-04). Source: static read of the v0.28.2 Go source
 // (cmd/esbuild/main.go help text, pkg/cli/cli_impl.go flag parser, pkg/cli/cli_js_table.go engines,
 // internal/logger/msg_ids.go log identifiers, internal/compat/*_table.go feature names); binary not run.
 // Not in --help but accepted by the parser (documented on esbuild.github.io): --alias, --conditions, --log-style.

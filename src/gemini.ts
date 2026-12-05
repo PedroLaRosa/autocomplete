@@ -1,5 +1,5 @@
-// Gemini CLI v0.71.1 (npm "latest" of @google/gemini-cli, 2026-11-30). Source: yargs definitions in
-// packages/cli/src/config/config.ts and packages/cli/src/commands/** at the v0.71.1 tag.
+// Gemini CLI v0.72.0 (npm "latest" of @google/gemini-cli, 2026-12-04). Source: yargs definitions in
+// packages/cli/src/config/config.ts and packages/cli/src/commands/** at the v0.72.0 tag (identical to v0.71.1).
 // Not listed: hidden test flags (--fake-responses, --fake-responses-non-strict, --record-responses, --isCommand).
 // Model list baked from packages/core/src/config/models.ts; `gemini models list -o json` needs auth and a
 // full CLI boot, too slow for a generator. ponytail: re-bake on sync.

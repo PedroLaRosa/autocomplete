@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const completionSpec: Fig.Spec = {
   name: "email-data-plane",
   description: "Email Delivery Submission",
@@ -73,7 +73,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the approved sender resource",
               args: { name: "compartment-id" },

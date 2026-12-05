@@ -1,4 +1,4 @@
-// yalc v1.0.0-pre.53 (npm "latest" and last release, 2021-04-28; wclr/yalc master has unreleased changes after it; 2026-11-19).
+// yalc v1.0.0-pre.53 (npm "latest" and last release, 2021-04-28; wclr/yalc master has unreleased changes after it; 2026-12-04).
 // Source: the published yalc@1.0.0-pre.53 npm tarball (src/yalc.js yargs definitions, add/copy/publish/remove/update/installations/rc sources, README, CHANGELOG)
 // compared with a shallow clone of wclr/yalc master (HEAD 3b834e4, 2023-07-04); the CLI was not run.
 // Upstream is effectively dormant. Follows the released flags: master renamed publish --files to --content, which pre.53 ignores, so --content is not listed.

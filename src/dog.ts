@@ -1,4 +1,4 @@
-// dog v0.1.0 (GitHub tag ogham/dog v0.1.0 = latest release, checked 2026-11-19). Source: src/options.rs, src/usage.txt,
+// dog v0.1.0 (GitHub tag ogham/dog v0.1.0 = latest release, checked 2026-12-04). Source: src/options.rs, src/usage.txt,
 // man/dog.1.md and completions/dog.zsh at v0.1.0, cross-checked with master (0.2.0-pre); not run. The command line is
 // identical on master, which only adds the EUI48, EUI64, OPENPGPKEY and URI record types (unreleased, so not listed).
 // Upstream has had no commits since 2021-10. The old record-type "subcommands" (including dig-style "+noall +answer"

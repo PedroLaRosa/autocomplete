@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -74,7 +74,7 @@ const optDisplayNameContains: Fig.Option = {
   args: { name: "display-name-contains" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment that contains the resources to list",
   args: { name: "compartment-id" },
@@ -108,7 +108,7 @@ const optSoftwareSourceId: Fig.Option = {
 };
 const optGroupId: Fig.Option = {
   name: "--group-id",
-  description: "The managed instance group OCID. required",
+  description: "The managed instance group OCID",
   args: { name: "group-id" },
   isRequired: true,
 };
@@ -173,7 +173,7 @@ const optWaitForState3: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -234,7 +234,7 @@ const optIsManagedByAlx: Fig.Option = {
 };
 const optGroupId2: Fig.Option = {
   name: "--group-id",
-  description: "The OCID of the managed instance group. required",
+  description: "The OCID of the managed instance group",
   args: { name: "group-id" },
   isRequired: true,
 };
@@ -310,7 +310,7 @@ const optPackageNames: Fig.Option = {
 };
 const optStageId: Fig.Option = {
   name: "--stage-id",
-  description: "The OCID of the lifecycle stage. required",
+  description: "The OCID of the lifecycle stage",
   args: { name: "stage-id" },
   isRequired: true,
 };
@@ -322,14 +322,14 @@ const optClassificationType: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment that contains the registration profile",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment that contains the software source",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -421,7 +421,7 @@ const optArchType2: Fig.Option = {
   },
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment that contains the software source",
   args: { name: "compartment-id" },
 };
@@ -472,7 +472,7 @@ const optIsSslVerifyEnabled: Fig.Option = {
 };
 const optLifecycleEnvId: Fig.Option = {
   name: "--lifecycle-env-id",
-  description: "The OCID of the lifecycle environment. required",
+  description: "The OCID of the lifecycle environment",
   args: { name: "lifecycle-env-id" },
   isRequired: true,
 };
@@ -695,7 +695,7 @@ const completionSpec: Fig.Spec = {
             "Move the specified Dynamic Set to a different compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the group to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -710,7 +710,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new dynamic set",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the dynamic set",
               args: { name: "compartment-id" },
@@ -954,7 +954,7 @@ const completionSpec: Fig.Spec = {
             "Moves an event into a different compartment within the same tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the event to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1136,7 +1136,7 @@ const completionSpec: Fig.Spec = {
             "Moves a lifecycle environment into a different compartment within the same tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the lifecycle environment to",
               args: { name: "compartment-id" },
@@ -1151,7 +1151,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a lifecycle environment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the lifecycle environment",
               args: { name: "compartment-id" },
@@ -2215,7 +2215,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optFile,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
             },
@@ -2317,7 +2317,7 @@ const completionSpec: Fig.Spec = {
               isRepeatable: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
             },
@@ -2482,7 +2482,7 @@ const completionSpec: Fig.Spec = {
             "Moves the specified managed instance group to a different compartment within the same tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the group to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2504,7 +2504,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the managed instance group",
               args: { name: "compartment-id" },
@@ -3099,7 +3099,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optManagementStationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the management station to",
               args: { name: "compartment-id" },
@@ -3115,7 +3115,7 @@ const completionSpec: Fig.Spec = {
             "Creates a management station using the proxy and mirror configuration information provided",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the management station",
               args: { name: "compartment-id" },
@@ -3443,7 +3443,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optProfileId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the profile to",
               args: { name: "compartment-id" },
             },
@@ -3640,7 +3640,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--stage-id",
               description:
-                "The OCID of the lifecycle stage from which the registration profile will inherit its software source. required",
+                "The OCID of the lifecycle stage from which the registration profile will inherit its software source",
               args: { name: "stage-id" },
               isRequired: true,
             },
@@ -3754,7 +3754,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--stage-id",
               description:
-                "The OCID of the lifecycle stage that the profile will be associated with. required",
+                "The OCID of the lifecycle stage that the profile will be associated with",
               args: { name: "stage-id" },
               isRequired: true,
             },
@@ -3842,7 +3842,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optScheduledJobId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the scheduled job to",
               args: { name: "compartment-id" },
@@ -3857,7 +3857,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new scheduled job",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the scheduled job",
               args: { name: "compartment-id" },
@@ -4169,7 +4169,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSoftwareSourceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the software source to",
               args: { name: "compartment-id" },
@@ -4185,7 +4185,7 @@ const completionSpec: Fig.Spec = {
             "Registers the necessary entitlement credentials for OS vendor software sources for a tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the tenancy containing the entitlement",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -5382,6 +5382,54 @@ const completionSpec: Fig.Spec = {
           options: [optWorkRequestId, optFromJson],
         },
         {
+          name: "rerun",
+          description:
+            "Reruns a failed work for the specified work request OCID",
+          options: [
+            optWorkRequestId,
+            {
+              name: "--managed-instances",
+              description:
+                "List of managed instance OCIDs to affected by the rerun of the work request",
+              args: { name: "json" },
+            },
+            optWorkRequestDetails,
+            optIfMatch,
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "list-errors",
+          description: "Returns the errors for the specified work request",
+          options: [
+            optWorkRequestId,
+            optPage,
+            optLimit,
+            optSortBy,
+            optSortOrder,
+            optAll,
+            optPageSize,
+            optFromJson,
+          ],
+        },
+        {
+          name: "list-logs",
+          description: "Returns the logs for the specified work request",
+          options: [
+            optWorkRequestId,
+            optPage,
+            optLimit,
+            optSortBy,
+            optSortOrder,
+            optAll,
+            optPageSize,
+            optFromJson,
+          ],
+        },
+        {
           name: "list",
           description:
             "Lists work requests that match the specified compartment or work request OCID",
@@ -5519,54 +5567,6 @@ const completionSpec: Fig.Spec = {
               args: { name: "parent-resources-ne" },
               isRepeatable: true,
             },
-            optFromJson,
-          ],
-        },
-        {
-          name: "rerun",
-          description:
-            "Reruns a failed work for the specified work request OCID",
-          options: [
-            optWorkRequestId,
-            {
-              name: "--managed-instances",
-              description:
-                "List of managed instance OCIDs to affected by the rerun of the work request",
-              args: { name: "json" },
-            },
-            optWorkRequestDetails,
-            optIfMatch,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "list-errors",
-          description: "Returns the errors for the specified work request",
-          options: [
-            optWorkRequestId,
-            optPage,
-            optLimit,
-            optSortBy,
-            optSortOrder,
-            optAll,
-            optPageSize,
-            optFromJson,
-          ],
-        },
-        {
-          name: "list-logs",
-          description: "Returns the logs for the specified work request",
-          options: [
-            optWorkRequestId,
-            optPage,
-            optLimit,
-            optSortBy,
-            optSortOrder,
-            optAll,
-            optPageSize,
             optFromJson,
           ],
         },

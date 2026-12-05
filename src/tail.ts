@@ -1,4 +1,4 @@
-// tail (macOS 15.5 BSD, `man tail` dated 2023-11-28, 2026-11-19). Source: `man tail`
+// tail (macOS 15.5 BSD, `man tail` dated 2023-11-28, 2026-12-04). Source: `man tail`
 const follow = ["-F", "-f", "-r"];
 const location = ["-b", "--blocks", "-c", "--bytes", "-n", "--lines"];
 

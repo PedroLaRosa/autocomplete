@@ -1,4 +1,4 @@
-// tree v2.3.2 (upstream Old-Man-Programmer/tree tag 2.3.2, 2026-03-16, also Homebrew stable; verified 2026-11-20).
+// tree v2.3.2 (upstream Old-Man-Programmer/tree tag 2.3.2, 2026-03-16, also Homebrew stable; verified 2026-12-04).
 // Source: usage()/option parser in tree.c and doc/tree.1 at tag 2.3.2, read statically (not run);
 // --acl and --selinux exist on Linux builds only
 const completionSpec: Fig.Spec = {

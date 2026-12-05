@@ -1,4 +1,4 @@
-// zip 3.0 (Info-ZIP Zip 3.0 of 2008-07-05 as shipped in macOS 15, apple-oss-distributions/zip tag zip-27, option sources unchanged in zip-33; 2026-11-19). Source: zip30/zip.c options table, zip30/man/zip.1 and `zip -h2` / `zip -so` of Zip 3.0 on Linux (not a live run on macOS).
+// zip 3.0 (Info-ZIP Zip 3.0 of 2008-07-05 as shipped in macOS 15, apple-oss-distributions/zip tag zip-27, option sources unchanged in zip-33; 2026-12-04). Source: zip30/zip.c options table, zip30/man/zip.1 and `zip -h2` / `zip -so` of Zip 3.0 on Linux (not a live run on macOS).
 // Info-ZIP 3.0 is the final upstream release. Windows/VMS/OS2-only options (-AS, -AC, -ic, -S, -V, ...) are left out. -mm is accepted but unused.
 const compressionLevel = (level: number): Fig.Option => ({
   name: [`-${level}`, `--compress-${level}`],

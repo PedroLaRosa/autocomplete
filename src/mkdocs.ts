@@ -1,4 +1,4 @@
-// MkDocs v1.6.1 (latest PyPI release, 2026-11-19). Source: `mkdocs --help` and `mkdocs <command> --help` of an installed 1.6.1 plus mkdocs/__main__.py (click definitions, hidden options).
+// MkDocs v1.6.1 (latest PyPI release, 2026-12-04). Source: `mkdocs --help` and `mkdocs <command> --help` of an installed 1.6.1 plus mkdocs/__main__.py (click definitions, hidden options).
 const helpOption: Fig.Option = {
   name: ["-h", "--help"],
   description: "Show this message and exit",

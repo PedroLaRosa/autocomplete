@@ -1,4 +1,4 @@
-// rclone v1.76.0 (latest stable tag of github.com/rclone/rclone, 2026-11-20). Source: generated command docs
+// rclone v1.76.0 (latest stable tag of github.com/rclone/rclone, 2026-12-04). Source: generated command docs
 // (docs/content/commands/*.md, docs/content/flags.md) and the cobra/pflag definitions under cmd/, fs/ and vfs/ at
 // tag v1.76.0, read statically (the binary was not run). Backend-specific flags (--s3-*, --drive-* ...) are not listed.
 

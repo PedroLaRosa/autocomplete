@@ -1,4 +1,4 @@
-// file 5.41 as shipped in macOS 15 (apple-oss-distributions/file tag file-103, man page file.man dated 2021-02-05, 2026-11-19). Source: doc/file.man, src/file.c and src/file_opts.h from the Apple mirror (not a live run on macOS; compared against GNU file 5.45 `--help` on Linux).
+// file v5.41 as shipped in macOS (apple-oss-distributions/file tag file-106, configure.ac AC_INIT 5.41, man page file.man dated 2021-02-05, 2026-12-04). Source: file/doc/file.man, file/src/file.c and file/src/file_opts.h from the Apple mirror at file-106, byte-identical to file-103 (file-104/106 only changed readmacho.c, tests and the Xcode project); not a live run on macOS; compared against GNU file 5.45 `--help` on Linux.
 // Unix2003 mode (macOS default) is documented: -d, -D, -i, -I and -M are valid. --apple is GNU-only (not in Apple's file_opts.h).
 import { keyValue } from "@tabsmith/autocomplete-generators";
 

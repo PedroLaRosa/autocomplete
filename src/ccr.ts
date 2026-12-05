@@ -1,4 +1,4 @@
-// Claude Code Router v3.1.6 (npm "latest" of @musistudio/claude-code-router, 2026-12-01). Source: `--help` on
+// Claude Code Router v3.1.6 (npm "latest" of @musistudio/claude-code-router, 2026-12-04). Source: `--help` on
 // every command (help exits before any service starts), cross-checked with the argument parser in
 // dist/main/cli.js of the 3.1.6 tarball and README.md. The desktop app's `ccr-app` command is not part of this package.
 

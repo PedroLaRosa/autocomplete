@@ -1,4 +1,4 @@
-// tsh (Teleport client) v18.11.10 (latest stable git tag of gravitational/teleport, 2026-11-20).
+// tsh (Teleport client) v18.11.10 (latest stable git tag of gravitational/teleport, 2026-12-04).
 // Source: static read of the kingpin command/flag definitions in tool/tsh/common/*.go at tag v18.11.10, plus the enum values they use in lib/defaults, lib/client, lib/client/mcp/config and api/types (binary not executed).
 // Hidden/internal commands and flags are omitted (daemon, bench, latency, show, svid, piv, fido2, touchid, webauthnwin, connect-updater, device debug commands, VNet service plumbing).
 // The v19 line only has pre-release tags, so v18 is the current stable line.

@@ -1,4 +1,8 @@
-// GNU Screen v5.0.2 (Homebrew stable, 2026-11-19). Source: `screen -h` and man page (5.0.1 installed), src/screen.c and ChangeLog of the 5.0.2 tarball
+// GNU Screen v5.0.3 (Homebrew stable and conda-forge latest, 2026-12-04). Source:
+// the man page and the `screen -h` usage text in the conda-forge 5.0.3 build (built
+// from the same GNU tarball as Homebrew), diffed against the 5.0.2 build: the
+// command-line options are unchanged in 5.0.3, which only changed rendition syntax
+// inside .screenrc. The `-d -m`/`-D -m` forms come from the man page.
 const identifierArg: Fig.Arg = {
   name: "identifier",
   isOptional: true,
@@ -11,6 +15,34 @@ const identifierArg: Fig.Arg = {
     "sessionowner/pid.tty.host",
   ],
 };
+
+const commandArgs: Fig.Arg[] = [
+  {
+    name: "cmd",
+    description: "Command to invoke",
+  },
+  {
+    name: "args",
+    description: "Arguments to pass",
+    isVariadic: true,
+  },
+];
+
+const sessionNameOption: Fig.Option = {
+  name: "-S",
+  description: "Name this session <pid>.sockname instead of <pid>.<tty>.<host>",
+  args: {
+    name: "sockname",
+  },
+};
+
+const detachedStart = (description: string): Fig.Subcommand => ({
+  name: "-m",
+  description,
+  icon: "fig://icon?type=option",
+  options: [sessionNameOption],
+  args: commandArgs,
+});
 
 const completionSpec: Fig.Spec = {
   name: "screen",
@@ -25,6 +57,7 @@ const completionSpec: Fig.Spec = {
       description:
         "Does not start screen, but detaches the elsewhere running screen session",
       icon: "fig://icon?type=option",
+      args: identifierArg,
       subcommands: [
         {
           name: "-r",
@@ -46,13 +79,17 @@ const completionSpec: Fig.Spec = {
           icon: "fig://icon?type=option",
           args: identifierArg,
         },
+        detachedStart(
+          "Start screen in detached mode: create a new session but don't attach to it"
+        ),
       ],
     },
     {
       name: "-D",
       description:
-        "Does not start screen, but detaches the elsewhere running screen session",
+        "Does not start screen, but detaches the elsewhere running screen session (power detach)",
       icon: "fig://icon?type=option",
+      args: identifierArg,
       subcommands: [
         {
           name: "-r",
@@ -74,6 +111,9 @@ const completionSpec: Fig.Spec = {
           icon: "fig://icon?type=option",
           args: identifierArg,
         },
+        detachedStart(
+          "Start screen in detached mode without forking; exits when the session terminates"
+        ),
       ],
     },
     {
@@ -204,6 +244,8 @@ const completionSpec: Fig.Spec = {
       description: "Preselect the named window if it exists",
       args: {
         name: "window",
+        description:
+          "Window number or name; '=' opens the window list on the blank window",
         suggestions: [
           { name: "-", description: "The blank window" },
           { name: "+", description: "Create a new window" },
@@ -244,14 +286,7 @@ const completionSpec: Fig.Spec = {
         name: "shell",
       },
     },
-    {
-      name: "-S",
-      description:
-        "Name this session <pid>.sockname instead of <pid>.<tty>.<host>",
-      args: {
-        name: "sockname",
-      },
-    },
+    sessionNameOption,
     {
       name: "-t",
       description: "Set title. (window's name)",
@@ -297,17 +332,7 @@ const completionSpec: Fig.Spec = {
       description: "Execute <cmd> as a screen command in the specified session",
     },
   ],
-  args: [
-    {
-      name: "cmd",
-      description: "Command to invoke",
-    },
-    {
-      name: "args",
-      description: "Arguments to pass",
-      isVariadic: true,
-    },
-  ],
+  args: commandArgs,
 };
 
 export default completionSpec;

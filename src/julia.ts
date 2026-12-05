@@ -1,4 +1,4 @@
-// Julia v1.13.4 (latest stable: git tag v1.13.4 + Homebrew formula, checked 2026-11-20). Source: static read of JuliaLang/julia at v1.13.4:
+// Julia v1.13.4 (latest stable: git tag v1.13.4 + Homebrew formula, checked 2026-12-04). Source: static read of JuliaLang/julia at v1.13.4:
 // src/jloptions.c (usage text, opts_hidden, longopts + parser cases), doc/src/manual/command-line-interface.md, doc/man/julia.1,
 // doc/src/manual/distributed-computing.md; binary not run. Added --trace-dispatch plus the undocumented hidden flags
 // --worker, --bind-to, --rr-detach, --lisp.

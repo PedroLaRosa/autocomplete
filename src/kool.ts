@@ -1,4 +1,4 @@
-// Kool v3.9.0 (GitHub release kool-dev/kool tag 3.9.0, 2026-11-20). Source: shallow clone of tag 3.9.0, read
+// Kool v3.9.0 (GitHub release kool-dev/kool tag 3.9.0, 2026-12-04). Source: shallow clone of tag 3.9.0, read
 // statically (cobra definitions in commands/*.go and the generated docs/05-Commands-Reference); the binary was not run.
 // The pre-3.0 top-level `kool deploy` was replaced upstream by `kool cloud`.
 

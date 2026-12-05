@@ -1,5 +1,5 @@
-// Oh My Posh v33.0.0 (latest stable GitHub release tag, cross-checked with Homebrew formula, 2026-11-19). Source: command and flag definitions in src/cli/*.go and src/dsc/cli.go at tag v33.0.0 (read from source, binary not run).
-// Removed since the previous spec: "config migrate" and the print flags --error/-e/-p (replaced by --status and the global --plain).
+// Oh My Posh v33.4.2 (latest GitHub release tag, cross-checked with Homebrew formula, 2026-12-04). Source: `help` walked recursively on a binary built from the v33.4.2 source (commit 34b8415), plus src/cli/*.go and src/dsc/cli.go at that tag for hidden commands and flags.
+// Commands and flags hidden from --help (serve, print/stream --save-cache, print --vi-modes, debug --shell, --silent) are kept with hidden: true.
 const shells = [
   "bash",
   "zsh",
@@ -118,6 +118,12 @@ const pwdOptions: Fig.Option[] = [
   },
 ];
 
+const maxColumnsLessOption: Fig.Option = textOption(
+  "--max-columns-less",
+  "Number of columns to subtract from the terminal width, POSH_MAX_COLUMNS_LESS is used when unset",
+  "COLUMNS"
+);
+
 // Flags shared by the "print" and "stream" commands
 const promptOptions = (verb: string): Fig.Option[] => [
   ...pwdOptions,
@@ -140,6 +146,7 @@ const promptOptions = (verb: string): Fig.Option[] => [
     "NUM"
   ),
   numberOption(["--terminal-width", "-w"], "Width of the terminal", "WIDTH"),
+  maxColumnsLessOption,
   {
     name: "--cleared",
     description: "Do we have a clear terminal or not",
@@ -187,6 +194,7 @@ const dscCommand: Fig.Subcommand = {
 const statuslineSubcommand = (name: string, tool: string): Fig.Subcommand => ({
   name,
   description: `Render a prompt for ${tool} statusline`,
+  options: [maxColumnsLessOption],
 });
 
 const completionSpec: Fig.Spec = {
@@ -407,6 +415,14 @@ const completionSpec: Fig.Spec = {
           name: "--interrupted",
           description: "The command was interrupted",
         },
+        {
+          ...textOption(
+            "--vi-modes",
+            "Comma separated vi modes: print the primary prompt for each as a JSON object of mode to prompt",
+            "MODES"
+          ),
+          hidden: true,
+        },
       ],
     },
     {
@@ -576,6 +592,11 @@ const completionSpec: Fig.Spec = {
             name: "PIPE",
             template: "filepaths",
           },
+        },
+        {
+          name: "--json",
+          description:
+            "Exchange newline-delimited JSON requests and prompt records",
         },
       ],
     },

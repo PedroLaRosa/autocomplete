@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -82,13 +82,13 @@ const optWaitForState: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The unique identifier for the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The unique identifier for the compartment",
   args: { name: "compartment-id" },
 };
@@ -166,7 +166,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optServiceCatalogId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the service catalog",
               args: { name: "compartment-id" },
@@ -181,7 +181,7 @@ const completionSpec: Fig.Spec = {
             "Creates a brand new service catalog in a given compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The unique identifier for the compartment where the service catalog will be created",
               args: { name: "compartment-id" },
@@ -375,7 +375,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--association-id",
               description:
-                "The unique identifier of the service catalog association. required",
+                "The unique identifier of the service catalog association",
               args: { name: "association-id" },
               isRequired: true,
             },
@@ -390,7 +390,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--association-id",
               description:
-                "The unique identifier of the service catalog association. required",
+                "The unique identifier of the service catalog association",
               args: { name: "association-id" },
               isRequired: true,
             },
@@ -438,7 +438,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optPrivateApplicationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the private application",
               args: { name: "compartment-id" },
@@ -456,7 +456,7 @@ const completionSpec: Fig.Spec = {
             "Creates a private application along with a single package to be hosted",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the private application",
               args: { name: "compartment-id" },
@@ -565,7 +565,7 @@ const completionSpec: Fig.Spec = {
             "Creates a private application along with a single package to be hosted",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the private application",
               args: { name: "compartment-id" },
@@ -699,7 +699,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--package-id",
               description:
-                "The unique identifier for the private application package. required",
+                "The unique identifier for the private application package",
               args: { name: "package-id" },
               isRequired: true,
             },
@@ -748,7 +748,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--package-id",
               description:
-                "The unique identifier for the private application package. required",
+                "The unique identifier for the private application package",
               args: { name: "package-id" },
               isRequired: true,
             },

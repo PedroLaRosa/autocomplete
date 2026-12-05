@@ -1,5 +1,5 @@
-// @wordpress/create-block v5.2.0 (npm "latest", 2026-11-18). Source: packages/create-block/lib/index.js
-// and lib/templates.js in WordPress/gutenberg trunk
+// @wordpress/create-block v5.3.0 (npm "latest", 2026-12-04). Source: `wp-create-block --help` of the
+// installed 5.3.0 package, plus its lib/index.js and lib/templates.js (template names, variants, TypeScript support)
 const completionSpec: Fig.Spec = {
   name: "@wordpress/create-block",
   description:
@@ -65,6 +65,16 @@ const completionSpec: Fig.Spec = {
     {
       name: "--wp-env",
       description: "Enable integration with `@wordpress/env` package",
+    },
+    {
+      name: "--typescript",
+      description:
+        "Scaffold TypeScript source files, when the template supports it (the built-in standard template does, es5 does not)",
+    },
+    {
+      name: "--no-typescript",
+      description:
+        "Scaffold JavaScript source files, when the template supports it",
     },
     {
       name: "--no-plugin",

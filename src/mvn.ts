@@ -1,6 +1,6 @@
-// Maven v3.10.1 (latest stable on Maven Central 2026-11, 2026-11-19). Source: CLIManager.java at tag maven-3.10.1
-// (apache/maven, maven-embedder), the commons-cli option definitions behind `mvn --help`; the binary was not run.
-// Maven 4.0.0-rc-7 is still a release candidate and its options are not included.
+// Maven v3.10.2 (latest stable in Maven Central apache-maven maven-metadata.xml, released 2026-11-18, 2026-12-04). Source: `mvn --help`
+// of the 3.10.2 binary distribution, cross-checked with CLIManager.java at tag maven-3.10.2 (identical to 3.10.1) and the
+// lifecycle phases in maven-core-3.10.2.jar. Maven 4.0.0-rc-7 is still a release candidate and its options are not included.
 const completionSpec: Fig.Spec = {
   name: "mvn",
   description: "Maven - a Java based project management and comprehension tool",

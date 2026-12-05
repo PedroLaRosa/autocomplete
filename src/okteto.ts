@@ -1,4 +1,4 @@
-// Okteto v3.25.0 (GitHub release okteto/okteto 2026-11-05, latest stable and Homebrew formula, re-verified 2026-11-20).
+// Okteto v3.25.0 (GitHub release okteto/okteto 2026-11-05, latest stable and Homebrew formula, re-verified 2026-12-04).
 // Source: cobra command and flag definitions in main.go and cmd/ at tag 3.25.0 (CLI not installed here).
 // Verified every command, alias and flag (long/short names) against the source; hidden commands (kubetoken,
 // registrytoken, remote-run, generate-schema) are left out, and `context update-kubeconfig` was removed because

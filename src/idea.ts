@@ -1,7 +1,9 @@
-// IntelliJ IDEA v2026.3 (Homebrew cask intellij-idea 2026.3, build 263.7307.200, 2026-11-19). Source: shared launcher CLI for all IntelliJ-platform IDEs
-// (idea, clion, goland, phpstorm, pycharm, rubymine, rustrover, webstorm), read from the open-source platform at JetBrains/intellij-community tag idea/263.7307.200:
-// CommandLineProcessor.kt, ApplicationStartArguments.kt, DiffApplication.kt, MergeApplication.kt, FormatterStarter.kt, InspectionMain.kt and HeadlessPluginsInstaller.java
-// plus their usage texts. The JetBrains help site was not reachable and product-specific (closed-source) starters were not checked.
+// IntelliJ IDEA v2026.3.1 (Homebrew cask intellij-idea 2026.3.1, build 263.8311.190, 2026-12-04). Source: shared launcher CLI for all IntelliJ-platform IDEs
+// (idea, clion, goland, phpstorm, pycharm, rubymine, rustrover, webstorm), read from the open-source platform at JetBrains/intellij-community tag idea/263.8311.190:
+// CommandLineProcessor.kt, ApplicationStartArguments.kt, CommandLineArgs.kt, AppMode.java, DiffApplication.kt, MergeApplication.kt, FormatterStarter.kt, InspectionMain.kt,
+// InspectionApplicationBase.java and HeadlessPluginsInstaller.java plus their usage texts (DiffBundle, InspectionsBundle); all identical to tag idea/263.7307.200.
+// The JetBrains help site and release API were not reachable and product-specific (closed-source) starters were not checked.
+// Left out on purpose: inspect's undocumented internal flags (-t, -v3, -targets, -qodana) and internal starters other than the documented commands below.
 
 const filePath = (name: string, description?: string): Fig.Arg => ({
   name,
@@ -226,6 +228,10 @@ export const generateIntelliJCompletionSpec = (
       },
     ],
     options: [
+      {
+        name: "splash",
+        description: `Show the splash screen when loading ${editorName}, even if nosplash is also given`,
+      },
       {
         name: "nosplash",
         description: `Do not show the splash screen when loading ${editorName}`,

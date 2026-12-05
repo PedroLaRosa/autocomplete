@@ -1,4 +1,4 @@
-// ditto macOS 13.0 man page (ditto(1) dated June 1, 2022; text taken from the Xcode 27.3 beta 2 export, 2026-11-19).
+// ditto macOS 13.0 man page (ditto(1) dated June 1, 2022; text taken from the Xcode 27.3 beta 2 export, 2026-12-04).
 // Source: ditto.1 HTML in the keith/xcode-man-pages mirror, read statically (no live run on macOS).
 // Apple publishes no ditto source, so -b, -o and -l (only mentioned in other option texts) are not included
 const completionSpec: Fig.Spec = {

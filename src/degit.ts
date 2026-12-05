@@ -1,4 +1,4 @@
-// degit v3.10.1 (npm latest / GitHub tag Rich-Harris/degit v3.10.1, checked 2026-11-19). Source: the npm tarball's
+// degit v3.10.1 (npm latest / GitHub tag Rich-Harris/degit v3.10.1, checked 2026-12-04). Source: the npm tarball's
 // assets/help.md and dist/bin.js option parser (mri aliases), cross-checked with src/bin.ts, src/aliases.ts and
 // docs/CHANGELOG.md in the repo; not run. Excluded: --no-actions and --allow-env, which are only on the unreleased
 // main branch (3.11.0). Note -h is documented in help.md but is not an alias in the parser, so only --help is listed.

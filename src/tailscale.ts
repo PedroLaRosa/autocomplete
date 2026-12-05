@@ -1,8 +1,8 @@
-// Tailscale v1.104.7 (latest stable git tag tailscale/tailscale v1.104.7, matches the Homebrew formula, 2026-11-20).
-// Source: static read of cmd/tailscale/cli/*.go (ffcli command and flag definitions) at tag v1.104.7;
+// Tailscale v1.106.4 (latest stable tag on proxy.golang.org tailscale.com, matches the Homebrew formula, 2026-12-04).
+// Source: static read of cmd/tailscale/cli/*.go and cli/ffcomplete (ffcli command and flag definitions) at tag v1.106.4, diffed against v1.104.7;
 // the binary was not built or run. Platform-specific flags (Linux, FreeBSD, Windows, macOS) are all included.
-// Intentionally omitted: the hidden/unstable "debug" tree, "update"'s gokrazy-only flags, deprecated aliases
-// (--authkey, --posture-checking, "lock tskey-wrap") and "exit-node connect|disconnect" (only with TS_DEBUG_USE_WIP_CODE).
+// Intentionally omitted: the hidden/unstable "debug" tree, the hidden root --json-docs flag, "update"'s gokrazy-only flags,
+// deprecated aliases (--authkey, --posture-checking, "lock tskey-wrap") and "exit-node connect|disconnect" (only with TS_DEBUG_USE_WIP_CODE).
 
 const hostsGenerator = ({
   append,
@@ -201,6 +201,15 @@ const loginOptions: Fig.Option[] = [
     },
   },
   {
+    name: "--auth-exchange-attempts",
+    description:
+      "Max number of attempts to acquire an OAuth or workload identity federation token; > 1 retries token exchange on transient errors, using exponential backoff; values <= 1 make a single attempt",
+    args: {
+      name: "n",
+      default: "1",
+    },
+  },
+  {
     name: "--auth-key",
     description:
       'Node authorization key; if it begins with "file:", then it\'s a path to a file containing the authkey',
@@ -269,6 +278,19 @@ const loginOptions: Fig.Option[] = [
     },
   },
   ...prefsOptions,
+];
+
+// Flags of "completion <shell>" and "completion __complete"
+const completionOptions: Fig.Option[] = [
+  {
+    name: "--descs",
+    description:
+      "Include flag, subcommand, and other descriptions in completions (default true)",
+  },
+  {
+    name: "--flags",
+    description: "Suggest flag completions with subcommands (default true)",
+  },
 ];
 
 const nicknameOption = (description: string): Fig.Option => ({
@@ -966,6 +988,11 @@ const spec: Fig.Spec = {
         {
           name: "--self",
           description: "Show status of local machine",
+        },
+        {
+          name: "--verbose",
+          description:
+            "Show additional details, such as hybrid post-quantum sessions",
         },
         {
           name: "--web",
@@ -1693,6 +1720,30 @@ const spec: Fig.Spec = {
       hidden: true,
     },
     {
+      name: "completion",
+      description: "Shell tab-completion scripts",
+      subcommands: [
+        ...["bash", "zsh", "fish", "powershell"].map(
+          (shell): Fig.Subcommand => ({
+            name: shell,
+            description: `Generate ${shell} shell completion script`,
+            options: completionOptions,
+          })
+        ),
+        {
+          name: "__complete",
+          description: "Tab-completion suggestions for interactive shells",
+          hidden: true,
+          options: completionOptions,
+          args: {
+            name: "args",
+            isVariadic: true,
+            isOptional: true,
+          },
+        },
+      ],
+    },
+    {
       name: "help",
       description: "Print help message",
     },
@@ -1710,6 +1761,10 @@ const spec: Fig.Spec = {
       name: "--help",
       description: "Show help message",
       isPersistent: true,
+    },
+    {
+      name: ["--version", "-V"],
+      description: 'Print Tailscale version (alias of "tailscale version")',
     },
   ],
 };

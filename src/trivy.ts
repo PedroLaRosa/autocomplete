@@ -1,10 +1,13 @@
-// Trivy v0.76.2 (latest stable tag of aquasecurity/trivy via git ls-remote, released 2026-11-05, 2026-11-20).
-// Source: cobra-generated CLI reference docs and flag/command definitions in the v0.76.2 source tree
-// (docs/guide/references/configuration/cli/*.md, pkg/commands/app.go, pkg/flag/*.go), read statically; the
-// binary was not executed. Flags removed upstream (--reset, --clear-cache, --reset-checks-bundle) are dropped,
-// deprecated aliases that are still accepted (--skip-update, --vuln-type, --policy-bundle-repository, --light)
-// are kept as deprecated. The hidden, deprecated `client` command is kept with only the flag verified from
-// source (--remote); `completion` and `help` are cobra built-ins.
+// Trivy v0.77.0 (Go module proxy @latest for github.com/aquasecurity/trivy, released 2026-12-01; Homebrew formula agrees,
+// 2026-12-04). Source: cobra-generated CLI reference docs and flag/command definitions in the v0.77.0 module zip
+// (docs/guide/references/configuration/cli/*.md, pkg/commands/app.go, pkg/flag/*.go), read statically and diffed
+// against v0.76.2; the binary was not executed. Flags removed upstream (--reset, --clear-cache, --reset-checks-bundle)
+// are dropped, deprecated aliases that are still accepted (--skip-update, --vuln-type, --policy-bundle-repository,
+// --light) are kept as deprecated and the plain aliases --data and --namespaces as alternate names; other
+// deprecated aliases (--security-checks, --slow, --policy, --config-policy, --skip-policy-update, --trace,
+// --policy-namespaces) and the internal --trace-http are left out.
+// The hidden, deprecated `client` command is kept with only the flag verified from source (--remote); `completion`
+// and `help` are cobra built-ins.
 
 const commaSeparated = (values: string[]): Fig.Generator => ({
   getQueryTerm: ",",
@@ -85,7 +88,7 @@ const flags = {
     args: { name: "cf-params", template: "filepaths" },
   },
   "check-namespaces": {
-    name: "--check-namespaces",
+    name: ["--check-namespaces", "--namespaces"],
     description: "Rego namespaces",
     isRepeatable: true,
     args: { name: "check-namespaces" },
@@ -140,7 +143,7 @@ const flags = {
     args: { name: "config-check", template: "filepaths" },
   },
   "config-data": {
-    name: "--config-data",
+    name: ["--config-data", "--data"],
     description:
       "Specify paths from which data for the Rego checks will be recursively loaded",
     isRepeatable: true,
@@ -713,7 +716,13 @@ const flags = {
     isRepeatable: true,
     args: {
       name: "scanners",
-      generators: commaSeparated(["vuln", "misconfig", "secret", "license"]),
+      generators: commaSeparated([
+        "vuln",
+        "misconfig",
+        "secret",
+        "license",
+        "crypto",
+      ]),
     },
   },
   "scanners-image": {

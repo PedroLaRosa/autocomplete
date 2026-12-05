@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -48,71 +48,6 @@ const optTraceConfig: Fig.Option = {
   name: "--trace-config",
   args: { name: "json" },
 };
-const optConfig: Fig.Option = {
-  name: "--config",
-  description: "Function configuration",
-  args: { name: "json" },
-};
-const optDetachedModeTimeoutInSeconds: Fig.Option = {
-  name: "--detached-mode-timeout-in-seconds",
-  description: "Timeout for detached function invocations",
-  args: { name: "integer" },
-};
-const optTimeoutInSeconds: Fig.Option = {
-  name: "--timeout-in-seconds",
-  description: "Timeout for executions of the function",
-  args: { name: "integer" },
-};
-const optFailureDestination: Fig.Option = {
-  name: "--failure-destination",
-  args: { name: "json" },
-};
-const optSuccessDestination: Fig.Option = {
-  name: "--success-destination",
-  args: { name: "json" },
-};
-const optIfMatch: Fig.Option = {
-  name: "--if-match",
-  description: "For optimistic concurrency control",
-  args: { name: "if-match" },
-};
-const optProvisionedConcurrencyConfig: Fig.Option = {
-  name: "--provisioned-concurrency-config",
-  args: { name: "json" },
-};
-const optApplicationId: Fig.Option = {
-  name: "--application-id",
-  description: "The OCID of the application this function belongs to",
-  args: { name: "application-id" },
-  isRequired: true,
-};
-const optDisplayName: Fig.Option = {
-  name: "--display-name",
-  description: "The display name of the function",
-  args: { name: "display-name" },
-  isRequired: true,
-};
-const optMemoryInMbs: Fig.Option = {
-  name: "--memory-in-mbs",
-  description: "Maximum usable memory for the function (MiB)",
-  args: { name: "integer" },
-  isRequired: true,
-};
-const optFunctionId: Fig.Option = {
-  name: "--function-id",
-  description: "The OCID of this function",
-  args: { name: "function-id" },
-  isRequired: true,
-};
-const optForce: Fig.Option = {
-  name: "--force",
-  description: "Perform update without prompting for confirmation",
-};
-const optMemoryInMbs2: Fig.Option = {
-  name: "--memory-in-mbs",
-  description: "Maximum usable memory for the function (MiB)",
-  args: { name: "integer" },
-};
 const optAll: Fig.Option = {
   name: "--all",
   description: "Fetches all pages of results",
@@ -138,13 +73,18 @@ const optSortOrder: Fig.Option = {
   description: "Specifies sort order",
   args: { suggestions: ["ASC", "DESC"] },
 };
-const optSourceDetails: Fig.Option = {
-  name: "--source-details",
+const optConfig: Fig.Option = {
+  name: "--config",
+  description: "Function configuration",
   args: { name: "json" },
-  isRequired: true,
 };
-const optSourceDetails2: Fig.Option = {
-  name: "--source-details",
+const optDetachedModeTimeoutInSeconds: Fig.Option = {
+  name: "--detached-mode-timeout-in-seconds",
+  description: "Timeout for detached function invocations",
+  args: { name: "integer" },
+};
+const optFailureDestination: Fig.Option = {
+  name: "--failure-destination",
   args: { name: "json" },
 };
 const optProvisionedConcurrency: Fig.Option = {
@@ -152,10 +92,42 @@ const optProvisionedConcurrency: Fig.Option = {
   description: "Provisioned concurrency configuration for this function",
   args: { name: "json" },
 };
-const optWorkRequestId: Fig.Option = {
-  name: "--work-request-id",
-  description: "The OCID of the asynchronous work request",
-  args: { name: "work-request-id" },
+const optSuccessDestination: Fig.Option = {
+  name: "--success-destination",
+  args: { name: "json" },
+};
+const optTimeoutInSeconds: Fig.Option = {
+  name: "--timeout-in-seconds",
+  description: "Timeout for executions of the function",
+  args: { name: "integer" },
+};
+const optIfMatch: Fig.Option = {
+  name: "--if-match",
+  description: "For optimistic concurrency control",
+  args: { name: "if-match" },
+};
+const optApplicationId: Fig.Option = {
+  name: "--application-id",
+  description: "The OCID of the application this function belongs to",
+  args: { name: "application-id" },
+  isRequired: true,
+};
+const optDisplayName: Fig.Option = {
+  name: "--display-name",
+  description: "The display name of the function",
+  args: { name: "display-name" },
+  isRequired: true,
+};
+const optFunctionId: Fig.Option = {
+  name: "--function-id",
+  description: "The OCID of this function",
+  args: { name: "function-id" },
+  isRequired: true,
+};
+const optMemoryInMbs: Fig.Option = {
+  name: "--memory-in-mbs",
+  description: "Maximum usable memory for the function (MiB)",
+  args: { name: "integer" },
   isRequired: true,
 };
 const optHandler: Fig.Option = {
@@ -170,9 +142,9 @@ const optApplicationId2: Fig.Option = {
   args: { name: "application-id" },
   isRequired: true,
 };
-const optForce2: Fig.Option = {
+const optForce: Fig.Option = {
   name: "--force",
-  description: "Perform deletion without prompting for confirmation",
+  description: "Perform update without prompting for confirmation",
 };
 const optFunctionsRuntimeName: Fig.Option = {
   name: "--functions-runtime-name",
@@ -181,141 +153,31 @@ const optFunctionsRuntimeName: Fig.Option = {
   args: { name: "functions-runtime-name" },
   isRequired: true,
 };
-const optSortBy: Fig.Option = {
-  name: "--sort-by",
-  description: "The field to sort by",
-  args: { suggestions: ["timestamp"] },
-};
-const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
-  description: "The OCID of the compartment to which this resource belongs",
-  args: { name: "compartment-id" },
-  isRequired: true,
+const optMemoryInMbs2: Fig.Option = {
+  name: "--memory-in-mbs",
+  description: "Maximum usable memory for the function (MiB)",
+  args: { name: "integer" },
 };
 const optObjectVersionId: Fig.Option = {
   name: "--object-version-id",
   description: "VersionId used to identify a particular version of the object",
   args: { name: "object-version-id" },
 };
-const optSortBy2: Fig.Option = {
+const optSortBy: Fig.Option = {
   name: "--sort-by",
   description: "The field to sort by",
   args: { suggestions: ["timeCreated", "name"] },
+};
+const optWorkRequestId: Fig.Option = {
+  name: "--work-request-id",
+  description: "The OCID of the asynchronous work request",
+  args: { name: "work-request-id" },
+  isRequired: true,
 };
 const completionSpec: Fig.Spec = {
   name: "fn",
   description: "Functions Service",
   subcommands: [
-    {
-      name: "work-request-management",
-      description: "CLI for the Functions service",
-      subcommands: [
-        {
-          name: "work-request-error",
-          description:
-            "An error encountered while performing an operation that is tracked by a work request",
-          subcommands: [
-            {
-              name: "list",
-              description: "Lists the errors for a work request",
-              options: [
-                optWorkRequestId,
-                optPage,
-                optLimit,
-                optSortBy,
-                optSortOrder,
-                optAll,
-                optPageSize,
-                optFromJson,
-              ],
-            },
-          ],
-        },
-        {
-          name: "work-request-log-entry",
-          description:
-            "A log message from performing an operation that is tracked by a work request",
-          subcommands: [
-            {
-              name: "list",
-              description: "Lists the logs for a work request",
-              options: [
-                optWorkRequestId,
-                optPage,
-                optLimit,
-                optSortBy,
-                optSortOrder,
-                optAll,
-                optPageSize,
-                optFromJson,
-              ],
-            },
-          ],
-        },
-        {
-          name: "work-request",
-          description: "An asynchronous work request",
-          subcommands: [
-            {
-              name: "cancel",
-              description: "Cancels a work request",
-              options: [optWorkRequestId, optIfMatch, optForce2, optFromJson],
-            },
-            {
-              name: "get",
-              description: "Gets the details of a work request",
-              options: [optWorkRequestId, optFromJson],
-            },
-            {
-              name: "list",
-              description: "Lists the work requests in a compartment",
-              options: [
-                optCompartmentId,
-                {
-                  name: "--work-request-id",
-                  description: "The OCID of the asynchronous work request",
-                  args: { name: "work-request-id" },
-                },
-                {
-                  name: "--status",
-                  description:
-                    "A filter to return only the resources that match the given lifecycle state",
-                  args: {
-                    suggestions: [
-                      "ACCEPTED",
-                      "IN_PROGRESS",
-                      "WAITING",
-                      "NEEDS_ATTENTION",
-                      "FAILED",
-                      "SUCCEEDED",
-                      "CANCELING",
-                      "CANCELED",
-                    ],
-                  },
-                },
-                {
-                  name: "--resource-id",
-                  description:
-                    "The OCID of the resource affected by the work request",
-                  args: { name: "resource-id" },
-                },
-                optPage,
-                optLimit,
-                optSortOrder,
-                {
-                  name: "--sort-by",
-                  description: "The field to sort by",
-                  args: { suggestions: ["timeAccepted"] },
-                },
-                optAll,
-                optPageSize,
-                optFromJson,
-              ],
-            },
-          ],
-        },
-      ],
-    },
     {
       name: "application",
       description:
@@ -328,7 +190,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optApplicationId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -346,7 +208,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new application",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the application within",
               args: { name: "compartment-id" },
@@ -411,7 +273,11 @@ const completionSpec: Fig.Spec = {
           options: [
             optApplicationId2,
             optIfMatch,
-            optForce2,
+            {
+              name: "--force",
+              description:
+                "Perform deletion without prompting for confirmation",
+            },
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
@@ -427,7 +293,13 @@ const completionSpec: Fig.Spec = {
           name: "list",
           description: "Lists applications for a compartment",
           options: [
-            optCompartmentId,
+            {
+              name: ["--compartment-id", "-c"],
+              description:
+                "The OCID of the compartment to which this resource belongs",
+              args: { name: "compartment-id" },
+              isRequired: true,
+            },
             optLimit,
             optPage,
             {
@@ -516,6 +388,131 @@ const completionSpec: Fig.Spec = {
       description:
         "A function resource defines the code (Docker image) and configuration for a specific function",
       subcommands: [
+        {
+          name: "delete",
+          description: "Deletes a function",
+          options: [
+            optFunctionId,
+            optIfMatch,
+            {
+              name: "--force",
+              description:
+                "Perform deletion without prompting for confirmation",
+            },
+            optWaitForState,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "get",
+          description: "Retrieves a function",
+          options: [optFunctionId, optFromJson],
+        },
+        {
+          name: "list",
+          description: "Lists functions for an application",
+          options: [
+            {
+              name: "--application-id",
+              description:
+                "The OCID of the application to which this function belongs",
+              args: { name: "application-id" },
+              isRequired: true,
+            },
+            optLimit,
+            optPage,
+            {
+              name: "--lifecycle-state",
+              description:
+                "A filter to return only functions that match the lifecycle state in this parameter",
+              args: {
+                suggestions: [
+                  "CREATING",
+                  "ACTIVE",
+                  "INACTIVE",
+                  "UPDATING",
+                  "DELETING",
+                  "DELETED",
+                  "FAILED",
+                ],
+              },
+            },
+            {
+              name: "--display-name",
+              description:
+                "A filter to return only functions with display names that match the display name string",
+              args: { name: "display-name" },
+            },
+            {
+              name: "--id",
+              description:
+                "A filter to return only functions with the specified OCID",
+              args: { name: "id" },
+            },
+            optSortOrder,
+            {
+              name: "--sort-by",
+              description:
+                "Specifies the attribute with which to sort the rules",
+              args: { suggestions: ["timeCreated", "id", "displayName"] },
+            },
+            optAll,
+            optPageSize,
+            optFromJson,
+          ],
+        },
+        {
+          name: "invoke",
+          description: "Invokes a function",
+          options: [
+            optFunctionId,
+            {
+              name: "--file",
+              description:
+                "The name of the file that will receive the response data, or '-' to write to STDOUT",
+              args: { name: "file", template: "filepaths" },
+              isRequired: true,
+            },
+            {
+              name: "--fn-intent",
+              description:
+                "An optional intent header that indicates to the FDK the way the event should be interpreted",
+              args: { suggestions: ["httprequest", "cloudevent"] },
+            },
+            {
+              name: "--fn-invoke-type",
+              description:
+                "Indicates whether Oracle Functions should execute the request and return the result",
+              args: { suggestions: ["detached", "sync"] },
+            },
+            {
+              name: "--is-dry-run",
+              description:
+                'Indicates that the request is a dry run, if set to "true"',
+              args: { name: "boolean", suggestions: ["true", "false"] },
+            },
+            {
+              name: "--endpoint-cache-ttl",
+              description:
+                "The number of seconds to cache the resolved function invoke endpoint",
+              args: { name: "integer" },
+            },
+            {
+              name: "--no-endpoint-cache",
+              description:
+                "Disable the local function invoke endpoint cache for this invocation",
+            },
+            {
+              name: "--body",
+              description: "The body of the function invocation",
+              args: { name: "body" },
+              isRequired: true,
+            },
+            optFromJson,
+          ],
+        },
         {
           name: "create",
           description: "Creates a new function",
@@ -768,452 +765,6 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "create-function-create-pre-built-function-source-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optMemoryInMbs,
-            {
-              name: "--source-details-pbf-listing-id",
-              description:
-                "The OCID of the PbfListing this function is sourced from",
-              args: { name: "source-details-pbf-listing-id" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-create-archive-function-source-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optMemoryInMbs,
-            {
-              name: "--source-details-archive-source-details",
-              args: { name: "json" },
-              isRequired: true,
-            },
-            {
-              name: "--source-details-runtime-config",
-              args: { name: "json" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            {
-              name: "--source-details-handler",
-              description:
-                "The function handler that is executed when the function is invoked",
-              args: { name: "source-details-handler" },
-            },
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-create-container-image-function-source-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optMemoryInMbs,
-            {
-              name: "--source-details-image",
-              description:
-                "The qualified name of the Docker image to use in the function, including the image tag",
-              args: { name: "source-details-image" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            {
-              name: "--source-details-image-digest",
-              description:
-                "The image digest for the version of the image that will be pulled when invoking this function",
-              args: { name: "source-details-image-digest" },
-            },
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-none-provisioned-concurrency-config",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            optConfig,
-            optTimeoutInSeconds,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-constant-provisioned-concurrency-config",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            {
-              name: "--provisioned-concurrency-config-count",
-              description:
-                "Configuration specifying a constant amount of provisioned concurrency",
-              args: { name: "integer" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-stream-failure-destination-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            {
-              name: "--failure-destination-stream-id",
-              description: "The OCID of the stream",
-              args: { name: "failure-destination-stream-id" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-queue-failure-destination-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            {
-              name: "--failure-destination-queue-id",
-              description: "The OCID of the queue",
-              args: { name: "failure-destination-queue-id" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            {
-              name: "--failure-destination-channel-id",
-              description: "The ID of the channel in the queue",
-              args: { name: "failure-destination-channel-id" },
-            },
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-notification-failure-destination-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            {
-              name: "--failure-destination-topic-id",
-              description: "The OCID of the topic",
-              args: { name: "failure-destination-topic-id" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-none-failure-destination-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-stream-success-destination-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            {
-              name: "--success-destination-stream-id",
-              description: "The OCID of the stream",
-              args: { name: "success-destination-stream-id" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-notification-success-destination-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            {
-              name: "--success-destination-topic-id",
-              description: "The OCID of the topic",
-              args: { name: "success-destination-topic-id" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-queue-success-destination-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            {
-              name: "--success-destination-queue-id",
-              description: "The OCID of the queue",
-              args: { name: "success-destination-queue-id" },
-              isRequired: true,
-            },
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            {
-              name: "--success-destination-channel-id",
-              description: "The ID of the channel in the queue",
-              args: { name: "success-destination-channel-id" },
-            },
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "create-function-none-success-destination-details",
-          description: "Creates a new function",
-          options: [
-            optDisplayName,
-            optApplicationId,
-            optSourceDetails,
-            optMemoryInMbs,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "delete",
-          description: "Deletes a function",
-          options: [
-            optFunctionId,
-            optIfMatch,
-            optForce2,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "get",
-          description: "Retrieves a function",
-          options: [optFunctionId, optFromJson],
-        },
-        {
-          name: "list",
-          description: "Lists functions for an application",
-          options: [
-            {
-              name: "--application-id",
-              description:
-                "The OCID of the application to which this function belongs",
-              args: { name: "application-id" },
-              isRequired: true,
-            },
-            optLimit,
-            optPage,
-            {
-              name: "--lifecycle-state",
-              description:
-                "A filter to return only functions that match the lifecycle state in this parameter",
-              args: {
-                suggestions: [
-                  "CREATING",
-                  "ACTIVE",
-                  "INACTIVE",
-                  "UPDATING",
-                  "DELETING",
-                  "DELETED",
-                  "FAILED",
-                ],
-              },
-            },
-            {
-              name: "--display-name",
-              description:
-                "A filter to return only functions with display names that match the display name string",
-              args: { name: "display-name" },
-            },
-            {
-              name: "--id",
-              description:
-                "A filter to return only functions with the specified OCID",
-              args: { name: "id" },
-            },
-            optSortOrder,
-            {
-              name: "--sort-by",
-              description:
-                "Specifies the attribute with which to sort the rules",
-              args: { suggestions: ["timeCreated", "id", "displayName"] },
-            },
-            optAll,
-            optPageSize,
-            optFromJson,
-          ],
-        },
-        {
           name: "update",
           description: "Modifies a function",
           subcommands: [
@@ -1340,408 +891,6 @@ const completionSpec: Fig.Spec = {
             },
           ],
         },
-        {
-          name: "update-function-none-provisioned-concurrency-config",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optSuccessDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-constant-provisioned-concurrency-config",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            {
-              name: "--provisioned-concurrency-config-count",
-              description:
-                "Configuration specifying a constant amount of provisioned concurrency",
-              args: { name: "integer" },
-              isRequired: true,
-            },
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optSuccessDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-stream-failure-destination-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            {
-              name: "--failure-destination-stream-id",
-              description: "The OCID of the stream",
-              args: { name: "failure-destination-stream-id" },
-              isRequired: true,
-            },
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optSuccessDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-queue-failure-destination-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            {
-              name: "--failure-destination-queue-id",
-              description: "The OCID of the queue",
-              args: { name: "failure-destination-queue-id" },
-              isRequired: true,
-            },
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optSuccessDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            {
-              name: "--failure-destination-channel-id",
-              description: "The ID of the channel in the queue",
-              args: { name: "failure-destination-channel-id" },
-            },
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-notification-failure-destination-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            {
-              name: "--failure-destination-topic-id",
-              description: "The OCID of the topic",
-              args: { name: "failure-destination-topic-id" },
-              isRequired: true,
-            },
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optSuccessDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-none-failure-destination-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optSuccessDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-stream-success-destination-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            {
-              name: "--success-destination-stream-id",
-              description: "The OCID of the stream",
-              args: { name: "success-destination-stream-id" },
-              isRequired: true,
-            },
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-notification-success-destination-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            {
-              name: "--success-destination-topic-id",
-              description: "The OCID of the topic",
-              args: { name: "success-destination-topic-id" },
-              isRequired: true,
-            },
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-queue-success-destination-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            {
-              name: "--success-destination-queue-id",
-              description: "The OCID of the queue",
-              args: { name: "success-destination-queue-id" },
-              isRequired: true,
-            },
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            {
-              name: "--success-destination-channel-id",
-              description: "The ID of the channel in the queue",
-              args: { name: "success-destination-channel-id" },
-            },
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-none-success-destination-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optTraceConfig,
-            optSourceDetails2,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-update-container-image-function-source-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            {
-              name: "--source-details-image",
-              description:
-                "The qualified name of the Docker image to use in the function, including the image tag",
-              args: { name: "source-details-image" },
-            },
-            {
-              name: "--source-details-image-digest",
-              description:
-                "The image digest for the version of the image that will be pulled when invoking this function",
-              args: { name: "source-details-image-digest" },
-            },
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "update-function-update-archive-function-source-details",
-          description: "Modifies a function",
-          options: [
-            optFunctionId,
-            optMemoryInMbs2,
-            optConfig,
-            optTimeoutInSeconds,
-            optProvisionedConcurrencyConfig,
-            optDetachedModeTimeoutInSeconds,
-            optFailureDestination,
-            optSuccessDestination,
-            optTraceConfig,
-            optFreeformTags,
-            optDefinedTags,
-            optIfMatch,
-            {
-              name: "--source-details-archive-source-details",
-              args: { name: "json" },
-            },
-            {
-              name: "--source-details-handler",
-              description:
-                "The function handler that is executed when the function is invoked",
-              args: { name: "source-details-handler" },
-            },
-            { name: "--source-details-runtime-config", args: { name: "json" } },
-            optForce,
-            optWaitForState,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "invoke",
-          description: "Invokes a function",
-          options: [
-            optFunctionId,
-            {
-              name: "--file",
-              description:
-                "The name of the file that will receive the response data, or '-' to write to STDOUT",
-              args: { name: "file", template: "filepaths" },
-              isRequired: true,
-            },
-            {
-              name: "--fn-intent",
-              description:
-                "An optional intent header that indicates to the FDK the way the event should be interpreted",
-              args: { suggestions: ["httprequest", "cloudevent"] },
-            },
-            {
-              name: "--fn-invoke-type",
-              description:
-                "Indicates whether Oracle Functions should execute the request and return the result",
-              args: { suggestions: ["detached", "sync"] },
-            },
-            {
-              name: "--is-dry-run",
-              description:
-                'Indicates that the request is a dry run, if set to "true"',
-              args: { name: "boolean", suggestions: ["true", "false"] },
-            },
-            {
-              name: "--endpoint-cache-ttl",
-              description:
-                "The number of seconds to cache the resolved function invoke endpoint",
-              args: { name: "integer" },
-            },
-            {
-              name: "--no-endpoint-cache",
-              description:
-                "Disable the local function invoke endpoint cache for this invocation",
-            },
-            {
-              name: "--body",
-              description: "The body of the function invocation",
-              args: { name: "body" },
-              isRequired: true,
-            },
-            optFromJson,
-          ],
-        },
       ],
     },
     {
@@ -1806,7 +955,7 @@ const completionSpec: Fig.Spec = {
             optLimit,
             optPage,
             optSortOrder,
-            optSortBy2,
+            optSortBy,
             optAll,
             optPageSize,
             optFromJson,
@@ -1893,7 +1042,7 @@ const completionSpec: Fig.Spec = {
             optLimit,
             optPage,
             optSortOrder,
-            optSortBy2,
+            optSortBy,
             optAll,
             optPageSize,
             optFromJson,
@@ -2053,7 +1202,7 @@ const completionSpec: Fig.Spec = {
                 "A filter to return only resources their lifecycleState matches the given lifecycleState",
               args: { suggestions: ["ACTIVE", "INACTIVE"] },
             },
-            optSortBy2,
+            optSortBy,
             optLimit,
             optPage,
             optSortOrder,
@@ -2069,11 +1218,6 @@ const completionSpec: Fig.Spec = {
       description: "An asynchronous work request",
       subcommands: [
         {
-          name: "cancel",
-          description: "Cancels a work request",
-          options: [optWorkRequestId, optIfMatch, optForce2, optFromJson],
-        },
-        {
           name: "get",
           description: "Gets the details of a work request",
           options: [optWorkRequestId, optFromJson],
@@ -2082,7 +1226,13 @@ const completionSpec: Fig.Spec = {
           name: "list",
           description: "Lists the work requests in a compartment",
           options: [
-            optCompartmentId,
+            {
+              name: ["--compartment-id", "-c"],
+              description:
+                "The OCID of the compartment to which this resource belongs",
+              args: { name: "compartment-id" },
+              isRequired: true,
+            },
             {
               name: "--work-request-id",
               description: "The OCID of the asynchronous work request",
@@ -2138,7 +1288,11 @@ const completionSpec: Fig.Spec = {
             optWorkRequestId,
             optPage,
             optLimit,
-            optSortBy,
+            {
+              name: "--sort-by",
+              description: "The field to sort by",
+              args: { suggestions: ["timestamp"] },
+            },
             optSortOrder,
             optAll,
             optPageSize,
@@ -2159,7 +1313,11 @@ const completionSpec: Fig.Spec = {
             optWorkRequestId,
             optPage,
             optLimit,
-            optSortBy,
+            {
+              name: "--sort-by",
+              description: "The field to sort by",
+              args: { suggestions: ["timestamp"] },
+            },
             optSortOrder,
             optAll,
             optPageSize,

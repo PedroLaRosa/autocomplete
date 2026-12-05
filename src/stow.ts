@@ -1,4 +1,4 @@
-// GNU Stow v2.4.1 (git tag v2.4.1 of aspiers/stow, same as Homebrew stable; 2026-11-19).
+// GNU Stow v2.4.1 (git tag v2.4.1 of aspiers/stow, same as Homebrew stable; 2026-12-04).
 // Source: bin/stow.in (usage() and Getopt::Long definitions in parse_options), doc/stow.texi and NEWS, read statically (binary not run).
 // chkstow (bundled utility) is not covered by this spec.
 

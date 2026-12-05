@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -64,7 +64,7 @@ const optPageSize: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment OCID",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -128,7 +128,7 @@ const optBlueGreenDeploymentId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -479,7 +479,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
             },
@@ -522,23 +522,39 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--target-db-system-id",
+              description: "The OCID of the target DB System",
               args: { name: "target-db-system-id" },
               isRequired: true,
             },
             {
               name: "--target-applier-username",
+              description:
+                "The username for the replication applier of the target MySQL DB System",
               args: { name: "target-applier-username" },
             },
             {
               name: "--target-channel-name",
+              description:
+                "The case-insensitive name that identifies the replication channel",
               args: { name: "target-channel-name" },
             },
-            { name: "--target-filters", args: { name: "json" } },
+            {
+              name: "--target-filters",
+              description:
+                "Replication filter rules to be applied at the DB System Channel target",
+              args: { name: "json" },
+            },
             {
               name: "--target-tables-without-primary-key-handling",
+              description:
+                "Specifies how a replication channel handles the creation and alteration of tables that do not have a primary",
               args: { name: "target-tables-without-primary-key-handling" },
             },
-            { name: "--target-delay-in-seconds", args: { name: "integer" } },
+            {
+              name: "--target-delay-in-seconds",
+              description: "Specifies the amount of time, in seconds",
+              args: { name: "integer" },
+            },
             optFromJson,
           ],
         },
@@ -608,18 +624,33 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--target-applier-username",
+              description:
+                "The username for the replication applier of the target MySQL DB System",
               args: { name: "target-applier-username" },
             },
             {
               name: "--target-channel-name",
+              description:
+                "The case-insensitive name that identifies the replication channel",
               args: { name: "target-channel-name" },
             },
-            { name: "--target-filters", args: { name: "json" } },
+            {
+              name: "--target-filters",
+              description:
+                "Replication filter rules to be applied at the DB System Channel target",
+              args: { name: "json" },
+            },
             {
               name: "--target-tables-without-primary-key-handling",
+              description:
+                "Specifies how a replication channel handles the creation and alteration of tables that do not have a primary",
               args: { name: "target-tables-without-primary-key-handling" },
             },
-            { name: "--target-delay-in-seconds", args: { name: "integer" } },
+            {
+              name: "--target-delay-in-seconds",
+              description: "Specifies the amount of time, in seconds",
+              args: { name: "integer" },
+            },
             optFromJson,
           ],
         },
@@ -674,7 +705,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBackupId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the target compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -692,7 +723,7 @@ const completionSpec: Fig.Spec = {
             "Creates a copy of a DB system backup available in the specified source region",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment the DB system backup is to be copied to",
               args: { name: "compartment-id" },
@@ -1716,7 +1747,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBlueGreenDeploymentId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the target compartment",
               args: { name: "compartment-id" },
               isRequired: true,

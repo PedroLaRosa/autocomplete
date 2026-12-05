@@ -1,4 +1,4 @@
-// Black v26.10.1 (PyPI latest, 2026-11-19). Source: `black --help` of the PyPI 26.10.1 release (installed in a venv) and the Black source (src/black/__init__.py).
+// Black v26.10.1 (PyPI latest, 2026-12-04). Source: `black --help` of the PyPI 26.10.1 release (installed in a venv) and the Black source (src/black/__init__.py).
 // https://github.com/psf/black
 const blackVersions: Fig.Generator = {
   script: ["gh", "release", "list", "--repo", "psf/black"],

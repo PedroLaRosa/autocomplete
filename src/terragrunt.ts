@@ -1,6 +1,7 @@
-// Terragrunt v1.2.2 (git tag gruntwork-io/terragrunt v1.2.2, commit 2026-11-11, also the current Homebrew formula version; checked 2026-11-20).
-// Source: read statically from a shallow clone at v1.2.2 (internal/cli/commands/**, internal/cli/flags/**,
-// internal/tf/tf.go, internal/experiment/experiment.go, docs/src/data/**); the binary was not run.
+// Terragrunt v1.2.4 (Go module proxy @latest, tag v1.2.4 of 2026-12-03, also the current Homebrew formula version, 2026-12-04).
+// Source: the command tree (commands, aliases, flags, hidden state) dumped from the CLI app of a v1.2.4 source build
+// and diffed against the same dump of v1.2.2, plus internal/experiment/experiment.go, internal/tips/tips.go and
+// docs/src/data/{commands,changelog/v1.2.3,changelog/v1.2.4}; OpenTofu/Terraform subcommand flags are hand-written.
 // Rewritten for the v1 CLI: the legacy --terragrunt-* flags and the run-all, terragrunt-info, validate-inputs,
 // graph-dependencies, hclfmt and render-json commands no longer exist; unknown top-level commands are no longer
 // forwarded to OpenTofu/Terraform (use `terragrunt run -- <command>`). Hidden flags are kept with hidden: true.
@@ -121,6 +122,13 @@ const globalOptionList: Fig.Option[] = [
         "mcp-command",
         "no-dot-terragrunt-cache",
         "variables-block",
+        "outputs-block",
+        "empty-dependency-outputs",
+        "auth-provider-cache",
+        "values-block",
+        "path-variable",
+        "commands-variable",
+        "slash-fns",
       ],
     },
   },
@@ -140,7 +148,16 @@ const globalOptionList: Fig.Option[] = [
         "stack-target-missing-type-stack",
         "stack-filter-nested-not-generated",
         "missing-dependency-config",
-        "inputs-read-not-tracked",
+        "read-not-tracked",
+        "outputs-block",
+        "values-block",
+        "variables-block",
+        {
+          name: "inputs-read-not-tracked",
+          description:
+            "Replaced by read-not-tracked; disabling it disables that tip",
+          deprecated: true,
+        },
       ],
     },
   },
@@ -481,7 +498,7 @@ const casOptions: Fig.Option[] = [
   {
     name: "--cas-offline",
     description:
-      "When using CAS, never contact a Git remote: answer every Git source from the local store and the persisted probe cache, and fail on anything missing. Requires the 'offline-cas' experiment",
+      "When using CAS, never contact a remote: answer every source from the local store and the persisted probe cache, and fail on anything missing. Requires the 'offline-cas' experiment",
   },
   {
     name: "--cas-refresh",
@@ -520,8 +537,8 @@ const scaffoldingOptions: Fig.Option[] = [
   },
 ];
 
-// Flags of `terragrunt run` (internal/cli/commands/run/flags.go); also reused by the shortcut commands,
-// `stack`, `render`, `info print` and `aws-provider-patch`
+// Flags of `terragrunt run` (internal/cli/commands/run/flags.go); also used by the shortcut commands, and in part
+// (see runOptionsWithout) by `stack`, `render`, `info print` and `aws-provider-patch`
 const runOptions: Fig.Option[] = [
   {
     name: "--out-dir",
@@ -588,7 +605,9 @@ const runOptions: Fig.Option[] = [
   {
     name: "--use-partial-parse-config-cache",
     description:
-      "Enable caching of includes during partial parsing operations. Will also be used for the --iam-assume-role option if provided",
+      "Deprecated: this flag has no effect, because Terragrunt no longer has a partial parse cache",
+    hidden: true,
+    deprecated: true,
   },
   {
     name: "--version-manager-file-name",
@@ -761,6 +780,54 @@ const runOptions: Fig.Option[] = [
   ...filterOptions,
   parallelismOption,
   ...casOptions,
+];
+
+const runOptionsWithout = (...excluded: string[]): Fig.Option[] =>
+  runOptions.filter(
+    (option) => ![option.name].flat().some((name) => excluded.includes(name))
+  );
+
+// Flags of `run` that only apply to a run. Since v1.2.3, `render`, `info print`, `stack generate`,
+// `stack output` and `aws-provider-patch` reject them, each along with a few more
+const runOnlyOptionNames = [
+  "--out-dir",
+  "--json-out-dir",
+  "--graph-root",
+  "--no-auto-approve",
+  "--destroy-dependencies-check",
+  "--no-destroy-dependencies-check",
+  "--disable-command-validation",
+  "--summary-disable",
+  "--summary-per-unit",
+  "--report-file",
+  "--report-format",
+  "--report-schema-file",
+];
+
+const printExcluded = [
+  ...runOnlyOptionNames,
+  "--no-stack-generate",
+  "--queue-ignore-errors",
+  "--queue-ignore-dag-order",
+];
+
+// `info print` and `aws-provider-patch`
+const printOptions: Fig.Option[] = runOptionsWithout(...printExcluded);
+
+const renderOptions: Fig.Option[] = runOptionsWithout(
+  ...printExcluded,
+  "--source-update",
+  "--no-hooks",
+  "--no-auto-retry"
+);
+
+const stackGenerateExcluded = [
+  ...runOnlyOptionNames,
+  "--fail-fast",
+  "--no-hooks",
+  "--no-auto-retry",
+  "--queue-ignore-errors",
+  "--queue-ignore-dag-order",
 ];
 
 // OpenTofu/Terraform flags shared by several commands
@@ -1111,8 +1178,8 @@ const shortcutCommands: Fig.Subcommand[] = tfCommands.map((command) => ({
   options: [...(command.options ?? []), ...runOptions, allOption, graphOption],
 }));
 
-const stackOptions: Fig.Option[] = [
-  ...runOptions,
+const stackOptions = (...excluded: string[]): Fig.Option[] => [
+  ...runOptionsWithout(...excluded),
   {
     name: "--no-stack-validate",
     description: "Disable automatic stack validation after generation",
@@ -1177,13 +1244,13 @@ const terragruntCommands: Fig.Subcommand[] = [
       {
         name: "generate",
         description: "Generate a stack from a terragrunt.stack.hcl file",
-        options: stackOptions,
+        options: stackOptions(...stackGenerateExcluded),
       },
       {
         name: "run",
         description:
           "Run a command on the stack generated from the current directory",
-        options: stackOptions,
+        options: stackOptions("--graph-root"),
         args: {
           name: "OpenTofu/Terraform command",
           isVariadic: true,
@@ -1193,7 +1260,11 @@ const terragruntCommands: Fig.Subcommand[] = [
         name: "output",
         description: "Fetch the output of the stack",
         options: [
-          ...stackOptions,
+          ...stackOptions(
+            ...stackGenerateExcluded,
+            "--source-update",
+            "--no-stack-generate"
+          ),
           {
             name: "--format",
             description: "Stack output format",
@@ -1544,6 +1615,16 @@ const terragruntCommands: Fig.Subcommand[] = [
               "Check if the Terragrunt configured inputs align with OpenTofu/Terraform defined variables",
           },
           {
+            name: "--outputs",
+            description:
+              "Check that each output a unit declares exists in its OpenTofu/Terraform module and that its dependents read and mock only declared outputs. Requires the 'outputs-block' experiment",
+          },
+          {
+            name: "--outputs-mocked",
+            description:
+              "Check that each dependency output a unit reads has a mock value, in mock_outputs or in the outputs block of the dependency. Requires the 'outputs-block' experiment",
+          },
+          {
             name: "--show-config-path",
             description:
               "Emit a list of files with invalid configurations after validating all configurations",
@@ -1587,7 +1668,7 @@ const terragruntCommands: Fig.Subcommand[] = [
       {
         name: "print",
         description: "Print out a short description of Terragrunt context",
-        options: [...runOptions, allOption],
+        options: [...printOptions, allOption],
       },
     ],
   },
@@ -1613,7 +1694,7 @@ const terragruntCommands: Fig.Subcommand[] = [
     description:
       "Render the final terragrunt config, with all variables, includes, and functions resolved, in the specified format",
     options: [
-      ...runOptions,
+      ...renderOptions,
       {
         name: "--format",
         description: "The output format to render the config in",
@@ -1665,7 +1746,7 @@ const terragruntCommands: Fig.Subcommand[] = [
         isRepeatable: true,
         args: {
           name: "capability",
-          suggestions: ["exec", "http", "sops", "env", "docs"],
+          suggestions: ["exec", "http", "sops", "env", "fs-rw", "docs"],
         },
       },
       {
@@ -1680,7 +1761,7 @@ const terragruntCommands: Fig.Subcommand[] = [
       {
         name: "--dangerously-allow-apply",
         description:
-          "Serve apply and destroy tools, which change and tear down real infrastructure. Each run is gated on a person accepting it in your MCP client. Requires --allow=exec",
+          "Serve apply and destroy tools, which change and tear down real infrastructure. Each run is gated on a person accepting it in your MCP client. Requires --allow=exec and --allow=fs-rw",
       },
       tfPathOption,
     ],
@@ -1702,7 +1783,7 @@ const terragruntCommands: Fig.Subcommand[] = [
     hidden: true,
     deprecated: true,
     options: [
-      ...runOptions,
+      ...printOptions,
       {
         name: "--override-attr",
         description:

@@ -1,8 +1,10 @@
-// simctl from Xcode 27, CoreSimulator-1171.7 (re-verified 2026-11-20). Source:
-// keith/zsh-xcode-completions specs/simctl.txt @ bef240f2 (2026-10-02), a dump of
-// `xcrun simctl help <subcommand>` that also covers the undocumented/internal
-// subcommands (marked hidden here). Xcode is not installed here, so simctl was not
-// run; Apple's Xcode 27.1 and 27.2 release notes (the newest found) mention no simctl CLI changes.
+// simctl from Xcode 27, CoreSimulator-1171.7 (re-verified 2026-12-04). Source:
+// keith/zsh-xcode-completions specs/simctl.txt @ bef240f2 (2026-10-02, unchanged at
+// HEAD), a dump of `xcrun simctl help <subcommand>` that also covers the
+// undocumented/internal subcommands (marked hidden here). Xcode is not installed
+// here, so simctl was not run; Xcode 27.2 (27B52, 2026-10-29) is the newest stable
+// release per Apple's developer releases page (27.3 is still in beta), and Apple's
+// Xcode 27.1 and 27.2 release notes mention no simctl CLI changes.
 
 const archArgs: Fig.Arg = {
   name: "arch",

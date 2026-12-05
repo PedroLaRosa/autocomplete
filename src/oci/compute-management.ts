@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -64,22 +64,10 @@ const optAll: Fig.Option = {
   name: "--all",
   description: "Fetches all pages of results",
 };
-const optClusterNetworkId: Fig.Option = {
-  name: "--cluster-network-id",
-  description: "The OCID of the cluster network",
-  args: { name: "cluster-network-id" },
-  isRequired: true,
-};
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
-  isRequired: true,
-};
-const optInstanceConfigurationId: Fig.Option = {
-  name: "--instance-configuration-id",
-  description: "The OCID of the instance configuration",
-  args: { name: "instance-configuration-id" },
   isRequired: true,
 };
 const optLimit: Fig.Option = {
@@ -108,6 +96,18 @@ const optSortOrder: Fig.Option = {
     "The sort order to use, either ascending (ASC) or descending (DESC)",
   args: { suggestions: ["ASC", "DESC"] },
 };
+const optClusterNetworkId: Fig.Option = {
+  name: "--cluster-network-id",
+  description: "The OCID of the cluster network",
+  args: { name: "cluster-network-id" },
+  isRequired: true,
+};
+const optInstanceConfigurationId: Fig.Option = {
+  name: "--instance-configuration-id",
+  description: "The OCID of the instance configuration",
+  args: { name: "instance-configuration-id" },
+  isRequired: true,
+};
 const optDisplayName2: Fig.Option = {
   name: "--display-name",
   description:
@@ -121,7 +121,7 @@ const optInstanceId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment containing the instance configuration",
   args: { name: "compartment-id" },
@@ -134,6 +134,13 @@ const optForce: Fig.Option = {
 const optForce2: Fig.Option = {
   name: "--force",
   description: "Perform update without prompting for confirmation",
+};
+const optWaitForState2: Fig.Option = {
+  name: "--wait-for-state",
+  description:
+    "Wait until the resource or work request reaches the given state",
+  args: { suggestions: ["ACCEPTED", "IN_PROGRESS", "FAILED", "SUCCEEDED"] },
+  isRepeatable: true,
 };
 const completionSpec: Fig.Spec = {
   name: "compute-management",
@@ -151,7 +158,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optInstancePoolId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the instance pool to",
               args: { name: "compartment-id" },
@@ -166,7 +173,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates an instance pool",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the instance pool",
               args: { name: "compartment-id" },
@@ -214,6 +221,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "instance-hostname-formatter" },
             },
             { name: "--lifecycle-management", args: { name: "json" } },
+            { name: "--instance-maintenance-policy", args: { name: "json" } },
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
@@ -374,6 +382,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "instance-hostname-formatter" },
             },
             { name: "--lifecycle-management", args: { name: "json" } },
+            { name: "--instance-maintenance-policy", args: { name: "json" } },
             optIfMatch,
             optForce2,
             optWaitForState,
@@ -555,6 +564,43 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "instance-pool-refresh-collection",
+      description: "A collection of instance pool refresh summaries",
+      subcommands: [
+        {
+          name: "list-instance-pool-refreshes",
+          description:
+            "Lists the instance pool refreshes for the specified instance pool",
+          options: [
+            optCompartmentId,
+            optInstancePoolId,
+            optLimit,
+            optPage,
+            optSortBy,
+            optSortOrder,
+            {
+              name: "--lifecycle-state",
+              description:
+                "A filter to only return refreshes that match the given lifecycle state",
+              args: {
+                suggestions: [
+                  "ACCEPTED",
+                  "IN_PROGRESS",
+                  "SUCCEEDED",
+                  "FAILED",
+                  "CANCELING",
+                  "CANCELED",
+                ],
+              },
+            },
+            optAll,
+            optPageSize,
+            optFromJson,
+          ],
+        },
+      ],
+    },
+    {
       name: "instance-configuration",
       description:
         "An instance configuration is a template that defines the settings to use when creating Compute instances",
@@ -566,7 +612,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optInstanceConfigurationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the instance configuration to",
               args: { name: "compartment-id" },
@@ -710,7 +756,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optClusterNetworkId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -725,7 +771,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a cluster network with instance pools",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the cluster network",
               args: { name: "compartment-id" },
@@ -800,15 +846,7 @@ const completionSpec: Fig.Spec = {
             optClusterNetworkId,
             optIfMatch,
             optForce,
-            {
-              name: "--wait-for-state",
-              description:
-                "Wait until the resource or work request reaches the given state",
-              args: {
-                suggestions: ["ACCEPTED", "IN_PROGRESS", "FAILED", "SUCCEEDED"],
-              },
-              isRepeatable: true,
-            },
+            optWaitForState2,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,
@@ -850,6 +888,76 @@ const completionSpec: Fig.Spec = {
             optSortOrder,
             optAll,
             optPageSize,
+            optFromJson,
+          ],
+        },
+      ],
+    },
+    {
+      name: "instance-pool-refresh",
+      description:
+        "An instance pool refresh is an asynchronous operation that replaces eligible instances in an instance pool",
+      subcommands: [
+        {
+          name: "cancel",
+          description: "Cancels the specified instance pool refresh",
+          options: [
+            optInstancePoolId,
+            {
+              name: "--refresh-id",
+              description: "The OCID of the instance pool refresh",
+              args: { name: "refresh-id" },
+              isRequired: true,
+            },
+            optIfMatch,
+            optWaitForState2,
+            optMaxWaitSeconds,
+            optWaitIntervalSeconds,
+            optFromJson,
+          ],
+        },
+        {
+          name: "get",
+          description: "Gets the specified instance pool refresh",
+          options: [
+            optInstancePoolId,
+            {
+              name: "--refresh-id",
+              description: "The OCID of the instance pool refresh",
+              args: { name: "refresh-id" },
+              isRequired: true,
+            },
+            optFromJson,
+          ],
+        },
+        {
+          name: "refresh-instance-pool",
+          description:
+            "Starts an instance refresh for the specified instance pool",
+          options: [
+            optInstancePoolId,
+            {
+              name: "--max-healthy-percent",
+              description:
+                "The maximum percentage of healthy instances that can be in the pool during the refresh",
+              args: { name: "integer" },
+              isRequired: true,
+            },
+            {
+              name: "--warmup-seconds",
+              description:
+                "The number of seconds to wait after replacement instances are running and startup lifecycle actions are",
+              args: { name: "integer" },
+              isRequired: true,
+            },
+            {
+              name: "--is-full-refresh",
+              description:
+                "Whether to refresh all eligible instances that existed when the refresh started",
+              args: { name: "boolean", suggestions: ["true", "false"] },
+              isRequired: true,
+            },
+            optIfMatch,
             optFromJson,
           ],
         },
@@ -904,15 +1012,7 @@ const completionSpec: Fig.Spec = {
                 "Whether to permanently terminate (delete) the instance and its attached boot volume when detaching it from",
               args: { name: "boolean", suggestions: ["true", "false"] },
             },
-            {
-              name: "--wait-for-state",
-              description:
-                "Wait until the resource or work request reaches the given state",
-              args: {
-                suggestions: ["ACCEPTED", "IN_PROGRESS", "FAILED", "SUCCEEDED"],
-              },
-              isRepeatable: true,
-            },
+            optWaitForState2,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
             optFromJson,

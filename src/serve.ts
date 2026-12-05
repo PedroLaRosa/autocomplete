@@ -1,4 +1,4 @@
-// serve v14.2.8 (GitHub release vercel/serve, 2026-11-13). Source: source/utilities/cli.ts on main
+// serve v14.2.8 (GitHub release vercel/serve, 2026-12-04). Source: source/utilities/cli.ts on main
 const completionSpec: Fig.Spec = {
   name: "serve",
   description: "Static file serving and directory listing",

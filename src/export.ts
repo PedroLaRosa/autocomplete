@@ -1,4 +1,4 @@
-// export shell builtin (bash 5.3 `help export`, zsh 5.9.2 zshbuiltins(1), 2026-11-19). Source: bash 5.3 builtins/setattr.def (bash_5.3.orig.tar.xz) and zsh 5.9.2 Doc/Zsh/builtins.yo + Src/builtin.c option table; not run on macOS
+// export shell builtin (bash 5.3 `help export`, zsh 5.9.2 zshbuiltins(1), 2026-12-04). Source: bash 5.3 builtins/setattr.def (bash_5.3.orig.tar.xz) and zsh 5.9.2 Doc/Zsh/builtins.yo + Src/builtin.c option table; not run on macOS
 const completionSpec: Fig.Spec = {
   name: "export",
   description: "Export variables",

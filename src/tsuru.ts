@@ -1,4 +1,4 @@
-// Tsuru client v1.38.1 (latest stable tag of tsuru/tsuru-client per proxy.golang.org, 2026-11-20). Source: tsuru-client v1.38.1 Go source read statically (binary not run).
+// Tsuru client v1.38.1 (latest stable tag of tsuru/tsuru-client per proxy.golang.org, 2026-12-04). Source: tsuru-client v1.38.1 Go source read statically (binary not run).
 // Command tree = main.go registrations (ManagerV2, `tsuru <topic> <verb>` form) + each command's Info() and Flags();
 // shorthands (deploy, rollback, log, info, shell, hidden list/start/stop/restart), deprecated `app metadata` / `unit autoscale`, cobra `completion`/`help`.
 // Not listed: legacy flat names (`tsuru app-create`), plugins, and the v2.0.0-rc0 prerelease. `role default add/remove` flags come from the server's

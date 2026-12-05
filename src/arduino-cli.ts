@@ -1,4 +1,4 @@
-// Arduino CLI v1.6.0 (GitHub tag arduino/arduino-cli v1.6.0, 2026-11-10; Homebrew formula arduino-cli 1.6.0, 2026-11-19).
+// Arduino CLI v1.6.0 (GitHub tag arduino/arduino-cli v1.6.0, 2026-11-10; Homebrew formula arduino-cli 1.6.0, 2026-12-04).
 // Source: static read of the cobra command definitions in internal/cli/** and docs/configuration.md at tag v1.6.0.
 // The binary was not built or run (sandbox policy), so help output was not diffed against a live run.
 

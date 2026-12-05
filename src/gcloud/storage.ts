@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -38,7 +38,7 @@ const optAll: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -98,7 +98,7 @@ const optConditionFromFile: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -206,6 +206,11 @@ const optDecryptionKeys: Fig.Option = {
   },
 };
 
+const optDoNotDecompress: Fig.Option = {
+  name: "--do-not-decompress",
+  description: "Do not automatically decompress downloaded gzip files",
+};
+
 const optEncryptionKey: Fig.Option = {
   name: "--encryption-key",
   description:
@@ -261,7 +266,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -317,7 +322,7 @@ const optIfMetagenerationMatch: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -426,6 +431,12 @@ const optNoClobber: Fig.Option = {
     "Do not overwrite existing files or objects at the destination. Skipped items will be printed. This option may perform an additional GET request for cloud objects before attempting an upload",
 };
 
+const optNoDoNotDecompress: Fig.Option = {
+  name: "--no-do-not-decompress",
+  description: "Do not automatically decompress downloaded gzip files",
+  hidden: true,
+};
+
 const optNoIgnoreSymlinks: Fig.Option = {
   name: "--no-ignore-symlinks",
   description: "Ignore file symlinks instead of copying what they point to",
@@ -506,6 +517,15 @@ const optPreservePosix: Fig.Option = {
 };
 
 const optProject: Fig.Option = {
+  name: "--project",
+  description: "Specifies project for the storage intelligence config",
+  args: {
+    name: "PROJECT",
+    description: "String",
+  },
+};
+
+const optProject2: Fig.Option = {
   name: "--project",
   description:
     "The Google Cloud project ID to use for this invocation. If omitted, then the current project is assumed; the current project can be listed using `gcloud config list --format='text(core.project)'` and can be set using `gcloud config set project PROJECTID`",
@@ -668,7 +688,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -684,6 +704,118 @@ const completionSpec: Fig.Spec = {
       name: "batch-operations",
       description: "Manage Cloud Storage batch operations",
       subcommands: [
+        {
+          name: "bucket-operations",
+          description:
+            "Manage Cloud Storage batch operations bucket operations",
+          subcommands: [
+            {
+              name: "describe",
+              description:
+                "Describe a bucket operation for a batch operation job",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--job",
+                  description: "Batch Job ID for the bucket-operation",
+                  args: {
+                    name: "JOB",
+                    description: "String",
+                  },
+                },
+                optLogHttp,
+                optProject2,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "BUCKET_OPERATION",
+                description:
+                  "ID of the bucket-operation or fully qualified identifier for the bucket-operation",
+              },
+            },
+            {
+              name: "list",
+              description: "List bucket operations for a batch operation job",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                {
+                  name: "--buckets",
+                  description:
+                    "If provided, only show operations for buckets in the list",
+                  args: {
+                    name: "BUCKETS",
+                    description: "List",
+                  },
+                },
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--job",
+                  description:
+                    "ID of the batch-job or fully qualified identifier for the batch-job",
+                  priority: 100,
+                  args: {
+                    name: "JOB",
+                    description: "String",
+                  },
+                },
+                optLimit,
+                optLogHttp,
+                optPageSize,
+                optProject2,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject2,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
         {
           name: "jobs",
           description: "Manage Cloud Storage batch operations jobs",
@@ -705,7 +837,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -896,7 +1028,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
-                optProject,
+                optProject2,
                 {
                   name: "--put-metadata",
                   description:
@@ -924,6 +1056,15 @@ const completionSpec: Fig.Spec = {
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
+                  },
+                },
+                {
+                  name: "--set-object-acls-from-file",
+                  description:
+                    "Path to a local YAML or JSON file containing object ACL updates. The file must use the following format:",
+                  args: {
+                    name: "ACL_UPDATES_FILE",
+                    template: "filepaths",
                   },
                 },
                 {
@@ -1000,7 +1141,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1029,7 +1170,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1061,7 +1202,7 @@ const completionSpec: Fig.Spec = {
                 optLimit,
                 optLogHttp,
                 optPageSize,
-                optProject,
+                optProject2,
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -1084,7 +1225,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1106,7 +1247,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -1137,7 +1278,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optMember,
-            optProject,
+            optProject2,
             optQuiet,
             optRole,
             optTraceToken,
@@ -1162,7 +1303,9 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--admission-policy",
                   description:
-                    "The cache admission policy decides for each cache miss, whether to insert the missed block or not. _ADMISSION_POLICY_ must be one of: *ADMIT_ON_FIRST_MISS*, *ADMIT_ON_SECOND_MISS*",
+                    "(DEPRECATED) The cache admission policy decides for each cache miss, whether to insert the missed block or not. Note: `ADMIT_ON_SECOND_MISS` is deprecated and will be mapped to `ADMIT_ON_FIRST_MISS`",
+                  hidden: true,
+                  deprecated: true,
                   args: {
                     name: "ADMISSION_POLICY",
                     description: "String",
@@ -1193,7 +1336,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Enables the Ingest-on-Write feature on the bucket",
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 {
@@ -1240,7 +1383,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optNoRaw,
-                optProject,
+                optProject2,
                 optQuiet,
                 optRaw,
                 optTraceToken,
@@ -1270,7 +1413,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1305,7 +1448,7 @@ const completionSpec: Fig.Spec = {
                 optNoRaw,
                 optNoUri,
                 optPageSize,
-                optProject,
+                optProject2,
                 optQuiet,
                 optRaw,
                 optSortBy,
@@ -1322,7 +1465,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "pause",
-              description: "Pause Anywhere Cache instances",
+              description: "*(REMOVED)* Pause Anywhere Cache instances",
+              hidden: true,
               options: [
                 optAccessTokenFile,
                 optAccount,
@@ -1337,7 +1481,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1367,7 +1511,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1389,7 +1533,9 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--admission-policy",
                   description:
-                    "The cache admission policy decides for each cache miss, whether to insert the missed block or not. _ADMISSION_POLICY_ must be one of: *ADMIT_ON_FIRST_MISS*, *ADMIT_ON_SECOND_MISS*",
+                    "(DEPRECATED) The cache admission policy decides for each cache miss, whether to insert the missed block or not. Note: `ADMIT_ON_SECOND_MISS` is deprecated and will be mapped to `ADMIT_ON_FIRST_MISS`",
+                  hidden: true,
+                  deprecated: true,
                   args: {
                     name: "ADMISSION_POLICY",
                     description: "String",
@@ -1420,7 +1566,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Enables the Ingest-on-Write feature on the bucket",
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 {
@@ -1456,7 +1602,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1543,6 +1689,25 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--labels",
+              description:
+                "Sets the label configuration for the bucket. Accepts a comma-separated list of key=value pairs. Example: --labels=key1=value1,key2=value2",
+              args: {
+                name: "LABEL_KEYS_AND_VALUES",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--labels-file",
+              description:
+                "Sets the label configuration for the bucket. An example label JSON document looks like the following:",
+              args: {
+                name: "LABELS_FILE",
+                description: "String",
+                template: "filepaths",
+              },
+            },
+            {
               name: "--lifecycle-file",
               description:
                 "Sets the lifecycle management configuration on a bucket. For example, The following lifecycle management configuration JSON document specifies that all objects in this bucket that are more than 365 days old are deleted automatically:",
@@ -1598,7 +1763,7 @@ const completionSpec: Fig.Spec = {
                 description: "List",
               },
             },
-            optProject,
+            optProject2,
             {
               name: ["--public-access-prevention", "--pap"],
               description:
@@ -1666,7 +1831,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1697,7 +1862,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optNoRaw,
-            optProject,
+            optProject2,
             optQuiet,
             optRaw,
             optTraceToken,
@@ -1726,7 +1891,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1760,7 +1925,7 @@ const completionSpec: Fig.Spec = {
             optNoRaw,
             optNoUri,
             optPageSize,
-            optProject,
+            optProject2,
             optQuiet,
             optRaw,
             optSortBy,
@@ -1834,7 +1999,7 @@ const completionSpec: Fig.Spec = {
                     suggestions: ["json", "none"],
                   },
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 {
                   name: ["--skip-topic-setup", "-s"],
@@ -1877,7 +2042,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1907,7 +2072,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1952,7 +2117,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optNoUri,
                 optPageSize,
-                optProject,
+                optProject2,
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -1983,7 +2148,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -2069,7 +2234,7 @@ const completionSpec: Fig.Spec = {
                 description: "List",
               },
             },
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             {
@@ -2110,7 +2275,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMember2,
             optNoAll,
-            optProject,
+            optProject2,
             optQuiet,
             optRole2,
             optTraceToken,
@@ -2141,7 +2306,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -2182,6 +2347,7 @@ const completionSpec: Fig.Spec = {
               name: "--add-acl-grant",
               description:
                 "Key-value pairs mirroring the JSON accepted by your cloud provider. For example, for Cloud Storage,`--add-acl-grant=entity=user-tim@gmail.com,role=OWNER`",
+              isRepeatable: true,
               args: {
                 name: "ACL_GRANT",
                 description: "Dict",
@@ -2191,6 +2357,7 @@ const completionSpec: Fig.Spec = {
               name: "--add-default-object-acl-grant",
               description:
                 "Adds default object ACL grant. See --add-acl-grant help text for more details",
+              isRepeatable: true,
               args: {
                 name: "DEFAULT_OBJECT_ACL_GRANT",
                 description: "Dict",
@@ -2496,7 +2663,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optProject,
+            optProject2,
             {
               name: ["--public-access-prevention", "--pap"],
               description:
@@ -2518,6 +2685,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-acl-grant",
               description:
                 "Key-value pairs mirroring the JSON accepted by your cloud provider. For example, for Cloud Storage, `--remove-acl-grant=ENTITY`, where `ENTITY` has a valid ACL entity format, such as `user-tim@gmail.com`, `group-admins`, `allUsers`, etc",
+              isRepeatable: true,
               args: {
                 name: "REMOVE_ACL_GRANT",
                 description: "String",
@@ -2527,6 +2695,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-default-object-acl-grant",
               description:
                 "Removes default object ACL grant. See --remove-acl-grant help text for more details",
+              isRepeatable: true,
               args: {
                 name: "REMOVE_DEFAULT_OBJECT_ACL_GRANT",
                 description: "String",
@@ -2535,6 +2704,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--remove-labels",
               description: "Remove labels by their key names",
+              isRepeatable: true,
               args: {
                 name: "LABEL_KEYS",
                 description: "List",
@@ -2572,6 +2742,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-labels",
               description:
                 "Add or update labels. Example: --update-labels=key1=value1,key2=value2",
+              isRepeatable: true,
               args: {
                 name: "LABEL_KEYS_AND_VALUES",
                 description: "Dict",
@@ -2625,7 +2796,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -2656,7 +2827,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         {
           name: ["--range", "-r"],
@@ -2710,10 +2881,7 @@ const completionSpec: Fig.Spec = {
             'Copy in "daisy chain" mode, which means copying an object by first downloading it to the machine where the command is run, then uploading it to the destination bucket. The default mode is a "copy in the cloud," where data is copied without uploading or downloading. During a copy in the cloud, a source composite object remains composite at its destination. However, you can use daisy chain mode to change a composite object into a non-composite object. Note: Daisy chain mode is automatically used when copying between providers',
         },
         optDecryptionKeys,
-        {
-          name: "--do-not-decompress",
-          description: "Do not automatically decompress downloaded gzip files",
-        },
+        optDoNotDecompress,
         optEncryptionKey2,
         optFlagsFile,
         optFlatten,
@@ -2764,11 +2932,7 @@ const completionSpec: Fig.Spec = {
         optNoClearCustomContexts,
         optNoClearCustomMetadata,
         optNoClobber,
-        {
-          name: "--no-do-not-decompress",
-          description: "Do not automatically decompress downloaded gzip files",
-          hidden: true,
-        },
+        optNoDoNotDecompress,
         optNoIgnoreSymlinks,
         {
           name: "--no-include-managed-folders",
@@ -2801,7 +2965,7 @@ const completionSpec: Fig.Spec = {
           name: ["--print-created-message", "-v"],
           description: "Prints the version-specific URL for each copied object",
         },
-        optProject,
+        optProject2,
         optQuiet,
         {
           name: ["--read-paths-from-stdin", "-I"],
@@ -2936,7 +3100,7 @@ const completionSpec: Fig.Spec = {
             name: "PROCESS_COUNT",
           },
         },
-        optProject,
+        optProject2,
         optQuiet,
         {
           name: "--test-type",
@@ -2993,6 +3157,7 @@ const completionSpec: Fig.Spec = {
           name: ["--exclude-name-pattern", "-e"],
           description:
             'Exclude a pattern from the report. Example: `-e "*.o"` excludes any object that ends in ".o". Can be specified multiple times',
+          isRepeatable: true,
           args: {
             name: "EXCLUDE_NAME_PATTERN",
             description: "String",
@@ -3018,7 +3183,7 @@ const completionSpec: Fig.Spec = {
         optImpersonateServiceAccount,
         optLogHttp,
         optMetadataFilter,
-        optProject,
+        optProject2,
         optQuiet,
         {
           name: ["--readable-sizes", "-r"],
@@ -3077,7 +3242,7 @@ const completionSpec: Fig.Spec = {
                 "Recursively create all folders in a given path if they do not alraedy exist",
               hidden: true,
             },
-            optProject,
+            optProject2,
             optQuiet,
             {
               name: "--recursive",
@@ -3112,7 +3277,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3143,7 +3308,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optNoRaw,
-            optProject,
+            optProject2,
             optQuiet,
             optRaw,
             optTraceToken,
@@ -3178,7 +3343,7 @@ const completionSpec: Fig.Spec = {
             optNoRaw,
             optNoUri,
             optPageSize,
-            optProject,
+            optProject2,
             optQuiet,
             optRaw,
             optSortBy,
@@ -3208,7 +3373,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -3258,7 +3423,7 @@ const completionSpec: Fig.Spec = {
             "Skip MD5 hash calculation. Useful if command is running slow",
           hidden: true,
         },
-        optProject,
+        optProject2,
         optQuiet,
         {
           name: "--skip-crc32c",
@@ -3301,7 +3466,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3329,7 +3494,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3357,7 +3522,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3399,7 +3564,7 @@ const completionSpec: Fig.Spec = {
             },
             optNoUri,
             optPageSize,
-            optProject,
+            optProject2,
             optQuiet,
             {
               name: ["--service-account", "-u"],
@@ -3462,7 +3627,7 @@ const completionSpec: Fig.Spec = {
                 "Sets the state of the specified key to ``INACTIVE''",
               hidden: true,
             },
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3488,7 +3653,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -3640,7 +3805,7 @@ const completionSpec: Fig.Spec = {
                     description: "Int",
                   },
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 {
                   name: "--retention-period-days",
@@ -3714,7 +3879,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation2,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -3766,7 +3931,7 @@ const completionSpec: Fig.Spec = {
                     "Force delete the config by skipping the consent",
                   hidden: true,
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -3796,7 +3961,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation2,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -3826,7 +3991,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation2,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -3868,7 +4033,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optNoUri,
                 optPageSize,
-                optProject,
+                optProject2,
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -3978,7 +4143,7 @@ const completionSpec: Fig.Spec = {
                     "If passed, the dataset config will be enabled on the organization",
                   hidden: true,
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 {
                   name: "--retention-period-days",
@@ -4049,7 +4214,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4142,7 +4307,7 @@ const completionSpec: Fig.Spec = {
                   name: "--parquet",
                   description: "Generate reports in parquet format",
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 {
                   name: "--schedule-repeats",
@@ -4209,7 +4374,7 @@ const completionSpec: Fig.Spec = {
                     "If set, all report details for this report config will be deleted",
                   hidden: true,
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -4239,7 +4404,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -4281,7 +4446,7 @@ const completionSpec: Fig.Spec = {
                       },
                     },
                     optLogHttp,
-                    optProject,
+                    optProject2,
                     optQuiet,
                     {
                       name: "--report-config",
@@ -4323,7 +4488,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optNoUri,
                     optPageSize,
-                    optProject,
+                    optProject2,
                     optQuiet,
                     optSortBy,
                     optTraceToken,
@@ -4352,7 +4517,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -4388,7 +4553,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optNoUri,
                 optPageSize,
-                optProject,
+                optProject2,
                 optQuiet,
                 optSortBy,
                 {
@@ -4498,7 +4663,7 @@ const completionSpec: Fig.Spec = {
                   name: "--parquet",
                   description: "Generate reports in parquet format",
                 },
-                optProject,
+                optProject2,
                 optQuiet,
                 {
                   name: "--remove-metadata-fields",
@@ -4560,7 +4725,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4582,7 +4747,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -4611,6 +4776,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optSubFolder,
             optTraceToken,
@@ -4636,6 +4802,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optSubFolder,
             optTraceToken,
@@ -4702,6 +4869,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optOrganization,
+            optProject,
             optQuiet,
             optSubFolder,
             optTraceToken,
@@ -4783,6 +4951,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optOrganization,
+            optProject,
             optQuiet,
             optSubFolder,
             optTraceToken,
@@ -4809,7 +4978,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -4838,7 +5007,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation3,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4871,7 +5040,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optNoUri,
             optPageSize,
-            optProject,
+            optProject2,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -4912,7 +5081,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation3,
                 optLogHttp,
-                optProject,
+                optProject2,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -4963,7 +5132,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optNoUri,
                 optPageSize,
-                optProject,
+                optProject2,
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -4987,7 +5156,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -5032,6 +5201,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "The project to scope the summary to",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--resource-scope",
@@ -5073,7 +5250,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -5118,6 +5295,15 @@ const completionSpec: Fig.Spec = {
         },
         optFlagsFile,
         optFlatten,
+        {
+          name: "--format",
+          description:
+            'Use "gsutil" to get the style of the older gsutil CLI. (e.g. "--format=gsutil"). Other format values (e.g. "json") do not work. See different ls flags and commands for alternative formatting',
+          args: {
+            name: "FORMAT",
+            description: "String",
+          },
+        },
         {
           name: ["--full", "-L"],
           description: "List all available metadata about items in rows",
@@ -5166,7 +5352,7 @@ const completionSpec: Fig.Spec = {
           hidden: true,
         },
         optNoSoftDeleted,
-        optProject,
+        optProject2,
         optQuiet,
         optReadPathsFromStdin,
         {
@@ -5216,7 +5402,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optMember,
-            optProject,
+            optProject2,
             optQuiet,
             optRole,
             optTraceToken,
@@ -5247,7 +5433,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -5278,7 +5464,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -5309,7 +5495,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optNoRaw,
-            optProject,
+            optProject2,
             optQuiet,
             optRaw,
             optTraceToken,
@@ -5338,7 +5524,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -5372,7 +5558,7 @@ const completionSpec: Fig.Spec = {
             optNoRaw,
             optNoUri,
             optPageSize,
-            optProject,
+            optProject2,
             optQuiet,
             optRaw,
             optSortBy,
@@ -5409,7 +5595,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMember2,
             optNoAll,
-            optProject,
+            optProject2,
             optQuiet,
             optRole2,
             optTraceToken,
@@ -5441,7 +5627,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -5477,7 +5663,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -5517,10 +5703,7 @@ const completionSpec: Fig.Spec = {
             'Copy in "daisy chain" mode, which means copying an object by first downloading it to the machine where the command is run, then uploading it to the destination bucket. The default mode is a "copy in the cloud," where data is copied without uploading or downloading. During a copy in the cloud, a source composite object remains composite at its destination. However, you can use daisy chain mode to change a composite object into a non-composite object. Note: Daisy chain mode is automatically used when copying between providers',
         },
         optDecryptionKeys,
-        {
-          name: "--do-not-decompress",
-          description: "Do not automatically decompress downloaded gzip files",
-        },
+        optDoNotDecompress,
         optEncryptionKey2,
         optFlagsFile,
         optFlatten,
@@ -5571,11 +5754,7 @@ const completionSpec: Fig.Spec = {
         optNoClearCustomContexts,
         optNoClearCustomMetadata,
         optNoClobber,
-        {
-          name: "--no-do-not-decompress",
-          description: "Do not automatically decompress downloaded gzip files",
-          hidden: true,
-        },
+        optNoDoNotDecompress,
         optNoIgnoreSymlinks,
         {
           name: "--no-include-managed-folders",
@@ -5608,7 +5787,7 @@ const completionSpec: Fig.Spec = {
           name: ["--print-created-message", "-v"],
           description: "Prints the version-specific URL for each copied object",
         },
-        optProject,
+        optProject2,
         optQuiet,
         {
           name: ["--read-paths-from-stdin", "-I"],
@@ -5673,7 +5852,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optMember,
-            optProject,
+            optProject2,
             optQuiet,
             optRole,
             optTraceToken,
@@ -5732,7 +5911,7 @@ const completionSpec: Fig.Spec = {
                 "If set, the source objects will be deleted after a successful composition. Note that this deletion bypasses the soft delete policy if configured on the bucket",
               hidden: true,
             },
-            optProject,
+            optProject2,
             optQuiet,
             optRetainUntil,
             optRetentionMode,
@@ -5786,7 +5965,7 @@ const completionSpec: Fig.Spec = {
             },
             optNoRaw,
             optNoSoftDeleted,
-            optProject,
+            optProject2,
             optQuiet,
             optRaw,
             optSoftDeleted,
@@ -5817,7 +5996,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -5891,7 +6070,7 @@ const completionSpec: Fig.Spec = {
             },
             optNoUri,
             optPageSize,
-            optProject,
+            optProject2,
             optQuiet,
             optRaw,
             optSoftDeleted,
@@ -5935,7 +6114,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMember2,
             optNoAll,
-            optProject,
+            optProject2,
             optQuiet,
             optRole2,
             optTraceToken,
@@ -5978,7 +6157,7 @@ const completionSpec: Fig.Spec = {
                 "Update the IAM policies of all versions of an object in a versioned bucket",
               hidden: true,
             },
-            optProject,
+            optProject2,
             optQuiet,
             {
               name: ["--recursive", "-R", "-r"],
@@ -6024,6 +6203,7 @@ const completionSpec: Fig.Spec = {
               name: "--add-acl-grant",
               description:
                 "Key-value pairs mirroring the JSON accepted by your cloud provider. For example, for Cloud Storage,`--add-acl-grant=entity=user-tim@gmail.com,role=OWNER`",
+              isRepeatable: true,
               args: {
                 name: "ACL_GRANT",
                 description: "Dict",
@@ -6177,7 +6357,7 @@ const completionSpec: Fig.Spec = {
             },
             optPredefinedAcl,
             optPreserveAcl,
-            optProject,
+            optProject2,
             optQuiet,
             {
               name: ["--read-paths-from-stdin", "-I"],
@@ -6193,6 +6373,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-acl-grant",
               description:
                 "Key-value pairs mirroring the JSON accepted by your cloud provider. For example, for Cloud Storage, `--remove-acl-grant=ENTITY`, where `ENTITY` has a valid ACL entity format, such as `user-tim@gmail.com`, `group-admins`, `allUsers`, etc",
+              isRepeatable: true,
               args: {
                 name: "REMOVE_ACL_GRANT",
                 description: "String",
@@ -6260,7 +6441,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -6288,7 +6469,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -6317,7 +6498,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -6348,7 +6529,8 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLimit,
             optLogHttp,
-            optProject,
+            optPageSize,
+            optProject2,
             optQuiet,
             {
               name: "--server-filter",
@@ -6385,7 +6567,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -6472,7 +6654,7 @@ const completionSpec: Fig.Spec = {
         optNoPreserveAcl,
         optNoReadPathsFromStdin,
         optPreserveAcl,
-        optProject,
+        optProject2,
         optQuiet,
         optReadPathsFromStdin,
         optTraceToken,
@@ -6536,7 +6718,7 @@ const completionSpec: Fig.Spec = {
             "Recursively delete the contents of buckets or directories that match the path expression. By default, this will delete managed folders as well. If the path is set to a bucket, like ``gs://bucket'', the bucket is also deleted. This option implies the `--all-versions` option. If you want to delete only live object versions, use the ``**'' wildcard instead",
           hidden: true,
         },
-        optProject,
+        optProject2,
         optQuiet,
         optReadPathsFromStdin,
         {
@@ -6588,6 +6770,7 @@ const completionSpec: Fig.Spec = {
           description:
             "Delete extra files under DESTINATION not found under SOURCE. By default extra files are not deleted. Managed folders are not affected by this flag",
         },
+        optDoNotDecompress,
         {
           name: "--dry-run",
           description:
@@ -6640,6 +6823,7 @@ const completionSpec: Fig.Spec = {
             "Delete extra files under DESTINATION not found under SOURCE. By default extra files are not deleted. Managed folders are not affected by this flag",
           hidden: true,
         },
+        optNoDoNotDecompress,
         {
           name: "--no-dry-run",
           description:
@@ -6667,7 +6851,7 @@ const completionSpec: Fig.Spec = {
           hidden: true,
         },
         optPreservePosix,
-        optProject,
+        optProject2,
         optQuiet,
         {
           name: ["--recursive", "-R", "-r"],
@@ -6726,7 +6910,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -6758,6 +6942,7 @@ const completionSpec: Fig.Spec = {
           name: "--headers",
           description:
             "Specifies the headers to be used in the signed request. Possible headers are listed in the XML API's documentation: https://cloud.google.com/storage/docs/xml-api/reference-headers#headers",
+          isRepeatable: true,
           args: {
             name: "KEY=VALUE",
             description: "Dict",
@@ -6806,11 +6991,12 @@ const completionSpec: Fig.Spec = {
             description: "String",
           },
         },
-        optProject,
+        optProject2,
         {
           name: "--query-params",
           description:
             "Specifies the query parameters to be used in the signed request. Possible query parameters are listed in the XML API's documentation: https://cloud.google.com/storage/docs/xml-api/reference-headers#query",
+          isRepeatable: true,
           args: {
             name: "KEY=VALUE",
             description: "Dict",
@@ -6851,7 +7037,7 @@ const completionSpec: Fig.Spec = {
     },
     optImpersonateServiceAccount,
     optLogHttp,
-    optProject,
+    optProject2,
     optQuiet,
     optTraceToken,
     optUserOutputEnabled,

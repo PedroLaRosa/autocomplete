@@ -1,4 +1,4 @@
-// Gource v0.56 (latest upstream tag gource-0.56, 2025-08; checked 2026-11-20). Source: read statically, not run
+// Gource v0.56 (latest upstream tag gource-0.56, 2025-08; checked 2026-12-04). Source: read statically, not run
 // (the sandbox does not execute downloaded or built code): data/gource.1 (man page), ChangeLog and
 // src/gource_settings.cpp (help text, option tables and value validation) from the gource-0.56 tag of acaudwell/Gource,
 // plus the display options in acaudwell/Core (settings.cpp) at the commit pinned by that tag.

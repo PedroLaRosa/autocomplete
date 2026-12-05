@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -28,7 +28,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -38,7 +38,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -88,7 +88,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -108,10 +108,18 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
+  },
+};
+
+const optLabels: Fig.Option = {
+  name: "--labels",
+  description: "Labels as key value pairs",
+  args: {
+    name: "LABELS",
   },
 };
 
@@ -154,6 +162,15 @@ const optLocation3: Fig.Option = {
 };
 
 const optLocation4: Fig.Option = {
+  name: "--location",
+  description: "The location id of the insightsConfig resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation5: Fig.Option = {
   name: "--location",
   description: "The location id of the operation resource",
   args: {
@@ -273,7 +290,7 @@ const optValidateOnly: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -285,6 +302,627 @@ const completionSpec: Fig.Spec = {
   name: "developer-connect",
   description: "Manage Developer Connect resources",
   subcommands: [
+    {
+      name: "account-connectors",
+      description: "Manage Account Connector resources",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create accountConnectors",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--annotations",
+              description:
+                "Allows users to store small amounts of arbitrary data",
+              args: {
+                name: "ANNOTATIONS",
+              },
+            },
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--custom-oauth-config-auth-uri",
+              description: "The OAuth2 authrization server URL",
+              priority: 100,
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_AUTH_URI",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-client-id",
+              description: "Client ID of the OAuth application",
+              priority: 100,
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_CLIENT_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-client-secret",
+              description:
+                "Client secret of the OAuth application. It will be provided as plain text, but encrypted and stored in developer connect. As INPUT_ONLY field, it will not be included in the output",
+              priority: 100,
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-host-uri",
+              description: "Host URI of the OAuth application",
+              priority: 100,
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_HOST_URI",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-pkce-disabled",
+              description:
+                "Disable PKCE for this OAuth config. PKCE is enabled by default",
+            },
+            {
+              name: "--custom-oauth-config-scm-provider",
+              description:
+                "Type of the SCM provider. _CUSTOM_OAUTH_CONFIG_SCM_PROVIDER_ must be one of:",
+              priority: 100,
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_SCM_PROVIDER",
+                suggestions: [
+                  "bitbucket-data-center",
+                  "github-enterprise",
+                  "gitlab-enterprise",
+                ],
+              },
+            },
+            {
+              name: "--custom-oauth-config-scopes",
+              description: "Scopes to be requested during OAuth",
+              priority: 100,
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_SCOPES",
+                description: "List",
+              },
+            },
+            {
+              name: "--custom-oauth-config-service-directory",
+              description:
+                "ID of the service or fully qualified identifier for the service",
+              priority: 100,
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_SERVICE_DIRECTORY",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-ssl-ca-certificate",
+              description:
+                "SSL certificate to use for requests to a private service",
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_SSL_CA_CERTIFICATE",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-token-uri",
+              description: "The OAuth2 token request URL",
+              priority: 100,
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_TOKEN_URI",
+                description: "String",
+              },
+            },
+            optEtag,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels,
+            {
+              name: "--location",
+              description:
+                "For resources [account_connector, custom-oauth-config-service-directory], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            {
+              name: "--namespace",
+              description: "The namespace id of the service resource",
+              args: {
+                name: "NAMESPACE",
+                description: "String",
+              },
+            },
+            optNoAsync,
+            {
+              name: "--no-custom-oauth-config-pkce-disabled",
+              description:
+                "Disable PKCE for this OAuth config. PKCE is enabled by default",
+              hidden: true,
+            },
+            {
+              name: "--no-proxy-config-enabled",
+              description:
+                "Setting this to true allows the git and http proxies to perform actions on behalf of the user configured under the account connector",
+              hidden: true,
+            },
+            optNoValidateOnly,
+            optProject,
+            {
+              name: "--provider-oauth-config-scopes",
+              description:
+                "User selected scopes to apply to the Oauth config In the event of changing scopes, user records under AccountConnector will be deleted and users will re-auth again",
+              priority: 100,
+              args: {
+                name: "PROVIDER_OAUTH_CONFIG_SCOPES",
+                description: "List",
+              },
+            },
+            {
+              name: "--provider-oauth-config-system-id",
+              description:
+                "Developer Connect provided OAuth. _PROVIDER_OAUTH_CONFIG_SYSTEM_ID_ must be one of:",
+              args: {
+                name: "PROVIDER_OAUTH_CONFIG_SYSTEM_ID",
+                suggestions: [
+                  "bitbucket-cloud",
+                  "datastax",
+                  "dynatrace",
+                  "github",
+                  "gitlab",
+                  "google",
+                  "new-relic",
+                  "rovo",
+                  "sentry",
+                ],
+              },
+            },
+            {
+              name: "--proxy-config-enabled",
+              description:
+                "Setting this to true allows the git and http proxies to perform actions on behalf of the user configured under the account connector",
+            },
+            optQuiet,
+            optRequestId2,
+            optTraceToken,
+            optUserOutputEnabled,
+            optValidateOnly,
+            optVerbosity,
+          ],
+          args: {
+            name: "ACCOUNT_CONNECTOR",
+            description:
+              "ID of the accountConnector or fully qualified identifier for the accountConnector",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete accountConnectors",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--etag",
+              description:
+                "The current etag of the AccountConnectorn. If an etag is provided and does not match the current etag of the AccountConnector, deletion will be blocked and an ABORTED error will be returned",
+              args: {
+                name: "ETAG",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            {
+              name: "--force",
+              description:
+                "If set to true, any Users from this AccountConnector will also be deleted. (Otherwise, the request will only work if the AccountConnector has no Users.)",
+            },
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location id of the accountConnector resource",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-force",
+              description:
+                "If set to true, any Users from this AccountConnector will also be deleted. (Otherwise, the request will only work if the AccountConnector has no Users.)",
+              hidden: true,
+            },
+            optNoValidateOnly,
+            optProject,
+            optQuiet,
+            optRequestId,
+            optTraceToken,
+            optUserOutputEnabled,
+            optValidateOnly,
+            optVerbosity,
+          ],
+          args: {
+            name: "ACCOUNT_CONNECTOR",
+            description:
+              "ID of the accountConnector or fully qualified identifier for the accountConnector",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe accountConnectors",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description: "The location id of the accountConnector resource",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ACCOUNT_CONNECTOR",
+            description:
+              "ID of the accountConnector or fully qualified identifier for the accountConnector",
+          },
+        },
+        {
+          name: "list",
+          description: "List accountConnectors",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update accountConnectors",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--allow-missing",
+              description:
+                "If set to true, and the accountConnector is not found a new accountConnector will be created. In this situation `update_mask` is ignored. The creation will succeed only if the input accountConnector has all the necessary. Use *--allow-missing* to enable and *--no-allow-missing* to disable",
+            },
+            {
+              name: "--annotations",
+              description:
+                "Set annotations to new value. Allows users to store small amounts of arbitrary data",
+              args: {
+                name: "ANNOTATIONS",
+              },
+            },
+            optAsync,
+            optBillingProject,
+            {
+              name: "--clear-annotations",
+              description: "Clear annotations value and set to empty map",
+            },
+            {
+              name: "--clear-custom-oauth-config",
+              description:
+                "Set accountConnector.customOauthConfig back to default value",
+            },
+            {
+              name: "--clear-labels",
+              description: "Clear labels value and set to empty map",
+            },
+            {
+              name: "--clear-provider-oauth-config",
+              description:
+                "Set accountConnector.providerOauthConfig back to default value",
+            },
+            {
+              name: "--clear-proxy-config",
+              description:
+                "Set accountConnector.proxyConfig back to default value",
+            },
+            optConfiguration,
+            {
+              name: "--custom-oauth-config-client-id",
+              description: "Client ID of the OAuth application",
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_CLIENT_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-client-secret",
+              description:
+                "Client secret of the OAuth application. It will be provided as plain text, but encrypted and stored in developer connect. As INPUT_ONLY field, it will not be included in the output",
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-host-uri",
+              description: "Host URI of the OAuth application",
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_HOST_URI",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-pkce-disabled",
+              description:
+                "Disable PKCE for this OAuth config. PKCE is enabled by default. Use *--custom-oauth-config-pkce-disabled* to disable and *--no-custom-oauth-config-pkce-disabled* to enable",
+            },
+            {
+              name: "--custom-oauth-config-scm-provider",
+              description:
+                "Type of the SCM provider. _CUSTOM_OAUTH_CONFIG_SCM_PROVIDER_ must be one of:",
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_SCM_PROVIDER",
+                suggestions: [
+                  "bitbucket-data-center",
+                  "github-enterprise",
+                  "gitlab-enterprise",
+                ],
+              },
+            },
+            {
+              name: "--custom-oauth-config-scopes",
+              description: "Scopes to be requested during OAuth",
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_SCOPES",
+                description: "List",
+              },
+            },
+            {
+              name: "--custom-oauth-config-service-directory",
+              description:
+                "ID of the service or fully qualified identifier for the service",
+              priority: 100,
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_SERVICE_DIRECTORY",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-oauth-config-ssl-ca-certificate",
+              description:
+                "SSL certificate to use for requests to a private service",
+              args: {
+                name: "CUSTOM_OAUTH_CONFIG_SSL_CA_CERTIFICATE",
+                description: "String",
+              },
+            },
+            optEtag,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description: "Set labels to new value. Labels as key value pairs",
+              args: {
+                name: "LABELS",
+              },
+            },
+            {
+              name: "--location",
+              description:
+                "For resources [account_connector, custom-oauth-config-service-directory], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            {
+              name: "--namespace",
+              description: "The namespace id of the service resource",
+              args: {
+                name: "NAMESPACE",
+                description: "String",
+              },
+            },
+            {
+              name: "--no-allow-missing",
+              description:
+                "If set to true, and the accountConnector is not found a new accountConnector will be created. In this situation `update_mask` is ignored. The creation will succeed only if the input accountConnector has all the necessary",
+            },
+            optNoAsync,
+            {
+              name: "--no-clear-annotations",
+              description: "Clear annotations value and set to empty map",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-custom-oauth-config",
+              description:
+                "Set accountConnector.customOauthConfig back to default value",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-labels",
+              description: "Clear labels value and set to empty map",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-provider-oauth-config",
+              description:
+                "Set accountConnector.providerOauthConfig back to default value",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-proxy-config",
+              description:
+                "Set accountConnector.proxyConfig back to default value",
+              hidden: true,
+            },
+            {
+              name: "--no-custom-oauth-config-pkce-disabled",
+              description:
+                "Disable PKCE for this OAuth config. PKCE is enabled by default",
+              hidden: true,
+            },
+            {
+              name: "--no-proxy-config-enabled",
+              description:
+                "Setting this to true allows the git and http proxies to perform actions on behalf of the user configured under the account connector",
+            },
+            {
+              name: "--no-validate-only",
+              description:
+                "If set, validate the request, but do not actually post it",
+            },
+            optProject,
+            {
+              name: "--provider-oauth-config-scopes",
+              description:
+                "User selected scopes to apply to the Oauth config In the event of changing scopes, user records under AccountConnector will be deleted and users will re-auth again",
+              args: {
+                name: "PROVIDER_OAUTH_CONFIG_SCOPES",
+                description: "List",
+              },
+            },
+            {
+              name: "--proxy-config-enabled",
+              description:
+                "Setting this to true allows the git and http proxies to perform actions on behalf of the user configured under the account connector. Use *--proxy-config-enabled* to enable and *--no-proxy-config-enabled* to disable",
+            },
+            optQuiet,
+            {
+              name: "--remove-annotations",
+              description:
+                "Remove existing value from map annotations. Sets `remove_annotations` value",
+              args: {
+                name: "REMOVE_ANNOTATIONS",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--remove-labels",
+              description:
+                "Remove existing value from map labels. Sets `remove_labels` value",
+              args: {
+                name: "REMOVE_LABELS",
+                description: "Dict",
+              },
+            },
+            optRequestId2,
+            optTraceToken,
+            {
+              name: "--update-annotations",
+              description:
+                "Update annotations value or add key value pair. Allows users to store small amounts of arbitrary data",
+              args: {
+                name: "UPDATE_ANNOTATIONS",
+              },
+            },
+            {
+              name: "--update-labels",
+              description:
+                "Update labels value or add key value pair. Labels as key value pairs",
+              args: {
+                name: "UPDATE_LABELS",
+              },
+            },
+            optUserOutputEnabled,
+            {
+              name: "--validate-only",
+              description:
+                "If set, validate the request, but do not actually post it. Use *--validate-only* to enable and *--no-validate-only* to disable",
+            },
+            optVerbosity,
+          ],
+          args: {
+            name: "ACCOUNT_CONNECTOR",
+            description:
+              "ID of the accountConnector or fully qualified identifier for the accountConnector",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
     {
       name: "connections",
       description: "Manage connection resources",
@@ -695,13 +1333,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            {
-              name: "--labels",
-              description: "Labels as key value pairs",
-              args: {
-                name: "LABELS",
-              },
-            },
+            optLabels,
             {
               name: "--location",
               description:
@@ -882,13 +1514,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                {
-                  name: "--labels",
-                  description: "Labels as key value pairs",
-                  args: {
-                    name: "LABELS",
-                  },
-                },
+                optLabels,
                 optLocation3,
                 optLogHttp,
                 optNoAsync,
@@ -1314,7 +1940,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--disabled",
               description:
-                "If disabled is set to true, functionality is disabled for this connection. Repository based API methods and webhooks processing for repositories in this connection will be disabled. Use *--disabled* to enable and *--no-disabled* to disable",
+                "If disabled is set to true, functionality is disabled for this connection. Repository based API methods and webhooks processing for repositories in this connection will be disabled. Use *--disabled* to disable and *--no-disabled* to enable",
             },
             optEtag,
             optFlagsFile,
@@ -1802,6 +2428,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--source-config",
               description: "The source config of the git repository link",
+              hidden: true,
               args: {
                 name: "SOURCE_CONFIG",
                 description: "Dict",
@@ -1844,14 +2471,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description: "The location id of the insightsConfig resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
+            optLocation4,
             optLogHttp,
             optNoAsync,
             optNoValidateOnly,
@@ -1870,6 +2490,129 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "deployment-events",
+          description: "Manage Deployment Event resources",
+          subcommands: [
+            {
+              name: "describe",
+              description: "Describe a deploymentEvent",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--insights-config",
+                  description:
+                    "The insightsConfig id of the deploymentEvent resource",
+                  args: {
+                    name: "INSIGHTS_CONFIG",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--location",
+                  description:
+                    "The location id of the deploymentEvent resource",
+                  args: {
+                    name: "LOCATION",
+                    description: "String",
+                  },
+                },
+                optLogHttp,
+                {
+                  name: "--no-show-details",
+                  description:
+                    "If true, enriches the deployment event with vulnerability and package dependency details from Container Analysis",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--show-details",
+                  description:
+                    "If true, enriches the deployment event with vulnerability and package dependency details from Container Analysis",
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "DEPLOYMENT_EVENT",
+                description:
+                  "ID of the deploymentEvent or fully qualified identifier for the deploymentEvent",
+              },
+            },
+            {
+              name: "list",
+              description: "List deploymentEvents",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--insights-config",
+                  description:
+                    "ID of the insightsConfig or fully qualified identifier for the insightsConfig",
+                  priority: 100,
+                  args: {
+                    name: "INSIGHTS_CONFIG",
+                    description: "String",
+                  },
+                },
+                optLimit,
+                optLocation4,
+                optLogHttp,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "describe",
           description: "Describe insightsConfigs",
           options: [
@@ -1885,14 +2628,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description: "The location id of the insightsConfig resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
+            optLocation4,
             optLogHttp,
             optProject,
             optQuiet,
@@ -2047,7 +2783,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation4,
+            optLocation5,
             optLogHttp,
             optProject,
             optQuiet,
@@ -2077,7 +2813,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation4,
+            optLocation5,
             optLogHttp,
             optProject,
             optQuiet,
@@ -2107,7 +2843,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation4,
+            optLocation5,
             optLogHttp,
             optProject,
             optQuiet,
@@ -2168,7 +2904,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation4,
+            optLocation5,
             optLogHttp,
             optProject,
             optQuiet,

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -298,7 +298,7 @@ const optPatternKey: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment where you want to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -556,7 +556,7 @@ const completionSpec: Fig.Spec = {
           description: "Moves a resource into a different compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The identifier of the compartment where the resource should be moved",
               args: { name: "compartment-id" },
@@ -577,7 +577,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new data catalog instance that includes a console and an API URL for managing metadata operations",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment identifier",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -3820,7 +3820,7 @@ const completionSpec: Fig.Spec = {
           description: "Moves a resource into a different compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment to which the metastore should be moved",
               args: { name: "compartment-id" },
@@ -3840,7 +3840,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new metastore",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the compartment which holds the metastore",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -4806,7 +4806,7 @@ const completionSpec: Fig.Spec = {
           description: "Moves a resource into a different compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The identifier of the compartment where the resource should be moved",
               args: { name: "compartment-id" },
@@ -4840,7 +4840,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment identifier",
               args: { name: "compartment-id" },
               isRequired: true,

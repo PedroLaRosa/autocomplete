@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -42,7 +42,7 @@ const optSubscriptionId: Fig.Option = {
   args: { name: "subscription-id" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -101,7 +101,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optSubscriptionServiceName,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the Multicloud base compartment in which to list resources",
                   args: { name: "compartment-id" },
@@ -149,7 +149,7 @@ const completionSpec: Fig.Spec = {
                   isRepeatable: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the Multicloud base compartment in which to list resources",
                   args: { name: "compartment-id" },
@@ -186,7 +186,7 @@ const completionSpec: Fig.Spec = {
                   args: { suggestions: ["dbsystem"] },
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the Multicloud base compartment in which to list resources",
                   args: { name: "compartment-id" },
@@ -394,7 +394,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "resource-anchor-id" },
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment in which to list resources",
                   args: { name: "compartment-id" },
@@ -494,7 +494,7 @@ const completionSpec: Fig.Spec = {
                 "Lists network anchors in the specified Multicloud subscription, Multicloud compartment",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the Multicloud base compartment or sub-compartment in which to list resources",
                   args: { name: "compartment-id" },
@@ -570,7 +570,7 @@ const completionSpec: Fig.Spec = {
                 "Lists resource anchors in the specified Multicloud subscription",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the Multicloud base compartment or sub-compartment in which to list resources",
                   args: { name: "compartment-id" },

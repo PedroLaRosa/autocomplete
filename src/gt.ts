@@ -1,10 +1,14 @@
-// Graphite CLI (gt) v1.8.6 (npm @withgraphite/graphite-cli, dist-tags latest/stable, 2026-11-20).
-// Source: graphite.com command reference + llms-full.txt (read via Context7), cross-checked statically against the
-// help/flag strings embedded in the v1.8.6 linux-x64 release binary. The binary was NOT executed (sandbox refuses to
-// run downloaded binaries), so `gt --help --all` was not walked live and short aliases that only exist in the
-// compiled code (e.g. `i` for info, `f` for fold) are carried over from the previous spec / docs.
-// Deprecated pre-1.0 command groups (gt branch|stack|downstack|upstack|commit|repo|user) are intentionally omitted.
+// Graphite CLI (gt) v1.8.7 (npm @withgraphite/graphite-cli, dist-tags latest/stable, 2026-12-04). Source: a static
+// diff of the help/flag strings embedded in the v1.8.6 and v1.8.7 linux-x64 release binaries (npm
+// @withgraphite/graphite-cli-linux-x64), on top of the graphite.com command reference + llms-full.txt read for v1.8.6.
+// The binary was NOT executed (sandbox refuses to run downloaded binaries), so `gt --help --all` was not walked live
+// and short aliases that only exist in the compiled code (e.g. `i` for info, `f` for fold) are carried over from the
+// previous spec / docs. graphite.com was unreachable for this sync.
+// Deprecated pre-1.0 command groups (gt branch|stack|downstack|upstack|commit|repo|user) are intentionally omitted,
+// as are the hidden/internal commands (mcp, dev, internal-only, background).
 // The `gt submit --get-template/--fill-template` flags come only from the binary (feature-flagged), so they are hidden.
+// `gt config [action] [key] [value]` takes positionals, modelled here as get/set/unset/refresh subcommands; which
+// keys each action accepts was inferred from the getter/setter/clear/refresh helpers in the binary.
 
 const messageOption = (description: string): Fig.Option => ({
   name: ["--message", "-m"],
@@ -45,6 +49,48 @@ const branchOption = (description: string): Fig.Option => ({
     name: "branch",
     description: "Name of branch",
   },
+});
+
+// Keys accepted by `gt config get|set|unset|refresh <key>` (v1.8.7)
+const configKeys: Record<string, Fig.Suggestion> = {
+  tips: {
+    name: "tips",
+    description:
+      "Show new-user and new-feature tips (true/false). Reads true when either kind is enabled",
+  },
+  yubikey: {
+    name: "yubikey",
+    description: "Prompt for a YubiKey before remote git commands (true/false)",
+  },
+  branchDate: {
+    name: "branch-date",
+    description: "Prepend the date to generated branch names (true/false)",
+  },
+  editor: {
+    name: "editor",
+    description: "The editor Graphite opens. Unset it to use your git editor",
+  },
+  prTemplates: {
+    name: "pr-templates",
+    description:
+      "The PR template files in the current repository, one per line (read-only)",
+  },
+  originMirror: {
+    name: "origin-mirror",
+    description:
+      "The GitHub repo saved as the one the current repository's Origin remote mirrors",
+  },
+  cursorPrLinks: {
+    name: "cursor-pr-links",
+    description:
+      "Link PRs to cursor.com when the remote is on Origin and gt uses its GitHub mirror (auto, never)",
+  },
+};
+
+const configKeyArg = (keys: Fig.Suggestion[]): Fig.Arg => ({
+  name: "key",
+  description: "The setting to read or write",
+  suggestions: keys,
 });
 
 const submitOptions: Fig.Option[] = [
@@ -116,7 +162,7 @@ const submitOptions: Fig.Option[] = [
   {
     name: ["--force", "-f"],
     description:
-      "Force push: overwrites the remote branch with your local branch. Otherwise defaults to --force-with-lease",
+      "Overwrite the remote branch with your local branch. Leases the SHA just fetched, so an update that lands after the fetch is kept",
   },
   {
     name: "--get-template",
@@ -350,7 +396,62 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "config",
-      description: "Configure the Graphite CLI",
+      description:
+        "Configure the Graphite CLI. With no arguments, opens an interactive menu covering every setting",
+      subcommands: [
+        {
+          name: "get",
+          description: "Read a setting without prompts",
+          args: configKeyArg(Object.values(configKeys)),
+        },
+        {
+          name: "set",
+          description: "Write a setting without prompts",
+          args: [
+            configKeyArg([
+              configKeys.tips,
+              configKeys.yubikey,
+              configKeys.branchDate,
+              configKeys.editor,
+              configKeys.cursorPrLinks,
+            ]),
+            {
+              name: "value",
+              description: "The new value",
+              suggestions: [
+                {
+                  name: "true",
+                  description: "For tips, yubikey and branch-date",
+                },
+                {
+                  name: "false",
+                  description: "For tips, yubikey and branch-date",
+                },
+                {
+                  name: "auto",
+                  description:
+                    "For cursor-pr-links: link to cursor.com when the remote is on Origin and gt uses its GitHub mirror (default)",
+                },
+                {
+                  name: "never",
+                  description: "For cursor-pr-links: always link to Graphite",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "unset",
+          description: "Unset a setting without prompts",
+          args: configKeyArg([configKeys.editor, configKeys.originMirror]),
+        },
+        {
+          name: "refresh",
+          description:
+            "Look up the GitHub repo an Origin remote mirrors again (origin-mirror)",
+          args: configKeyArg([configKeys.originMirror]),
+        },
+      ],
     },
     {
       name: ["continue", "cont"],

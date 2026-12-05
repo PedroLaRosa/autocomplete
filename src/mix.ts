@@ -1,4 +1,4 @@
-// Elixir v1.20.5 (GitHub release "Latest" and Homebrew formula, 2026-11-20).
+// Elixir v1.20.5 (GitHub release "Latest" and Homebrew formula, 2026-12-04).
 // Source: Mix.CLI and every task module in lib/mix/lib/mix/tasks of
 // elixir-lang/elixir at v1.20.5 (moduledoc option lists cross-checked against
 // the OptionParser switches; static read, not run). Not included: internal tasks

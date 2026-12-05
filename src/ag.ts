@@ -1,4 +1,4 @@
-// ag (The Silver Searcher) v2.2.0 (latest tag of ggreer/the_silver_searcher, 2018-08; master at a61f178, 2020-12, has the same options, 2026-11-20).
+// ag (The Silver Searcher) v2.2.0 (latest tag of ggreer/the_silver_searcher, 2018-08; master at a61f178, 2020-12, has the same options, 2026-12-04).
 // Source: shallow clone read statically (binary not run): doc/ag.1.md, usage() and the getopt_long option table in src/options.c,
 // the file type table in src/lang.c, and the shipped zsh/bash completions. Upstream has had no release since 2.2.0.
 

@@ -1,4 +1,4 @@
-// pkgconf v3.0.11 (gh release pkgconf/pkgconf, 2026-11-19). Source: cli/main.c
+// pkgconf v3.0.11 (gh release pkgconf/pkgconf, 2026-12-04). Source: cli/main.c
 // usage() and options table, man/pkgconf.1. Homebrew's pkg-config is pkgconf
 
 const completionSpec: Fig.Spec = {

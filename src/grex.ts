@@ -1,4 +1,4 @@
-// grex v1.4.6 (crates.io / GitHub tag v1.4.6, 2025-11-14; checked 2026-11-19). Source: read statically (not executed) the clap
+// grex v1.4.6 (crates.io / GitHub tag v1.4.6, 2025-11-14; checked 2026-12-04). Source: read statically (not executed) the clap
 // definitions in src/main.rs of pemistahl/grex at v1.4.6 plus RELEASE_NOTES.md.
 const quantitySuggestions: Fig.Suggestion[] = Array.from(
   { length: 10 },

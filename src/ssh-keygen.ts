@@ -1,4 +1,4 @@
-// ssh-keygen (OpenSSH v10.6, openssh-portable tag V_10_6_P2, 2026-11-19). Source: ssh-keygen.1 man page and ssh-keygen.c usage/getopt from the tagged source tree.
+// ssh-keygen (OpenSSH v10.6, openssh-portable tag V_10_6_P2, 2026-12-04). Source: ssh-keygen.1 man page and ssh-keygen.c usage/getopt from the tagged source tree.
 // Not run against a live ssh-keygen binary.
 const allOptions = [
   "-A",

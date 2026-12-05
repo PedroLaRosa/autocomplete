@@ -1,4 +1,4 @@
-// Fisher v4.4.8 (GitHub tag jorgebucaran/fisher 4.4.8, the latest release tag; 2026-11-19).
+// Fisher v4.4.8 (GitHub tag jorgebucaran/fisher 4.4.8, the latest release tag; 2026-12-04).
 // Source: static read of functions/fisher.fish (usage text and command dispatch), completions/fisher.fish and README.md at upstream HEAD 791da64 (version string 4.4.8, same as the latest tag), not a live run.
 // The `fisher list` generator no longer cuts the first 19 characters of the output: v4 prints one plugin per line. Added the uninstall and ls aliases.
 // The plugin suggestions are a hand-picked list; their pinned versions were checked against the plugins' latest release tags and READMEs (tide v6, gitnow 2.13.0).

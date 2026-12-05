@@ -1,4 +1,4 @@
-// btop v1.4.8 (latest git tag + Homebrew formula, 2026-11-19). Source: src/btop_cli.cpp (argument parser, `--help` text) and manpage.md of the v1.4.8 tag, read statically (not executed).
+// btop v1.4.8 (latest git tag + Homebrew formula, 2026-12-04). Source: src/btop_cli.cpp (argument parser, `--help` text) and manpage.md of the v1.4.8 tag, read statically (not executed).
 // Flags of older btop releases (--tty_on, --tty_off, +t, -lc, --utf-force) are rejected as unknown arguments by the v1.4.8 parser and were removed.
 const completionSpec: Fig.Spec = {
   name: "btop",

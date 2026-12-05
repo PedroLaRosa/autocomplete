@@ -1,4 +1,4 @@
-// conda v26.10.0 (latest stable GitHub tag, released 2026-11-06; verified 2026-11-20).
+// conda v26.10.0 (latest stable GitHub tag, released 2026-11-06; verified 2026-12-04).
 // Source: argparse parsers read statically from conda/conda@26.10.0
 // (conda/cli/*.py, conda/cli/helpers.py, conda/plugins), `tos` from
 // anaconda/conda-anaconda-tos@0.3.0, and the plugins that conda 26.10.0's

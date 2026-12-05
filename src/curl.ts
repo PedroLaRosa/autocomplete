@@ -1,4 +1,4 @@
-// curl v8.23.0 (git tag curl-8_23_0 of 2026-10-14, latest stable; Homebrew formula agrees; 8.24.0 is only rc, 2026-11-20).
+// curl v8.23.0 (git tag curl-8_23_0 of 2026-10-14, latest stable; Homebrew formula agrees; 8.24.0 is only rc, 2026-12-04).
 // Source: read statically, binary not run: docs/cmdline-opts/*.md front matter (long/short names, args,
 // help text, Multi, Category) and the alias table in src/tool_getparam.c (arg types, deprecated no-ops, hidden aliases).
 // Not covered: `--no-<name>` negations of boolean options and the `--expand-<name>` prefix forms.

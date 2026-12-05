@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -31,10 +31,20 @@ const optAsync: Fig.Option = {
     "Return immediately, without waiting for the operation in progress to complete",
 };
 
+const optAutomatedBackupKeepHotDuration: Fig.Option = {
+  name: "--automated-backup-keep-hot-duration",
+  description:
+    "The amount of time that automated backups remain hot, in the format of `24h` for 24 hours. If specified, the backups created by this policy are `HOT` backups. If not specified, the backups are `STANDARD` backups. The value must be at least `24h` and at most `10d`, and can't exceed the policy's retention period. Only SSD instances support `HOT` automated backups. Setting this flag enables automated backup for the table",
+  args: {
+    name: "AUTOMATED_BACKUP_KEEP_HOT_DURATION",
+    description: "String",
+  },
+};
+
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -83,7 +93,7 @@ const optConditionFromFile: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -127,7 +137,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -147,7 +157,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -388,7 +398,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -2232,6 +2242,7 @@ const completionSpec: Fig.Spec = {
               name: "--cluster-config",
               description:
                 "*Repeatable*. Specify cluster config as a key-value dictionary",
+              isRepeatable: true,
               args: {
                 name: "id=ID,zone=ZONE,nodes=NODES,node-scaling-factor=NODE_SCALING_FACTOR,kms-key=KMS_KEY,autoscaling-min-nodes=AUTOSCALING_MIN_NODES,autoscaling-max-nodes=AUTOSCALING_MAX_NODES,autoscaling-cpu-target=AUTOSCALING_CPU_TARGET,autoscaling-storage-target=AUTOSCALING_STORAGE_TARGET",
                 description: "Dict",
@@ -2306,6 +2317,16 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optProject,
             optQuiet,
+            {
+              name: "--tags",
+              description:
+                "List of tags KEY=VALUE pairs to bind. Each item must be specified in either ID `<tag_key_id>=<tag_value_id>` or namespace format `<tag-key-namespaced-name>=<tag-value-short-name>`. Example: `123/environment=production,123/costCenter=marketing`",
+              isRepeatable: true,
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -2556,10 +2577,11 @@ const completionSpec: Fig.Spec = {
               options: [
                 optAccessTokenFile,
                 optAccount,
+                optAutomatedBackupKeepHotDuration,
                 {
                   name: "--automated-backup-locations",
                   description:
-                    "List of Cloud Bigtable zones where automated backups are allowed to be created. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. Setting this flag will enable automated backup for the table. If automated backup retention period is not specified, it defaults to 7 days",
+                    "List of Cloud Bigtable zones where you can create automated backups. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. Setting this flag enables automated backup for the table. If automated backup retention period is not specified, it defaults to 7 days",
                   args: {
                     name: "LOCATION",
                     description: "List",
@@ -2568,7 +2590,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--automated-backup-retention-period",
                   description:
-                    "The retention period of automated backup in the format of `30d` for 30 days. Min retention period is `3d` and max is `90d`. Setting this flag will enable automated backup for the table. If automated backup retention period is not specified, it defaults to 7 days",
+                    "The retention period of automated backup in the format of `30d` for 30 days. Min retention period is `3d` and max is `90d`. Setting this flag enables automated backup for the table. If automated backup retention period is not specified, it defaults to 7 days",
                   args: {
                     name: "AUTOMATED_BACKUP_RETENTION_PERIOD",
                     description: "String",
@@ -2599,7 +2621,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--enable-automated-backup",
                   description:
-                    "Once set, enables the default automated backup policy (retention_period=7d, frequency=1d) for the table",
+                    "Once set, enables the default automated backup policy (retention_period=7d, frequency=1d) for the table. Defaults to no automated backup policy if omitted",
                 },
                 optFlagsFile,
                 optFlatten,
@@ -2624,6 +2646,15 @@ const completionSpec: Fig.Spec = {
                   args: {
                     name: "SPLITS",
                     description: "List",
+                  },
+                },
+                {
+                  name: "--timestamp-granularity",
+                  description:
+                    "The granularity at which timestamps are stored in this table. The granularity is immutable (fixed at table creation) and defaults to `millis`. Timestamps not matching the granularity will be rejected. Microsecond granularity is supported only for Enterprise Plus instances. _TIMESTAMP_GRANULARITY_ must be one of:",
+                  args: {
+                    name: "TIMESTAMP_GRANULARITY",
+                    suggestions: ["micros", "millis"],
                   },
                 },
                 optTraceToken,
@@ -2969,10 +3000,11 @@ const completionSpec: Fig.Spec = {
                 optAccessTokenFile,
                 optAccount,
                 optAsync,
+                optAutomatedBackupKeepHotDuration,
                 {
                   name: "--automated-backup-locations",
                   description:
-                    "List of Cloud Bigtable zones where automated backups are allowed to be created. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. Setting this flag will enable automated backup for the table",
+                    "List of Cloud Bigtable zones where automated backups are allowed to be created. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. Setting this flag enables automated backup for the table",
                   args: {
                     name: "LOCATION",
                     description: "List",
@@ -2981,7 +3013,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--automated-backup-retention-period",
                   description:
-                    "The retention period of automated backup in the format of `30d` for 30 days. Min retention period is `3d` and max is `90d`. Setting this flag will enable automated backup for the table",
+                    "The retention period of automated backup in the format of `30d` for 30 days. Min retention period is `3d` and max is `90d`. Setting this flag enables automated backup for the table",
                   args: {
                     name: "AUTOMATED_BACKUP_RETENTION_PERIOD",
                     description: "String",
@@ -2996,6 +3028,11 @@ const completionSpec: Fig.Spec = {
                     name: "CHANGE_STREAM_RETENTION_PERIOD",
                     description: "String",
                   },
+                },
+                {
+                  name: "--clear-automated-backup-keep-hot-duration",
+                  description:
+                    "Stops keeping automated backups hot. Subsequent backups created by the policy are `STANDARD` backups",
                 },
                 {
                   name: "--clear-automated-backup-locations",
@@ -3031,6 +3068,11 @@ const completionSpec: Fig.Spec = {
                   name: "--help",
                   description: "Display detailed help",
                 },
+                {
+                  name: "--ignore-warnings",
+                  description:
+                    "If true, warnings about potentially risky changes (such as enabling tiered storage or clearing row key schemas) will be ignored and the update will proceed",
+                },
                 optImpersonateServiceAccount,
                 optInstance6,
                 optLogHttp,
@@ -3042,6 +3084,12 @@ const completionSpec: Fig.Spec = {
                   hidden: true,
                 },
                 optNoDeletionProtection,
+                {
+                  name: "--no-ignore-warnings",
+                  description:
+                    "If true, warnings about potentially risky changes (such as enabling tiered storage or clearing row key schemas) will be ignored and the update will proceed",
+                  hidden: true,
+                },
                 optNoRowKeySchemaPreEncodedBytes,
                 optProject,
                 optQuiet,
@@ -3401,10 +3449,21 @@ const completionSpec: Fig.Spec = {
               name: "--help",
               description: "Display detailed help",
             },
+            {
+              name: "--ignore-warnings",
+              description:
+                "Ignore warnings when creating the materialized view",
+            },
             optImpersonateServiceAccount,
             optInstance4,
             optLogHttp,
             optNoAsync,
+            {
+              name: "--no-ignore-warnings",
+              description:
+                "Ignore warnings when creating the materialized view",
+              hidden: true,
+            },
             optProject,
             {
               name: "--query",
@@ -3738,6 +3797,15 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             optAsync,
+            {
+              name: "--avro-schema-path",
+              description:
+                "Path to a JSON-formatted Avro schema file (`.avsc` or `.json`), or to a directory that contains one or more of these files. If specified, the schema bundle contains the Avro schemas. Each file must contain a valid, self-contained Avro schema, as described in https://avro.apache.org/docs/1.8.1/spec.html",
+              args: {
+                name: "AVRO_SCHEMA_PATH",
+                description: "String",
+              },
+            },
             optBillingProject,
             optConfiguration,
             optFlagsFile,
@@ -3756,7 +3824,6 @@ const completionSpec: Fig.Spec = {
               name: "--proto-descriptors-file",
               description:
                 "Path of a file that contains a protobuf-serialized `google.protobuf.FileDescriptorSet` message. If specified, the schema bundle contains the protobuf schema. To generate the file, install and run `protoc` with the following command:",
-              priority: 100,
               args: {
                 name: "PROTO_DESCRIPTORS_FILE",
                 template: "filepaths",
@@ -3996,6 +4063,15 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             optAsync,
+            {
+              name: "--avro-schema-path",
+              description:
+                "Path to a JSON-formatted Avro schema file (`.avsc` or `.json`), or to a directory that contains one or more of these files. If specified, the schema bundle contains the Avro schemas. Each file must contain a valid, self-contained Avro schema, as described in https://avro.apache.org/docs/1.8.1/spec.html. You can't modify an existing Avro schema. You can only add new Avro schemas to the schema bundle",
+              args: {
+                name: "AVRO_SCHEMA_PATH",
+                description: "String",
+              },
+            },
             optBillingProject,
             optConfiguration,
             optFlagsFile,
@@ -4025,7 +4101,6 @@ const completionSpec: Fig.Spec = {
               name: "--proto-descriptors-file",
               description:
                 "Path of a file that contains a protobuf-serialized `google.protobuf.FileDescriptorSet` message. If specified, the schema bundle contains the protobuf schema. To generate the file, install and run `protoc` with the following command:",
-              priority: 100,
               args: {
                 name: "PROTO_DESCRIPTORS_FILE",
                 template: "filepaths",
@@ -4109,10 +4184,11 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
+            optAutomatedBackupKeepHotDuration,
             {
               name: "--automated-backup-locations",
               description:
-                "List of Cloud Bigtable zones where automated backups are allowed to be created. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. Setting this flag will enable automated backup for the table. If automated backup retention period is not specified, it defaults to 7 days",
+                "List of Cloud Bigtable zones where you can create automated backups. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. Setting this flag enables automated backup for the table. If automated backup retention period is not specified, it defaults to 7 days",
               args: {
                 name: "LOCATION",
                 description: "List",
@@ -4121,7 +4197,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--automated-backup-retention-period",
               description:
-                "The retention period of automated backup in the format of `30d` for 30 days. Min retention period is `3d` and max is `90d`. Setting this flag will enable automated backup for the table. If automated backup retention period is not specified, it defaults to 7 days",
+                "The retention period of automated backup in the format of `30d` for 30 days. Min retention period is `3d` and max is `90d`. Setting this flag enables automated backup for the table. If automated backup retention period is not specified, it defaults to 7 days",
               args: {
                 name: "AUTOMATED_BACKUP_RETENTION_PERIOD",
                 description: "String",
@@ -4152,7 +4228,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--enable-automated-backup",
               description:
-                "Once set, enables the default automated backup policy (retention_period=7d, frequency=1d) for the table",
+                "Once set, enables the default automated backup policy (retention_period=7d, frequency=1d) for the table. Defaults to no automated backup policy if omitted",
             },
             optFlagsFile,
             optFlatten,
@@ -4177,6 +4253,15 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "SPLITS",
                 description: "List",
+              },
+            },
+            {
+              name: "--timestamp-granularity",
+              description:
+                "The granularity at which timestamps are stored in this table. The granularity is immutable (fixed at table creation) and defaults to `millis`. Timestamps not matching the granularity will be rejected. Microsecond granularity is supported only for Enterprise Plus instances. _TIMESTAMP_GRANULARITY_ must be one of:",
+              args: {
+                name: "TIMESTAMP_GRANULARITY",
+                suggestions: ["micros", "millis"],
               },
             },
             optTraceToken,
@@ -4522,10 +4607,11 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             optAsync,
+            optAutomatedBackupKeepHotDuration,
             {
               name: "--automated-backup-locations",
               description:
-                "List of Cloud Bigtable zones where automated backups are allowed to be created. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. Setting this flag will enable automated backup for the table",
+                "List of Cloud Bigtable zones where automated backups are allowed to be created. If empty, automated backups will be created in all zones of the instance. Locations are in the format `projects/{project}/locations/{zone}`. Setting this flag enables automated backup for the table",
               args: {
                 name: "LOCATION",
                 description: "List",
@@ -4534,7 +4620,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--automated-backup-retention-period",
               description:
-                "The retention period of automated backup in the format of `30d` for 30 days. Min retention period is `3d` and max is `90d`. Setting this flag will enable automated backup for the table",
+                "The retention period of automated backup in the format of `30d` for 30 days. Min retention period is `3d` and max is `90d`. Setting this flag enables automated backup for the table",
               args: {
                 name: "AUTOMATED_BACKUP_RETENTION_PERIOD",
                 description: "String",
@@ -4549,6 +4635,11 @@ const completionSpec: Fig.Spec = {
                 name: "CHANGE_STREAM_RETENTION_PERIOD",
                 description: "String",
               },
+            },
+            {
+              name: "--clear-automated-backup-keep-hot-duration",
+              description:
+                "Stops keeping automated backups hot. Subsequent backups created by the policy are `STANDARD` backups",
             },
             {
               name: "--clear-automated-backup-locations",
@@ -4584,6 +4675,11 @@ const completionSpec: Fig.Spec = {
               name: "--help",
               description: "Display detailed help",
             },
+            {
+              name: "--ignore-warnings",
+              description:
+                "If true, warnings about potentially risky changes (such as enabling tiered storage or clearing row key schemas) will be ignored and the update will proceed",
+            },
             optImpersonateServiceAccount,
             optInstance6,
             optLogHttp,
@@ -4595,6 +4691,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoDeletionProtection,
+            {
+              name: "--no-ignore-warnings",
+              description:
+                "If true, warnings about potentially risky changes (such as enabling tiered storage or clearing row key schemas) will be ignored and the update will proceed",
+              hidden: true,
+            },
             optNoRowKeySchemaPreEncodedBytes,
             optProject,
             optQuiet,

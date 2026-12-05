@@ -1,4 +1,4 @@
-// RTK v1.3.0 (GitHub release v1.3.0, 2026-11-30). Source: `rtk help` walked
+// RTK v1.3.0 (GitHub release v1.3.0, 2026-12-04). Source: `rtk help` walked
 // recursively on the v1.3.0 macOS release binary, plus src/lib.rs at v1.3.0
 // for the deprecated `proxy` alias and the native-tool passthroughs.
 

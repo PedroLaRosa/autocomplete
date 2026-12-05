@@ -1,4 +1,4 @@
-// goctl v1.11.0 (Go module proxy tag tools/goctl/v1.11.0 of zeromicro/go-zero and the Homebrew formula, 2026-11-19).
+// goctl v1.11.0 (Go module proxy tag tools/goctl/v1.11.0 of zeromicro/go-zero and the Homebrew formula, 2026-12-04).
 // Source: static read of tools/goctl at that tag (cobra definitions in */cmd.go, help strings in internal/flags/default_en.json,
 // rpc/cli, tpl/templates.go, pkg/env, config/readme.md); the binary was not built or run. The hidden generate-fig-spec command is omitted.
 const homeOption: Fig.Option = {

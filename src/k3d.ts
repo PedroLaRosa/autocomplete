@@ -1,4 +1,4 @@
-// k3d v5.9.0 (latest stable git tag k3d-io/k3d and Homebrew formula, 2026-11-19). Source: cobra command
+// k3d v5.9.0 (latest stable git tag k3d-io/k3d and Homebrew formula, 2026-12-04). Source: cobra command
 // definitions in cmd/** at tag v5.9.0 plus pkg/types, read statically from a shallow clone (binary not
 // executed). Generated docs/usage/commands/*.md are stale (no --delete-enabled etc.) and were used only to
 // cross-check. Not covered: no-op registry start/stop stubs, the unregistered `config view`, plugins (k3d-<name>).

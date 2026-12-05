@@ -1,4 +1,4 @@
-// bunx v1.4.5 (bun npm package + oven-sh/bun tag bun-v1.4.5, 2026-11-20). Source: read statically, not run: src/runtime/cli/bunx_command.rs (flag parser),
+// bunx v1.4.5 (bun npm package + oven-sh/bun tag bun-v1.4.5, 2026-12-04). Source: read statically, not run: src/runtime/cli/bunx_command.rs (flag parser),
 // tag_print_help(BunxCommand) in src/runtime/cli/mod.rs, docs/pm/bunx.mdx, docs/snippets/cli/bunx.mdx. Fixed the unterminated backtick in the node_modules/.bin generator.
 import { npxSuggestions } from "./npx";
 import { npmSearchGenerator } from "./npm";

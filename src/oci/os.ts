@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -9,7 +9,6 @@ const optNamespaceName: Fig.Option = {
   name: ["--namespace-name", "--namespace", "-ns"],
   description: "The Object Storage namespace used for the request",
   args: { name: "namespace-name" },
-  isRequired: true,
 };
 const optBucketName: Fig.Option = {
   name: ["--bucket-name", "-bn"],
@@ -31,7 +30,6 @@ const optNamespace: Fig.Option = {
   name: ["--namespace", "--namespace-name", "-ns"],
   description: "The top-level namespace used for the request",
   args: { name: "namespace" },
-  isRequired: true,
 };
 const optIfMatch: Fig.Option = {
   name: "--if-match",
@@ -68,7 +66,6 @@ const optNamespaceName2: Fig.Option = {
   name: "--namespace-name",
   description: "The Object Storage namespace used for the request",
   args: { name: "namespace-name" },
-  isRequired: true,
 };
 const optDelimiter: Fig.Option = {
   name: "--delimiter",
@@ -78,11 +75,13 @@ const optDelimiter: Fig.Option = {
 };
 const optExclude: Fig.Option = {
   name: "--exclude",
+  description: "Only process files which do not match the specified pattern",
   args: { name: "exclude" },
   isRepeatable: true,
 };
 const optInclude: Fig.Option = {
   name: "--include",
+  description: "Only process files which match the specified pattern",
   args: { name: "include" },
   isRepeatable: true,
 };
@@ -149,6 +148,12 @@ const optWorkRequestId: Fig.Option = {
   args: { name: "work-request-id" },
   isRequired: true,
 };
+const optBucketName3: Fig.Option = {
+  name: ["--bucket-name", "--name", "-bn"],
+  description: "The name of the bucket",
+  args: { name: "bucket-name" },
+  isRequired: true,
+};
 const optCacheControl: Fig.Option = {
   name: "--cache-control",
   description:
@@ -156,7 +161,7 @@ const optCacheControl: Fig.Option = {
   args: { name: "cache-control" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list buckets",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -228,12 +233,6 @@ const optStorageTier: Fig.Option = {
   description: "The storage tier that the objects should be stored in",
   args: { suggestions: ["Standard", "InfrequentAccess", "Archive"] },
 };
-const optBucketName3: Fig.Option = {
-  name: ["--bucket-name", "--name", "-bn"],
-  description: "The name of the bucket",
-  args: { name: "bucket-name" },
-  isRequired: true,
-};
 const completionSpec: Fig.Spec = {
   name: "os",
   description: "Object Storage Service",
@@ -256,7 +255,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to create the bucket",
               args: { name: "compartment-id" },
@@ -423,7 +422,7 @@ const completionSpec: Fig.Spec = {
             optNamespaceName,
             optBucketName3,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartmentId for the compartment to move the bucket to",
               args: { name: "compartment-id" },
@@ -565,7 +564,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to create the Private Endpoint",
               args: { name: "compartment-id" },
@@ -962,11 +961,15 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--destination-region",
+              description:
+                'The destination region to replicate to, for example "us-ashburn-1"',
               args: { name: "destination-region" },
               isRequired: true,
             },
             {
               name: "--destination-bucket",
+              description:
+                "The bucket to replicate to in the destination region",
               args: { name: "destination-bucket" },
               isRequired: true,
             },
@@ -1175,6 +1178,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "list",
+          description: "Lists the objects in a bucket",
           options: [
             optNamespace,
             optBucketName,
@@ -1221,6 +1225,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "put",
+          description: "Creates a new object or overwrites an existing one",
           options: [
             optNamespace,
             optBucketName,
@@ -1309,12 +1314,13 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "bulk-upload",
+          description:
+            "Uploads all files in a given directory and all subdirectories",
           options: [
             {
               name: ["--namespace", "--namespace-name", "-ns"],
               description: "Object Storage namespace",
               args: { name: "namespace" },
-              isRequired: true,
             },
             optBucketName,
             {
@@ -1351,6 +1357,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--disable-parallel-uploads",
               description: "DEPRECATED This option is no longer used",
+              deprecated: true,
             },
             optParallelUploadCount,
             {
@@ -1381,6 +1388,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "get",
+          description: "Gets the metadata and body of an object",
           options: [
             optNamespace,
             optBucketName,
@@ -1460,6 +1468,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "bulk-download",
+          description:
+            "Downloads all objects which match the given prefix to a given directory",
           options: [
             optNamespace,
             optBucketName,
@@ -1566,6 +1576,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "head",
+          description:
+            "Gets the user-defined metadata and entity tag for an object",
           options: [
             optNamespace,
             optBucketName,
@@ -1583,6 +1595,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "bulk-delete",
+          description:
+            "Deletes all objects in a bucket which match the provided criteria",
           options: [
             optNamespace,
             optBucketName,
@@ -1610,6 +1624,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "bulk-delete-versions",
+          description:
+            "Deletes all object versions in a bucket which match the provided criteria",
           options: [
             optNamespace,
             optBucketName,
@@ -1642,6 +1658,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "resume-put",
+          description: "Resume a previous multipart put",
           options: [
             optNamespace,
             optBucketName,
@@ -1707,6 +1724,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "restore-status",
+          description: "Gets the restore status for an object",
           options: [optNamespace, optBucketName, optName, optFromJson],
         },
         {
@@ -1723,31 +1741,10 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--destination-region",
-              description:
-                'The destination region the object will be copied to, for example "us-ashburn-1"',
-              args: { name: "destination-region" },
-              isRequired: true,
-            },
-            {
-              name: "--destination-namespace",
-              description:
-                "The destination Object Storage namespace the object will be copied to",
-              args: { name: "destination-namespace" },
-              isRequired: true,
-            },
-            {
               name: "--destination-bucket",
               description:
                 "The destination bucket the object will be copied to",
               args: { name: "destination-bucket" },
-              isRequired: true,
-            },
-            {
-              name: "--destination-object-name",
-              description:
-                "The name of the destination object resulting from the copy operation",
-              args: { name: "destination-object-name" },
               isRequired: true,
             },
             {
@@ -1787,42 +1784,6 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
-              name: "--opc-sse-customer-algorithm",
-              description:
-                'The optional header that specifies "AES256" as the encryption algorithm',
-              args: { name: "opc-sse-customer-algorithm" },
-            },
-            {
-              name: "--opc-sse-customer-key",
-              description:
-                "The optional header that specifies the base64-encoded 256-bit encryption key to use to encrypt or decrypt",
-              args: { name: "opc-sse-customer-key" },
-            },
-            {
-              name: "--opc-sse-customer-key-sha256",
-              description:
-                "The optional header that specifies the base64-encoded SHA256 hash of the encryption key",
-              args: { name: "opc-sse-customer-key-sha256" },
-            },
-            {
-              name: "--opc-source-sse-customer-algorithm",
-              description:
-                'The optional header that specifies "AES256" as the encryption algorithm to use to decrypt the source object',
-              args: { name: "opc-source-sse-customer-algorithm" },
-            },
-            {
-              name: "--opc-source-sse-customer-key",
-              description:
-                "The optional header that specifies the base64-encoded 256-bit encryption key to use to decrypt the source",
-              args: { name: "opc-source-sse-customer-key" },
-            },
-            {
-              name: "--opc-source-sse-customer-key-sha256",
-              description:
-                "The optional header that specifies the base64-encoded SHA256 hash of the encryption key used to decrypt",
-              args: { name: "opc-source-sse-customer-key-sha256" },
-            },
-            {
               name: "--opc-sse-kms-key-id",
               description:
                 "The OCID of a master encryption key used to call the Key Management service to generate a data encryption key",
@@ -1831,6 +1792,24 @@ const completionSpec: Fig.Spec = {
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
+            {
+              name: "--destination-region",
+              description:
+                'The destination region the object will be copied to, for example "us-ashburn-1"',
+              args: { name: "destination-region" },
+            },
+            {
+              name: "--destination-namespace",
+              description:
+                "The destination Object Storage namespace the object will be copied to",
+              args: { name: "destination-namespace" },
+            },
+            {
+              name: "--destination-object-name",
+              description:
+                "The name of the destination object resulting from the copy operation",
+              args: { name: "destination-object-name" },
+            },
             optEncryptionKeyFile,
             {
               name: "--source-encryption-key-file",
@@ -1854,7 +1833,7 @@ const completionSpec: Fig.Spec = {
             "Each Oracle Cloud Infrastructure tenant is assigned one unique and uneditable Object Storage namespace",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "This is an optional field representing either the tenancy OCID or the compartment OCID within the tenancy",
               args: { name: "compartment-id" },
@@ -2020,6 +1999,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "abort",
+          description: "Aborts an uncommitted multipart upload",
           options: [
             optNamespace,
             optBucketName,

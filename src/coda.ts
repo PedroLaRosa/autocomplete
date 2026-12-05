@@ -1,6 +1,6 @@
-// coda v1.22.0 (@superhuman/plugins-sdk on npm, 2026-11-29; replaces the deprecated @codahq/packs-sdk. The same CLI is also installed
+// coda v1.23.1 (@superhuman/plugins-sdk on npm, 2026-12-04; replaces the deprecated @codahq/packs-sdk. The same CLI is also installed
 // as `packs`, `plugins` and `superhuman`). Source: read the yargs definitions in dist/cli/index.js, connector_access.js,
-// pack_settings.js and set_option.js from `npm pack`, and ran `coda <command> --help` via npx for the new and changed commands.
+// pack_settings.js and set_option.js from `npm pack`; dist/cli is byte-identical to v1.22.0 (1.23.x only changed the SDK library).
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const formulaCall = /(add|make)(Formula|SyncTable|DynamicSyncTable)\(/;

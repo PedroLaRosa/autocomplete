@@ -1,4 +1,4 @@
-// Sake v1.0.3 (kattouf/Sake tag 1.0.3, 2026-11-19). Source: read statically from a shallow clone of tag 1.0.3 (Sources/SakeCLI/*.swift command definitions, Sources/SakeCLILibrary/CommonOptions.swift, Sources/SakeShared); not run. `run` is the default subcommand upstream.
+// Sake v1.0.3 (kattouf/Sake tag 1.0.3, 2026-12-04). Source: read statically from a shallow clone of tag 1.0.3 (Sources/SakeCLI/*.swift command definitions, Sources/SakeCLILibrary/CommonOptions.swift, Sources/SakeShared); not run. `run` is the default subcommand upstream.
 const commonOptions: Fig.Option[] = [
   {
     name: ["--config-path", "-c"],

@@ -45,7 +45,7 @@ const completion: Fig.Spec = {
             {
               name: "--encryption-key-identifier",
               description:
-                "Part of the encryption configuration for the Batch account. Full path to the versioned secret. Example https://mykeyvault.vault.azure.net/keys/testkey/6e34a81fef704045975661e297a4c053",
+                "Part of the encryption configuration for the Batch account. Full path to the versioned secret. Example: https://mykeyvault.vault.azure.net/keys/testkey/6e34a81fef704045975661e297a4c053",
               args: { name: "encryption-key-identifier" },
             },
             {
@@ -215,7 +215,7 @@ const completion: Fig.Spec = {
             {
               name: "--encryption-key-identifier",
               description:
-                "Part of the encryption configuration for the Batch account. Full path to the versioned secret. Example https://mykeyvault.vault.azure.net/keys/testkey/6e34a81fef704045975661e297a4c053",
+                "Part of the encryption configuration for the Batch account. Full path to the versioned secret. Example: https://mykeyvault.vault.azure.net/keys/testkey/6e34a81fef704045975661e297a4c053",
               args: { name: "encryption-key-identifier" },
             },
             {
@@ -3673,8 +3673,7 @@ const completion: Fig.Spec = {
       subcommands: [
         {
           name: "create",
-          description:
-            "Create a Batch pool in an account. When creating a pool, choose arguments from either Cloud Services Configuration or Virtual Machine Configuration",
+          description: "Create a Batch pool in an account",
           options: [
             {
               name: "--accelerated-networking",
@@ -3819,7 +3818,7 @@ const completion: Fig.Spec = {
             {
               name: "--image",
               description:
-                "OS image reference. This can be either 'publisher:offer:sku[:version]' format, or a fully qualified ARM image id of the form '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/images/{imageName}'. If 'publisher:offer:sku[:version]' format, version is optional and if omitted latest will be used. Valid values can be retrieved via 'az batch pool supported-images list'. For example: 'MicrosoftWindowsServer:WindowsServer:2012-R2-Datacenter:latest'",
+                "OS image reference. This can be either 'publisher:offer:sku[:version]' format, or the ARM resource identifier of an Azure Compute Gallery image of the form '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Compute/galleries/{galleryName}/images/{imageDefinitionName}[/versions/{versionId}]'. If 'publisher:offer:sku[:version]' format, version is optional and if omitted latest will be used. Valid values can be retrieved via 'az batch pool supported-images list'. For example: 'canonical:ubuntu-24_04-lts:server'",
               args: { name: "image" },
             },
             {
@@ -4694,7 +4693,7 @@ const completion: Fig.Spec = {
             {
               name: "list",
               description:
-                "Lists the usage metrics, aggregated by Pool across individual time intervals, for the specified Account",
+                "Lists the usage metrics, aggregated by Pool across individual time intervals, for the specified Account. This command has been deprecated and will be removed in 2.100.0 (June 2027). The Azure Batch service retired the pool usage metrics API on September 30, 2024, so this command always returns an error. For more information, see https://github.com/Azure/Batch/issues/140",
               options: [
                 {
                   name: "--account-endpoint",

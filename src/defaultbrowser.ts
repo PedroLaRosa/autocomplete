@@ -1,4 +1,4 @@
-// defaultbrowser v1.1 (kerma/defaultbrowser tag 1.1, Homebrew formula 1.1, 2026-11-19). Source: src/main.m and README of the tag; macOS-only tool, not run here.
+// defaultbrowser v1.1 (kerma/defaultbrowser tag 1.1, Homebrew formula 1.1, 2026-12-04). Source: src/main.m and README of the tag; macOS-only tool, not run here.
 // The tool has no options; with no argument it lists the HTTP handlers ("* name" marks the current one, "  name" the others), with one it sets that handler for http and https.
 const getInstalledBrowsers: Fig.Generator = {
   script: ["defaultbrowser"],

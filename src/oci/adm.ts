@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -103,7 +103,7 @@ const optWaitForState2: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "A filter to return only resources that belong to the specified compartment identifier",
   args: { name: "compartment-id" },
@@ -129,7 +129,7 @@ const optBuildType: Fig.Option = {
   args: { name: "build-type" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The compartment Oracle Cloud identifier (OCID) of the vulnerability audit",
   args: { name: "compartment-id" },
@@ -196,7 +196,7 @@ const optWorkRequestId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The compartment Oracle Cloud Identifier (OCID) to which the resource must be moved",
   args: { name: "compartment-id" },
@@ -247,7 +247,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new Remediation Recipe",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment Oracle Cloud Identifier (OCID) of the remediation recipe",
               args: { name: "compartment-id" },
@@ -706,7 +706,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new Knowledge Base",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment Oracle Cloud Identifier (OCID) of the knowledge base",
               args: { name: "compartment-id" },
@@ -899,7 +899,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optVulnerabilityAuditId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the resource must be moved",
               args: { name: "compartment-id" },

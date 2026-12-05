@@ -1,4 +1,7 @@
-// cd shell builtin (bash 5.3 `help cd`, zsh 5.9 zshbuiltins(1), 2026-11-19). Source: `help cd` and `man zshbuiltins` on macOS 15
+// cd shell builtin, bash v5.3 and zsh v5.9.2 (Homebrew bash.rb 5.3 patch 20
+// and zsh.rb, 2026-12-04). Source: bash 5.3 `help cd` (cd unchanged since the
+// 2026-11-19 sync), zsh-5.9.2 Doc/Zsh/builtins.yo and Src/builtin.c (options
+// "qsPL", same as 5.9). zsh's `cd old new` and `cd +n`/`-n` forms are not modelled
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const completionSpec: Fig.Spec = {

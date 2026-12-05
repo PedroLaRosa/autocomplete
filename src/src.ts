@@ -1,4 +1,4 @@
-// Sourcegraph CLI (src) v8.2.0 (GitHub tag sourcegraph/src-cli 8.2.0, 2026-11-20). Source: shallow clone of
+// Sourcegraph CLI (src) v8.2.0 (GitHub tag sourcegraph/src-cli 8.2.0, 2026-12-04). Source: shallow clone of
 // sourcegraph/src-cli at tag 8.2.0, read statically (cmd/src/*.go registered commands and Go flag / urfave-cli
 // flag definitions, internal/clicompat, internal/api/flags.go); the binary was not run.
 // The old `lsif` and `validate` commands no longer exist (`code-intel` replaces `lsif`); `batch exec` was removed.

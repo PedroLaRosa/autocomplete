@@ -1,4 +1,4 @@
-// pass (password-store) v1.7.4 (latest release tag, 2021-06-11; matches Homebrew's formula, 2026-11-19).
+// pass (password-store) v1.7.4 (latest release tag, 2021-06-11; matches Homebrew's formula, 2026-12-04).
 // Source: zx2c4/password-store at tag 1.7.4: cmd_usage() and the getopt tables in src/password-store.sh, man/pass.1, src/completion/pass.zsh-completion.
 // Upstream master has unreleased commits (to 2026-10, Wayland clipboard / emacs / tests) but no CLI option changes, so they do not affect this spec.
 const listPasswords: Fig.Generator = {

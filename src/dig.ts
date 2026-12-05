@@ -1,4 +1,4 @@
-// dig (macOS 15.5 DiG 9.10.6, apple-oss-distributions/bind9 bind9-65, dig.1 dated 2018-05-25, 2026-11-19). Source: bin/dig/dig.1 man page and
+// dig (macOS 15.5 DiG 9.10.6, apple-oss-distributions/bind9 bind9-65, dig.1 dated 2018-05-25, 2026-12-04). Source: bin/dig/dig.1 man page and
 // dig.c (dash options, `dig -h` help text, +query option keywords). Not run on macOS.
 // Not included: +sigchase, +topdown and +trusted-key (deprecated, only exist when dig is built with DIG_SIGCHASE).
 // The per-record-type `+short` options were replaced by persistent top-level options; the bogus "TTL" record type was removed.

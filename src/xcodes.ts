@@ -1,5 +1,5 @@
-// xcodes v2.2.0 (GitHub release, 2026-11-11). Source: Sources/xcodes/App.swift
-// at tag 2.2.0 and XcodesOrg/XcodesKit enums (DataSource, ArchitectureFilter)
+// xcodes v2.2.1 (GitHub release + Homebrew formula, 2026-12-04). Source: Sources/xcodes/App.swift
+// at tag 2.2.1 (identical to 2.2.0) and XcodesOrg/XcodesKit 1.2.0 enums (DataSource, ArchitectureFilter)
 
 // Version lines start with a digit; skips the "Showing Xcodes for this Mac" footer
 const processXcodeList = (out: string, tokens: string[]) =>

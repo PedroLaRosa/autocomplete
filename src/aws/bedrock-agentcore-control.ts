@@ -225,6 +225,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--cpu-configurations",
+          description:
+            "The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--tags",
           description:
             "A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment",
@@ -254,6 +262,14 @@ const completionSpec: Fig.Spec = {
             "The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--workload-identity-template-arn",
+          description:
+            "The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the iam:PassWorkloadIdentityTemplate permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview",
+          args: {
+            name: "string",
           },
         },
         {
@@ -1314,6 +1330,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--workload-identity-template-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -2229,13 +2253,20 @@ const completionSpec: Fig.Spec = {
             "The type of payment connector, which determines the payment provider integration",
           args: {
             name: "string",
-            suggestions: ["CoinbaseCDP", "StripePrivy"],
+            suggestions: [
+              "CoinbaseCDP",
+              "StripePrivy",
+              "Stripe",
+              "PayPal",
+              "AmazonPay",
+              "AwsBilling",
+            ],
           },
         },
         {
           name: "--credential-provider-configurations",
           description:
-            "The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider",
+            "The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider. For an AwsBilling payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call iam:GetRole on it",
           args: {
             name: "list",
           },
@@ -2302,7 +2333,13 @@ const completionSpec: Fig.Spec = {
             "The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy)",
           args: {
             name: "string",
-            suggestions: ["CoinbaseCDP", "StripePrivy"],
+            suggestions: [
+              "CoinbaseCDP",
+              "StripePrivy",
+              "Stripe",
+              "PayPal",
+              "AmazonPay",
+            ],
           },
         },
         {
@@ -2572,6 +2609,14 @@ const completionSpec: Fig.Spec = {
           name: "--tags",
           description:
             "A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment",
+          args: {
+            name: "map",
+          },
+        },
+        {
+          name: "--policy-information-provider-configuration",
+          description:
+            "The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (when guardrails or unless guardrails). Valid provider IDs:  CheckPoint  Check Point AI Guardrails  Netskope  Netskope AI Guardrails  PromptSecurity  Prompt Security  Rubrik  Rubrik Agent Cloud  Zscaler  Zscaler AI Guard   For more information about each provider, see Supported providers. Amazon Bedrock Guardrails (BedrockGuardrails) is a built-in provider on every policy engine. You can't include it in this map",
           args: {
             name: "map",
           },
@@ -9571,6 +9616,22 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--cpu-configurations",
+          description:
+            "The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--workload-identity-template-arn",
+          description:
+            "The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the iam:PassWorkloadIdentityTemplate permission to pass it",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -10266,6 +10327,14 @@ const completionSpec: Fig.Spec = {
             "The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain",
           args: {
             name: "structure",
+          },
+        },
+        {
+          name: "--workload-identity-template-arn",
+          description:
+            "The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity",
+          args: {
+            name: "string",
           },
         },
         {
@@ -11108,7 +11177,14 @@ const completionSpec: Fig.Spec = {
           description: "The updated type of the payment connector",
           args: {
             name: "string",
-            suggestions: ["CoinbaseCDP", "StripePrivy"],
+            suggestions: [
+              "CoinbaseCDP",
+              "StripePrivy",
+              "Stripe",
+              "PayPal",
+              "AmazonPay",
+              "AwsBilling",
+            ],
           },
         },
         {
@@ -11172,7 +11248,13 @@ const completionSpec: Fig.Spec = {
             "The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy)",
           args: {
             name: "string",
-            suggestions: ["CoinbaseCDP", "StripePrivy"],
+            suggestions: [
+              "CoinbaseCDP",
+              "StripePrivy",
+              "Stripe",
+              "PayPal",
+              "AmazonPay",
+            ],
           },
         },
         {
@@ -11396,6 +11478,14 @@ const completionSpec: Fig.Spec = {
           description: "The new description for the policy engine",
           args: {
             name: "structure",
+          },
+        },
+        {
+          name: "--policy-information-provider-configuration",
+          description:
+            "Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:   To register the provider or change its configuration, set the providerConfiguration field of the entry.   To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.   Valid provider IDs are CheckPoint, Netskope, PromptSecurity, Rubrik, and Zscaler. You can't include the built-in BedrockGuardrails provider in this map",
+          args: {
+            name: "map",
           },
         },
         {

@@ -295,7 +295,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--upstream-registry-url",
           description:
-            "The registry URL of the upstream public registry to use as the source for the pull through cache rule. The following is the syntax to use for each supported upstream registry.   Amazon ECR (ecr) – <accountId>.dkr.ecr.<region>.amazonaws.com    Amazon ECR Public (ecr-public) – public.ecr.aws    Docker Hub (docker-hub) – registry-1.docker.io    GitHub Container Registry (github-container-registry) – ghcr.io    GitLab Container Registry (gitlab-container-registry) – registry.gitlab.com    Kubernetes (k8s) – registry.k8s.io    Microsoft Azure Container Registry (azure-container-registry) – <custom>.azurecr.io    Quay (quay) – quay.io",
+            "The registry URL of the upstream public registry to use as the source for the pull through cache rule. The following is the syntax to use for each supported upstream registry.   Amazon ECR (ecr) – <accountId>.dkr.ecr.<region>.amazonaws.com    Amazon ECR Public (ecr-public) – public.ecr.aws    Amazon ECR Public Premium (ecr-public-premium) – ecr-premium.aws.com, the registry endpoint for Amazon ECR Public Premium images   Docker Hub (docker-hub) – registry-1.docker.io    GitHub Container Registry (github-container-registry) – ghcr.io    GitLab Container Registry (gitlab-container-registry) – registry.gitlab.com    Kubernetes (k8s) – registry.k8s.io    Microsoft Azure Container Registry (azure-container-registry) – <custom>.azurecr.io    Quay (quay) – quay.io",
           args: {
             name: "string",
           },
@@ -316,6 +316,7 @@ const completionSpec: Fig.Spec = {
             suggestions: [
               "ecr",
               "ecr-public",
+              "ecr-public-premium",
               "quay",
               "k8s",
               "docker-hub",
@@ -329,7 +330,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--credential-arn",
           description:
-            "The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry",
+            "The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry",
           args: {
             name: "string",
           },
@@ -337,7 +338,15 @@ const completionSpec: Fig.Spec = {
         {
           name: "--custom-role-arn",
           description:
-            "Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring",
+            "The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring. For an Amazon ECR Public Premium upstream registry, specify this role together with upstreamRoleArn. If you specify neither role, Amazon ECR uses its service-linked role",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--upstream-role-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the IAM role in the aws partition that Amazon ECR assumes through customRoleArn to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires customRoleArn",
           args: {
             name: "string",
           },
@@ -3400,7 +3409,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--credential-arn",
           description:
-            "The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry",
+            "The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry",
           args: {
             name: "string",
           },
@@ -3408,7 +3417,15 @@ const completionSpec: Fig.Spec = {
         {
           name: "--custom-role-arn",
           description:
-            "Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring",
+            "The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring. For an Amazon ECR Public Premium upstream registry, specify this role together with upstreamRoleArn. If you specify neither role, Amazon ECR uses its service-linked role",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--upstream-role-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the IAM role in the aws partition that Amazon ECR assumes through customRoleArn to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires customRoleArn. If you omit both customRoleArn and upstreamRoleArn, Amazon ECR uses its service-linked role",
           args: {
             name: "string",
           },

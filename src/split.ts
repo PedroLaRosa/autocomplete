@@ -1,4 +1,4 @@
-// split (macOS BSD split, Apple OSS text_cmds-199 (split unchanged since text_cmds-190.0.1 / macOS 15), man page dated 2023-05-26, 2026-11-19). Source: apple-oss-distributions/text_cmds split/split.1 + split/split.c (getopt "0::..9::a:b:cdl:n:p:"); man page and source only, not run on macOS. Changes: added -c and -n, -b/-l/-n/-p are mutually exclusive (usage() in split.c), -a default documented, descriptions refreshed. GNU-only options (--suffix-length, -e, -t, --filter, ...) are not on macOS and are not listed.
+// split (macOS BSD split, Apple OSS text_cmds-199 (split unchanged since text_cmds-190.0.1 / macOS 15), man page dated 2023-05-26, 2026-12-04). Source: apple-oss-distributions/text_cmds split/split.1 + split/split.c (getopt "0::..9::a:b:cdl:n:p:"); man page and source only, not run on macOS. Changes: added -c and -n, -b/-l/-n/-p are mutually exclusive (usage() in split.c), -a default documented, descriptions refreshed. GNU-only options (--suffix-length, -e, -t, --filter, ...) are not on macOS and are not listed.
 const completionSpec: Fig.Spec = {
   name: "split",
   description:

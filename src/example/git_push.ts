@@ -1,4 +1,4 @@
-// example/ holds spec-authoring samples, not a real CLI (git_push.ts mirrors the `git push` synopsis, checked against git v2.56.1 = latest tag of git/git, 2026-11-19). Source: Documentation/git-push.adoc and builtin/push.c at tag v2.56.1; trigger.ts is a generic generator demo with no upstream and is unchanged
+// example/ holds spec-authoring samples, not a real CLI (git_push.ts mirrors the `git push` synopsis, checked against git v2.56.1 = latest stable tag of git/git, 2026-12-04). Source: Documentation/git-push.adoc and builtin/push.c at tag v2.56.1; trigger.ts is a generic generator demo with no upstream and is unchanged
 // WORK IN PROGRESS
 
 // This is taken straight from the top of `git push --help`

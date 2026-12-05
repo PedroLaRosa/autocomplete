@@ -1,4 +1,4 @@
-// broot v1.62.0 (git tag Canop/broot v1.62.0, released 2026-11-01; checked 2026-11-20).
+// broot v1.62.0 (git tag Canop/broot v1.62.0, released 2026-11-01; checked 2026-12-04).
 // Source: src/cli/args.rs (clap definitions), src/tree/tree_options.rs, src/cli/mod.rs,
 // src/shell_install/mod.rs and CHANGELOG.md read statically from a shallow clone at the tag;
 // the binary was not built or run. Removed since the previous spec: -o/--out (deprecated in

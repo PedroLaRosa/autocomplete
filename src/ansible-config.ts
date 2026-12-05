@@ -1,4 +1,4 @@
-// ansible-config v2.22.0 (ansible-core latest on PyPI, 2026-11-19). Source: `ansible-config --help` and `ansible-config <subcommand> --help` of ansible-core 2.22.0 run from a venv, plus ansible/cli/config.py (argument parser)
+// ansible-config v2.22.1 (ansible-core latest on PyPI, 2026-12-04). Source: `ansible-config --help` and `ansible-config <subcommand> --help` of ansible-core 2.22.1 run from a venv, plus ansible/cli/config.py and cli/arguments/option_helpers.py (argument parser, unchanged since v2.22.0)
 
 const pluginTypes = [
   "all",

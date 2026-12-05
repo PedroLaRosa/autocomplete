@@ -1,4 +1,4 @@
-// ansible-lint v26.11.0 (PyPI latest, 2026-11-19). Source: `ansible-lint --help` and src/ansiblelint/cli.py of ansible-lint 26.11.0 run from a venv (with ansible-core 2.22.0); deprecated --write and -p/--parseable are translated to --fix and --format=pep8 by get_config()
+// ansible-lint v26.11.1 (PyPI latest, 2026-12-04). Source: `ansible-lint --help` and src/ansiblelint/cli.py of ansible-lint 26.11.1 run from a venv (with ansible-core 2.22.1); its argument parser is unchanged from 26.11.0. Deprecated --write and -p/--parseable are translated to --fix and --format=pep8 by get_config()
 
 const formatArg: Fig.Arg = {
   name: "FORMAT",
@@ -90,6 +90,7 @@ const completionSpec: Fig.Spec = {
     {
       name: ["--rules-dir", "-r"],
       description: "Specify custom rule directories",
+      isRepeatable: true,
       args: {
         name: "RULESDIR",
         template: "folders",
@@ -139,6 +140,7 @@ const completionSpec: Fig.Spec = {
     {
       name: ["--tags", "-t"],
       description: "Only check rules whose id/tags match these values",
+      isRepeatable: true,
       args: {
         name: "TAGS",
       },
@@ -151,6 +153,7 @@ const completionSpec: Fig.Spec = {
     {
       name: ["--skip-list", "-x"],
       description: "Only check rules whose id/tags do not match these values",
+      isRepeatable: true,
       args: {
         name: "SKIP_LIST",
       },
@@ -164,6 +167,7 @@ const completionSpec: Fig.Spec = {
       name: ["--warn-list", "-w"],
       description:
         "Only warn about these rules, unless overridden in config file",
+      isRepeatable: true,
       args: {
         name: "WARN_LIST",
       },
@@ -171,6 +175,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "--enable-list",
       description: "Activate optional rules by their tag name",
+      isRepeatable: true,
       args: {
         name: "ENABLE_LIST",
       },
@@ -187,10 +192,11 @@ const completionSpec: Fig.Spec = {
       name: "--exclude",
       description:
         "Path to directories or files to skip. This option is repeatable",
+      isRepeatable: true,
       args: {
         name: "EXCLUDE_PATHS",
         isVariadic: true,
-        template: "folders",
+        template: "filepaths",
       },
     },
     {

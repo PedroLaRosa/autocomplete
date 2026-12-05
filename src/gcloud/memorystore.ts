@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -15,6 +15,17 @@ const optAccount: Fig.Option = {
     "Google Cloud user account to use for invocation. Overrides the default *core/account* property value for this command invocation",
   args: {
     name: "ACCOUNT",
+    description: "String",
+  },
+};
+
+const optAclPolicy: Fig.Option = {
+  name: "--acl-policy",
+  description:
+    "ID of the aclPolicy or fully qualified identifier for the aclPolicy",
+  priority: 100,
+  args: {
+    name: "ACL_POLICY",
     description: "String",
   },
 };
@@ -37,7 +48,7 @@ const optBackupCollection: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -47,7 +58,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -78,7 +89,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -98,9 +109,18 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
+    description: "String",
+  },
+};
+
+const optInstance: Fig.Option = {
+  name: "--instance",
+  description: "The instance id of the tokenAuthUser resource",
+  args: {
+    name: "INSTANCE",
     description: "String",
   },
 };
@@ -155,6 +175,15 @@ const optLocation4: Fig.Option = {
 const optLocation5: Fig.Option = {
   name: "--location",
   description: "The location id of the instance resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation6: Fig.Option = {
+  name: "--location",
+  description: "The location id of the tokenAuthUser resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -250,7 +279,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -404,6 +433,109 @@ const completionSpec: Fig.Spec = {
             optSortBy,
             optTraceToken,
             optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "revisions",
+          description: "Manage Acl Policy Revision resources",
+          subcommands: [
+            {
+              name: "describe",
+              description: "Describe aclPolicyRevisions",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--acl-policy",
+                  description: "The aclPolicy id of the revision resource",
+                  args: {
+                    name: "ACL_POLICY",
+                    description: "String",
+                  },
+                },
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--location",
+                  description: "The location id of the revision resource",
+                  args: {
+                    name: "LOCATION",
+                    description: "String",
+                  },
+                },
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "REVISION",
+                description:
+                  "ID of the revision or fully qualified identifier for the revision",
+              },
+            },
+            {
+              name: "list",
+              description: "List aclPolicyRevisions",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAclPolicy,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLocation3,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
           ],
@@ -830,16 +962,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
-            {
-              name: "--acl-policy",
-              description:
-                "ID of the aclPolicy or fully qualified identifier for the aclPolicy",
-              priority: 100,
-              args: {
-                name: "ACL_POLICY",
-                description: "String",
-              },
-            },
+            optAclPolicy,
             {
               name: "--allow-fewer-zones-deployment",
               description:
@@ -867,7 +990,7 @@ const completionSpec: Fig.Spec = {
                 "Authorization mode of the instance. _AUTHORIZATION_MODE_ must be one of:",
               args: {
                 name: "AUTHORIZATION_MODE",
-                suggestions: ["auth-disabled", "iam-auth"],
+                suggestions: ["auth-disabled", "iam-auth", "token-auth"],
               },
             },
             {
@@ -1250,6 +1373,56 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["multi-zone", "single-zone"],
               },
             },
+            {
+              name: "--zone-distribution-config-zones",
+              description:
+                "Specify the zones of a multi-zone instance where Memorystore instance allocates resources. This flag isn't applicable for single-zone instances",
+              args: {
+                name: "ZONE_DISTRIBUTION_CONFIG_ZONES",
+                description: "List",
+              },
+            },
+          ],
+          args: {
+            name: "INSTANCE",
+            description:
+              "ID of the instance or fully qualified identifier for the instance",
+          },
+        },
+        {
+          name: "create-token-auth-user",
+          description: "Create token auth user for a Memorystore instance",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation5,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--token-auth-user",
+              description: "The name of the token auth user to create",
+              priority: 100,
+              args: {
+                name: "TOKEN_AUTH_USER",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
           ],
           args: {
             name: "INSTANCE",
@@ -1316,6 +1489,49 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation5,
             optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "INSTANCE",
+            description:
+              "ID of the instance or fully qualified identifier for the instance",
+          },
+        },
+        {
+          name: "finish-migration",
+          description: "Finish migration for a Memorystore instance",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            {
+              name: "--force",
+              description:
+                "By default, the `FinishMigration` operation ensures the target replication offset to catch up to the source offset as of the time of the call. Set this field to `true` to bypass this offset verification check",
+            },
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation5,
+            optLogHttp,
+            optNoAsync,
+            {
+              name: "--no-force",
+              description:
+                "By default, the `FinishMigration` operation ensures the target replication offset to catch up to the source offset as of the time of the call. Set this field to `true` to bypass this offset verification check",
+              hidden: true,
+            },
             optProject,
             optQuiet,
             optTraceToken,
@@ -1475,21 +1691,436 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "start-migration",
+          description: "Start migration for a Memorystore instance",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation5,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--self-managed-source-ip-address",
+              description:
+                "The IP address of the source instance. This IP address should be a stable IP address that can be accessed by the Memorystore instance throughout the migration process",
+              priority: 100,
+              args: {
+                name: "SELF_MANAGED_SOURCE_IP_ADDRESS",
+                description: "String",
+              },
+            },
+            {
+              name: "--self-managed-source-network-attachment",
+              description:
+                "The resource name of the Private Service Connect Network Attachment used to establish connectivity to the source instance. This network attachment has the following requirements: 1. It must be in the same project as the Memorystore instance. 2. It must be in the same region as the Memorystore instance. 3. The subnet attached to the network attachment must be in the same VPC network as the source instance nodes",
+              priority: 100,
+              args: {
+                name: "SELF_MANAGED_SOURCE_NETWORK_ATTACHMENT",
+                description: "String",
+              },
+            },
+            {
+              name: "--self-managed-source-port",
+              description:
+                "The port of the source instance. This port should be a stable port that can be accessed by the Memorystore instance throughout the migration process",
+              priority: 100,
+              args: {
+                name: "SELF_MANAGED_SOURCE_PORT",
+                description: "Int",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "INSTANCE",
+            description:
+              "ID of the instance or fully qualified identifier for the instance",
+          },
+        },
+        {
+          name: "token-auth-users",
+          description: "Manage Token Auth User resources",
+          subcommands: [
+            {
+              name: "auth-tokens",
+              description: "Manage Auth Token resources",
+              subcommands: [
+                {
+                  name: "delete",
+                  description: "Delete authTokens",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optAsync,
+                    optBillingProject,
+                    optConfiguration,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    {
+                      name: "--instance",
+                      description: "The instance id of the authToken resource",
+                      args: {
+                        name: "INSTANCE",
+                        description: "String",
+                      },
+                    },
+                    {
+                      name: "--location",
+                      description: "The location id of the authToken resource",
+                      args: {
+                        name: "LOCATION",
+                        description: "String",
+                      },
+                    },
+                    optLogHttp,
+                    optNoAsync,
+                    optProject,
+                    optQuiet,
+                    {
+                      name: "--token-auth-user",
+                      description:
+                        "The tokenAuthUser id of the authToken resource",
+                      args: {
+                        name: "TOKEN_AUTH_USER",
+                        description: "String",
+                      },
+                    },
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "AUTH_TOKEN",
+                    description:
+                      "ID of the authToken or fully qualified identifier for the authToken",
+                  },
+                },
+                {
+                  name: "describe",
+                  description: "Describe authTokens",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optBillingProject,
+                    optConfiguration,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    {
+                      name: "--instance",
+                      description: "The instance id of the authToken resource",
+                      args: {
+                        name: "INSTANCE",
+                        description: "String",
+                      },
+                    },
+                    {
+                      name: "--location",
+                      description: "The location id of the authToken resource",
+                      args: {
+                        name: "LOCATION",
+                        description: "String",
+                      },
+                    },
+                    optLogHttp,
+                    optProject,
+                    optQuiet,
+                    {
+                      name: "--token-auth-user",
+                      description:
+                        "The tokenAuthUser id of the authToken resource",
+                      args: {
+                        name: "TOKEN_AUTH_USER",
+                        description: "String",
+                      },
+                    },
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "AUTH_TOKEN",
+                    description:
+                      "ID of the authToken or fully qualified identifier for the authToken",
+                  },
+                },
+                {
+                  name: "list",
+                  description: "List authTokens",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optBillingProject,
+                    optConfiguration,
+                    optFilter,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    optInstance,
+                    optLimit,
+                    optLocation6,
+                    optLogHttp,
+                    optNoUri,
+                    optPageSize,
+                    optProject,
+                    optQuiet,
+                    optSortBy,
+                    {
+                      name: "--token-auth-user",
+                      description:
+                        "ID of the tokenAuthUser or fully qualified identifier for the tokenAuthUser",
+                      priority: 100,
+                      args: {
+                        name: "TOKEN_AUTH_USER",
+                        description: "String",
+                      },
+                    },
+                    optTraceToken,
+                    optUri,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                },
+              ],
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "create-auth-token",
+              description: "Create an auth token for a token auth user",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optInstance,
+                optLocation6,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "TOKEN_AUTH_USER",
+                description:
+                  "ID of the tokenAuthUser or fully qualified identifier for the tokenAuthUser",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete tokenAuthUsers",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                {
+                  name: "--force",
+                  description:
+                    "If set to true, any auth tokens from this user will also be deleted",
+                },
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optInstance,
+                optLocation6,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-force",
+                  description:
+                    "If set to true, any auth tokens from this user will also be deleted",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--request-id",
+                  description:
+                    "An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request",
+                  args: {
+                    name: "REQUEST_ID",
+                    description: "String",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "TOKEN_AUTH_USER",
+                description:
+                  "ID of the tokenAuthUser or fully qualified identifier for the tokenAuthUser",
+              },
+            },
+            {
+              name: "describe",
+              description: "Describe tokenAuthUsers",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optInstance,
+                optLocation6,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "TOKEN_AUTH_USER",
+                description:
+                  "ID of the tokenAuthUser or fully qualified identifier for the tokenAuthUser",
+              },
+            },
+            {
+              name: "list",
+              description: "List tokenAuthUsers",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--instance",
+                  description:
+                    "ID of the instance or fully qualified identifier for the instance",
+                  priority: 100,
+                  args: {
+                    name: "INSTANCE",
+                    description: "String",
+                  },
+                },
+                optLimit,
+                optLocation5,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "update",
           description: "Update the configuration of a Memorystore instance",
           options: [
             optAccessTokenFile,
             optAccount,
-            {
-              name: "--acl-policy",
-              description:
-                "ID of the aclPolicy or fully qualified identifier for the aclPolicy",
-              priority: 100,
-              args: {
-                name: "ACL_POLICY",
-                description: "String",
-              },
-            },
+            optAclPolicy,
             {
               name: "--add-cross-instance-replication-config-secondary-instances",
               description:
@@ -1528,6 +2159,15 @@ const completionSpec: Fig.Spec = {
               name: "--async-instance-endpoints-deletion-enabled",
               description:
                 "If true, instance endpoints that are created and registered by customers can be deleted asynchronously. That is, such an instance endpoint can be de-registered before the forwarding rules in the instance endpoint are deleted. Use *--async-instance-endpoints-deletion-enabled* to enable and *--no-async-instance-endpoints-deletion-enabled* to disable",
+            },
+            {
+              name: "--authorization-mode",
+              description:
+                "Authorization mode of the instance. _AUTHORIZATION_MODE_ must be one of:",
+              args: {
+                name: "AUTHORIZATION_MODE",
+                suggestions: ["auth-disabled", "token-auth"],
+              },
             },
             {
               name: "--automated-backup-config-mode",

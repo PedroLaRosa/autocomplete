@@ -1,4 +1,4 @@
-// ts-node v10.9.2 (npm "latest", published 2023-12-08; 11.0.0-beta.1 is only a pre-release; verified 2026-11-20).
+// ts-node v10.9.2 (npm "latest", published 2023-12-08; 11.0.0-beta.1 is only a pre-release; verified 2026-12-04).
 // Source: the `arg` parser and --help text in src/bin.ts and website/docs/options.md at tag v10.9.2.
 // Every flag is accepted in both --camelCase and --hyphen-case, so both spellings are listed.
 import { dependenciesGenerator } from "./npm";

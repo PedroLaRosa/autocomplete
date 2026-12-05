@@ -1,6 +1,8 @@
-// WezTerm nightly (main e1eae81, 2026-11-14; latest release 20240203-110809-5046fc22).
-// Source: clap definitions in wezterm/src/main.rs, wezterm/src/cli/*.rs,
-// wezterm/src/asciicast.rs and wezterm-gui-subcommands/src/lib.rs
+// WezTerm nightly (main a8bf87e, 2026-12-04; clap sources identical to e1eae81;
+// latest stable release still 20240203-110809-5046fc22 per GitHub releases and
+// Homebrew cask, checked 2026-12-04). Source: clap definitions in
+// wezterm/src/main.rs, wezterm/src/cli/*.rs, wezterm/src/asciicast.rs and
+// wezterm-gui-subcommands/src/lib.rs. Omits the hidden blocking-start (-e) alias
 
 const help: Fig.Option = {
   name: ["-h", "--help"],

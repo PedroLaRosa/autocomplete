@@ -1,12 +1,12 @@
-// banner (macOS 15.5 BSD banner, text_cmds-195 from the Apple OSS mirror, man page dated 2021-06-21, 2026-11-19).
-// Source: banner.6 and banner.c read from github.com/apple-oss-distributions/text_cmds (not run on macOS).
+// banner text_cmds-199 (macOS 26.5 BSD banner: latest apple-oss-distributions/text_cmds tag, 2026-04-13, pinned by distribution-macOS macos-265 release.json, 2026-12-04).
+// Source: banner/banner.6 (man page dated 2021-06-21) and banner/banner.c (getopt "w:td", DWIDTH 132, MAXMSG 1024) at the text_cmds-199 tag, byte-identical to text_cmds-195 (macOS 15.5) and text_cmds-197; read statically, not run on macOS.
 const completionSpec: Fig.Spec = {
   name: "banner",
   description: "Prints a large, high quality banner on the standard output",
   args: {
     name: "message",
     description:
-      "Text to print (up to 1024 characters); read from standard input if omitted",
+      "Text to print; if omitted, one line (up to 1024 characters) is read from standard input",
     isOptional: true,
     isVariadic: true,
   },

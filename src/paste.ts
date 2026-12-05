@@ -1,4 +1,4 @@
-// paste (macOS BSD, paste.1 dated 2004-06-25, apple-oss-distributions/text_cmds-199, 2026-11-19). Source: paste.1 + paste.c from Apple's OSS mirror (not run on macOS)
+// paste (macOS BSD, paste.1 dated 2004-06-25, apple-oss-distributions/text_cmds-199, 2026-12-04). Source: paste.1 + paste.c from Apple's OSS mirror (not run on macOS)
 const completionSpec: Fig.Spec = {
   name: "paste",
   description: "Merge corresponding or subsequent lines of files",

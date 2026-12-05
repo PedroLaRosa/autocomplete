@@ -1,4 +1,4 @@
-// @antfu/ni (nr) v30.6.0 (GitHub tag, 2026-09-16; npm latest, checked 2026-11-19). Source: shallow clone of
+// @antfu/ni (nr) v30.6.0 (GitHub tag, 2026-09-16; npm latest, checked 2026-12-04). Source: shallow clone of
 // antfu-collective/ni at v30.6.0 read statically (not run): src/commands/nr.ts, src/parse.ts, src/runner.ts,
 // src/completion.ts, README. nr flags are only recognised in the documented positions (e.g. `-C`, `-p`, `-`
 // first, `-v`/`-h`/`--agent` alone); anything else is passed through to the detected package manager.

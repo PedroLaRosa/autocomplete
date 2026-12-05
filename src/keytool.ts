@@ -1,5 +1,6 @@
-// keytool v27 (OpenJDK 27 GA, tag jdk-27-ga of github.com/openjdk/jdk, 2026-11-20). Source: static read of Main.java (Command/Option enums, usage()),
-// resources/keytool.properties and the keytool.md man page under src/java.base at that tag; the JDK 27 binary was not run.
+// keytool v27.0.1.1 (OpenJDK 27.0.1.1 GA, tag jdk-27.0.1.1-ga of github.com/openjdk/jdk27u, the url of Homebrew's openjdk formula, 2026-12-04).
+// Source: static read of Main.java (Command/Option enums, usage()), resources/keytool.properties and the keytool.md man page under
+// src/java.base at that tag, all three byte-identical to tag jdk-27-ga of github.com/openjdk/jdk; the JDK 27 binary was not run.
 // The option set of every command was also compared with `keytool <command> --help` of the installed OpenJDK 21.0.13 (identical sets).
 // Undocumented commands that Main.java still accepts (-keyclone, -selfcert, -gencrl, -identitydb) are included as hidden.
 const helpOption: Fig.Option = {

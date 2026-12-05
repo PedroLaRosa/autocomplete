@@ -1,5 +1,5 @@
-// rbenv v1.3.2 (git tag and Homebrew formula, 2026-11-20); install/uninstall from
-// ruby-build v20261119 (git tag and Homebrew formula). Source: libexec/ usage
+// rbenv v1.3.2 (git tags and Homebrew formula, 2026-12-04); install/uninstall from
+// ruby-build v20261204.1 (git tags and Homebrew formula). Source: libexec/ usage
 // headers, `--complete` handlers and README of rbenv/rbenv, bin/rbenv-install
 // and bin/rbenv-uninstall of rbenv/ruby-build (read statically)
 

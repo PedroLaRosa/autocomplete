@@ -1,4 +1,4 @@
-// Subversion v1.15.0 (apache/subversion tag 1.15.0 / Homebrew stable, 2026-11-19).
+// Subversion v1.15.0 (apache/subversion tag 1.15.0 / Homebrew stable, 2026-12-04).
 // Source: subversion/svn/svn.c (option table, subcommand table, global options) from the 1.15.0 release
 // tarball, read statically (not built or run). Not covered: the experimental shelf commands that svn only
 // enables with SVN_EXPERIMENTAL_COMMANDS, and the 'svn --version' dependency output.

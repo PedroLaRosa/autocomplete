@@ -1,11 +1,12 @@
-// Hugging Face Hub CLI (hf) v2.5.0 (PyPI "latest" of huggingface_hub, 2026-12-01). Source: the click/Typer
-// command tree of huggingface_hub==2.5.0 walked in-process (every command, argument and option, hidden ones
-// included), cross-checked with `hf --help` and src/huggingface_hub/cli/*.py at the v2.5.0 tag.
+// Hugging Face Hub CLI (hf) v2.6.0 (PyPI "latest" of huggingface_hub, 2026-12-04). Source: the click command
+// tree of huggingface_hub==2.6.0 walked in-process (every command, argument and option, hidden ones included),
+// diffed against the 2.5.0 tree, cross-checked with `hf <cmd> --help` and src/huggingface_hub/cli/*.py of 2.6.0.
 // The package's other console script, `tiny-agents`, is a separate CLI, not an alias of hf.
 // Every leaf command accepts the global formatting flags (--format, --json, -q/--quiet, --no-truncate) except the
 // pass-through ones: jobs run and its uv/scheduled variants declare --format/--json/-q themselves, and sandbox
 // exec/spawn and extensions exec take none.
-// Flavor lists are the JobFlavor/SpaceHardware enums of v2.5.0; the CLI also accepts other values.
+// Flavor lists are the JobFlavor/SpaceHardware enums and --inference-provider the PROVIDER_T literal of v2.6.0;
+// the CLI also accepts other values.
 // ponytail: re-bake on sync, `hf jobs hardware` needs the network.
 
 const jobFlavors = [
@@ -405,6 +406,13 @@ const jobTimeout: Fig.Option = {
   args: { name: "timeout" },
 };
 
+const schedulingTimeout: Fig.Option = {
+  name: "--scheduling-timeout",
+  description:
+    "Max time to wait for hardware before the Job fails: int with s (seconds, default), m, h or d; between 5s and 1d",
+  args: { name: "scheduling_timeout" },
+};
+
 const attempts: Fig.Option = {
   name: "--attempts",
   description: "Maximum attempts, including the first run",
@@ -569,6 +577,9 @@ const workdir: Fig.Option = {
   args: { name: "workdir" },
 };
 
+// `us` and `eu`; deploy also takes a cloud region (e.g. 'us-east-1') with the deprecated --vendor
+const endpointRegions = ["us", "eu"];
+
 const endpointNamespace: Fig.Option = {
   name: "--namespace",
   description: "The namespace associated with the Inference Endpoint",
@@ -679,6 +690,66 @@ const containerCommand: Fig.Option = {
     'Override the container entrypoint, as a quoted string split into tokens (e.g. "python -m sglang.launch_server")',
   args: { name: "container_command" },
 };
+
+const billingNamespace: Fig.Option = {
+  name: "--namespace",
+  description:
+    "The user or organization to use. Defaults to the authenticated user",
+  args: { name: "namespace" },
+};
+
+const resourceGroupIdArg: Fig.Arg = {
+  name: "resource_group_id",
+  description:
+    "The 24-character hexadecimal ID of the resource group (last part of its settings URL)",
+};
+
+const resourceGroupItemArg: Fig.Arg = {
+  name: "item",
+  description:
+    "The item to update: a repo ID (e.g. `my-org/my-model`), a collection slug or a blog ID (`my-org/my-post`)",
+};
+
+const resourceGroupItemType: Fig.Option = {
+  name: "--type",
+  description: "The type of the item",
+  args: {
+    name: "type",
+    suggestions: [
+      "model",
+      "dataset",
+      "space",
+      "bucket",
+      "container",
+      "collection",
+      "blog",
+    ],
+  },
+};
+
+const resourceGroupOrg: Fig.Option = {
+  name: "--org",
+  description: "Name of the organization",
+  isRequired: true,
+  args: { name: "org" },
+};
+
+const resourceGroupRoles = [
+  "admin",
+  "write",
+  "contributor",
+  "read",
+  "no_access",
+  "inherit",
+];
+
+const spendLimitKeys = [
+  "total",
+  "inferenceProviders",
+  "spaces",
+  "jobs",
+  "endpoints",
+];
 
 const sync: Fig.Subcommand = {
   name: "sync",
@@ -998,9 +1069,17 @@ const completionSpec: Fig.Spec = {
             noAddToGitCredential,
             {
               name: "--force",
-              description: "Force re-login even if already logged in",
+              description:
+                "No-op kept for backward compatibility; `hf auth login` always logs in again",
+              hidden: true,
+              deprecated: true,
             },
-            { name: "--no-force", description: "Disable --force" },
+            {
+              name: "--no-force",
+              description: "No-op kept for backward compatibility",
+              hidden: true,
+              deprecated: true,
+            },
             ...formatting,
           ],
         },
@@ -1054,7 +1133,52 @@ const completionSpec: Fig.Spec = {
           name: "whoami",
           description:
             "Find out which huggingface.co account you are logged in as",
-          options: formatting,
+          options: [
+            {
+              name: "--raw",
+              description:
+                "Print the raw whoami response from the Hub as JSON (token role and fine-grained permissions, orgs, etc.)",
+            },
+            { name: "--no-raw", description: "Disable --raw" },
+            ...formatting,
+          ],
+        },
+      ],
+    },
+    {
+      name: "billing",
+      description: "Manage billing on the Hub",
+      subcommands: [
+        {
+          name: "credits",
+          description: "Check credits balance and purchase credits",
+          subcommands: [
+            {
+              name: "info",
+              description:
+                "Show the credits balance of a user or an organization",
+              options: [billingNamespace, token, ...formatting],
+            },
+            {
+              name: "purchase-link",
+              description:
+                "Create a link to purchase credits; nothing is charged until the purchase is confirmed in a browser",
+              args: {
+                name: "amount_usd",
+                description: "Amount of credits to purchase, in USD",
+              },
+              options: [
+                billingNamespace,
+                {
+                  name: "--wait",
+                  description:
+                    "Block until credits are purchased (polls every 10s for up to 15 minutes)",
+                },
+                token,
+                ...formatting,
+              ],
+            },
+          ],
         },
       ],
     },
@@ -1804,6 +1928,7 @@ const completionSpec: Fig.Spec = {
             secretsFile,
             jobFlavor,
             jobTimeout,
+            schedulingTimeout,
             attempts,
             detach,
             jobDryRun,
@@ -2023,6 +2148,7 @@ const completionSpec: Fig.Spec = {
                 envFile,
                 secretsFile,
                 jobTimeout,
+                schedulingTimeout,
                 attempts,
                 detach,
                 jobDryRun,
@@ -2067,6 +2193,7 @@ const completionSpec: Fig.Spec = {
                 secretsFile,
                 jobFlavor,
                 jobTimeout,
+                schedulingTimeout,
                 attempts,
                 jobDryRun,
                 expose,
@@ -2211,6 +2338,7 @@ const completionSpec: Fig.Spec = {
                     envFile,
                     secretsFile,
                     jobTimeout,
+                    schedulingTimeout,
                     attempts,
                     jobDryRun,
                     expose,
@@ -2269,30 +2397,17 @@ const completionSpec: Fig.Spec = {
             {
               name: "--inference-provider",
               description:
-                "Filter by inference provider(s) serving the model, e.g. 'fireworks-ai'",
+                "Filter by inference provider(s) serving the model, e.g. 'fal-ai'",
               isRepeatable: true,
               args: {
                 name: "inference_provider",
                 suggestions: [
-                  "baseten",
-                  "cerebras",
-                  "cohere",
                   "deepinfra",
                   "fal-ai",
-                  "featherless-ai",
-                  "fireworks-ai",
-                  "groq",
                   "hf-inference",
-                  "novita",
-                  "nscale",
                   "openai",
-                  "ovhcloud",
-                  "publicai",
                   "replicate",
-                  "scaleway",
-                  "together",
                   "wavespeed",
-                  "zai-org",
                 ],
               },
             },
@@ -2677,6 +2792,119 @@ const completionSpec: Fig.Spec = {
           ],
         },
         cp,
+      ],
+    },
+    {
+      name: "resource-groups",
+      description: "Manage resource groups of an organization on the Hub",
+      subcommands: [
+        {
+          name: "assign",
+          description:
+            "Assign an item to a resource group; an item already in another group is moved to this one",
+          args: [resourceGroupIdArg, resourceGroupItemArg],
+          options: [resourceGroupItemType, token, ...formatting],
+        },
+        {
+          name: "unassign",
+          description: "Remove an item from its resource group",
+          args: resourceGroupItemArg,
+          options: [resourceGroupItemType, token, ...formatting],
+        },
+        {
+          name: ["list", "ls"],
+          description: "List the resource groups of an organization",
+          options: [resourceGroupOrg, token, ...formatting],
+        },
+        {
+          name: "info",
+          description: "Show a resource group",
+          args: resourceGroupIdArg,
+          options: [resourceGroupOrg, token, ...formatting],
+        },
+        {
+          name: "create",
+          description: "Create a resource group in an organization",
+          args: { name: "name", description: "Name of the resource group" },
+          options: [
+            resourceGroupOrg,
+            {
+              name: "--description",
+              description: "Description of the resource group",
+              args: { name: "description" },
+            },
+            {
+              name: "--user",
+              description: `Member to add, as \`username:role\` (role: ${resourceGroupRoles.join(", ")})`,
+              isRepeatable: true,
+              args: { name: "user" },
+            },
+            {
+              name: "--repo",
+              description:
+                "Repo to assign to the group; prefix non-model repos by their type (e.g. `datasets/my-org/my-data`)",
+              isRepeatable: true,
+              args: { name: "repo" },
+            },
+            {
+              name: "--auto-join",
+              description:
+                "Make organization members join the group automatically, with this role",
+              args: { name: "auto_join", suggestions: resourceGroupRoles },
+            },
+            {
+              name: "--auto-join-scope",
+              description:
+                "Which members auto-join: all of them, or those with at least the read role (read_plus)",
+              args: {
+                name: "auto_join_scope",
+                suggestions: ["all", "read_plus"],
+              },
+            },
+            token,
+            ...formatting,
+          ],
+        },
+        {
+          name: "update",
+          description:
+            "Update the name, description or spend limits of a resource group",
+          args: resourceGroupIdArg,
+          options: [
+            resourceGroupOrg,
+            {
+              name: "--name",
+              description: "New name of the resource group",
+              args: { name: "name" },
+            },
+            {
+              name: "--description",
+              description: "New description of the resource group",
+              args: { name: "description" },
+            },
+            {
+              name: "--spend-limit",
+              description: `Spend limit to set, in cents, as \`key=value\` (key: ${spendLimitKeys.join(", ")})`,
+              isRepeatable: true,
+              args: { name: "spend_limit" },
+            },
+            {
+              name: "--no-spend-limit",
+              description: "Spend limit to remove",
+              isRepeatable: true,
+              args: { name: "key", suggestions: spendLimitKeys },
+            },
+            token,
+            ...formatting,
+          ],
+        },
+        {
+          name: "delete",
+          description:
+            "Delete a resource group; its items stay in the organization, without a group",
+          args: resourceGroupIdArg,
+          options: [resourceGroupOrg, yes, token, ...formatting],
+        },
       ],
     },
     {
@@ -3403,16 +3631,9 @@ const completionSpec: Fig.Spec = {
           options: [
             endpointNamespace,
             {
-              name: "--vendor",
-              description:
-                "Only show hardware hosted by this cloud provider (e.g. 'aws')",
-              args: { name: "vendor" },
-            },
-            {
               name: "--region",
-              description:
-                "Only show hardware available in this cloud region (e.g. 'us-east-1')",
-              args: { name: "region" },
+              description: "Only show hardware offered in this region",
+              args: { name: "region", suggestions: endpointRegions },
             },
             {
               name: "--accelerator",
@@ -3478,15 +3699,15 @@ const completionSpec: Fig.Spec = {
             {
               name: "--region",
               description:
-                "The cloud region in which the Inference Endpoint will be created (e.g. 'us-east-1')",
-              isRequired: true,
-              args: { name: "region" },
+                "Region to deploy in; the platform picks a cloud provider and cloud region there (with the deprecated --vendor, a cloud region such as 'us-east-1')",
+              args: { name: "region", suggestions: endpointRegions },
             },
             {
               name: "--vendor",
               description:
-                "The cloud provider or vendor where the Inference Endpoint will be hosted (e.g. 'aws')",
-              isRequired: true,
+                "Deprecated, set --region alone. Pins the Inference Endpoint to this cloud provider (e.g. 'aws'), in the cloud region given by --region",
+              deprecated: true,
+              dependsOn: ["--region"],
               args: { name: "vendor" },
             },
             endpointNamespace,
@@ -3635,6 +3856,12 @@ const completionSpec: Fig.Spec = {
               description:
                 "The cloud instance type where the Inference Endpoint will be deployed (e.g. 'intel-icl')",
               args: { name: "instance_type" },
+            },
+            {
+              name: "--region",
+              description:
+                "Region to move the Inference Endpoint to; the platform picks a cloud provider and cloud region there",
+              args: { name: "region", suggestions: endpointRegions },
             },
             {
               name: "--framework",

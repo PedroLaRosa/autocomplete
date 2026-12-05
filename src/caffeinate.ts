@@ -1,4 +1,4 @@
-// caffeinate(8) from macOS (Xcode 27.3 beta 2 man page mirror keith/xcode-man-pages, 2026-11-19; caffeinate.8 itself is dated 2012-11-09). Source: man page and
+// caffeinate(8) from macOS (Xcode 27.3 beta 2 man page mirror keith/xcode-man-pages, 2026-12-04; caffeinate.8 itself is dated 2012-11-09). Source: man page and
 // caffeinate.c from apple-oss-distributions/PowerManagement tag PowerManagement-1846.120.8.0.1 (2026-06-05), read statically (macOS tool, not run on macOS).
 // The getopt string in caffeinate.c is "mdhisut:w:": -h is accepted but undocumented (prints usage), everything else matches the man page.
 const completionSpec: Fig.Spec = {

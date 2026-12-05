@@ -1,4 +1,4 @@
-// aider v0.86.2 (PyPI "latest" of aider-chat, 2026-12-01). Source: `aider --help` of 0.86.2 via uvx,
+// aider v0.86.2 (PyPI "latest" of aider-chat, 2026-12-04). Source: `aider --help` of 0.86.2 via uvx,
 // cross-checked with aider/args.py and aider/deprecated.py at the v0.86.2 tag.
 // Every option is also settable as an AIDER_* env var or in .aider.conf.yml; not listed here.
 // Edit formats and model aliases baked from aider.coders.__all__ and aider.models.MODEL_ALIASES;

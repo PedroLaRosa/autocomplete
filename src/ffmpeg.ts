@@ -1,10 +1,11 @@
-// FFmpeg v9.0.2 (latest release tag n9.0.2 of github.com/FFmpeg/FFmpeg; matches the Homebrew formula ffmpeg-9.0.2, 2026-11-19). Source: static read of the n9.0.2 tree
-// (fftools/ffmpeg_opt.c options table, fftools/opt_common.h, fftools/cmdutils.c option parsing, doc/ffmpeg.texi, doc/fftools-common-opts.texi, Changelog).
-// The 9.0.2 binary was not run, only its sources were read. The -c/-f/-pix_fmt/-sample_fmt/-bsf/-disposition generators parse the output of the
+// FFmpeg v9.1 (latest release tag n9.1 of github.com/FFmpeg/FFmpeg, tagged 2026-11-20; matches the Homebrew formula ffmpeg-9.1, 2026-12-04). Source: static read of the n9.1 tree
+// (fftools/ffmpeg_opt.c options table and option groups, fftools/opt_common.h, fftools/cmdutils.c option parsing, doc/ffmpeg.texi, doc/fftools-common-opts.texi, Changelog),
+// diffed against n9.0.2. The 9.1 binary was not run, only its sources were read. The -c/-f/-pix_fmt/-sample_fmt/-bsf/-disposition generators parse the output of the
 // `ffmpeg -codecs/-formats/-pix_fmts/-sample_fmts/-bsfs/-dispositions` listing commands, so they follow whatever build the user has installed.
-// No longer in the 9.0.2 options table, so dropped: -vsync, -async, -adrift_threshold, -qphist, -psnr, -map_channel, -top, -vol, -vbsf, -absf,
+// Not in the 9.1 options table, so left out: -vsync, -async, -adrift_threshold, -qphist, -psnr, -map_channel, -top, -vol, -vbsf, -absf,
 // -filter_script and -filter_complex_script (a filtergraph is now read from a file with the generic -/filter form, e.g. -/filter:v graph.txt).
-// Not modelled: per-stream specifier forms (-c:v, -b:a, ...), the -/opt <file> form, -no<flag> negation and the encoder/decoder/muxer/filter
+// Since 9.1 -thread_queue_size applies to outputs (muxer queues) only.
+// Not modelled: per-stream specifier forms (-c:v, -b:a, -keep_metadata:g, ...), the -/opt <file> form, -no<flag> negation and the encoder/decoder/muxer/filter
 // private AVOptions (e.g. -preset, -crf, -g) that ffmpeg also accepts.
 
 // Rows of the tables printed by `ffmpeg -codecs`, `-formats`, `-devices` and `-pix_fmts`:
@@ -124,6 +125,13 @@ const completionSpec: Fig.Spec = {
       isRequired: true,
       isRepeatable: true,
       args: { name: "infile", template: "filepaths" },
+    },
+    {
+      name: "-dec",
+      description:
+        "Create a loopback decoder that decodes the given output stream for use in -filter_complex",
+      isRepeatable: true,
+      args: { name: "output_file_index:stream_index" },
     },
     {
       name: ["-L", "-license"],
@@ -414,6 +422,12 @@ const completionSpec: Fig.Spec = {
       description: "Add metadata",
       isRepeatable: true,
       args: { name: "key=value" },
+    },
+    {
+      name: "-keep_metadata",
+      description: "Keep metadata key from input when re-encoding",
+      isRepeatable: true,
+      args: { name: "key" },
     },
     {
       name: "-program",
@@ -748,7 +762,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "-thread_queue_size",
-      description: "Set the maximum number of queued packets from the demuxer",
+      description:
+        "Set the maximum number of queued packets per stream on the muxer",
       args: { name: "size" },
     },
     {
@@ -792,6 +807,12 @@ const completionSpec: Fig.Spec = {
       args: { name: "format_spec" },
     },
     {
+      name: "-reinit_opts",
+      description:
+        "List of encoder options to use to reinitialize the encoder at given timestamps",
+      args: { name: "pts1|video_size=size:g=12,pts2|video_size=size..." },
+    },
+    {
       name: "-vframes",
       description:
         "Set the number of video frames to output; obsolete, use -frames:v instead",
@@ -818,6 +839,32 @@ const completionSpec: Fig.Spec = {
       name: "-aspect",
       description: "Set aspect ratio (4:3, 16:9 or 1.3333, 1.7777)",
       args: { name: "aspect" },
+    },
+    {
+      name: "-stereo3d",
+      description:
+        "Set stereoscopic 3D layout metadata (does not rearrange pixels)",
+      args: {
+        name: "layout",
+        suggestions: [
+          { name: "2d", description: "Monoscopic video" },
+          { name: "mono", description: "Monoscopic video" },
+          { name: "sbs", description: "Side-by-side, left eye on the left" },
+          { name: "sbsl", description: "Side-by-side, left eye on the left" },
+          {
+            name: "side by side",
+            insertValue: "'side by side'",
+            description: "Side-by-side, left eye on the left",
+          },
+          { name: "tb", description: "Top-and-bottom, left eye on top" },
+          { name: "tbl", description: "Top-and-bottom, left eye on top" },
+          {
+            name: "top and bottom",
+            insertValue: "'top and bottom'",
+            description: "Top-and-bottom, left eye on top",
+          },
+        ],
+      },
     },
     {
       name: "-pix_fmt",

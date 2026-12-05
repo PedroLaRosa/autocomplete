@@ -1,7 +1,7 @@
-// apt v3.3.8 (Debian unstable upload 2026-11-16 per tracker.debian.org and the Homebrew apt formula, 2026-11-20).
-// Source: apt 3.3.7 source tarball from the Ubuntu archive (the 3.3.8 source is not reachable from here and the
-// 3.3.8 release is reported as performance and docs only): cmdline/apt.cc command table and per-command help,
-// apt-private/private-cmndline.cc option tables, doc/apt.8.xml and doc/apt-get.8.xml.
+// apt v3.3.9 (Debian unstable upload 2026-12-04 per Launchpad's Debian apt source page; Homebrew and the Ubuntu archive are at 3.3.8, 2026-12-04). Source:
+// apt 3.3.8 source tarball from the Ubuntu archive (the 3.3.9 tarball is not reachable from here; its changelog lists no
+// command-line changes, only acquire/JSON-writer/crypto-policy internals): cmdline/apt.cc command table and per-command help,
+// apt-private/private-cmndline.cc option tables, doc/apt.8.xml and doc/apt-get.8.xml (3.3.7 to 3.3.8 changed none of them but docs prose).
 // Only a user-facing subset of the shared apt-get common options is listed per command; config-only ones are left out.
 
 import { filepaths } from "@tabsmith/autocomplete-generators";

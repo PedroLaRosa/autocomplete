@@ -1,4 +1,4 @@
-// git-cliff v2.14.2 (latest tag of orhun/git-cliff via git ls-remote, matches the Homebrew formula, 2026-11-19).
+// git-cliff v2.14.2 (latest tag of orhun/git-cliff via git ls-remote, matches the Homebrew formula, 2026-12-04).
 // Source: git-cliff/src/args.rs (clap definitions), website/docs/usage/args.md and examples/*.toml read statically
 // from a shallow clone of tag v2.14.2; the binary was not built or run. Remote options are visible in default builds.
 const flags: Fig.Option[] = [

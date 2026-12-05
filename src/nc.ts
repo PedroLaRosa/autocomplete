@@ -1,4 +1,4 @@
-// nc (macOS 15.5 BSD netcat, apple-oss-distributions/netcat netcat-56, nc.1 dated 2001-06-25, 2026-11-19). Source: nc.1 man page,
+// nc (macOS 15.5 BSD netcat, apple-oss-distributions/netcat netcat-56, nc.1 dated 2001-06-25, 2026-12-04). Source: nc.1 man page,
 // netcat.c (getopt string, long_options table and the `nc -h` help text). Not run on macOS.
 // The previous --ecn option does not exist (the real name is --apple-ecn); -l takes no argument (the port is a positional argument).
 const trafficClasses = [

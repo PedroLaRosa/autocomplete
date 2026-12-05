@@ -1,4 +1,4 @@
-// SQLFluff v4.5.0 (PyPI latest, 2026-11-20). Source: wheel sqlfluff-4.5.0 unpacked and read statically (src/sqlfluff/cli/commands.py click definitions, core/dialects/__init__.py, core/types.py FormatType, core/templaters); the CLI was not executed, so --help output was not compared
+// SQLFluff v4.6.0 (PyPI latest, 2026-12-04). Source: sqlfluff 4.6.0 installed in a venv and every command's --help walked; wheel src/sqlfluff/cli/commands.py diffed against 4.5.0 (no CLI changes); dialects from `sqlfluff dialects`
 // The dbt templater (separate sqlfluff-templater-dbt plugin) is not listed in the templater suggestions
 
 const dialects = [
@@ -334,8 +334,7 @@ const completionSpec: Fig.Spec = {
       description: "Parse SQL files and just spit out the result",
       args: {
         name: "path",
-        description:
-          "File or directory to parse, or - to read from stdin (default: current directory)",
+        description: "File or directory to parse, or - to read from stdin",
         template: "filepaths",
       },
       options: [

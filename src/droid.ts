@@ -1,12 +1,13 @@
-// Droid v1.24.0 (npm "latest" of @factory/cli, 2026-12-01). Source: `droid help <cmd>` walked over every
-// subcommand of the @factory/cli-darwin-arm64 binary, cross-checked with the commander definitions bundled in it.
+// Droid v1.27.0 (npm "latest" of @factory/cli, 2026-12-04). Source: `droid help <cmd>` walked over every
+// subcommand of the @factory/cli-linux-x64 binary, cross-checked with the commander definitions bundled in it.
 // Not listed: hidden internal commands (automation, dataset, exit-courier, pull-request, record-triage-input, rules,
 // session-index-refresh, space, statusline-probe, tui, wiki-read, wiki-search, wiki-upload, computer trust-repos,
 // flag-gated evals/work-item, DROID_COMPRESS_TRIGGER-gated session), undocumented exec -o values (acp-daemon, debug)
 // and hidden or "internal use" flags (root and resume --tui; exec --request-id, --depth, --init-session-id,
 // --calling-session-id, --calling-tool-use-id, --session-title, --tool-execution-mode,
 // --[no-]allow-subagents-in-scripts, --enabled-tools, --additional-tools, --disabled-tools, --restrict-tools,
-// --workstream; daemon --enable-child-ipc, --after-quit; doctor --all and one flag per check).
+// --workstream, --fusion; daemon --enable-child-ipc, --after-quit, --minimum-protocol; doctor --all and one flag
+// per check).
 // Models baked from `droid exec --help`; there is no JSON list command. ponytail: re-bake on sync.
 
 const models: Fig.Suggestion[] = [
@@ -450,6 +451,12 @@ const completionSpec: Fig.Spec = {
           description: "Monitor parent process",
           args: { name: "pid" },
         },
+        {
+          name: "--max-sessions",
+          description:
+            "Most live sessions this daemon hosts (replaces the organization ceiling; the maxDaemonSessions setting can lower it)",
+          args: { name: "n" },
+        },
         { name: "--remote-control", description: "Enable Remote Control" },
         { name: "--remote-access", description: "Alias for --remote-control" },
         settings,
@@ -797,14 +804,14 @@ const completionSpec: Fig.Spec = {
             {
               name: "--service-account-id",
               description:
-                "List the computers owned by this service account (by id) instead of your own (requires Manager role or higher)",
+                "List the computers owned by this service account (by id) instead of your own; it must be one you may run as",
               exclusiveOn: ["--service-account-name"],
               args: { name: "value" },
             },
             {
               name: "--service-account-name",
               description:
-                "List the computers owned by this service account (by name) instead of your own",
+                "List the computers owned by this service account (by its name or an agent profile's name) instead of your own",
               exclusiveOn: ["--service-account-id"],
               args: { name: "value" },
             },
@@ -817,7 +824,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "list",
               description:
-                "List the organization's service accounts (id, name, status)",
+                "List the service accounts and agent profiles you may run automations as (id, name, status)",
               options: [json],
             },
             helpCommand,
@@ -878,13 +885,14 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "create",
-          description: "Keep this session working on a schedule",
+          description:
+            "Keep this session working on a schedule or toward a goal",
           options: [json],
         },
         {
           name: "list",
           description:
-            "List this session's loops, with their loop IDs, schedules, and states",
+            "List this session's loops, with their loop IDs, schedules, and states, and its goal",
           options: [json],
         },
         {
@@ -900,7 +908,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "cancel",
-          description: "Cancel a loop for good",
+          description: "Cancel a loop, or this session's goal, for good",
           options: [json],
         },
         helpCommand,

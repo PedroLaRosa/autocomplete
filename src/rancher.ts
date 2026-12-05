@@ -1,7 +1,8 @@
-// Rancher CLI v2.15.3 (latest stable tag of rancher/cli, also Homebrew's rancher-cli version, 2026-11-20).
-// Source: static read of the Go sources at tag v2.15.3 (main.go and cmd/*.go, urfave/cli v3.10.1 definitions
-// including its built-in `completion` command); the binary was not run. The apps, catalog, globaldns and
-// multiclusterapps commands no longer exist upstream and were removed; `token` and `completion` were added.
+// Rancher CLI v2.16.0 (GitHub "Latest" release of rancher/cli, also Homebrew's rancher-cli version, 2026-12-04).
+// Source: static read of the Go sources at tag v2.16.0 (main.go and cmd/*.go, diffed against v2.15.3, plus
+// urfave/cli v3.11.0 definitions including its built-in `completion` command); the binary was not run.
+// v2.16.0 adds `auth get-token`. The apps, catalog, globaldns and multiclusterapps commands no longer exist
+// upstream and are not in the spec.
 
 const serverList = (excludeCurrent: boolean): Fig.Generator => ({
   script: [
@@ -62,10 +63,68 @@ const memberRoleArgs: Fig.Arg[] = [
   },
 ];
 
+// Flags shared by `token` and `auth get-token`, which differ only in the flag
+// naming the user (credentialFlags in cmd/kubectl_token.go)
+const credentialOptions = (userOption: Fig.Option): Fig.Option[] => [
+  {
+    name: "--server",
+    description: "Name of rancher server",
+    args: { name: "server" },
+  },
+  userOption,
+  {
+    name: "--cluster",
+    description: "Cluster ID",
+    args: { name: "cluster-id" },
+  },
+  {
+    name: "--auth-provider",
+    description: "Name or type of auth provider to use for authentication",
+    args: { name: "auth-provider" },
+  },
+  {
+    name: "--auth-flow",
+    description:
+      "Auth flow to use for OAuth providers: 'devicecode' (default) or 'authcode'",
+    args: {
+      name: "auth-flow",
+      suggestions: ["devicecode", "authcode"],
+    },
+  },
+  {
+    name: "--cacerts",
+    description: "Location of CaCerts to use",
+    args: {
+      name: "cacerts",
+      template: "filepaths",
+    },
+  },
+  {
+    name: "--skip-verify",
+    description: "Skip verification of the CACerts presented by the server",
+  },
+];
+
 const completionSpec: Fig.Spec = {
   name: "rancher",
   description: "Rancher CLI, managing containers one UTF-8 character at a time",
   subcommands: [
+    {
+      name: "auth",
+      description: "Authentication commands for kubectl",
+      subcommands: [
+        {
+          name: "get-token",
+          description: "Authenticate and print a kubectl exec credential",
+          options: credentialOptions({
+            name: "--user-id",
+            description:
+              "Rancher user ID the kubeconfig was generated for, used to keep cached credentials apart; not verified by this command",
+            args: { name: "user-id" },
+          }),
+        },
+      ],
+    },
     {
       name: ["clusters", "cluster"],
       description: "Operations on clusters",
@@ -646,50 +705,11 @@ const completionSpec: Fig.Spec = {
     {
       name: "token",
       description: "Authenticate and generate new kubeconfig token",
-      options: [
-        {
-          name: "--server",
-          description: "Name of rancher server",
-          args: { name: "server" },
-        },
-        {
-          name: "--user",
-          description: "User ID",
-          args: { name: "user-id" },
-        },
-        {
-          name: "--cluster",
-          description: "Cluster ID",
-          args: { name: "cluster-id" },
-        },
-        {
-          name: "--auth-provider",
-          description: "Name of auth provider to use for authentication",
-          args: { name: "auth-provider" },
-        },
-        {
-          name: "--auth-flow",
-          description:
-            "Auth flow to use for OAuth providers: 'devicecode' (default) or 'authcode'",
-          args: {
-            name: "auth-flow",
-            suggestions: ["devicecode", "authcode"],
-          },
-        },
-        {
-          name: "--cacerts",
-          description: "Location of CaCerts to use",
-          args: {
-            name: "cacerts",
-            template: "filepaths",
-          },
-        },
-        {
-          name: "--skip-verify",
-          description:
-            "Skip verification of the CACerts presented by the server",
-        },
-      ],
+      options: credentialOptions({
+        name: "--user",
+        description: "User ID",
+        args: { name: "user-id" },
+      }),
       subcommands: [
         {
           name: "delete",

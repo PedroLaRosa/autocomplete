@@ -1,6 +1,7 @@
-// Oxlint v1.94.0 (npm latest / GitHub tag oxlint_v1.94.0, 2026-11-20). Source: static read of oxc-project/oxc at that tag
-// (apps/oxlint/src/command/{lint,mod,ignore}.rs bpaf definitions, output_formatter/mod.rs, crates/oxc_linter/src/table.rs for
-// the `--rules` markdown table, apps/oxlint/CHANGELOG.md). The binary was not run (sandbox forbids executing downloads).
+// Oxlint v1.96.0 (npm latest / GitHub tag oxlint_v1.96.0, 2026-12-04). Source: static read of oxc-project/oxc at that tag
+// (apps/oxlint/src/command/{lint,mod,ignore}.rs bpaf definitions, output_formatter/mod.rs, src-js/cli.ts, crates/oxc_linter/src/table.rs
+// for the `--rules` markdown table, apps/oxlint/CHANGELOG.md), diffed against oxlint_v1.94.0. The binary was not run (sandbox
+// forbids executing downloads).
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const CATEGORY_EMOJI = "📦";
@@ -197,7 +198,7 @@ const completionSpec: Fig.Spec = {
     {
       name: ["-c", "--config"],
       description:
-        "Oxlint configuration file (.json, .jsonc, or experimental .ts/.mts)",
+        "Oxlint configuration file (.json, .jsonc, .ts or .mts; JS/TS configs require running Oxlint via Node.js)",
       args: {
         name: "file",
         generators: configGenerator,

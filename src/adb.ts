@@ -1,8 +1,15 @@
-// adb 1.0.41, Android SDK Platform-Tools 37.0.1 (Homebrew android-platform-tools cask, 2026-11-20).
-// Source: AOSP packages/modules/adb client/commandline.cpp, client/adb_install.cpp, docs/user/adb.1.md read statically
-// at the 26Q2-release commit 9084198 (pinned by nmeum/android-tools 37.0.0p1) and at GrapheneOS mirror tag 2026111800
-// (client sources identical). Not run: the platform-tools 37.0.1 binary was not available, so any change made only in 37.0.1 is unchecked.
-const installOptions: Fig.Option[] = [
+// adb (Android SDK Platform-Tools) v37.0.3 (the only platform-tools package in the stable channel of
+// dl.google.com repository2-3.xml, platform-tools_r37.0.3-linux.zip; `adb version`: 1.0.41, 37.0.3-16887417,
+// 2026-12-04). Source: `adb help` of that binary, plus its unstripped adb_commandline, install_app,
+// install_multiple_app and install_multi_package disassembled for the accepted commands and flags. Cross-checked
+// with client/commandline.cpp, client/adb_install.cpp and docs/user/adb.1.md on android.googlesource.com at
+// android17-qpr2-release (26Q4 snap 9a91d7d, the newest public source; no platform-tools-37 tag exists, and it
+// predates `pair --qr`, `--deprecated-fastdeploy` and the *_dlkm sync partitions, which come from the binary),
+// and with the 37.0.3 release notes.
+// Install flags as the binary parses them: adb itself handles the streaming/incremental flags (install and
+// install-multiple) and the fast-deploy flags (install only); everything else goes to the package manager.
+// install-multi-package passes all of its flags to `pm install-create`.
+const packageManagerInstallOptions: Fig.Option[] = [
   {
     name: "-l",
     description:
@@ -42,6 +49,19 @@ const installOptions: Fig.Option[] = [
     description: "Cause the app to be installed as an ephemeral install app",
     name: "--instant",
   },
+];
+
+const partialInstallOption: Fig.Option = {
+  name: "-p",
+  description: "Partial application install (install-multiple only)",
+  args: {
+    name: "PACKAGE_NAME",
+    description:
+      "Installed package to add splits to (pm install-create -p requires it)",
+  },
+};
+
+const installModeOptions: Fig.Option[] = [
   {
     description:
       "Always push APK to device and invoke Package Manager as separate steps",
@@ -63,9 +83,19 @@ const installOptions: Fig.Option[] = [
     description: "Wait for an incremental installation to finish",
     name: "--wait",
   },
+];
+
+const fastDeployOptions: Fig.Option[] = [
   {
-    description: "Use fast deploy",
+    description:
+      "No longer installs: exits with an error; use --deprecated-fastdeploy or `android install`",
     name: "--fastdeploy",
+    deprecated: true,
+  },
+  {
+    description: "Use fast deploy (temporary; will be removed)",
+    name: "--deprecated-fastdeploy",
+    exclusiveOn: ["--incremental"],
   },
   {
     description: "Prevent use of fast deploy",
@@ -87,8 +117,9 @@ const installOptions: Fig.Option[] = [
   },
   {
     description:
-      "Locate agent files from local source build (instead of SDK location)",
+      "Locate agent files from local source build (still listed in help, but adb no longer handles it)",
     name: "--local-agent",
+    deprecated: true,
   },
 ];
 
@@ -479,12 +510,22 @@ const completionSpec: Fig.Spec = {
     {
       name: "pair",
       description: "Pair with a device for secure TCP/IP communication",
+      options: [
+        {
+          name: "--qr",
+          description:
+            "Show a QR code for the device to scan (Wireless debugging > Pair device with QR code); takes no other arguments",
+        },
+      ],
       args: [
         {
           name: "HOST[:PORT]",
+          description: "Device address (omit with --qr)",
+          isOptional: true,
         },
         {
-          name: "[PAIRING CODE]",
+          name: "PAIRING_CODE",
+          description: "Prompted for when omitted",
           isOptional: true,
         },
       ],
@@ -503,7 +544,11 @@ const completionSpec: Fig.Spec = {
         name: "PACKAGE",
         template: "filepaths",
       },
-      options: installOptions,
+      options: [
+        ...packageManagerInstallOptions,
+        ...installModeOptions,
+        ...fastDeployOptions,
+      ],
     },
     {
       name: "install-multiple",
@@ -515,11 +560,9 @@ const completionSpec: Fig.Spec = {
         isVariadic: true,
       },
       options: [
-        {
-          name: "-p",
-          description: "Partial application install (install-multiple only)",
-        },
-        ...installOptions,
+        partialInstallOption,
+        ...packageManagerInstallOptions,
+        ...installModeOptions,
       ],
     },
     {
@@ -531,13 +574,7 @@ const completionSpec: Fig.Spec = {
         template: "filepaths",
         isVariadic: true,
       },
-      options: [
-        {
-          name: "-p",
-          description: "Partial application install (install-multiple only)",
-        },
-        ...installOptions,
-      ],
+      options: [partialInstallOption, ...packageManagerInstallOptions],
     },
     {
       name: "shell",
@@ -658,6 +695,9 @@ const completionSpec: Fig.Spec = {
             name: "odm",
           },
           {
+            name: "odm_dlkm",
+          },
+          {
             name: "oem",
           },
           {
@@ -667,10 +707,16 @@ const completionSpec: Fig.Spec = {
             name: "system",
           },
           {
+            name: "system_dlkm",
+          },
+          {
             name: "system_ext",
           },
           {
             name: "vendor",
+          },
+          {
+            name: "vendor_dlkm",
           },
         ],
       },
@@ -775,12 +821,13 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "attach",
-      description: "Attach a detached USB device (libusb backend only)",
+      description:
+        "Attach a detached USB device (libusb backend only, ADB_LIBUSB=1)",
     },
     {
       name: "detach",
       description:
-        "Detach from a USB device to allow use by other processes (libusb backend only)",
+        "Detach from a USB device to allow use by other processes (libusb backend only, ADB_LIBUSB=1)",
     },
     {
       name: "features",

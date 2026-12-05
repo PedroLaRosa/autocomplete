@@ -1,6 +1,6 @@
-// Nhost CLI v1.53.0 (GitHub release cli@1.53.0 of nhost/nhost, 2026-11-12).
-// Source: urfave/cli command definitions in cli/main.go and cli/cmd/**, and
-// the generated docs/src/content/docs/reference/cli/commands.mdx
+// Nhost CLI v1.54.0 (GitHub release cli@1.54.0 of nhost/nhost, 2026-12-04).
+// Source: urfave/cli command definitions in cli/main.go and cli/cmd/** at
+// tag cli@1.54.0, and the generated docs/src/content/docs/reference/cli/commands.mdx
 
 const subdomain = (
   description = "Project's subdomain to operate on, defaults to linked project"
@@ -345,6 +345,10 @@ const completionSpec: Fig.Spec = {
         { name: "store", description: "No-op", hidden: true },
         { name: "erase", description: "No-op", hidden: true },
       ],
+    },
+    {
+      name: "info",
+      description: "Show the signed-in user and the linked project",
     },
     {
       name: "mcp",

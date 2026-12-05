@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -56,7 +56,7 @@ const optDisplayName: Fig.Option = {
   args: { name: "display-name" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -190,7 +190,7 @@ const optCapacityTopologyId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
 };
@@ -220,10 +220,6 @@ const optListingId: Fig.Option = {
 };
 const optPlatformConfig: Fig.Option = {
   name: "--platform-config",
-  args: { name: "json" },
-};
-const optSourceDetails: Fig.Option = {
-  name: "--source-details",
   args: { name: "json" },
 };
 const optWaitForState4: Fig.Option = {
@@ -272,6 +268,10 @@ const optShape: Fig.Option = {
   name: "--shape",
   description: "The shape of the instance",
   args: { name: "shape" },
+};
+const optSourceDetails: Fig.Option = {
+  name: "--source-details",
+  args: { name: "json" },
 };
 const optTimeMaintenanceRebootDue: Fig.Option = {
   name: "--time-maintenance-reboot-due",
@@ -374,7 +374,7 @@ const optClusterPlacementGroupId: Fig.Option = {
   args: { name: "cluster-placement-group-id" },
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment you want the image to be created in",
   args: { name: "compartment-id" },
@@ -622,7 +622,12 @@ const completionSpec: Fig.Spec = {
             optAgentConfig,
             optShape2,
             optShapeConfig,
-            optSourceDetails,
+            {
+              name: "--source-details",
+              description:
+                "Use this parameter to specify whether a boot volume or an image should be used to launch a new instance",
+              args: { name: "json" },
+            },
             optLaunchVolumeAttachments,
             optIsPvEncryptionInTransitEnabled,
             optPlatformConfig,
@@ -1128,36 +1133,6 @@ const completionSpec: Fig.Spec = {
               args: { name: "action" },
               isRequired: true,
             },
-            {
-              name: "--action-type",
-              description: "The type of power action to perform",
-              args: { name: "action-type" },
-              isRequired: true,
-            },
-            optIfMatch,
-            optWaitForState2,
-            optMaxWaitSeconds,
-            optWaitIntervalSeconds,
-            optFromJson,
-          ],
-        },
-        {
-          name: "get-windows-initial-creds",
-          description: "Gets the generated credentials for the instance",
-          options: [optInstanceId, optFromJson],
-        },
-        {
-          name: "instance-action",
-          description:
-            "Performs one of the following power actions on the specified instance",
-          options: [
-            optInstanceId,
-            {
-              name: "--action",
-              description: "The action to perform on the instance",
-              args: { name: "action" },
-              isRequired: true,
-            },
             optIfMatch,
             optWaitForState2,
             optMaxWaitSeconds,
@@ -1170,8 +1145,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--delete-local-storage",
-              description:
-                "For bare metal instances that have local storage, this must be set to true to verify that the local storage",
+              description: "For bare metal instances that have local storage",
               args: { name: "boolean", suggestions: ["true", "false"] },
             },
             {
@@ -1182,6 +1156,11 @@ const completionSpec: Fig.Spec = {
             },
             optFromJson,
           ],
+        },
+        {
+          name: "get-windows-initial-creds",
+          description: "Gets the generated credentials for the instance",
+          options: [optInstanceId, optFromJson],
         },
         {
           name: "list-vnics",
@@ -1302,7 +1281,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the instance's compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1328,7 +1307,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optInstanceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the instance to",
               args: { name: "compartment-id" },
@@ -1403,7 +1382,15 @@ const completionSpec: Fig.Spec = {
             {
               name: "--type",
               description: "The type of volume",
-              args: { name: "type" },
+              args: {
+                suggestions: [
+                  "service_determined",
+                  "emulated",
+                  "iscsi",
+                  "paravirtualized",
+                  "nvme",
+                ],
+              },
               isRequired: true,
             },
             optVolumeId,
@@ -1440,8 +1427,6 @@ const completionSpec: Fig.Spec = {
           description:
             "Lists the volume attachments in the specified compartment",
           options: [
-            optCompartmentId2,
-            optInstanceId2,
             optAvailabilityDomain,
             optLimit,
             optPage,
@@ -1453,6 +1438,8 @@ const completionSpec: Fig.Spec = {
             optAll,
             optPageSize,
             optFromJson,
+            optInstanceId2,
+            optCompartmentId2,
           ],
         },
         {
@@ -1712,7 +1699,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optComputeGpuMemoryClusterId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the compute GPU memory cluster to",
               args: { name: "compartment-id" },
@@ -1734,7 +1721,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the compute GPU Memory Cluster. compartment",
               args: { name: "compartment-id" },
@@ -1982,6 +1969,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "get-plink-connection-string",
+          description:
+            "Gets the plink command for starting an SSH tunnel on Windows which will allow VNC connections to the instance",
           options: [
             {
               name: "--instance-console-connection-id",
@@ -1996,8 +1985,18 @@ const completionSpec: Fig.Spec = {
               args: { name: "private-key-file", template: "filepaths" },
               isRequired: true,
             },
-            { name: "--local-vnc-port", args: { name: "local-vnc-port" } },
-            { name: "--ssh-proxy-port", args: { name: "ssh-proxy-port" } },
+            {
+              name: "--local-vnc-port",
+              description:
+                "This is the local port that you will point your VNC client at",
+              args: { name: "local-vnc-port" },
+            },
+            {
+              name: "--ssh-proxy-port",
+              description:
+                "This is the local and remote port for the SSH tunnel",
+              args: { name: "ssh-proxy-port" },
+            },
             optFromJson,
           ],
         },
@@ -2036,7 +2035,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optComputeGpuMemoryFabricId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the compute GPU memory fabric to",
               args: { name: "compartment-id" },
@@ -2151,7 +2150,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDedicatedVmHostId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the dedicated virtual machine host to",
               args: { name: "compartment-id" },
@@ -2404,7 +2403,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optImageId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the image to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2422,7 +2421,13 @@ const completionSpec: Fig.Spec = {
             optDefinedTags,
             optDisplayName3,
             optFreeformTags,
-            { name: "--image-source-details", args: { name: "json" } },
+            {
+              name: "--image-source-details",
+              description:
+                "DEPRECATED The use of the oci compute image create command to import an image from Object Storage",
+              args: { name: "json" },
+              deprecated: true,
+            },
             {
               name: "--instance-id",
               description:
@@ -2712,7 +2717,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optComputeHostId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the compute host to",
               args: { name: "compartment-id" },
@@ -2920,7 +2925,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optComputeHostGroupId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the compute host group to",
               args: { name: "compartment-id" },
@@ -2951,7 +2956,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains host group",
               args: { name: "compartment-id" },
@@ -3091,7 +3096,7 @@ const completionSpec: Fig.Spec = {
             "Generates a report of the host capacity within an availability domain that is available for you to create",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID for the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -3125,7 +3130,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optComputeClusterId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the compute cluster to",
               args: { name: "compartment-id" },
@@ -3481,7 +3486,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCapacityReservationId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the compute capacity reservation to",
               args: { name: "compartment-id" },
@@ -3500,7 +3505,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new compute capacity reservation in the specified compartment and availability domain",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the capacity reservation",
               args: { name: "compartment-id" },
@@ -3688,7 +3693,7 @@ const completionSpec: Fig.Spec = {
             "Moves a compute capacity topology into a different compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the compute capacity topology to",
               args: { name: "compartment-id" },
@@ -3720,7 +3725,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains this compute capacity topology",
               args: { name: "compartment-id" },
@@ -3903,7 +3908,7 @@ const completionSpec: Fig.Spec = {
             "Lists Compute Global Image Capability Schema in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "A filter to return only resources that match the given compartment OCID exactly",
               args: { name: "compartment-id" },
@@ -3974,7 +3979,7 @@ const completionSpec: Fig.Spec = {
             "Lists Compute Image Capability Schema in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "A filter to return only resources that match the given compartment OCID exactly",
               args: { name: "compartment-id" },
@@ -4000,7 +4005,7 @@ const completionSpec: Fig.Spec = {
             "Moves a compute image capability schema into a different compartment within the same tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the instance configuration to",
               args: { name: "compartment-id" },
@@ -4016,7 +4021,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates compute image capability schema",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the resource",
               args: { name: "compartment-id" },
@@ -4221,7 +4226,7 @@ const completionSpec: Fig.Spec = {
                 "Create a subscription for listing resource version for a compartment",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "The compartmentID for the subscription",
                   args: { name: "compartment-id" },
                   isRequired: true,

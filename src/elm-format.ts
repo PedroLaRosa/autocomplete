@@ -1,4 +1,4 @@
-// elm-format v0.8.8 (npm "latest" and GitHub tag 0.8.8, 2026-11-19). Source: src/ElmFormat/CliFlags.hs and
+// elm-format v0.8.8 (npm "latest" and GitHub tag 0.8.8, 2026-12-04). Source: src/ElmFormat/CliFlags.hs and
 // src/ElmFormat/Cli.hs at tag 0.8.8 of https://github.com/avh4/elm-format (optparse-applicative definitions read
 // statically, not run). Hidden `--json` / `--from-json` flags are marked hidden.
 const supportedElmVersions = [

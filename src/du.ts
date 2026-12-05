@@ -1,4 +1,4 @@
-// du (macOS 15.5 BSD, `man du` dated 2019-08-01, 2026-11-19). Source: apple-oss-distributions file_cmds-457.120.3 du.1 + du.c getopt string, matches the Xcode 16.4 man page; not run on macOS
+// du (macOS 26.5 BSD, file_cmds-479: newest apple-oss-distributions file_cmds tag and the distribution-macOS macos-265 pin, 2026-12-04). Source: file_cmds-479 du/du.1 (`man du` dated 2019-08-01) + du.c getopt_long string and --si long option, byte-identical to file_cmds-457.120.3 (macOS 15.5), so no option changes; not run on macOS
 const blockUnits = ["-g", "-h", "-k", "-m", "--si"];
 // Options that select the block unit override each other
 const otherUnits = (flag: string) => blockUnits.filter((f) => f !== flag);

@@ -1,4 +1,4 @@
-// StepZen CLI v0.60.0 (npm "stepzen" latest, IBM StepZen, 2026-11-19).
+// StepZen CLI v0.60.0 (npm "stepzen" latest, IBM StepZen, 2026-12-04).
 // Source: oclif.manifest.json and lib/commands/** of the npm package (commands, flags, args), not run against a StepZen account.
 // Removed since the previous spec (0.9.33): `list schemas|configurationsets` and the generators built on them (`list` now only prints a table of endpoints and needs a logged-in account), `import <pre-configured schema>`.
 // Hidden commands are kept with hidden: true (lint, transpile, validate, import openapi, import presto); hidden flags are left out.

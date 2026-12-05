@@ -1,4 +1,4 @@
-// mkdir (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 2013-03-15, 2026-11-19). Source: apple-oss-distributions/file_cmds mkdir/mkdir.1 + mkdir.c (getopt "m:pv"); GNU coreutils 9.4 `mkdir --help` for the long options and -Z/--context kept from the previous spec (GNU-only, not in macOS mkdir). Man pages and source only, not run on macOS.
+// mkdir (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 2013-03-15, 2026-12-04). Source: apple-oss-distributions/file_cmds mkdir/mkdir.1 + mkdir.c (getopt "m:pv"); GNU coreutils 9.4 `mkdir --help` for the long options and -Z/--context kept from the previous spec (GNU-only, not in macOS mkdir). Man pages and source only, not run on macOS.
 const completionSpec: Fig.Spec = {
   name: "mkdir",
   description: "Make directories",

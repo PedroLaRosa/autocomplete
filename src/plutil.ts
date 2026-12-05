@@ -1,4 +1,4 @@
-// plutil (macOS built-in tool, no standalone version; man page bundled with Xcode 27.3 beta 2, 2026-11-19).
+// plutil (macOS built-in tool, no standalone version; man page bundled with Xcode 27.3 beta 2, 2026-12-04).
 // Source: plutil(1) from the keith/xcode-man-pages mirror (commit 6ddd0b2, man page dated 2021-03-29) cross-checked with the
 // open-source Swift port in swiftlang/swift-corelibs-foundation (Sources/plutil, 2026-11-18 main); NOT a live run on macOS.
 // Added -insert/-replace/-remove/-extract/-type/-create commands, -append/-expect/-header/-n options and swift/objc formats.

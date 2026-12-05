@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -39,7 +39,7 @@ const optIfMatch: Fig.Option = {
 };
 const optId: Fig.Option = {
   name: "--id",
-  description: "Unique Vb Instance identifier. required",
+  description: "Unique Vb Instance identifier",
   args: { name: "id" },
   isRequired: true,
 };
@@ -74,13 +74,13 @@ const optAll: Fig.Option = {
   description: "Fetches all pages of results",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment Identifier",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,

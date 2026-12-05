@@ -1,4 +1,4 @@
-// chmod (macOS 15.5 BSD, man page dated 2017-01-07, synced 2026-11-19). Source: `man chmod`
+// chmod (macOS 26.5 BSD, Apple OSS file_cmds-479 per distribution-macOS macos-265 release.json, chmod.1 dated 2017-01-07, 2026-12-04). Source: apple-oss-distributions/file_cmds chmod/chmod.1 + chmod/chmod.c (getopt "ACEHILNPRVXafghinorstuvwx") at file_cmds-479, identical to file_cmds-457.120.3 (macOS 15.5); man page and source only, not run on macOS. Undocumented -n (no name translation) and the unimplemented -A/-V are left out.
 const aceArg: Fig.Arg = {
   name: "ACE",
   description:

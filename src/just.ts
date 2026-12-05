@@ -1,4 +1,4 @@
-// just v1.59.0 (GitHub release casey/just, 2026-10-15). Source: src/arguments.rs
+// just v1.59.0 (GitHub release casey/just, 2026-10-15, 2026-12-04). Source: src/arguments.rs
 // at tag 1.59.0, cross-checked with `just --help` from installed v1.58.0
 
 /**

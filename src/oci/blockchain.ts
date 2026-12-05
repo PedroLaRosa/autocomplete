@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -122,7 +122,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBlockchainPlatformId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the new compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -145,7 +145,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment Identifier",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -326,7 +326,7 @@ const completionSpec: Fig.Spec = {
             "Returns a list Blockchain Platform Instances in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -675,7 +675,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the work requests in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },

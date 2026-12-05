@@ -1,4 +1,4 @@
-// fzf-tmux v0.75.0 (wrapper script shipped with junegunn/fzf tag v0.75.0, same as the Homebrew formula, 2026-11-19).
+// fzf-tmux v0.75.0 (wrapper script shipped with junegunn/fzf tag v0.75.0, same as the Homebrew formula, 2026-12-04).
 // Source: static read of bin/fzf-tmux and man/man1/fzf-tmux.1 at that tag; everything else is passed through to fzf, so the fzf options come from ./fzf (v0.75.0). The script was not run.
 // The wrapper uses -d and -x as layout flags (so only --delimiter and --extended reach fzf) and appends --no-height and --no-tmux to fzf.
 import fzfSpec from "./fzf";

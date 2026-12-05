@@ -1,4 +1,4 @@
-// asciinema v3.2.1 (GitHub release, 2026-06-16). Source: clap definitions in
+// asciinema v3.2.1 (GitHub release, 2026-12-04). Source: clap definitions in
 // https://github.com/asciinema/asciinema/blob/v3.2.1/src/cli.rs
 
 const fileOrUrl = (name: string): Fig.Arg => ({

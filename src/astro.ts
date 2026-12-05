@@ -1,5 +1,6 @@
-// Astro v7.4.13 (npm registry latest, 2026-11-19). Source: the CLI source and help payloads shipped in the astro@7.4.13 npm package
-// (dist/cli/**) plus the @astrojs/check@0.9.12 option definitions for `astro check`; the binary itself was not run.
+// Astro v7.4.14 (npm registry latest, 2026-12-04). Source: the CLI source and help payloads shipped in the astro@7.4.14 npm package
+// (dist/cli/**, diffed against 7.4.13: no command or flag changes) plus the @astrojs/check@0.9.12 option definitions for
+// `astro check`; the binary itself was not run. The undocumented internal `--level` log flag is left out.
 const serverSubcommands = (server: string): Fig.Subcommand[] => [
   {
     name: "stop",

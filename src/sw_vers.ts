@@ -1,4 +1,4 @@
-// sw_vers (Xcode 27.2 (27B52) bundled man page, 2026-11-19). Source: sw_vers(1) HTML export from keith/xcode-man-pages
+// sw_vers (Xcode 27.2 (27B52) bundled man page, 2026-12-04). Source: sw_vers(1) HTML export from keith/xcode-man-pages
 // at the Xcode 27.2 commit (page last changed in Xcode 14.3 beta 1), read statically; not run on macOS.
 const completionSpec: Fig.Spec = {
   name: "sw_vers",

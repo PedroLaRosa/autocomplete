@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -79,13 +79,13 @@ const optSortOrder: Fig.Option = {
   args: { suggestions: ["ASC", "DESC"] },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID for the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The lock compartment ID",
   args: { name: "compartment-id" },
 };
@@ -396,7 +396,7 @@ const completionSpec: Fig.Spec = {
             "Lists email return paths in the specified compartment or emaildomain",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID for the compartment",
               args: { name: "compartment-id" },
             },
@@ -604,7 +604,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSenderId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the sender should be moved",
               args: { name: "compartment-id" },
@@ -620,7 +620,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a sender for a tenancy in a given compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the sender",
               args: { name: "compartment-id" },
@@ -785,7 +785,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optEmailIpPoolId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -810,7 +810,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment for this IpPool",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -953,7 +953,7 @@ const completionSpec: Fig.Spec = {
             "Adds recipient email addresses to the suppression list for a tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the suppression",
               args: { name: "compartment-id" },
@@ -1101,7 +1101,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optEmailDomainId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the specified resource to",
               args: { name: "compartment-id" },
@@ -1127,7 +1127,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment for this email domain",
               args: { name: "compartment-id" },
               isRequired: true,

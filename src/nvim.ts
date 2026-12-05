@@ -1,4 +1,4 @@
-// Neovim v0.12.6 (neovim/neovim stable release tag v0.12.6, 2026-10-09; checked 2026-11-19). Source: shallow clone at tag v0.12.6, read statically (not run): usage() and argument parsing in src/nvim/main.c, src/man/nvim.1, runtime/doc/starting.txt, runtime/doc/remote.txt and vim._cs_remote in runtime/lua/vim/_core/editor.lua.
+// Neovim v0.12.7 (neovim/neovim GitHub release marked Latest, tag v0.12.7 of 2026-12-01, matching the Homebrew neovim formula, 2026-12-04). Source: usage() and argument parsing in src/nvim/main.c, src/man/nvim.1, runtime/doc/starting.txt, runtime/doc/remote.txt and vim._cs_remote in runtime/lua/vim/_core/editor.lua at tag v0.12.7, read statically (not run); all byte-identical to v0.12.6, so the command line is unchanged.
 // Omitted on purpose: undocumented no-op switches (-N, -X, -f, -U, --literal, --luamod-dev) and the --remote-wait*, --remote-tab-wait*, --servername and --serverlist variants, which Nvim does not implement yet (E5600).
 const nvimRemoteFiles: Fig.Arg = {
   name: "files",

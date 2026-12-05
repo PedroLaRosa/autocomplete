@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -103,14 +103,14 @@ const optWaitForState3: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment Identifier OCID",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optMetricExtId: Fig.Option = {
   name: "--metric-ext-id",
-  description: "The OCID of the metric extension resource. required",
+  description: "The OCID of the metric extension resource",
   args: { name: "metric-ext-id" },
   isRequired: true,
 };
@@ -141,19 +141,19 @@ const optConfigId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which data is listed",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optResourceId: Fig.Option = {
   name: "--resource-id",
-  description: "The OCID of monitored resource. required",
+  description: "The OCID of monitored resource",
   args: { name: "resource-id" },
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment in which the configuration is created",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -172,7 +172,7 @@ const optCollectionSchedule2: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
@@ -245,7 +245,7 @@ const optWaitForState5: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment identifier",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -297,7 +297,7 @@ const optResourceCategory: Fig.Option = {
 };
 const optResourceTypeId: Fig.Option = {
   name: "--resource-type-id",
-  description: "The OCID of monitored resource type. required",
+  description: "The OCID of monitored resource type",
   args: { name: "resource-type-id" },
   isRequired: true,
 };
@@ -323,7 +323,7 @@ const optAlarmConditionId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId6: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which data is listed",
   args: { name: "compartment-id" },
 };
@@ -354,7 +354,7 @@ const optFields: Fig.Option = {
 };
 const optResourceTaskId: Fig.Option = {
   name: "--resource-task-id",
-  description: "The OCID of stack monitoring resource task. required",
+  description: "The OCID of stack monitoring resource task",
   args: { name: "resource-task-id" },
   isRequired: true,
 };
@@ -965,7 +965,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "resource-type" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment Identifier OCID",
               args: { name: "compartment-id" },
             },
@@ -1006,7 +1006,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "resource-type" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment Identifier OCID",
               args: { name: "compartment-id" },
             },
@@ -1068,7 +1068,7 @@ const completionSpec: Fig.Spec = {
           description: "API to create Process Set",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1166,7 +1166,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates the specified Baseline-able metric",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1341,7 +1341,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "tenancy-id" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the compartment",
               args: { name: "compartment-id" },
             },
@@ -1566,7 +1566,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the monitoringTemplate",
               args: { name: "compartment-id" },
@@ -2089,7 +2089,7 @@ const completionSpec: Fig.Spec = {
             "API to create discovery Job and submit discovery Details to agent",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of Compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -3321,7 +3321,7 @@ const completionSpec: Fig.Spec = {
             "Returns a list of stack monitoring resource tasks in the compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment for which stack monitoring resource tasks should be listed",
               args: { name: "compartment-id" },
@@ -3439,7 +3439,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--namespace",
               description:
-                "Name space to be used for OCI Native service resources discovery. required",
+                "Name space to be used for OCI Native service resources discovery",
               args: { name: "namespace" },
               isRequired: true,
             },
@@ -3488,20 +3488,20 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--agent-id",
-              description: "Management Agent Identifier OCID. required",
+              description: "Management Agent Identifier OCID",
               args: { name: "agent-id" },
               isRequired: true,
             },
             {
               name: "--handler-type",
-              description: "Type of the handler. required",
+              description: "Type of the handler",
               args: { suggestions: ["TELEGRAF", "COLLECTD"] },
               isRequired: true,
             },
             {
               name: "--is-enable",
               description:
-                "True to enable the receiver and false to disable the receiver on the agent. required",
+                "True to enable the receiver and false to disable the receiver on the agent",
               args: { name: "boolean", suggestions: ["true", "false"] },
               isRequired: true,
             },
@@ -3527,7 +3527,7 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--handler-type",
-              description: "Type of the handler. required",
+              description: "Type of the handler",
               args: { suggestions: ["TELEGRAF", "COLLECTD"] },
               isRequired: true,
             },
@@ -3597,7 +3597,7 @@ const completionSpec: Fig.Spec = {
             "Returns list of resource types accessible to the customer",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the tenancy for which monitored resource types should be listed",
               args: { name: "compartment-id" },
@@ -3838,7 +3838,7 @@ const completionSpec: Fig.Spec = {
           description: "List Defined Monitoring Templates",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the tenancy(root) for which defined monitored templates should be listed",
               args: { name: "compartment-id" },

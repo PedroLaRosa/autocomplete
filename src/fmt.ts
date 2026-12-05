@@ -1,4 +1,4 @@
-// fmt (macOS BSD fmt from Apple OSS text_cmds-199, man page dated 2020-10-29, 2026-11-19). Source: apple-oss-distributions/text_cmds fmt/fmt.1 + fmt.c (getopt string "0123456789cd:hl:mnpst:w:"). Not run on macOS.
+// fmt (macOS BSD fmt from Apple OSS text_cmds-199, man page dated 2020-10-29, 2026-12-04). Source: apple-oss-distributions/text_cmds fmt/fmt.1 + fmt.c (getopt string "0123456789cd:hl:mnpst:w:"). Not run on macOS.
 // The positional `goal [maximum]` and `-width` forms are not modelled (ambiguous with file names); use -w.
 const completionSpec: Fig.Spec = {
   name: "fmt",

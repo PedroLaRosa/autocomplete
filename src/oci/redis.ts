@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -87,7 +87,7 @@ const optSortBy: Fig.Option = {
   args: { suggestions: ["timeCreated", "displayName"] },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -147,13 +147,13 @@ const optAclString2: Fig.Option = {
   args: { name: "acl-string" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "OCI cache user compartment ID",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The unique identifier for the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -247,7 +247,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optOciCacheBackupId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment into which the backup should be moved",
                   args: { name: "compartment-id" },
@@ -271,7 +271,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "Compartment identifier",
                   args: { name: "compartment-id" },
                   isRequired: true,
@@ -460,7 +460,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optOciCacheConfigSetId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment into which the resource should be moved",
                   args: { name: "compartment-id" },
@@ -485,7 +485,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that contains the OCI Cache Config Set",
                   args: { name: "compartment-id" },
@@ -839,7 +839,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optOciCacheUserId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "OCID of the compartment into which the OCI cache user will be moved",
                   args: { name: "compartment-id" },
@@ -1058,7 +1058,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optRedisClusterId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment into which the cluster should be moved",
                   args: { name: "compartment-id" },
@@ -1114,7 +1114,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that contains the cluster",
                   args: { name: "compartment-id" },

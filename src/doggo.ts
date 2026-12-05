@@ -1,4 +1,4 @@
-// doggo v1.4.2 (Go module proxy / GitHub tag v1.4.2, 2026-11-19). Source: static read of cmd/doggo/{cli,help,completions}.go at tag v1.4.2
+// doggo v1.4.2 (Go module proxy / GitHub tag v1.4.2, 2026-12-04). Source: static read of cmd/doggo/{cli,help,completions}.go at tag v1.4.2
 // (pflag definitions, --help template and the shipped bash/zsh/fish completions); the binary was not run.
 const boolValues: Fig.Arg = {
   name: "bool",

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -59,7 +59,7 @@ const optAll: Fig.Option = {
   description: "Fetches all pages of results",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -105,7 +105,7 @@ const optBatchContextId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -203,7 +203,7 @@ const completionSpec: Fig.Spec = {
             "Lists the shapes allowed to be specified during batch context creation",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -240,7 +240,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBatchTaskEnvironmentId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the batch task environment to",
               args: { name: "compartment-id" },
@@ -369,7 +369,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBatchTaskProfileId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the batch task profile to",
               args: { name: "compartment-id" },
@@ -1126,7 +1126,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBatchContextId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the batch context to",
               args: { name: "compartment-id" },
@@ -1257,13 +1257,13 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--log-group-id",
-              description: "The OCID of the log group. required",
+              description: "The OCID of the log group",
               args: { name: "log-group-id" },
               isRequired: true,
             },
             {
               name: "--log-id",
-              description: "The OCID of the log. required",
+              description: "The OCID of the log",
               args: { name: "log-id" },
               isRequired: true,
             },

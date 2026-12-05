@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -71,7 +71,7 @@ const optDelegatedResourceAccessRequestId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -224,7 +224,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDelegationControlId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment to contain the Delegation Control",
               args: { name: "compartment-id" },
@@ -241,7 +241,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a Delegation Control",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains this Delegation Control",
               args: { name: "compartment-id" },
@@ -779,7 +779,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDelegationSubscriptionId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment to contain the Delegation Subscription",
               args: { name: "compartment-id" },
@@ -796,7 +796,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates Delegation Subscription in Delegation Control",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the Delegation Subscription",
               args: { name: "compartment-id" },

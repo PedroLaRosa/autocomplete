@@ -1,5 +1,6 @@
-// croc v11.6.5 (latest tag of schollz/croc and Homebrew formula, 2026-11-19). Source: read statically from the
-// v11.6.5 sources (src/cli/cli.go, src/cli/store.go, src/croc/croc.go, pake v3.2.1 curve list); binary not run.
+// croc v11.6.8 (latest GitHub release of schollz/croc and Homebrew formula, 2026-12-04). Source: read statically
+// from the v11.6.8 module sources on proxy.golang.org (src/cli/cli.go, src/cli/store.go, pake v3.2.1 curve
+// list), diffed against v11.6.5; binary not run.
 const proxyOptions: Fig.Option[] = [
   {
     name: "--socks5",
@@ -59,6 +60,12 @@ const completionSpec: Fig.Spec = {
           description:
             "Codephrase used to connect to relay (at least 6 characters)",
           args: { name: "codephrase" },
+        },
+        {
+          name: "--letters",
+          description:
+            "Generate three groups of eight random lowercase letters when no code is supplied",
+          exclusiveOn: ["--store"],
         },
         {
           name: "--transport",
@@ -306,7 +313,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--yes",
-      description: "Automatically agree to all prompts",
+      description:
+        "Automatically agree to file prompts; SAS comparison still requires approval",
     },
     {
       name: "--stdout",
@@ -319,6 +327,11 @@ const completionSpec: Fig.Spec = {
     {
       name: "--ask",
       description: "Make sure sender and recipient are prompted",
+    },
+    {
+      name: "--confirm",
+      description:
+        "Require both users to compare two verification words before transfer",
     },
     {
       name: "--local",
@@ -343,7 +356,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--quiet",
-      description: "Disable all output",
+      description: "Disable output except required SAS verification",
     },
     {
       name: "--disable-clipboard",
@@ -400,6 +413,11 @@ const completionSpec: Fig.Spec = {
       name: "--pass",
       description: 'Password for the relay (default: "pass123")',
       args: { name: "password" },
+    },
+    {
+      name: "--web-url",
+      description: "Web client origin for the receive link and QR code",
+      args: { name: "url", default: "https://getcroc.com" },
     },
     ...proxyOptions,
     {

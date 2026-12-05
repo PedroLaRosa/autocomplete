@@ -1,5 +1,5 @@
 // Rojo v7.7.1 (GitHub release, 2026-10-02). Source: clap structs in
-// rojo-rbx/rojo src/cli/*.rs at tag v7.7.1, 2026-11-19
+// rojo-rbx/rojo src/cli/*.rs at tag v7.7.1, 2026-12-04
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const robloxFiles = filepaths({

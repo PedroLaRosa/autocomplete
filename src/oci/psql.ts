@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -88,7 +88,7 @@ const optOdspInsightDetails: Fig.Option = {
   args: { name: "json" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment that contains the database system",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -197,7 +197,7 @@ const optBackupId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -344,7 +344,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBackupId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Target compartment to place a new backup",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -378,7 +378,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBackupId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the backup will be moved",
               args: { name: "compartment-id" },
@@ -402,7 +402,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the backup",
               args: { name: "compartment-id" },
@@ -587,7 +587,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optConfigurationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the configuration will be moved",
               args: { name: "compartment-id" },
@@ -608,7 +608,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the configuration",
               args: { name: "compartment-id" },
@@ -743,7 +743,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDbSystemId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the database system should be moved",
               args: { name: "compartment-id" },

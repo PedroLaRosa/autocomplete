@@ -1,13 +1,16 @@
-// Atuin v18.25.0 (GitHub release atuinsh/atuin, tag v18.25.0 of 2026-11-20,
-// also the latest on crates.io and Homebrew, 2026-11-20). Source: clap derives
-// in crates/atuin/src/command, crates/atuin-ai and crates/atuin-pty-proxy at
-// tag v18.25.0 (read statically and diffed against v18.24.8, the binary was not
-// run), help text from crates/atuin/i18n/en-US/atuin.ftl.
-// Default features (client, sync, daemon, ai, pty-proxy, octavo) plus
-// self-update (`atuin update`, official installer builds only).
+// Atuin v18.26.0 (crates.io max_stable_version and GitHub release "Latest",
+// tag v18.26.0 of 2026-12-03, also Homebrew, 2026-12-04). Source: clap derives
+// in the atuin, atuin-ai and atuin-pty-proxy crates and the harness list in
+// atuin-common, v18.26.0 crate sources (read statically and diffed against
+// v18.25.0, the binary was not run), help text from i18n/en-US/atuin.ftl.
+// Default features (client, sync, check-update, daemon, ai, pty-proxy, octavo)
+// plus self-update (`atuin update`, official installer builds only).
 // Commands that upstream hides and that only print "now part of `atuin setup`"
 // (`hook install`, `mcp install`, `config enable|disable`, `threads enable`)
-// are left out; so are hidden flags (`setup --hub|--backfill|--upload-threads`).
+// are left out, as are the `__internal` plumbing commands; so are hidden flags
+// (`setup --hub|--teams|--backfill|--upload-threads`, the no-op
+// `init --disable-ai`, `resume --keymap-mode|--shell-widget`). The key flags
+// `atuin init` hid in v18.26.0 are kept as deprecated: old init lines use them.
 
 // Agent harnesses known to `atuin threads --harness`
 const harnesses: Fig.Suggestion[] = [
@@ -21,16 +24,27 @@ const harnesses: Fig.Suggestion[] = [
   { name: "opencode" },
   { name: "pi" },
   { name: "omp" },
+  { name: ["vibe", "mistral-vibe"] },
+  { name: ["antigravity", "agy"] },
 ];
 
 // Agents `atuin resume --in` can write a session for (every harness but amp)
 const continueTargets = harnesses.filter((harness) => harness.name !== "amp");
 
-// Agents `atuin hook` and `atuin setup --agents` take, with copilot's aliases
+// Agents `atuin setup --agents` takes, with copilot's aliases
 const agents: Fig.Suggestion[] = harnesses.map((harness) =>
   harness.name === "copilot"
     ? { name: ["copilot", "github-copilot", "copilot-cli"] }
     : harness
+);
+
+// Agents `atuin hook` reads the hooks of: vibe and antigravity offer none
+const hookAgents = agents.filter(
+  (agent) =>
+    !(
+      Array.isArray(agent.name) &&
+      ["vibe", "antigravity"].includes(agent.name[0])
+    )
 );
 
 // `--<flag>` and `--no-<flag>`, as `atuin setup` has them
@@ -146,6 +160,34 @@ const styleOption: Fig.Option = {
   },
 };
 
+// `--style` of `history list|last` and `search`: JSON with every field
+const historyStyleOption = (conflicts: string[]): Fig.Option => ({
+  name: "--style",
+  description: "Print each entry as JSON, with all of its fields",
+  exclusiveOn: conflicts,
+  args: {
+    name: "STYLE",
+    suggestions: [
+      {
+        name: "json",
+        description: "A single JSON array of history entries",
+      },
+      {
+        name: "ndjson",
+        description: "Newline-delimited JSON: one history entry per line",
+      },
+    ],
+  },
+});
+
+// A captured thread, as `threads show|status` and `hub` take it
+const threadArg: Fig.Arg = {
+  name: "ID|latest",
+  description:
+    "Id (its last 8 digits are enough) or harness id (a unique prefix is enough), or `latest` for the most recently active thread",
+  suggestions: ["latest"],
+};
+
 const harnessOption = (description: string): Fig.Option => ({
   name: "--harness",
   description,
@@ -218,13 +260,48 @@ const threadsSubcommands: Fig.Subcommand[] = [
   {
     name: "list",
     description: "List captured threads, newest first",
-    options: [styleOption],
+    options: [
+      {
+        name: "--workspace",
+        description:
+          "Only threads whose working directory is at or under this one",
+        args: { name: "DIR", template: "folders" },
+      },
+      {
+        name: "--since",
+        description:
+          "Only threads active at or after this time, as RFC 3339 (`2026-11-27T18:00:00Z`)",
+        args: { name: "TIME" },
+      },
+      {
+        name: "--limit",
+        description: "At most this many threads, the most recently active",
+        args: { name: "N" },
+      },
+      {
+        name: "--exclude-subagents",
+        description: "Leave out the threads of subagents",
+      },
+      {
+        name: "--this-host",
+        description:
+          "Only threads captured on this machine, with those from before Atuin recorded where each was",
+      },
+      styleOption,
+    ],
   },
   {
     name: "show",
     description:
       "Show a thread and its messages. Accepts an id, a harness id or `latest`",
-    args: { name: "ID|latest", suggestions: ["latest"] },
+    args: threadArg,
+    options: [styleOption],
+  },
+  {
+    name: "status",
+    description:
+      "Show whether a thread is captured, and who can open it on Atuin Hub",
+    args: threadArg,
     options: [styleOption],
   },
   {
@@ -421,6 +498,17 @@ const completionSpec: Fig.Spec = {
         formatOption(
           "{command}, {directory}, {duration}, {user}, {host}, {time}, {exit} and {relativetime}"
         ),
+        historyStyleOption([
+          "--interactive",
+          "-i",
+          "--human",
+          "--cmd-only",
+          "--format",
+          "-f",
+          "--print0",
+          "--delete",
+          "--delete-it-all",
+        ]),
         {
           name: "--inline-height",
           description:
@@ -723,6 +811,13 @@ const completionSpec: Fig.Spec = {
             formatOption(
               "{command}, {directory}, {duration}, {user}, {host}, {author}, {intent}, {exit}, {time}, {session}, and {uuid}"
             ),
+            historyStyleOption([
+              "--human",
+              "--cmd-only",
+              "--format",
+              "-f",
+              "--print0",
+            ]),
           ],
         },
         {
@@ -737,6 +832,7 @@ const completionSpec: Fig.Spec = {
             formatOption(
               "{command}, {directory}, {duration}, {user}, {host}, {author}, {intent}, {time}, {session}, {uuid} and {relativetime}"
             ),
+            historyStyleOption(["--human", "--cmd-only", "--format", "-f"]),
           ],
         },
         {
@@ -838,9 +934,19 @@ const completionSpec: Fig.Spec = {
           "Leave the up arrow to your shell"
         ),
         ...setupToggle(
+          "ai-resume",
+          "Resume agent threads with ctrl-t",
+          "Leave ctrl-t to your shell"
+        ),
+        ...setupToggle(
           "mcp",
           "Let your agents search Atuin over MCP",
           "Don't let your agents search Atuin over MCP"
+        ),
+        ...setupToggle(
+          "mods",
+          "Install Atuin's mod in the agents that have Atuin's hooks",
+          "Take Atuin's mod out of your agents"
         ),
         ...setupToggle(
           "daemon",
@@ -852,6 +958,32 @@ const completionSpec: Fig.Spec = {
           description:
             "Where to sync: `cloud`, `off`, or your own server's address",
           args: { name: "cloud|off|URL", suggestions: ["cloud", "off"] },
+        },
+        {
+          name: "--sync-mode",
+          description:
+            "How to sync encrypted records: `full`, `upload`, `download`, or `off`",
+          args: {
+            name: "full|upload|download|off",
+            suggestions: [
+              {
+                name: "full",
+                description:
+                  "Upload this machine's records and download records from other machines",
+              },
+              {
+                name: "upload",
+                description:
+                  "Upload this machine's records without downloading records from other machines",
+              },
+              {
+                name: "download",
+                description:
+                  "Download records from other machines without uploading this machine's records",
+              },
+              { name: "off", description: "Do not sync encrypted records" },
+            ],
+          },
         },
       ],
     },
@@ -865,16 +997,21 @@ const completionSpec: Fig.Spec = {
       options: [
         {
           name: "--disable-ctrl-r",
-          description: "Disable the binding of CTRL-R to atuin",
+          description:
+            "Don't bind ctrl-r to Atuin; use the `bind_ctrl_r` setting or `atuin setup --no-ctrl-r` instead",
+          deprecated: true,
         },
         {
           name: "--disable-up-arrow",
-          description: "Disable the binding of the Up Arrow key to atuin",
+          description:
+            "Don't bind the up arrow to Atuin; use the `bind_up_arrow` setting or `atuin setup --no-up-arrow` instead",
+          deprecated: true,
         },
         {
           name: "--bind-ai-resume",
           description:
-            "Bind CTRL-] to atuin threads resume (zsh, bash and fish; off by default: it replaces the shell's own binding)",
+            "Bind ctrl-t to `atuin threads resume`; use the `bind_ai_resume` setting or `atuin setup --ai-resume` instead",
+          deprecated: true,
         },
       ],
     },
@@ -1295,7 +1432,7 @@ const completionSpec: Fig.Spec = {
       args: {
         name: "AGENT",
         description: "Which agent's hook format to parse",
-        suggestions: agents,
+        suggestions: hookAgents,
       },
     },
     {
@@ -1321,6 +1458,31 @@ const completionSpec: Fig.Spec = {
       description:
         "Search, read and resume your coding agents' captured threads",
       subcommands: threadsSubcommands,
+    },
+    {
+      name: "hub",
+      description: "Manage who can open your threads on Atuin Hub",
+      subcommands: [
+        {
+          name: "unshare",
+          description:
+            "Stop sharing a thread: close it to every organization, revoke its links, and keep it from being shared again",
+          args: threadArg,
+          options: [styleOption],
+        },
+        {
+          name: "share",
+          description:
+            "Share a thread by link: print a link that opens it on Atuin Hub to whoever has it, making one if it has none",
+          args: threadArg,
+        },
+        {
+          name: "label",
+          description:
+            "Put labels on a thread on Atuin Hub, by name, making each you have none of",
+          args: [threadArg, { name: "LABEL", isVariadic: true }],
+        },
+      ],
     },
     {
       name: "resume",
@@ -1438,6 +1600,28 @@ const completionSpec: Fig.Spec = {
             },
           ],
         },
+        {
+          name: "orgs",
+          description:
+            "Show which organizations the threads in a directory are shared with, and the config file that decides it",
+          args: {
+            name: "DIR",
+            description: "The directory to look up, the current one by default",
+            isOptional: true,
+            template: "folders",
+          },
+          options: [
+            {
+              name: "--style",
+              description: "How the answer is printed",
+              args: {
+                name: "STYLE",
+                default: "plain",
+                suggestions: ["plain", "json"],
+              },
+            },
+          ],
+        },
       ],
     },
     {
@@ -1519,6 +1703,12 @@ const completionSpec: Fig.Spec = {
     {
       name: "uuid",
       description: "Generate a UUID",
+      hidden: true,
+    },
+    {
+      name: "gen-reference",
+      description:
+        "Print the command tree and config schema as JSON, for the docs site's reference",
       hidden: true,
     },
     {

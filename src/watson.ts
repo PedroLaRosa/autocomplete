@@ -1,7 +1,7 @@
-// Watson v2.1.0 (latest release: PyPI td-watson 2.1.0 / GitHub jazzband/Watson tag 2.1.0, 2022-05-16, 2026-11-20).
-// Source: read statically (not run) from a shallow clone of jazzband/Watson: watson/cli.py (click definitions),
-// watson/autocompletion.py and docs/user-guide/configuration.md. Master only differs from the 2.1.0 tag by the
-// behavior of `start --at` with a running frame (no flag changes). No release since 2.1.0.
+// Watson v3.0.2 (latest release: PyPI td-watson 3.0.2, 2026-11-26, 2026-12-04). Source: introspected the click
+// command tree of td-watson 3.0.2 installed from PyPI (watson/cli.py), checked against `watson --help` and
+// docs/user-guide/configuration.md from the 3.0.2 sdist. The project moved to jmaupetit/Watson; 3.0.x changed no
+// commands or flags since 2.1.0 (only help texts, and `start --at` now stops a running frame at the given time).
 
 const projectIcon = "🗂";
 const tagIcon = "🏷";
@@ -229,7 +229,7 @@ const rangeOptions = (
     },
     {
       name: ["--to", "-t"],
-      description: `The date at which the ${what} should stop (inclusive). Defaults to tomorrow`,
+      description: `The date at which the ${what} should stop (inclusive). Defaults to today`,
       ...exclusive,
       args: dateTimeArg(exampleDateTime),
     },
@@ -309,52 +309,52 @@ const completionSpec: Fig.Spec = {
             {
               name: "backend.url",
               description:
-                "This is the API root url of your repository, e.g. https://my.server.com/api/",
+                "This is the API root URL of your server, e.g. https://my.server.com/api/",
             },
             {
               name: "backend.token",
               description:
-                "To authenticate watson as an API client, once generated, you will need to set up your API token in your configuration, e.g. 7e329263e329",
+                "The API token used to authenticate Watson as a client of your server, e.g. 7e329263e329",
             },
             {
               name: "options.confirm_new_project",
               description:
-                "If true, the user will be asked for confirmation before creating a new project. The option can be overriden in the command line with --confirm-new-project flag. Default: false",
+                "If true, the user will be asked for confirmation before creating a new project. When this option is false, you can still ask for confirmation on a single command with the --confirm-new-project flag. Default: false",
             },
             {
               name: "options.confirm_new_tag",
               description:
-                "If true, the user will be asked for confirmation before creating a new tag. The option can be overriden in the command line with --confirm-new-tag flag. Default: false",
+                "If true, the user will be asked for confirmation before creating a new tag. When this option is false, you can still ask for confirmation on a single command with the --confirm-new-tag flag. Default: false",
             },
             {
               name: "options.date_format",
               description:
-                "Globally configure how dates should be formatted. All python’s strftime directives are supported. Default: %Y.%m.%d",
+                "Configure how the date is displayed by the status command. All Python strftime directives are supported. Default: %Y.%m.%d",
             },
             {
               name: "options.log_current",
               description:
-                "If true, the output of the log command will include the currently running frame (if any) by default. The option can be overridden on the command line with the -c/-C resp. --current/--no-current flags. Default: false",
+                "If true, the output of the log command will include the currently running frame (if any) by default. The option can be overridden on the command line with the -c/-C or --current/--no-current flags. Default: false",
             },
             {
               name: "options.pager",
               description:
-                "If true, the output of the log and report command will be run through a pager by default. The option can be overridden on the command line with the -g/-G or --pager/--no-pager flags. If other commands output in colour, but log or report do not, try disabling the pager. Default: true",
+                "If true, the output of the log, report and aggregate commands will be run through a pager by default. The option can be overridden on the command line with the -g/-G or --pager/--no-pager flags. If other commands output in color, but these commands do not, try disabling the pager. Default: true",
             },
             {
               name: "options.report_current",
               description:
-                "If true, the output of the report command will include the currently running frame (if any) by default. The option can be overridden on the command line with the -c/-C resp. --current/--no-current flags. Default: false",
+                "If true, the output of the report and aggregate commands will include the currently running frame (if any) by default. The option can be overridden on the command line with the -c/-C or --current/--no-current flags. Default: false",
             },
             {
               name: "options.reverse_log",
               description:
-                "If true, the output of the log command will reverse the order of the days to display the latest day’s entries on top and the oldest day’s entries at the bottom. The option can be overridden on the command line with the -r/-R resp. --reverse/--no-reverse flags. Default: true",
+                "If true, the output of the log command will reverse the order of the days to display the latest day’s entries on top and the oldest day’s entries at the bottom. The option can be overridden on the command line with the -r/-R or --reverse/--no-reverse flags. Default: true",
             },
             {
               name: "options.stop_on_start",
               description:
-                "If true, starting a new project will stop running projects. Default false",
+                "If true, starting a new project will stop running projects. Default: false",
             },
             {
               name: "options.stop_on_restart",
@@ -364,12 +364,12 @@ const completionSpec: Fig.Spec = {
             {
               name: "options.time_format",
               description:
-                "Globally configure how time should be formatted. All python’s strftime directives are supported. Default: %H:%M:%S%z",
+                "Configure how the time is displayed by the status command. All Python strftime directives are supported. Default: %H:%M:%S%z",
             },
             {
               name: "options.week_start",
               description:
-                "Globally configure which day corresponds to the start of a week. Allowable values are monday, tuesday, wednesday, thursday, friday, saturday, and sunday. Default: monday",
+                "Globally configure which day corresponds to the start of a week. Allowed values are monday, tuesday, wednesday, thursday, friday, saturday, and sunday. Default: monday",
             },
           ],
         },
@@ -429,7 +429,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "merge",
       description:
-        "Perform a merge of the existing frames with a conflicting frames file.  When storing the frames on a file hosting service, there is the possibility that the frame file goes out-of-sync due to one or more of the connected clients going offline. This can cause the frames to diverge",
+        "Perform a merge of the existing frames with a conflicting frames file. When storing the frames on a file hosting service, there is the possibility that the frame file goes out-of-sync due to one or more of the connected clients going offline. This can cause the frames to diverge",
       args: {
         name: "FRAMES_WITH_CONFLICT",
         description: "Path to the conflicting frames file",
@@ -450,7 +450,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "remove",
       description:
-        "Remove a frame. You can specify the frame either by id or by position (ex: -1 for the last frame)",
+        "Remove a frame. You can specify the frame either by id or by position (e.g. -1 for the last frame)",
       args: {
         name: "ID",
         generators: listFrames,

@@ -1,5 +1,5 @@
-// find (macOS 15 BSD find, shell_cmds-326, man page dated 2023-12-22, 2026-11-19). Source: find/find.1 and find/option.c from the apple-oss-distributions/shell_cmds mirror (man page + source, not a live run on macOS).
-// Primaries and operators are listed as options (single-dash, so flagsArePosixNoncompliant); GNU-only primaries that BSD find lacks (-printf, -fprint, -xtype, ...) are intentionally not listed.
+// find (macOS BSD find, shell_cmds-329 from the apple-oss-distributions/shell_cmds tags, man page dated 2023-12-22, 2026-12-04). Source: find/find.1, find/option.c, find/main.c and find/function.c at the shell_cmds-329 tag (man page + source, not a live run on macOS); every find/ source file is byte-identical to shell_cmds-326.
+// Primaries and operators are listed as options (single-dash, so flagsArePosixNoncompliant); GNU-only primaries that BSD find lacks (-printf, -fprint, -xtype, ...) are intentionally not listed, nor is the undocumented -type w (whiteout).
 const numberArg: Fig.Arg = { name: "n" };
 
 const timeUnitsArg: Fig.Arg = {

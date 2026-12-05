@@ -1,7 +1,8 @@
-// Electron v45.4.1 (npm "latest" dist-tag and git tag v45.4.1, 2026-11-19).
-// Source: default_app/main.ts (CLI parsing and usage text) and docs/api/command-line-switches.md at tag v45.4.1,
+// Electron v45.6.1 (npm "latest" dist-tag and git tag v45.6.1, 2026-12-04).
+// Source: default_app/main.ts (CLI parsing and usage text) and docs/api/command-line-switches.md at tag v45.6.1,
 // read statically from raw.githubusercontent.com; the electron binary was not downloaded or run.
-// Chromium switches that are not listed in the Electron docs are deliberately not included.
+// Chromium switches that are not listed in the Electron docs are deliberately not included, nor are
+// the undocumented -repl alias of --interactive and the internal --test-type=webdriver switch.
 
 // Electron/Chromium switches only accept their value as --switch=value
 const switchWithValue = (

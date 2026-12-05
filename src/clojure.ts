@@ -1,5 +1,6 @@
-// Clojure CLI v1.12.7.1681 (GitHub tag clojure/brew-install, 2026-11-18). Source:
-// help text and option parser in src/main/resources/clojure/install/clojure
+// Clojure CLI v1.12.8.1686 (clojure/brew-install CHANGELOG + Homebrew formula, 2026-12-04). Source:
+// help text and option parser in src/main/resources/clojure/install/clojure at tag 1.12.8.1686
+// (unchanged since 1.12.7.1681), plus clojure.main init/main opts from Clojure 1.12.8
 /**
  * Adds brackets to some content.
  *

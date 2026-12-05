@@ -1,8 +1,8 @@
-// Letta Code v0.34.77 (npm "latest" of @letta-ai/letta-code, 2026-12-01). Source: `letta --help` and
+// Letta Code v0.34.89 (npm "latest" of @letta-ai/letta-code, 2026-12-04). Source: `letta --help` and
 // `letta <cmd> --help` on every subcommand, plus the parseArgs tables in src/cli/args.ts,
-// src/cli/subcommands/router.ts and src/cli/subcommands/** at the v0.34.77 tag.
+// src/cli/subcommands/router.ts and src/cli/subcommands/** (incl. mcp-io.ts) at the v0.34.89 tag.
 // Flags that --help omits but the parser accepts (-C/--conversation, --permission-mode, --yolo, --tools,
-// cron add --name/--description, ...) come from those tables.
+// messages --compact, ...) come from those tables.
 // Not listed: `--run` (parsed, never read), `memory resolve` (still in root help, no longer handled),
 // `teleport back` (always errors). Model handles depend on the backend and need auth, so no generator.
 
@@ -58,6 +58,27 @@ const includeErrors: Fig.Option = {
   name: "--include-errors",
   description: "Include messages from failed steps",
 };
+
+const compact: Fig.Option = {
+  name: "--compact",
+  description: "Print compact JSON with up to 500-character message previews",
+};
+
+// `mcp call` and `mcp watch` read tool/event arguments the same way
+const toolArgs: Fig.Option[] = [
+  {
+    name: "--args",
+    description: "JSON object passed to a tool",
+    args: { name: "json" },
+    exclusiveOn: ["--args-file"],
+  },
+  {
+    name: "--args-file",
+    description: "Read tool arguments from a file; use - for stdin",
+    args: { name: "path", template: "filepaths" },
+    exclusiveOn: ["--args"],
+  },
+];
 
 const value = (
   name: string | string[],
@@ -463,7 +484,7 @@ const completionSpec: Fig.Spec = {
           options: [
             value(
               "--reasoning",
-              "Use a level advertised by model list for this model",
+              "Set a reasoning level supported by the selected model",
               "level"
             ),
             value(
@@ -566,6 +587,7 @@ const completionSpec: Fig.Spec = {
               'Conversation ID to search; "default" requires an agent',
               "--conversation-id"
             ),
+            compact,
           ],
         },
         {
@@ -604,6 +626,7 @@ const completionSpec: Fig.Spec = {
               "Client-side filter: before this date (ISO format)",
               "date"
             ),
+            compact,
           ],
         },
         {
@@ -661,6 +684,10 @@ const completionSpec: Fig.Spec = {
       ],
       subcommands: [
         {
+          name: "serve",
+          description: "Run a stdio MCP relay for caller-scoped Cloud tools",
+        },
+        {
           name: "list",
           description: "List MCP servers available to the agent",
         },
@@ -703,16 +730,43 @@ const completionSpec: Fig.Spec = {
           description:
             "Call one exact tool name and print an MCP CallToolResult",
           args: { name: "tool-name" },
+          options: toolArgs,
+        },
+        {
+          name: "events",
+          description: "List MCP event types on a configured server",
+          args: { name: "server" },
+        },
+        {
+          name: "watch",
+          description:
+            "Subscribe to an event and stream JSON lines until stopped",
+          args: [{ name: "server" }, { name: "event" }],
           options: [
+            ...toolArgs,
             {
-              ...value("--args", "JSON object passed to a tool", "json"),
-              exclusiveOn: ["--args-file"],
+              name: "--delivery",
+              description: "Override delivery mode",
+              args: { name: "mode", suggestions: ["webhook", "push", "poll"] },
             },
+            value(
+              "--max-age-ms",
+              "Bound replay to this many milliseconds",
+              "n"
+            ),
+            value("--min-poll-ms", "Poll interval floor (default: 1000)", "n"),
+            value(
+              "--webhook-url",
+              "HTTPS callback forwarding to this watch (enables webhook delivery)",
+              "url"
+            ),
             {
-              name: "--args-file",
-              description: "Read tool arguments from a file; use - for stdin",
-              args: { name: "path", template: "filepaths" },
-              exclusiveOn: ["--args"],
+              ...value(
+                "--webhook-port",
+                "Local loopback receiver port (default: 8765)",
+                "n"
+              ),
+              dependsOn: ["--webhook-url"],
             },
           ],
         },
@@ -1056,8 +1110,8 @@ const completionSpec: Fig.Spec = {
           name: "add",
           description: "Add a scheduled task",
           options: [
-            value("--name", "Task name (required)", "name"),
-            value("--description", "Task description (required)", "text"),
+            value("--name", "Schedule name (required)", "name"),
+            value("--description", "Schedule description (required)", "text"),
             value("--prompt", "Prompt to send to the agent (required)", "text"),
             {
               ...value(

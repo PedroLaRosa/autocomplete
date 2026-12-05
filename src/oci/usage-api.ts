@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -11,7 +11,7 @@ const optIfMatch: Fig.Option = {
   args: { name: "if-match" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment ID in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -84,7 +84,7 @@ const optSortBy: Fig.Option = {
   args: { suggestions: ["displayName"] },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment OCID",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -133,7 +133,7 @@ const completionSpec: Fig.Spec = {
             "Creates a list of email recipients that can receive usage statements for the subscription",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The customer tenancy",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -231,7 +231,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The customer tenancy",
               args: { name: "compartment-id" },
               isRequired: true,

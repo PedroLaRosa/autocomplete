@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -1695,7 +1695,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "List the ODA Private Endpoint Attachments that belong to this compartment",
                   args: { name: "compartment-id" },
@@ -1739,7 +1739,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optOdaPrivateEndpointId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that the ODA private endpoint belongs to",
                   args: { name: "compartment-id" },
@@ -1758,7 +1758,7 @@ const completionSpec: Fig.Spec = {
                 "Starts an asynchronous job to create an ODA Private Endpoint",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that the ODA private endpoint belongs to",
                   args: { name: "compartment-id" },
@@ -1824,7 +1824,7 @@ const completionSpec: Fig.Spec = {
                 "Returns a page of ODA Private Endpoints that belong to the specified compartment",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "List the ODA Private Endpoints that belong to this compartment",
                   args: { name: "compartment-id" },
@@ -3323,7 +3323,7 @@ const completionSpec: Fig.Spec = {
             "Returns a page of work requests for the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "List the Digital Assistant instances that belong to this compartment",
               args: { name: "compartment-id" },
@@ -3374,7 +3374,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOdaInstanceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "Identifier of the compartment into which the Digital Assistant instance should be moved",
               args: { name: "compartment-id" },
@@ -3393,7 +3393,7 @@ const completionSpec: Fig.Spec = {
             "Starts an asynchronous job to create a Digital Assistant instance",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Identifier of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -3465,7 +3465,7 @@ const completionSpec: Fig.Spec = {
             "Returns a page of Digital Assistant instances that belong to the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "List the Digital Assistant instances that belong to this compartment",
               args: { name: "compartment-id" },
@@ -3582,7 +3582,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "resource-type" },
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "List the packages that belong to this compartment",
                   args: { name: "compartment-id" },

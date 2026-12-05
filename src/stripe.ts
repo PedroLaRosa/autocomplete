@@ -1,9 +1,11 @@
-// Stripe CLI v1.55.13 (latest stable git tag of stripe/stripe-cli, same as the Homebrew stripe-cli formula, 2026-11-19). Source: static read of the v1.55.13 Go sources
-// (pkg/cmd/**, pkg/requests/base.go, pkg/cmd/resources/{resources,specs}_gen.go, pkg/proxy/events_list.go, pkg/fixtures/triggers/*.json); the binary was not run
-// (downloaded binaries cannot be executed in the sync sandbox).
+// Stripe CLI v1.55.20 (Go module proxy @latest for github.com/stripe/stripe-cli, tagged 2026-12-03; also the GitHub "Latest" release and the Homebrew stripe-cli
+// formula, 2026-12-04). Source: static read of the v1.55.20 Go sources from the module proxy, diffed against v1.55.13 (pkg/cmd/**, pkg/requests/base.go,
+// pkg/cmd/resources/{resources,specs}_gen.go, pkg/proxy/events_list.go, pkg/fixtures/triggers/*.json; the generated resource specs, trigger fixtures and event list
+// are unchanged since v1.55.13); the binary was not run (downloaded binaries cannot be executed in the sync sandbox).
 // Resource commands (stripe customers create, stripe v2 core accounts ..., stripe preview v2 ...) are generated from specs_gen.go with a script: every operation is
 // listed, with all top-level request parameters plus the required / most-common nested ones as flags. Other nested parameters still work with --parent[child]=value
-// or -d "parent[child]=value".
+// or -d "parent[child]=value". Since v1.55.20 underscore spellings of top-level parameter flags (--payment_method for --payment-method) are also accepted; only
+// the hyphenated names are listed.
 // Not covered: hidden internal commands (daemon, postinstall, reauth), commands removed in v1.51 (samples, serve, status, terminal quickstart) and the sub-commands of
 // the apps / generate / projects / pay / directory / tools plugins, which are defined by the plugins themselves.
 // The CLI registers both a top-level "reporting" (Sigma query-runs) and the generated v1 "reporting" namespace (report_runs, report_types) under the same name;
@@ -1889,6 +1891,12 @@ const getOptions: Fig.Option[] = [
   startingAfterOption,
   endingBeforeOption,
 ];
+
+// stripe sandboxes create / list / delete
+const sandboxShowHeadersOption: Fig.Option = {
+  name: ["-s", "--show-headers"],
+  description: "Show request and response headers for managed sandbox requests",
+};
 
 // get / post / delete, also available as `stripe preview get|post|delete`
 const requestCommands = (preview: boolean): Fig.Subcommand[] => {
@@ -30895,6 +30903,7 @@ const completionSpec: Fig.Spec = {
               name: "--non-interactive",
               description: "Print output directly without waiting for input",
             },
+            sandboxShowHeadersOption,
           ],
         },
         {
@@ -30910,11 +30919,13 @@ const completionSpec: Fig.Spec = {
               description: "Skip the confirmation prompt",
               isDangerous: true,
             },
+            sandboxShowHeadersOption,
           ],
         },
         {
           name: "list",
           description: "List sandboxes authorized to the CLI",
+          options: [sandboxShowHeadersOption],
         },
       ],
     },
@@ -30959,6 +30970,21 @@ const completionSpec: Fig.Spec = {
             "Raw fixture in string format to replace all default fixtures",
           args: {
             name: "fixture",
+          },
+        },
+      ],
+    },
+    {
+      name: "upgrade",
+      description: "Upgrade a Stripe CLI plugin",
+      hidden: true,
+      subcommands: [
+        {
+          name: "plugin",
+          description:
+            "Upgrade a Stripe CLI plugin (same as `stripe plugin upgrade`)",
+          args: {
+            name: "plugin",
           },
         },
       ],

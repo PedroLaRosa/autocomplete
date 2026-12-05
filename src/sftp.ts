@@ -1,4 +1,4 @@
-// OpenSSH sftp v10.6p2 (openssh-portable tag V_10_6_P2, 2026-11-19). Source:
+// OpenSSH sftp v10.6p2 (openssh-portable tag V_10_6_P2, 2026-12-04). Source:
 // sftp.1 and the sftp.c getopt string on master, cross-checked with the
 // installed 10.3p1 `sftp -h` and man page (same flags)
 import { knownHosts, configHosts } from "./ssh";

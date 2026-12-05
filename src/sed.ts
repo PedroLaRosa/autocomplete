@@ -1,8 +1,11 @@
-// sed (macOS 15.5 BSD sed, text_cmds-195 from the Apple OSS mirror, man page dated 2020-06-10, 2026-11-19).
-// Source: sed.1, main.c and compile.c read from github.com/apple-oss-distributions/text_cmds (not run on macOS;
-// text_cmds-199 only changes documentation wording). Functions marked "GNU sed only" were already in the spec,
-// are not implemented by BSD sed and were re-checked against GNU sed 4.9 (run locally); no other GNU flags were added.
-// The `=` function (print line number) is not listed because the linter forbids `=` in a name.
+// sed vtext_cmds-199 (macOS 26.5 BSD sed; text_cmds tag from apple-oss-distributions/distribution-macOS release.json for
+// macOS 26.4/26.5, the newest published source drop; man page dated 2024-12-17, 2026-12-04). Source: sed.1, main.c (getopt
+// "EHI:ae:f:i:lnru"), compile.c (cmd_fmts) and process.c read from github.com/apple-oss-distributions/text_cmds at
+// text_cmds-199 (not run on macOS). Options and functions are unchanged since text_cmds-195 (text_cmds-197/199 only change
+// man page wording and internals), and the Xcode 27.3 beta 2 SDK sed.1 (keith/xcode-man-pages) lists the same options;
+// macOS 27 source is not published yet. Functions marked "GNU sed only" were already in the spec, are not implemented by
+// BSD sed and were re-checked against GNU sed 4.9 (run locally; GNU sed 4.10 is current but its NEWS was not reachable);
+// no GNU flags are listed. The `=` function (print line number) is not listed because the linter forbids `=` in a name.
 const labelArg: Fig.Arg = {
   name: "label",
   isOptional: true,
@@ -109,7 +112,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "q",
-      description: "Exit sed without processing any more commands or input",
+      description:
+        "Exit sed without processing any more commands or input (the exit code is GNU sed only)",
       args: {
         name: "Exit Code",
         isOptional: true,

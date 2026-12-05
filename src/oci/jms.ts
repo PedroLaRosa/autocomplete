@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -106,7 +106,7 @@ const optTaskScheduleId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -302,7 +302,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optFleetId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the Fleet should be moved",
               args: { name: "compartment-id" },
@@ -358,7 +358,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment of the Fleet",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2214,7 +2214,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OMA/OCA/OCMA agent's compartment OCID",
               args: { name: "compartment-id" },
               isRequired: true,

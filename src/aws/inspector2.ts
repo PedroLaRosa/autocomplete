@@ -521,7 +521,11 @@ const completionSpec: Fig.Spec = {
           description: "The type of repository provider for the integration",
           args: {
             name: "string",
-            suggestions: ["GITLAB_SELF_MANAGED", "GITHUB"],
+            suggestions: [
+              "GITLAB_SELF_MANAGED",
+              "GITHUB",
+              "GITHUB_ENTERPRISE_SERVER",
+            ],
           },
         },
         {

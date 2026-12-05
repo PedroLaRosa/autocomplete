@@ -1,4 +1,4 @@
-// ack v3.10.0 (latest tag of beyondgrep/ack3, 2026-11-30). Source: show_help in lib/App/Ack.pm and the Getopt spec in
+// ack v3.10.0 (latest tag of beyondgrep/ack3, 2026-12-04). Source: show_help in lib/App/Ack.pm and the Getopt spec in
 // lib/App/Ack/ConfigLoader.pm at the v3.10.0 tag (binary not run). File types from lib/App/Ack/ConfigDefault.pm.
 // Every file type is also a flag (`--python`); `--no<type>` is left out since `-T <type>` does the same.
 // Types added in the user's .ackrc are per-machine and not listed.

@@ -1,4 +1,4 @@
-// vsce (@vscode/vsce) v4.1.1 (npm latest, 2026-11-20). Source: static read of the published npm tarball
+// vsce (@vscode/vsce) v4.1.1 (npm latest, 2026-12-04). Source: static read of the published npm tarball
 // (out/main.js commander definitions, out/package.js Targets); the CLI was not executed.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 import { gitGenerators } from "./git";

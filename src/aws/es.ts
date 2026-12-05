@@ -373,6 +373,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--catalog-options",
+          description:
+            "Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--domain-endpoint-options",
           description:
             "Options to specify configuration that will be applied to the domain endpoint",
@@ -2616,6 +2624,14 @@ const completionSpec: Fig.Spec = {
             "Map of LogType and LogPublishingOption, each containing options to publish a given type of Elasticsearch log",
           args: {
             name: "map",
+          },
+        },
+        {
+          name: "--catalog-options",
+          description:
+            "Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog",
+          args: {
+            name: "structure",
           },
         },
         {

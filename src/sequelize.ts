@@ -1,4 +1,4 @@
-// Sequelize CLI (sequelize-cli) v6.6.5 (npm latest, 2026-11-19). Source: installed sequelize-cli@6.6.5 + sequelize@6.37.8 from npm,
+// Sequelize CLI (sequelize-cli) v6.6.5 (npm latest, 2026-12-04). Source: installed sequelize-cli@6.6.5 + sequelize@6.37.8 from npm,
 // walked `sequelize --help` and `sequelize <command> --help` for all 22 commands and read lib/commands/*.js and lib/core/yargs.js.
 const commonOptions: Fig.Option[] = [
   {

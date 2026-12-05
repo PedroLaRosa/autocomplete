@@ -1,4 +1,4 @@
-// HTTPie v3.2.4 (latest release on PyPI/GitHub, 2026-11-19). Source: static read of httpie/cli/definition.py, httpie/cli/constants.py, httpie/ssl_.py, httpie/plugins/builtin.py and the shipped man page extras/man/http.1 at tag 3.2.4 (binary not run).
+// HTTPie v3.2.4 (latest release on PyPI/GitHub, 2026-12-04). Source: static read of httpie/cli/definition.py, httpie/cli/constants.py, httpie/ssl_.py, httpie/plugins/builtin.py and the shipped man page extras/man/http.1 at tag 3.2.4 (binary not run).
 // --style suggestions: styles bundled with HTTPie (auto, pie, pie-dark, pie-light, solarized) plus the built-in styles of Pygments 2.21.0; the styles actually available depend on the installed Pygments version.
 // --auth-type: built-in plugins only (basic, digest, bearer); auth plugins installed via `httpie cli plugins` add more types.
 

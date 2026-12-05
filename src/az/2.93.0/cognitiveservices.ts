@@ -2842,7 +2842,7 @@ const completion: Fig.Spec = {
               subcommands: [
                 {
                   name: "create",
-                  description: "Create a Foundry project-owned const control",
+                  description: "Create a Foundry project-owned cost control",
                   options: [
                     {
                       name: "--account-name",
@@ -3129,7 +3129,7 @@ const completion: Fig.Spec = {
                 },
                 {
                   name: "update",
-                  description: "Updates a Foundry project-owned const control",
+                  description: "Updates a Foundry project-owned cost control",
                   options: [
                     {
                       name: "--account-name",

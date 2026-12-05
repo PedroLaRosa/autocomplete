@@ -540,11 +540,27 @@ const completionSpec: Fig.Spec = {
             "Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period",
         },
         {
+          name: "--client-token",
+          description:
+            "A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--encryption-key-arn",
           description:
             "The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--tags",
+          description:
+            "The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any",
+          args: {
+            name: "map",
           },
         },
         {
@@ -1066,7 +1082,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "get-oidc-info",
       description:
-        "Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided",
+        "Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings",
       options: [
         {
           name: "--network-id",
@@ -1079,7 +1095,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--client-id",
           description:
-            "The OAuth client ID for retrieving access tokens (optional)",
+            "Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The OAuth client ID for retrieving access tokens (optional)",
           args: {
             name: "string",
           },
@@ -1087,7 +1103,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--code",
           description:
-            "The authorization code for retrieving access tokens (optional)",
+            "Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The authorization code for retrieving access tokens (optional)",
           args: {
             name: "string",
           },
@@ -1095,21 +1111,23 @@ const completionSpec: Fig.Spec = {
         {
           name: "--grant-type",
           description:
-            "The OAuth grant type for retrieving access tokens (optional)",
+            "Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The OAuth grant type for retrieving access tokens (optional)",
           args: {
             name: "string",
           },
         },
         {
           name: "--redirect-uri",
-          description: "The redirect URI for the OAuth flow (optional)",
+          description:
+            "Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The redirect URI for the OAuth flow (optional)",
           args: {
             name: "string",
           },
         },
         {
           name: "--url",
-          description: "The URL for the OIDC provider (optional)",
+          description:
+            "Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The URL for the OIDC provider (optional)",
           args: {
             name: "string",
           },
@@ -1117,7 +1135,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--client-secret",
           description:
-            "The OAuth client secret for retrieving access tokens (optional)",
+            "Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The OAuth client secret for retrieving access tokens (optional)",
           args: {
             name: "string",
           },
@@ -1125,7 +1143,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--code-verifier",
           description:
-            "The PKCE code verifier for enhanced security in the OAuth flow (optional)",
+            "Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional)",
           args: {
             name: "string",
           },
@@ -1133,7 +1151,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--certificate",
           description:
-            "The CA certificate for secure communication with the OIDC provider (optional)",
+            "Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The CA certificate for secure communication with the OIDC provider (optional)",
           args: {
             name: "string",
           },
@@ -1222,6 +1240,46 @@ const completionSpec: Fig.Spec = {
           name: "--group-id",
           description:
             "The unique identifier of the security group to retrieve",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "get-serverless-data-retention-resources",
+      description:
+        "Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys",
+      options: [
+        {
+          name: "--network-id",
+          description:
+            "The ID of the Wickr network for which to retrieve serverless data retention resources",
           args: {
             name: "string",
           },
@@ -2105,6 +2163,45 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "list-tags-for-resource",
+      description: "Lists the tags associated with a specified Wickr network",
+      options: [
+        {
+          name: "--arn",
+          description:
+            "The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, arn:aws:wickr:us-east-1:123456789012:network/12345678",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "list-users",
       description:
         "Retrieves a paginated list of users in a specified Wickr network. You can filter and sort the results based on various criteria such as name, status, or security group membership",
@@ -2227,6 +2324,70 @@ const completionSpec: Fig.Spec = {
             "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
           args: {
             name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "put-serverless-data-retention-resources",
+      description:
+        "Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data",
+      options: [
+        {
+          name: "--network-id",
+          description:
+            "The ID of the Wickr network for which to configure serverless data retention resources",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--s3-bucket-name",
+          description:
+            "The name of the Amazon S3 bucket where retained data is stored",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--kms-key-arn",
+          description:
+            "The ARN of the Amazon Web Services KMS key used to encrypt retained data",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--password-recovery-kms-key-arn",
+          description:
+            "The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
           },
         },
         {
@@ -2467,6 +2628,226 @@ const completionSpec: Fig.Spec = {
           name: "--no-dry-run",
           description:
             "Perform dry-run test connection of OpenTDF configuration (optional)",
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "register-serverless-data-retention-portfolio",
+      description:
+        "Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier",
+      options: [
+        {
+          name: "--network-id",
+          description:
+            "The ID of the Wickr network to register for serverless data retention",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "start-serverless-data-retention-bot-device",
+      description:
+        "Starts the serverless data retention bot device for a Wickr network",
+      options: [
+        {
+          name: "--network-id",
+          description:
+            "The ID of the Wickr network for which to start the serverless data retention bot device",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "stop-data-retention-bot-device",
+      description: "Stops the data retention bot device for a Wickr network",
+      options: [
+        {
+          name: "--network-id",
+          description:
+            "The ID of the Wickr network for which to stop the data retention bot device",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--data-retention-type",
+          description:
+            "The type of data retention bot device to stop. Valid values are serverless or dockerimage",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "tag-resource",
+      description:
+        "Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value",
+      options: [
+        {
+          name: "--arn",
+          description:
+            "The Amazon Resource Name (ARN) of the network to tag. For example, arn:aws:wickr:us-east-1:123456789012:network/12345678",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--tags",
+          description: "The tag key-value pairs to add or update",
+          args: {
+            name: "map",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "untag-resource",
+      description: "Removes the specified tag keys from a Wickr network",
+      options: [
+        {
+          name: "--arn",
+          description:
+            "The Amazon Resource Name (ARN) of the network from which to remove tags. For example, arn:aws:wickr:us-east-1:123456789012:network/12345678",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--tag-keys",
+          description: "The tag keys to remove from the network",
+          args: {
+            name: "list",
+          },
         },
         {
           name: "--cli-input-json",

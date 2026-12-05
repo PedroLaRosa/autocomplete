@@ -1,4 +1,4 @@
-// dateseq (dateutils) v0.4.12 (latest tag of hroptatyr/dateutils and Homebrew formula, 2026-11-19). Source: src/dseq.yuck
+// dateseq (dateutils) v0.4.12 (latest tag of hroptatyr/dateutils and Homebrew formula, 2026-12-04). Source: src/dseq.yuck
 // (the option parser/--help definition) and test/dseq.*.ctst usage examples from the v0.4.12 sources; binary not run.
 const completionSpec: Fig.Spec = {
   name: "dateseq",

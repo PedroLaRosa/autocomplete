@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -28,7 +28,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -49,7 +49,7 @@ const optBinding: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -90,7 +90,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -110,7 +110,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -220,7 +220,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -512,7 +512,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--binding-file",
               description:
-                "Path to the file that contains a Google Cloud Platform user access binding",
+                "Path to the file that contains a Google Cloud user access binding",
               args: {
                 name: "YAML_FILE",
                 description: "String",
@@ -529,14 +529,22 @@ const completionSpec: Fig.Spec = {
                 description: "List",
               },
             },
+            {
+              name: "--federated-principal",
+              description:
+                "The IAM principal identifier of the federated workforce or workload to assign the policy to. Examples include the following:",
+              args: {
+                name: "FEDERATED_PRINCIPAL",
+                description: "String",
+              },
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
             {
               name: "--group-key",
               description:
-                "Google Group ID whose members are subject to the restrictions of this binding",
-              priority: 100,
+                "Google Group ID whose members are subject to the restrictions of this binding. At most one of `--group-key`, `--federated-principal`, `--service-account`, or `--service-account-project-number` can be specified",
               args: {
                 name: "GROUP_KEY",
                 description: "String",
@@ -576,6 +584,24 @@ const completionSpec: Fig.Spec = {
             optProject,
             optQuiet,
             {
+              name: "--service-account",
+              description:
+                "Service account email that this binding applies to. Used to assign policies to a single first-party service account. At most one of `--group-key`, `--federated-principal`, `--service-account`, or `--service-account-project-number` can be specified",
+              args: {
+                name: "SERVICE_ACCOUNT",
+                description: "String",
+              },
+            },
+            {
+              name: "--service-account-project-number",
+              description:
+                "Project number of the project that contains the service accounts that are subject to the restrictions of this binding. Used to assign policies to all service accounts in a Google Cloud project. At most one of `--group-key`, `--federated-principal`, `--service-account`, or `--service-account-project-number` can be specified",
+              args: {
+                name: "SERVICE_ACCOUNT_PROJECT_NUMBER",
+                description: "String",
+              },
+            },
+            {
               name: "--session-length",
               description:
                 "The maximum lifetime of a user session provided as an ISO 8601 duration string. Must be at least one hour or zero seconds, and no more than twenty-four hours. Granularity is limited to seconds",
@@ -586,7 +612,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--session-reauth-method",
               description:
-                "Specifies the type of re-authentication challenge given to the user when their session expires. Defaults to --session-reauth-method=login if unspecified and --session-length is set. Cannot be used when --session-length is empty or 0",
+                "Specifies the type of re-authentication challenge given to the user when their session expires. Defaults to `--session-reauth-method=login` if unspecified and `--session-length` is set. Cannot be used when `--session-length` is empty or 0. This parameter is supported only for Google Group bindings. It isn't supported for bindings tied to all workforce pools in an organization; for those bindings, configure session settings through `--binding-file`. _SESSION_REAUTH_METHOD_ must be one of:",
               args: {
                 name: "SESSION_REAUTH_METHOD",
                 suggestions: ["login", "password", "security-key"],
@@ -689,14 +715,14 @@ const completionSpec: Fig.Spec = {
         {
           name: "update",
           description:
-            "Update a existing cloud access binding under an organization",
+            "Update an existing cloud access binding under an organization",
           options: [
             optAccessTokenFile,
             optAccount,
             {
               name: "--append",
               description:
-                "When true, append the `ScopedAccessSettings` in `--binding-file` to the existing `ScopedAccessSettings` on the binding. When false, the existing binding's `ScopedAccessSettings` will be overwritten. Defaults to false. You may only append `ScopedAccessSettings` that exclusively hold session settings (i.e no access levels)",
+                "When true, append the `ScopedAccessSettings` in `--binding-file` to the existing `ScopedAccessSettings` on the binding. When false, the existing binding's `ScopedAccessSettings` will be overwritten. Defaults to false. You may only append `ScopedAccessSettings` that exclusively hold session settings (that is, no access levels)",
             },
             optBillingProject,
             optBinding,
@@ -714,7 +740,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--dry-run-level",
               description:
-                "The dry run access level that replaces the existing dry run level for the given binding. The input must be the full identifier of an access level, such as `accessPolicies/123/accessLevels/new-def`",
+                "The dry run access level that replaces the existing dry run level for the given binding. The input must be the full identifier of an access level, such as `accessPolicies/123/accessLevels/new-def`. This parameter is not supported for bindings tied to all workforce pools in an organization",
               args: {
                 name: "DRY_RUN_LEVEL",
                 description: "List",
@@ -731,7 +757,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--level",
               description:
-                "The access level that replaces the existing level for the given binding. The input must be the full identifier of an access level, such as `accessPolicies/123/accessLevels/new-abc`",
+                "The access level that replaces the existing level for the given binding. The input must be the full identifier of an access level, such as `accessPolicies/123/accessLevels/new-abc`. This parameter is not supported for bindings tied to all workforce pools in an organization",
               args: {
                 name: "LEVEL",
                 description: "List",
@@ -741,7 +767,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-append",
               description:
-                "When true, append the `ScopedAccessSettings` in `--binding-file` to the existing `ScopedAccessSettings` on the binding. When false, the existing binding's `ScopedAccessSettings` will be overwritten. Defaults to false. You may only append `ScopedAccessSettings` that exclusively hold session settings (i.e no access levels)",
+                "When true, append the `ScopedAccessSettings` in `--binding-file` to the existing `ScopedAccessSettings` on the binding. When false, the existing binding's `ScopedAccessSettings` will be overwritten. Defaults to false. You may only append `ScopedAccessSettings` that exclusively hold session settings (that is, no access levels)",
               hidden: true,
             },
             optOrganization,
@@ -767,7 +793,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--session-reauth-method",
               description:
-                "Specifies the security check a user must undergo when their session expires. Defaults to --session-reauth-method=LOGIN if unspecified and --session-length is set. Cannot be used when --session-length is empty or 0. _SESSION_REAUTH_METHOD_ must be one of:",
+                "Specifies the security check a user must undergo when their session expires. Defaults to `--session-reauth-method=LOGIN` if unspecified and `--session-length` is set. Cannot be used when `--session-length` is empty or 0. This parameter is supported only for Google Group bindings. It isn't supported for bindings tied to all workforce pools in an organization; for those bindings, configure session settings through `--binding-file`. _SESSION_REAUTH_METHOD_ must be one of:",
               args: {
                 name: "SESSION_REAUTH_METHOD",
                 suggestions: ["login", "password", "security-key"],
@@ -1179,6 +1205,41 @@ const completionSpec: Fig.Spec = {
         optLogHttp,
         optProject,
         optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "lookup-configured-perimeter",
+      description:
+        "Look up the configured VPC Service Controls service perimeter for a resource",
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        {
+          name: "--resource",
+          description:
+            "The resource to look up effective service perimeters for. Format: `projects/{project_number}` or `folders/{folder_number}`",
+          priority: 100,
+          args: {
+            name: "RESOURCE",
+            description: "String",
+          },
+        },
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
@@ -2848,6 +2909,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the role you want to describe",
               args: {
                 name: "ORGANIZATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the role you want to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },

@@ -1,4 +1,4 @@
-// Maigret v0.6.6 (PyPI / soxoj/maigret tag v0.6.6, 2026-11-19). Source: argparse definitions in maigret/maigret.py, SUPPORTED_IDS in maigret/checking.py, SUPPORTED_JSON_REPORT_FORMATS in maigret/report.py and defaults in maigret/resources/settings.json at tag v0.6.6, read statically; the CLI was not run.
+// Maigret v0.6.7 (PyPI / soxoj/maigret tag v0.6.7, 2026-12-04). Source: argparse definitions in maigret/maigret.py, SUPPORTED_IDS in maigret/checking.py, SUPPORTED_JSON_REPORT_FORMATS in maigret/report.py and defaults in maigret/resources/settings.json from the v0.6.7 wheel (identical to the tag), read statically; the CLI was not run.
 
 const idTypes = [
   "username",
@@ -319,7 +319,8 @@ const completionSpec: Fig.Spec = {
         isOptional: true,
         default: "5000",
       },
-      description: "Launch the web interface on the specified port",
+      description:
+        "Launch the web interface on the specified port (default: web_interface_port from settings, 5000 out of the box)",
     },
 
     // Output options

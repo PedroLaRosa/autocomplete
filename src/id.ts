@@ -1,4 +1,4 @@
-// id (macOS BSD id from Apple OSS shell_cmds-329, man page dated 2011-03-05, 2026-11-19). Source: apple-oss-distributions/shell_cmds id/id.1 + id.c (getopt string "AFPGagnpru" on __APPLE__). Removed -M (FreeBSD only, #ifndef __APPLE__). Not run on macOS.
+// id (macOS BSD id from Apple OSS shell_cmds-329, man page dated 2011-03-05, 2026-12-04). Source: apple-oss-distributions/shell_cmds id/id.1 + id.c (getopt string "AFPGagnpru" on __APPLE__). Removed -M (FreeBSD only, #ifndef __APPLE__). Not run on macOS.
 const exclusiveOptions = ["-A", "-F", "-G", "-P", "-g", "-p", "-u"];
 
 const completionSpec: Fig.Spec = {

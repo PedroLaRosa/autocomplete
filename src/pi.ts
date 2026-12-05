@@ -1,7 +1,12 @@
-import { valueList } from "@tabsmith/autocomplete-generators";
+// pi v1.8.0 (npm @earendil-works/pi-coding-agent "latest", 2026-12-04). Source:
+// `pi --help` and `pi <command> --help` of the npm package, plus
+// earendil-works/pi (formerly badlogic/pi-mono) v1.8.0
+// packages/coding-agent/src/{cli/args.ts,cli/agent-dir-arg.ts,cli/auth-command.ts,
+// cli/auth-login.ts,cli/auth-logout.ts,package-manager-cli.ts,extensions/mcp/cli.ts};
+// provider ids from getBuiltinProviders() in @earendil-works/pi-ai 1.8.0.
+// Extension-registered flags (e.g. --plan) are per-machine and left out.
 
-// Source: earendil-works/pi (formerly badlogic/pi-mono) v1.5.0,
-// packages/coding-agent/src/{cli/args.ts,cli/auth-command.ts,package-manager-cli.ts,extensions/mcp/cli.ts}
+import { valueList } from "@tabsmith/autocomplete-generators";
 
 const providers = [
   "amazon-bedrock",
@@ -35,6 +40,7 @@ const providers = [
   "qwen-token-plan",
   "qwen-token-plan-cn",
   "qwen-token-plan-individual",
+  "qwen-token-plan-individual-cn",
   "radius",
   "together",
   "typesafe",
@@ -81,10 +87,12 @@ const approveOptions: Fig.Option[] = [
   },
 ];
 
+const providerArg: Fig.Arg = { name: "provider", suggestions: providers };
+
 const providerOption: Fig.Option = {
   name: "--provider",
   description: "Provider to use",
-  args: { name: "provider", suggestions: providers },
+  args: providerArg,
 };
 
 const modelOption: Fig.Option = {
@@ -165,9 +173,36 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "auth",
-      description: "Print credentials or check provider readiness",
+      description:
+        "Log in or out, print credentials, or check provider readiness",
       options: [helpOption],
       subcommands: [
+        {
+          name: "login",
+          description:
+            "Sign in with an account in the browser, or save an API key, then exit",
+          args: providerArg,
+          options: [
+            {
+              name: "--api-key",
+              description:
+                "Save an API key instead of signing in with an account",
+              exclusiveOn: ["--no-browser"],
+            },
+            {
+              name: "--no-browser",
+              description:
+                "Do not open a browser; use another sign-in method, e.g. device code",
+              exclusiveOn: ["--api-key"],
+            },
+          ],
+        },
+        {
+          name: "logout",
+          description:
+            "Remove the stored credentials; environment variables and models.json stay",
+          args: providerArg,
+        },
         {
           name: "check",
           description: "Check whether a provider is ready to use",
@@ -391,7 +426,15 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--session-dir",
-      description: "Directory for session storage and lookup",
+      description:
+        "Directory for session storage and lookup (overrides PI_CODING_AGENT_SESSION_DIR)",
+      args: { name: "dir", template: "folders" },
+    },
+    {
+      name: "--agent-dir",
+      description:
+        "Config directory for settings, auth, and resources (overrides PI_CODING_AGENT_DIR)",
+      isPersistent: true,
       args: { name: "dir", template: "folders" },
     },
     { name: "--no-session", description: "Don't save session (ephemeral)" },

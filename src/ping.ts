@@ -1,5 +1,8 @@
-// ping (macOS 15.5 BSD ping, network_cmds-705.100.5, man page dated 2013-03-29, 2026-11-19). Source: Apple OSS mirror
-// apple-oss-distributions/network_cmds ping.tproj/ping.8 and ping.c (getopt/longopts). Not run on macOS.
+// ping v741.100.2 (macOS 26.5 BSD ping, network_cmds-741.100.2 per apple-oss-distributions distribution-macOS
+// macos-265 release.json and the network_cmds tags, 2026-12-04). Source: Apple OSS mirror network_cmds-741.100.2
+// ping.tproj/ping.8 (man page dated 2013-03-29, unchanged since 705.100.5) and ping.c (getopt/longopts; only
+// change since 705.100.5 is that -D now works without root). Not run on macOS. The undocumented -B alias of -b is
+// left out.
 const trafficClasses = [
   "BK_SYS",
   "BK",

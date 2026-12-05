@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -265,13 +265,13 @@ const optCertSignatureAlgorithm: Fig.Option = {
   },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resources should be moved",
   args: { name: "compartment-id" },
@@ -462,7 +462,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optEdgeType,
                     {
-                      name: "--compartment-id",
+                      name: ["--compartment-id", "-c"],
                       description: "CompartmentId for Converged Data Sync Task",
                       args: { name: "compartment-id" },
                     },
@@ -476,7 +476,10 @@ const completionSpec: Fig.Spec = {
                       name: "--sync-on-create",
                       description:
                         "If present, the task will started right after its creation regardless if it's a scheduled task or not",
-                      args: { name: "sync-on-create" },
+                      args: {
+                        name: "sync-on-create",
+                        suggestions: ["true", "false"],
+                      },
                     },
                     optGenerateFullCommandJsonInput,
                   ],
@@ -569,7 +572,7 @@ const completionSpec: Fig.Spec = {
                       args: { name: "sort-order" },
                     },
                     {
-                      name: "--compartment-id",
+                      name: ["--compartment-id", "-c"],
                       description: "CompartmentId for Data Sync Task",
                       args: { name: "compartment-id" },
                     },
@@ -605,7 +608,10 @@ const completionSpec: Fig.Spec = {
                       name: "--is-enabled",
                       description:
                         "Set whether task definition enablement to true or false",
-                      args: { name: "is-enabled" },
+                      args: {
+                        name: "is-enabled",
+                        suggestions: ["true", "false"],
+                      },
                       isRequired: true,
                     },
                     {
@@ -624,7 +630,7 @@ const completionSpec: Fig.Spec = {
                   description: "Change TaskDefinition CompartmentId",
                   options: [
                     {
-                      name: "--compartment-id",
+                      name: ["--compartment-id", "-c"],
                       description: "CompartmentId for Converged Data Sync Task",
                       args: { name: "compartment-id" },
                       isRequired: true,
@@ -720,7 +726,7 @@ const completionSpec: Fig.Spec = {
                       name: "--no-wait",
                       description:
                         "By default, this command monitors the task execution progress continuously till the task completes",
-                      args: { name: "no-wait" },
+                      args: { name: "no-wait", suggestions: ["true", "false"] },
                     },
                     optEdgeType,
                     optGenerateFullCommandJsonInput,
@@ -969,7 +975,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDisplayName,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the RoverCluster",
               args: { name: "compartment-id" },
@@ -1303,7 +1309,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDisplayName,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the RoverCluster",
               args: { name: "compartment-id" },
@@ -1318,7 +1324,13 @@ const completionSpec: Fig.Spec = {
             optPointOfContact,
             optPointOfContactPhoneNumber,
             optShippingPreference,
-            optSubscriptionId,
+            {
+              name: "--subscription-id",
+              description:
+                "ID provided to customer after successful subscription to Rover Stations",
+              args: { name: "subscription-id" },
+              isRequired: true,
+            },
             optLifecycleState,
             optLifecycleStateDetails,
             {
@@ -1550,7 +1562,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDisplayName,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the RoverNode",
               args: { name: "compartment-id" },
@@ -1560,6 +1572,7 @@ const completionSpec: Fig.Spec = {
               name: "--shape",
               description: "The shape of the node",
               args: { name: "shape" },
+              isRequired: true,
             },
             optPointOfContact,
             optPointOfContactPhoneNumber,

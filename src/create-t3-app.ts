@@ -1,4 +1,4 @@
-// create-t3-app v7.40.0 (npm latest, 2026-11-19). Source: npm tarball dist/index.js (commander option definitions,
+// create-t3-app v7.40.0 (npm latest, 2026-12-04). Source: npm tarball dist/index.js (commander option definitions,
 // CI-mode validation, interactive prompts) + package.json, read statically (package not executed).
 // Notes: --import-alias is declared as a boolean commander flag upstream (no value is consumed), so it takes no argument here;
 // --nextAuth/--betterAuth, --prisma/--drizzle and --eslint/--biome are rejected together by the CLI in --CI mode.

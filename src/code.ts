@@ -1,9 +1,11 @@
-// Visual Studio Code v1.147.0 (microsoft/vscode tag 1.147.0 = current stable, cross-checked with the Homebrew cask, 2026-11-20).
-// Source: read statically (nothing executed): src/vs/platform/environment/node/argv.ts (editor options and `chat`),
+// Visual Studio Code v1.149.0 (Homebrew cask visual-studio-code and microsoft/vscode tag 1.149.0 package.json, 2026-12-04).
+// Source: read statically (nothing executed) at tag 1.149.0: src/vs/platform/environment/node/argv.ts (editor options and `chat`),
 // cli/src/commands/args.rs (Rust CLI: tunnel, serve-web, agent, and standalone-CLI ext/status/version/update),
-// src/vs/code/node/cli.ts (subcommand dispatch) and resources/completions/{bash,zsh}/_code (--folder-uri only).
+// src/vs/code/node/cli.ts (subcommand dispatch) and resources/completions/{bash,zsh}/_code (--folder-uri only); diffed against tag 1.147.0.
 // Not verified against a live binary. --locale suggestions and --category values are kept from the VS Code docs, not re-checked.
-// Hidden internal/Chromium flags are omitted. `ext`, `status`, `version` and `update` exist only in the standalone CLI.
+// Hidden internal/Chromium editor flags and process-internal tunnel flags (--parent-process-id, --delegate-to-editor, --machine-status,
+// --log-to-file, `command-shell`) are omitted; other clap-hidden flags are kept with `hidden: true`.
+// `ext`, `status`, `version` and `update` exist only in the standalone CLI.
 
 const logLevels = [
   "critical",
@@ -810,6 +812,12 @@ const agentHostOptions: Fig.Option[] = [
     name: "--foreground",
     description:
       "Run a newly started agent host supervisor in the foreground instead of detaching it, keeping its logs attached to this terminal",
+  },
+  {
+    name: "--client-forwarding",
+    description:
+      "Forward what clients offer, such as their Git credentials and SSH and GPG agents, to the processes the agent host starts. Used by the Dev Container launcher",
+    hidden: true,
   },
   {
     name: "--tunnel",

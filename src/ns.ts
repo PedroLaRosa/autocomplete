@@ -1,4 +1,4 @@
-// NativeScript CLI v9.1.2 (npm `nativescript` latest, 2026-11-19). Source: the published npm package, i.e. its shipped
+// NativeScript CLI v9.1.2 (npm `nativescript` latest, 2026-12-04). Source: the published npm package, i.e. its shipped
 // docs/man_pages/** (command and option docs), lib/options.js (accepted options) and the registered command tree in lib/**.
 // `ns --help` was run from the package; per-command options come from the man pages, not from a live device or build run.
 // `ns`, `nativescript` and `tns` are aliases of the same binary (package.json "bin"), so src/nativescript.ts and src/tns.ts re-export this spec.

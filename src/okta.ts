@@ -1,4 +1,4 @@
-// Okta CLI v0.10.0 (okta/okta-cli, latest release tag okta-cli-tools-0.10.0, 2026-11-19). Source: picocli command definitions under cli/src/main/java at tag okta-cli-tools-0.10.0 (read from source, binary not run).
+// Okta CLI v0.10.0 (okta/okta-cli, latest release tag okta-cli-tools-0.10.0, 2026-12-04). Source: picocli command definitions under cli/src/main/java at tag okta-cli-tools-0.10.0 (read from source, binary not run).
 // Upstream master (0.10.1-SNAPSHOT, last commit 2026-06) has no command or option changes since 0.10.0, only dependency and CI updates.
 const standardOptions: Fig.Option[] = [
   {

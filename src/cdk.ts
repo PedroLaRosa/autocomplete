@@ -1,4 +1,4 @@
-// AWS CDK Toolkit (aws-cdk) v2.1149.0 (npm registry latest, 2026-11-20). Source: lib/cli/cli-type-registry.json, lib/cli/parse-command-line-arguments.js, lib/cli/cli.js and README.md of the published npm package, read statically (the CLI was not executed).
+// AWS CDK Toolkit (aws-cdk) v2.1149.0 (npm registry latest, 2026-12-04). Source: lib/cli/cli-type-registry.json, lib/cli/parse-command-line-arguments.js, lib/cli/cli.js and README.md of the published npm package, read statically (the CLI was not executed).
 
 // Builds a boolean option together with its --no-* counterpart
 const toggle = (

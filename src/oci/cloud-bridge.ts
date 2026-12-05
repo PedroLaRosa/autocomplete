@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -74,7 +74,7 @@ const optWaitForState: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -146,7 +146,7 @@ const optWaitForState3: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
@@ -198,7 +198,7 @@ const optWorkRequestId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment identifier",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -443,7 +443,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "The OCID of the compartment for the resource",
                   args: { name: "compartment-id" },
                   isRequired: true,
@@ -486,18 +486,29 @@ const completionSpec: Fig.Spec = {
                 optWaitForState,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
+                optFromJson,
                 {
-                  name: "--vcenter-endpoint",
+                  name: "--olvm-endpoint",
                   description:
-                    "Endpoint for VMware asset discovery and replication in the form of https://<host>:<port>/sdk",
-                  args: { name: "vcenter-endpoint" },
+                    "Endpoint for OLVM asset discovery and replication in the form of https://<host>:<port>",
+                  args: { name: "olvm-endpoint" },
                 },
-                { name: "--discovery-credentials", args: { name: "json" } },
-                { name: "--replication-credentials", args: { name: "json" } },
                 {
-                  name: "--are-historical-metrics-collected",
+                  name: "--aws-account-key",
                   description:
-                    "Flag indicating whether historical metrics are collected for assets, originating from this asset source",
+                    "The key of customer's aws account to be discovered/migrated",
+                  args: { name: "aws-account-key" },
+                },
+                {
+                  name: "--aws-region",
+                  description:
+                    "AWS region information, from where the resources are discovered",
+                  args: { name: "aws-region" },
+                },
+                {
+                  name: "--is-cost-information-collected",
+                  description:
+                    "Flag indicating whether cost data collection is enabled for assets, originating from this asset source",
                   args: { name: "boolean", suggestions: ["true", "false"] },
                 },
                 {
@@ -507,30 +518,19 @@ const completionSpec: Fig.Spec = {
                   args: { name: "boolean", suggestions: ["true", "false"] },
                 },
                 {
-                  name: "--is-cost-information-collected",
+                  name: "--are-historical-metrics-collected",
                   description:
-                    "Flag indicating whether cost data collection is enabled for assets, originating from this asset source",
+                    "Flag indicating whether historical metrics are collected for assets, originating from this asset source",
                   args: { name: "boolean", suggestions: ["true", "false"] },
                 },
+                { name: "--replication-credentials", args: { name: "json" } },
+                { name: "--discovery-credentials", args: { name: "json" } },
                 {
-                  name: "--aws-region",
+                  name: "--vcenter-endpoint",
                   description:
-                    "AWS region information, from where the resources are discovered",
-                  args: { name: "aws-region" },
+                    "Endpoint for VMware asset discovery and replication in the form of https://<host>:<port>/sdk",
+                  args: { name: "vcenter-endpoint" },
                 },
-                {
-                  name: "--aws-account-key",
-                  description:
-                    "The key of customer's aws account to be discovered/migrated",
-                  args: { name: "aws-account-key" },
-                },
-                {
-                  name: "--olvm-endpoint",
-                  description:
-                    "Endpoint for OLVM asset discovery and replication in the form of https://<host>:<port>",
-                  args: { name: "olvm-endpoint" },
-                },
-                optFromJson,
               ],
             },
             {
@@ -618,7 +618,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optDiscoveryScheduleId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment into which the discovery schedule should be moved",
                   args: { name: "compartment-id" },
@@ -633,7 +633,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates the discovery schedule",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment in which the discovery schedule is created",
                   args: { name: "compartment-id" },
@@ -955,7 +955,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that the asset belongs to",
                   args: { name: "compartment-id" },
@@ -989,6 +989,23 @@ const completionSpec: Fig.Spec = {
                 optWaitForState2,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
+                optFromJson,
+                { name: "--attached-ebs-volumes-cost", args: { name: "json" } },
+                { name: "--aws-ec2-cost", args: { name: "json" } },
+                { name: "--aws-ec2", args: { name: "json" } },
+                { name: "--aws-ebs", args: { name: "json" } },
+                { name: "--vmware-v-center", args: { name: "json" } },
+                { name: "--vmware-vm", args: { name: "json" } },
+                { name: "--vm", args: { name: "json" } },
+                { name: "--compute", args: { name: "json" } },
+                {
+                  name: "--asset-details",
+                  description: "The details of the asset",
+                  args: { name: "json" },
+                },
+                optAssetClassVersion,
+                optAssetClassName,
+                optEnvironmentType,
                 {
                   name: "--asset-type",
                   description: "The type of asset",
@@ -1003,23 +1020,6 @@ const completionSpec: Fig.Spec = {
                   },
                   isRequired: true,
                 },
-                optEnvironmentType,
-                optAssetClassName,
-                optAssetClassVersion,
-                {
-                  name: "--asset-details",
-                  description: "The details of the asset",
-                  args: { name: "json" },
-                },
-                { name: "--compute", args: { name: "json" } },
-                { name: "--vm", args: { name: "json" } },
-                { name: "--vmware-vm", args: { name: "json" } },
-                { name: "--vmware-v-center", args: { name: "json" } },
-                { name: "--aws-ebs", args: { name: "json" } },
-                { name: "--aws-ec2", args: { name: "json" } },
-                { name: "--aws-ec2-cost", args: { name: "json" } },
-                { name: "--attached-ebs-volumes-cost", args: { name: "json" } },
-                optFromJson,
               ],
             },
             {
@@ -1090,7 +1090,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "The OCID of the tenantId",
                   args: { name: "compartment-id" },
                   isRequired: true,
@@ -1132,7 +1132,7 @@ const completionSpec: Fig.Spec = {
               description: "Import resources in inventory",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartmentId that resources import",
                   args: { name: "compartment-id" },
@@ -1219,7 +1219,7 @@ const completionSpec: Fig.Spec = {
               description: "Import resources in inventory",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartmentId that resources import",
                   args: { name: "compartment-id" },

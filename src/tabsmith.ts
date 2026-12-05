@@ -1,3 +1,10 @@
+// tabsmith v1.2.2 (GitHub "Latest" release of PedroLaRosa/tabsmith, tagged
+// 2026-12-01, 2026-12-04). Source: the clap tree at tag v1.2.2
+// (src/bootstrap/cli.rs and each modules/*/infrastructure/cli/*_command.rs)
+// and docs/SPEC.md §2. Hidden commands (version, completion, settings all, the
+// internal `_` commands) are marked hidden; clap's auto `help` subcommands are
+// left out (-h/--help covers them).
+
 const shells: Fig.Suggestion[] = [
   { name: "zsh" },
   { name: "bash" },
@@ -88,6 +95,12 @@ const completionSpec: Fig.Spec = {
             },
             formatOption,
           ],
+        },
+        {
+          name: "all",
+          description: "List the configured settings (same as list)",
+          hidden: true,
+          options: [formatOption],
         },
       ],
       args: [
@@ -225,10 +238,23 @@ const completionSpec: Fig.Spec = {
         { name: "--purge", description: "Also remove ~/.tabsmith" },
       ],
     },
+    { name: "update", description: "Update tabsmith to the latest release" },
+    { name: "version", description: "Show the version", hidden: true },
     {
       name: ["diagnostic", "diagnostics"],
       description: "Run diagnostic tests",
       options: [formatOption],
+    },
+    {
+      name: "completion",
+      description: "Generate shell completions for tabsmith itself",
+      hidden: true,
+      args: {
+        name: "shell",
+        isOptional: true,
+        default: "zsh",
+        suggestions: ["bash", "elvish", "fish", "powershell", "zsh"],
+      },
     },
     {
       name: "debug",
@@ -247,6 +273,52 @@ const completionSpec: Fig.Spec = {
         {
           name: "logs",
           description: "Show log file paths and the end of pty.log",
+        },
+      ],
+    },
+    {
+      name: ["_", "internal"],
+      description: "Internal subcommands used by the shell integrations",
+      hidden: true,
+      subcommands: [
+        {
+          name: "pty",
+          description: "Run the PTY wrapper (the autocomplete session)",
+          options: [
+            {
+              name: "--shell",
+              description: "Shell executable to spawn",
+              args: { name: "shell", template: "filepaths" },
+            },
+          ],
+          args: {
+            name: "cmd",
+            description:
+              "After --: explicit command to run instead of the shell (args starting with - are extra shell args)",
+            isOptional: true,
+            isVariadic: true,
+          },
+        },
+        {
+          name: "should-launch",
+          description:
+            "Decide whether the wrapper should launch in this environment (exit 0 = launch)",
+        },
+        {
+          name: "get-shell",
+          description: "Print the parent process' executable path",
+        },
+        {
+          name: "pre-cmd",
+          description:
+            "Report the shell environment and aliases for the current session",
+          options: [
+            {
+              name: "--alias",
+              description: "The shell's alias definitions",
+              args: { name: "alias" },
+            },
+          ],
         },
       ],
     },

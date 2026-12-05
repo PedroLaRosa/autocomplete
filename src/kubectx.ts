@@ -1,4 +1,4 @@
-// kubectx v0.11.0 (latest tag of ahmetb/kubectx, same as Homebrew, 2026-11-19).
+// kubectx v0.11.0 (latest tag of ahmetb/kubectx, same as Homebrew, 2026-12-04).
 // Source: static read of cmd/kubectx/flags.go and help.go plus the shipped completion/ scripts at tag v0.11.0; the binary was not run.
 // Added -V/--version, -s/--shell and -r/--readonly (isolated and read-only shells) and the NEW_NAME=NAME rename syntax.
 

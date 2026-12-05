@@ -1,8 +1,9 @@
-// llama.cpp v1.1.0 (latest GitHub release of ggml-org/llama.cpp, 2026-12-01; binaries from its build
-// b12774, the same commit as Homebrew llama.cpp 1.1.0).
-// Source: `--help` of every llama-* binary in the official llama-b12774-bin-macos-arm64 release archive
-// (llama-embedding is not in it: its options come from common/arg.cpp at that tag). The option groups
-// below are shared by those binaries and exported for the sibling llama-* specs.
+// llama.cpp v1.1.1 (latest GitHub release of ggml-org/llama.cpp, tag v1.1.1 = build b12977, 2026-12-04;
+// Homebrew llama.cpp is still 1.1.0).
+// Source: `--help` of every llama-* binary in the official v1.1.0 release archive (llama-b12774-bin-macos-arm64;
+// llama-embedding is not in it: its options come from common/arg.cpp), re-checked against the
+// v1.1.0..v1.1.1 diff of common/, app/ and tools/ (no CLI changes). The option groups below are shared
+// by those binaries and exported for the sibling llama-* specs.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 export const gguf = filepaths({ extensions: ["gguf"] });

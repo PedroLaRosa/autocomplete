@@ -1,6 +1,8 @@
-// Scarb v2.21.0 (GitHub tag software-mansion/scarb v2.21.0 = latest stable, 2026-11-20). Source: read statically from the
-// tagged source (scarb/src/bin/scarb/args.rs, utils/scarb-ui/src/args/*, utils/scarb-extensions-cli/src/* for the bundled
-// extensions, plus cairo-vm 3.2.0 LayoutName and stwo-cairo cairo-air ProofFormat); the binary was not run.
+// Scarb v2.22.0 (GitHub releases software-mansion/scarb: v2.22.0 = latest stable, v2.23.0-rc.* are pre-releases; Homebrew
+// formula agrees, 2026-12-04). Source: read statically from the v2.22.0 tagged source (scarb/src/bin/scarb/args.rs,
+// utils/scarb-ui/src/args/*, utils/scarb-extensions-cli/src/* and extensions/*/src/main.rs for the bundled extensions,
+// plus cairo-vm 3.2.0 LayoutName and stwo-cairo cairo-air ProofFormat), all byte-identical to v2.21.0, so the command
+// tree is unchanged; the binary was not run.
 
 const packageGenerator: Fig.Generator = {
   script: ["scarb", "metadata", "--format-version", "1", "--no-deps"],

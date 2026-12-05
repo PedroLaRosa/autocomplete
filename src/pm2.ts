@@ -1,9 +1,11 @@
-// PM2 v7.1.2 (npm latest, released 2026-11-03; synced 2026-11-19).
-// Source: read statically from the published npm package (lib/binaries/CLI.js
+// PM2 v7.1.4 (npm latest, released 2026-12-04; checked 2026-12-04). Source:
+// read statically from the published npm package (lib/binaries/CLI.js
 // commander definitions, lib/API/Startup.js, Extra.js, LogManagement.js,
 // pm2-plus/PM2IO.js, lib/completion.js, CHANGELOG.md). The binary was not run.
+// 7.1.3 and 7.1.4 are bug-fix releases: CLI.js and completion.js are unchanged
+// from 7.1.2.
 // Not covered: the separate pm2-runtime, pm2-dev and pm2-docker binaries.
-// Commands absent from 7.1.2 CLI.js and removed here: snapshot, profile,
+// Commands absent from CLI.js since 7.1.2 and removed here: snapshot, profile,
 // gracefulReload, web, gc, interact (register is now an alias of plus).
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
@@ -1194,6 +1196,12 @@ const completionSpec: Fig.Spec = {
           isOptional: true,
         },
       ],
+    },
+    {
+      name: "autoinstall",
+      description:
+        "Start pm2's service detection process (undocumented, no help entry)",
+      hidden: true,
     },
     {
       name: "examples",

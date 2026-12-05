@@ -1,4 +1,4 @@
-// Go v1.27.4 (latest stable tag go1.27.4, proxy.golang.org/git tags, 2026-11-20).
+// Go v1.27.4 (latest stable tag go1.27.4, proxy.golang.org/git tags, 2026-12-04).
 // Source: cmd/go/alldocs.go (`go help` text for every command, mod/work
 // subcommand and `go help testflag`), flag definitions in
 // cmd/go/internal/** and the Go 1.27 release notes, all read statically from

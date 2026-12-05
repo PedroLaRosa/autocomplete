@@ -1,4 +1,9 @@
-// defaults on macOS 15.5 (24F74, 2026-11-19). Source: `defaults help` and `man defaults`
+// defaults on macOS 27.2.1 (26B131, Apple developer releases feed, 2026-12-04). Source:
+// defaults(1) from the macOS 27 SDK (keith/xcode-man-pages, unchanged from Xcode 27.0
+// beta 1 to 27.3 beta 2), diffed against the macOS 26 and 14 SDK pages, plus
+// `defaults help` from macOS 15.5. Apple publishes no source for defaults and
+// `defaults help` on macOS 27 could not be run here; -container and -verbose come
+// from the man page synopsis, which does not describe them.
 const domain: Fig.Arg = {
   name: "domain",
   generators: {
@@ -139,6 +144,15 @@ const completionSpec: Fig.Spec = {
       args: { name: "hostname" },
       exclusiveOn: ["-currentHost"],
     },
+    {
+      name: "-container",
+      description: "Operate on the preferences in the given container",
+      args: { name: "container-identifier" },
+    },
+    {
+      name: "-verbose",
+      description: "Print more detailed output",
+    },
   ],
   subcommands: [
     {
@@ -208,6 +222,9 @@ const completionSpec: Fig.Spec = {
     },
   ],
 };
+
+// `defaults help` on macOS 15.5 follows. The macOS 27 man page adds
+// [-container <container-identifier>] [-verbose] after the host flags.
 
 // Command line interface to a user's defaults.
 // Syntax:

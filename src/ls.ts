@@ -1,4 +1,4 @@
-// ls (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 2020-08-31, 2026-11-19). Source: apple-oss-distributions/file_cmds ls/ls.1 + ls/ls.c (getopt "+@1ABCD:FGHILOPRSTUWXabcdefghiklmnopqrstuvwxy%," plus --color); man pages and source only, not run on macOS. Changes: added -D -I -X -y, --color argument is optional (default always) and accepts tty/if-tty, several descriptions refreshed. GNU-only -Z is not on macOS and is not listed.
+// ls (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 2020-08-31, 2026-12-04). Source: apple-oss-distributions/file_cmds ls/ls.1 + ls/ls.c (getopt "+@1ABCD:FGHILOPRSTUWXabcdefghiklmnopqrstuvwxy%," plus --color); man pages and source only, not run on macOS. Changes: added -D -I -X -y, --color argument is optional (default always) and accepts tty/if-tty, several descriptions refreshed. GNU-only -Z is not on macOS and is not listed.
 const completionSpec: Fig.Spec = {
   name: "ls",
   description: "List directory contents",

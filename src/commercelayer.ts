@@ -1,4 +1,4 @@
-// Commerce Layer CLI v7.1.0 (npm "latest", 2026-11-20), generated with the CLI's own cli:fig command
+// Commerce Layer CLI v7.1.0 (npm "latest", 2026-12-04), generated with the CLI's own cli:fig command
 // and re-checked on 2026-11-20 against the published oclif.manifest.json of @commercelayer/cli 7.1.0,
 // its 15 official plugins (resources 7.0.0, seeder 6.0.0, imports 5.0.0, webhooks 5.0.0, orders 6.0.0,
 // checkout 6.0.0, triggers 5.0.0, token 9.0.0, microstore 4.0.0, exports 5.0.0, cleanups 4.0.0,

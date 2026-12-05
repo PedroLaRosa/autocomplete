@@ -1,4 +1,4 @@
-// phpunit-watcher v1.25.0 (Packagist and GitHub tag 1.25.0, 2026-11-20). Source: bin/phpunit-watcher,
+// phpunit-watcher v1.25.0 (Packagist and GitHub tag 1.25.0, 2026-12-04). Source: bin/phpunit-watcher,
 // src/WatcherCommand.php and README.md at tag 1.25.0 plus the symfony/console v8 Application defaults,
 // read statically (the binary was not executed). Arguments after "watch" are passed on to PHPUnit.
 import phpunit from "./phpunit";

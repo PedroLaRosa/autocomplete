@@ -16,17 +16,17 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--retention-period",
-          description: "How long to retain the snapshot",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--snapshot-name",
           description: "The name of the snapshot",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--retention-period",
+          description: "How long to retain the snapshot",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -70,9 +70,8 @@ const completionSpec: Fig.Spec = {
         "Creates a custom domain association for Amazon Redshift Serverless",
       options: [
         {
-          name: "--custom-domain-certificate-arn",
-          description:
-            "The custom domain name’s certificate Amazon resource name (ARN)",
+          name: "--workgroup-name",
+          description: "The name of the workgroup associated with the database",
           args: {
             name: "string",
           },
@@ -85,8 +84,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--workgroup-name",
-          description: "The name of the workgroup associated with the database",
+          name: "--custom-domain-certificate-arn",
+          description:
+            "The custom domain name’s certificate Amazon resource name (ARN)",
           args: {
             name: "string",
           },
@@ -131,19 +131,19 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--owner-account",
-          description:
-            "The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup",
-          args: {
-            name: "string",
-          },
-        },
-        {
           name: "--subnet-ids",
           description:
             "The unique identifers of subnets from which Amazon Redshift Serverless chooses one to deploy a VPC endpoint",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--workgroup-name",
+          description:
+            "The name of the workgroup to associate with the VPC endpoint",
+          args: {
+            name: "string",
           },
         },
         {
@@ -155,9 +155,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--workgroup-name",
+          name: "--owner-account",
           description:
-            "The name of the workgroup to associate with the VPC endpoint",
+            "The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup",
           args: {
             name: "string",
           },
@@ -194,17 +194,8 @@ const completionSpec: Fig.Spec = {
       description: "Creates a namespace in Amazon Redshift Serverless",
       options: [
         {
-          name: "--admin-password-secret-kms-key-id",
-          description:
-            "The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if manageAdminPassword is true",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--admin-user-password",
-          description:
-            "The password of the administrator for the first database created in the namespace. You can't use adminUserPassword if manageAdminPassword is true",
+          name: "--namespace-name",
+          description: "The name of the namespace",
           args: {
             name: "string",
           },
@@ -218,9 +209,25 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--admin-user-password",
+          description:
+            "The password of the administrator for the first database created in the namespace. You can't use adminUserPassword if manageAdminPassword is true",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--db-name",
           description:
             "The name of the first database created in the namespace",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--kms-key-id",
+          description:
+            "The ID of the Amazon Web Services Key Management Service key used to encrypt your data",
           args: {
             name: "string",
           },
@@ -241,17 +248,16 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--kms-key-id",
-          description:
-            "The ID of the Amazon Web Services Key Management Service key used to encrypt your data",
-          args: {
-            name: "string",
-          },
-        },
-        {
           name: "--log-exports",
           description:
             "The types of logs the namespace can export. Available export types are userlog, connectionlog, and useractivitylog",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--tags",
+          description: "A list of tag instances",
           args: {
             name: "list",
           },
@@ -267,8 +273,9 @@ const completionSpec: Fig.Spec = {
             "If true, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use adminUserPassword if manageAdminPassword is true. If manageAdminPassword is false or not set, Amazon Redshift uses adminUserPassword for the admin user account's password",
         },
         {
-          name: "--namespace-name",
-          description: "The name of the namespace",
+          name: "--admin-password-secret-kms-key-id",
+          description:
+            "The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if manageAdminPassword is true",
           args: {
             name: "string",
           },
@@ -282,10 +289,10 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--tags",
-          description: "A list of tag instances",
+          name: "--identity-configuration",
+          description: "The identity configuration for the namespace",
           args: {
-            name: "list",
+            name: "structure",
           },
         },
         {
@@ -329,6 +336,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--offering-id",
+          description:
+            "The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--client-token",
           description:
             "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see  Making retries safe with idempotent APIs",
@@ -337,11 +352,59 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--offering-id",
+          name: "--cli-input-json",
           description:
-            "The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation",
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "create-role-association",
+      description:
+        "Associates an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. When the principal connects to the regional endpoint, its database user gets the associated system-defined role for monitoring, operational, or administrative tasks. A role association doesn't give access to your data. You must also have separate permissions to obtain credentials and connect to the regional endpoint. To associate multiple principals or role types, submit a separate request for each association. You can associate up to 10 principals with each role type",
+      options: [
+        {
+          name: "--target-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the default endpoint. Only express-default is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default, for example arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--role-type",
+          description:
+            "The case-sensitive system-defined role to associate the principal with. Valid values are sys:superuser, sys:operator, sys:dba, sys:secadmin, and sys:monitor. On the express configuration, sys:operator, sys:dba, and sys:superuser give the same permissions",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--principal",
+          description:
+            "The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon Web Services account as the caller",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -377,37 +440,18 @@ const completionSpec: Fig.Spec = {
         "Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API action. For example, you can create a schedule of when to run the CreateSnapshot API operation",
       options: [
         {
-          name: "--enabled",
-          description:
-            "Indicates whether the schedule is enabled. If false, the scheduled action does not trigger. For more information about state of the scheduled action, see ScheduledAction",
-        },
-        {
-          name: "--no-enabled",
-          description:
-            "Indicates whether the schedule is enabled. If false, the scheduled action does not trigger. For more information about state of the scheduled action, see ScheduledAction",
-        },
-        {
-          name: "--end-time",
-          description:
-            "The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger",
-          args: {
-            name: "timestamp",
-          },
-        },
-        {
-          name: "--namespace-name",
-          description:
-            "The name of the namespace for which to create a scheduled action",
+          name: "--scheduled-action-name",
+          description: "The name of the scheduled action",
           args: {
             name: "string",
           },
         },
         {
-          name: "--role-arn",
+          name: "--target-action",
           description:
-            "The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see Using Identity-Based Policies for Amazon Redshift in the Amazon Redshift Management Guide",
+            'A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target action.  "{"CreateSnapshot": {"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"}}"',
           args: {
-            name: "string",
+            name: "structure",
           },
         },
         {
@@ -419,15 +463,34 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--scheduled-action-description",
-          description: "The description of the scheduled action",
+          name: "--role-arn",
+          description:
+            "The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see Using Identity-Based Policies for Amazon Redshift in the Amazon Redshift Management Guide",
           args: {
             name: "string",
           },
         },
         {
-          name: "--scheduled-action-name",
-          description: "The name of the scheduled action",
+          name: "--namespace-name",
+          description:
+            "The name of the namespace for which to create a scheduled action",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--enabled",
+          description:
+            "Indicates whether the schedule is enabled. If false, the scheduled action does not trigger. For more information about state of the scheduled action, see ScheduledAction",
+        },
+        {
+          name: "--no-enabled",
+          description:
+            "Indicates whether the schedule is enabled. If false, the scheduled action does not trigger. For more information about state of the scheduled action, see ScheduledAction",
+        },
+        {
+          name: "--scheduled-action-description",
+          description: "The description of the scheduled action",
           args: {
             name: "string",
           },
@@ -441,11 +504,11 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--target-action",
+          name: "--end-time",
           description:
-            'A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target action.  "{"CreateSnapshot": {"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"}}"',
+            "The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger",
           args: {
-            name: "structure",
+            name: "timestamp",
           },
         },
         {
@@ -488,17 +551,17 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--retention-period",
-          description: "How long to retain the created snapshot",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--snapshot-name",
           description: "The name of the snapshot",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--retention-period",
+          description: "How long to retain the created snapshot",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -541,9 +604,8 @@ const completionSpec: Fig.Spec = {
         "Creates a snapshot copy configuration that lets you copy snapshots to another Amazon Web Services Region",
       options: [
         {
-          name: "--destination-kms-key-id",
-          description:
-            "The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region",
+          name: "--namespace-name",
+          description: "The name of the namespace to copy snapshots from",
           args: {
             name: "string",
           },
@@ -557,18 +619,19 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--namespace-name",
-          description: "The name of the namespace to copy snapshots from",
-          args: {
-            name: "string",
-          },
-        },
-        {
           name: "--snapshot-retention-period",
           description:
             "The retention period of the snapshots that you copy to the destination Amazon Web Services Region",
           args: {
             name: "integer",
+          },
+        },
+        {
+          name: "--destination-kms-key-id",
+          description:
+            "The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region",
+          args: {
+            name: "string",
           },
         },
         {
@@ -604,32 +667,6 @@ const completionSpec: Fig.Spec = {
         "Creates a usage limit for a specified Amazon Redshift Serverless usage type. The usage limit is identified by the returned usage limit identifier",
       options: [
         {
-          name: "--amount",
-          description:
-            "The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number",
-          args: {
-            name: "long",
-          },
-        },
-        {
-          name: "--breach-action",
-          description:
-            "The action that Amazon Redshift Serverless takes when the limit is reached. The default is log",
-          args: {
-            name: "string",
-            suggestions: ["log", "emit-metric", "deactivate"],
-          },
-        },
-        {
-          name: "--period",
-          description:
-            "The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly",
-          args: {
-            name: "string",
-            suggestions: ["daily", "weekly", "monthly"],
-          },
-        },
-        {
           name: "--resource-arn",
           description:
             "The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to create the usage limit for",
@@ -644,6 +681,32 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
             suggestions: ["serverless-compute", "cross-region-datasharing"],
+          },
+        },
+        {
+          name: "--amount",
+          description:
+            "The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number",
+          args: {
+            name: "long",
+          },
+        },
+        {
+          name: "--period",
+          description:
+            "The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly",
+          args: {
+            name: "string",
+            suggestions: ["daily", "weekly", "monthly"],
+          },
+        },
+        {
+          name: "--breach-action",
+          description:
+            "The action that Amazon Redshift Serverless takes when the limit is reached. The default is log",
+          args: {
+            name: "string",
+            suggestions: ["log", "emit-metric", "deactivate"],
           },
         },
         {
@@ -679,19 +742,26 @@ const completionSpec: Fig.Spec = {
         "Creates an workgroup in Amazon Redshift Serverless. VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a workgroup is in an account with VPC BPA turned on, the following capabilities are blocked:    Creating a public access workgroup   Modifying a private workgroup to public   Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public   For more information about VPC BPA, see Block public access to VPCs and subnets in the Amazon VPC User Guide",
       options: [
         {
+          name: "--workgroup-name",
+          description: "The name of the created workgroup",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--namespace-name",
+          description:
+            "The name of the namespace to associate with the workgroup",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--base-capacity",
           description:
             "The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs)",
           args: {
             name: "integer",
-          },
-        },
-        {
-          name: "--config-parameters",
-          description:
-            "An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless",
-          args: {
-            name: "list",
           },
         },
         {
@@ -705,64 +775,12 @@ const completionSpec: Fig.Spec = {
             "The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet",
         },
         {
-          name: "--extra-compute-for-automatic-optimization",
+          name: "--config-parameters",
           description:
-            "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
-        },
-        {
-          name: "--no-extra-compute-for-automatic-optimization",
-          description:
-            "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
-        },
-        {
-          name: "--ip-address-type",
-          description:
-            "The IP address type that the workgroup supports. Possible values are ipv4 and dualstack",
+            "An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless",
           args: {
-            name: "string",
+            name: "list",
           },
-        },
-        {
-          name: "--max-capacity",
-          description:
-            "The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs",
-          args: {
-            name: "integer",
-          },
-        },
-        {
-          name: "--namespace-name",
-          description:
-            "The name of the namespace to associate with the workgroup",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--port",
-          description:
-            "The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439",
-          args: {
-            name: "integer",
-          },
-        },
-        {
-          name: "--price-performance-target",
-          description:
-            "An object that represents the price performance target settings for the workgroup",
-          args: {
-            name: "structure",
-          },
-        },
-        {
-          name: "--publicly-accessible",
-          description:
-            "A value that specifies whether the workgroup can be accessed from a public network",
-        },
-        {
-          name: "--no-publicly-accessible",
-          description:
-            "A value that specifies whether the workgroup can be accessed from a public network",
         },
         {
           name: "--security-group-ids",
@@ -781,10 +799,52 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--publicly-accessible",
+          description:
+            "A value that specifies whether the workgroup can be accessed from a public network",
+        },
+        {
+          name: "--no-publicly-accessible",
+          description:
+            "A value that specifies whether the workgroup can be accessed from a public network",
+        },
+        {
           name: "--tags",
           description: "A array of tag instances",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--port",
+          description:
+            "The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-capacity",
+          description:
+            "The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--price-performance-target",
+          description:
+            "An object that represents the price performance target settings for the workgroup",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--ip-address-type",
+          description:
+            "The IP address type that the workgroup supports. Possible values are ipv4 and dualstack",
+          args: {
+            name: "string",
           },
         },
         {
@@ -796,11 +856,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--workgroup-name",
-          description: "The name of the created workgroup",
-          args: {
-            name: "string",
-          },
+          name: "--extra-compute-for-automatic-optimization",
+          description:
+            "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
+        },
+        {
+          name: "--no-extra-compute-for-automatic-optimization",
+          description:
+            "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
         },
         {
           name: "--cli-input-json",
@@ -835,15 +898,15 @@ const completionSpec: Fig.Spec = {
         "Deletes a custom domain association for Amazon Redshift Serverless",
       options: [
         {
-          name: "--custom-domain-name",
-          description: "The custom domain name associated with the workgroup",
+          name: "--workgroup-name",
+          description: "The name of the workgroup associated with the database",
           args: {
             name: "string",
           },
         },
         {
-          name: "--workgroup-name",
-          description: "The name of the workgroup associated with the database",
+          name: "--custom-domain-name",
+          description: "The custom domain name associated with the workgroup",
           args: {
             name: "string",
           },
@@ -919,6 +982,13 @@ const completionSpec: Fig.Spec = {
         "Deletes a namespace from Amazon Redshift Serverless. Before you delete the namespace, you can create a final snapshot that has all of the data within the namespace",
       options: [
         {
+          name: "--namespace-name",
+          description: "The name of the namespace to delete",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--final-snapshot-name",
           description:
             "The name of the snapshot to be created before the namespace is deleted",
@@ -931,13 +1001,6 @@ const completionSpec: Fig.Spec = {
           description: "How long to retain the final snapshot",
           args: {
             name: "integer",
-          },
-        },
-        {
-          name: "--namespace-name",
-          description: "The name of the namespace to delete",
-          args: {
-            name: "string",
           },
         },
         {
@@ -976,6 +1039,62 @@ const completionSpec: Fig.Spec = {
           description: "The Amazon Resource Name (ARN) of the policy to delete",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "delete-role-association",
+      description:
+        "Removes the association, if it exists, between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. This operation is idempotent. If the association doesn't exist, the request still succeeds",
+      options: [
+        {
+          name: "--target-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the default endpoint. Only express-default is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default, for example arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--role-type",
+          description:
+            "The case-sensitive system-defined role to remove the principal from. Valid values are sys:superuser, sys:operator, sys:dba, sys:secadmin, and sys:monitor",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--principal",
+          description:
+            "The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need to exist when you delete the association",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -1201,14 +1320,6 @@ const completionSpec: Fig.Spec = {
         "Returns a database user name and temporary password with temporary authorization to log in to Amazon Redshift Serverless. By default, the temporary credentials expire in 900 seconds. You can optionally specify a duration between 900 seconds (15 minutes) and 3600 seconds (60 minutes). The Identity and Access Management (IAM) user or role that runs GetCredentials must have an IAM policy attached that allows access to all necessary actions and resources. If the DbName parameter is specified, the IAM policy must allow access to the resource dbname for the specified database name",
       options: [
         {
-          name: "--custom-domain-name",
-          description:
-            "The custom domain name associated with the workgroup. The custom domain name or the workgroup name must be included in the request",
-          args: {
-            name: "string",
-          },
-        },
-        {
           name: "--db-name",
           description:
             "The name of the database to get temporary authorization to log on to. Constraints:   Must be 1 to 64 alphanumeric characters or hyphens.   Must contain only uppercase or lowercase letters, numbers, underscore, plus sign, period (dot), at symbol (@), or hyphen.   The first character must be a letter.   Must not contain a colon ( : ) or slash ( / ).   Cannot be a reserved word. A list of reserved words can be found in Reserved Words  in the Amazon Redshift Database Developer Guide",
@@ -1227,6 +1338,14 @@ const completionSpec: Fig.Spec = {
         {
           name: "--workgroup-name",
           description: "The name of the workgroup associated with the database",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--custom-domain-name",
+          description:
+            "The custom domain name associated with the workgroup. The custom domain name or the workgroup name must be included in the request",
           args: {
             name: "string",
           },
@@ -1316,6 +1435,38 @@ const completionSpec: Fig.Spec = {
             name: "string",
           },
         },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "get-express-configuration",
+      description:
+        "Returns the configuration of Amazon Redshift Serverless with express configuration. The first call in an Amazon Web Services account and Amazon Web Services Region activates Amazon Redshift Serverless with express configuration in that Region. To use this operation, you must have the redshift-serverless:GetExpressConfiguration permission, and the iam:CreateServiceLinkedRole permission if the account doesn't already have the Amazon Redshift service-linked role",
+      options: [
         {
           name: "--cli-input-json",
           description:
@@ -1621,6 +1772,13 @@ const completionSpec: Fig.Spec = {
       description: "Returns information about a specific snapshot",
       options: [
         {
+          name: "--snapshot-name",
+          description: "The name of the snapshot to return",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--owner-account",
           description:
             "The owner Amazon Web Services account of a snapshot shared with another user",
@@ -1632,13 +1790,6 @@ const completionSpec: Fig.Spec = {
           name: "--snapshot-arn",
           description:
             "The Amazon Resource Name (ARN) of the snapshot to return",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--snapshot-name",
-          description: "The name of the snapshot to return",
           args: {
             name: "string",
           },
@@ -1830,16 +1981,9 @@ const completionSpec: Fig.Spec = {
         "Lists custom domain associations for Amazon Redshift Serverless",
       options: [
         {
-          name: "--custom-domain-certificate-arn",
+          name: "--next-token",
           description:
-            "The custom domain name’s certificate Amazon resource name (ARN)",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--custom-domain-name",
-          description: "The custom domain name associated with the workgroup",
+            "When nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page",
           args: {
             name: "string",
           },
@@ -1853,9 +1997,16 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--next-token",
+          name: "--custom-domain-name",
+          description: "The custom domain name associated with the workgroup",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--custom-domain-certificate-arn",
           description:
-            "When nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page",
+            "The custom domain name’s certificate Amazon resource name (ARN)",
           args: {
             name: "string",
           },
@@ -1917,14 +2068,6 @@ const completionSpec: Fig.Spec = {
         "Returns an array of EndpointAccess objects and relevant information",
       options: [
         {
-          name: "--max-results",
-          description:
-            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--next-token",
           description:
             "If your initial ListEndpointAccess operation returns a nextToken, you can include the returned nextToken in following ListEndpointAccess operations, which returns results in the next page",
@@ -1933,9 +2076,17 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--owner-account",
+          name: "--max-results",
           description:
-            "The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup",
+            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--workgroup-name",
+          description:
+            "The name of the workgroup associated with the VPC endpoint to return",
           args: {
             name: "string",
           },
@@ -1949,9 +2100,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--workgroup-name",
+          name: "--owner-account",
           description:
-            "The name of the workgroup associated with the VPC endpoint to return",
+            "The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup",
           args: {
             name: "string",
           },
@@ -2013,11 +2164,11 @@ const completionSpec: Fig.Spec = {
         "Returns information about a list of specified managed workgroups in your account",
       options: [
         {
-          name: "--max-results",
+          name: "--source-arn",
           description:
-            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
+            "The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog",
           args: {
-            name: "integer",
+            name: "string",
           },
         },
         {
@@ -2029,11 +2180,11 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--source-arn",
+          name: "--max-results",
           description:
-            "The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog",
+            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
           args: {
-            name: "string",
+            name: "integer",
           },
         },
         {
@@ -2092,19 +2243,19 @@ const completionSpec: Fig.Spec = {
       description: "Returns information about a list of specified namespaces",
       options: [
         {
-          name: "--max-results",
-          description:
-            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--next-token",
           description:
             "If your initial ListNamespaces operation returns a nextToken, you can include the returned nextToken in following ListNamespaces operations, which returns results in the next page",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -2163,10 +2314,11 @@ const completionSpec: Fig.Spec = {
       description: "Returns an array of recovery points",
       options: [
         {
-          name: "--end-time",
-          description: "The time when creation of the recovery point finished",
+          name: "--next-token",
+          description:
+            "If your initial ListRecoveryPoints operation returns a nextToken, you can include the returned nextToken in following ListRecoveryPoints operations, which returns results in the next page",
           args: {
-            name: "timestamp",
+            name: "string",
           },
         },
         {
@@ -2178,11 +2330,18 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--namespace-arn",
+          name: "--start-time",
           description:
-            "The Amazon Resource Name (ARN) of the namespace from which to list recovery points",
+            "The time when the recovery point's creation was initiated",
           args: {
-            name: "string",
+            name: "timestamp",
+          },
+        },
+        {
+          name: "--end-time",
+          description: "The time when creation of the recovery point finished",
+          args: {
+            name: "timestamp",
           },
         },
         {
@@ -2193,19 +2352,11 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--next-token",
+          name: "--namespace-arn",
           description:
-            "If your initial ListRecoveryPoints operation returns a nextToken, you can include the returned nextToken in following ListRecoveryPoints operations, which returns results in the next page",
+            "The Amazon Resource Name (ARN) of the namespace from which to list recovery points",
           args: {
             name: "string",
-          },
-        },
-        {
-          name: "--start-time",
-          description:
-            "The time when the recovery point's creation was initiated",
-          args: {
-            name: "timestamp",
           },
         },
         {
@@ -2264,19 +2415,19 @@ const completionSpec: Fig.Spec = {
       description: "Returns the current reservation offerings in your account",
       options: [
         {
-          name: "--max-results",
-          description:
-            "The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--next-token",
           description:
             "The token for the next set of items to return. (You received this token from a previous call.)",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -2335,19 +2486,19 @@ const completionSpec: Fig.Spec = {
       description: "Returns a list of Reservation objects",
       options: [
         {
-          name: "--max-results",
-          description:
-            "The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--next-token",
           description:
             "The token for the next set of items to return. (You received this token from a previous call.)",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -2402,10 +2553,66 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "list-role-associations",
+      description:
+        "Returns the role associations on Amazon Redshift Serverless with express configuration, grouped by role type. The response isn't paginated: it contains at most five role types with up to 10 principals each",
+      options: [
+        {
+          name: "--target-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the default endpoint. Only express-default is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default, for example arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--role-type",
+          description:
+            "The case-sensitive system-defined role to list principals for. Valid values are sys:superuser, sys:operator, sys:dba, sys:secadmin, and sys:monitor. When omitted, returns all existing role associations for the target, grouped by role type",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "list-scheduled-actions",
       description:
         "Returns a list of scheduled actions. You can use the flags to filter the list of returned scheduled actions",
       options: [
+        {
+          name: "--next-token",
+          description:
+            "If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page",
+          args: {
+            name: "string",
+          },
+        },
         {
           name: "--max-results",
           description:
@@ -2418,14 +2625,6 @@ const completionSpec: Fig.Spec = {
           name: "--namespace-name",
           description:
             "The name of namespace associated with the scheduled action to retrieve",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--next-token",
-          description:
-            "If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page",
           args: {
             name: "string",
           },
@@ -2486,14 +2685,6 @@ const completionSpec: Fig.Spec = {
       description: "Returns a list of snapshot copy configurations",
       options: [
         {
-          name: "--max-results",
-          description:
-            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--namespace-name",
           description:
             "The namespace from which to list all snapshot copy configurations",
@@ -2507,6 +2698,14 @@ const completionSpec: Fig.Spec = {
             "If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -2565,11 +2764,11 @@ const completionSpec: Fig.Spec = {
       description: "Returns a list of snapshots",
       options: [
         {
-          name: "--end-time",
+          name: "--next-token",
           description:
-            "The timestamp showing when the snapshot creation finished",
+            "If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page",
           args: {
-            name: "timestamp",
+            name: "string",
           },
         },
         {
@@ -2581,14 +2780,6 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--namespace-arn",
-          description:
-            "The Amazon Resource Name (ARN) of the namespace from which to list all snapshots",
-          args: {
-            name: "string",
-          },
-        },
-        {
           name: "--namespace-name",
           description: "The namespace from which to list all snapshots",
           args: {
@@ -2596,9 +2787,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--next-token",
+          name: "--namespace-arn",
           description:
-            "If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page",
+            "The Amazon Resource Name (ARN) of the namespace from which to list all snapshots",
           args: {
             name: "string",
           },
@@ -2614,6 +2805,14 @@ const completionSpec: Fig.Spec = {
           name: "--start-time",
           description:
             "The time when the creation of the snapshot was initiated",
+          args: {
+            name: "timestamp",
+          },
+        },
+        {
+          name: "--end-time",
+          description:
+            "The timestamp showing when the snapshot creation finished",
           args: {
             name: "timestamp",
           },
@@ -2675,6 +2874,14 @@ const completionSpec: Fig.Spec = {
         "Returns information about an array of TableRestoreStatus objects",
       options: [
         {
+          name: "--next-token",
+          description:
+            "If your initial ListTableRestoreStatus operation returns a nextToken, you can include the returned nextToken in following ListTableRestoreStatus operations. This will return results on the next page",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--max-results",
           description:
             "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
@@ -2686,14 +2893,6 @@ const completionSpec: Fig.Spec = {
           name: "--namespace-name",
           description:
             "The namespace from which to list all of the statuses of RestoreTableFromSnapshot operations",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--next-token",
-          description:
-            "If your initial ListTableRestoreStatus operation returns a nextToken, you can include the returned nextToken in following ListTableRestoreStatus operations. This will return results on the next page",
           args: {
             name: "string",
           },
@@ -2801,19 +3000,19 @@ const completionSpec: Fig.Spec = {
       description: "List the Amazon Redshift Serverless versions",
       options: [
         {
-          name: "--max-results",
-          description:
-            "The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified MaxRecords value, a value is returned in a marker field of the response. You can retrieve the next set of records by retrying the command with the returned marker value",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--next-token",
           description:
             "If your initial ListTracksRequest operation returns a nextToken, you can include the returned nextToken in following ListTracksRequest operations, which returns results in the next page",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified MaxRecords value, a value is returned in a marker field of the response. You can retrieve the next set of records by retrying the command with the returned marker value",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -2872,22 +3071,6 @@ const completionSpec: Fig.Spec = {
       description: "Lists all usage limits within Amazon Redshift Serverless",
       options: [
         {
-          name: "--max-results",
-          description:
-            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to get the next page of results. The default is 100",
-          args: {
-            name: "integer",
-          },
-        },
-        {
-          name: "--next-token",
-          description:
-            "If your initial ListUsageLimits operation returns a nextToken, you can include the returned nextToken in following ListUsageLimits operations, which returns results in the next page",
-          args: {
-            name: "string",
-          },
-        },
-        {
           name: "--resource-arn",
           description:
             "The Amazon Resource Name (ARN) associated with the resource whose usage limits you want to list",
@@ -2902,6 +3085,22 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
             suggestions: ["serverless-compute", "cross-region-datasharing"],
+          },
+        },
+        {
+          name: "--next-token",
+          description:
+            "If your initial ListUsageLimits operation returns a nextToken, you can include the returned nextToken in following ListUsageLimits operations, which returns results in the next page",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to get the next page of results. The default is 100",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -2960,19 +3159,19 @@ const completionSpec: Fig.Spec = {
       description: "Returns information about a list of specified workgroups",
       options: [
         {
-          name: "--max-results",
-          description:
-            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--next-token",
           description:
             "If your initial ListWorkgroups operation returns a nextToken, you can include the returned nextToken in following ListNamespaces operations, which returns results in the next page",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -3040,17 +3239,17 @@ const completionSpec: Fig.Spec = {
         "Creates or updates a resource policy. Currently, you can use policies to share snapshots across Amazon Web Services accounts",
       options: [
         {
-          name: "--policy",
+          name: "--resource-arn",
           description:
-            'The policy to create or update. For example, the following policy grants a user authorization to restore a snapshot.  "{\\"Version\\": \\"2012-10-17\\", \\"Statement\\" : [{ \\"Sid\\": \\"AllowUserRestoreFromSnapshot\\", \\"Principal\\":{\\"AWS\\": [\\"739247239426\\"]}, \\"Action\\": [\\"redshift-serverless:RestoreFromSnapshot\\"] , \\"Effect\\": \\"Allow\\" }]}"',
+            "The Amazon Resource Name (ARN) of the account to create or update a resource policy for",
           args: {
             name: "string",
           },
         },
         {
-          name: "--resource-arn",
+          name: "--policy",
           description:
-            "The Amazon Resource Name (ARN) of the account to create or update a resource policy for",
+            'The policy to create or update. For example, the following policy grants a user authorization to restore a snapshot.  "{\\"Version\\": \\"2012-10-17\\", \\"Statement\\" : [{ \\"Sid\\": \\"AllowUserRestoreFromSnapshot\\", \\"Principal\\":{\\"AWS\\": [\\"739247239426\\"]}, \\"Action\\": [\\"redshift-serverless:RestoreFromSnapshot\\"] , \\"Effect\\": \\"Allow\\" }]}"',
           args: {
             name: "string",
           },
@@ -3087,26 +3286,16 @@ const completionSpec: Fig.Spec = {
       description: "Restore the data from a recovery point",
       options: [
         {
-          name: "--maintain-integration",
+          name: "--recovery-point-id",
           description:
-            "If true, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace. Default: true",
-        },
-        {
-          name: "--no-maintain-integration",
-          description:
-            "If true, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace. Default: true",
-        },
-        {
-          name: "--namespace-name",
-          description: "The name of the namespace to restore data into",
+            "The unique identifier of the recovery point to restore from",
           args: {
             name: "string",
           },
         },
         {
-          name: "--recovery-point-id",
-          description:
-            "The unique identifier of the recovery point to restore from",
+          name: "--namespace-name",
+          description: "The name of the namespace to restore data into",
           args: {
             name: "string",
           },
@@ -3117,6 +3306,16 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
           },
+        },
+        {
+          name: "--maintain-integration",
+          description:
+            "If true, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace. Default: true",
+        },
+        {
+          name: "--no-maintain-integration",
+          description:
+            "If true, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace. Default: true",
         },
         {
           name: "--cli-input-json",
@@ -3150,6 +3349,53 @@ const completionSpec: Fig.Spec = {
       description: "Restores a namespace from a snapshot",
       options: [
         {
+          name: "--namespace-name",
+          description: "The name of the namespace to restore the snapshot to",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--workgroup-name",
+          description: "The name of the workgroup used to restore the snapshot",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--snapshot-name",
+          description:
+            "The name of the snapshot to restore from. Must not be specified at the same time as snapshotArn",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--snapshot-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as snapshotName. The format of the ARN is arn:aws:redshift:<region>:<account_id>:snapshot:<cluster_identifier>/<snapshot_identifier>",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--owner-account",
+          description: "The Amazon Web Services account that owns the snapshot",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--manage-admin-password",
+          description:
+            "If true, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If MmanageAdminPassword is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken",
+        },
+        {
+          name: "--no-manage-admin-password",
+          description:
+            "If true, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If MmanageAdminPassword is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken",
+        },
+        {
           name: "--admin-password-secret-kms-key-id",
           description:
             "The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret",
@@ -3166,53 +3412,6 @@ const completionSpec: Fig.Spec = {
           name: "--no-maintain-integration",
           description:
             "If true, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace. Default: true",
-        },
-        {
-          name: "--manage-admin-password",
-          description:
-            "If true, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If MmanageAdminPassword is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken",
-        },
-        {
-          name: "--no-manage-admin-password",
-          description:
-            "If true, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If MmanageAdminPassword is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken",
-        },
-        {
-          name: "--namespace-name",
-          description: "The name of the namespace to restore the snapshot to",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--owner-account",
-          description: "The Amazon Web Services account that owns the snapshot",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--snapshot-arn",
-          description:
-            "The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as snapshotName. The format of the ARN is arn:aws:redshift:<region>:<account_id>:snapshot:<cluster_identifier>/<snapshot_identifier>",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--snapshot-name",
-          description:
-            "The name of the snapshot to restore from. Must not be specified at the same time as snapshotArn",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--workgroup-name",
-          description: "The name of the workgroup used to restore the snapshot",
-          args: {
-            name: "string",
-          },
         },
         {
           name: "--cli-input-json",
@@ -3247,16 +3446,6 @@ const completionSpec: Fig.Spec = {
         "Restores a table from a recovery point to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with interleaved sort keys",
       options: [
         {
-          name: "--activate-case-sensitive-identifier",
-          description:
-            "Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false",
-        },
-        {
-          name: "--no-activate-case-sensitive-identifier",
-          description:
-            "Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false",
-        },
-        {
           name: "--namespace-name",
           description: "Namespace of the recovery point to restore from",
           args: {
@@ -3264,9 +3453,8 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--new-table-name",
-          description:
-            "The name of the table to create from the restore operation",
+          name: "--workgroup-name",
+          description: "The workgroup to restore the table to",
           args: {
             name: "string",
           },
@@ -3316,11 +3504,22 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--workgroup-name",
-          description: "The workgroup to restore the table to",
+          name: "--new-table-name",
+          description:
+            "The name of the table to create from the restore operation",
           args: {
             name: "string",
           },
+        },
+        {
+          name: "--activate-case-sensitive-identifier",
+          description:
+            "Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false",
+        },
+        {
+          name: "--no-activate-case-sensitive-identifier",
+          description:
+            "Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false",
         },
         {
           name: "--cli-input-json",
@@ -3355,16 +3554,6 @@ const completionSpec: Fig.Spec = {
         "Restores a table from a snapshot to your Amazon Redshift Serverless instance. You can't use this operation to restore tables with interleaved sort keys",
       options: [
         {
-          name: "--activate-case-sensitive-identifier",
-          description:
-            "Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false",
-        },
-        {
-          name: "--no-activate-case-sensitive-identifier",
-          description:
-            "Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false",
-        },
-        {
           name: "--namespace-name",
           description: "The namespace of the snapshot to restore from",
           args: {
@@ -3372,9 +3561,8 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--new-table-name",
-          description:
-            "The name of the table to create from the restore operation",
+          name: "--workgroup-name",
+          description: "The workgroup to restore the table to",
           args: {
             name: "string",
           },
@@ -3424,11 +3612,22 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--workgroup-name",
-          description: "The workgroup to restore the table to",
+          name: "--new-table-name",
+          description:
+            "The name of the table to create from the restore operation",
           args: {
             name: "string",
           },
+        },
+        {
+          name: "--activate-case-sensitive-identifier",
+          description:
+            "Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false",
+        },
+        {
+          name: "--no-activate-case-sensitive-identifier",
+          description:
+            "Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false",
         },
         {
           name: "--cli-input-json",
@@ -3555,9 +3754,8 @@ const completionSpec: Fig.Spec = {
         "Updates an Amazon Redshift Serverless certificate associated with a custom domain",
       options: [
         {
-          name: "--custom-domain-certificate-arn",
-          description:
-            "The custom domain name’s certificate Amazon resource name (ARN). This is optional",
+          name: "--workgroup-name",
+          description: "The name of the workgroup associated with the database",
           args: {
             name: "string",
           },
@@ -3570,8 +3768,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--workgroup-name",
-          description: "The name of the workgroup associated with the database",
+          name: "--custom-domain-certificate-arn",
+          description:
+            "The custom domain name’s certificate Amazon resource name (ARN). This is optional",
           args: {
             name: "string",
           },
@@ -3650,32 +3849,87 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
-      name: "update-lakehouse-configuration",
+      name: "update-express-configuration",
       description:
-        "Modifies the lakehouse configuration for a namespace. This operation allows you to manage Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity propagation",
+        "Updates the configuration of Amazon Redshift Serverless with express configuration. Each request can update only one of configParameters, maxCapacity, or loggingConfiguration",
       options: [
         {
-          name: "--catalog-name",
+          name: "--config-parameters",
           description:
-            "The name of the Glue Data Catalog that will be associated with the namespace enabled with Amazon Redshift federated permissions. Pattern: ^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$",
+            "An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you leave out of the request keeps its current value. You can set the following parameters:    datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, and use_fips_ssl.   Query monitoring rules. To remove a rule, set its value to -1. Setting max_query_execution_time to -1 also removes its default limit. The rules and their valid ranges are as follows:    max_io_skew – 0–99    max_join_row_count – 0–999,999,999,999,999    max_nested_loop_join_row_count – 0–999,999,999,999,999    max_query_blocks_read – 0–1,048,575 (1 MB blocks)    max_query_execution_time – 0–86,399 seconds (default 14400)    max_query_queue_time – 0–86,399 seconds    max_query_temp_blocks_to_disk – 0–319,815,679 (1 MB blocks)    max_return_row_count – 0–999,999,999,999,999    max_scan_row_count – 0–999,999,999,999,999     The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration: wlm_json_configuration, require_ssl, max_query_cpu_time, max_query_cpu_usage_percent, and max_cpu_skew. TLS is always required",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--max-capacity",
+          description:
+            "The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify -1. Without a maximum capacity, capacity scales up to 512 RPUs",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--logging-configuration",
+          description:
+            "The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3 Tables. You can change only one of the two in a single request",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
           args: {
             name: "string",
           },
         },
         {
-          name: "--dry-run",
+          name: "--cli-input-yaml",
           description:
-            "A boolean value that, if true, validates the request without actually updating the lakehouse configuration. Use this to check for errors before making changes",
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
         },
         {
-          name: "--no-dry-run",
+          name: "--generate-cli-skeleton",
           description:
-            "A boolean value that, if true, validates the request without actually updating the lakehouse configuration. Use this to check for errors before making changes",
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "update-lakehouse-configuration",
+      description:
+        "Modifies the lakehouse configuration for a namespace. This operation allows you to manage Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity propagation",
+      options: [
+        {
+          name: "--namespace-name",
+          description:
+            "The name of the namespace whose lakehouse configuration you want to modify",
+          args: {
+            name: "string",
+          },
         },
         {
-          name: "--lakehouse-idc-application-arn",
+          name: "--lakehouse-registration",
           description:
-            "The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated permissions",
+            "Specifies whether to register or deregister the namespace with Amazon Redshift federated permissions. Valid values are Register or Deregister",
+          args: {
+            name: "string",
+            suggestions: ["Register", "Deregister"],
+          },
+        },
+        {
+          name: "--catalog-name",
+          description:
+            "The name of the Glue Data Catalog that will be associated with the namespace enabled with Amazon Redshift federated permissions. Pattern: ^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$",
           args: {
             name: "string",
           },
@@ -3690,21 +3944,22 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--lakehouse-registration",
+          name: "--lakehouse-idc-application-arn",
           description:
-            "Specifies whether to register or deregister the namespace with Amazon Redshift federated permissions. Valid values are Register or Deregister",
+            "The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated permissions",
           args: {
             name: "string",
-            suggestions: ["Register", "Deregister"],
           },
         },
         {
-          name: "--namespace-name",
+          name: "--dry-run",
           description:
-            "The name of the namespace whose lakehouse configuration you want to modify",
-          args: {
-            name: "string",
-          },
+            "A boolean value that, if true, validates the request without actually updating the lakehouse configuration. Use this to check for errors before making changes",
+        },
+        {
+          name: "--no-dry-run",
+          description:
+            "A boolean value that, if true, validates the request without actually updating the lakehouse configuration. Use this to check for errors before making changes",
         },
         {
           name: "--cli-input-json",
@@ -3739,9 +3994,9 @@ const completionSpec: Fig.Spec = {
         "Updates a namespace with the specified settings. Unless required, you can't update multiple parameters in one request. For example, you must specify both adminUsername and adminUserPassword to update either field, but you can't update both kmsKeyId and logExports in a single request. Similarly, an S3 Tables log-publishing update (a request where logDestinationType is s3table) cannot be combined with any other namespace configuration change and must be submitted as its own request",
       options: [
         {
-          name: "--admin-password-secret-kms-key-id",
+          name: "--namespace-name",
           description:
-            "The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if manageAdminPassword is true",
+            "The name of the namespace to update. You can't update the name of a namespace once it is created",
           args: {
             name: "string",
           },
@@ -3763,6 +4018,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--kms-key-id",
+          description:
+            "The ID of the Amazon Web Services Key Management Service key used to encrypt your data",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--default-iam-role-arn",
           description:
             "The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace. This parameter must be updated together with iamRoles",
@@ -3776,23 +4039,6 @@ const completionSpec: Fig.Spec = {
             "A list of IAM roles to associate with the namespace. This parameter must be updated together with defaultIamRoleArn",
           args: {
             name: "list",
-          },
-        },
-        {
-          name: "--kms-key-id",
-          description:
-            "The ID of the Amazon Web Services Key Management Service key used to encrypt your data",
-          args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--log-destination-type",
-          description:
-            "The destination for the log data. Valid values are s3table and cloudwatch. Set this to s3table to manage Amazon S3 Tables system-table publishing for the namespace",
-          args: {
-            name: "string",
-            suggestions: ["s3table", "cloudwatch"],
           },
         },
         {
@@ -3814,11 +4060,20 @@ const completionSpec: Fig.Spec = {
             "If true, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use adminUserPassword if manageAdminPassword is true. If manageAdminPassword is false or not set, Amazon Redshift uses adminUserPassword for the admin user account's password",
         },
         {
-          name: "--namespace-name",
+          name: "--admin-password-secret-kms-key-id",
           description:
-            "The name of the namespace to update. You can't update the name of a namespace once it is created",
+            "The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if manageAdminPassword is true",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--log-destination-type",
+          description:
+            "The destination for the log data. Valid values are s3table and cloudwatch. Set this to s3table to manage Amazon S3 Tables system-table publishing for the namespace",
+          args: {
+            name: "string",
+            suggestions: ["s3table", "cloudwatch"],
           },
         },
         {
@@ -3831,12 +4086,11 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--s3-table-granularity",
+          name: "--s3-table-names",
           description:
-            "The scope of the Amazon S3 Tables destination. Valid values are namespace and account, matched case-insensitively. namespace scopes the published tables to this namespace; account scopes them to the Amazon Web Services account. Required when enabling. Omitting this parameter or passing a blank value fails with ValidationException. Valid only when logDestinationType is s3table",
+            "The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with sys_ or the keyword all. Omitting this parameter, passing an empty list, or including all each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names. Valid only when logDestinationType is s3table",
           args: {
-            name: "string",
-            suggestions: ["namespace", "account"],
+            name: "list",
           },
         },
         {
@@ -3848,11 +4102,19 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--s3-table-names",
+          name: "--s3-table-granularity",
           description:
-            "The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with sys_ or the keyword all. Omitting this parameter, passing an empty list, or including all each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names. Valid only when logDestinationType is s3table",
+            "The scope of the Amazon S3 Tables destination. Valid values are namespace and account, matched case-insensitively. namespace scopes the published tables to this namespace; account scopes them to the Amazon Web Services account. Required when enabling. Omitting this parameter or passing a blank value fails with ValidationException. Valid only when logDestinationType is s3table",
           args: {
-            name: "list",
+            name: "string",
+            suggestions: ["namespace", "account"],
+          },
+        },
+        {
+          name: "--identity-configuration",
+          description: "The identity configuration for the namespace",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -3887,26 +4149,18 @@ const completionSpec: Fig.Spec = {
       description: "Updates a scheduled action",
       options: [
         {
-          name: "--enabled",
-          description: "Specifies whether to enable the scheduled action",
-        },
-        {
-          name: "--no-enabled",
-          description: "Specifies whether to enable the scheduled action",
-        },
-        {
-          name: "--end-time",
-          description: "The end time in UTC of the scheduled action to update",
+          name: "--scheduled-action-name",
+          description: "The name of the scheduled action to update to",
           args: {
-            name: "timestamp",
+            name: "string",
           },
         },
         {
-          name: "--role-arn",
+          name: "--target-action",
           description:
-            "The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see Using Identity-Based Policies for Amazon Redshift in the Amazon Redshift Management Guide",
+            'A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target action.  "{"CreateSnapshot": {"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"}}"',
           args: {
-            name: "string",
+            name: "structure",
           },
         },
         {
@@ -3918,15 +4172,24 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--scheduled-action-description",
-          description: "The descripion of the scheduled action to update to",
+          name: "--role-arn",
+          description:
+            "The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see Using Identity-Based Policies for Amazon Redshift in the Amazon Redshift Management Guide",
           args: {
             name: "string",
           },
         },
         {
-          name: "--scheduled-action-name",
-          description: "The name of the scheduled action to update to",
+          name: "--enabled",
+          description: "Specifies whether to enable the scheduled action",
+        },
+        {
+          name: "--no-enabled",
+          description: "Specifies whether to enable the scheduled action",
+        },
+        {
+          name: "--scheduled-action-description",
+          description: "The descripion of the scheduled action to update to",
           args: {
             name: "string",
           },
@@ -3940,11 +4203,10 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--target-action",
-          description:
-            'A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target action.  "{"CreateSnapshot": {"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"}}"',
+          name: "--end-time",
+          description: "The end time in UTC of the scheduled action to update",
           args: {
-            name: "structure",
+            name: "timestamp",
           },
         },
         {
@@ -3979,17 +4241,17 @@ const completionSpec: Fig.Spec = {
       description: "Updates a snapshot",
       options: [
         {
-          name: "--retention-period",
-          description: "The new retention period of the snapshot",
-          args: {
-            name: "integer",
-          },
-        },
-        {
           name: "--snapshot-name",
           description: "The name of the snapshot",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--retention-period",
+          description: "The new retention period of the snapshot",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -4071,6 +4333,13 @@ const completionSpec: Fig.Spec = {
         "Update a usage limit in Amazon Redshift Serverless. You can't update the usage type or period of a usage limit",
       options: [
         {
+          name: "--usage-limit-id",
+          description: "The identifier of the usage limit to update",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--amount",
           description:
             "The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number",
@@ -4085,13 +4354,6 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
             suggestions: ["log", "emit-metric", "deactivate"],
-          },
-        },
-        {
-          name: "--usage-limit-id",
-          description: "The identifier of the usage limit to update",
-          args: {
-            name: "string",
           },
         },
         {
@@ -4127,19 +4389,19 @@ const completionSpec: Fig.Spec = {
         "Updates a workgroup with the specified configuration settings. You can't update multiple parameters in one request. For example, you can update baseCapacity or port in a single request, but you can't update both in the same request. VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a workgroup is in an account with VPC BPA turned on, the following capabilities are blocked:    Creating a public access workgroup   Modifying a private workgroup to public   Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public   For more information about VPC BPA, see Block public access to VPCs and subnets in the Amazon VPC User Guide",
       options: [
         {
+          name: "--workgroup-name",
+          description:
+            "The name of the workgroup to update. You can't update the name of a workgroup once it is created",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--base-capacity",
           description:
             "The new base data warehouse capacity in Redshift Processing Units (RPUs)",
           args: {
             name: "integer",
-          },
-        },
-        {
-          name: "--config-parameters",
-          description:
-            "An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless",
-          args: {
-            name: "list",
           },
         },
         {
@@ -4153,45 +4415,11 @@ const completionSpec: Fig.Spec = {
             "The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC",
         },
         {
-          name: "--extra-compute-for-automatic-optimization",
+          name: "--config-parameters",
           description:
-            "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
-        },
-        {
-          name: "--no-extra-compute-for-automatic-optimization",
-          description:
-            "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
-        },
-        {
-          name: "--ip-address-type",
-          description:
-            "The IP address type that the workgroup supports. Possible values are ipv4 and dualstack",
+            "An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless",
           args: {
-            name: "string",
-          },
-        },
-        {
-          name: "--max-capacity",
-          description:
-            "The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs",
-          args: {
-            name: "integer",
-          },
-        },
-        {
-          name: "--port",
-          description:
-            "The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439",
-          args: {
-            name: "integer",
-          },
-        },
-        {
-          name: "--price-performance-target",
-          description:
-            "An object that represents the price performance target settings for the workgroup",
-          args: {
-            name: "structure",
+            name: "list",
           },
         },
         {
@@ -4205,6 +4433,14 @@ const completionSpec: Fig.Spec = {
             "A value that specifies whether the workgroup can be accessible from a public network",
         },
         {
+          name: "--subnet-ids",
+          description:
+            "An array of VPC subnet IDs to associate with the workgroup",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--security-group-ids",
           description:
             "An array of security group IDs to associate with the workgroup",
@@ -4213,11 +4449,35 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--subnet-ids",
+          name: "--port",
           description:
-            "An array of VPC subnet IDs to associate with the workgroup",
+            "The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439",
           args: {
-            name: "list",
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-capacity",
+          description:
+            "The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--ip-address-type",
+          description:
+            "The IP address type that the workgroup supports. Possible values are ipv4 and dualstack",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--price-performance-target",
+          description:
+            "An object that represents the price performance target settings for the workgroup",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -4229,12 +4489,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: "--workgroup-name",
+          name: "--extra-compute-for-automatic-optimization",
           description:
-            "The name of the workgroup to update. You can't update the name of a workgroup once it is created",
-          args: {
-            name: "string",
-          },
+            "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
+        },
+        {
+          name: "--no-extra-compute-for-automatic-optimization",
+          description:
+            "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
         },
         {
           name: "--cli-input-json",

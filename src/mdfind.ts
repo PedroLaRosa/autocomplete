@@ -1,4 +1,4 @@
-// mdfind macOS man page (mdfind(1) dated June 10, 2004; text taken from the Xcode 27.3 beta 2 export, 2026-11-19).
+// mdfind macOS man page (mdfind(1) dated June 10, 2004; text taken from the Xcode 27.3 beta 2 export, 2026-12-04).
 // Source: mdfind.1 HTML in the keith/xcode-man-pages mirror, read statically (no live run on macOS). -s is cross-checked
 // against a copy of `mdfind` usage output; -reprint is not in the man page and is kept as it was (unverified).
 // The usage output also has -attr (not confirmed from a primary source here, so not added)

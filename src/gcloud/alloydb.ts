@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -143,7 +143,7 @@ const optAvailabilityType: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -163,7 +163,7 @@ const optCluster: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -389,6 +389,18 @@ const optEnablePrivateServiceConnect: Fig.Option = {
     "Enable Private Service Connect (PSC) connectivity for the cluster",
 };
 
+const optEnablePscAutoConnectionPolicy: Fig.Option = {
+  name: "--enable-psc-auto-connection-policy",
+  description:
+    "Enable automatic creation of service connection policies (PSC auto connection policy) for the Private Service Connect (PSC) auto connections of the instance, which are configured with `--psc-auto-connections`. Use *--enable-psc-auto-connection-policy* to enable and *--no-enable-psc-auto-connection-policy* to disable",
+};
+
+const optEnablePscAutoDns: Fig.Option = {
+  name: "--enable-psc-auto-dns",
+  description:
+    "Enable automatic creation of DNS records (PSC auto DNS) for the Private Service Connect (PSC) auto connections of the instance, which are configured with `--psc-auto-connections`. Use *--enable-psc-auto-dns* to enable and *--no-enable-psc-auto-dns* to disable",
+};
+
 const optFilter: Fig.Option = {
   name: "--filter",
   description:
@@ -413,7 +425,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -433,7 +445,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -567,6 +579,18 @@ const optNoEnablePrivateServiceConnect: Fig.Option = {
   hidden: true,
 };
 
+const optNoEnablePscAutoConnectionPolicy: Fig.Option = {
+  name: "--no-enable-psc-auto-connection-policy",
+  description:
+    "Enable automatic creation of service connection policies (PSC auto connection policy) for the Private Service Connect (PSC) auto connections of the instance, which are configured with `--psc-auto-connections`",
+};
+
+const optNoEnablePscAutoDns: Fig.Option = {
+  name: "--no-enable-psc-auto-dns",
+  description:
+    "Enable automatic creation of DNS records (PSC auto DNS) for the Private Service Connect (PSC) auto connections of the instance, which are configured with `--psc-auto-connections`",
+};
+
 const optNoOutboundPublicIp: Fig.Option = {
   name: "--no-outbound-public-ip",
   description: "Add outbound Public IP connectivity to an AlloyDB instance",
@@ -677,6 +701,7 @@ const optTags: Fig.Option = {
   name: "--tags",
   description:
     "List of tags KEY=VALUE pairs to bind. Each item must be expressed as `<tag-key-namespaced-name>=<tag-value-short-name>`",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -708,7 +733,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -1678,6 +1703,24 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--backupdr-backup",
+              description:
+                "Backup DR backup to restore from. This is a resource path of the form projects/myProject/locations/us-central1/backupVaults/myBackupVault/dataSources/myDataSource/backups/myBackup",
+              args: {
+                name: "BACKUPDR_BACKUP",
+                description: "String",
+              },
+            },
+            {
+              name: "--backupdr-data-source",
+              description:
+                "Backup DR data source to restore from. This is a resource path of the form projects/myProject/locations/us-central1/backupVaults/myBackupVault/dataSources/myDataSource",
+              args: {
+                name: "BACKUPDR_DATA_SOURCE",
+                description: "String",
+              },
+            },
             optBillingProject,
             optConfiguration,
             optEnableDataplexIntegration,
@@ -1911,6 +1954,22 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description:
+                "Target database version for the upgrade. _VERSION_ must be one of: *POSTGRES_14*, *POSTGRES_15*, *POSTGRES_16*, *POSTGRES_17*, *POSTGRES_18*",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                suggestions: [
+                  "POSTGRES_14",
+                  "POSTGRES_15",
+                  "POSTGRES_16",
+                  "POSTGRES_17",
+                  "POSTGRES_18",
+                ],
+              },
+            },
           ],
           args: {
             name: "CLUSTER",
@@ -1962,6 +2021,84 @@ const completionSpec: Fig.Spec = {
             optAssignInboundPublicIp,
             optAsync,
             optAuthorizedExternalNetworks,
+            {
+              name: "--autoscaler-cool-down-period-seconds",
+              description: "Cool down period in seconds for the autoscaler",
+              args: {
+                name: "AUTOSCALER_COOL_DOWN_PERIOD_SECONDS",
+              },
+            },
+            {
+              name: "--autoscaler-max-node-count",
+              description: "Maximum node count for the autoscaler",
+              args: {
+                name: "AUTOSCALER_MAX_NODE_COUNT",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-cron-exp",
+              description: "Cron expression for the autoscaler schedule",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_CRON_EXP",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-description",
+              description: "Description for the autoscaler schedule",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-duration-seconds",
+              description:
+                "Duration for which the autoscaler schedule is active in seconds",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_DURATION_SECONDS",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-min-node-count",
+              description: "Minimum node count for the autoscaler schedule",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_MIN_NODE_COUNT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-time-zone",
+              description: "Time zone for the autoscaler schedule",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_TIME_ZONE",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-set-schedule",
+              description:
+                "The name of the schedule to create for the autoscaler",
+              args: {
+                name: "AUTOSCALER_SET_SCHEDULE",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-target-connections-count",
+              description: "Target connections count for the autoscaler",
+              args: {
+                name: "AUTOSCALER_TARGET_CONNECTIONS_COUNT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--autoscaler-target-cpu-usage",
+              description: "Target CPU usage for the autoscaler",
+              args: {
+                name: "AUTOSCALER_TARGET_CPU_USAGE",
+              },
+            },
             optAvailabilityType,
             optBillingProject,
             optCluster,
@@ -2007,7 +2144,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optDatabaseFlags,
+            {
+              name: "--enable-autoscaler",
+              description:
+                "Enable autoscaler for the instance. Use *--enable-autoscaler* to enable and *--no-enable-autoscaler* to disable",
+            },
             optEnableConnectionPooling,
+            optEnablePscAutoConnectionPolicy,
+            optEnablePscAutoDns,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2053,11 +2197,20 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["PRIMARY", "READ_POOL"],
               },
             },
+            {
+              name: "--labels",
+              description: "List of label KEY=VALUE pairs to add",
+              isRepeatable: true,
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
             optLogHttp,
             {
               name: "--machine-type",
               description:
-                "Specifies machine type for the instance. _MACHINE_TYPE_ must be one of: *n2-highmem-2*, *n2-highmem-4*, *n2-highmem-8*, *n2-highmem-16*, *n2-highmem-32*, *n2-highmem-64*, *n2-highmem-96*, *n2-highmem-128*, *c4a-highmem-1*, *c4a-highmem-2-lssd*, *c4a-highmem-4-lssd*, *c4a-highmem-8-lssd*, *c4a-highmem-16-lssd*, *c4a-highmem-32-lssd*, *c4a-highmem-48-lssd*, *c4a-highmem-64-lssd*, *c4a-highmem-72-lssd*, *c4-highmem-4-lssd*, *c4-highmem-8-lssd*, *c4-highmem-16-lssd*, *c4-highmem-24-lssd*, *c4-highmem-32-lssd*, *c4-highmem-48-lssd*, *c4-highmem-96-lssd*, *c4-highmem-144-lssd*, *c4-highmem-192-lssd*, *c4-highmem-288-lssd*, *z3-highmem-14-standardlssd*, *z3-highmem-22-standardlssd*, *z3-highmem-44-standardlssd*, *z3-highmem-88-standardlssd*, *z3-highmem-8-highlssd*, *z3-highmem-16-highlssd*, *z3-highmem-22-highlssd*, *z3-highmem-32-highlssd*, *z3-highmem-44-highlssd*",
+                "Specifies machine type for the instance. _MACHINE_TYPE_ must be one of: *n2-highmem-2*, *n2-highmem-4*, *n2-highmem-8*, *n2-highmem-16*, *n2-highmem-32*, *n2-highmem-64*, *n2-highmem-96*, *n2-highmem-128*, *c4a-highmem-1*, *c4a-highmem-2-lssd*, *c4a-highmem-4-lssd*, *c4a-highmem-8-lssd*, *c4a-highmem-16-lssd*, *c4a-highmem-32-lssd*, *c4a-highmem-48-lssd*, *c4a-highmem-64-lssd*, *c4a-highmem-72-lssd*, *c4-highmem-4-lssd*, *c4-highmem-8-lssd*, *c4-highmem-16-lssd*, *c4-highmem-24-lssd*, *c4-highmem-32-lssd*, *c4-highmem-48-lssd*, *c4-highmem-96-lssd*, *c4-highmem-144-lssd*, *c4-highmem-192-lssd*, *c4-highmem-288-lssd*, *z3-highmem-14-standardlssd*, *z3-highmem-22-standardlssd*, *z3-highmem-44-standardlssd*, *z3-highmem-88-standardlssd*, *z3-highmem-8-highlssd*, *z3-highmem-16-highlssd*, *z3-highmem-22-highlssd*, *z3-highmem-32-highlssd*, *z3-highmem-44-highlssd*, *z4d-highmem-16-standardlssd*",
               args: {
                 name: "MACHINE_TYPE",
                 description: "String",
@@ -2098,11 +2251,18 @@ const completionSpec: Fig.Spec = {
                   "z3-highmem-22-highlssd",
                   "z3-highmem-32-highlssd",
                   "z3-highmem-44-highlssd",
+                  "z4d-highmem-16-standardlssd",
                 ],
               },
             },
             optNoAsync,
+            {
+              name: "--no-enable-autoscaler",
+              description: "Enable autoscaler for the instance",
+            },
             optNoEnableConnectionPooling,
+            optNoEnablePscAutoConnectionPolicy,
+            optNoEnablePscAutoDns,
             {
               name: "--no-insights-config-record-application-tags",
               description:
@@ -2253,6 +2413,8 @@ const completionSpec: Fig.Spec = {
             optConnectionPoolingStatsUsers,
             optDatabaseFlags,
             optEnableConnectionPooling,
+            optEnablePscAutoConnectionPolicy,
+            optEnablePscAutoDns,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2261,9 +2423,20 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description: "List of label KEY=VALUE pairs to add",
+              isRepeatable: true,
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
             optLogHttp,
             optNoAsync,
             optNoEnableConnectionPooling,
+            optNoEnablePscAutoConnectionPolicy,
+            optNoEnablePscAutoDns,
             optNoOutboundPublicIp,
             optNoRequireConnectors,
             optOutboundPublicIp,
@@ -2547,8 +2720,118 @@ const completionSpec: Fig.Spec = {
                 "Return immediately, without waiting for the operation in progress to complete. The default is *True*. Enabled by default, use *--no-async* to disable",
             },
             optAuthorizedExternalNetworks,
+            {
+              name: "--autoscaler-cool-down-period-seconds",
+              description: "Cool down period in seconds for the autoscaler",
+              args: {
+                name: "AUTOSCALER_COOL_DOWN_PERIOD_SECONDS",
+              },
+            },
+            {
+              name: "--autoscaler-delete-schedule",
+              description:
+                "The name of the schedule to delete for the autoscaler",
+              args: {
+                name: "AUTOSCALER_DELETE_SCHEDULE",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-disable-schedule",
+              description:
+                "The name of the schedule to disable for the autoscaler",
+              args: {
+                name: "AUTOSCALER_DISABLE_SCHEDULE",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-enable-schedule",
+              description:
+                "The name of the schedule to enable for the autoscaler",
+              args: {
+                name: "AUTOSCALER_ENABLE_SCHEDULE",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-max-node-count",
+              description: "Maximum node count for the autoscaler",
+              args: {
+                name: "AUTOSCALER_MAX_NODE_COUNT",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-cron-exp",
+              description: "Cron expression for the autoscaler schedule",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_CRON_EXP",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-description",
+              description: "Description for the autoscaler schedule",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-duration-seconds",
+              description:
+                "Duration for which the autoscaler schedule is active in seconds",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_DURATION_SECONDS",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-min-node-count",
+              description: "Minimum node count for the autoscaler schedule",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_MIN_NODE_COUNT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--autoscaler-schedule-time-zone",
+              description: "Time zone for the autoscaler schedule",
+              args: {
+                name: "AUTOSCALER_SCHEDULE_TIME_ZONE",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-set-schedule",
+              description:
+                "The name of the schedule to create or update for the autoscaler",
+              args: {
+                name: "AUTOSCALER_SET_SCHEDULE",
+                description: "String",
+              },
+            },
+            {
+              name: "--autoscaler-target-connections-count",
+              description: "Target connections count for the autoscaler",
+              args: {
+                name: "AUTOSCALER_TARGET_CONNECTIONS_COUNT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--autoscaler-target-cpu-usage",
+              description: "Target CPU usage for the autoscaler",
+              args: {
+                name: "AUTOSCALER_TARGET_CPU_USAGE",
+              },
+            },
             optAvailabilityType,
             optBillingProject,
+            {
+              name: "--clear-labels",
+              description:
+                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
+            },
             {
               name: "--clear-psc-auto-connections",
               description:
@@ -2602,7 +2885,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optDatabaseFlags,
+            {
+              name: "--enable-autoscaler",
+              description:
+                "Enable autoscaler for the instance. Use *--enable-autoscaler* to enable and *--no-enable-autoscaler* to disable",
+            },
             optEnableConnectionPooling,
+            optEnablePscAutoConnectionPolicy,
+            optEnablePscAutoDns,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2641,7 +2931,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--machine-type",
               description:
-                "Specifies machine type for the instance. _MACHINE_TYPE_ must be one of: *n2-highmem-2*, *n2-highmem-4*, *n2-highmem-8*, *n2-highmem-16*, *n2-highmem-32*, *n2-highmem-64*, *n2-highmem-96*, *n2-highmem-128*, *c4a-highmem-1*, *c4a-highmem-2-lssd*, *c4a-highmem-4-lssd*, *c4a-highmem-8-lssd*, *c4a-highmem-16-lssd*, *c4a-highmem-32-lssd*, *c4a-highmem-48-lssd*, *c4a-highmem-64-lssd*, *c4a-highmem-72-lssd*, *c4-highmem-4-lssd*, *c4-highmem-8-lssd*, *c4-highmem-16-lssd*, *c4-highmem-24-lssd*, *c4-highmem-32-lssd*, *c4-highmem-48-lssd*, *c4-highmem-96-lssd*, *c4-highmem-144-lssd*, *c4-highmem-192-lssd*, *c4-highmem-288-lssd*, *z3-highmem-14-standardlssd*, *z3-highmem-22-standardlssd*, *z3-highmem-44-standardlssd*, *z3-highmem-88-standardlssd*, *z3-highmem-8-highlssd*, *z3-highmem-16-highlssd*, *z3-highmem-22-highlssd*, *z3-highmem-32-highlssd*, *z3-highmem-44-highlssd*",
+                "Specifies machine type for the instance. _MACHINE_TYPE_ must be one of: *n2-highmem-2*, *n2-highmem-4*, *n2-highmem-8*, *n2-highmem-16*, *n2-highmem-32*, *n2-highmem-64*, *n2-highmem-96*, *n2-highmem-128*, *c4a-highmem-1*, *c4a-highmem-2-lssd*, *c4a-highmem-4-lssd*, *c4a-highmem-8-lssd*, *c4a-highmem-16-lssd*, *c4a-highmem-32-lssd*, *c4a-highmem-48-lssd*, *c4a-highmem-64-lssd*, *c4a-highmem-72-lssd*, *c4-highmem-4-lssd*, *c4-highmem-8-lssd*, *c4-highmem-16-lssd*, *c4-highmem-24-lssd*, *c4-highmem-32-lssd*, *c4-highmem-48-lssd*, *c4-highmem-96-lssd*, *c4-highmem-144-lssd*, *c4-highmem-192-lssd*, *c4-highmem-288-lssd*, *z3-highmem-14-standardlssd*, *z3-highmem-22-standardlssd*, *z3-highmem-44-standardlssd*, *z3-highmem-88-standardlssd*, *z3-highmem-8-highlssd*, *z3-highmem-16-highlssd*, *z3-highmem-22-highlssd*, *z3-highmem-32-highlssd*, *z3-highmem-44-highlssd*, *z4d-highmem-16-standardlssd*",
               args: {
                 name: "MACHINE_TYPE",
                 description: "String",
@@ -2682,10 +2972,17 @@ const completionSpec: Fig.Spec = {
                   "z3-highmem-22-highlssd",
                   "z3-highmem-32-highlssd",
                   "z3-highmem-44-highlssd",
+                  "z4d-highmem-16-standardlssd",
                 ],
               },
             },
             optNoAsync,
+            {
+              name: "--no-clear-labels",
+              description:
+                "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
+              hidden: true,
+            },
             {
               name: "--no-clear-psc-auto-connections",
               description:
@@ -2698,7 +2995,13 @@ const completionSpec: Fig.Spec = {
                 "Disable outbound connectivity from an AlloyDB instance which uses Private Service Connect (PSC)",
               hidden: true,
             },
+            {
+              name: "--no-enable-autoscaler",
+              description: "Enable autoscaler for the instance",
+            },
             optNoEnableConnectionPooling,
+            optNoEnablePscAutoConnectionPolicy,
+            optNoEnablePscAutoDns,
             {
               name: "--no-insights-config-record-application-tags",
               description:
@@ -2789,6 +3092,16 @@ const completionSpec: Fig.Spec = {
               },
             },
             optRegion,
+            {
+              name: "--remove-labels",
+              description:
+                "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
+              args: {
+                name: "KEY",
+                description: "List",
+              },
+            },
             optRequireConnectors,
             {
               name: "--ssl-mode",
@@ -2804,6 +3117,16 @@ const completionSpec: Fig.Spec = {
               },
             },
             optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
+              args: {
+                name: "KEY=VALUE",
+                description: "Dict",
+              },
+            },
             optUserOutputEnabled,
             optVerbosity,
           ],

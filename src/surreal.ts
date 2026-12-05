@@ -1,6 +1,8 @@
-// SurrealDB v4.0.1 (latest stable git tag v4.0.1 and surrealdb crate 4.0.1, verified 2026-11-20).
+// SurrealDB v4.0.2 (latest stable git tag v4.0.2 and surrealdb/surrealdb-server crates 4.0.2, 2026-12-04).
 // Source: clap definitions of the `surreal` database executable in
-// surrealdb/server/src/cli/ and src/dbs/mod.rs at tag v4.0.1 (read statically).
+// surrealdb/server/src/cli/ and src/dbs/mod.rs from the surrealdb-server 4.0.2
+// crate, cross-checked against tag v4.0.2 (read statically). The CLI source is
+// byte-identical to v4.0.1; the new kvexport settings are env vars, not flags.
 // Omitted on purpose: hidden compatibility stubs (`upgrade`, `extension`/`ext`/
 // `module`/`mod`, which only redirect to the separate Surreal CLI launcher, whose
 // source is not public) and hidden flags (--no-banner, --key, --strict,

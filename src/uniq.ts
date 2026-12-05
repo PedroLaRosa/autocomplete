@@ -1,4 +1,4 @@
-// uniq (macOS 15 BSD, `man uniq` dated 2024-12-09, 2026-11-19). Source: apple-oss-distributions/text_cmds tag text_cmds-195 (macOS 15-era; uniq/uniq.1 and uniq/uniq.c getopt_long "+D::cdif:s:u"), unchanged in the latest published text_cmds-199; not a live run on macOS
+// uniq (macOS 15 BSD, `man uniq` dated 2024-12-09, 2026-12-04). Source: apple-oss-distributions/text_cmds tag text_cmds-195 (macOS 15-era; uniq/uniq.1 and uniq/uniq.c getopt_long "+D::cdif:s:u"), unchanged in the latest published text_cmds-199; not a live run on macOS
 // -z, -w, --help and --version were already in this spec and still exist in GNU coreutils (checked against `uniq --help` of coreutils 9.4); they are not accepted by the macOS uniq
 const completionSpec: Fig.Spec = {
   name: "uniq",

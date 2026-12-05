@@ -1,4 +1,4 @@
-// Ubuntu Pro Client (pro) v38 (ubuntu-advantage-tools 38ubuntu0~26.04 in resolute-updates and 38ubuntu0 in stonking; upstream canonical/ubuntu-pro-client main, 2026-11-19).
+// Ubuntu Pro Client (pro) v38 (ubuntu-advantage-tools 38ubuntu0~26.04 in resolute-updates and 38ubuntu0 in stonking; upstream canonical/ubuntu-pro-client main, 2026-12-04).
 // Source: static read of uaclient/cli/*.py, uaclient/messages, uaclient/entitlements, uaclient/api/api.py,
 // debian/ubuntu-pro-client.bash-completion and ubuntu-advantage.1 from a shallow clone (nothing was executed; the
 // binary was not run). `ua` and `ubuntu-advantage` are installed as links to the same program (src/ua.ts, src/ubuntu-advantage.ts).

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -68,6 +68,12 @@ const optSortOrder: Fig.Option = {
   description: "A field to indicate the sort order",
   args: { suggestions: ["ASC", "DESC"] },
 };
+const optCompartmentId: Fig.Option = {
+  name: ["--compartment-id", "-c"],
+  description: "The OCID of the compartment of the desktop pool",
+  args: { name: "compartment-id" },
+  isRequired: true,
+};
 const optDesktopId: Fig.Option = {
   name: "--desktop-id",
   description: "The OCID of the desktop",
@@ -78,12 +84,6 @@ const optAvailabilityDomain: Fig.Option = {
   name: "--availability-domain",
   description: "The name of the availability domain",
   args: { name: "availability-domain" },
-};
-const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
-  description: "The OCID of the compartment of the desktop pool",
-  args: { name: "compartment-id" },
-  isRequired: true,
 };
 const optDisplayName: Fig.Option = {
   name: "--display-name",
@@ -124,6 +124,11 @@ const optFreeformTags: Fig.Option = {
   name: "--freeform-tags",
   description: "Free-form tags for this resource",
   args: { name: "json" },
+};
+const optSortBy2: Fig.Option = {
+  name: "--sort-by",
+  description: "The field to sort by",
+  args: { suggestions: ["timeAccepted"] },
 };
 const completionSpec: Fig.Spec = {
   name: "desktops",
@@ -252,14 +257,52 @@ const completionSpec: Fig.Spec = {
           description:
             "Return a (paginated) list of errors for a given work request",
           options: [
+            optCompartmentId,
+            {
+              name: "--work-request-id",
+              description: "The ID of the asynchronous request",
+              args: { name: "work-request-id" },
+            },
+            {
+              name: "--status",
+              description:
+                "A filter to return only resources their lifecycleState matches the given OperationStatus",
+              args: {
+                suggestions: [
+                  "ACCEPTED",
+                  "IN_PROGRESS",
+                  "WAITING",
+                  "FAILED",
+                  "SUCCEEDED",
+                  "CANCELING",
+                  "CANCELED",
+                ],
+              },
+            },
+            {
+              name: "--resource-id",
+              description:
+                "The ID of the resource affected by the work request",
+              args: { name: "resource-id" },
+            },
+            optPage,
+            optLimit,
+            optSortOrder,
+            optSortBy2,
+            optAll,
+            optPageSize,
+            optFromJson,
+          ],
+        },
+        {
+          name: "list-errors",
+          description:
+            "Return a (paginated) list of errors for a given work request",
+          options: [
             optWorkRequestId,
             optPage,
             optLimit,
-            {
-              name: "--sort-by",
-              description: "The field to sort by",
-              args: { suggestions: ["timeAccepted"] },
-            },
+            optSortBy2,
             optSortOrder,
             optAll,
             optPageSize,
@@ -267,18 +310,14 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "list-work-request-logs",
+          name: "list-logs",
           description:
             "Return a (paginated) list of logs for a given work request",
           options: [
             optWorkRequestId,
             optPage,
             optLimit,
-            {
-              name: "--sort-by",
-              description: "The field to sort by",
-              args: { suggestions: ["timeAccepted"] },
-            },
+            optSortBy2,
             optSortOrder,
             optAll,
             optPageSize,
@@ -299,7 +338,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDesktopPoolId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment which will contain the desktop pool",
               args: { name: "compartment-id" },
@@ -318,7 +357,7 @@ const completionSpec: Fig.Spec = {
             "Creates a desktop pool with the given configuration parameters",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment which will contain the desktop pool",
               args: { name: "compartment-id" },

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -382,7 +382,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optBastionId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The unique identifier (OCID) of the compartment that the bastion should move to",
               args: { name: "compartment-id" },
@@ -403,7 +403,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The unique identifier (OCID) of the compartment where the bastion is located",
               args: { name: "compartment-id" },
@@ -499,7 +499,7 @@ const completionSpec: Fig.Spec = {
             "Retrieves a list of BastionSummary objects in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The unique identifier (OCID) of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -613,7 +613,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the work requests in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The unique identifier (OCID) of the compartment in which to list resources",
               args: { name: "compartment-id" },

@@ -1,4 +1,4 @@
-// autojump v22.5.3 (latest tag release-v22.5.3 of wting/autojump; master, last commit 2025-02-27, still reports VERSION 22.5.3; 2026-11-19).
+// autojump v22.5.3 (latest tag release-v22.5.3 of wting/autojump; master, last commit 2025-02-27, still reports VERSION 22.5.3; 2026-12-04).
 // Source: argparse definitions in bin/autojump (parse_arguments) from a shallow clone; the binary was not run.
 const completionSpec: Fig.Spec = {
   name: "autojump",

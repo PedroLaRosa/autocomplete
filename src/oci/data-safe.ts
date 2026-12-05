@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -85,7 +85,7 @@ const optAccessLevel: Fig.Option = {
   args: { suggestions: ["RESTRICTED", "ACCESSIBLE"] },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "A filter to return only resources that match the specified compartment OCID",
   args: { name: "compartment-id" },
@@ -750,47 +750,47 @@ const optCategory: Fig.Option = {
   args: { name: "category" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "A filter to return only resources that match the specified compartment OCID",
   args: { name: "compartment-id" },
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment in which to create the unified audit policy",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment that contains the alerts",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId6: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment where the masking policy should be created",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId7: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment where the sensitive type should be created",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId8: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment where the subsetting policy should be created",
   args: { name: "compartment-id" },
@@ -1007,7 +1007,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSdmMaskingPolicyDifferenceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the SDM masking policy difference should be moved",
               args: { name: "compartment-id" },
@@ -1024,7 +1024,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optMaskingPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the SDM masking policy difference resource should be created",
               args: { name: "compartment-id" },
@@ -1637,7 +1637,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityPolicyConfigId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the security policy configuration",
               args: { name: "compartment-id" },
@@ -1655,7 +1655,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new security policy configuration resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the security policy configuration",
               args: { name: "compartment-id" },
@@ -1764,7 +1764,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optTargetDatabaseGroupId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the target database group should be moved",
               args: { name: "compartment-id" },
@@ -1782,7 +1782,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new target database group",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the target database group",
               args: { name: "compartment-id" },
@@ -2021,7 +2021,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityPolicyId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the security policy",
               args: { name: "compartment-id" },
@@ -2039,7 +2039,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a Data Safe security policy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the security policy",
               args: { name: "compartment-id" },
@@ -2149,7 +2149,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optRegistrationPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the registration policy should be moved",
               args: { name: "compartment-id" },
@@ -2167,7 +2167,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new OptIn/Registration Policy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the registration policy will be created",
               args: { name: "compartment-id" },
@@ -2406,7 +2406,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSubsettingPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the subsetting policy should be moved",
               args: { name: "compartment-id" },
@@ -2933,7 +2933,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAuditProfileId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the audit profile",
               args: { name: "compartment-id" },
@@ -2981,7 +2981,7 @@ const completionSpec: Fig.Spec = {
           description: "Create a new audit profile resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the audit profile",
               args: { name: "compartment-id" },
@@ -3691,7 +3691,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSensitiveDataModelId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the sensitive data model should be moved",
               args: { name: "compartment-id" },
@@ -3706,7 +3706,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new sensitive data model",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the sensitive data model should be created",
               args: { name: "compartment-id" },
@@ -4157,7 +4157,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optLibraryMaskingFormatId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the library masking format should be moved",
               args: { name: "compartment-id" },
@@ -4172,7 +4172,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new library masking format",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the library masking format should be created",
               args: { name: "compartment-id" },
@@ -4319,7 +4319,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAlertPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the alert policy has to be moved",
               args: { name: "compartment-id" },
@@ -4358,7 +4358,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the alert policy",
               args: { name: "compartment-id" },
@@ -4520,7 +4520,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optUserAssessmentId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the user assessment",
               args: { name: "compartment-id" },
@@ -4554,7 +4554,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new saved user assessment for a target database or target database group in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the user assessment",
               args: { name: "compartment-id" },
@@ -5221,7 +5221,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optUserAssessmentId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "This field is ignored when refreshing a user assessment",
               args: { name: "compartment-id" },
@@ -5413,7 +5413,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAuditPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the audit policy",
               args: { name: "compartment-id" },
@@ -5573,7 +5573,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optMaskingPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the masking policy should be moved",
               args: { name: "compartment-id" },
@@ -6063,7 +6063,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAuditArchiveRetrievalId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment were achieve retrieval resource would move",
               args: { name: "compartment-id" },
@@ -6081,7 +6081,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a work request to retrieve archived audit data",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the archival retrieval",
               args: { name: "compartment-id" },
@@ -6234,7 +6234,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDiscoveryJobId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the discovery job should be moved",
               args: { name: "compartment-id" },
@@ -6251,7 +6251,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSensitiveDataModelId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the discovery job resource should be created",
               args: { name: "compartment-id" },
@@ -6491,7 +6491,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optUnifiedAuditPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the unified audit policy",
               args: { name: "compartment-id" },
@@ -6626,7 +6626,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDatabaseSecurityConfigId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the database security config",
               args: { name: "compartment-id" },
@@ -7276,7 +7276,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSensitiveTypeId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the sensitive type should be moved",
               args: { name: "compartment-id" },
@@ -7590,7 +7590,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityAssessmentId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the security assessment",
               args: { name: "compartment-id" },
@@ -7642,7 +7642,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new saved security assessment for a target database or target database group in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the security assessment",
               args: { name: "compartment-id" },
@@ -8369,7 +8369,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityAssessmentId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "This field is ignored when refreshing a security assessment",
               args: { name: "compartment-id" },
@@ -8478,7 +8478,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optOnPremConnectorId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment where you want to move the on-premises connector",
               args: { name: "compartment-id" },
@@ -8493,7 +8493,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new on-premises connector",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the on-premises connector",
               args: { name: "compartment-id" },
@@ -8652,7 +8652,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSqlFirewallPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the SQL Firewall policy",
               args: { name: "compartment-id" },
@@ -8959,7 +8959,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAttributeSetId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment were attribute set resource would move",
               args: { name: "compartment-id" },
@@ -8983,7 +8983,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the attribute set",
               args: { name: "compartment-id" },
@@ -9432,7 +9432,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSensitiveTypesExportId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the sensitive types export",
               args: { name: "compartment-id" },
@@ -9448,7 +9448,7 @@ const completionSpec: Fig.Spec = {
             "Generates a downloadable file corresponding to the specified list of sensitive types",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the sensitive types export should be created",
               args: { name: "compartment-id" },
@@ -9622,7 +9622,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new report definition with parameters specified in the body",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the report definition",
               args: { name: "compartment-id" },
@@ -9874,7 +9874,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the resource should be created",
               args: { name: "compartment-id" },
@@ -9924,7 +9924,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the resource should be created",
               args: { name: "compartment-id" },
@@ -10112,7 +10112,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSubsettingPolicyHealthReportId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the subsetting policy should be moved",
               args: { name: "compartment-id" },
@@ -10153,7 +10153,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "target-id" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the health report resource should be created",
               args: { name: "compartment-id" },
@@ -10304,7 +10304,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optTargetDatabaseId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment you want to move the Data Safe target database to",
               args: { name: "compartment-id" },
@@ -10320,7 +10320,7 @@ const completionSpec: Fig.Spec = {
             "Registers the specified database with Data Safe and creates a Data Safe target database in the Data Safe",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the Data Safe target database",
               args: { name: "compartment-id" },
@@ -11067,7 +11067,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityPolicyDeploymentId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the security policy deployment",
               args: { name: "compartment-id" },
@@ -11517,7 +11517,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSqlCollectionId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the SQL collection",
               args: { name: "compartment-id" },
@@ -11535,7 +11535,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new SQL collection resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the SQL collection",
               args: { name: "compartment-id" },
@@ -11783,7 +11783,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAlertId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the new compartment to move the alert to",
               args: { name: "compartment-id" },
@@ -11904,7 +11904,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optMaskingPolicyHealthReportId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the masking policy should be moved",
               args: { name: "compartment-id" },
@@ -11944,7 +11944,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "target-id" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the health report resource should be created",
               args: { name: "compartment-id" },
@@ -12330,7 +12330,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optTargetAlertPolicyAssociationId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the target-alert policy association to",
               args: { name: "compartment-id" },
@@ -12358,7 +12358,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the target-alert policy association is created",
               args: { name: "compartment-id" },
@@ -12794,7 +12794,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSensitiveTypeGroupId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the sensitive type group",
               args: { name: "compartment-id" },
@@ -12809,7 +12809,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new sensitive type group",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the sensitive type group should be created",
               args: { name: "compartment-id" },
@@ -13098,7 +13098,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optUnifiedAuditPolicyDefinitionId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the unified audit policy definition",
               args: { name: "compartment-id" },
@@ -13229,7 +13229,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCryptoAssessmentId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to move the crypto assessment",
               args: { name: "compartment-id" },
@@ -13858,7 +13858,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optCryptoAssessmentId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "This field is ignored when refreshing a crypto assessment",
               args: { name: "compartment-id" },
@@ -13928,7 +13928,7 @@ const completionSpec: Fig.Spec = {
             "Moves the Data Safe private endpoint and its dependent resources to the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the new compartment",
               args: { name: "compartment-id" },
             },
@@ -13951,7 +13951,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -14103,7 +14103,7 @@ const completionSpec: Fig.Spec = {
           description: "Gets the details of the Data Safe configuration",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "A filter to return the Data Safe configuration for the specified tenancy OCID",
               args: { name: "compartment-id" },
@@ -14117,7 +14117,7 @@ const completionSpec: Fig.Spec = {
             "Modifies Global Settings in Data Safe in the tenancy and region",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,

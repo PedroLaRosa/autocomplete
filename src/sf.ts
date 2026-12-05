@@ -1,4 +1,4 @@
-// Salesforce CLI v2.159.7 (npm @salesforce/cli latest, 2026-11-29); sfdx is an alias bin of sf, and this spec was src/sfdx.ts. Source: oclif.manifest.json of its core and JIT plugins
+// Salesforce CLI v2.160.6 (npm @salesforce/cli latest, 2026-12-04); sfdx is an alias bin of sf, and this spec was src/sfdx.ts. Source: oclif.manifest.json of its core and JIT plugins
 
 const flagsDirFlag: Fig.Option = {
   name: "--flags-dir",
@@ -689,6 +689,52 @@ const completionSpec: Fig.Spec = {
             name: "test-runner",
             suggestions: ["agentforce-studio", "testing-center"],
           },
+        },
+      ],
+    },
+    {
+      name: "agent:mcp:asset:afscript",
+      description:
+        "Print or add the Agent Script action blocks and reasoning actions for MCP tools of a server",
+      options: [
+        jsonFlag,
+        flagsDirFlag,
+        targetOrgFlag,
+        apiVersionFlag,
+        {
+          name: ["-i", "--mcp-server-id"],
+          description: "The ID of the MCP server that owns the tools",
+          args: { name: "mcp-server-id" },
+          isRequired: true,
+        },
+        {
+          name: ["-t", "--tool"],
+          description:
+            "Name of a tool on the server, with or without the `McpTool__` prefix. Repeat the flag for more tools",
+          args: { name: "tool" },
+          isRepeatable: true,
+        },
+        {
+          name: "--asset-id",
+          description:
+            "Asset ID (1XO...) of a tool on the server. Repeat the flag for more tools",
+          args: { name: "asset-id" },
+          isRepeatable: true,
+        },
+        {
+          name: "--authoring-bundle",
+          description:
+            "API name of a local authoring bundle to update instead of printing the blocks. Requires --subagent",
+          args: { name: "authoring-bundle" },
+          dependsOn: ["--subagent"],
+        },
+        {
+          name: "--subagent",
+          description:
+            "Name of a subagent (or the start agent) in the authoring bundle to add the tools to. Repeat the flag for more subagents. Requires --authoring-bundle",
+          args: { name: "subagent" },
+          isRepeatable: true,
+          dependsOn: ["--authoring-bundle"],
         },
       ],
     },
@@ -2462,7 +2508,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "commands",
-      description: "List all sfdx commands",
+      description: "List all sf commands",
       options: [
         jsonFlag,
         {
@@ -4789,7 +4835,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "help",
-      description: "Display help for sfdx",
+      description: "Display help for sf",
       options: [
         {
           name: ["-n", "--nested-commands"],
@@ -7687,7 +7733,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["plugins:install", "plugins:add"],
-      description: "Installs a plugin into sfdx",
+      description: "Installs a plugin into sf",
       options: [
         jsonFlag,
         {
@@ -9447,6 +9493,18 @@ const completionSpec: Fig.Spec = {
           args: { name: "eca-callback-url" },
         },
         {
+          name: "--site",
+          description:
+            "Name of the Experience Cloud site to link a CLWR app to",
+          args: { name: "site" },
+        },
+        {
+          name: "--access",
+          description:
+            "Type of Experience Cloud site user who accesses a CLWR app",
+          args: { name: "access", suggestions: ["guest", "authenticated"] },
+        },
+        {
           name: "--definition-file",
           description:
             "Path to a JSON file describing the Lightning Out 2.0 app. Individual flags, when supplied, override the corresponding value in this file",
@@ -9959,7 +10017,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "update",
-      description: "Update the sfdx CLI",
+      description: "Update the sf CLI",
       options: [
         { name: "--autoupdate", hidden: true },
         {

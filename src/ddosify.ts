@@ -1,4 +1,4 @@
-// Ddosify v2.4.0 (GitHub tag ddosify/ddosify v2.4.0, 2026-11-06; checked 2026-11-19). Source: ddosify_engine/cli/*.go
+// Ddosify v2.4.0 (GitHub tag ddosify/ddosify v2.4.0, 2026-11-06; checked 2026-12-04). Source: ddosify_engine/cli/*.go
 // (cobra command and flag definitions) at the v2.4.0 tag, read statically; the binary was not run. v2 split the v1
 // flat flags into subcommands: the v1 flags now live on `run`, -h is --help (the header flag is -H), -p/--protocol is gone.
 const completionSpec: Fig.Spec = {

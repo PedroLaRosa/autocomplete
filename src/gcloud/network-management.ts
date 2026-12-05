@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -28,7 +28,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -38,7 +38,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -69,7 +69,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -89,7 +89,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -244,7 +244,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -396,6 +396,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--labels",
               description: "List of label KEY=VALUE pairs to add",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
               },
@@ -456,6 +457,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--source-cloud-run-job",
+              description: "Cloud Run job URI as the source endpoint",
+              args: {
+                name: "SOURCE_CLOUD_RUN_JOB",
+                description: "String",
+              },
+            },
+            {
               name: "--source-cloud-run-revision",
               description: "Cloud Run revision URI as the source endpoint",
               args: {
@@ -468,6 +477,23 @@ const completionSpec: Fig.Spec = {
               description: "A Cloud SQL instance URI as the source endpoint",
               args: {
                 name: "SOURCE_CLOUD_SQL_INSTANCE",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-datastream-private-connection",
+              description:
+                "Datastream private connection URI as the source endpoint",
+              args: {
+                name: "SOURCE_DATASTREAM_PRIVATE_CONNECTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-dms-private-connection",
+              description: "DMS private connection URI as the source endpoint",
+              args: {
+                name: "SOURCE_DMS_PRIVATE_CONNECTION",
                 description: "String",
               },
             },
@@ -721,12 +747,25 @@ const completionSpec: Fig.Spec = {
               description: "Clear existing source Cloud function",
             },
             {
+              name: "--clear-source-cloud-run-job",
+              description: "Clear existing source Cloud Run job",
+            },
+            {
               name: "--clear-source-cloud-run-revision",
               description: "Clear existing source Cloud Run revision",
             },
             {
               name: "--clear-source-cloud-sql-instance",
               description: "Clear existing source Cloud SQL instance",
+            },
+            {
+              name: "--clear-source-datastream-private-connection",
+              description:
+                "Clear existing source Datastream private connection",
+            },
+            {
+              name: "--clear-source-dms-private-connection",
+              description: "Clear existing source DMS private connection",
             },
             {
               name: "--clear-source-gke-master-cluster",
@@ -868,6 +907,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--labels",
               description: "List of label KEY=VALUE pairs to add",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
               },
@@ -932,6 +972,11 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-clear-source-cloud-run-job",
+              description: "Clear existing source Cloud Run job",
+              hidden: true,
+            },
+            {
               name: "--no-clear-source-cloud-run-revision",
               description: "Clear existing source Cloud Run revision",
               hidden: true,
@@ -939,6 +984,17 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-clear-source-cloud-sql-instance",
               description: "Clear existing source Cloud SQL instance",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-source-datastream-private-connection",
+              description:
+                "Clear existing source Datastream private connection",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-source-dms-private-connection",
+              description: "Clear existing source DMS private connection",
               hidden: true,
             },
             {
@@ -1010,6 +1066,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--source-cloud-run-job",
+              description: "Cloud Run job URI as the source endpoint",
+              args: {
+                name: "SOURCE_CLOUD_RUN_JOB",
+                description: "String",
+              },
+            },
+            {
               name: "--source-cloud-run-revision",
               description: "Cloud Run revision URI as the source endpoint",
               args: {
@@ -1022,6 +1086,23 @@ const completionSpec: Fig.Spec = {
               description: "A Cloud SQL instance URI as the source endpoint",
               args: {
                 name: "SOURCE_CLOUD_SQL_INSTANCE",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-datastream-private-connection",
+              description:
+                "Datastream private connection URI as the source endpoint",
+              args: {
+                name: "SOURCE_DATASTREAM_PRIVATE_CONNECTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-dms-private-connection",
+              description: "DMS private connection URI as the source endpoint",
+              args: {
+                name: "SOURCE_DMS_PRIVATE_CONNECTION",
                 description: "String",
               },
             },
@@ -1472,12 +1553,14 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--monitoring-point-type",
                   description:
-                    "The type of the Monitoring Point. _MONITORING_POINT_TYPE_ must be one of: *container*, *gce-vm*, *helm*, *kvm*, *vmware*",
+                    "The type of the Monitoring Point. _MONITORING_POINT_TYPE_ must be one of: *aws-ec2*, *azure-vm*, *container*, *gce-vm*, *helm*, *kvm*, *vmware*",
                   priority: 100,
                   args: {
                     name: "MONITORING_POINT_TYPE",
                     description: "String",
                     suggestions: [
+                      "aws-ec2",
+                      "azure-vm",
                       "container",
                       "gce-vm",
                       "helm",
@@ -2078,6 +2161,20 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optConfiguration,
             {
+              name: "--connection-logging",
+              description:
+                "Whether to enable connection logging. Default value is CONNECTION_LOGGING_DISABLED when unspecified. Not valid for VPN Tunnel or Interconnect Attachment targets. _CONNECTION_LOGGING_ must be one of:",
+              args: {
+                name: "CONNECTION_LOGGING",
+                suggestions: [
+                  "connection-logging-disabled",
+                  "connection-logging-enabled",
+                  "disabled",
+                  "enabled",
+                ],
+              },
+            },
+            {
               name: "--cross-project-metadata",
               description:
                 "Determines whether to include cross project annotations in the logs. This field is available only for organization configurations. If not specified in org configs will be set to CROSS_PROJECT_METADATA_ENABLED. _CROSS_PROJECT_METADATA_ must be one of:",
@@ -2430,6 +2527,20 @@ const completionSpec: Fig.Spec = {
               description: "Clear metadata_fields value and set to empty list",
             },
             optConfiguration,
+            {
+              name: "--connection-logging",
+              description:
+                "Whether to enable connection logging. Default value is CONNECTION_LOGGING_DISABLED when unspecified. Not valid for VPN Tunnel or Interconnect Attachment targets. _CONNECTION_LOGGING_ must be one of:",
+              args: {
+                name: "CONNECTION_LOGGING",
+                suggestions: [
+                  "connection-logging-disabled",
+                  "connection-logging-enabled",
+                  "disabled",
+                  "enabled",
+                ],
+              },
+            },
             {
               name: "--cross-project-metadata",
               description:

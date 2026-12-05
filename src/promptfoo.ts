@@ -1,7 +1,8 @@
-// promptfoo v0.126.0 (npm "latest", 2026-12-01). Source: `--help` on every
-// subcommand of `npx promptfoo@0.126.0` (commander), cross-checked against the
-// `.command(...)` calls in its dist/src/main.js (no hidden commands or options).
-// Strategy ids baked from `redteam generate --help`; plugin ids come from
+// promptfoo v0.127.0 (npm "latest", 2026-12-04). Source: `--help` on every
+// subcommand of promptfoo@0.127.0 installed from npm (commander), diffed against
+// 0.126.0 and cross-checked against the `.command(...)`/`.option(...)` calls in
+// its dist/src/main.js (no hidden commands or options). Strategy ids and
+// framework presets baked from `redteam generate --help`; plugin ids come from
 // `promptfoo redteam plugins --ids-only`. Not listed: the `help [command]`
 // subcommand commander adds below the top level.
 
@@ -18,6 +19,20 @@ const ids = (kind: "evals" | "prompts" | "datasets"): Fig.Generator => ({
 
 const evalIds = ids("evals");
 
+// Framework presets `--plugins` accepts; `redteam plugins` does not print them
+const frameworks = [
+  "mitre:atlas",
+  "nist:ai:measure",
+  "owasp:api",
+  "owasp:llm",
+  "owasp:agentic",
+  "eu:ai-act",
+  "iso:42001",
+  "gdpr",
+  "dod:ai:ethics",
+  "aiuc:1",
+];
+
 const plugins: Fig.Generator = {
   script: ["promptfoo", "redteam", "plugins", "--ids-only"],
   getQueryTerm: ",",
@@ -25,6 +40,7 @@ const plugins: Fig.Generator = {
   cache: { ttl: 1000 * 60 * 60 * 24 },
   postProcess: (out) => [
     { name: "default", description: "The default plugin set" },
+    ...frameworks.map((name) => ({ name, description: "Framework preset" })),
     ...out
       .split("\n")
       .map((line) => line.trim())

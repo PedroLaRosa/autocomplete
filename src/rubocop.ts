@@ -1,5 +1,6 @@
-// RuboCop v1.92.3 (latest on RubyGems / upstream tag v1.92.3, 2026-11-20). Source: lib/rubocop/options.rb (option parser, OptionsHelp texts, validations),
-// lib/rubocop/formatter/formatter_set.rb and lib/rubocop/cli/command/*.rb read statically from the rubocop-1.92.3 gem; the gem was not executed.
+// RuboCop v1.93.0 (latest on RubyGems / upstream relnotes v1.93.0, 2026-12-04). Source: lib/rubocop/options.rb (option parser, OptionsHelp texts, validations),
+// lib/rubocop/formatter/formatter_set.rb and lib/rubocop/cli/command/*.rb read statically from the rubocop-1.93.0 gem; the gem was not executed.
+// These files are identical to 1.92.3, so the CLI surface did not change in 1.93.0.
 // Output of `rubocop --show-cops`: "# Available cops (N) + config ...", then per department
 // "# Department 'Style' (N):", then per cop an optional "# Supports --autocorrect" comment,
 // a "Dept/CopName:" line at column 0 and its indented configuration, followed by a blank line.

@@ -1,4 +1,4 @@
-// CircleCI CLI v1.18.0 (latest tag of CircleCI-Public/circleci-cli and Homebrew formula "circleci", 2026-11-20). Source: static read of the v1.18.0 source, not run (sandbox blocks running cloned code).
+// CircleCI CLI v1.22.0 (latest tag of CircleCI-Public/circleci-cli on the Go module proxy and Homebrew formula "circleci", 2026-12-04). Source: static read of the v1.22.0 module source, not run.
 // The command tree, flags, types, aliases and defaults come from the per-command help pages committed as golden files in
 // internal/cmd/root/testdata/help (checked by the repo's own tests), cross-checked with internal/cmd/**/*.go and CHANGELOG.md.
 // The v1 line is a ground-up rewrite: the 0.1.x commands (local, follow, diagnostic, open, update, "orb publish <path> <orb>" etc.) are gone.
@@ -206,6 +206,81 @@ const artifactsOutputOption: Fig.Option = {
     template: "folders",
   },
 };
+
+const jobIdArg: Fig.Arg = {
+  name: "job-id",
+  description: "UUID of the job, or its URL copied from the CircleCI app",
+};
+
+const eventPresetOption: Fig.Option = {
+  name: "--event-preset",
+  description:
+    "Event preset for filtering trigger events (one of: all-pushes, only-tags, default-branch-pushes, only-build-prs, only-open-prs, only-labeled-prs, only-merged-prs, only-ready-for-review-prs, only-branch-delete, only-build-pushes-to-non-draft-prs, only-merged-or-closed-prs, pr-comment-equals-run-ci, non-draft-pr-opened, pushes-to-merge-queues)",
+  exclusiveOn: ["--rules"],
+  args: {
+    name: "event-preset",
+    suggestions: [
+      "all-pushes",
+      "only-tags",
+      "default-branch-pushes",
+      "only-build-prs",
+      "only-open-prs",
+      "only-labeled-prs",
+      "only-merged-prs",
+      "only-ready-for-review-prs",
+      "only-branch-delete",
+      "only-build-pushes-to-non-draft-prs",
+      "only-merged-or-closed-prs",
+      "pr-comment-equals-run-ci",
+      "non-draft-pr-opened",
+      "pushes-to-merge-queues",
+    ],
+  },
+};
+
+const triggerRulesOption = (description: string): Fig.Option => ({
+  name: "--rules",
+  description,
+  exclusiveOn: ["--event-preset"],
+  args: {
+    name: "rules",
+    description: "JSON array, @file, or @- for stdin",
+  },
+});
+
+const attributionActorOption = (description: string): Fig.Option => ({
+  name: "--attribution-actor",
+  description,
+  args: {
+    name: "attribution-actor",
+    suggestions: ["current", "system"],
+  },
+});
+
+const cronOption = (description: string): Fig.Option => ({
+  name: "--cron",
+  description,
+  args: {
+    name: "cron",
+  },
+});
+
+const eventNameOption = (description: string): Fig.Option => ({
+  name: "--event-name",
+  description,
+  args: {
+    name: "event-name",
+  },
+});
+
+const scheduleParamOption = (description: string): Fig.Option => ({
+  name: "--param",
+  description,
+  isRepeatable: true,
+  args: {
+    name: "key=value",
+  },
+});
 
 const completionSpec: Fig.Spec = {
   name: "circleci",
@@ -1099,6 +1174,7 @@ const completionSpec: Fig.Spec = {
         suggestions: [
           "agents",
           "environment",
+          "extension-telemetry",
           "formatting",
           "getting-started",
           "preflight-guide",
@@ -1124,10 +1200,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "get",
           description: "Get job details",
-          args: {
-            name: "job-id",
-            description: "UUID of the job",
-          },
+          args: jobIdArg,
           options: [jqOption, jsonOption],
         },
         {
@@ -1145,10 +1218,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "get",
               description: "Get the output of a job step",
-              args: {
-                name: "job-id",
-                description: "UUID of the job",
-              },
+              args: jobIdArg,
               options: [
                 {
                   name: "--condensed",
@@ -1179,10 +1249,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "list",
               description: "List a job's steps with their output",
-              args: {
-                name: "job-id",
-                description: "UUID of the job",
-              },
+              args: jobIdArg,
               options: [
                 {
                   name: "--execution",
@@ -1213,10 +1280,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "get",
               description: "Chart a job's CPU and memory usage",
-              args: {
-                name: "job-id",
-                description: "UUID of the job",
-              },
+              args: jobIdArg,
               options: [
                 {
                   name: "--chart",
@@ -1600,6 +1664,29 @@ const completionSpec: Fig.Spec = {
       },
       options: [
         {
+          name: "--checkout-audience",
+          description: "Audience of the bot's CircleCI checkout integration",
+          args: {
+            name: "checkout-audience",
+          },
+        },
+        {
+          name: "--connection-audience",
+          description: "Audience of the bot's CircleCI connection integration",
+          args: {
+            name: "connection-audience",
+          },
+        },
+        {
+          name: ["-H", "--header"],
+          description:
+            'Request header for Forgejo, "Name: Value" (repeatable, max 10)',
+          isRepeatable: 10,
+          args: {
+            name: "Name: Value",
+          },
+        },
+        {
           name: "--no-browser",
           description: "Print the signup URL instead of opening a browser",
         },
@@ -1609,6 +1696,29 @@ const completionSpec: Fig.Spec = {
             "Organization slug (e.g. gh/myorg) or UUID to set the project up in",
           args: {
             name: "org",
+          },
+        },
+        {
+          name: "--owner",
+          description:
+            "Forgejo org or user that owns the repo (default: remote owner)",
+          args: {
+            name: "owner",
+          },
+        },
+        {
+          name: "--provider",
+          description: "Provider of a self-hosted remote: forgejo",
+          args: {
+            name: "provider",
+            suggestions: ["forgejo"],
+          },
+        },
+        {
+          name: "--provider-url",
+          description: "Forgejo instance URL (default: https://<remote host>)",
+          args: {
+            name: "provider-url",
           },
         },
         {
@@ -2814,10 +2924,13 @@ const completionSpec: Fig.Spec = {
               name: "create",
               description: "Create a new project trigger",
               options: [
+                attributionActorOption(
+                  "Who scheduled pipelines run as: current or system (schedule only; default current)"
+                ),
                 {
                   name: "--checkout-ref",
                   description:
-                    "Git ref for checking out code (only needed when checkout repo differs from event source repo)",
+                    "Git ref for checking out code, e.g. the branch a schedule runs on (required for schedule; otherwise only needed when checkout repo differs from event source repo)",
                   args: {
                     name: "checkout-ref",
                   },
@@ -2825,37 +2938,21 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--config-ref",
                   description:
-                    "Git ref for fetching config (only needed when config repo differs from event source repo)",
+                    "Git ref for fetching config (required for schedule; otherwise only needed when config repo differs from event source repo)",
                   args: {
                     name: "config-ref",
                   },
                 },
-                {
-                  name: "--event-preset",
-                  description:
-                    "Event preset for filtering trigger events (one of: all-pushes, only-tags, default-branch-pushes, only-build-prs, only-open-prs, only-labeled-prs, only-merged-prs, only-ready-for-review-prs, only-branch-delete, only-build-pushes-to-non-draft-prs, only-merged-or-closed-prs, pr-comment-equals-run-ci, non-draft-pr-opened, pushes-to-merge-queues)",
-                  args: {
-                    name: "event-preset",
-                    suggestions: [
-                      "all-pushes",
-                      "only-tags",
-                      "default-branch-pushes",
-                      "only-build-prs",
-                      "only-open-prs",
-                      "only-labeled-prs",
-                      "only-merged-prs",
-                      "only-ready-for-review-prs",
-                      "only-branch-delete",
-                      "only-build-pushes-to-non-draft-prs",
-                      "only-merged-or-closed-prs",
-                      "pr-comment-equals-run-ci",
-                      "non-draft-pr-opened",
-                      "pushes-to-merge-queues",
-                    ],
-                  },
-                },
+                cronOption(
+                  'Schedule as a 5-field cron expression, e.g. "0 8 * * 1" (required for schedule)'
+                ),
+                eventNameOption("Schedule name (required for schedule)"),
+                eventPresetOption,
                 jqOption,
                 jsonOption,
+                scheduleParamOption(
+                  "Pipeline parameter as key=value (schedule only; repeatable)"
+                ),
                 {
                   name: "--pipeline-definition-id",
                   description: "Pipeline definition ID (required)",
@@ -2899,6 +2996,9 @@ const completionSpec: Fig.Spec = {
                     name: "repo-id",
                   },
                 },
+                triggerRulesOption(
+                  "Custom trigger rules as a JSON array, or @file, or @- for stdin"
+                ),
               ],
             },
             {
@@ -2946,6 +3046,9 @@ const completionSpec: Fig.Spec = {
                 description: "ID of the trigger",
               },
               options: [
+                attributionActorOption(
+                  "Who scheduled pipelines run as: current or system (schedule triggers only)"
+                ),
                 {
                   name: "--checkout-ref",
                   description:
@@ -2962,41 +3065,27 @@ const completionSpec: Fig.Spec = {
                     name: "config-ref",
                   },
                 },
+                cronOption(
+                  "New 5-field cron expression (schedule triggers only)"
+                ),
                 {
                   name: "--disable",
                   description: "Pause the trigger without deleting it",
+                  exclusiveOn: ["--enable"],
                 },
                 {
                   name: "--enable",
                   description:
                     "Resume the trigger so matching events start pipelines",
+                  exclusiveOn: ["--disable"],
                 },
-                {
-                  name: "--event-preset",
-                  description:
-                    "Event preset for filtering trigger events (one of: all-pushes, only-tags, default-branch-pushes, only-build-prs, only-open-prs, only-labeled-prs, only-merged-prs, only-ready-for-review-prs, only-branch-delete, only-build-pushes-to-non-draft-prs, only-merged-or-closed-prs, pr-comment-equals-run-ci, non-draft-pr-opened, pushes-to-merge-queues)",
-                  args: {
-                    name: "event-preset",
-                    suggestions: [
-                      "all-pushes",
-                      "only-tags",
-                      "default-branch-pushes",
-                      "only-build-prs",
-                      "only-open-prs",
-                      "only-labeled-prs",
-                      "only-merged-prs",
-                      "only-ready-for-review-prs",
-                      "only-branch-delete",
-                      "only-build-pushes-to-non-draft-prs",
-                      "only-merged-or-closed-prs",
-                      "pr-comment-equals-run-ci",
-                      "non-draft-pr-opened",
-                      "pushes-to-merge-queues",
-                    ],
-                  },
-                },
+                eventNameOption("New schedule name (schedule triggers only)"),
+                eventPresetOption,
                 jqOption,
                 jsonOption,
+                scheduleParamOption(
+                  "Pipeline parameter as key=value; replaces all existing ones (schedule triggers only)"
+                ),
                 {
                   name: "--project",
                   description:
@@ -3006,6 +3095,9 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 projectIdOption,
+                triggerRulesOption(
+                  "Custom trigger rules as a JSON array, or @file, or @- for stdin; replaces every existing rule and any preset"
+                ),
               ],
             },
           ],
@@ -3112,7 +3204,8 @@ const completionSpec: Fig.Spec = {
           description: "Get a run's status",
           args: {
             name: "run-id",
-            description: "Run UUID or run number; defaults to the latest run",
+            description:
+              "Run UUID, run number, or CircleCI URL of a pipeline, workflow or job; defaults to the latest run",
             isOptional: true,
           },
           options: [
@@ -3128,6 +3221,7 @@ const completionSpec: Fig.Spec = {
               name: "--failure-report",
               description:
                 "Print condensed output for every failed step; intended for agent consumption",
+              exclusiveOn: ["--jq", "--json", "--timing"],
             },
             jqOption,
             jsonOption,
@@ -3147,6 +3241,12 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "project",
               },
+            },
+            {
+              name: "--timing",
+              description:
+                "Print every job's duration, slowest first; intended for agent consumption",
+              exclusiveOn: ["--failure-report", "--jq", "--json"],
             },
           ],
         },
@@ -3391,6 +3491,49 @@ const completionSpec: Fig.Spec = {
                 orgOption,
                 resourceClassOption,
               ],
+            },
+          ],
+        },
+        {
+          name: "init",
+          description: "Set up a self-hosted runner, step by step",
+          args: {
+            name: "namespace/name",
+            description:
+              "Resource class to create, in an existing namespace; prompted for if omitted",
+            isOptional: true,
+          },
+          options: [
+            {
+              name: "--description",
+              description: "Description of the resource class",
+              args: {
+                name: "description",
+              },
+            },
+            {
+              name: ["-f", "--force"],
+              description:
+                "Accept the runner terms without a confirmation prompt",
+            },
+            jqOption,
+            jsonOption,
+            orgOption,
+            {
+              name: "--platform",
+              description:
+                "Where the agent will run: debian|rpm|macos|windows|docker|kubernetes (prompts when unset)",
+              args: {
+                name: "platform",
+                suggestions: [
+                  "debian",
+                  "rpm",
+                  "macos",
+                  "windows",
+                  "docker",
+                  "kubernetes",
+                ],
+              },
             },
           ],
         },

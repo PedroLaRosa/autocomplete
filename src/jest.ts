@@ -1,4 +1,4 @@
-// Jest v30.5.2 (npm latest, 2026-11-20). Source: jest-cli@30.5.2 yargs option table (src/args.ts), jest-config/jest-validate 30.5.x
+// Jest v30.5.2 (npm latest, 2026-12-04). Source: jest-cli@30.5.2 yargs option table (src/args.ts), jest-config/jest-validate 30.5.x
 // (deprecated/removed CLI options) and docs/CLI.md at tag v30.5.2; read statically from the npm tarballs/git, jest was not executed.
 // Not carried over from earlier specs because Jest 30 rejects them as unrecognized/deprecated: --init (use create-jest),
 // --testPathPattern (now --testPathPatterns), --setupTestFrameworkScriptFile (now --setupFilesAfterEnv).

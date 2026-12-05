@@ -1,4 +1,4 @@
-// psql v19.0 (PostgreSQL REL_19_0 tag = current stable release, Homebrew postgresql@19 19.0, 2026-11-19). Source: src/bin/psql/startup.c (getopt table), src/bin/psql/help.c and doc/src/sgml/ref/psql-ref.sgml at postgres/postgres tag REL_19_0, read statically (binary not run)
+// psql v19.0 (PostgreSQL REL_19_0 tag = current stable release, Homebrew postgresql@19 19.0, 2026-12-04). Source: src/bin/psql/startup.c (getopt table), src/bin/psql/help.c and doc/src/sgml/ref/psql-ref.sgml at postgres/postgres tag REL_19_0, read statically (binary not run)
 const completionSpec: Fig.Spec = {
   name: "psql",
   description: "PostgreSQL interactive terminal",

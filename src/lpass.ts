@@ -1,4 +1,4 @@
-// LastPass CLI (lpass) v1.6.2 (latest upstream tag lastpass/lastpass-cli and Homebrew formula lastpass-cli 1.6.2, 2026-11-19). Source: static read of the v1.6.2 source (cmd-*.c getopt tables, cmd.h usage strings, notes.c note types, lpass.c), lpass.1.txt man page and contrib/completions-lpass.fish; binary not executed.
+// LastPass CLI (lpass) v1.6.2 (latest upstream tag lastpass/lastpass-cli and Homebrew formula lastpass-cli 1.6.2, 2026-12-04). Source: static read of the v1.6.2 source (cmd-*.c getopt tables, cmd.h usage strings, notes.c note types, lpass.c), lpass.1.txt man page and contrib/completions-lpass.fish; binary not executed.
 // Notes: usage text and man page list --color for generate, but cmd-generate.c rejects it, so it is not offered there. `export` writes CSV to standard output and takes no filename. --title-format and --app exist in the source but not in the man page.
 
 const names = (option: Fig.Option): string[] =>

@@ -1,4 +1,4 @@
-// @antfu/ni v30.6.0 (GitHub release, 2026-09-16). Source: `ni --help` (v30.1.0)
+// @antfu/ni v30.6.0 (GitHub release, 2026-09-16, 2026-12-04). Source: `ni --help` (v30.1.0)
 // and src/{runner,parse,commands/ni,catalog/handler}.ts plus README at v30.6.0
 import { npmSearchGenerator } from "./npm";
 

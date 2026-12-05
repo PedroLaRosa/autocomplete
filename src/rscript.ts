@@ -1,4 +1,4 @@
-// Rscript (R v4.6.2, Homebrew core formula and wch/r-source tag R-4-6-2, 2026-11-19). Source: read statically from src/unix/Rscript.c (usage text, argument loop), src/main/CommandLineArgs.c, src/unix/system.c and src/scripts/R.sh.in at tag R-4-6-2; not run. Rscript only forwards "--" options (and -e) to R, so the R options below are the "--" ones, and the valued ones need "=".
+// Rscript (R v4.6.2, Homebrew core formula and wch/r-source tag R-4-6-2, 2026-12-04). Source: read statically from src/unix/Rscript.c (usage text, argument loop), src/main/CommandLineArgs.c, src/unix/system.c and src/scripts/R.sh.in at tag R-4-6-2; not run. Rscript only forwards "--" options (and -e) to R, so the R options below are the "--" ones, and the valued ones need "=".
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const completionSpec: Fig.Spec = {

@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -28,17 +28,22 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
   },
 };
 
+const optClearLabels: Fig.Option = {
+  name: "--clear-labels",
+  description: "Clear labels value and set to empty map",
+};
+
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -69,7 +74,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -89,7 +94,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -99,6 +104,15 @@ const optImpersonateServiceAccount: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "Labels or tags associated with the resource",
+  args: {
+    name: "LABELS",
+  },
+};
+
+const optLabels2: Fig.Option = {
+  name: "--labels",
+  description:
+    "Set labels to new value. Labels or tags associated with the resource",
   args: {
     name: "LABELS",
   },
@@ -144,7 +158,7 @@ const optLocation3: Fig.Option = {
 
 const optLocation4: Fig.Option = {
   name: "--location",
-  description: "The location id of the exadbVmCluster resource",
+  description: "The location id of the cloudVmCluster resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -153,7 +167,7 @@ const optLocation4: Fig.Option = {
 
 const optLocation5: Fig.Option = {
   name: "--location",
-  description: "The location id of the exascaleDbStorageVault resource",
+  description: "The location id of the databaseConnection resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -162,7 +176,7 @@ const optLocation5: Fig.Option = {
 
 const optLocation6: Fig.Option = {
   name: "--location",
-  description: "The location id of the goldengateConnectionAssignment resource",
+  description: "The location id of the dbSystem resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -171,7 +185,7 @@ const optLocation6: Fig.Option = {
 
 const optLocation7: Fig.Option = {
   name: "--location",
-  description: "The location id of the goldengateDeployment resource",
+  description: "The location id of the exadbVmCluster resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -180,7 +194,7 @@ const optLocation7: Fig.Option = {
 
 const optLocation8: Fig.Option = {
   name: "--location",
-  description: "The location id of the odbNetwork resource",
+  description: "The location id of the exascaleDbStorageVault resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -189,7 +203,7 @@ const optLocation8: Fig.Option = {
 
 const optLocation9: Fig.Option = {
   name: "--location",
-  description: "The location id of the odbSubnet resource",
+  description: "The location id of the goldengateConnection resource",
   args: {
     name: "LOCATION",
     description: "String",
@@ -197,6 +211,51 @@ const optLocation9: Fig.Option = {
 };
 
 const optLocation10: Fig.Option = {
+  name: "--location",
+  description: "The location id of the goldengateConnectionAssignment resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation11: Fig.Option = {
+  name: "--location",
+  description: "The location id of the goldengateDeployment resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation12: Fig.Option = {
+  name: "--location",
+  description: "The location id of the odbDnsZone resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation13: Fig.Option = {
+  name: "--location",
+  description: "The location id of the odbNetwork resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation14: Fig.Option = {
+  name: "--location",
+  description: "The location id of the odbSubnet resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation15: Fig.Option = {
   name: "--location",
   description: "The location id of the operation resource",
   args: {
@@ -229,6 +288,12 @@ const optNoAsync: Fig.Option = {
   hidden: true,
 };
 
+const optNoClearLabels: Fig.Option = {
+  name: "--no-clear-labels",
+  description: "Clear labels value and set to empty map",
+  hidden: true,
+};
+
 const optNoUri: Fig.Option = {
   name: "--no-uri",
   description:
@@ -247,6 +312,26 @@ const optOdbNetwork: Fig.Option = {
 };
 
 const optOdbNetwork2: Fig.Option = {
+  name: "--odb-network",
+  description:
+    "ID of the odbNetwork or fully qualified identifier for the odbNetwork",
+  priority: 100,
+  args: {
+    name: "ODB_NETWORK",
+    description: "String",
+  },
+};
+
+const optOdbNetwork3: Fig.Option = {
+  name: "--odb-network",
+  description: "The odbNetwork id of the odbDnsZone resource",
+  args: {
+    name: "ODB_NETWORK",
+    description: "String",
+  },
+};
+
+const optOdbNetwork4: Fig.Option = {
   name: "--odb-network",
   description: "The odbNetwork id of the odbSubnet resource",
   args: {
@@ -289,6 +374,16 @@ const optQuiet: Fig.Option = {
   name: "--quiet",
   description:
     "Disable all interactive prompts when running `gcloud` commands. If input is required, defaults will be used, or an error will be raised",
+};
+
+const optRemoveLabels: Fig.Option = {
+  name: "--remove-labels",
+  description:
+    "Remove existing value from map labels. Sets `remove_labels` value",
+  args: {
+    name: "REMOVE_LABELS",
+    description: "Dict",
+  },
 };
 
 const optRequestId: Fig.Option = {
@@ -350,6 +445,15 @@ const optTraceToken: Fig.Option = {
   },
 };
 
+const optUpdateLabels: Fig.Option = {
+  name: "--update-labels",
+  description:
+    "Update labels value or add key value pair. Labels or tags associated with the resource",
+  args: {
+    name: "UPDATE_LABELS",
+  },
+};
+
 const optUri: Fig.Option = {
   name: "--uri",
   description:
@@ -365,7 +469,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -521,7 +625,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--admin-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "ADMIN_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -602,7 +707,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--location",
               description:
-                "For resources [autonomous_database, encryption-key-kms, odb-network, odb-subnet, source-config-autonomous-database], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+                "For resources [autonomous_database, encryption-key-kms, odb-network, odb-subnet, source-config-autonomous-database, source-config-autonomous-database-backup], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
               args: {
                 name: "LOCATION",
                 description: "String",
@@ -636,9 +741,21 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-properties-refreshable-clone",
+              description:
+                "Indicates if the Autonomous Database is a refreshable clone. This field is used in update flow to connect / disconnect a refreshable clone from its source database",
+              hidden: true,
+            },
+            {
               name: "--no-source-config-automatic-backups-replication-enabled",
               description:
                 "This field specifies if the replication of automatic backups is enabled when creating a Data Guard",
+              hidden: true,
+            },
+            {
+              name: "--no-source-config-use-latest-available-backup",
+              description:
+                "Clone from latest available backup timestamp. This field is only applicable in case of BACKUP_FROM_TIMESTAMP source type",
               hidden: true,
             },
             optOdbNetwork,
@@ -739,7 +856,7 @@ const completionSpec: Fig.Spec = {
               priority: 100,
               args: {
                 name: "PROPERTIES_DB_WORKLOAD",
-                suggestions: ["ajd", "apex", "dw", "oltp"],
+                suggestions: ["ajd", "apex", "dw", "lh", "oltp"],
               },
             },
             {
@@ -818,6 +935,11 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--properties-refreshable-clone",
+              description:
+                "Indicates if the Autonomous Database is a refreshable clone. This field is used in update flow to connect / disconnect a refreshable clone from its source database",
+            },
+            {
               name: "--properties-secret-id",
               description:
                 "The ID of the Oracle Cloud Infrastructure vault secret",
@@ -837,6 +959,40 @@ const completionSpec: Fig.Spec = {
             optQuiet,
             optRequestId,
             {
+              name: "--secret",
+              description: "The secret id of the secretVersion resource",
+              args: {
+                name: "SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-config-auto-refresh-frequency-seconds",
+              description:
+                "The frequency in seconds a refreshable clone is refreshed after auto-refresh is enabled",
+              args: {
+                name: "SOURCE_CONFIG_AUTO_REFRESH_FREQUENCY_SECONDS",
+                description: "Int",
+              },
+            },
+            {
+              name: "--source-config-auto-refresh-point-lag-seconds",
+              description:
+                "The time, in seconds, the data of the automatic refreshable clone lags the primary database at the point of refresh",
+              args: {
+                name: "SOURCE_CONFIG_AUTO_REFRESH_POINT_LAG_SECONDS",
+                description: "Int",
+              },
+            },
+            {
+              name: "--source-config-auto-refresh-start-time",
+              description:
+                "The date and time that auto-refreshing will begin for an Autonomous Database refreshable clone. This value controls only the start time for the first refresh operation",
+              args: {
+                name: "SOURCE_CONFIG_AUTO_REFRESH_START_TIME",
+              },
+            },
+            {
               name: "--source-config-automatic-backups-replication-enabled",
               description:
                 "This field specifies if the replication of automatic backups is enabled when creating a Data Guard",
@@ -850,6 +1006,62 @@ const completionSpec: Fig.Spec = {
                 name: "SOURCE_CONFIG_AUTONOMOUS_DATABASE",
                 description: "String",
               },
+            },
+            {
+              name: "--source-config-autonomous-database-backup",
+              description:
+                "ID of the autonomousDatabaseBackup or fully qualified identifier for the autonomousDatabaseBackup",
+              priority: 100,
+              args: {
+                name: "SOURCE_CONFIG_AUTONOMOUS_DATABASE_BACKUP",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-config-backup-time",
+              description:
+                "The timestamp specified for the point-in-time clone of the source Autonomous Database. This field is only applicable in case of BACKUP_FROM_TIMESTAMP source type and when use_latest_available_backup is false",
+              args: {
+                name: "SOURCE_CONFIG_BACKUP_TIME",
+              },
+            },
+            {
+              name: "--source-config-clone-type",
+              description:
+                "The clone type of the Autonomous Database. This field is only applicable in case of cloning. _SOURCE_CONFIG_CLONE_TYPE_ must be one of:",
+              args: {
+                name: "SOURCE_CONFIG_CLONE_TYPE",
+                suggestions: ["full", "metadata"],
+              },
+            },
+            {
+              name: "--source-config-refreshable-mode",
+              description:
+                "The refresh mode of the clone. _SOURCE_CONFIG_REFRESHABLE_MODE_ must be one of:",
+              args: {
+                name: "SOURCE_CONFIG_REFRESHABLE_MODE",
+                suggestions: ["automatic", "manual"],
+              },
+            },
+            {
+              name: "--source-config-type",
+              description:
+                "The source type of the Autonomous Database. _SOURCE_CONFIG_TYPE_ must be one of:",
+              args: {
+                name: "SOURCE_CONFIG_TYPE",
+                suggestions: [
+                  "backup-from-id",
+                  "backup-from-timestamp",
+                  "clone-database",
+                  "clone-to-refreshable",
+                  "cross-region-disaster-recovery",
+                ],
+              },
+            },
+            {
+              name: "--source-config-use-latest-available-backup",
+              description:
+                "Clone from latest available backup timestamp. This field is only applicable in case of BACKUP_FROM_TIMESTAMP source type",
             },
             optTraceToken,
             optUserOutputEnabled,
@@ -1036,6 +1248,36 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "get-refreshable-clones",
+          description: "Get refreshable clones for an AutonomousDatabase",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation2,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "AUTONOMOUS_DATABASE",
+            description:
+              "ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase",
+          },
+        },
+        {
           name: "list",
           description: "List all AutonomousDatabases",
           options: [
@@ -1065,6 +1307,47 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+        {
+          name: "refresh",
+          description: "Refresh an AutonomousDatabase clone",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation2,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--refresh-cutoff-time",
+              description:
+                "The timestamp to which the Autonomous Database refreshable clone will be refreshed. Changes made in the primary database after this timestamp are not part of the data refresh",
+              priority: 100,
+              args: {
+                name: "REFRESH_CUTOFF_TIME",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "AUTONOMOUS_DATABASE",
+            description:
+              "ID of the autonomousDatabase or fully qualified identifier for the autonomousDatabase",
+          },
         },
         {
           name: "restart",
@@ -1264,10 +1547,7 @@ const completionSpec: Fig.Spec = {
               name: "--clear-encryption-key-kms",
               description: "Clear encryption_key_kms value and set to null",
             },
-            {
-              name: "--clear-labels",
-              description: "Clear labels value and set to empty map",
-            },
+            optClearLabels,
             {
               name: "--clear-properties",
               description:
@@ -1333,11 +1613,7 @@ const completionSpec: Fig.Spec = {
               description: "Clear encryption_key_kms value and set to null",
               hidden: true,
             },
-            {
-              name: "--no-clear-labels",
-              description: "Clear labels value and set to empty map",
-              hidden: true,
-            },
+            optNoClearLabels,
             {
               name: "--no-clear-properties",
               description:
@@ -1348,6 +1624,11 @@ const completionSpec: Fig.Spec = {
               name: "--no-properties-local-data-guard-enabled",
               description:
                 "Indicates whether the Autonomous Database has a local (in-region) standby database. Not applicable to cross-region Data Guard or dedicated Exadata infrastructure",
+            },
+            {
+              name: "--no-properties-refreshable-clone",
+              description:
+                "Indicates if the Autonomous Database is a refreshable clone. This field is used in update flow to connect / disconnect a refreshable clone from its source database",
             },
             optProject,
             {
@@ -1364,16 +1645,13 @@ const completionSpec: Fig.Spec = {
               description:
                 "Indicates whether the Autonomous Database has a local (in-region) standby database. Not applicable to cross-region Data Guard or dedicated Exadata infrastructure. Use *--properties-local-data-guard-enabled* to enable and *--no-properties-local-data-guard-enabled* to disable",
             },
-            optQuiet,
             {
-              name: "--remove-labels",
+              name: "--properties-refreshable-clone",
               description:
-                "Remove existing value from map labels. Sets `remove_labels` value",
-              args: {
-                name: "REMOVE_LABELS",
-                description: "Dict",
-              },
+                "Indicates if the Autonomous Database is a refreshable clone. This field is used in update flow to connect / disconnect a refreshable clone from its source database. Use *--properties-refreshable-clone* to enable and *--no-properties-refreshable-clone* to disable",
             },
+            optQuiet,
+            optRemoveLabels,
             optRequestId,
             optTraceToken,
             {
@@ -1476,6 +1754,66 @@ const completionSpec: Fig.Spec = {
       name: "cloud-exadata-infrastructures",
       description: "Manage Cloud Exadata Infrastructure resources",
       subcommands: [
+        {
+          name: "configure-exascale",
+          description:
+            "Configure Exascale Storage for a Cloud Exadata Infrastructure",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--request-id",
+              description: "An optional ID to identify the request",
+              args: {
+                name: "REQUEST_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--total-storage-size-gb",
+              description:
+                "The total storage to be allocated to Exascale in GBs",
+              priority: 100,
+              args: {
+                name: "TOTAL_STORAGE_SIZE_GB",
+                description: "Int",
+              },
+            },
+            {
+              name: "--total-vm-storage-size-gb",
+              description:
+                "Storage size needed for VM storage on Exascale in GBs",
+              args: {
+                name: "TOTAL_VM_STORAGE_SIZE_GB",
+                description: "Int",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CLOUD_EXADATA_INFRASTRUCTURE",
+            description:
+              "ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure",
+          },
+        },
         {
           name: "create",
           description: "Create a new ExadataInfrastructure",
@@ -1615,6 +1953,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--properties-database-server-type",
+              description:
+                "The database server type of the Exadata Infrastructure",
+              args: {
+                name: "PROPERTIES_DATABASE_SERVER_TYPE",
+                description: "String",
+              },
+            },
+            {
               name: "--properties-shape",
               description:
                 "The shape of the Exadata Infrastructure. The shape determines the amount of CPU, storage, and memory resources allocated to the instance",
@@ -1631,6 +1978,15 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "PROPERTIES_STORAGE_COUNT",
                 description: "Int",
+              },
+            },
+            {
+              name: "--properties-storage-server-type",
+              description:
+                "The storage server type of the Exadata Infrastructure",
+              args: {
+                name: "PROPERTIES_STORAGE_SERVER_TYPE",
+                description: "String",
               },
             },
             {
@@ -1826,6 +2182,44 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
         },
+        {
+          name: "update",
+          description: "Update labels of an ExadataInfrastructure",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels2,
+            optLocation3,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId,
+            optTraceToken,
+            optUpdateLabels,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CLOUD_EXADATA_INFRASTRUCTURE",
+            description:
+              "ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure",
+          },
+        },
       ],
       options: [
         optAccessTokenFile,
@@ -1921,12 +2315,27 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--exascale-db-storage-vault",
+              description:
+                "ID of the exascaleDbStorageVault or fully qualified identifier for the exascaleDbStorageVault",
+              priority: 100,
+              args: {
+                name: "EXASCALE_DB_STORAGE_VAULT",
+                description: "String",
+              },
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
             {
               name: "--help",
               description: "Display detailed help",
+            },
+            {
+              name: "--identity-connector-disabled",
+              description:
+                "If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK",
             },
             optImpersonateServiceAccount,
             {
@@ -1939,7 +2348,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--location",
               description:
-                "For resources [backup-odb-subnet, cloud_vm_cluster, exadata-infrastructure, odb-network, odb-subnet], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+                "For resources [backup-odb-subnet, cloud_vm_cluster, exadata-infrastructure, exascale-db-storage-vault, odb-dns-zone, odb-network, odb-subnet], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
               args: {
                 name: "LOCATION",
                 description: "String",
@@ -1967,6 +2376,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-identity-connector-disabled",
+              description:
+                "If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK",
+              hidden: true,
+            },
+            {
               name: "--no-properties-local-backup-enabled",
               description: "Use local backup",
               hidden: true,
@@ -1977,9 +2392,19 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--odb-dns-zone",
+              description:
+                "ID of the odbDnsZone or fully qualified identifier for the odbDnsZone",
+              priority: 100,
+              args: {
+                name: "ODB_DNS_ZONE",
+                description: "String",
+              },
+            },
+            {
               name: "--odb-network",
               description:
-                "For resources [backup-odb-subnet, odb-network, odb-subnet], provides fallback value for resource odb-network attribute. When the resource's full URI path is not provided, odb-network will fallback to this flag value",
+                "For resources [backup-odb-subnet, odb-dns-zone, odb-network, odb-subnet], provides fallback value for resource odb-network attribute. When the resource's full URI path is not provided, odb-network will fallback to this flag value",
               args: {
                 name: "ODB_NETWORK",
                 description: "String",
@@ -2092,6 +2517,22 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--properties-scan-listener-port-tcp",
+              description: "SCAN listener port - TCP",
+              args: {
+                name: "PROPERTIES_SCAN_LISTENER_PORT_TCP",
+                description: "Int",
+              },
+            },
+            {
+              name: "--properties-scan-listener-port-tcp-ssl",
+              description: "SCAN listener port - TLS",
+              args: {
+                name: "PROPERTIES_SCAN_LISTENER_PORT_TCP_SSL",
+                description: "Int",
+              },
+            },
+            {
               name: "--properties-sparse-diskgroup-enabled",
               description: "Use exadata sparse snapshots",
             },
@@ -2109,6 +2550,30 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "PROPERTIES_SYSTEM_VERSION",
                 description: "String",
+              },
+            },
+            {
+              name: "--properties-vm-backup-storage-type",
+              description:
+                "Specifies whether VM backups are stored on local DB server storage or Exascale storage. _PROPERTIES_VM_BACKUP_STORAGE_TYPE_ must be one of:",
+              args: {
+                name: "PROPERTIES_VM_BACKUP_STORAGE_TYPE",
+                suggestions: [
+                  "vm-backup-storage-type-exascale",
+                  "vm-backup-storage-type-local",
+                ],
+              },
+            },
+            {
+              name: "--properties-vm-file-system-storage-type",
+              description:
+                "Specifies whether VM file system storage / VM images are stored on local DB server storage or Exascale storage. _PROPERTIES_VM_FILE_SYSTEM_STORAGE_TYPE_ must be one of:",
+              args: {
+                name: "PROPERTIES_VM_FILE_SYSTEM_STORAGE_TYPE",
+                suggestions: [
+                  "vm-file-system-storage-type-exascale",
+                  "vm-file-system-storage-type-local",
+                ],
               },
             },
             optQuiet,
@@ -2230,14 +2695,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description: "The location id of the cloudVmCluster resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
+            optLocation4,
             optLogHttp,
             optNoAsync,
             {
@@ -2275,15 +2733,74 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description: "The location id of the cloudVmCluster resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
+            optLocation4,
             optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CLOUD_VM_CLUSTER",
+            description:
+              "ID of the cloudVmCluster or fully qualified identifier for the cloudVmCluster",
+          },
+        },
+        {
+          name: "disable-identity-connector",
+          description:
+            "Disable the Workload Identity Connector for a Cloud VM Cluster",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation4,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CLOUD_VM_CLUSTER",
+            description:
+              "ID of the cloudVmCluster or fully qualified identifier for the cloudVmCluster",
+          },
+        },
+        {
+          name: "enable-identity-connector",
+          description:
+            "Enable the Workload Identity Connector for a Cloud VM Cluster",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation4,
+            optLogHttp,
+            optNoAsync,
             optProject,
             optQuiet,
             optTraceToken,
@@ -2326,6 +2843,58 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+        {
+          name: "update",
+          description: "Update labels of a CloudVmCluster",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Set labels to new value. Labels or tags associated with the VM Cluster",
+              args: {
+                name: "LABELS",
+              },
+            },
+            optLocation4,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId,
+            optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "Update labels value or add key value pair. Labels or tags associated with the VM Cluster",
+              args: {
+                name: "UPDATE_LABELS",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CLOUD_VM_CLUSTER",
+            description:
+              "ID of the cloudVmCluster or fully qualified identifier for the cloudVmCluster",
+          },
         },
       ],
       options: [
@@ -2407,6 +2976,410 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "database-connections",
+      description: "Manage Database Connection resources",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a new DatabaseConnection",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--connection-string",
+              description:
+                'Oracle Easy Connect or TNS connection string. Example: "your-db-host.example.com:1521/YOUR_SERVICE_NAME"',
+              priority: 100,
+              args: {
+                name: "CONNECTION_STRING",
+                description: "String",
+              },
+            },
+            {
+              name: "--display-name",
+              description: "User-friendly display name for the connection",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Optional: Labels as key-value pairs to organize the resource",
+              args: {
+                name: "LABELS",
+              },
+            },
+            {
+              name: "--location",
+              description:
+                "For resources [database_connection, odb-network], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            optOdbNetwork2,
+            {
+              name: "--password-secret-version",
+              description:
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
+              args: {
+                name: "PASSWORD_SECRET_VERSION",
+                description: "String",
+              },
+            },
+            optProject,
+            optQuiet,
+            optRequestId,
+            {
+              name: "--secret",
+              description:
+                "For resources [password-secret-version, wallet-secret-version], provides fallback value for resource secret attribute. When the resource's full URI path is not provided, secret will fallback to this flag value",
+              args: {
+                name: "SECRET",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            {
+              name: "--username",
+              description:
+                "The default database username to use for connections",
+              args: {
+                name: "USERNAME",
+                description: "String",
+              },
+            },
+            optVerbosity,
+            {
+              name: "--wallet-secret-version",
+              description:
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
+              args: {
+                name: "WALLET_SECRET_VERSION",
+                description: "String",
+              },
+            },
+          ],
+          args: {
+            name: "DATABASE_CONNECTION",
+            description:
+              "ID of the databaseConnection or fully qualified identifier for the databaseConnection",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a DatabaseConnection",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation5,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRequestId,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATABASE_CONNECTION",
+            description:
+              "ID of the databaseConnection or fully qualified identifier for the databaseConnection",
+          },
+        },
+        {
+          name: "describe",
+          description: "Get details of a DatabaseConnection",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation5,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATABASE_CONNECTION",
+            description:
+              "ID of the databaseConnection or fully qualified identifier for the databaseConnection",
+          },
+        },
+        {
+          name: "execute-sql",
+          description: "Execute a SQL statement on a DatabaseConnection",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation5,
+            optLogHttp,
+            {
+              name: "--params",
+              description:
+                "Optional: Bind variables (parameters) to be used with the SQL statement. Supports named bind variables (e.g., :dept_id, :status in Oracle SQL) or positional parameters (:1, :2)",
+              args: {
+                name: "PARAMS",
+              },
+            },
+            optProject,
+            optQuiet,
+            {
+              name: "--sql-statement",
+              description: "The SQL statement to execute",
+              priority: 100,
+              args: {
+                name: "SQL_STATEMENT",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATABASE_CONNECTION",
+            description:
+              "ID of the databaseConnection or fully qualified identifier for the databaseConnection",
+          },
+        },
+        {
+          name: "list",
+          description: "List all DatabaseConnections",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "test",
+          description: "Test connectivity of a DatabaseConnection",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation5,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DATABASE_CONNECTION",
+            description:
+              "ID of the databaseConnection or fully qualified identifier for the databaseConnection",
+          },
+        },
+        {
+          name: "update",
+          description: "Update a DatabaseConnection",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            {
+              name: "--clear-password-secret-version",
+              description:
+                "Clear password_secret_version value and set to null",
+            },
+            {
+              name: "--clear-wallet-secret-version",
+              description: "Clear wallet_secret_version value and set to null",
+            },
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Set labels to new value. Optional: Labels as key-value pairs to organize the resource",
+              args: {
+                name: "LABELS",
+              },
+            },
+            optLocation5,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            {
+              name: "--no-clear-password-secret-version",
+              description:
+                "Clear password_secret_version value and set to null",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-wallet-secret-version",
+              description: "Clear wallet_secret_version value and set to null",
+              hidden: true,
+            },
+            {
+              name: "--password-secret-version",
+              description:
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
+              args: {
+                name: "PASSWORD_SECRET_VERSION",
+                description: "String",
+              },
+            },
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId,
+            {
+              name: "--secret",
+              description:
+                "For resources [password-secret-version, wallet-secret-version], provides fallback value for resource secret attribute. When the resource's full URI path is not provided, secret will fallback to this flag value",
+              args: {
+                name: "SECRET",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "Update labels value or add key value pair. Optional: Labels as key-value pairs to organize the resource",
+              args: {
+                name: "UPDATE_LABELS",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--wallet-secret-version",
+              description:
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
+              args: {
+                name: "WALLET_SECRET_VERSION",
+                description: "String",
+              },
+            },
+          ],
+          args: {
+            name: "DATABASE_CONNECTION",
+            description:
+              "ID of the databaseConnection or fully qualified identifier for the databaseConnection",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
       name: "databases",
       description: "Manage Database resources",
       subcommands: [
@@ -2464,6 +3437,63 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "db-system-compute-performances",
+      description: "Manage Db System Compute Performance resources",
+      subcommands: [
+        {
+          name: "list",
+          description: "List all DbSystemComputePerformances",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2657,7 +3687,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--database-admin-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the database admin user's password. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `admin_password_secret_version` or `admin_password` can be populated",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "DATABASE_ADMIN_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -2755,7 +3786,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--database-tde-wallet-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the TDE wallet password for the database. Format: projects/{project}/secrets/{secret}/versions/{version}. Note: Only one of `tde_wallet_password_secret_version` or `tde_wallet_password` can be populated",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "DATABASE_TDE_WALLET_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -2981,7 +4013,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--properties-data-storage-size-gb",
               description:
-                "The data storage size in GB that is currently available to DbSystems",
+                "The data storage size in GB that is currently available to DbSystems. The value is same as initial_data_storage_size_gb. This can be modified from OCI console",
               args: {
                 name: "PROPERTIES_DATA_STORAGE_SIZE_GB",
                 description: "Int",
@@ -3047,7 +4079,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--properties-memory-size-gb",
-              description: "The memory size in GB",
+              description:
+                "The memory size in GB. This value can not be set and is automatically calculated based on the number of ECPUs allocated to the DbSystem",
               args: {
                 name: "PROPERTIES_MEMORY_SIZE_GB",
                 description: "Int",
@@ -3055,7 +4088,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--properties-node-count",
-              description: "The number of nodes in the DbSystem",
+              description:
+                "The number of nodes to launch for a virtual machine DbSystem. By default this will be set to 1",
               args: {
                 name: "PROPERTIES_NODE_COUNT",
                 description: "Int",
@@ -3071,7 +4105,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--properties-reco-storage-size-gb",
-              description: "The reco/redo storage size in GB",
+              description:
+                "The reco/redo storage size in GB. The value for recovery storage size is based on the available data storage size",
               args: {
                 name: "PROPERTIES_RECO_STORAGE_SIZE_GB",
                 description: "Int",
@@ -3097,6 +4132,15 @@ const completionSpec: Fig.Spec = {
             },
             optQuiet,
             optRequestId2,
+            {
+              name: "--secret",
+              description:
+                "For resources [database-admin-password-secret-version, database-tde-wallet-password-secret-version], provides fallback value for resource secret attribute. When the resource's full URI path is not provided, secret will fallback to this flag value",
+              args: {
+                name: "SECRET",
+                description: "String",
+              },
+            },
             optTimeZoneId,
             optTimeZoneVersion,
             optTraceToken,
@@ -3126,14 +4170,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description: "The location id of the dbSystem resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
+            optLocation6,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -3165,14 +4202,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description: "The location id of the dbSystem resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
+            optLocation6,
             optLogHttp,
             optProject,
             optQuiet,
@@ -3216,6 +4246,58 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+        {
+          name: "update",
+          description: "Update labels of a DbSystem",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Set labels to new value. The labels or tags associated with the DbSystem",
+              args: {
+                name: "LABELS",
+              },
+            },
+            optLocation6,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId,
+            optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "Update labels value or add key value pair. The labels or tags associated with the DbSystem",
+              args: {
+                name: "UPDATE_LABELS",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "DB_SYSTEM",
+            description:
+              "ID of the dbSystem or fully qualified identifier for the dbSystem",
+          },
         },
       ],
       options: [
@@ -3359,7 +4441,7 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "create",
-          description: "Create exadbVmClusters",
+          description: "Create a new ExadbVmCluster",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -3407,6 +4489,11 @@ const completionSpec: Fig.Spec = {
               name: "--help",
               description: "Display detailed help",
             },
+            {
+              name: "--identity-connector-disabled",
+              description:
+                "If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK",
+            },
             optImpersonateServiceAccount,
             {
               name: "--labels",
@@ -3442,6 +4529,12 @@ const completionSpec: Fig.Spec = {
               name: "--no-data-collection-options-is-incident-logs-enabled",
               description:
                 "Indicates whether to enable incident logs and trace collection",
+              hidden: true,
+            },
+            {
+              name: "--no-identity-connector-disabled",
+              description:
+                "If set to true, disables the automatic provisioning of the Workload Identity Connector during creation. If set to false or omitted, the Workload Identity Connector will be automatically provisioned by default. Note: Provisioning the Workload Identity Connector is a prerequisite for enabling Google Cloud CMEK",
               hidden: true,
             },
             {
@@ -3582,7 +4675,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "delete",
-          description: "Delete exadbVmClusters",
+          description: "Delete an ExadbVmCluster",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -3597,7 +4690,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation4,
+            optLocation7,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -3615,7 +4708,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "describe",
-          description: "Describe exadbVmClusters",
+          description: "Get details of a ExadbVmCluster",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -3629,7 +4722,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation4,
+            optLocation7,
             optLogHttp,
             optProject,
             optQuiet,
@@ -3644,8 +4737,74 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "disable-identity-connector",
+          description:
+            "Disable the Workload Identity Connector for an Exadb VM Cluster",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation7,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "EXADB_VM_CLUSTER",
+            description:
+              "ID of the exadbVmCluster or fully qualified identifier for the exadbVmCluster",
+          },
+        },
+        {
+          name: "enable-identity-connector",
+          description:
+            "Enable the Workload Identity Connector for an Exadb VM Cluster",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation7,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "EXADB_VM_CLUSTER",
+            description:
+              "ID of the exadbVmCluster or fully qualified identifier for the exadbVmCluster",
+          },
+        },
+        {
           name: "list",
-          description: "List exadbVmClusters",
+          description: "List all ExadbVmClusters",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -3676,7 +4835,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "remove-virtual-machine",
-          description: "Remove exadbVmClusters",
+          description: "Remove virtual machines from an ExadbVmCluster",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -3701,7 +4860,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optImpersonateServiceAccount,
-            optLocation4,
+            optLocation7,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -3719,16 +4878,13 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "update",
-          description: "Update exadbVmClusters",
+          description: "Update an ExadbVmCluster",
           options: [
             optAccessTokenFile,
             optAccount,
             optAsync,
             optBillingProject,
-            {
-              name: "--clear-labels",
-              description: "Clear labels value and set to empty map",
-            },
+            optClearLabels,
             {
               name: "--clear-properties",
               description:
@@ -3751,14 +4907,10 @@ const completionSpec: Fig.Spec = {
                 name: "LABELS",
               },
             },
-            optLocation4,
+            optLocation7,
             optLogHttp,
             optNoAsync,
-            {
-              name: "--no-clear-labels",
-              description: "Clear labels value and set to empty map",
-              hidden: true,
-            },
+            optNoClearLabels,
             {
               name: "--no-clear-properties",
               description:
@@ -3775,15 +4927,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optQuiet,
-            {
-              name: "--remove-labels",
-              description:
-                "Remove existing value from map labels. Sets `remove_labels` value",
-              args: {
-                name: "REMOVE_LABELS",
-                description: "Dict",
-              },
-            },
+            optRemoveLabels,
             optRequestId,
             optTraceToken,
             {
@@ -3831,7 +4975,7 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "create",
-          description: "Create exascaleDbStorageVaults",
+          description: "Create a new ExascaleDbStorageVault",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -3845,6 +4989,16 @@ const completionSpec: Fig.Spec = {
               priority: 100,
               args: {
                 name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--exadata-infrastructure",
+              description:
+                "ID of the cloudExadataInfrastructure or fully qualified identifier for the cloudExadataInfrastructure",
+              priority: 100,
+              args: {
+                name: "EXADATA_INFRASTRUCTURE",
                 description: "String",
               },
             },
@@ -3883,7 +5037,15 @@ const completionSpec: Fig.Spec = {
                 name: "LABELS",
               },
             },
-            optLocation5,
+            {
+              name: "--location",
+              description:
+                "For resources [exadata-infrastructure, exascale_db_storage_vault], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
             optLogHttp,
             optNoAsync,
             optProject,
@@ -3918,7 +5080,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "delete",
-          description: "Delete exascaleDbStorageVaults",
+          description: "Delete an ExascaleDbStorageVault",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -3933,7 +5095,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation5,
+            optLocation8,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -3951,7 +5113,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "describe",
-          description: "Describe exascaleDbStorageVaults",
+          description: "Get details of a ExascaleDbStorageVault",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -3965,7 +5127,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation5,
+            optLocation8,
             optLogHttp,
             optProject,
             optQuiet,
@@ -3981,7 +5143,116 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "list",
-          description: "List exascaleDbStorageVaults",
+          description: "List all ExascaleDbStorageVaults",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update labels of an ExascaleDbStorageVault",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Set labels to new value. The labels or tags associated with the ExascaleDbStorageVault",
+              args: {
+                name: "LABELS",
+              },
+            },
+            optLocation8,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId,
+            optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "Update labels value or add key value pair. The labels or tags associated with the ExascaleDbStorageVault",
+              args: {
+                name: "UPDATE_LABELS",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "EXASCALE_DB_STORAGE_VAULT",
+            description:
+              "ID of the exascaleDbStorageVault or fully qualified identifier for the exascaleDbStorageVault",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "flex-components",
+      description: "Manage Flex Component resources",
+      subcommands: [
+        {
+          name: "list",
+          description: "List all FlexComponents",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -4278,7 +5549,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation6,
+            optLocation10,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -4318,7 +5589,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation6,
+            optLocation10,
             optLogHttp,
             optProject,
             optQuiet,
@@ -4379,7 +5650,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation6,
+            optLocation10,
             optLogHttp,
             optProject,
             optQuiet,
@@ -4391,6 +5662,58 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "TYPE",
                 suggestions: ["default"],
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "GOLDENGATE_CONNECTION_ASSIGNMENT",
+            description:
+              "ID of the goldengateConnectionAssignment or fully qualified identifier for the goldengateConnectionAssignment",
+          },
+        },
+        {
+          name: "update",
+          description: "Update labels of a GoldengateConnectionAssignment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Set labels to new value. The labels or tags associated with the GoldengateConnectionAssignment",
+              args: {
+                name: "LABELS",
+              },
+            },
+            optLocation10,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId,
+            optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "Update labels value or add key value pair. The labels or tags associated with the GoldengateConnectionAssignment",
+              args: {
+                name: "UPDATE_LABELS",
               },
             },
             optUserOutputEnabled,
@@ -4428,44 +5751,6 @@ const completionSpec: Fig.Spec = {
       name: "goldengate-connection-types",
       description: "Manage Goldengate Connection Type resources",
       subcommands: [
-        {
-          name: "describe",
-          description: "Describe goldengateConnectionTypes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description:
-                "The location id of the goldengateConnectionType resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
-            optLogHttp,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "GOLDENGATE_CONNECTION_TYPE",
-            description:
-              "ID of the goldengateConnectionType or fully qualified identifier for the goldengateConnectionType",
-          },
-        },
         {
           name: "list",
           description: "List all Goldengate connection types",
@@ -4583,7 +5868,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--amazon-redshift-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Amazon Redshift connection. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "AMAZON_REDSHIFT_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -4762,7 +6048,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--azure-synapse-analytics-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Azure Synapse Analytics connection. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "AZURE_SYNAPSE_ANALYTICS_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -4836,7 +6123,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--databricks-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password used to connect to Databricks. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "DATABRICKS_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -4904,7 +6192,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--db2-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Db2 connection. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "DB2_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5005,7 +6294,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--elasticsearch-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Elastic Search connection. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "ELASTICSEARCH_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5104,7 +6394,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--goldengate-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password used to connect to the Oracle Goldengate. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "GOLDENGATE_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5137,7 +6428,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--google-big-query-connection-properties-service-account-key-file",
               description:
-                "The service account key file Cloud Storage containing the credentials required to use Google BigQuery",
+                "The base64 encoded content of the service account key file containing the credentials required to use Google BigQuery",
               args: {
                 name: "GOOGLE_BIG_QUERY_CONNECTION_PROPERTIES_SERVICE_ACCOUNT_KEY_FILE",
                 description: "String",
@@ -5155,7 +6446,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--google-cloud-storage-connection-properties-service-account-key-file",
               description:
-                "The service account key Cloud Storage file containing the credentials required to use Google Cloud Storage",
+                "The base64 encoded content of the service account key file containing the credentials required to use Google Cloud Storage",
               args: {
                 name: "GOOGLE_CLOUD_STORAGE_CONNECTION_PROPERTIES_SERVICE_ACCOUNT_KEY_FILE",
                 description: "String",
@@ -5173,7 +6464,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--google-pubsub-connection-properties-service-account-key-file",
               description:
-                "The content of the service account key file containing the credentials required to use Google Pub/Sub",
+                "The base64 encoded content of the service account key file containing the credentials required to use Google Pub/Sub",
               args: {
                 name: "GOOGLE_PUBSUB_CONNECTION_PROPERTIES_SERVICE_ACCOUNT_KEY_FILE",
                 description: "String",
@@ -5336,7 +6627,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--iceberg-connection-properties-google-cloud-storage-service-account-key-file",
               description:
-                "The service account key file of Google Cloud Storage",
+                "The base64 encoded content of the service account key file of Google Cloud Storage",
               args: {
                 name: "ICEBERG_CONNECTION_PROPERTIES_GOOGLE_CLOUD_STORAGE_SERVICE_ACCOUNT_KEY_FILE",
                 description: "String",
@@ -5408,7 +6699,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--iceberg-connection-properties-rest-catalog",
               description:
-                "The content of the configuration file containing additional properties for the REST catalog",
+                "The base64 encoded content of the configuration file containing additional properties for the REST catalog",
               args: {
                 name: "ICEBERG_CONNECTION_PROPERTIES_REST_CATALOG",
                 description: "String",
@@ -5511,7 +6802,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--java-message-service-connection-properties-key-store-file",
-              description: "The content of the KeyStore file",
+              description: "The base64 encoded content of the KeyStore file",
               args: {
                 name: "JAVA_MESSAGE_SERVICE_CONNECTION_PROPERTIES_KEY_STORE_FILE",
                 description: "String",
@@ -5529,7 +6820,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--java-message-service-connection-properties-key-store-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "JAVA_MESSAGE_SERVICE_CONNECTION_PROPERTIES_KEY_STORE_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5547,7 +6839,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--java-message-service-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect the associated Java Message Service. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "JAVA_MESSAGE_SERVICE_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5574,7 +6867,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--java-message-service-connection-properties-ssl-key-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password for the cert inside of the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "JAVA_MESSAGE_SERVICE_CONNECTION_PROPERTIES_SSL_KEY_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5591,7 +6885,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--java-message-service-connection-properties-trust-store-file",
-              description: "The content of the TrustStore file",
+              description: "The base64 encoded content of the TrustStore file",
               args: {
                 name: "JAVA_MESSAGE_SERVICE_CONNECTION_PROPERTIES_TRUST_STORE_FILE",
                 description: "String",
@@ -5609,7 +6903,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--java-message-service-connection-properties-trust-store-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "JAVA_MESSAGE_SERVICE_CONNECTION_PROPERTIES_TRUST_STORE_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5657,7 +6952,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--kafka-connection-properties-consumer-file",
-              description: "The content of the consumer.properties file",
+              description:
+                "The base64 encoded content of the consumer.properties file",
               args: {
                 name: "KAFKA_CONNECTION_PROPERTIES_CONSUMER_FILE",
                 description: "String",
@@ -5666,7 +6962,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--kafka-connection-properties-key-store-file",
-              description: "The content of the KeyStore file",
+              description: "The base64 encoded content of the KeyStore file",
               args: {
                 name: "KAFKA_CONNECTION_PROPERTIES_KEY_STORE_FILE",
                 description: "String",
@@ -5684,7 +6980,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kafka-connection-properties-key-store-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "KAFKA_CONNECTION_PROPERTIES_KEY_STORE_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5702,7 +6999,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kafka-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password for Kafka basic/SASL auth. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "KAFKA_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5710,7 +7008,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--kafka-connection-properties-producer-file",
-              description: "The content of the producer.properties file",
+              description:
+                "The base64 encoded content of the producer.properties file",
               args: {
                 name: "KAFKA_CONNECTION_PROPERTIES_PRODUCER_FILE",
                 description: "String",
@@ -5738,7 +7037,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kafka-connection-properties-ssl-key-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password for the cert inside of the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "KAFKA_CONNECTION_PROPERTIES_SSL_KEY_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5762,7 +7062,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--kafka-connection-properties-trust-store-file",
-              description: "The content of the TrustStore file",
+              description: "The base64 encoded content of the TrustStore file",
               args: {
                 name: "KAFKA_CONNECTION_PROPERTIES_TRUST_STORE_FILE",
                 description: "String",
@@ -5780,7 +7080,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kafka-connection-properties-trust-store-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "KAFKA_CONNECTION_PROPERTIES_TRUST_STORE_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5811,7 +7112,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--kafka-schema-registry-connection-properties-key-store-file",
-              description: "The content of the KeyStore file",
+              description: "The base64 encoded content of the KeyStore file",
               args: {
                 name: "KAFKA_SCHEMA_REGISTRY_CONNECTION_PROPERTIES_KEY_STORE_FILE",
                 description: "String",
@@ -5829,7 +7130,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kafka-schema-registry-connection-properties-key-store-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "KAFKA_SCHEMA_REGISTRY_CONNECTION_PROPERTIES_KEY_STORE_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5847,7 +7149,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kafka-schema-registry-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password to access Schema Registry using basic authentication. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "KAFKA_SCHEMA_REGISTRY_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5865,7 +7168,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kafka-schema-registry-connection-properties-ssl-key-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password for the cert inside the KeyStore. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "KAFKA_SCHEMA_REGISTRY_CONNECTION_PROPERTIES_SSL_KEY_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -5882,7 +7186,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--kafka-schema-registry-connection-properties-trust-store-file",
-              description: "The content of the TrustStore file",
+              description: "The base64 encoded content of the TrustStore file",
               args: {
                 name: "KAFKA_SCHEMA_REGISTRY_CONNECTION_PROPERTIES_TRUST_STORE_FILE",
                 description: "String",
@@ -5900,7 +7204,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--kafka-schema-registry-connection-properties-trust-store-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "KAFKA_SCHEMA_REGISTRY_CONNECTION_PROPERTIES_TRUST_STORE_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6019,7 +7324,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--microsoft-sqlserver-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Microsoft SQL Server connection. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "MICROSOFT_SQLSERVER_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6051,7 +7357,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--microsoft-sqlserver-connection-properties-ssl-ca-file",
               description:
-                "Database Certificate - The content of a .pem or .crt file containing the server public key (for 1-way SSL)",
+                "Database Certificate - The base64 encoded content of a .pem or .crt file containing the server public key (for 1-way SSL)",
               args: {
                 name: "MICROSOFT_SQLSERVER_CONNECTION_PROPERTIES_SSL_CA_FILE",
                 description: "String",
@@ -6096,7 +7402,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mongodb-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect the Mongodb connection. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "MONGODB_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6131,7 +7438,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mongodb-connection-properties-tls-ca-file",
               description:
-                "Database Certificate - The content of a .pem file, containing the server public key (for 1 and 2-way SSL)",
+                "Database Certificate - The base64 encoded content of a .pem file, containing the server public key (for 1 and 2-way SSL)",
               args: {
                 name: "MONGODB_CONNECTION_PROPERTIES_TLS_CA_FILE",
                 description: "String",
@@ -6141,7 +7448,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mongodb-connection-properties-tls-certificate-key-file",
               description:
-                "Client Certificate - The content of a .pem file, containing the client public key (for 2-way SSL)",
+                "Client Certificate - The base64 encoded content of a .pem file, containing the client public key (for 2-way SSL)",
               args: {
                 name: "MONGODB_CONNECTION_PROPERTIES_TLS_CERTIFICATE_KEY_FILE",
                 description: "String",
@@ -6160,7 +7467,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mongodb-connection-properties-tls-certificate-key-file-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the Client Certificate key file password in Secret Manager. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "MONGODB_CONNECTION_PROPERTIES_TLS_CERTIFICATE_KEY_FILE_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6219,7 +7527,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mysql-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect to MySQL. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "MYSQL_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6246,7 +7555,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mysql-connection-properties-ssl-ca-file",
               description:
-                "Database Certificate - The content of a .pem or .crt file containing the server public key (for 1 and 2-way SSL)",
+                "Database Certificate - The base64 encoded content of a .pem or .crt file containing the server public key (for 1 and 2-way SSL)",
               args: {
                 name: "MYSQL_CONNECTION_PROPERTIES_SSL_CA_FILE",
                 description: "String",
@@ -6256,7 +7565,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mysql-connection-properties-ssl-cert-file",
               description:
-                "Client Certificate - The content of a .pem or .crt file containing the client public key (for 2-way SSL)",
+                "Client Certificate - The base64 encoded content of a .pem or .crt file containing the client public key (for 2-way SSL)",
               args: {
                 name: "MYSQL_CONNECTION_PROPERTIES_SSL_CERT_FILE",
                 description: "String",
@@ -6266,7 +7575,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mysql-connection-properties-ssl-crl-file",
               description:
-                "The list of certificates revoked by the trusted certificate authorities (Trusted CA)",
+                "The base64 encoded list of certificates revoked by the trusted certificate authorities (Trusted CA)",
               args: {
                 name: "MYSQL_CONNECTION_PROPERTIES_SSL_CRL_FILE",
                 description: "String",
@@ -6276,7 +7585,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mysql-connection-properties-ssl-key-file",
               description:
-                "Client Key - The content of a .pem or .crt file containing the client private key (for 2-way SSL)",
+                "Client Key - The base64 encoded content of a .pem or .crt file containing the client private key (for 2-way SSL)",
               args: {
                 name: "MYSQL_CONNECTION_PROPERTIES_SSL_KEY_FILE",
                 description: "String",
@@ -6505,7 +7814,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--oracle-connection-properties-gcp-database-id",
               description:
-                "Database instance id of database in Oracle Database @ Google Cloud. If gcp_oracle_database_id is provided, connection_string must be empty",
+                "Autonomous AI Database instance id of database in Oracle Database @ Google Cloud. If gcp_oracle_database_id is provided, connection_string must be empty. Format: projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}",
               args: {
                 name: "ORACLE_CONNECTION_PROPERTIES_GCP_DATABASE_ID",
                 description: "String",
@@ -6522,7 +7831,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--oracle-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "ORACLE_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6565,7 +7875,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--oracle-connection-properties-wallet-file",
               description:
-                "The wallet contents Oracle Goldengate uses to make connections to a database",
+                "The wallet contents Oracle Goldengate uses to make connections to a database. This attribute is expected to be base64 encoded",
               args: {
                 name: "ORACLE_CONNECTION_PROPERTIES_WALLET_FILE",
                 description: "String",
@@ -6681,7 +7991,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--postgresql-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for PostgreSQL connection. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "POSTGRESQL_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6708,7 +8019,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--postgresql-connection-properties-ssl-ca-file",
               description:
-                "The certificate of the trusted certificate authorities (Trusted CA) for PostgreSQL",
+                "The base64 encoded certificate of the trusted certificate authorities (Trusted CA) for PostgreSQL",
               args: {
                 name: "POSTGRESQL_CONNECTION_PROPERTIES_SSL_CA_FILE",
                 description: "String",
@@ -6717,7 +8028,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--postgresql-connection-properties-ssl-cert-file",
-              description: "The certificate of the PostgreSQL server",
+              description:
+                "The base64 encoded certificate of the PostgreSQL server",
               args: {
                 name: "POSTGRESQL_CONNECTION_PROPERTIES_SSL_CERT_FILE",
                 description: "String",
@@ -6727,7 +8039,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--postgresql-connection-properties-ssl-crl-file",
               description:
-                "The list of certificates revoked by the trusted certificate authorities (Trusted CA)",
+                "The base64 encoded list of certificates revoked by the trusted certificate authorities (Trusted CA)",
               args: {
                 name: "POSTGRESQL_CONNECTION_PROPERTIES_SSL_CRL_FILE",
                 description: "String",
@@ -6736,7 +8048,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--postgresql-connection-properties-ssl-key-file",
-              description: "The private key of the PostgreSQL server",
+              description:
+                "The base64 encoded private key of the PostgreSQL server",
               args: {
                 name: "POSTGRESQL_CONNECTION_PROPERTIES_SSL_KEY_FILE",
                 description: "String",
@@ -6859,7 +8172,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--redis-connection-properties-key-store-file",
-              description: "The content of the KeyStore file",
+              description: "The base64 encoded content of the KeyStore file",
               args: {
                 name: "REDIS_CONNECTION_PROPERTIES_KEY_STORE_FILE",
                 description: "String",
@@ -6877,7 +8190,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--redis-connection-properties-key-store-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the KeyStore password. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "REDIS_CONNECTION_PROPERTIES_KEY_STORE_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6895,7 +8209,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--redis-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses for Redis connection. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "REDIS_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6929,7 +8244,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--redis-connection-properties-trust-store-file",
-              description: "The content of the TrustStore file",
+              description: "The base64 encoded content of the TrustStore file",
               args: {
                 name: "REDIS_CONNECTION_PROPERTIES_TRUST_STORE_FILE",
                 description: "String",
@@ -6947,7 +8262,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--redis-connection-properties-trust-store-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the TrustStore password. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "REDIS_CONNECTION_PROPERTIES_TRUST_STORE_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -6963,6 +8279,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             optRequestId2,
+            {
+              name: "--secret",
+              description:
+                "For resources [amazon-redshift-connection-properties-password-secret-version, azure-synapse-analytics-connection-properties-password-secret-version, databricks-connection-properties-password-secret-version, db2-connection-properties-password-secret-version, elasticsearch-connection-properties-password-secret-version, goldengate-connection-properties-password-secret-version, java-message-service-connection-properties-key-store-password-secret-version, java-message-service-connection-properties-password-secret-version, java-message-service-connection-properties-ssl-key-password-secret-version, java-message-service-connection-properties-trust-store-password-secret-version, kafka-connection-properties-key-store-password-secret-version, kafka-connection-properties-password-secret-version, kafka-connection-properties-ssl-key-password-secret-version, kafka-connection-properties-trust-store-password-secret-version, kafka-schema-registry-connection-properties-key-store-password-secret-version, kafka-schema-registry-connection-properties-password-secret-version, kafka-schema-registry-connection-properties-ssl-key-password-secret-version, kafka-schema-registry-connection-properties-trust-store-password-secret-version, microsoft-sqlserver-connection-properties-password-secret-version, mongodb-connection-properties-password-secret-version, mongodb-connection-properties-tls-certificate-key-file-password-secret-version, mysql-connection-properties-password-secret-version, oracle-connection-properties-password-secret-version, postgresql-connection-properties-password-secret-version, redis-connection-properties-key-store-password-secret-version, redis-connection-properties-password-secret-version, redis-connection-properties-trust-store-password-secret-version, snowflake-connection-properties-password-secret-version], provides fallback value for resource secret attribute. When the resource's full URI path is not provided, secret will fallback to this flag value",
+              args: {
+                name: "SECRET",
+                description: "String",
+              },
+            },
             {
               name: "--snowflake-connection-properties-authentication-type",
               description:
@@ -6984,7 +8309,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--snowflake-connection-properties-password-secret-version",
               description:
-                "The resource name of a secret version in Secret Manager which contains the password Oracle Goldengate uses to connect to Snowflake platform. Format: projects/{project}/secrets/{secret}/versions/{version}",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "SNOWFLAKE_CONNECTION_PROPERTIES_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -7060,15 +8386,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description:
-                "The location id of the goldengateConnection resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
+            optLocation9,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -7100,15 +8418,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description:
-                "The location id of the goldengateConnection resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
+            optLocation9,
             optLogHttp,
             optProject,
             optQuiet,
@@ -7153,6 +8463,58 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
         },
+        {
+          name: "update",
+          description: "Update labels of a GoldengateConnection",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Set labels to new value. The labels or tags associated with the GoldengateConnection",
+              args: {
+                name: "LABELS",
+              },
+            },
+            optLocation9,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId,
+            optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "Update labels value or add key value pair. The labels or tags associated with the GoldengateConnection",
+              args: {
+                name: "UPDATE_LABELS",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "GOLDENGATE_CONNECTION",
+            description:
+              "ID of the goldengateConnection or fully qualified identifier for the goldengateConnection",
+          },
+        },
       ],
       options: [
         optAccessTokenFile,
@@ -7179,44 +8541,6 @@ const completionSpec: Fig.Spec = {
       name: "goldengate-deployment-environments",
       description: "Manage Goldengate Deployment Environment resources",
       subcommands: [
-        {
-          name: "describe",
-          description: "Describe goldengateDeploymentEnvironments",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description:
-                "The location id of the goldengateDeploymentEnvironment resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
-            optLogHttp,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "GOLDENGATE_DEPLOYMENT_ENVIRONMENT",
-            description:
-              "ID of the goldengateDeploymentEnvironment or fully qualified identifier for the goldengateDeploymentEnvironment",
-          },
-        },
         {
           name: "list",
           description: "List all Goldengate deployment environments",
@@ -7275,44 +8599,6 @@ const completionSpec: Fig.Spec = {
       description: "Manage Goldengate Deployment Type resources",
       subcommands: [
         {
-          name: "describe",
-          description: "Describe goldengateDeploymentTypes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description:
-                "The location id of the goldengateDeploymentType resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
-            optLogHttp,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "GOLDENGATE_DEPLOYMENT_TYPE",
-            description:
-              "ID of the goldengateDeploymentType or fully qualified identifier for the goldengateDeploymentType",
-          },
-        },
-        {
           name: "list",
           description: "List all Goldengate deployment types",
           options: [
@@ -7369,44 +8655,6 @@ const completionSpec: Fig.Spec = {
       name: "goldengate-deployment-versions",
       description: "Manage Goldengate Deployment Version resources",
       subcommands: [
-        {
-          name: "describe",
-          description: "Describe goldengateDeploymentVersions",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            {
-              name: "--location",
-              description:
-                "The location id of the goldengateDeploymentVersion resource",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
-            optLogHttp,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "GOLDENGATE_DEPLOYMENT_VERSION",
-            description:
-              "ID of the goldengateDeploymentVersion or fully qualified identifier for the goldengateDeploymentVersion",
-          },
-        },
         {
           name: "list",
           description: "List all Goldengate deployment versions",
@@ -7612,7 +8860,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--ogg-data-admin-password-secret-version",
               description:
-                "The Goldengate deployment console password secret version",
+                "ID of the secretVersion or fully qualified identifier for the secretVersion",
+              priority: 100,
               args: {
                 name: "OGG_DATA_ADMIN_PASSWORD_SECRET_VERSION",
                 description: "String",
@@ -7697,6 +8946,14 @@ const completionSpec: Fig.Spec = {
             },
             optQuiet,
             optRequestId2,
+            {
+              name: "--secret",
+              description: "The secret id of the secretVersion resource",
+              args: {
+                name: "SECRET",
+                description: "String",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -7725,7 +8982,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation7,
+            optLocation11,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -7757,7 +9014,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation7,
+            optLocation11,
             optLogHttp,
             optProject,
             optQuiet,
@@ -7819,7 +9076,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation7,
+            optLocation11,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -7851,12 +9108,64 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation7,
+            optLocation11,
             optLogHttp,
             optNoAsync,
             optProject,
             optQuiet,
             optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "GOLDENGATE_DEPLOYMENT",
+            description:
+              "ID of the goldengateDeployment or fully qualified identifier for the goldengateDeployment",
+          },
+        },
+        {
+          name: "update",
+          description: "Update labels of a GoldengateDeployment",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Set labels to new value. The labels or tags associated with the GoldengateDeployment",
+              args: {
+                name: "LABELS",
+              },
+            },
+            optLocation11,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId,
+            optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "Update labels value or add key value pair. The labels or tags associated with the GoldengateDeployment",
+              args: {
+                name: "UPDATE_LABELS",
+              },
+            },
             optUserOutputEnabled,
             optVerbosity,
           ],
@@ -7919,11 +9228,20 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLabels,
-            optLocation8,
+            optLocation13,
             optLogHttp,
             optNetwork,
             optNoAsync,
             optProject,
+            {
+              name: "--psc-interface-config-network-attachment",
+              description:
+                "The resource name of the Network Attachment that Oracledatabase@Google Cloud will use to establish private connectivity to the database via a Private Service Connect Interface (PSC-I). Format: projects/{project}/regions/{region}/networkAttachments/{network_attachment}",
+              args: {
+                name: "PSC_INTERFACE_CONFIG_NETWORK_ATTACHMENT",
+                description: "String",
+              },
+            },
             optQuiet,
             optRequestId,
             optTraceToken,
@@ -7953,7 +9271,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation8,
+            optLocation13,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -7985,7 +9303,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation8,
+            optLocation13,
             optLogHttp,
             optProject,
             optQuiet,
@@ -8031,6 +9349,174 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "odb-dns-zones",
+          description: "Manage Odb Dns Zone resources",
+          subcommands: [
+            {
+              name: "create",
+              description: "Create a new OdbDnsZone",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--domain",
+                  description:
+                    "The DNS suffix for the zone. Ex: abc.example.com",
+                  priority: 100,
+                  args: {
+                    name: "DOMAIN",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLabels,
+                optLocation12,
+                optLogHttp,
+                optNoAsync,
+                optOdbNetwork3,
+                optProject,
+                optQuiet,
+                optRequestId,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ODB_DNS_ZONE",
+                description:
+                  "ID of the odbDnsZone or fully qualified identifier for the odbDnsZone",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete an OdbDnsZone",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation12,
+                optLogHttp,
+                optNoAsync,
+                optOdbNetwork3,
+                optProject,
+                optQuiet,
+                optRequestId,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ODB_DNS_ZONE",
+                description:
+                  "ID of the odbDnsZone or fully qualified identifier for the odbDnsZone",
+              },
+            },
+            {
+              name: "describe",
+              description: "Get details of an OdbDnsZone",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation12,
+                optLogHttp,
+                optOdbNetwork3,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ODB_DNS_ZONE",
+                description:
+                  "ID of the odbDnsZone or fully qualified identifier for the odbDnsZone",
+              },
+            },
+            {
+              name: "list",
+              description: "List all OdbDnsZones",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLocation13,
+                optLogHttp,
+                optNoUri,
+                optOdbNetwork2,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "odb-subnets",
           description: "Manage Odb Subnet resources",
           subcommands: [
@@ -8061,10 +9547,10 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLabels,
-                optLocation9,
+                optLocation14,
                 optLogHttp,
                 optNoAsync,
-                optOdbNetwork2,
+                optOdbNetwork4,
                 optProject,
                 {
                   name: "--purpose",
@@ -8105,10 +9591,10 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation9,
+                optLocation14,
                 optLogHttp,
                 optNoAsync,
-                optOdbNetwork2,
+                optOdbNetwork4,
                 optProject,
                 optQuiet,
                 optRequestId,
@@ -8138,9 +9624,9 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLocation9,
+                optLocation14,
                 optLogHttp,
-                optOdbNetwork2,
+                optOdbNetwork4,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -8171,19 +9657,10 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLimit,
-                optLocation8,
+                optLocation13,
                 optLogHttp,
                 optNoUri,
-                {
-                  name: "--odb-network",
-                  description:
-                    "ID of the odbNetwork or fully qualified identifier for the odbNetwork",
-                  priority: 100,
-                  args: {
-                    name: "ODB_NETWORK",
-                    description: "String",
-                  },
-                },
+                optOdbNetwork2,
                 optPageSize,
                 optProject,
                 optQuiet,
@@ -8193,6 +9670,45 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optVerbosity,
               ],
+            },
+            {
+              name: "update",
+              description: "Update labels of an OdbSubnet",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optClearLabels,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLabels2,
+                optLocation14,
+                optLogHttp,
+                optNoAsync,
+                optNoClearLabels,
+                optOdbNetwork4,
+                optProject,
+                optQuiet,
+                optRemoveLabels,
+                optRequestId,
+                optTraceToken,
+                optUpdateLabels,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ODB_SUBNET",
+                description:
+                  "ID of the odbSubnet or fully qualified identifier for the odbSubnet",
+              },
             },
           ],
           options: [
@@ -8215,6 +9731,64 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+        {
+          name: "update",
+          description: "Update an OdbNetwork",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            {
+              name: "--clear-service-connectivity-config",
+              description:
+                "Set odbNetwork.serviceConnectivityConfig back to default value",
+            },
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels2,
+            optLocation13,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            {
+              name: "--no-clear-service-connectivity-config",
+              description:
+                "Set odbNetwork.serviceConnectivityConfig back to default value",
+              hidden: true,
+            },
+            optProject,
+            {
+              name: "--psc-interface-config-network-attachment",
+              description:
+                "The resource name of the Network Attachment that Oracledatabase@Google Cloud will use to establish private connectivity to the database via a Private Service Connect Interface (PSC-I). Format: projects/{project}/regions/{region}/networkAttachments/{network_attachment}",
+              args: {
+                name: "PSC_INTERFACE_CONFIG_NETWORK_ATTACHMENT",
+                description: "String",
+              },
+            },
+            optQuiet,
+            optRemoveLabels,
+            optRequestId,
+            optTraceToken,
+            optUpdateLabels,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ODB_NETWORK",
+            description:
+              "ID of the odbNetwork or fully qualified identifier for the odbNetwork",
+          },
         },
       ],
       options: [
@@ -8258,7 +9832,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation10,
+            optLocation15,
             optLogHttp,
             optProject,
             optQuiet,
@@ -8288,7 +9862,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation10,
+            optLocation15,
             optLogHttp,
             optProject,
             optQuiet,
@@ -8318,7 +9892,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation10,
+            optLocation15,
             optLogHttp,
             optProject,
             optQuiet,
@@ -8379,7 +9953,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation10,
+            optLocation15,
             optLogHttp,
             optProject,
             optQuiet,

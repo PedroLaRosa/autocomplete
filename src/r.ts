@@ -1,4 +1,4 @@
-// R v4.6.2 (Homebrew formula and tag R-4-6-2 of the wch/r-source mirror, 2026-11-19).
+// R v4.6.2 (Homebrew formula and tag R-4-6-2 of the wch/r-source mirror, 2026-12-04).
 // Source: read statically, nothing was run. R.sh.in usage text and src/main/CommandLineArgs.c
 // (R itself), src/scripts/* (BATCH, COMPILE, LINK, Rdiff, Rprof, config, javareconf, rtags)
 // and the Usage() functions plus argument parsers in src/library/tools/R/{install,build,check,
