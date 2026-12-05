@@ -1,4 +1,4 @@
-// Docker Compose v5.8.0 (gh release view -R docker/compose, 2026-11-19). Source: docs/reference/*.yaml and cmd/compose at v5.8.0
+// Docker Compose v5.8.1 (proxy.golang.org @latest and GitHub releases/latest, 2026-12-04). Source: docs/reference/*.yaml and cmd/compose at v5.8.1 (stale reference pages for convert and alpha dry-run/scale/watch skipped: not registered in cmd)
 const getComposeCommand = (tokens: string[]) =>
   tokens[0] === "docker" ? ["docker", "compose"] : ["docker-compose"];
 

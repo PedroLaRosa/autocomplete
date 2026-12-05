@@ -1,4 +1,4 @@
-// tmuxinator v3.4.2 (latest stable on RubyGems and GitHub tags, 2026-11-20).
+// tmuxinator v3.4.2 (latest stable on RubyGems and GitHub tags, 2026-12-04).
 // Source: lib/tmuxinator/cli.rb (Thor commands, aliases, method_options) and
 // completion/ at tag v3.4.2, plus spec/lib/tmuxinator/cli_spec.rb for -v/--help.
 const projects: Fig.Generator = {

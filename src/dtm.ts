@@ -1,4 +1,4 @@
-// DevStream dtm v0.13.3 (latest git tag of devstream-io/devstream, 2026-11-20). Source: cobra command definitions read
+// DevStream dtm v0.13.3 (latest git tag of devstream-io/devstream, 2026-12-04). Source: cobra command definitions read
 // statically (binaries not run): cmd/*.go at v0.13.3 for commit/github/patch/scaffold and their -o/--config flags,
 // cmd/devstream/*.go at v0.12.1 for every other command (the last tag with the classic toolchain-manager tree).
 // The v0.13.x tags (May 2023) are a rewrite whose root command only has commit, github, patch and scaffold, and they have

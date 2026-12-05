@@ -1,9 +1,8 @@
-// swagger-typescript-api v13.14.0 (npm "latest" = GitHub tag v13.14.0, 2026-11-20). Source: read statically from
-// the v13.14.0 sources (index.ts citty command definitions, src/configuration.ts defaults, CHANGELOG.md) and
-// citty 0.2.2 (builtin --help/--version handling, --no-<flag> negation); the CLI was not executed.
+// swagger-typescript-api v13.15.0 (npm "latest" dist-tag, released 2026-11-23, 2026-12-04). Source: the v13.15.0
+// npm tarball's dist/cli.mjs (citty command definitions), diffed against v13.14.0, and the installed v13.15.0
+// CLI's `--help`, `generate --help` and `generate-templates --help`.
 // Since v13.2.1 the code generator is the required `generate` subcommand (bare `swagger-typescript-api -p ...`
 // no longer works). The `sta` binary is an alias of the same CLI (see src/sta.ts).
-// Removed since the previous spec: --union-enums, --disableStrictSSL, --disableProxy and the root-level options.
 // Note: upstream's --http-client handling selects axios for any value given (index.ts checks truthiness only).
 const debugOption: Fig.Option = {
   name: "--debug",
@@ -264,6 +263,10 @@ const completionSpec: Fig.Spec = {
           name: "--disable-external-schemas",
           description:
             "Do not resolve and generate schemas referenced from external OpenAPI files",
+        },
+        {
+          name: "--disable-formatting",
+          description: "Skip formatting of the generated code with Biome",
         },
         {
           name: "--prefer-existing-schema-names-for-external-refs",

@@ -1,6 +1,7 @@
-// Mistral Vibe v3.2.0 (PyPI "latest" of mistral-vibe, 2026-12-01). Source: `--help` on every command
-// via `uvx --from mistral-vibe==3.2.0 vibe`, cross-checked with the clap definitions in
-// vibe/cli-rust/src/cli.rs and vibe/cli-rust/src/mcp_command/add_args.rs at the v3.2.0 tag.
+// Mistral Vibe v3.2.1 (PyPI "latest" of mistral-vibe, 2026-12-04). Source: the clap definitions in
+// vibe/cli-rust/src/cli.rs, config_command.rs, mcp_command.rs and mcp_command/add_args.rs of the
+// 3.2.1 sdist, diffed against 3.2.0 (whose `--help` was walked on every command); only the --agent
+// help changed, as the built-in `lean` agent was retired.
 // Not specced: `vibe-acp` (ACP server editors launch) and `vibe-app-server` (backend `vibe` starts itself).
 // ponytail: model aliases are the two built-in defaults (DEFAULT_MODELS in
 // vibe/core/config/vibe_schema.py); custom aliases live in config.toml and there is no list command.
@@ -289,17 +290,10 @@ const completionSpec: Fig.Spec = {
     {
       name: "--agent",
       description:
-        "Agent to use (built-in, or custom from ~/.vibe/agents/NAME.toml). Defaults to 'default_agent'",
+        "Agent to use (default, or custom from ~/.vibe/agents/NAME.toml). Defaults to 'default_agent'",
       args: {
         name: "name",
-        suggestions: [
-          { name: "default", description: "Default agent" },
-          {
-            name: "lean",
-            description:
-              "Lean 4 code analysis, proof assistance, and theorem proving",
-          },
-        ],
+        suggestions: [{ name: "default", description: "Default agent" }],
       },
     },
     {

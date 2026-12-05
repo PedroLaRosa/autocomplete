@@ -1,6 +1,6 @@
-// llama.cpp v1.1.0 (latest GitHub release of ggml-org/llama.cpp, 2026-12-01; binaries from its build
-// b12774, the same commit as Homebrew llama.cpp 1.1.0).
-// Source: common/arg.cpp at that tag (llama-embedding is an example, not in the release archive): every common
+// llama.cpp v1.1.1 (latest GitHub release of ggml-org/llama.cpp, tag v1.1.1 = build b12977, 2026-12-04;
+// Homebrew llama.cpp is still 1.1.0).
+// Source: common/arg.cpp at v1.1.1 (llama-embedding is an example, not in the release archive): every common
 // and sampling option plus the ones tagged LLAMA_EXAMPLE_EMBEDDING.
 // Options shared with the other llama-* binaries come from ./llama-cli.
 import { common, optionList, pick, sampling } from "./llama-cli";

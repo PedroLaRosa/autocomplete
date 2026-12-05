@@ -1,4 +1,4 @@
-// Angular CLI v22.3.0 (npm "latest", 2026-11-20). Source: angular/angular-cli
+// Angular CLI v22.3.0 (npm "latest", 2026-12-04). Source: angular/angular-cli
 // v22.3.0 command modules (packages/angular/cli/src/commands), @schematics/angular
 // schemas and the @angular/build application, dev-server, unit-test and
 // extract-i18n builder schemas (the builders `ng new` sets up). Re-checked

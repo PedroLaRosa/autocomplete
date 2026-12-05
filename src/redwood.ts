@@ -1,4 +1,4 @@
-// RedwoodJS CLI v8.9.0 (npm @redwoodjs/cli latest, released 2025-10-21, 2026-11-20). Source: static read of the yargs
+// RedwoodJS CLI v8.9.0 (npm @redwoodjs/cli latest, released 2025-10-21, 2026-12-04). Source: static read of the yargs
 // command definitions at tag v8.9.0 of redwoodjs/redwood (packages/cli/src/commands/**, packages/cli-packages/dataMigrate
 // and storybook-vite for the plugin commands, packages/api-server and web-server for `serve`, packages/jobs for `jobs`)
 // cross-checked with docs/versioned_docs/version-8.9/cli-commands.md. The CLI was not installed or run (sandbox policy).

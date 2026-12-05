@@ -1,4 +1,4 @@
-// Doppler CLI v3.77.1 (latest git tag of DopplerHQ/cli, 2026-11-20). Source: static read of the cobra
+// Doppler CLI v3.77.1 (latest git tag of DopplerHQ/cli, 2026-12-04). Source: static read of the cobra
 // command and flag definitions in pkg/cmd/*.go and pkg/models/*.go from a shallow clone at tag 3.77.1
 // (the binary was not built or run).
 // Not covered: the hidden, deprecated `doppler enclave` command tree (it mirrors configs, environments,

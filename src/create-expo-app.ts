@@ -1,4 +1,4 @@
-// create-expo-app v5.0.0 (npm "latest", 2026-11-29). Source: `npx -y create-expo-app@5.0.0 --help`, plus the npm
+// create-expo-app v5.0.0 (npm "latest", 2026-12-04). Source: `npx -y create-expo-app@5.0.0 --help`, plus the npm
 // tarballs of create-expo-app 5.0.0 (index.js only re-exports create-expo) and create-expo 5.1.10 (build/index.js
 // arg schema, build/536.index.js template table), read statically.
 // ponytail: --example takes any folder of github.com/expo/examples; no generator, listing it needs a GitHub API call.

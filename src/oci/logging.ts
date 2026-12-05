@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -99,7 +99,7 @@ const optIsEnabled: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment that the resource belongs to",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -120,7 +120,7 @@ const optSortOrder: Fig.Option = {
   args: { suggestions: ["ASC", "DESC"] },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment OCID to list resources in",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -208,7 +208,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optLogGroupId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -468,7 +468,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists all services that support logging",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment OCID to list resources in",
               args: { name: "compartment-id" },
             },
@@ -571,7 +571,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optLogSavedSearchId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -687,7 +687,7 @@ const completionSpec: Fig.Spec = {
             "Moves the unified agent configuration into a different compartment within the same tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -885,13 +885,13 @@ const completionSpec: Fig.Spec = {
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            { name: "--service-conf-destination", args: { name: "json" } },
             {
               name: "--service-conf-sources",
               description:
                 "This option is a JSON list with items of type UnifiedAgentLoggingSource",
               args: { name: "json" },
             },
+            { name: "--service-conf-destination", args: { name: "json" } },
             optFromJson,
           ],
         },
@@ -915,14 +915,14 @@ const completionSpec: Fig.Spec = {
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            { name: "--service-conf-destination", args: { name: "json" } },
+            optConfigId,
             {
               name: "--service-conf-sources",
               description:
                 "This option is a JSON list with items of type UnifiedAgentLoggingSource",
               args: { name: "json" },
             },
-            optConfigId,
+            { name: "--service-conf-destination", args: { name: "json" } },
             optFromJson,
           ],
         },

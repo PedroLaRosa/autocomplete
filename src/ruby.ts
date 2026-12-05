@@ -1,4 +1,4 @@
-// Ruby v4.0.10 (latest stable 4.0.x per Homebrew core formula and ruby/ruby tags, 2026-11-19). Source: read statically from the v4.0.10 tag (ruby.c usage text and option parser, man/ruby.1, NEWS.md, yjit/src/options.rs, zjit/src/options.rs); not run. -T removed (dropped in Ruby 3.0). JIT options only exist in builds with YJIT/ZJIT. --rjit removed in 4.0.
+// Ruby v4.0.10 (latest stable 4.0.x per Homebrew core formula and ruby/ruby tags, 2026-12-04). Source: read statically from the v4.0.10 tag (ruby.c usage text and option parser, man/ruby.1, NEWS.md, yjit/src/options.rs, zjit/src/options.rs); not run. -T removed (dropped in Ruby 3.0). JIT options only exist in builds with YJIT/ZJIT. --rjit removed in 4.0.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const features = [

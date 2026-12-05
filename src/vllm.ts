@@ -1,4 +1,4 @@
-// vLLM v0.34.0 (PyPI "latest" of vllm, released 2026-11-16). Source: argparse definitions at the v0.34.0 tag
+// vLLM v0.34.0 (PyPI "latest" of vllm, released 2026-11-16, 2026-12-04). Source: argparse definitions at the v0.34.0 tag
 // (vllm/entrypoints/cli/**, vllm/entrypoints/common/cli_args.py, vllm/entrypoints/launchers/run_batch.py,
 // vllm/engine/arg_utils.py, vllm/config/**, vllm/benchmarks/**) and the CLI reference generated from those
 // parsers at https://docs.vllm.ai/en/v0.34.0/cli/. Not run locally: installing vllm pulls torch.

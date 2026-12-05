@@ -1,5 +1,5 @@
-// react-native CLI v21.0.0 (@react-native-community/cli, npm latest, 2026-11-19). Source: npm tarballs read statically, nothing was executed:
-// @react-native-community/cli{,-clean,-config,-doctor,-platform-android,-platform-ios,-platform-apple}@21.0.0 (command and option
+// react-native CLI v21.1.1 (@react-native-community/cli, npm latest, 2026-12-04). Source: npm tarballs read statically, nothing was executed:
+// @react-native-community/cli{,-clean,-config,-doctor,-platform-android,-platform-ios,-platform-apple}@21.1.1 (command and option
 // definitions in build/*.js), @react-native/community-cli-plugin@0.88.1 (start, bundle, codegen, spm) and react-native@0.88.1
 // (react-native.config.js, scripts/setup-apple-spm.js). New templates still pin CLI 20.2.0, whose option sets are identical.
 // Removed upstream and dropped here: link, unlink, install, uninstall, upgrade, ram-bundle, profile-hermes.
@@ -372,12 +372,17 @@ const completionSpec: Fig.Spec = {
         {
           name: "--install-pods",
           description:
-            "Determine if CocoaPods should be installed when initializing a project. If not used, a prompt will be displayed",
+            "Determine if CocoaPods should be installed. On macOS with React Native 0.87+, init uses Swift Package Manager instead; add --skip-spm to use CocoaPods. --install-pods false also keeps CocoaPods, without installing pods. If not used with CocoaPods, a prompt will be displayed",
           args: {
             name: "boolean",
             isOptional: true,
             suggestions: BOOLEAN_SUGGESTIONS,
           },
+        },
+        {
+          name: "--skip-spm",
+          description:
+            "Use CocoaPods instead of Swift Package Manager for iOS dependencies",
         },
         {
           name: "--package-name",

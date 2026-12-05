@@ -1,4 +1,4 @@
-// Helix (hx) 25.07.1 (latest release tag in helix-editor/helix, cross-checked with Homebrew, 2026-11-19).
+// Helix (hx) 25.07.1 (latest release tag in helix-editor/helix, cross-checked with Homebrew, 2026-12-04).
 // Source: static read of the 25.07.1 tag (helix-term/src/args.rs, the --help text in main.rs,
 // health.rs, contrib/completion/hx.zsh); the binary was not run.
 const completionSpec: Fig.Spec = {

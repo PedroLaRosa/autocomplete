@@ -1,4 +1,4 @@
-// Spring Boot CLI v4.2.0 (latest release on Maven Central, spring-boot-cli 4.2.0 published 2026-11-19; git tag v4.2.0; checked 2026-11-20). Source: read statically from the
+// Spring Boot CLI v4.2.0 (latest release on Maven Central, spring-boot-cli 4.2.0 published 2026-11-19; git tag v4.2.0; checked 2026-12-04). Source: read statically from the
 // spring-boot repo at v4.2.0 (cli/spring-boot-cli: SpringCli, DefaultCommandFactory, InitCommand, EncodePasswordCommand, ShellCommand, HintCommand,
 // shipped shell-completion scripts); the CLI itself was not run. Since 4.0 the CLI only has init, encodepassword, shell and help/version (plus the hidden hint).
 // The dependency/version/language generators still query https://start.spring.io/metadata/client, which was unreachable here and so is not re-verified.

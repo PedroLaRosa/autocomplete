@@ -1,4 +1,4 @@
-// direnv v2.38.2 (latest release tag of github.com/direnv/direnv, cross-checked with the Homebrew formula, 2026-11-20).
+// direnv v2.38.2 (latest release tag of github.com/direnv/direnv, cross-checked with the Homebrew formula, 2026-12-04).
 // Source: static read of internal/cmd/cmd_*.go (command table, aliases, private commands, shell list in shell.go),
 // man/direnv.1.md and CHANGELOG.md at tag v2.38.2; the binary was not built or run in the sandbox.
 import { filepaths } from "@tabsmith/autocomplete-generators";

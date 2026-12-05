@@ -1,5 +1,6 @@
-// GitHub Desktop CLI (`github`) v3.6.11 (GitHub release tag release-3.6.11, matches Homebrew cask, 2026-11-19).
+// GitHub Desktop CLI (`github`) v3.7.2 (GitHub release tag release-3.7.2 marked Latest, matches Homebrew cask 3.7.2-c8f8c5f2, 2026-12-04).
 // Source: desktop/desktop app/src/cli/main.ts at that tag (read statically, not run; macOS/Windows only).
+// CLI parser and macOS github.sh wrapper unchanged since release-3.6.11.
 const completionSpec: Fig.Spec = {
   name: "github",
   description: "Open a git repository in GitHub Desktop",

@@ -1,4 +1,4 @@
-// eza v0.23.5 (latest release tag; matches crates.io and the Homebrew formula, 2026-11-20).
+// eza v0.23.5 (latest release tag; matches crates.io and the Homebrew formula, 2026-12-04).
 // Source: read statically (no binary run) from a shallow clone of eza-community/eza at v0.23.5:
 // src/options/parser.rs (clap definition) and its expected --help output (tests/ptests), plus man/eza.1.md.
 // The clap parser is authoritative where it differs from the man page and shipped completions: it only

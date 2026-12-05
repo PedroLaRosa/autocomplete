@@ -1,4 +1,4 @@
-// install (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 2024-04-16, 2026-11-19). Source: apple-oss-distributions/file_cmds install/install.1 + xinstall.c (getopt "B:bCcD:df:g:h:l:M:m:N:o:pSsT:Uv"; -N is compiled out on Apple, md5/rmd160 digests are not built); man pages and source only, not run on macOS. Changes: -M now takes a metalog argument (was "disable mmap"), added -D -h -l -T -U, -S/-p/-C/-v descriptions updated.
+// install (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 2024-04-16, 2026-12-04). Source: apple-oss-distributions/file_cmds install/install.1 + xinstall.c (getopt "B:bCcD:df:g:h:l:M:m:N:o:pSsT:Uv"; -N is compiled out on Apple, md5/rmd160 digests are not built); man pages and source only, not run on macOS. Changes: -M now takes a metalog argument (was "disable mmap"), added -D -h -l -T -U, -S/-p/-C/-v descriptions updated.
 const completionSpec: Fig.Spec = {
   name: "install",
   description:

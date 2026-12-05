@@ -1,4 +1,4 @@
-// wrk v4.2.0 (latest upstream tag, identical to wg/wrk master HEAD a211dd5 of 2021-02-06; matches Homebrew; 2026-11-19).
+// wrk v4.2.0 (latest upstream tag, identical to wg/wrk master HEAD a211dd5 of 2021-02-06; matches Homebrew; 2026-12-04).
 // Source: wg/wrk 4.2.0 checkout read statically (src/wrk.c usage(), longopts and getopt string; SCRIPTING); the binary was not run.
 // Upstream has not changed since 4.2.0; the -T and -L short forms are accepted by the getopt string but not listed in usage().
 const completionSpec: Fig.Spec = {

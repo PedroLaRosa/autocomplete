@@ -1,4 +1,4 @@
-// adr-tools v3.0.0 (latest tag npryce/adr-tools, 2026-11-19; upstream last released 2018). Source: static read of
+// adr-tools v3.0.0 (latest tag npryce/adr-tools, 2026-12-04; upstream last released 2018). Source: static read of
 // src/adr-* and src/_adr_* scripts (usage headers and option parsing) at tag 3.0.0, not run
 const adrReferenceArg: Fig.Arg = {
   name: "adr",

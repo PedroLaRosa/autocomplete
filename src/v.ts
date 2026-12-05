@@ -1,4 +1,4 @@
-// V 0.5.2 (Homebrew formula vlang / GitHub tag 0.5.2 of vlang/v, 2026-11-19). Source: static read of the
+// V 0.5.2 (Homebrew formula vlang / GitHub tag 0.5.2 of vlang/v, 2026-12-04). Source: static read of the
 // shallow clone at tag 0.5.2: vlib/v/help/**/*.txt (the `v help <topic>` pages), vlib/v/pref/pref.v (the real
 // build-flag parser), cmd/v/v.v (command dispatch) and cmd/tools/{vcreate,vpm,vsymlink}. The binary was not run.
 // Where the help text and the parser disagree the parser wins (e.g. the `native` and `go` backends and

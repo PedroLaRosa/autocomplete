@@ -11221,8 +11221,7 @@ const completion: Fig.Spec = {
             },
             {
               name: "--logs-destination",
-              description:
-                "The default value of '--logs-destination' will be changed to 'azure-monitor' from 'log-analytics' in 2.93.0. To know more about the Breaking Change, please visit https://github.com/Azure/azure-cli/pull/34228. Logs destination",
+              description: "Logs destination",
               args: {
                 name: "logs-destination",
                 suggestions: ["azure-monitor", "log-analytics", "none"],

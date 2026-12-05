@@ -1,7 +1,7 @@
-// shadcn v4.23.1 (npm "latest" of the `shadcn` package, 2026-11-29). Source: commander definitions read
-// statically from dist/index.js of the shadcn@4.23.0 npm tarball (binary not run here), cross-checked with
-// packages/shadcn/src/commands/*.ts and apps/v4/content/docs/(root)/cli.mdx of shadcn-ui/ui main (also 4.23.0);
-// the 4.23.1 tarball's commander strings were diffed against 4.23.0 and are identical.
+// shadcn v4.24.1 (npm "latest" of the `shadcn` package, 2026-12-04). Source: commander definitions read
+// statically from dist/index.js of the shadcn@4.24.1 npm tarball (binary not run here), diffed against the
+// 4.23.1 tarball: the only CLI change is the new `ui-sdk` base for `init -b` and `docs -b`.
+// apps/v4/content/docs/(root)/cli.mdx at tag shadcn@4.24.1 does not list `ui-sdk` yet.
 // The old `shadcn-ui` npm package is deprecated at 0.9.5; this spec was src/shadcn-ui.ts.
 // The component generator now reads apps/v4/public/r/index.json (the old apps/www/public/registry/index.json is gone).
 
@@ -63,6 +63,7 @@ const baseSuggestions: Fig.Suggestion[] = [
   { name: "base", description: "Base UI" },
   { name: "radix", description: "Radix UI" },
   { name: "aria", description: "React Aria" },
+  { name: "ui-sdk", description: "UI SDK" },
 ];
 
 const presetSuggestions: Fig.Suggestion[] = [

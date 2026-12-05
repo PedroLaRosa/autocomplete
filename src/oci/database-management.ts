@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -105,7 +105,7 @@ const optDatabaseCredentialUsername: Fig.Option = {
 };
 const optRole: Fig.Option = {
   name: "--role",
-  description: "The role of the database user. required",
+  description: "The role of the database user",
   args: { suggestions: ["NORMAL", "SYSDBA"] },
   isRequired: true,
 };
@@ -115,12 +115,12 @@ const optForce: Fig.Option = {
 };
 const optUsername: Fig.Option = {
   name: "--username",
-  description: "The user name used to connect to the database. required",
+  description: "The user name used to connect to the database",
   args: { name: "username" },
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -131,7 +131,7 @@ const optFeatureDetailsConnectorDetails: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
 };
@@ -172,8 +172,7 @@ const optSortBy2: Fig.Option = {
 };
 const optPassword: Fig.Option = {
   name: "--password",
-  description:
-    "The database user's password encoded using BASE64 scheme. required",
+  description: "The database user's password encoded using BASE64 scheme",
   args: { name: "password" },
   isRequired: true,
 };
@@ -195,8 +194,7 @@ const optFeatureDetailsDatabaseConnectionDetails: Fig.Option = {
 };
 const optSecretId: Fig.Option = {
   name: "--secret-id",
-  description:
-    "The OCID of the Secret where the database password is stored. required",
+  description: "The OCID of the Secret where the database password is stored",
   args: { name: "secret-id" },
   isRequired: true,
 };
@@ -730,7 +728,7 @@ const optManagedDatabaseId2: Fig.Option = {
 };
 const optPrivateEndpointId: Fig.Option = {
   name: "--private-endpoint-id",
-  description: "The OCID of the Database Management private endpoint. required",
+  description: "The OCID of the Database Management private endpoint",
   args: { name: "private-endpoint-id" },
   isRequired: true,
 };
@@ -937,7 +935,7 @@ const optTypeFilter: Fig.Option = {
 };
 const optUsername2: Fig.Option = {
   name: "--username",
-  description: "The user to connect to the database. required",
+  description: "The user to connect to the database",
   args: { name: "username" },
   isRequired: true,
 };
@@ -1118,7 +1116,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optNamedCredentialId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the named credential should be moved",
               args: { name: "compartment-id" },
@@ -1153,7 +1151,7 @@ const completionSpec: Fig.Spec = {
             },
             { name: "--content", args: { name: "json" }, isRequired: true },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the named credential resides",
               args: { name: "compartment-id" },
@@ -1193,7 +1191,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the named credential resides",
               args: { name: "compartment-id" },
@@ -1431,7 +1429,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optManagedDatabaseGroupId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the Managed Database Group should be moved",
               args: { name: "compartment-id" },
@@ -1452,7 +1450,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the Managed Database Group resides",
               args: { name: "compartment-id" },
@@ -2096,7 +2094,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--secret",
               description:
-                "The OCID of the Secret where the database password is stored. required",
+                "The OCID of the Secret where the database password is stored",
               args: { name: "secret" },
               isRequired: true,
             },
@@ -2132,7 +2130,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--secret",
               description:
-                "The OCID of the Secret where the database password is stored. required",
+                "The OCID of the Secret where the database password is stored",
               args: { name: "secret" },
               isRequired: true,
             },
@@ -2175,7 +2173,7 @@ const completionSpec: Fig.Spec = {
             "Moves the Database Management private endpoint and its dependent resources to the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the Database Management private endpoint needs to be moved",
               args: { name: "compartment-id" },
@@ -5754,7 +5752,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optJobId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the job should be moved",
               args: { name: "compartment-id" },
@@ -5841,7 +5839,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the job resides",
               args: { name: "compartment-id" },
@@ -6421,7 +6419,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the external DB system resides",
               args: { name: "compartment-id" },
@@ -6811,7 +6809,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optExternalDbSystemId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the external DB system to",
               args: { name: "compartment-id" },
@@ -6830,7 +6828,7 @@ const completionSpec: Fig.Spec = {
             "Creates an external DB system and its related resources",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the external DB system resides",
               args: { name: "compartment-id" },
@@ -7127,7 +7125,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optExternalExadataInfrastructureId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Exadata infrastructure and related components to",
               args: { name: "compartment-id" },
@@ -7943,7 +7941,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the cloud DB system resides",
               args: { name: "compartment-id" },
@@ -8342,7 +8340,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a cloud DB system and its related resources",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which the cloud DB system resides",
               args: { name: "compartment-id" },

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -19,7 +19,7 @@ const completionSpec: Fig.Spec = {
             "Returns all the audit events processed for the specified compartment within the specified time range",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -68,7 +68,7 @@ const completionSpec: Fig.Spec = {
           description: "Get the configuration",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "ID of the root compartment (tenancy)",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -81,7 +81,7 @@ const completionSpec: Fig.Spec = {
           description: "Update the configuration",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "ID of the root compartment (tenancy)",
               args: { name: "compartment-id" },
               isRequired: true,

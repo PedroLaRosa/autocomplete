@@ -1,4 +1,4 @@
-// yo v7.0.1 (GitHub release, 2026-04-09). Source: lib/cli.js and lib/usage.txt on yeoman/yo v7.0.1
+// yo v8.0.0 (npm latest and GitHub tag v8.0.0, 2026-12-04). Source: lib/cli.js and lib/usage.txt of yo@8.0.0 (same as yeoman/yo v8.0.0); CLI surface unchanged since v7.0.1
 function toTitleCase(str: string): string {
   return str
     .trim()
@@ -7,14 +7,6 @@ function toTitleCase(str: string): string {
       (txt) => txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase()
     );
 }
-
-const suggestions: Fig.Suggestion[] = [
-  {
-    name: "doctor",
-    description: "Running sanity checks on your system",
-    icon: "fig://icon?type=alert",
-  },
-];
 
 // GENERATORS
 const yeomanGeneratorList: Fig.Generator = {
@@ -54,10 +46,16 @@ const completionSpec: Fig.Spec = {
   args: {
     name: "generator",
     generators: yeomanGeneratorList,
-    suggestions: [...suggestions],
     isCommand: true,
     isOptional: true,
   },
+  subcommands: [
+    {
+      name: "doctor",
+      description: "Run sanity checks on your system",
+      icon: "fig://icon?type=alert",
+    },
+  ],
   options: [
     {
       name: "--help",

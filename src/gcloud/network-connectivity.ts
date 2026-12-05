@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -28,7 +28,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -44,7 +44,7 @@ const optClearLabels: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -132,7 +132,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -145,6 +145,15 @@ const optFormat: Fig.Option = {
     "Sets the format for printing command output resources. The default is a command-specific human-friendly output format. If both `core/format` and `--format` are specified, `--format` takes precedence. `--format` and `core/format` both take precedence over `core/default_format`. The supported formats are limited to: `config`, `csv`, `default`, `diff`, `disable`, `flattened`, `get`, `json`, `list`, `multi`, `none`, `object`, `table`, `text`, `value`, `yaml`. For more details run $ gcloud topic formats. Run `$ gcloud config set --help` to see more information about `core/format`",
   args: {
     name: "FORMAT",
+    description: "String",
+  },
+};
+
+const optGlobal: Fig.Option = {
+  name: "--global",
+  description: "Indicates that the spoke is global",
+  args: {
+    name: "GLOBAL",
     description: "String",
   },
 };
@@ -181,7 +190,7 @@ const optHub2: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -211,6 +220,7 @@ const optIncludeImportRanges: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -374,6 +384,7 @@ const optRemoveLabels: Fig.Option = {
   name: "--remove-labels",
   description:
     "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
@@ -406,6 +417,15 @@ const optSortBy: Fig.Option = {
   },
 };
 
+const optSpoke: Fig.Option = {
+  name: "--spoke",
+  description: "Id of the spoke",
+  args: {
+    name: "SPOKE",
+    description: "String",
+  },
+};
+
 const optTraceToken: Fig.Option = {
   name: "--trace-token",
   description:
@@ -420,6 +440,7 @@ const optUpdateLabels: Fig.Option = {
   name: "--update-labels",
   description:
     "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -441,7 +462,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -618,6 +639,16 @@ const completionSpec: Fig.Spec = {
               description:
                 "This boolean controls whether Private Service Connect transitivity is enabled for the hub",
             },
+            {
+              name: "--export-psc-global-google-apis",
+              description:
+                "This boolean controls whether Private Service Connect endpoints for global Google APIs should be propagated",
+            },
+            {
+              name: "--export-psc-published-services-and-regional-google-apis",
+              description:
+                "This boolean controls whether Private Service Connect endpoints for regional ILBs and regional Google APIs should be propagated",
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -633,6 +664,18 @@ const completionSpec: Fig.Spec = {
               name: "--no-export-psc",
               description:
                 "This boolean controls whether Private Service Connect transitivity is enabled for the hub",
+              hidden: true,
+            },
+            {
+              name: "--no-export-psc-global-google-apis",
+              description:
+                "This boolean controls whether Private Service Connect endpoints for global Google APIs should be propagated",
+              hidden: true,
+            },
+            {
+              name: "--no-export-psc-published-services-and-regional-google-apis",
+              description:
+                "This boolean controls whether Private Service Connect endpoints for regional ILBs and regional Google APIs should be propagated",
               hidden: true,
             },
             {
@@ -1161,7 +1204,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--spoke-locations",
               description:
-                "A comma separated list of locations. The locations can be set to 'global' and/or Google Cloud supported regions. To see the names of regions, see [Viewing a list of available regions](https://cloud.google.com/compute/docs/regions-zones/viewing-regions-zones#viewing_a_list_of_available_regions)",
+                "Comma-separated list of locations. The locations can be set to 'global' and/or Google Cloud supported regions. When `--view=detailed` is specified, `--spoke-locations` must be set to a single location, either 'global' or a region. To see the names of regions, see [Viewing a list of available regions](https://cloud.google.com/compute/docs/regions-zones/viewing-regions-zones#viewing_a_list_of_available_regions)",
               args: {
                 name: "LOCATION",
                 description: "List",
@@ -1173,7 +1216,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--view",
               description:
-                "Enumeration to control which spoke fields are included in the response. _VIEW_ must be one of: *basic*, *detailed*",
+                "Enumeration to control which spoke fields are included in the response. _VIEW_ must be one of:",
               args: {
                 name: "VIEW",
                 description: "String",
@@ -1646,7 +1689,17 @@ const completionSpec: Fig.Spec = {
             {
               name: "--export-psc",
               description:
-                "Whether Private Service Connect transitivity is enabled for the hub",
+                "Whether Private Service Connect propagation is enabled for the hub. Use *--export-psc* to enable and *--no-export-psc* to disable",
+            },
+            {
+              name: "--export-psc-global-google-apis",
+              description:
+                "Whether propagation for Private Service Connect for global Google APIs is enabled for the hub. Use *--export-psc-global-google-apis* to enable and *--no-export-psc-global-google-apis* to disable",
+            },
+            {
+              name: "--export-psc-published-services-and-regional-google-apis",
+              description:
+                "Whether propagation for Private Service Connect for published services and regional Google APIs is enabled for the hub. Use *--export-psc-published-services-and-regional-google-apis* to enable and *--no-export-psc-published-services-and-regional-google-apis* to disable",
             },
             optFlagsFile,
             optFlatten,
@@ -1662,8 +1715,17 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-export-psc",
               description:
-                "Whether Private Service Connect transitivity is enabled for the hub",
-              hidden: true,
+                "Whether Private Service Connect propagation is enabled for the hub",
+            },
+            {
+              name: "--no-export-psc-global-google-apis",
+              description:
+                "Whether propagation for Private Service Connect for global Google APIs is enabled for the hub",
+            },
+            {
+              name: "--no-export-psc-published-services-and-regional-google-apis",
+              description:
+                "Whether propagation for Private Service Connect for published services and regional Google APIs is enabled for the hub",
             },
             optProject,
             optQuiet,
@@ -1843,6 +1905,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             optProject,
+            {
+              name: "--purpose",
+              description:
+                "Purpose of the internal range. Defines the intended use of the range and any restrictions associated with it. If not specified, it defaults to `vpc-subnet`. _PURPOSE_ must be one of:",
+              args: {
+                name: "PURPOSE",
+                suggestions: ["internal-address", "vpc-subnet"],
+              },
+            },
             optQuiet,
             optRegion4,
             {
@@ -3741,6 +3812,10 @@ const completionSpec: Fig.Spec = {
               name: "--global",
               description: "Indicates that the spoke is global",
               hidden: true,
+              args: {
+                name: "GLOBAL",
+                description: "String",
+              },
             },
             {
               name: "--help",
@@ -3779,6 +3854,10 @@ const completionSpec: Fig.Spec = {
               name: "--global",
               description: "Indicates that the spoke is global",
               hidden: true,
+              args: {
+                name: "GLOBAL",
+                description: "String",
+              },
             },
             {
               name: "--help",
@@ -3812,10 +3891,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            {
-              name: "--global",
-              description: "Indicates that the spoke is global",
-            },
+            optGlobal,
             {
               name: "--help",
               description: "Display detailed help",
@@ -3847,10 +3923,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            {
-              name: "--global",
-              description: "Indicates that the spoke is global",
-            },
+            optGlobal,
             {
               name: "--help",
               description: "Display detailed help",
@@ -3874,6 +3947,206 @@ const completionSpec: Fig.Spec = {
           name: "gateways",
           description: "Manage Gateway spokes",
           subcommands: [
+            {
+              name: "advertised-routes",
+              description: "Manage gateway advertised routes",
+              subcommands: [
+                {
+                  name: "create",
+                  description: "Create a new gateway advertised route",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    {
+                      name: "--advertise-to-hub",
+                      description:
+                        "The gateway should advertise this route toward the hub",
+                    },
+                    optAsync,
+                    optBillingProject,
+                    optConfiguration,
+                    {
+                      name: "--description",
+                      description:
+                        "Description of the advertised route to be created",
+                      args: {
+                        name: "DESCRIPTION",
+                        description: "String",
+                      },
+                    },
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    {
+                      name: "--ip-range",
+                      description: "Advertise this IP range",
+                      priority: 100,
+                      args: {
+                        name: "IP_RANGE",
+                        description: "String",
+                      },
+                    },
+                    optLabels2,
+                    optLogHttp,
+                    {
+                      name: "--no-advertise-to-hub",
+                      description:
+                        "The gateway should advertise this route toward the hub",
+                      hidden: true,
+                    },
+                    optNoAsync,
+                    {
+                      name: "--priority",
+                      description:
+                        "This route's priority. Must be between 0 and 65335",
+                      args: {
+                        name: "PRIORITY",
+                        description: "Int",
+                      },
+                    },
+                    optProject,
+                    optQuiet,
+                    optRegion5,
+                    optSpoke,
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "GATEWAY_ADVERTISED_ROUTE",
+                    description:
+                      "ID of the gatewayAdvertisedRoute or fully qualified identifier for the gatewayAdvertisedRoute",
+                  },
+                },
+                {
+                  name: "delete",
+                  description: "Delete a gateway advertised route",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optAsync,
+                    optBillingProject,
+                    optConfiguration,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    optLogHttp,
+                    optNoAsync,
+                    optProject,
+                    optQuiet,
+                    optRegion5,
+                    optSpoke,
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "GATEWAY_ADVERTISED_ROUTE",
+                    description:
+                      "ID of the gatewayAdvertisedRoute or fully qualified identifier for the gatewayAdvertisedRoute",
+                  },
+                },
+                {
+                  name: "describe",
+                  description: "Describe a gateway advertised route",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optBillingProject,
+                    optConfiguration,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    optLogHttp,
+                    optProject,
+                    optQuiet,
+                    optRegion5,
+                    optSpoke,
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                  args: {
+                    name: "GATEWAY_ADVERTISED_ROUTE",
+                    description:
+                      "ID of the gatewayAdvertisedRoute or fully qualified identifier for the gatewayAdvertisedRoute",
+                  },
+                },
+                {
+                  name: "list",
+                  description: "List gateway advertised routes",
+                  options: [
+                    optAccessTokenFile,
+                    optAccount,
+                    optBillingProject,
+                    optConfiguration,
+                    optFilter,
+                    optFlagsFile,
+                    optFlatten,
+                    optFormat,
+                    {
+                      name: "--help",
+                      description: "Display detailed help",
+                    },
+                    optImpersonateServiceAccount,
+                    optLimit,
+                    optLogHttp,
+                    optPageSize,
+                    optProject,
+                    optQuiet,
+                    optRegion4,
+                    optSortBy,
+                    {
+                      name: "--spoke",
+                      description:
+                        "ID of the spoke or fully qualified identifier for the spoke",
+                      args: {
+                        name: "SPOKE",
+                        description: "String",
+                      },
+                    },
+                    optTraceToken,
+                    optUserOutputEnabled,
+                    optVerbosity,
+                  ],
+                },
+              ],
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
             {
               name: "create",
               description: "Create a new Gateway spoke",
@@ -4160,10 +4433,7 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                {
-                  name: "--global",
-                  description: "Indicates that the spoke is global",
-                },
+                optGlobal,
                 {
                   name: "--group",
                   description:
@@ -4246,10 +4516,7 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                {
-                  name: "--global",
-                  description: "Indicates that the spoke is global",
-                },
+                optGlobal,
                 {
                   name: "--help",
                   description: "Display detailed help",
@@ -4343,6 +4610,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Router appliance instance(s) that the spoke provides connectivity to. The resources must already exist",
                   priority: 100,
+                  isRepeatable: true,
                   args: {
                     name: "ROUTER_APPLIANCE",
                   },
@@ -4456,10 +4724,7 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                {
-                  name: "--global",
-                  description: "Indicates that the spoke is global",
-                },
+                optGlobal,
                 {
                   name: "--group",
                   description:
@@ -4532,10 +4797,7 @@ const completionSpec: Fig.Spec = {
                 optFlagsFile,
                 optFlatten,
                 optFormat,
-                {
-                  name: "--global",
-                  description: "Indicates that the spoke is global",
-                },
+                optGlobal,
                 {
                   name: "--help",
                   description: "Display detailed help",
@@ -4720,10 +4982,7 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
-            {
-              name: "--global",
-              description: "Indicates that the spoke is global",
-            },
+            optGlobal,
             {
               name: "--help",
               description: "Display detailed help",
@@ -4801,6 +5060,11 @@ const completionSpec: Fig.Spec = {
             },
             optAsync,
             {
+              name: "--auto-accept",
+              description:
+                "Whether to auto-accept spoke proposals for this transport",
+            },
+            {
               name: "--bandwidth",
               description:
                 "Bandwidth of the transport to create. Must be a supported bandwidth on the remote profile. _BANDWIDTH_ must be one of: *100g*, *100m*, *10g*, *1g*, *200m*, *20g*, *2g*, *300m*, *400m*, *500m*, *50g*, *50m*, *5g*",
@@ -4841,6 +5105,16 @@ const completionSpec: Fig.Spec = {
               name: "--help",
               description: "Display detailed help",
             },
+            {
+              name: "--hub",
+              description:
+                "ID of the hub or fully qualified identifier for the hub",
+              priority: 100,
+              args: {
+                name: "HUB",
+                description: "String",
+              },
+            },
             optImpersonateServiceAccount,
             optLabels,
             optLogHttp,
@@ -4855,12 +5129,29 @@ const completionSpec: Fig.Spec = {
               },
             },
             optNoAsync,
+            {
+              name: "--no-auto-accept",
+              description:
+                "Whether to auto-accept spoke proposals for this transport",
+              hidden: true,
+            },
+            {
+              name: "--no-psc-routing-enabled",
+              description:
+                "Whether a VPC spoke is created for PSC routing over the transport",
+              hidden: true,
+            },
             optProject,
+            {
+              name: "--psc-routing-enabled",
+              description:
+                "Whether a VPC spoke is created for PSC routing over the transport",
+            },
             optQuiet,
             {
               name: "--region",
               description:
-                "For resources [transport, remote-profile], provides fallback value for resource region attribute. When the resource's full URI path is not provided, region will fallback to this flag value",
+                "Google Cloud region for the transport. Applicable regions are those where Partner Interconnect is available. For a list of supported regions, see https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/partner-cci-for-aws/paired-locations",
               args: {
                 name: "REGION",
                 description: "String",

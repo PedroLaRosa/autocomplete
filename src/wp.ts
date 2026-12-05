@@ -1,6 +1,5 @@
-// WP-CLI v2.12.0 (latest stable: wp-cli/wp-cli tag v2.12.0 and Homebrew wp-cli 2.12.0, 2026-11-20). Source: command docblocks and generated READMEs of every package pinned in wp-cli-bundle v2.12.0 composer.lock, plus wp-cli v2.12.0 php/commands and config-spec
-// Also checked: non-bundled find-command v2.0.6, dist-archive-command v3.2.3, profile-command v2.1.6/v2.1.7 and admin-command. Subcommand aliases (e.g. db dump, option set, theme upgrade) are listed as name arrays
-// Nightly-only commands from the handbook (ability, ai, block, connectors, font, icon, site-health, ...) are left out because they are not in a stable release yet
+// WP-CLI v3.0.1 (latest stable: Packagist wp-cli/wp-cli and wp-cli-bundle v3.0.1 and Homebrew wp-cli 3.0.1, 2026-12-04). Source: `wp cli cmd-dump` and `wp help` of the official wp-cli-3.0.1.phar (synopses and docblocks of every bundled command package)
+// Also checked: non-bundled find-command v3.0.0, dist-archive-command v3.2.3, profile-command v3.0.0 and admin-command v3.0.1 (docblocks at those tags). Subcommand aliases (e.g. db dump, option set, theme upgrade) are listed as name arrays
 // https://wp-cli.org/
 
 // To learn more about Fig's autocomplete standard visit: https://fig.io/docs/concepts/cli-skeleton
@@ -102,6 +101,7 @@ const global_parameter_skip_packages: Fig.Option = {
 const global_parameter_require: Fig.Option = {
   name: "--require",
   requiresSeparator: true,
+  isRepeatable: true,
   description:
     "Load PHP file before running the command (may be used more than once)",
   args: {
@@ -112,6 +112,7 @@ const global_parameter_require: Fig.Option = {
 const global_parameter_exec: Fig.Option = {
   name: "--exec",
   requiresSeparator: true,
+  isRepeatable: true,
   description:
     "Execute PHP code before running the command (may be used more than once)",
   args: {
@@ -176,9 +177,63 @@ const global_parameter_context: Fig.Option = {
   args: {
     name: "context",
     suggestions: ["cli", "admin", "auto", "frontend"],
-    default: "cli",
+    default: "auto",
   },
 };
+
+const global_parameter_ssh_args: Fig.Option = {
+  name: "--ssh-args",
+  requiresSeparator: true,
+  isRepeatable: true,
+  description:
+    "Pass additional arguments to SSH (or other tools specified by --ssh scheme)",
+  args: {
+    name: "args",
+  },
+};
+
+const global_parameter_alias: Fig.Option = {
+  name: "--alias",
+  requiresSeparator: true,
+  description:
+    "Name of the alias to use. Aliases can reference local WordPress installations or remote SSH connections. Aliases are defined in the wp-cli.yml file",
+  args: {
+    name: "name",
+  },
+};
+
+const global_parameter_assume_https: Fig.Option = {
+  name: "--assume-https",
+  description:
+    "Set $_SERVER['HTTPS'] to make WordPress treat the site as HTTPS. Use when WordPress is behind an HTTPS proxy or load balancer",
+};
+
+// Global parameters accepted by every command (`wp help` GLOBAL PARAMETERS)
+const globalParameters: Fig.Option[] = [
+  global_parameter_path,
+  global_parameter_url,
+  global_parameter_ssh,
+  global_parameter_ssh_args,
+  global_parameter_http,
+  global_parameter_user,
+  global_parameter_skip_plugins1,
+  global_parameter_skip_plugins2,
+  global_parameter_skip_themes1,
+  global_parameter_skip_themes2,
+  global_parameter_skip_packages,
+  global_parameter_require,
+  global_parameter_exec,
+  global_parameter_color,
+  global_parameter_no_color,
+  global_parameter_debug1,
+  global_parameter_debug2,
+  global_parameter_prompt1,
+  global_parameter_prompt2,
+  global_parameter_quiet,
+  global_parameter_context,
+  global_parameter_alias,
+  global_parameter_assume_https,
+];
 
 const formatOption = (
   formats: string[],
@@ -270,57 +325,964 @@ const completionSpec: Fig.Spec = {
   ],
   subcommands: [
     {
+      name: "ability",
+      description:
+        "Lists, inspects, and executes abilities registered via the WordPress Abilities API",
+      options: [...globalParameters],
+      subcommands: [
+        {
+          name: "can-run",
+          description: "Checks if the current user can execute an ability",
+          args: {
+            name: "name",
+            description: "The ability name (namespace/ability-name format)",
+          },
+          options: [
+            {
+              name: "--input",
+              requiresSeparator: true,
+              description:
+                "JSON string containing input data for permission checking",
+              args: { name: "json" },
+            },
+          ],
+        },
+        {
+          name: "category",
+          description:
+            "Lists and inspects ability categories registered via the WordPress Abilities API",
+          subcommands: [
+            {
+              name: "exists",
+              description: "Checks whether an ability category is registered",
+              args: { name: "slug", description: "The category slug" },
+            },
+            {
+              name: "get",
+              description: "Gets details about a registered ability category",
+              args: { name: "slug", description: "The category slug" },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole category, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "list",
+              description: "Lists all registered ability categories",
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each category",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific category fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "yaml", "count"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
+        {
+          name: "exists",
+          description: "Checks whether an ability is registered",
+          args: {
+            name: "name",
+            description: "The ability name (namespace/ability-name format)",
+          },
+        },
+        {
+          name: "get",
+          description: "Gets details about a registered ability",
+          args: {
+            name: "name",
+            description: "The ability name (namespace/ability-name format)",
+          },
+          options: [
+            {
+              name: "--field",
+              requiresSeparator: true,
+              description:
+                "Instead of returning the whole ability, returns the value of a single field",
+              args: { name: "field" },
+            },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description:
+                "Limit the output to specific fields. Defaults to all fields",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+          ],
+        },
+        {
+          name: "list",
+          description: "Lists all registered abilities",
+          options: [
+            {
+              name: "--category",
+              requiresSeparator: true,
+              description: "Filter abilities by category slug",
+              args: { name: "slug" },
+            },
+            {
+              name: "--namespace",
+              requiresSeparator: true,
+              description:
+                "Filter abilities by namespace prefix (e.g., 'core' for 'core/*' abilities)",
+              args: { name: "prefix" },
+            },
+            {
+              name: "--public",
+              description:
+                "Only list abilities flagged for client exposure. Pass --no-public to invert",
+            },
+            {
+              name: "--show-in-rest",
+              description:
+                "Only list abilities exposed to the REST API. Pass --no-show-in-rest to invert",
+            },
+            {
+              name: "--field",
+              requiresSeparator: true,
+              description:
+                "Prints the value of a single field for each ability",
+              args: { name: "field" },
+            },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description: "Limit the output to specific ability fields",
+              args: { name: "fields" },
+            },
+            formatOption(
+              ["table", "csv", "json", "yaml", "count", "ids"],
+              "table"
+            ),
+          ],
+        },
+        {
+          name: "run",
+          description: "Executes a registered ability",
+          args: {
+            name: "name",
+            description: "The ability name (namespace/ability-name format)",
+          },
+          options: [
+            {
+              name: "--input",
+              requiresSeparator: true,
+              description:
+                "JSON string containing input data for the ability. Use '-' to read from stdin",
+              args: { name: "json" },
+            },
+            formatOption(["json", "yaml", "var_export"], "json"),
+          ],
+        },
+        {
+          name: "validate",
+          description: "Validates input against an ability's schema",
+          args: {
+            name: "name",
+            description: "The ability name (namespace/ability-name format)",
+          },
+          options: [
+            {
+              name: "--input",
+              requiresSeparator: true,
+              description: "JSON string containing input data to validate",
+              args: { name: "json" },
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "admin",
       description: "Open /wp-admin/ in a browser",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+      options: [...globalParameters],
+    },
+    {
+      name: "ai",
+      description:
+        "Interacts with the WordPress AI Client for text and image generation",
+      options: [...globalParameters],
+      subcommands: [
+        {
+          name: "check",
+          description: "Checks if a prompt is supported for generation",
+          args: { name: "prompt", description: "The prompt to check" },
+          options: [
+            {
+              name: "--type",
+              requiresSeparator: true,
+              description: "Type to check",
+              args: { name: "type", suggestions: ["text", "image"] },
+            },
+          ],
+        },
+        {
+          name: "generate",
+          description: "Generates AI content",
+          args: [
+            {
+              name: "type",
+              description: "Type of content to generate",
+              suggestions: ["text", "image"],
+            },
+            { name: "prompt", description: "The prompt to send to the AI" },
+          ],
+          options: [
+            {
+              name: "--model",
+              requiresSeparator: true,
+              description:
+                'Comma-separated list of models in order of preference. Format: "provider,model" (e.g., "openai,gpt-4" or "openai,gpt-4,anthropic,claude-3")',
+              args: { name: "models" },
+            },
+            {
+              name: "--provider",
+              requiresSeparator: true,
+              description:
+                'Specific AI provider to use (e.g., "openai", "anthropic", "google")',
+              args: { name: "provider" },
+            },
+            {
+              name: "--temperature",
+              requiresSeparator: true,
+              description:
+                "Temperature for generation, typically between 0.0 and 1.0. Lower is more deterministic",
+              args: { name: "temperature" },
+            },
+            {
+              name: "--top-p",
+              requiresSeparator: true,
+              description:
+                "Top-p (nucleus sampling) parameter. Value between 0.0 and 1.0",
+              args: { name: "top-p" },
+            },
+            {
+              name: "--top-k",
+              requiresSeparator: true,
+              description: "Top-k sampling parameter. Positive integer",
+              args: { name: "top-k" },
+            },
+            {
+              name: "--max-tokens",
+              requiresSeparator: true,
+              description: "Maximum number of tokens to generate",
+              args: { name: "tokens" },
+            },
+            {
+              name: "--system-instruction",
+              requiresSeparator: true,
+              description: "System instruction to guide the AI's behavior",
+              args: { name: "instruction" },
+            },
+            {
+              name: "--image",
+              requiresSeparator: true,
+              description:
+                "An image to use as input for text or image generation. Can be a local file path, a URL, a data URI, or a WordPress attachment ID",
+              args: { name: "image" },
+            },
+            {
+              name: "--destination-file",
+              requiresSeparator: true,
+              description:
+                "For image generation, path to save the generated image",
+              args: { name: "file", template: "filepaths" },
+            },
+            {
+              name: "--stdout",
+              description:
+                "Output the whole image using standard output (incompatible with --destination-file=)",
+            },
+            {
+              name: "--format",
+              requiresSeparator: true,
+              description: "Output format for text",
+              args: {
+                name: "format",
+                suggestions: ["text", "json"],
+                default: "text",
+              },
+            },
+          ],
+        },
+        {
+          name: "is-supported",
+          description:
+            "Checks whether AI features are supported in the current environment",
+        },
+        {
+          name: "status",
+          description: "Checks which AI capabilities are currently supported",
+          options: [formatOption(["table", "csv", "json", "yaml"], "table")],
+        },
+      ],
+    },
+    {
+      name: "block",
+      description: "Manages WordPress block editor blocks and related entities",
+      options: [...globalParameters],
+      subcommands: [
+        {
+          name: "binding",
+          description: "Retrieves details on registered block binding sources",
+          subcommands: [
+            {
+              name: "get",
+              description:
+                "Gets details about a registered block binding source",
+              args: {
+                name: "name",
+                description: "Binding source name (e.g., 'core/post-meta')",
+              },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole source, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "list",
+              description: "Lists registered block binding sources",
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each source",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific source fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml", "ids"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
+        {
+          name: "pattern",
+          description: "Retrieves details on registered block patterns",
+          subcommands: [
+            {
+              name: "get",
+              description: "Gets details about a registered block pattern",
+              args: {
+                name: "name",
+                description:
+                  "Pattern name including namespace (e.g., 'core/query-standard-posts')",
+              },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole pattern, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "list",
+              description: "Lists registered block patterns",
+              options: [
+                {
+                  name: "--category",
+                  requiresSeparator: true,
+                  description: "Filter by pattern category",
+                  args: { name: "category" },
+                },
+                {
+                  name: "--search",
+                  requiresSeparator: true,
+                  description: "Search patterns by title or keywords",
+                  args: { name: "search" },
+                },
+                {
+                  name: "--inserter",
+                  description: "Only show patterns visible in the inserter",
+                },
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each pattern",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific pattern fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml", "ids"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
+        {
+          name: "pattern-category",
+          description:
+            "Retrieves details on registered block pattern categories",
+          subcommands: [
+            {
+              name: "get",
+              description:
+                "Gets details about a registered block pattern category",
+              args: {
+                name: "name",
+                description: "Category name (e.g., 'buttons', 'columns')",
+              },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole category, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "list",
+              description: "Lists registered block pattern categories",
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each category",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific category fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml", "ids"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
+        {
+          name: "style",
+          description: "Retrieves details on registered block styles",
+          subcommands: [
+            {
+              name: "get",
+              description: "Gets details about a registered block style",
+              args: [
+                {
+                  name: "block",
+                  description: "Block type name (e.g., 'core/button')",
+                },
+                { name: "style", description: "Style name (e.g., 'outline')" },
+              ],
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole style, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "list",
+              description: "Lists registered block styles",
+              options: [
+                {
+                  name: "--block",
+                  requiresSeparator: true,
+                  description:
+                    "Filter by block type name (e.g., 'core/button')",
+                  args: { name: "block" },
+                },
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each style",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific style fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
+        {
+          name: "synced-pattern",
+          description: "Manages synced patterns (reusable blocks)",
+          subcommands: [
+            {
+              name: "create",
+              description: "Creates a synced pattern",
+              args: {
+                name: "file",
+                description: "Read content from file. Pass '-' for STDIN",
+                isOptional: true,
+                template: "filepaths",
+              },
+              options: [
+                {
+                  name: "--title",
+                  requiresSeparator: true,
+                  description: "The pattern title",
+                  args: { name: "title" },
+                },
+                {
+                  name: "--slug",
+                  requiresSeparator: true,
+                  description: "The pattern slug. Default: sanitized title",
+                  args: { name: "slug" },
+                },
+                {
+                  name: "--content",
+                  requiresSeparator: true,
+                  description: "The block content",
+                  args: { name: "content" },
+                },
+                {
+                  name: "--sync-status",
+                  requiresSeparator: true,
+                  description: "Sync status",
+                  args: {
+                    name: "status",
+                    suggestions: ["synced", "unsynced"],
+                    default: "synced",
+                  },
+                },
+                {
+                  name: "--status",
+                  requiresSeparator: true,
+                  description: "Post status",
+                  args: { name: "status", default: "publish" },
+                },
+                {
+                  name: "--porcelain",
+                  description: "Output only the new pattern ID",
+                },
+              ],
+            },
+            {
+              name: "delete",
+              description: "Deletes one or more synced patterns",
+              args: {
+                name: "id",
+                description: "One or more synced pattern IDs",
+                isVariadic: true,
+              },
+              options: [
+                {
+                  name: "--force",
+                  description: "Skip trash and permanently delete",
+                },
+              ],
+            },
+            {
+              name: "get",
+              description: "Gets details about a synced pattern",
+              args: { name: "id", description: "The synced pattern ID" },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole pattern, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "list",
+              description: "Lists synced patterns",
+              options: [
+                {
+                  name: "--sync-status",
+                  requiresSeparator: true,
+                  description: "Filter by sync status",
+                  args: {
+                    name: "status",
+                    suggestions: ["synced", "unsynced", "all"],
+                    default: "all",
+                  },
+                },
+                {
+                  name: "--search",
+                  requiresSeparator: true,
+                  description: "Search by title",
+                  args: { name: "search" },
+                },
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each pattern",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml", "ids"],
+                  "table"
+                ),
+              ],
+            },
+            {
+              name: "update",
+              description: "Updates a synced pattern",
+              args: [
+                { name: "id", description: "The synced pattern ID" },
+                {
+                  name: "file",
+                  description: "Read content from file. Pass '-' for STDIN",
+                  isOptional: true,
+                  template: "filepaths",
+                },
+              ],
+              options: [
+                {
+                  name: "--title",
+                  requiresSeparator: true,
+                  description: "The pattern title",
+                  args: { name: "title" },
+                },
+                {
+                  name: "--content",
+                  requiresSeparator: true,
+                  description: "The block content",
+                  args: { name: "content" },
+                },
+                {
+                  name: "--sync-status",
+                  requiresSeparator: true,
+                  description: "Sync status",
+                  args: { name: "status", suggestions: ["synced", "unsynced"] },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "template",
+          description:
+            "Retrieves details on block templates and template parts",
+          subcommands: [
+            {
+              name: "export",
+              description: "Exports a block template to a file",
+              args: { name: "id", description: "Template ID to export" },
+              options: [
+                {
+                  name: "--type",
+                  requiresSeparator: true,
+                  description: "Template type",
+                  args: {
+                    name: "type",
+                    suggestions: ["wp_template", "wp_template_part"],
+                    default: "wp_template",
+                  },
+                },
+                {
+                  name: "--file",
+                  requiresSeparator: true,
+                  description:
+                    "File path to export to. Parent directories will be created if needed",
+                  args: { name: "file", template: "filepaths" },
+                },
+                {
+                  name: "--dir",
+                  requiresSeparator: true,
+                  description:
+                    "Directory to export to. Defaults to current directory. Creates directory if needed",
+                  args: { name: "directory", template: "folders" },
+                },
+                {
+                  name: "--stdout",
+                  description: "Output to stdout instead of file",
+                },
+              ],
+            },
+            {
+              name: "get",
+              description: "Gets details about a block template",
+              args: {
+                name: "id",
+                description:
+                  "Template ID in format 'theme//slug' (e.g., 'twentytwentyfour//single')",
+              },
+              options: [
+                {
+                  name: "--type",
+                  requiresSeparator: true,
+                  description: "Template type",
+                  args: {
+                    name: "type",
+                    suggestions: ["wp_template", "wp_template_part"],
+                    default: "wp_template",
+                  },
+                },
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole template, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "list",
+              description: "Lists block templates or template parts",
+              options: [
+                {
+                  name: "--type",
+                  requiresSeparator: true,
+                  description: "Template type",
+                  args: {
+                    name: "type",
+                    suggestions: ["wp_template", "wp_template_part"],
+                    default: "wp_template",
+                  },
+                },
+                {
+                  name: "--slug",
+                  requiresSeparator: true,
+                  description:
+                    "Filter by template slug(s). Accepts a single slug or comma-separated list",
+                  args: { name: "slug" },
+                },
+                {
+                  name: "--area",
+                  requiresSeparator: true,
+                  description:
+                    "For template parts, filter by area (header, footer, sidebar, uncategorized)",
+                  args: { name: "area" },
+                },
+                {
+                  name: "--post-type",
+                  requiresSeparator: true,
+                  description: "Filter templates by post type they apply to",
+                  args: { name: "post-type" },
+                },
+                {
+                  name: "--source",
+                  requiresSeparator: true,
+                  description: "Filter by source (theme, plugin, custom)",
+                  args: { name: "source" },
+                },
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each template",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific template fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml", "ids"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
+        {
+          name: "type",
+          description: "Retrieves details on registered block types",
+          subcommands: [
+            {
+              name: "exists",
+              description: "Checks whether a block type is registered",
+              args: {
+                name: "name",
+                description: "The block type name, including namespace",
+              },
+            },
+            {
+              name: "get",
+              description: "Gets details about a registered block type",
+              args: {
+                name: "name",
+                description: "Block type name (e.g., 'core/paragraph')",
+              },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole block type, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "list",
+              description: "Lists registered block types",
+              options: [
+                {
+                  name: "--namespace",
+                  requiresSeparator: true,
+                  description:
+                    "Filter by block namespace (e.g., 'core', 'my-plugin')",
+                  args: { name: "namespace" },
+                },
+                {
+                  name: "--dynamic",
+                  description:
+                    "Only show dynamic blocks (blocks with render_callback)",
+                },
+                {
+                  name: "--static",
+                  description:
+                    "Only show static blocks (blocks without render_callback)",
+                },
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each block type",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific block type fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml", "ids"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
       ],
     },
     {
       name: "cache",
       description:
         "Adds, removes, fetches, and flushes the WP Object Cache object",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "add",
@@ -565,32 +1527,11 @@ const completionSpec: Fig.Spec = {
     {
       name: "cap",
       description: "Adds, removes, and lists capabilities of a user role",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "add",
-          description: "Adds a value to the object cache",
+          description: "Adds capabilities to a given role",
           args: [
             {
               name: "role",
@@ -668,28 +1609,7 @@ const completionSpec: Fig.Spec = {
       name: "cli",
       description:
         "Reviews current WP-CLI info, checks for updates, or views defined aliases",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "alias",
@@ -780,6 +1700,19 @@ const completionSpec: Fig.Spec = {
                 name: "key",
                 description: "Key for the alias",
               },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description: "Get the value of a specific field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--raw",
+                  description:
+                    "Display alias without interpolating environment variables",
+                },
+              ],
             },
             {
               name: "is-group",
@@ -796,15 +1729,22 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--format",
                   requiresSeparator: true,
-                  description: "Set user for alias",
+                  description: "Render output in a particular format",
                   args: {
                     name: "options",
                     suggestions: [
                       { name: "yaml" },
                       { name: "json" },
                       { name: "var_export" },
+                      { name: "plaintext" },
                     ],
+                    default: "yaml",
                   },
+                },
+                {
+                  name: "--raw",
+                  description:
+                    "Display aliases without interpolating environment variables",
                 },
               ],
             },
@@ -870,7 +1810,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "cache",
-          description: "Manages the internal WP-CLI cache,",
+          description: "Manages the internal WP-CLI cache",
           subcommands: [
             {
               name: "clear",
@@ -981,7 +1921,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "param-dump",
           description:
-            "Dumps the list of global parameters, as JSON or in var_export format",
+            "Dumps the list of global parameters, as JSON or in plaintext format",
           options: [
             {
               name: "--with-values",
@@ -990,10 +1930,15 @@ const completionSpec: Fig.Spec = {
             {
               name: "--format",
               requiresSeparator: true,
-              description: "Render output in a particular format",
+              description:
+                "Render output in a particular format. Note: `var_export` is an alias for `plaintext`",
               args: {
                 name: "options",
-                suggestions: [{ name: "var_export" }, { name: "json" }],
+                suggestions: [
+                  { name: "var_export" },
+                  { name: "plaintext" },
+                  { name: "json" },
+                ],
               },
             },
           ],
@@ -1012,17 +1957,18 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--major",
-              description: "Only perform major updates",
+              description:
+                "Only perform major updates, and allow crossing a major-version boundary",
             },
             {
               name: "--stable",
               description:
-                "Update to the latest stable release. Skips update check",
+                "Update to the latest stable release. Skips update availability check",
             },
             {
               name: "--nightly",
               description:
-                "Update to the latest built version of the master branch. Potentially unstable",
+                "Update to the latest built version of the main branch. Potentially unstable",
             },
             {
               name: "--yes",
@@ -1044,28 +1990,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "comment",
       description: "Creates, updates, deletes, and moderates comments",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "approve",
@@ -1089,6 +2014,99 @@ const completionSpec: Fig.Spec = {
           name: "create",
           description: "Creates a new comment",
           options: [
+            {
+              name: "--comment_agent",
+              requiresSeparator: true,
+              description: "The HTTP user agent of the comment author",
+              args: { name: "comment_agent" },
+            },
+            {
+              name: "--comment_approved",
+              requiresSeparator: true,
+              description: "Whether the comment has been approved. Default 1",
+              args: { name: "comment_approved" },
+            },
+            {
+              name: "--comment_author",
+              requiresSeparator: true,
+              description: "The name of the author of the comment",
+              args: { name: "comment_author" },
+            },
+            {
+              name: "--comment_author_email",
+              requiresSeparator: true,
+              description: "The email address of the comment author",
+              args: { name: "comment_author_email" },
+            },
+            {
+              name: "--comment_author_IP",
+              requiresSeparator: true,
+              description: "The IP address of the comment author",
+              args: { name: "comment_author_IP" },
+            },
+            {
+              name: "--comment_author_url",
+              requiresSeparator: true,
+              description: "The URL address of the comment author",
+              args: { name: "comment_author_url" },
+            },
+            {
+              name: "--comment_content",
+              requiresSeparator: true,
+              description: "The content of the comment",
+              args: { name: "comment_content" },
+            },
+            {
+              name: "--comment_date",
+              requiresSeparator: true,
+              description: "The date the comment was submitted",
+              args: { name: "yyyy-mm-dd-hh-ii-ss" },
+            },
+            {
+              name: "--comment_date_gmt",
+              requiresSeparator: true,
+              description:
+                "The date the comment was submitted in the GMT timezone",
+              args: { name: "yyyy-mm-dd-hh-ii-ss" },
+            },
+            {
+              name: "--comment_karma",
+              requiresSeparator: true,
+              description: "The karma of the comment. Default 0",
+              args: { name: "comment_karma" },
+            },
+            {
+              name: "--comment_parent",
+              requiresSeparator: true,
+              description: "ID of this comment's parent, if any. Default 0",
+              args: { name: "comment_parent" },
+            },
+            {
+              name: "--comment_post_ID",
+              requiresSeparator: true,
+              description: "ID of the post that relates to the comment, if any",
+              args: { name: "comment_post_ID" },
+            },
+            {
+              name: "--comment_type",
+              requiresSeparator: true,
+              description: "Comment type. Default 'comment'",
+              args: { name: "comment_type" },
+            },
+            {
+              name: "--comment_meta",
+              requiresSeparator: true,
+              description:
+                "Array in JSON format of comment meta values keyed by their comment meta key",
+              args: { name: "comment_meta" },
+            },
+            {
+              name: "--user_id",
+              requiresSeparator: true,
+              description:
+                "ID of the user who submitted the comment. Default 0",
+              args: { name: "user_id" },
+            },
             {
               name: "--field=value",
               insertValue: "--",
@@ -1591,6 +2609,98 @@ const completionSpec: Fig.Spec = {
           },
           options: [
             {
+              name: "--comment_agent",
+              requiresSeparator: true,
+              description: "The HTTP user agent of the comment author",
+              args: { name: "comment_agent" },
+            },
+            {
+              name: "--comment_approved",
+              requiresSeparator: true,
+              description: "Whether the comment has been approved",
+              args: { name: "comment_approved" },
+            },
+            {
+              name: "--comment_author",
+              requiresSeparator: true,
+              description: "The name of the author of the comment",
+              args: { name: "comment_author" },
+            },
+            {
+              name: "--comment_author_email",
+              requiresSeparator: true,
+              description: "The email address of the comment author",
+              args: { name: "comment_author_email" },
+            },
+            {
+              name: "--comment_author_IP",
+              requiresSeparator: true,
+              description: "The IP address of the comment author",
+              args: { name: "comment_author_IP" },
+            },
+            {
+              name: "--comment_author_url",
+              requiresSeparator: true,
+              description: "The URL address of the comment author",
+              args: { name: "comment_author_url" },
+            },
+            {
+              name: "--comment_content",
+              requiresSeparator: true,
+              description: "The content of the comment",
+              args: { name: "comment_content" },
+            },
+            {
+              name: "--comment_date",
+              requiresSeparator: true,
+              description: "The date the comment was submitted",
+              args: { name: "yyyy-mm-dd-hh-ii-ss" },
+            },
+            {
+              name: "--comment_date_gmt",
+              requiresSeparator: true,
+              description:
+                "The date the comment was submitted in the GMT timezone. Note that wp_update_comment() always recalculates this from 'comment_date'",
+              args: { name: "yyyy-mm-dd-hh-ii-ss" },
+            },
+            {
+              name: "--comment_karma",
+              requiresSeparator: true,
+              description: "The karma of the comment",
+              args: { name: "comment_karma" },
+            },
+            {
+              name: "--comment_parent",
+              requiresSeparator: true,
+              description: "ID of this comment's parent, if any",
+              args: { name: "comment_parent" },
+            },
+            {
+              name: "--comment_post_ID",
+              requiresSeparator: true,
+              description: "ID of the post that relates to the comment, if any",
+              args: { name: "comment_post_ID" },
+            },
+            {
+              name: "--comment_type",
+              requiresSeparator: true,
+              description: "Comment type",
+              args: { name: "comment_type" },
+            },
+            {
+              name: "--comment_meta",
+              requiresSeparator: true,
+              description:
+                "Array in JSON format of comment meta values keyed by their comment meta key",
+              args: { name: "comment_meta" },
+            },
+            {
+              name: "--user_id",
+              requiresSeparator: true,
+              description: "ID of the user who submitted the comment",
+              args: { name: "user_id" },
+            },
+            {
               name: "--field=value",
               insertValue: "--",
               description:
@@ -1603,49 +2713,94 @@ const completionSpec: Fig.Spec = {
     {
       name: "config",
       description: "Generates and reads the wp-config.php file",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
+        {
+          name: "add",
+          description:
+            "Adds a new constant or variable to the wp-config.php file",
+          args: [
+            {
+              name: "name",
+              description: "Name of the wp-config.php constant or variable",
+            },
+            {
+              name: "value",
+              description:
+                "Value to set the wp-config.php constant or variable to",
+            },
+          ],
+          options: [
+            {
+              name: "--raw",
+              description:
+                "Place the value into the wp-config.php file as is, instead of as a quoted string",
+            },
+            {
+              name: "--anchor",
+              requiresSeparator: true,
+              description:
+                'Anchor string where additions of new values are anchored around. Defaults to "/* That\'s all, stop editing!". The special case "EOF" string uses the end of the file as the anchor',
+              args: { name: "anchor" },
+            },
+            {
+              name: "--placement",
+              requiresSeparator: true,
+              description:
+                "Where to place the new values in relation to the anchor string",
+              args: {
+                name: "placement",
+                suggestions: ["before", "after"],
+                default: "before",
+              },
+            },
+            {
+              name: "--separator",
+              requiresSeparator: true,
+              description:
+                "Separator string to put between an added value and its anchor string. The following escape sequences will be recognized and properly interpreted: '\\n' => newline, '\\r' => carriage return, '\\t' => tab. Defaults to a single EOL (\"\\n\" on *nix and \"\\r\\n\" on Windows)",
+              args: { name: "separator" },
+            },
+            {
+              name: "--type",
+              requiresSeparator: true,
+              description:
+                "Type of the config value to add. Defaults to 'constant'",
+              args: {
+                name: "type",
+                suggestions: ["constant", "variable"],
+                default: "constant",
+              },
+            },
+            {
+              name: "--config-file",
+              requiresSeparator: true,
+              description:
+                'Specify the file path to the config file to be modified. Defaults to the root of the WordPress installation and the filename "wp-config.php"',
+              args: { name: "path", template: "filepaths" },
+            },
+          ],
+        },
         {
           name: "create",
           description: "Generates a wp-config.php file",
           options: [
             {
               name: "--dbname",
-              isRequired: true,
               requiresSeparator: true,
-              description: "Set the database name",
+              description:
+                "Set the database name. Required unless `--skip-check` is used or the SQLite integration drop-in is detected",
               args: { name: "dbname" },
             },
             {
               name: "--dbuser",
-              isRequired: true,
               requiresSeparator: true,
-              description: "Set the database user",
+              description:
+                "Set the database user. Required unless `--skip-check` is used or the SQLite integration drop-in is detected",
               args: { name: "dbuser" },
             },
             {
-              name: "--dbpass",
+              name: ["--dbpass", "--db_password"],
               requiresSeparator: true,
               description: "Set the database password",
               args: { name: "dbpass" },
@@ -1714,6 +2869,10 @@ const completionSpec: Fig.Spec = {
               description:
                 "Retry API download without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
             },
+            {
+              name: "--ssl",
+              description: "Use SSL when checking the database connection",
+            },
           ],
         },
         {
@@ -1760,7 +2919,7 @@ const completionSpec: Fig.Spec = {
               name: "--type",
               requiresSeparator: true,
               description:
-                "Type of the config value to delete. Defaults to ‘all’",
+                "Type of config value to retrieve. Defaults to ‘all’",
               args: {
                 name: "options",
                 suggestions: [
@@ -1800,7 +2959,7 @@ const completionSpec: Fig.Spec = {
               name: "--type",
               requiresSeparator: true,
               description:
-                "Type of the config value to delete. Defaults to ‘all’",
+                "Type of the config value to check. Defaults to ‘all’",
               args: {
                 name: "options",
                 suggestions: [
@@ -1932,7 +3091,7 @@ const completionSpec: Fig.Spec = {
               name: "--separator",
               requiresSeparator: true,
               description:
-                "Separator string to put between an added value and its anchor string. The following escape sequences will be recognized and properly interpreted: ‘\n’ => newline, ‘\r’ => carriage return, ‘\t’ => tab. Defaults to a single EOL (“\n” on *nix and “\r\n” on Windows)",
+                "Separator string to put between an added value and its anchor string. The following escape sequences will be recognized and properly interpreted: '\\n' => newline, '\\r' => carriage return, '\\t' => tab. Defaults to a single EOL (\"\\n\" on *nix and \"\\r\\n\" on Windows)",
               args: { name: "separator" },
             },
             {
@@ -1975,34 +3134,132 @@ const completionSpec: Fig.Spec = {
             },
           ],
         },
+        {
+          name: "update",
+          description:
+            "Updates or adds a constant or variable in the wp-config.php file",
+          args: [
+            {
+              name: "name",
+              description: "Name of the wp-config.php constant or variable",
+            },
+            {
+              name: "value",
+              description:
+                "Value to set the wp-config.php constant or variable to",
+            },
+          ],
+          options: [
+            {
+              name: "--raw",
+              description:
+                "Place the value into the wp-config.php file as is, instead of as a quoted string",
+            },
+            {
+              name: "--anchor",
+              requiresSeparator: true,
+              description:
+                'Anchor string where additions of new values are anchored around. Defaults to "/* That\'s all, stop editing!". The special case "EOF" string uses the end of the file as the anchor',
+              args: { name: "anchor" },
+            },
+            {
+              name: "--placement",
+              requiresSeparator: true,
+              description:
+                "Where to place the new values in relation to the anchor string",
+              args: {
+                name: "placement",
+                suggestions: ["before", "after"],
+                default: "before",
+              },
+            },
+            {
+              name: "--separator",
+              requiresSeparator: true,
+              description:
+                "Separator string to put between an added value and its anchor string. The following escape sequences will be recognized and properly interpreted: '\\n' => newline, '\\r' => carriage return, '\\t' => tab. Defaults to a single EOL (\"\\n\" on *nix and \"\\r\\n\" on Windows)",
+              args: { name: "separator" },
+            },
+            {
+              name: "--type",
+              requiresSeparator: true,
+              description:
+                "Type of the config value to update. Defaults to 'all'",
+              args: {
+                name: "type",
+                suggestions: ["constant", "variable", "all"],
+                default: "all",
+              },
+            },
+            {
+              name: "--config-file",
+              requiresSeparator: true,
+              description:
+                'Specify the file path to the config file to be modified. Defaults to the root of the WordPress installation and the filename "wp-config.php"',
+              args: { name: "path", template: "filepaths" },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "connectors",
+      description: "Lists and retrieves information about AI connectors",
+      options: [...globalParameters],
+      subcommands: [
+        {
+          name: "get",
+          description: "Gets details about a specific AI connector",
+          args: {
+            name: "connector",
+            description: "The connector ID (e.g., openai, anthropic, google)",
+          },
+          options: [
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description:
+                "Comma-separated list of fields to include in the output",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+          ],
+        },
+        {
+          name: "list",
+          description: "Lists all available AI connectors",
+          options: [
+            {
+              name: "--status",
+              requiresSeparator: true,
+              description: "Filter connectors by status",
+              args: {
+                name: "status",
+                suggestions: [
+                  "connected",
+                  "active",
+                  "installed",
+                  "uninstalled",
+                ],
+              },
+            },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description:
+                "Comma-separated list of fields to include in the output",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+          ],
+        },
       ],
     },
     {
       name: "core",
       description:
         "Downloads, installs, updates, and manages a WordPress installation",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "check-update",
@@ -2049,6 +3306,16 @@ const completionSpec: Fig.Spec = {
                   { name: "yaml" },
                 ],
               },
+            },
+          ],
+        },
+        {
+          name: "check-update-db",
+          description: "Checks for the need for WordPress database updates",
+          options: [
+            {
+              name: "--network",
+              description: "Check databases for all sites on a network",
             },
           ],
         },
@@ -2108,6 +3375,11 @@ const completionSpec: Fig.Spec = {
                 "Whether to extract the downloaded file. Defaults to true",
             },
             {
+              name: "--skip-locale-check",
+              description:
+                "If specified, allows downloading an older version of WordPress when the requested locale is not available for the latest release",
+            },
+            {
               name: "--no-extract",
               description: "Keep the downloaded archive without extracting it",
             },
@@ -2139,7 +3411,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "username" },
             },
             {
-              name: "--admin_password",
+              name: ["--admin_password", "--admin_pass"],
               requiresSeparator: true,
               description:
                 "The password for the admin user. Defaults to randomly generated string",
@@ -2177,7 +3449,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "multisite-convert",
+          name: ["multisite-convert", "install-network"],
           description:
             "Transforms an existing single-site installation into a multisite installation",
           options: [
@@ -2209,7 +3481,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: ["multisite-install", "install-network"],
+          name: "multisite-install",
           description: "Installs WordPress multisite from scratch",
           options: [
             {
@@ -2265,6 +3537,13 @@ const completionSpec: Fig.Spec = {
               args: { name: "email" },
             },
             {
+              name: "--locale",
+              requiresSeparator: true,
+              description:
+                "The locale/language for the installation (e.g. `de_DE`). Default is `en_US`",
+              args: { name: "locale" },
+            },
+            {
               name: "--skip-email",
               description:
                 "Don’t send an email notification to the new admin user",
@@ -2309,6 +3588,7 @@ const completionSpec: Fig.Spec = {
               description: "Select which language you want to download",
               args: { name: "locale" },
             },
+            formatOption(["table", "csv", "json"]),
             {
               name: "--insecure",
               description:
@@ -2367,6 +3647,17 @@ const completionSpec: Fig.Spec = {
                 "Exclude specific files from the checksum verification. Provide a comma-separated list of file paths",
               args: { name: "files" },
             },
+            {
+              name: "--format",
+              requiresSeparator: true,
+              description:
+                "Render output in a specific format. When provided, messages are displayed in the chosen format",
+              args: {
+                name: "format",
+                suggestions: ["plain", "table", "json", "csv", "yaml", "count"],
+                default: "plain",
+              },
+            },
           ],
         },
         {
@@ -2385,28 +3676,7 @@ const completionSpec: Fig.Spec = {
       name: "cron",
       description:
         "Tests, runs, and deletes WP-Cron events; manages WP-Cron schedules",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "event",
@@ -2431,6 +3701,13 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--all",
                   description: "Delete all hooks",
+                },
+                {
+                  name: "--match-args",
+                  requiresSeparator: true,
+                  description:
+                    'Only delete events whose arguments match the given JSON-encoded array or scalar value. Argument types must match exactly (for example, `["123"]` vs `[123]`). Requires exactly one hook name',
+                  args: { name: "args" },
                 },
               ],
             },
@@ -2482,17 +3759,23 @@ const completionSpec: Fig.Spec = {
                 name: "hook",
                 isOptional: true,
                 isVariadic: true,
-                description: "The hook name",
+                description: "One or more hooks to run",
               },
               options: [
                 {
                   name: "--due-now",
-                  description: "Run all hooks due right now",
+                  description:
+                    "Run all hooks due right now. Respects the doing_cron transient to prevent overlapping runs",
                 },
                 excludeOption("hooks"),
                 {
                   name: "--all",
                   description: "Run all hooks",
+                },
+                {
+                  name: "--network",
+                  description:
+                    "Run hooks across all sites in a multisite installation",
                 },
               ],
             },
@@ -2588,28 +3871,7 @@ const completionSpec: Fig.Spec = {
       name: "db",
       description:
         "Performs basic database operations using credentials stored in wp-config.php",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "check",
@@ -2813,6 +4075,13 @@ const completionSpec: Fig.Spec = {
               args: { name: "tables" },
             },
             {
+              name: "--exclude_tables_data",
+              requiresSeparator: true,
+              description:
+                "The comma separated list of specific tables for which only the structure will be exported. Excluding this parameter will export data for all tables in the export. Requires a dump client that supports --ignore-table-data (mariadb-dump from MariaDB 10.1.45, 10.2.32, 10.3.23, 10.4.13, 10.5.3 or later); MySQL's mysqldump does not. Cannot be combined with --tables",
+              args: { name: "tables" },
+            },
+            {
               name: "--include-tablespaces",
               description:
                 "Skips adding the default --no-tablespaces option to mysqldump",
@@ -2820,11 +4089,6 @@ const completionSpec: Fig.Spec = {
             {
               name: "--porcelain",
               description: "Output filename for the exported database",
-            },
-            {
-              name: "--add-drop-table",
-              description:
-                "Include a `DROP TABLE IF EXISTS` statement before each `CREATE TABLE` statement",
             },
             dbDefaultsOption,
           ],
@@ -2866,7 +4130,12 @@ const completionSpec: Fig.Spec = {
             {
               name: "--skip-optimization",
               description:
-                "When using an SQL file, do not include speed optimization such as disabling auto-commit and key checks",
+                "Do not disable unique checks and foreign key checks during import",
+            },
+            {
+              name: "--skip-sql-mode-compat",
+              description:
+                "Do not adapt the session SQL mode for WordPress compatibility. By default, `wp db import` strips the SQL modes that WordPress Core disables (such as `STRICT_TRANS_TABLES` and `NO_ZERO_DATE`) so that dumps containing legacy values like `0000-00-00` import cleanly. Pass this flag to import under the server's own SQL modes instead",
             },
             dbDefaultsOption,
           ],
@@ -2943,6 +4212,11 @@ const completionSpec: Fig.Spec = {
                 "Extra arguments to pass to mysql. Refer to mysql docs",
             },
             dbDefaultsOption,
+            {
+              name: "--skip-sql-mode-compat",
+              description:
+                "Run the query under the server's own SQL modes instead of adapting them to be WordPress-compatible. By default, the incompatible modes that WordPress disables in `wpdb` (such as `NO_ZERO_DATE` and `STRICT_TRANS_TABLES`) are stripped for the session, so statements against WordPress's zero-date schema behave the same as they do in WordPress itself",
+            },
           ],
         },
         {
@@ -3165,6 +4439,12 @@ const completionSpec: Fig.Spec = {
               description: "Display database sizes in human readable formats",
             },
             {
+              name: "--fields",
+              requiresSeparator: true,
+              description: "Get a specific subset of the fields",
+              args: { name: "fields" },
+            },
+            {
               name: "--format",
               requiresSeparator: true,
               description: "Render output in a particular format",
@@ -3183,7 +4463,11 @@ const completionSpec: Fig.Spec = {
               requiresSeparator: true,
               description:
                 "Can be all, global, ms_global, blog, or old tables. Defaults to all",
-              args: { name: "scope" },
+              args: {
+                name: "scope",
+                suggestions: ["all", "global", "ms_global", "blog", "old"],
+                default: "all",
+              },
             },
             {
               name: "--network",
@@ -3203,7 +4487,7 @@ const completionSpec: Fig.Spec = {
               name: "--decimals",
               requiresSeparator: true,
               description:
-                "Number of digits after decimal point. Defaults to 0",
+                "Number of digits after decimal point. Defaults to 0, or 2 when using --human-readable",
               args: { name: "decimals" },
             },
             {
@@ -3221,6 +4505,47 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "status",
+          description: "Displays an overview of the database",
+          options: [
+            {
+              name: "--dbuser",
+              requiresSeparator: true,
+              description:
+                "Username to pass to mysql and mysqlcheck. Defaults to DB_USER",
+              args: { name: "value" },
+            },
+            {
+              name: "--dbpass",
+              requiresSeparator: true,
+              description:
+                "Password to pass to mysql and mysqlcheck. Defaults to DB_PASSWORD",
+              args: { name: "value" },
+            },
+            {
+              name: "--skip-check",
+              description:
+                "Don't run `mysqlcheck`, which reads every table and can take a while on large databases",
+            },
+            {
+              name: "--format",
+              requiresSeparator: true,
+              description:
+                "Render output in a particular format. The JSON output lists the total size in bytes",
+              args: {
+                name: "format",
+                suggestions: ["list", "json"],
+                default: "list",
+              },
+            },
+            {
+              name: "--defaults",
+              description:
+                "Loads the environment's MySQL option files. Default behavior is to skip loading them to avoid failures due to misconfiguration",
+            },
+          ],
+        },
+        {
           name: "tables",
           description: "Lists the database tables",
           args: {
@@ -3234,9 +4559,12 @@ const completionSpec: Fig.Spec = {
             {
               name: "--scope",
               requiresSeparator: true,
-              description:
-                "Can be all, global, ms_global, blog, or old tables. Defaults to all",
-              args: { name: "scope" },
+              description: "List tables based on the scope",
+              args: {
+                name: "scope",
+                suggestions: ["all", "blog", "global", "ms_global", "old"],
+                default: "all",
+              },
             },
             {
               name: "--network",
@@ -3260,6 +4588,58 @@ const completionSpec: Fig.Spec = {
                 name: "options",
                 suggestions: [{ name: "list" }, { name: "csv" }],
               },
+            },
+          ],
+        },
+        {
+          name: "users",
+          description: "Manages MySQL and MariaDB user accounts",
+          subcommands: [
+            {
+              name: "create",
+              description: "Creates a database user",
+              args: [
+                { name: "username", description: "Name of the user to create" },
+                {
+                  name: "host",
+                  description:
+                    "Host the user is allowed to connect from. Use `%` for any host",
+                  isOptional: true,
+                },
+              ],
+              options: [
+                {
+                  name: "--password",
+                  requiresSeparator: true,
+                  description:
+                    "Password for the new user. If omitted, it is read from STDIN when input is piped, and prompted for otherwise. Avoid passing it here on shared systems, as it ends up in the shell history",
+                  args: { name: "password" },
+                },
+                {
+                  name: "--grant-privileges",
+                  description:
+                    "Grant the new user all privileges on the WordPress database (DB_NAME)",
+                },
+                {
+                  name: "--dbuser",
+                  requiresSeparator: true,
+                  description:
+                    "Username to connect as. Needs the `CREATE USER` privilege. Defaults to DB_USER",
+                  args: { name: "value" },
+                },
+                {
+                  name: "--dbpass",
+                  requiresSeparator: true,
+                  description:
+                    "Password to connect with. Defaults to DB_PASSWORD",
+                  args: { name: "value" },
+                },
+                {
+                  name: "--defaults",
+                  description:
+                    "Loads the environment's MySQL option files. Default behavior is to skip loading them to avoid failures due to misconfiguration",
+                },
+              ],
             },
           ],
         },
@@ -3316,53 +4696,13 @@ const completionSpec: Fig.Spec = {
             "Use a custom format for archive filename. Available substitutions: {name}, {version}. Ignored if <target> is provided or the version cannot be determined",
           args: { name: "filename-format", default: "{name}.{version}" },
         },
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+        ...globalParameters,
       ],
     },
     {
       name: "embed",
       description: "Inspects oEmbed providers, clears embed cache, and more",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "cache",
@@ -3381,7 +4721,7 @@ const completionSpec: Fig.Spec = {
               description: "Finds an oEmbed cache post ID for a given URL",
               args: {
                 name: "url",
-                description: "ID of the post to clear the cache for",
+                description: "URL to retrieve oEmbed data for",
               },
               options: [
                 {
@@ -3476,7 +4816,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--raw-format",
               requiresSeparator: true,
-              description: "The serialization format for the value",
+              description:
+                "Render raw oEmbed data in a particular format. Defaults to json. Can only be specified in conjunction with the ‘raw’ option",
               args: {
                 name: "json|xml",
                 suggestions: [{ name: "json" }, { name: "xml" }],
@@ -3609,26 +4950,13 @@ const completionSpec: Fig.Spec = {
           name: "--skip-wordpress",
           description: "Execute code without loading WordPress",
         },
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+        {
+          name: "--hook",
+          requiresSeparator: true,
+          description: "Execute code after a specific WordPress hook has fired",
+          args: { name: "hook" },
+        },
+        ...globalParameters,
       ],
     },
     {
@@ -3645,7 +4973,7 @@ const completionSpec: Fig.Spec = {
           isOptional: true,
           isVariadic: true,
           description:
-            "One or more arguments to pass to the file. They are placed in the $args variable",
+            "One or more positional arguments to pass to the file. They are placed in the $args variable",
         },
       ],
       options: [
@@ -3658,26 +4986,13 @@ const completionSpec: Fig.Spec = {
           description:
             "Process the provided file via include instead of evaluating its contents",
         },
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+        {
+          name: "--hook",
+          requiresSeparator: true,
+          description: "Execute file after a specific WordPress hook has fired",
+          args: { name: "hook" },
+        },
+        ...globalParameters,
       ],
     },
     {
@@ -3699,6 +5014,15 @@ const completionSpec: Fig.Spec = {
         {
           name: "--skip_comments",
           description: "Don’t include comments in the WXR export file",
+        },
+        {
+          name: "--skip_authors",
+          description: "Don't include authors in the WXR export file",
+        },
+        {
+          name: "--skip_terms",
+          description:
+            "Don't include terms (categories, tags, custom taxonomy terms and nav menu terms) in the WXR export file",
         },
         {
           name: "--include_once",
@@ -3813,6 +5137,7 @@ const completionSpec: Fig.Spec = {
             "Use a custom format for export filenames. Defaults to ‘{site}.wordpress.{date}.{n}.xml’",
           args: { name: "format" },
         },
+        ...globalParameters,
       ],
     },
     {
@@ -3872,26 +5197,195 @@ const completionSpec: Fig.Spec = {
           name: "--verbose",
           description: "Log useful information to STDOUT",
         },
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+        ...globalParameters,
+      ],
+    },
+    {
+      name: "font",
+      description: "Manages WordPress fonts",
+      options: [...globalParameters],
+      subcommands: [
+        {
+          name: "collection",
+          description: "Manages font collections",
+          subcommands: [
+            {
+              name: "get",
+              description: "Gets details about a registered font collection",
+              args: { name: "slug", description: "Font collection slug" },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole collection, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "is-registered",
+              description: "Checks if a font collection is registered",
+              args: { name: "slug", description: "Font collection slug" },
+            },
+            {
+              name: "list",
+              description: "Lists registered font collections",
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each collection",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific collection fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml"],
+                  "table"
+                ),
+              ],
+            },
+            {
+              name: "list-categories",
+              description: "Lists categories in a collection",
+              args: { name: "slug", description: "Font collection slug" },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each category",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific category fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml"],
+                  "table"
+                ),
+              ],
+            },
+            {
+              name: "list-families",
+              description: "Lists font families in a collection",
+              args: { name: "slug", description: "Font collection slug" },
+              options: [
+                {
+                  name: "--category",
+                  requiresSeparator: true,
+                  description: "Filter by category slug",
+                  args: { name: "slug" },
+                },
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each family",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific family fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
+        {
+          name: "face",
+          description: "Manages font faces",
+          subcommands: [
+            {
+              name: "install",
+              description: "Installs a font face",
+              args: { name: "family-id", description: "Font family ID" },
+              options: [
+                {
+                  name: "--src",
+                  requiresSeparator: true,
+                  description: "Font face source URL or file path",
+                  isRequired: true,
+                  args: { name: "src" },
+                },
+                {
+                  name: "--font-family",
+                  requiresSeparator: true,
+                  description: "CSS font-family value",
+                  args: { name: "family" },
+                },
+                {
+                  name: "--font-style",
+                  requiresSeparator: true,
+                  description: "CSS font-style value (e.g., normal, italic)",
+                  args: { name: "style", default: "normal" },
+                },
+                {
+                  name: "--font-weight",
+                  requiresSeparator: true,
+                  description: "CSS font-weight value (e.g., 400, 700)",
+                  args: { name: "weight", default: "400" },
+                },
+                {
+                  name: "--font-display",
+                  requiresSeparator: true,
+                  description: "CSS font-display value",
+                  args: { name: "display" },
+                },
+                {
+                  name: "--porcelain",
+                  description: "Output just the new font face ID",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          name: "family",
+          description: "Manages font families",
+          subcommands: [
+            {
+              name: "install",
+              description: "Installs a font family from a collection",
+              args: [
+                { name: "collection", description: "Font collection slug" },
+                {
+                  name: "family",
+                  description: "Font family slug from the collection",
+                },
+              ],
+              options: [
+                {
+                  name: "--porcelain",
+                  description: "Output just the new font family ID",
+                },
+              ],
+            },
+          ],
+        },
       ],
     },
     {
@@ -3904,54 +5398,88 @@ const completionSpec: Fig.Spec = {
         description: "Get help on a specific command",
       },
       options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+        ...globalParameters,
+        {
+          name: "--full",
+          description: "Show the full help, including help for all subcommands",
+        },
       ],
     },
     {
       name: "i18n",
       description: "Provides internationalization tools for WordPress projects",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
+        {
+          name: "audit",
+          description: "Audit strings in a project",
+          args: {
+            name: "source",
+            description: "Directory to scan for string extraction",
+          },
+          options: [
+            {
+              name: "--slug",
+              requiresSeparator: true,
+              description:
+                "Plugin or theme slug. Defaults to the source directory's basename",
+              args: { name: "slug" },
+            },
+            {
+              name: "--domain",
+              requiresSeparator: true,
+              description:
+                'Text domain to look for in the source code, unless the `--ignore-domain` option is used. By default, the "Text Domain" header of the plugin or theme is used. If none is provided, it falls back to the project slug',
+              args: { name: "domain" },
+            },
+            {
+              name: "--ignore-domain",
+              description:
+                "Ignore the text domain completely and extract strings with any text domain",
+            },
+            {
+              name: "--include",
+              requiresSeparator: true,
+              description:
+                "Comma-separated list of files and paths that should be used for string extraction. If provided, only these files and folders will be taken into account",
+              args: { name: "paths" },
+            },
+            {
+              name: "--exclude",
+              requiresSeparator: true,
+              description:
+                'Comma-separated list of files and paths that should be ignored for string extraction. For example, `--exclude=.github,myfile.php` would ignore any strings found within `myfile.php` or the `.github` folder. Simple glob patterns can be used, i.e. `--exclude="foo-*.php"` excludes any PHP file with the `foo-` prefix. Leading and trailing slashes are ignored, i.e. `/my/directory/` is the same as `my/directory`. The following files and folders are always excluded: node_modules, .git, .svn, .CVS, .hg, vendor, *.min.js, test, tests',
+              args: { name: "paths" },
+            },
+            {
+              name: "--skip-js",
+              description: "Skips JavaScript string extraction",
+            },
+            { name: "--skip-php", description: "Skips PHP string extraction" },
+            {
+              name: "--skip-blade",
+              description: "Skips Blade-PHP string extraction",
+            },
+            {
+              name: "--skip-block-json",
+              description: "Skips string extraction from block.json files",
+            },
+            {
+              name: "--skip-theme-json",
+              description: "Skips string extraction from theme.json files",
+            },
+            {
+              name: "--format",
+              requiresSeparator: true,
+              description: "Output format for the audit results",
+              args: {
+                name: "format",
+                suggestions: ["plaintext", "json", "github-actions"],
+                default: "plaintext",
+              },
+            },
+          ],
+        },
         {
           name: "make-json",
           description:
@@ -3987,16 +5515,6 @@ const completionSpec: Fig.Spec = {
               args: { name: "extensions" },
             },
             {
-              name: "--purge",
-              description:
-                "Whether to purge the strings that were extracted from the original source file. Defaults to true, use --no-purge to skip the removal",
-            },
-            {
-              name: "--update-mo-files",
-              description:
-                "Whether MO files should be updated as well after updating PO files. Only has an effect when used with --purge",
-            },
-            {
               name: "--pretty-print",
               description: "Pretty-print resulting JSON files",
             },
@@ -4022,9 +5540,9 @@ const completionSpec: Fig.Spec = {
             {
               name: "destination",
               isOptional: true,
-              template: "folders",
+              template: "filepaths",
               description:
-                "Path to the destination directory for the resulting JSON files. Defaults to the source directory",
+                "Path to the destination file or directory for the resulting MO files. Defaults to the source directory",
             },
           ],
         },
@@ -4044,6 +5562,12 @@ const completionSpec: Fig.Spec = {
               description:
                 "Path to the destination directory for the resulting PHP files. Defaults to the source directory",
               isOptional: true,
+            },
+          ],
+          options: [
+            {
+              name: "--pretty-print",
+              description: "Pretty-print resulting PHP files",
             },
           ],
         },
@@ -4086,7 +5610,7 @@ const completionSpec: Fig.Spec = {
               requiresSeparator: true,
               description:
                 "Comma-separated list of POT files whose contents should be merged with the extracted strings. If left empty, defaults to the destination POT file. POT file headers will be ignored",
-              args: { name: "paths" },
+              args: { name: "paths", isOptional: true },
             },
             {
               name: "--subtract",
@@ -4189,6 +5713,176 @@ const completionSpec: Fig.Spec = {
               isOptional: true,
             },
           ],
+          options: [
+            {
+              name: "--purge",
+              description:
+                "Remove obsolete strings and replace translator comments. Defaults to true. By default, strings not found in the POT file are removed, and translator comments are replaced with those from the POT file. Use `--no-purge` to preserve obsolete translations (marked with #~) and existing translator comments like copyright notices",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "icon",
+      description: "Manages registered SVG icons",
+      options: [...globalParameters],
+      subcommands: [
+        {
+          name: "collection",
+          description: "Manages icon collections",
+          subcommands: [
+            {
+              name: "get",
+              description: "Gets details about a registered icon collection",
+              args: { name: "slug", description: "Icon collection slug" },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole collection, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to all fields",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
+            },
+            {
+              name: "is-registered",
+              description: "Checks if an icon collection is registered",
+              args: { name: "slug", description: "Icon collection slug" },
+            },
+            {
+              name: "list",
+              description: "Lists registered icon collections",
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each collection",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific collection fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "json", "count", "yaml", "ids"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
+        {
+          name: "get",
+          description: "Gets details about a registered icon",
+          args: {
+            name: "name",
+            description:
+              'Namespaced icon name, in the form "collection/icon-name"',
+          },
+          options: [
+            {
+              name: "--field",
+              requiresSeparator: true,
+              description:
+                "Instead of returning the whole icon, returns the value of a single field",
+              args: { name: "field" },
+            },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description: "Limit the output to specific fields",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+          ],
+        },
+        {
+          name: "is-registered",
+          description: "Checks if an icon is registered",
+          args: {
+            name: "name",
+            description:
+              'Namespaced icon name, in the form "collection/icon-name"',
+          },
+        },
+        {
+          name: "list",
+          description: "Lists registered icons",
+          options: [
+            {
+              name: "--collection",
+              requiresSeparator: true,
+              description: "Only list icons belonging to the given collection",
+              args: { name: "slug" },
+            },
+            {
+              name: "--search",
+              requiresSeparator: true,
+              description:
+                "Only list icons whose name or label matches the given term",
+              args: { name: "term" },
+            },
+            {
+              name: "--field",
+              requiresSeparator: true,
+              description: "Prints the value of a single field for each icon",
+              args: { name: "field" },
+            },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description: "Limit the output to specific icon fields",
+              args: { name: "fields" },
+            },
+            formatOption(
+              ["table", "csv", "json", "count", "yaml", "ids"],
+              "table"
+            ),
+          ],
+        },
+        {
+          name: "render",
+          description: "Renders the SVG markup of a registered icon",
+          args: {
+            name: "name",
+            description:
+              'Namespaced icon name, in the form "collection/icon-name"',
+          },
+          options: [
+            {
+              name: "--size",
+              requiresSeparator: true,
+              description:
+                'Width and height of the icon in pixels. Pass "none" to leave the intrinsic dimensions of the SVG untouched',
+              args: { name: "size", default: "24" },
+            },
+            {
+              name: "--class",
+              requiresSeparator: true,
+              description: "Additional CSS class names, separated by spaces",
+              args: { name: "class" },
+            },
+            {
+              name: "--label",
+              requiresSeparator: true,
+              description:
+                "Accessible label for the icon. Without it, the icon is rendered as decorative and hidden from assistive technology",
+              args: { name: "label" },
+            },
+          ],
         },
       ],
     },
@@ -4200,7 +5894,7 @@ const completionSpec: Fig.Spec = {
         isVariadic: true,
         template: "filepaths",
         description:
-          "Path to one or more valid WXR files for importing. Directories are also accepted",
+          "Path to one or more valid WXR files for importing. Directories are also accepted. A URL to a WXR file is also accepted. Use '-' to import from STDIN",
       },
       options: [
         {
@@ -4218,53 +5912,32 @@ const completionSpec: Fig.Spec = {
             "Skip importing specific data. Supported options are: ‘attachment’ and ‘image_resize’ (skip time-consuming thumbnail generation)",
           args: { name: "data-type" },
         },
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+        {
+          name: "--rewrite_urls",
+          description:
+            "Change all imported URLs that currently link to the previous site so that they now link to this site Requires WordPress Importer version 0.9.1 or newer",
+        },
+        {
+          name: "--importer",
+          requiresSeparator: true,
+          description:
+            "Use a custom importer class instead of the default WP_Import. The class must exist and be a subclass of WP_Import",
+          args: { name: "importer" },
+        },
+        {
+          name: "--source-dir",
+          requiresSeparator: true,
+          description:
+            "A local directory to search for attachment files before downloading them from their original URLs. When specified, the importer matches attachment filenames (by basename only) against files in this directory, and uses any local match instead of fetching the file over the network. Useful when attachment files are already available locally, e.g. from a previous site's uploads directory",
+          args: { name: "dir", template: "folders" },
+        },
+        ...globalParameters,
       ],
     },
     {
       name: "language",
       description: "Installs, activates, and manages language packs",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "core",
@@ -4291,6 +5964,16 @@ const completionSpec: Fig.Spec = {
                   name: "--activate",
                   description:
                     "If set, the language will be activated immediately after install",
+                },
+                {
+                  name: "--format",
+                  requiresSeparator: true,
+                  description:
+                    "Render output in a particular format (for one or more languages)",
+                  args: {
+                    name: "format",
+                    suggestions: ["table", "csv", "json", "summary"],
+                  },
                 },
               ],
             },
@@ -4355,6 +6038,16 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--dry-run",
                   description: "Preview which translations would be updated",
+                },
+                {
+                  name: "--format",
+                  requiresSeparator: true,
+                  description:
+                    "Render output in a particular format. When not specified, updates show progress messages and success/warning/error messages. When specified, the output format changes based on the selected format",
+                  args: {
+                    name: "format",
+                    suggestions: ["table", "csv", "json", "summary"],
+                  },
                 },
               ],
             },
@@ -4510,6 +6203,16 @@ const completionSpec: Fig.Spec = {
                   name: "--dry-run",
                   description: "Preview which translations would be updated",
                 },
+                {
+                  name: "--format",
+                  requiresSeparator: true,
+                  description:
+                    "Render output in a particular format. When not specified, updates show progress messages and success/warning/error messages. When specified, the output format changes based on the selected format",
+                  args: {
+                    name: "format",
+                    suggestions: ["table", "csv", "json", "summary"],
+                  },
+                },
               ],
             },
           ],
@@ -4562,12 +6265,12 @@ const completionSpec: Fig.Spec = {
               args: [
                 {
                   name: "theme",
-                  description: "Theme to install language for",
+                  description: "Theme to check for",
                 },
                 {
                   name: "language",
                   isVariadic: true,
-                  description: "Language code to install",
+                  description: "The language code to check",
                 },
               ],
             },
@@ -4663,6 +6366,16 @@ const completionSpec: Fig.Spec = {
                   name: "--dry-run",
                   description: "Preview which translations would be updated",
                 },
+                {
+                  name: "--format",
+                  requiresSeparator: true,
+                  description:
+                    "Render output in a particular format. When not specified, updates show progress messages and success/warning/error messages. When specified, the output format changes based on the selected format",
+                  args: {
+                    name: "format",
+                    suggestions: ["table", "csv", "json", "summary"],
+                  },
+                },
               ],
             },
           ],
@@ -4673,28 +6386,7 @@ const completionSpec: Fig.Spec = {
       name: "maintenance-mode",
       description:
         "Activates, deactivates or checks the status of the maintenance mode of a site",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "activate",
@@ -4723,29 +6415,8 @@ const completionSpec: Fig.Spec = {
     {
       name: "media",
       description:
-        "Imports files as attachments, regenerates thumbnails, or lists registered image sizes",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+        "Imports files as attachments, regenerates thumbnails, replaces existing attachment files, or lists registered image sizes",
+      options: [...globalParameters],
       subcommands: [
         {
           name: "fix-orientation",
@@ -4800,7 +6471,7 @@ const completionSpec: Fig.Spec = {
             isVariadic: true,
             template: "filepaths",
             description:
-              "Path to file or files to be imported. Supports the glob(3) capabilities of the current shell. If file is recognized as a URL (for example, with a scheme of http or ftp), the file will be downloaded to a temp file before being sideloaded",
+              "Path to file or files to be imported. Supports the glob(3) capabilities of the current shell. If file is recognized as a URL (for example, with a scheme of http or ftp), the file will be downloaded to a temp file before being sideloaded. Use '-' to read file data from STDIN",
           },
           options: [
             {
@@ -4849,7 +6520,14 @@ const completionSpec: Fig.Spec = {
             {
               name: "--skip-copy",
               description:
-                "If set, media files (local only) are imported to the library but not moved on disk. File names will not be run through wp_unique_filename() with this set",
+                "If set, media files (local only) are imported to the library but not moved on disk. File names will not be run through wp_unique_filename() with this set. When used, files will remain at their current location and will not be copied into any destination directory",
+            },
+            {
+              name: "--destination-dir",
+              requiresSeparator: true,
+              description:
+                "Path to the destination directory for uploaded imported files. Can be absolute or relative to ABSPATH. Ignored when used together with --skip-copy, as files are not moved on disk in that case",
+              args: { name: "destination-dir", template: "folders" },
             },
             {
               name: "--preserve-filetime",
@@ -4862,10 +6540,46 @@ const completionSpec: Fig.Spec = {
                 "If set, set the imported image as the Featured Image of the post its attached to",
             },
             {
+              name: "--skip-duplicates",
+              description:
+                "If set, media files that have already been imported will be skipped",
+            },
+            {
               name: "--porcelain",
               description:
                 "Output a single field for each imported image. Defaults to attachment ID when used as flag",
               args: { name: "field", isOptional: true, suggestions: ["url"] },
+            },
+          ],
+        },
+        {
+          name: "prune",
+          description:
+            "Removes all generated image files for one or more attachments",
+          args: {
+            name: "attachment-id",
+            description: "One or more IDs of the attachments to prune",
+            isOptional: true,
+            isVariadic: true,
+          },
+          options: [
+            {
+              name: "--image_size",
+              requiresSeparator: true,
+              description:
+                "Name of the image size to remove. Repeat the flag to specify multiple. Only thumbnails of specified image size(s) will be removed, thumbnails of other image sizes will not",
+              isRepeatable: true,
+              args: { name: "image_size" },
+            },
+            {
+              name: "--remove-abandoned",
+              description:
+                "Also remove thumbnails for image sizes that are no longer registered",
+            },
+            {
+              name: "--yes",
+              description:
+                "Answer yes to the confirmation message. Confirmation only shows when no IDs passed as arguments",
             },
           ],
         },
@@ -4883,7 +6597,8 @@ const completionSpec: Fig.Spec = {
               name: "--image_size",
               requiresSeparator: true,
               description:
-                "Name of the image size to regenerate. Only thumbnails of this image size will be regenerated, thumbnails of other image sizes will not",
+                "Name of the image size to regenerate. Repeat the flag to specify multiple. Only thumbnails of specified image size(s) will be regenerated, thumbnails of other image sizes will not",
+              isRepeatable: true,
               args: { name: "image_size" },
             },
             {
@@ -4902,9 +6617,42 @@ const completionSpec: Fig.Spec = {
                 "Only delete thumbnails for old unregistered image sizes",
             },
             {
+              name: "--update-attachment-refs",
+              description:
+                "Update references to regenerated thumbnails in post content",
+            },
+            {
               name: "--yes",
               description:
                 "Answer yes to the confirmation message. Confirmation only shows when no IDs passed as arguments",
+            },
+          ],
+        },
+        {
+          name: "replace",
+          description:
+            "Replaces the file for an existing attachment while preserving its identity",
+          args: [
+            {
+              name: "attachment-id",
+              description: "ID of the attachment whose file is to be replaced",
+            },
+            {
+              name: "file",
+              description:
+                "Path to the replacement file. Supports local paths and URLs",
+              template: "filepaths",
+            },
+          ],
+          options: [
+            {
+              name: "--skip-delete",
+              description:
+                "Skip deletion of old thumbnail files after replacement",
+            },
+            {
+              name: "--porcelain",
+              description: "Output just the attachment ID after replacement",
             },
           ],
         },
@@ -4914,28 +6662,7 @@ const completionSpec: Fig.Spec = {
       name: "menu",
       description:
         "Lists, creates, assigns, and deletes the active theme’s navigation menus",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "create",
@@ -5095,6 +6822,72 @@ const completionSpec: Fig.Spec = {
               ],
             },
             {
+              name: "add-post-type-archive",
+              description: "Adds a post type archive as a menu item",
+              args: [
+                {
+                  name: "menu",
+                  description: "The name, slug, or term ID for the menu",
+                },
+                { name: "post-type", description: "Post type slug" },
+              ],
+              options: [
+                {
+                  name: "--title",
+                  requiresSeparator: true,
+                  description: "Set a custom title for the menu item",
+                  args: { name: "title" },
+                },
+                {
+                  name: "--link",
+                  requiresSeparator: true,
+                  description: "Set a custom url for the menu item",
+                  args: { name: "link" },
+                },
+                {
+                  name: "--description",
+                  requiresSeparator: true,
+                  description: "Set a custom description for the menu item",
+                  args: { name: "description" },
+                },
+                {
+                  name: "--attr-title",
+                  requiresSeparator: true,
+                  description: "Set a custom title attribute for the menu item",
+                  args: { name: "attr-title" },
+                },
+                {
+                  name: "--target",
+                  requiresSeparator: true,
+                  description: "Set a custom link target for the menu item",
+                  args: { name: "target" },
+                },
+                {
+                  name: "--classes",
+                  requiresSeparator: true,
+                  description: "Set a custom link classes for the menu item",
+                  args: { name: "classes" },
+                },
+                {
+                  name: "--position",
+                  requiresSeparator: true,
+                  description: "Specify the position of this menu item",
+                  args: { name: "position" },
+                },
+                {
+                  name: "--parent-id",
+                  requiresSeparator: true,
+                  description:
+                    "Make this menu item a child of another menu item",
+                  args: { name: "parent-id" },
+                },
+                {
+                  name: "--porcelain",
+                  description: "Output just the new menu item id",
+                },
+              ],
+            },
+            {
               name: "add-term",
               description: "Adds a taxonomy term as a menu item",
               args: [
@@ -5175,6 +6968,31 @@ const completionSpec: Fig.Spec = {
                 isVariadic: true,
                 description: "Database ID for the menu item(s)",
               },
+            },
+            {
+              name: "get",
+              description: "Gets details about a menu item",
+              args: {
+                name: "db-id",
+                description: "Database ID for the menu item",
+              },
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Instead of returning the whole menu item, returns the value of a single field",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description:
+                    "Limit the output to specific fields. Defaults to db_id, type, title, link, position",
+                  args: { name: "fields" },
+                },
+                formatOption(["table", "csv", "json", "yaml"], "table"),
+              ],
             },
             {
               name: "list",
@@ -5358,28 +7176,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "network",
       description: "Perform network-wide operations",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "meta",
@@ -5658,28 +7455,7 @@ const completionSpec: Fig.Spec = {
       name: "option",
       description:
         "Retrieves and sets site options, including plugin and WordPress settings",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "add",
@@ -5778,7 +7554,7 @@ const completionSpec: Fig.Spec = {
               name: "--autoload",
               requiresSeparator: true,
               description:
-                "Match only autoload options when value is on, and only not-autoload option when off",
+                "Match only autoload options when value is on, and only not-autoload option when off. On WordPress 6.6 and later, options with the `auto` and `auto-on` values count as autoload options",
               args: { name: "autoload" },
             },
             {
@@ -5955,8 +7731,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--autoload",
               requiresSeparator: true,
-              description:
-                "Requires WP 4.2. Should this option be automatically loaded",
+              description: "Should this option be automatically loaded",
               args: {
                 name: "autoload",
                 suggestions: ["on", "off", "yes", "no"],
@@ -5978,28 +7753,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "package",
       description: "Lists, installs, and removes WP-CLI packages",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "browse",
@@ -6030,6 +7784,29 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "get",
+          description: "Gets information about an installed WP-CLI package",
+          args: {
+            name: "name",
+            description: "Name of the package to get information for",
+          },
+          options: [
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description:
+                "Limit the output to specific fields. Defaults to all fields",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+            {
+              name: "--skip-update-check",
+              description:
+                "Skip checking for updates. This is faster and avoids authentication issues with GitHub or Composer repositories",
+            },
+          ],
+        },
+        {
           name: "install",
           description: "Installs a WP-CLI package",
           args: {
@@ -6043,7 +7820,17 @@ const completionSpec: Fig.Spec = {
               description:
                 "Retry downloads without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
             },
+            {
+              name: "--interaction",
+              description:
+                "Control interactive mode. Use `--no-interaction` to disable prompts (interactive by default). Useful for scripting",
+            },
           ],
+        },
+        {
+          name: "is-installed",
+          description: "Checks if a given package is installed",
+          args: { name: "name", description: "The package to check" },
         },
         {
           name: "list",
@@ -6071,6 +7858,11 @@ const completionSpec: Fig.Spec = {
                 ],
               },
             },
+            {
+              name: "--skip-update-check",
+              description:
+                "Skip checking for updates. This is faster and avoids authentication issues with GitHub or Composer repositories",
+            },
           ],
         },
         {
@@ -6097,12 +7889,36 @@ const completionSpec: Fig.Spec = {
               description:
                 "Retry downloads without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
             },
+            {
+              name: "--interaction",
+              description:
+                "Control interactive prompts. Use `--no-interaction` to disable interactive questions (useful for scripting)",
+            },
           ],
         },
         {
           name: "update",
           description:
-            "Updates all installed WP-CLI packages to their latest version",
+            "Updates installed WP-CLI packages to their latest version",
+          args: {
+            name: "package-name",
+            isOptional: true,
+            isVariadic: true,
+            description:
+              "One or more package names to update. If not specified, all packages will be updated",
+          },
+          options: [
+            {
+              name: "--insecure",
+              description:
+                "Retry downloads without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
+            },
+            {
+              name: "--interaction",
+              description:
+                "Control interactive mode. Use `--no-interaction` to disable prompts (interactive by default). Useful for scripting",
+            },
+          ],
         },
       ],
     },
@@ -6110,28 +7926,7 @@ const completionSpec: Fig.Spec = {
       name: "plugin",
       description:
         "Manages plugins, including installs, activations, and updates",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "activate",
@@ -6152,6 +7947,11 @@ const completionSpec: Fig.Spec = {
               name: "--network",
               description:
                 "If set, the plugin will be activated for the entire multisite network",
+            },
+            {
+              name: "--force",
+              description:
+                "If set, deactivates and reactivates the plugin to re-run activation hooks, even if already active",
             },
           ],
         },
@@ -6244,6 +8044,36 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "check-update",
+          description: "Checks for plugin updates without performing them",
+          args: {
+            name: "plugin",
+            description: "One or more plugins to check for updates",
+            isOptional: true,
+            isVariadic: true,
+          },
+          options: [
+            {
+              name: "--all",
+              description: "If set, all plugins will be checked for updates",
+            },
+            {
+              name: "--field",
+              requiresSeparator: true,
+              description: "Prints the value of a single field for each update",
+              args: { name: "field" },
+            },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description:
+                "Limit the output to specific object fields. Defaults to name,status,version,update_version",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+          ],
+        },
+        {
           name: "deactivate",
           description: "Deactivates one or more plugins",
           args: {
@@ -6285,6 +8115,37 @@ const completionSpec: Fig.Spec = {
               description: "If set, all plugins will be deleted",
             },
             excludeOption("plugin slugs"),
+          ],
+        },
+        {
+          name: "download",
+          description:
+            "Downloads a plugin zip package without loading WordPress",
+          args: { name: "slug", description: "Slug of the plugin to download" },
+          options: [
+            {
+              name: "--target-path",
+              requiresSeparator: true,
+              description:
+                "Directory to store the downloaded zip file. Defaults to the current directory",
+              args: { name: "path", template: "folders" },
+            },
+            {
+              name: "--version",
+              requiresSeparator: true,
+              description:
+                "Version to download. Accepts a version number or `dev`",
+              args: { name: "version" },
+            },
+            {
+              name: "--force",
+              description: "Overwrite destination file if it already exists",
+            },
+            {
+              name: "--insecure",
+              description:
+                "Retry download without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
+            },
           ],
         },
         {
@@ -6332,7 +8193,7 @@ const completionSpec: Fig.Spec = {
             name: "plugin|zip|url",
             isVariadic: true,
             description:
-              "One or more plugins to install. Accepts a plugin slug, the path to a local zip file, or a URL to a remote zip file",
+              "One or more plugins to install. Accepts a plugin slug, the path to a local zip file, a URL to a remote zip file or PHP file, or a URL to a WordPress.org plugin directory",
           },
           options: [
             {
@@ -6366,6 +8227,43 @@ const completionSpec: Fig.Spec = {
               name: "--insecure",
               description:
                 "Retry downloads without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
+            },
+            {
+              name: "--with-dependencies",
+              description:
+                "If set, the command will also install all required dependencies of the plugin as specified in the 'Requires Plugins' header",
+            },
+            {
+              name: "--slug",
+              requiresSeparator: true,
+              description:
+                "Use this as the target directory name when installing from a zip file. Cannot be used when installing multiple plugins",
+              args: { name: "slug" },
+            },
+          ],
+        },
+        {
+          name: "install-dependencies",
+          description: "Installs all dependencies of an installed plugin",
+          args: {
+            name: "plugin",
+            description: "The installed plugin to get dependencies for",
+          },
+          options: [
+            {
+              name: "--activate",
+              description:
+                "If set, dependencies will be activated immediately after install",
+            },
+            {
+              name: "--activate-network",
+              description:
+                "If set, dependencies will be network activated immediately after install",
+            },
+            {
+              name: "--force",
+              description:
+                "If set, the command will overwrite any installed version of the plugin, without prompting for confirmation",
             },
           ],
         },
@@ -6431,6 +8329,7 @@ const completionSpec: Fig.Spec = {
               name: "--status",
               requiresSeparator: true,
               description: "Filter the output by plugin status",
+              isRepeatable: true,
               args: {
                 name: "status",
                 suggestions: [
@@ -6671,6 +8570,16 @@ const completionSpec: Fig.Spec = {
               description:
                 "Retry downloads without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
             },
+            {
+              name: "--auto-update-indicated",
+              description:
+                "Only update plugins where the server response indicates an automatic update. Updates to the version indicated by the server, not necessarily the latest version. Cannot be used with `--version`, `--minor`, or `--patch`",
+            },
+            {
+              name: "--include-vcs",
+              description:
+                "Include plugins that are version-controlled with a VCS (e.g. git, svn, hg). Skipped by default",
+            },
           ],
         },
         {
@@ -6720,6 +8629,10 @@ const completionSpec: Fig.Spec = {
                 "Retry downloads without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
             },
             excludeOption("plugin names"),
+            {
+              name: "--exclude-mu-plugins",
+              description: "Exclude must-use plugins from verification",
+            },
           ],
         },
       ],
@@ -6727,29 +8640,387 @@ const completionSpec: Fig.Spec = {
     {
       name: "post",
       description: "Manages posts, content, and meta",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
+        {
+          name: "block",
+          description: "Manages blocks within post content",
+          subcommands: [
+            {
+              name: "clone",
+              description: "Clones a block within a post",
+              args: [
+                { name: "id", description: "The ID of the post" },
+                {
+                  name: "source-index",
+                  description: "Index of the block to clone (0-indexed)",
+                },
+              ],
+              options: [
+                {
+                  name: "--position",
+                  requiresSeparator: true,
+                  description:
+                    "Where to insert the cloned block. Accepts 'after', 'before', 'start', 'end', or a numeric index",
+                  args: { name: "position", default: "after" },
+                },
+                {
+                  name: "--porcelain",
+                  description: "Output just the new block index",
+                },
+              ],
+            },
+            {
+              name: "count",
+              description: "Counts blocks across multiple posts",
+              args: {
+                name: "id",
+                description:
+                  "Optional post IDs. If not specified, queries all posts",
+                isOptional: true,
+                isVariadic: true,
+              },
+              options: [
+                {
+                  name: "--block",
+                  requiresSeparator: true,
+                  description: "Only count specific block type",
+                  args: { name: "block-name" },
+                },
+                {
+                  name: "--post-type",
+                  requiresSeparator: true,
+                  description:
+                    "Limit to specific post type(s). Comma-separated",
+                  args: { name: "type", default: "post,page" },
+                },
+                {
+                  name: "--post-status",
+                  requiresSeparator: true,
+                  description: "Post status to include",
+                  args: { name: "status", default: "publish" },
+                },
+                {
+                  name: "--format",
+                  requiresSeparator: true,
+                  description: "Output format",
+                  args: {
+                    name: "format",
+                    suggestions: ["table", "json", "csv", "yaml", "count"],
+                    default: "table",
+                  },
+                },
+              ],
+            },
+            {
+              name: "export",
+              description: "Exports block content to a file",
+              args: {
+                name: "id",
+                description: "The ID of the post to export blocks from",
+              },
+              options: [
+                {
+                  name: "--file",
+                  requiresSeparator: true,
+                  description:
+                    "Output file path. If not specified, outputs to STDOUT",
+                  args: { name: "file", template: "filepaths" },
+                },
+                {
+                  name: "--format",
+                  requiresSeparator: true,
+                  description: "Export format",
+                  args: {
+                    name: "format",
+                    suggestions: ["json", "yaml", "html"],
+                    default: "json",
+                  },
+                },
+                {
+                  name: "--raw",
+                  description: "Include innerHTML in JSON/YAML output",
+                },
+              ],
+            },
+            {
+              name: "extract",
+              description: "Extracts data from blocks",
+              args: { name: "id", description: "The ID of the post" },
+              options: [
+                {
+                  name: "--block",
+                  requiresSeparator: true,
+                  description: "Filter by block type",
+                  args: { name: "block-name" },
+                },
+                {
+                  name: "--index",
+                  requiresSeparator: true,
+                  description: "Get from specific block index",
+                  args: { name: "index" },
+                },
+                {
+                  name: "--attr",
+                  requiresSeparator: true,
+                  description: "Extract specific attribute value",
+                  args: { name: "attr" },
+                },
+                { name: "--content", description: "Extract innerHTML content" },
+                {
+                  name: "--format",
+                  requiresSeparator: true,
+                  description: "Output format",
+                  args: {
+                    name: "format",
+                    suggestions: ["json", "yaml", "csv", "ids"],
+                    default: "json",
+                  },
+                },
+              ],
+            },
+            {
+              name: "get",
+              description: "Gets a single block by index",
+              args: [
+                { name: "id", description: "The ID of the post" },
+                { name: "index", description: "The block index (0-indexed)" },
+              ],
+              options: [
+                { name: "--raw", description: "Include innerHTML in output" },
+                formatOption(["json", "yaml"], "json"),
+              ],
+            },
+            {
+              name: "import",
+              description: "Imports blocks from a file into a post",
+              args: {
+                name: "id",
+                description: "The ID of the post to import blocks into",
+              },
+              options: [
+                {
+                  name: "--file",
+                  requiresSeparator: true,
+                  description:
+                    "Input file path. If not specified, reads from STDIN",
+                  args: { name: "file", template: "filepaths" },
+                },
+                {
+                  name: "--position",
+                  requiresSeparator: true,
+                  description:
+                    "Where to insert imported blocks. Accepts 'start', 'end', or a numeric index",
+                  args: { name: "position", default: "end" },
+                },
+                {
+                  name: "--replace",
+                  description:
+                    "Replace all existing blocks instead of appending",
+                },
+                {
+                  name: "--porcelain",
+                  description: "Output just the number of blocks imported",
+                },
+              ],
+            },
+            {
+              name: "insert",
+              description:
+                "Inserts a block into a post at a specified position",
+              args: [
+                { name: "id", description: "The ID of the post to modify" },
+                {
+                  name: "block-name",
+                  description: "The block type name (e.g., 'core/paragraph')",
+                },
+              ],
+              options: [
+                {
+                  name: "--content",
+                  requiresSeparator: true,
+                  description: "The inner content/HTML for the block",
+                  args: { name: "content" },
+                },
+                {
+                  name: "--attrs",
+                  requiresSeparator: true,
+                  description: "Block attributes as JSON",
+                  args: { name: "attrs" },
+                },
+                {
+                  name: "--position",
+                  requiresSeparator: true,
+                  description:
+                    "Position to insert the block (0-indexed). Use 'start' or 'end'",
+                  args: { name: "position", default: "end" },
+                },
+                { name: "--porcelain", description: "Output just the post ID" },
+              ],
+            },
+            {
+              name: "list",
+              description: "Lists blocks in a post with counts",
+              args: {
+                name: "id",
+                description: "The ID of the post to analyze",
+              },
+              options: [
+                {
+                  name: "--nested",
+                  description: "Include nested/inner blocks in the list",
+                },
+                formatOption(
+                  ["table", "csv", "json", "yaml", "count"],
+                  "table"
+                ),
+              ],
+            },
+            {
+              name: "move",
+              description: "Moves a block from one position to another",
+              args: [
+                { name: "id", description: "The ID of the post" },
+                {
+                  name: "from-index",
+                  description: "Current block index (0-indexed)",
+                },
+                {
+                  name: "to-index",
+                  description: "Target position index (0-indexed)",
+                },
+              ],
+              options: [
+                { name: "--porcelain", description: "Output just the post ID" },
+              ],
+            },
+            {
+              name: "parse",
+              description: "Parses and displays the block structure of a post",
+              args: { name: "id", description: "The ID of the post to parse" },
+              options: [
+                {
+                  name: "--raw",
+                  description: "Include raw innerHTML in output",
+                },
+                formatOption(["json", "yaml"], "json"),
+              ],
+            },
+            {
+              name: "remove",
+              description: "Removes blocks from a post by name or index",
+              args: [
+                { name: "id", description: "The ID of the post to modify" },
+                {
+                  name: "block-name",
+                  description:
+                    "The block type name to remove (e.g., 'core/paragraph')",
+                  isOptional: true,
+                },
+              ],
+              options: [
+                {
+                  name: "--index",
+                  requiresSeparator: true,
+                  description:
+                    "Remove block at specific index (0-indexed). Can be comma-separated for multiple indices",
+                  args: { name: "index" },
+                },
+                {
+                  name: "--all",
+                  description: "Remove all blocks of the specified type",
+                },
+                {
+                  name: "--porcelain",
+                  description: "Output just the number of blocks removed",
+                },
+              ],
+            },
+            {
+              name: "render",
+              description: "Renders blocks from a post to HTML",
+              args: { name: "id", description: "The ID of the post to render" },
+              options: [
+                {
+                  name: "--block",
+                  requiresSeparator: true,
+                  description: "Only render blocks of this type",
+                  args: { name: "block-name" },
+                },
+              ],
+            },
+            {
+              name: "replace",
+              description: "Replaces blocks in a post",
+              args: [
+                { name: "id", description: "The ID of the post to modify" },
+                {
+                  name: "old-block-name",
+                  description: "The block type name to replace",
+                },
+                {
+                  name: "new-block-name",
+                  description: "The new block type name",
+                },
+              ],
+              options: [
+                {
+                  name: "--attrs",
+                  requiresSeparator: true,
+                  description: "New block attributes as JSON",
+                  args: { name: "attrs" },
+                },
+                {
+                  name: "--content",
+                  requiresSeparator: true,
+                  description:
+                    "New block content. Use '{content}' to preserve original content",
+                  args: { name: "content" },
+                },
+                {
+                  name: "--all",
+                  description:
+                    "Replace all matching blocks. By default, only the first match is replaced",
+                },
+                {
+                  name: "--porcelain",
+                  description: "Output just the number of blocks replaced",
+                },
+              ],
+            },
+            {
+              name: "update",
+              description: "Updates a block's attributes or content by index",
+              args: [
+                { name: "id", description: "The ID of the post" },
+                {
+                  name: "index",
+                  description: "The block index to update (0-indexed)",
+                },
+              ],
+              options: [
+                {
+                  name: "--attrs",
+                  requiresSeparator: true,
+                  description:
+                    "Block attributes as JSON. Merges with existing attributes by default",
+                  args: { name: "attrs" },
+                },
+                {
+                  name: "--content",
+                  requiresSeparator: true,
+                  description: "New innerHTML content for the block",
+                  args: { name: "content" },
+                },
+                {
+                  name: "--replace-attrs",
+                  description: "Replace all attributes instead of merging",
+                },
+                { name: "--porcelain", description: "Output just the post ID" },
+              ],
+            },
+          ],
+        },
         {
           name: "create",
           description: "Creates a new post",
@@ -6944,6 +9215,19 @@ const completionSpec: Fig.Spec = {
               args: { name: "meta_input" },
             },
             {
+              name: "--page_template",
+              requiresSeparator: true,
+              description: "Page template to use",
+              args: { name: "page_template" },
+            },
+            {
+              name: "--import_id",
+              requiresSeparator: true,
+              description:
+                "The post ID to be used when inserting a new post. If specified, must not match any existing post ID",
+              args: { name: "import_id" },
+            },
+            {
               name: "--field=value",
               insertValue: "--",
               description:
@@ -7118,9 +9402,427 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "has-block",
+          description: "Checks if a post contains a specific block type",
+          args: [
+            { name: "id", description: "The ID of the post to check" },
+            {
+              name: "block-name",
+              description:
+                "The block type name to check for (e.g., 'core/paragraph')",
+            },
+          ],
+        },
+        {
+          name: "has-blocks",
+          description: "Checks if a post contains any blocks",
+          args: { name: "id", description: "The ID of the post to check" },
+        },
+        {
           name: "list",
           description: "Gets a list of posts",
           options: [
+            {
+              name: ["--p", "--ID"],
+              requiresSeparator: true,
+              description:
+                "Filter by post ID. `--ID` is the name of the column this filters and is accepted as an alias",
+              args: { name: "id" },
+            },
+            {
+              name: ["--title", "--post_title"],
+              requiresSeparator: true,
+              description:
+                "Filter by post title, matched in full. `--post_title` is the name of the column this filters and is accepted as an alias",
+              args: { name: "title" },
+            },
+            {
+              name: ["--name", "--post_name"],
+              requiresSeparator: true,
+              description:
+                "Filter by post slug. `--post_name` is the name of the column this filters and is accepted as an alias",
+              args: { name: "slug" },
+            },
+            {
+              name: ["--author", "--post_author"],
+              requiresSeparator: true,
+              description:
+                "Filter by the ID of the post's author. `--post_author` is the name of the column this filters and is accepted as an alias",
+              args: { name: "author" },
+            },
+            {
+              name: "--author_name",
+              requiresSeparator: true,
+              description: "Filter by the 'user_nicename' of the post's author",
+              args: { name: "author_name" },
+            },
+            {
+              name: "--cat",
+              requiresSeparator: true,
+              description:
+                "Filter by category ID. Accepts a comma-separated list to match any of them, and a negative ID excludes that category instead",
+              args: { name: "cat" },
+            },
+            {
+              name: "--category_name",
+              requiresSeparator: true,
+              description: "Filter by category slug",
+              args: { name: "category_name" },
+            },
+            {
+              name: "--tag",
+              requiresSeparator: true,
+              description:
+                "Filter by tag slug. Accepts a comma-separated list to match any of them, or a '+'-separated list to require all of them",
+              args: { name: "tag" },
+            },
+            {
+              name: "--post_type",
+              requiresSeparator: true,
+              description:
+                "Filter by post type. Defaults to 'post'. Accepts a comma-separated list, or 'any' for every type registered without 'exclude_from_search'",
+              args: { name: "post_type" },
+            },
+            {
+              name: "--post_status",
+              requiresSeparator: true,
+              description:
+                "Filter by post status. Defaults to 'any', which is every status registered without 'exclude_from_search' - so trashed and auto-draft posts are left out until asked for by name, e.g. `--post_status=trash`",
+              args: { name: "post_status" },
+            },
+            {
+              name: "--post_parent",
+              requiresSeparator: true,
+              description: "Filter by the ID of the parent post",
+              args: { name: "post_parent" },
+            },
+            {
+              name: "--post_mime_type",
+              requiresSeparator: true,
+              description: "Filter by MIME type. Only attachments carry one",
+              args: { name: "post_mime_type" },
+            },
+            {
+              name: "--menu_order",
+              requiresSeparator: true,
+              description: "Filter by menu order",
+              args: { name: "menu_order" },
+            },
+            {
+              name: "--comment_status",
+              requiresSeparator: true,
+              description:
+                "Filter by comment status. Accepts 'open' or 'closed'",
+              args: { name: "comment_status" },
+            },
+            {
+              name: "--ping_status",
+              requiresSeparator: true,
+              description: "Filter by ping status. Accepts 'open' or 'closed'",
+              args: { name: "ping_status" },
+            },
+            {
+              name: "--comment_count",
+              requiresSeparator: true,
+              description: "Filter by number of comments",
+              args: { name: "comment_count" },
+            },
+            {
+              name: "--s",
+              requiresSeparator: true,
+              description: "Only list the posts matching this search term",
+              args: { name: "string" },
+            },
+            {
+              name: "--year",
+              requiresSeparator: true,
+              description: "Filter by four-digit year, e.g. 2024",
+              args: { name: "year" },
+            },
+            {
+              name: "--monthnum",
+              requiresSeparator: true,
+              description: "Filter by month number, 1 to 12",
+              args: { name: "monthnum" },
+            },
+            {
+              name: "--day",
+              requiresSeparator: true,
+              description: "Filter by day of the month, 1 to 31",
+              args: { name: "day" },
+            },
+            {
+              name: "--hour",
+              requiresSeparator: true,
+              description: "Filter by hour, 0 to 23",
+              args: { name: "hour" },
+            },
+            {
+              name: "--minute",
+              requiresSeparator: true,
+              description: "Filter by minute, 0 to 59",
+              args: { name: "minute" },
+            },
+            {
+              name: "--second",
+              requiresSeparator: true,
+              description: "Filter by second, 0 to 59",
+              args: { name: "second" },
+            },
+            {
+              name: "--m",
+              requiresSeparator: true,
+              description: "Filter by year and month together, e.g. 202401",
+              args: { name: "yearmonth" },
+            },
+            {
+              name: "--w",
+              requiresSeparator: true,
+              description: "Filter by week of the year, 0 to 53",
+              args: { name: "week" },
+            },
+            {
+              name: "--meta_key",
+              requiresSeparator: true,
+              description:
+                "Filter by posts having this meta key. Pair it with `--meta_value` to filter on the value as well",
+              args: { name: "meta_key" },
+            },
+            {
+              name: "--meta_value",
+              requiresSeparator: true,
+              description:
+                "Filter by this meta value. Needs `--meta_key` to say which key it belongs to",
+              args: { name: "meta_value" },
+            },
+            {
+              name: "--orderby",
+              requiresSeparator: true,
+              description:
+                "Order the results by this field. Accepts what WP_Query accepts, e.g. 'date', 'title', 'ID', 'menu_order', 'rand', or 'meta_value' alongside `--meta_key`",
+              args: { name: "orderby" },
+            },
+            {
+              name: "--order",
+              requiresSeparator: true,
+              description: "Direction to order by. Accepts 'ASC' or 'DESC'",
+              args: { name: "order" },
+            },
+            {
+              name: "--post__in",
+              requiresSeparator: true,
+              description:
+                "Only list the posts with these IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--post__not_in",
+              requiresSeparator: true,
+              description: "Exclude the posts with these IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--post_name__in",
+              requiresSeparator: true,
+              description:
+                "Only list the posts with these slugs (comma-separated). Unlike `--name` this is not a single-post query, so it reaches drafts as well",
+              args: { name: "slugs" },
+            },
+            {
+              name: "--post_parent__in",
+              requiresSeparator: true,
+              description:
+                "Only list the posts whose parent is one of these IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--post_parent__not_in",
+              requiresSeparator: true,
+              description:
+                "Exclude the posts whose parent is one of these IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--author__in",
+              requiresSeparator: true,
+              description:
+                "Only list the posts by these author IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--author__not_in",
+              requiresSeparator: true,
+              description:
+                "Exclude the posts by these author IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--category__in",
+              requiresSeparator: true,
+              description:
+                "Only list the posts in these category IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--category__and",
+              requiresSeparator: true,
+              description:
+                "Only list the posts in all of these category IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--category__not_in",
+              requiresSeparator: true,
+              description:
+                "Exclude the posts in these category IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--tag_id",
+              requiresSeparator: true,
+              description: "Filter by tag ID",
+              args: { name: "tag_id" },
+            },
+            {
+              name: "--tag__in",
+              requiresSeparator: true,
+              description:
+                "Only list the posts with these tag IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--tag__and",
+              requiresSeparator: true,
+              description:
+                "Only list the posts with all of these tag IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--tag__not_in",
+              requiresSeparator: true,
+              description:
+                "Exclude the posts with these tag IDs (comma-separated)",
+              args: { name: "ids" },
+            },
+            {
+              name: "--tag_slug__in",
+              requiresSeparator: true,
+              description:
+                "Only list the posts with these tag slugs (comma-separated)",
+              args: { name: "slugs" },
+            },
+            {
+              name: "--tag_slug__and",
+              requiresSeparator: true,
+              description:
+                "Only list the posts with all of these tag slugs (comma-separated)",
+              args: { name: "slugs" },
+            },
+            {
+              name: "--page_id",
+              requiresSeparator: true,
+              description:
+                "Filter by page ID. Needs `--post_type=page` to match anything",
+              args: { name: "page_id" },
+            },
+            {
+              name: "--pagename",
+              requiresSeparator: true,
+              description:
+                "Filter by page slug. Needs `--post_type=page` to match anything",
+              args: { name: "pagename" },
+            },
+            {
+              name: "--attachment_id",
+              requiresSeparator: true,
+              description:
+                "Filter by attachment ID. Needs `--post_type=attachment` to match anything",
+              args: { name: "attachment_id" },
+            },
+            {
+              name: "--date_query",
+              requiresSeparator: true,
+              description:
+                "Filter by a date query, given as JSON. See WP_Date_Query",
+              args: { name: "json" },
+            },
+            {
+              name: "--meta_query",
+              requiresSeparator: true,
+              description:
+                "Filter by a meta query, given as JSON. See WP_Meta_Query",
+              args: { name: "json" },
+            },
+            {
+              name: "--tax_query",
+              requiresSeparator: true,
+              description:
+                "Filter by a taxonomy query, given as JSON. See WP_Tax_Query",
+              args: { name: "json" },
+            },
+            {
+              name: "--meta_compare",
+              requiresSeparator: true,
+              description:
+                "Operator to test `--meta_value` with, e.g. '=', '!=', '>' or 'LIKE'",
+              args: { name: "meta_compare" },
+            },
+            {
+              name: "--sentence",
+              requiresSeparator: true,
+              description:
+                "Match `--s` as one phrase rather than as separate words. Accepts 1 or 0",
+              args: { name: "sentence" },
+            },
+            {
+              name: "--exact",
+              requiresSeparator: true,
+              description:
+                "Match `--s` against the whole column rather than part of it. Accepts 1 or 0",
+              args: { name: "exact" },
+            },
+            {
+              name: "--search_columns",
+              requiresSeparator: true,
+              description:
+                "Comma-separated list of columns `--s` looks in. Accepts 'post_title', 'post_excerpt' and 'post_content'. Needs WordPress 6.2 or later",
+              args: { name: "columns" },
+            },
+            {
+              name: "--perm",
+              requiresSeparator: true,
+              description:
+                "Filter by what the current user may do with the post. Accepts 'readable' or 'editable'; pair it with the global `--user` argument, since WP-CLI is no user by default",
+              args: { name: "perm" },
+            },
+            {
+              name: "--posts_per_page",
+              requiresSeparator: true,
+              description:
+                "How many posts to return. Defaults to -1, meaning every post",
+              args: { name: "number" },
+            },
+            {
+              name: "--paged",
+              requiresSeparator: true,
+              description:
+                "Which page of results to return, counted in `--posts_per_page` steps",
+              args: { name: "paged" },
+            },
+            {
+              name: "--offset",
+              requiresSeparator: true,
+              description:
+                "How many posts to skip. Needs `--posts_per_page` set to something other than -1, which otherwise takes precedence",
+              args: { name: "offset" },
+            },
+            {
+              name: "--nopaging",
+              requiresSeparator: true,
+              description:
+                "Return every post, ignoring `--posts_per_page`. Accepts 1 or 0",
+              args: { name: "nopaging" },
+            },
             {
               name: "--field=value",
               insertValue: "--",
@@ -7499,6 +10201,73 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "revision",
+          description: "Manages post revisions",
+          subcommands: [
+            {
+              name: "diff",
+              description: "Shows the difference between two revisions",
+              args: [
+                {
+                  name: "from",
+                  description: "The 'from' revision ID or post ID",
+                },
+                {
+                  name: "to",
+                  description:
+                    "The 'to' revision ID or post ID. If not provided, compares with the current post",
+                  isOptional: true,
+                },
+              ],
+              options: [
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Compare specific field(s). Default: post_content",
+                  args: { name: "field" },
+                },
+              ],
+            },
+            {
+              name: "prune",
+              description: "Deletes old post revisions",
+              args: {
+                name: "post-id",
+                description:
+                  "One or more post IDs to prune revisions for. If not provided, prunes revisions for all posts",
+                isOptional: true,
+                isVariadic: true,
+              },
+              options: [
+                {
+                  name: "--latest",
+                  requiresSeparator: true,
+                  description:
+                    "Keep only the latest N revisions per post. Older revisions will be deleted",
+                  args: { name: "limit" },
+                },
+                {
+                  name: "--earliest",
+                  requiresSeparator: true,
+                  description:
+                    "Keep only the earliest N revisions per post. Newer revisions will be deleted",
+                  args: { name: "limit" },
+                },
+                { name: "--yes", description: "Skip confirmation prompt" },
+              ],
+            },
+            {
+              name: "restore",
+              description: "Restores a post revision",
+              args: {
+                name: "revision_id",
+                description: "The revision ID to restore",
+              },
+            },
+          ],
+        },
+        {
           name: "term",
           description: "Adds, updates, removes, and lists post terms",
           subcommands: [
@@ -7622,7 +10391,7 @@ const completionSpec: Fig.Spec = {
                   isOptional: true,
                   isVariadic: true,
                   description:
-                    "The name of the term or terms to be removed from the object",
+                    "The slug of the term or terms to be removed from the object",
                 },
               ],
               options: [
@@ -7869,6 +10638,12 @@ const completionSpec: Fig.Spec = {
               args: { name: "meta_input" },
             },
             {
+              name: "--page_template",
+              requiresSeparator: true,
+              description: "Page template to use",
+              args: { name: "page_template" },
+            },
+            {
               name: "--field",
               requiresSeparator: true,
               description: "One or more fields to update. See wp_insert_post()",
@@ -7893,28 +10668,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "post-type",
       description: "Retrieves details on the site’s registered post types",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "get",
@@ -7998,29 +10752,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "profile",
-      description: "",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      description: "Quickly identify what's slow with WordPress",
+      options: [...globalParameters],
       subcommands: [
         {
           name: "eval",
@@ -8035,7 +10768,7 @@ const completionSpec: Fig.Spec = {
               requiresSeparator: true,
               description:
                 "Focus on key metrics for all hooks, or callbacks on a specific hook",
-              args: { name: "hook" },
+              args: { name: "hook", isOptional: true },
             },
             {
               name: "--fields",
@@ -8088,7 +10821,7 @@ const completionSpec: Fig.Spec = {
               requiresSeparator: true,
               description:
                 "Focus on key metrics for all hooks, or callbacks on a specific hook",
-              args: { name: "hook" },
+              args: { name: "hook", isOptional: true },
             },
             {
               name: "--fields",
@@ -8198,6 +10931,63 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "queries",
+          description: "Profile database queries and their execution time",
+          options: [
+            {
+              name: "--url",
+              requiresSeparator: true,
+              description:
+                "Execute a request against a specified URL. Defaults to the home URL",
+              args: { name: "url" },
+            },
+            {
+              name: "--hook",
+              requiresSeparator: true,
+              description:
+                "Filter queries to only show those executed during a specific hook",
+              args: { name: "hook" },
+            },
+            {
+              name: "--callback",
+              requiresSeparator: true,
+              description:
+                "Filter queries to only show those executed by a specific callback",
+              args: { name: "callback" },
+            },
+            {
+              name: "--time_threshold",
+              requiresSeparator: true,
+              description:
+                "Filter queries to only show those that took longer than or equal to a certain number of seconds",
+              args: { name: "seconds" },
+            },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description: "Limit the output to specific fields",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "json", "yaml", "csv"], "table"),
+            {
+              name: "--order",
+              requiresSeparator: true,
+              description: "Ascending or Descending order",
+              args: {
+                name: "order",
+                suggestions: ["ASC", "DESC"],
+                default: "ASC",
+              },
+            },
+            {
+              name: "--orderby",
+              requiresSeparator: true,
+              description: "Set orderby which field",
+              args: { name: "fields" },
+            },
+          ],
+        },
+        {
           name: "stage",
           description:
             "Profile each stage of the WordPress load process (bootstrap, main_query, template)",
@@ -8266,28 +11056,7 @@ const completionSpec: Fig.Spec = {
       name: "rewrite",
       description:
         "Lists or flushes the site’s rewrite rules, updates the permalink structure",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "flush",
@@ -8374,28 +11143,7 @@ const completionSpec: Fig.Spec = {
       name: "role",
       description:
         "Manages user roles, including creating new roles and resetting to defaults",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "create",
@@ -8490,28 +11238,7 @@ const completionSpec: Fig.Spec = {
       name: "scaffold",
       description:
         "Generates code for post types, taxonomies, plugins, child themes, etc",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "block",
@@ -8796,7 +11523,7 @@ const completionSpec: Fig.Spec = {
           description: "Generates PHP code for registering a custom taxonomy",
           args: {
             name: "slug",
-            description: "The internal name of taxonomy",
+            description: "The internal name of the taxonomy",
           },
           options: [
             {
@@ -8938,10 +11665,12 @@ const completionSpec: Fig.Spec = {
       args: [
         {
           name: "old",
+          isOptional: true,
           description: "A string to search for within the database",
         },
         {
           name: "new",
+          isOptional: true,
           description:
             "Replace instances of the first string with this new string",
         },
@@ -8979,7 +11708,7 @@ const completionSpec: Fig.Spec = {
           requiresSeparator: true,
           description:
             "Write transformed data as SQL file instead of saving replacements to the database. If <file> is not supplied, will output to STDOUT",
-          args: { name: "file" },
+          args: { name: "file", isOptional: true, template: "filepaths" },
         },
         {
           name: "--export_insert_size",
@@ -9002,20 +11731,20 @@ const completionSpec: Fig.Spec = {
           name: "--skip-columns",
           requiresSeparator: true,
           description:
-            "Do not perform the replacement on specific columns. Use commas to specify multiple columns",
+            'Do not perform the replacement on specific columns. Use commas to specify multiple columns. Table-qualified column names ("table.column") are supported to apply the skip to a specific table only',
           args: { name: "columns" },
         },
         {
           name: "--include-columns",
           requiresSeparator: true,
           description:
-            "Perform the replacement on specific columns. Use commas to specify multiple columns",
+            'Perform the replacement on specific columns. Use commas to specify multiple columns. Table-qualified column names ("table.column") are supported to apply the inclusion to a specific table only',
           args: { name: "columns" },
         },
         {
           name: "--precise",
           description:
-            "Force the use of PHP (instead of SQL) which is more thorough, but slower",
+            "Force the use of PHP (instead of SQL) for all columns. By default, the command uses fast SQL queries, but automatically switches to PHP for columns containing serialized data. Use this flag to ensure PHP processes all columns, which is slower but handles complex serialized data structures more reliably",
         },
         {
           name: "--recurse-objects",
@@ -9098,32 +11827,34 @@ const completionSpec: Fig.Spec = {
             "For logging, number of characters to display after the old match and the new replacement. Default 40. Ignored if not logging",
           args: { name: "num" },
         },
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+        ...globalParameters,
+        {
+          name: "--old",
+          requiresSeparator: true,
+          description:
+            "An alternative way to specify the search string. Use this when the search string starts with '--' (e.g., --old='--some-text')",
+          args: { name: "value" },
+        },
+        {
+          name: "--new",
+          requiresSeparator: true,
+          description:
+            "An alternative way to specify the replacement string. Use this when the replacement string starts with '--' (e.g., --new='--other-text') or is empty",
+          args: { name: "value" },
+        },
       ],
     },
     {
       name: "server",
       description:
         "Launches PHP’s built-in web server for a specific WordPress installation",
+      args: {
+        name: "passthrough",
+        isOptional: true,
+        isVariadic: true,
+        description:
+          "Optional arguments to pass to the PHP binary. Any arguments after `--` will be passed through to the `php` command",
+      },
       options: [
         {
           name: "--host",
@@ -9156,26 +11887,12 @@ const completionSpec: Fig.Spec = {
           description: "Config the server with a specific .ini file",
           args: { name: "file" },
         },
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+        {
+          name: "--adapt-scheme",
+          description:
+            "Replace HTTPS URLs matching the original site URL with HTTP in server responses. Useful when the site is configured with HTTPS but the development server runs on HTTP",
+        },
+        ...globalParameters,
       ],
     },
     {
@@ -9188,58 +11905,58 @@ const completionSpec: Fig.Spec = {
           description:
             "Force the use of WP-CLI’s built-in PHP REPL, even if the Boris or PsySH PHP REPLs are available",
         },
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
+        {
+          name: "--watch",
+          requiresSeparator: true,
+          description:
+            "Watch a file or directory for changes and automatically restart the shell. Only works with the built-in REPL (--basic)",
+          args: { name: "path" },
+        },
+        {
+          name: "--hook",
+          requiresSeparator: true,
+          description:
+            "Ensure that a specific WordPress action hook has fired before starting the shell. This validates that the preconditions associated with that hook are met. Only hooks that have already been triggered can be used (e.g., init, plugins_loaded, wp_loaded)",
+          args: { name: "hook" },
+        },
+        ...globalParameters,
       ],
     },
     {
       name: "sidebar",
       description: "Lists registered sidebars",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
+        {
+          name: "exists",
+          description: "Check if a sidebar exists",
+          args: { name: "id", description: "The sidebar ID" },
+        },
+        {
+          name: "get",
+          description: "Get details about a specific sidebar",
+          args: { name: "id", description: "The sidebar ID" },
+          options: [
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description: "Limit the output to specific object fields",
+              args: { name: "fields" },
+            },
+            formatOption(
+              ["table", "csv", "json", "ids", "count", "yaml"],
+              "table"
+            ),
+          ],
+        },
         {
           name: "list",
           description: "Lists registered sidebars",
           options: [
+            {
+              name: "--inactive",
+              description: "If set, only inactive sidebars will be listed",
+            },
             {
               name: "--fields",
               requiresSeparator: true,
@@ -9270,28 +11987,7 @@ const completionSpec: Fig.Spec = {
       name: "site",
       description:
         "Creates, deletes, empties, moderates, and lists one or more sites on a multisite installation",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "activate",
@@ -9321,11 +12017,17 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--slug",
-              isRequired: true,
               requiresSeparator: true,
               description:
-                "Path for the new site. Subdomain on subdomain installs, directory on subdirectory installs",
+                "Path for the new site. Subdomain on subdomain installs, directory on subdirectory installs. Required if --site-url is not provided",
               args: { name: "slug" },
+            },
+            {
+              name: "--site-url",
+              requiresSeparator: true,
+              description:
+                "Full URL for the new site. Use this to specify a custom domain instead of the auto-generated one. For subdomain installs, this allows you to use a different base domain (e.g., 'http://site.example.com' instead of 'http://site.main.example.com'). For subdirectory installs, this allows you to use a different path. If provided, --slug is optional and will be derived from the URL. If both --slug and --site-url are provided, --slug will be used as the base for internal operations (like user creation), while the domain/path from --site-url will be used for the actual site URL",
+              args: { name: "url" },
             },
             {
               name: "--title",
@@ -9395,12 +12097,17 @@ const completionSpec: Fig.Spec = {
               description:
                 "Delete the blog from the list, but don’t drop it’s tables",
             },
+            {
+              name: "--delete-tables-with-prefix",
+              description:
+                "Delete all tables with the site's database table prefix after deleting the site",
+            },
           ],
         },
         {
           name: "empty",
           description:
-            "Empties a site of its content (posts, comments, terms, and meta)",
+            "Empties a site of its content (posts, comments, terms, links, and meta)",
           options: [
             {
               name: "--uploads",
@@ -9454,19 +12161,47 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "get",
+          description: "Gets details about a site in a multisite installation",
+          args: {
+            name: "site",
+            description:
+              "Site ID or URL of the site to get. For subdirectory sites, use the full URL (e.g., http://example.com/subdir/)",
+          },
+          options: [
+            {
+              name: "--field",
+              requiresSeparator: true,
+              description:
+                "Instead of returning the whole site, returns the value of a single field",
+              args: { name: "field" },
+            },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description:
+                "Limit the output to specific fields. Defaults to all fields",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+          ],
+        },
+        {
           name: "list",
           description: "Lists all sites in a multisite installation",
           options: [
             {
-              name: "--network",
+              name: ["--network", "--site_id", "--network_id"],
               requiresSeparator: true,
-              description: "The network to which the sites belong",
+              description:
+                "The network to which the sites belong. `--site_id` is the name of the column this filters, `--network_id` is WP_Site_Query's name for it, and both are accepted as aliases. `--network` wins when more than one is given",
               args: { name: "id" },
             },
             {
               name: "--field=value",
               insertValue: "--",
-              description: "The serialization format for the value",
+              description:
+                "Filter by one or more fields (see 'Available Fields' section), or pass any other argument accepted by WP_Site_Query",
             },
             {
               name: "--site__in",
@@ -9476,10 +12211,252 @@ const completionSpec: Fig.Spec = {
               args: { name: "value" },
             },
             {
+              name: "--site__not_in",
+              requiresSeparator: true,
+              description:
+                "Exclude the sites with these blog_id values (comma-separated)",
+              args: { name: "value" },
+            },
+            {
               name: "--site_user",
               requiresSeparator: true,
               description: "Only list the sites with this user",
               args: { name: "value" },
+            },
+            {
+              name: "--site-path",
+              requiresSeparator: true,
+              description:
+                "Filter by path. Avoids conflict with the global `--path` parameter",
+              args: { name: "path" },
+            },
+            {
+              name: "--path__in",
+              requiresSeparator: true,
+              description:
+                "Only list the sites with these paths (comma-separated)",
+              args: { name: "value" },
+            },
+            {
+              name: "--path__not_in",
+              requiresSeparator: true,
+              description:
+                "Exclude the sites with these paths (comma-separated)",
+              args: { name: "value" },
+            },
+            {
+              name: ["--blog_id", "--ID"],
+              requiresSeparator: true,
+              description:
+                "Filter by site ID. `--ID` is WP_Site_Query's name for the same filter and is accepted as an alias",
+              args: { name: "blog_id" },
+            },
+            {
+              name: "--network__in",
+              requiresSeparator: true,
+              description:
+                "Only list the sites belonging to these network IDs (comma-separated)",
+              args: { name: "value" },
+            },
+            {
+              name: "--network__not_in",
+              requiresSeparator: true,
+              description:
+                "Exclude the sites belonging to these network IDs (comma-separated)",
+              args: { name: "value" },
+            },
+            {
+              name: "--domain",
+              requiresSeparator: true,
+              description: "Filter by domain",
+              args: { name: "domain" },
+            },
+            {
+              name: "--domain__in",
+              requiresSeparator: true,
+              description:
+                "Only list the sites with these domains (comma-separated)",
+              args: { name: "value" },
+            },
+            {
+              name: "--domain__not_in",
+              requiresSeparator: true,
+              description:
+                "Exclude the sites with these domains (comma-separated)",
+              args: { name: "value" },
+            },
+            {
+              name: "--registered",
+              requiresSeparator: true,
+              description:
+                "Filter by the date the site was registered. Accepts a timestamp or a date; a value carrying no time of day matches that whole day",
+              args: { name: "date" },
+            },
+            {
+              name: "--last_updated",
+              requiresSeparator: true,
+              description:
+                "Filter by the date the site was last updated. Accepts a timestamp or a date; a value carrying no time of day matches that whole day",
+              args: { name: "date" },
+            },
+            {
+              name: "--public",
+              requiresSeparator: true,
+              description:
+                "Filter by whether the site is public. Accepts 1 or 0",
+              args: { name: "public" },
+            },
+            {
+              name: "--archived",
+              requiresSeparator: true,
+              description:
+                "Filter by whether the site is archived. Accepts 1 or 0",
+              args: { name: "archived" },
+            },
+            {
+              name: "--mature",
+              requiresSeparator: true,
+              description:
+                "Filter by whether the site is flagged as mature. Accepts 1 or 0",
+              args: { name: "mature" },
+            },
+            {
+              name: "--spam",
+              requiresSeparator: true,
+              description:
+                "Filter by whether the site is flagged as spam. Accepts 1 or 0",
+              args: { name: "spam" },
+            },
+            {
+              name: "--deleted",
+              requiresSeparator: true,
+              description:
+                "Filter by whether the site is flagged as deleted. Accepts 1 or 0",
+              args: { name: "deleted" },
+            },
+            {
+              name: "--lang_id",
+              requiresSeparator: true,
+              description: "Filter by language ID",
+              args: { name: "lang_id" },
+            },
+            {
+              name: "--lang__in",
+              requiresSeparator: true,
+              description:
+                "Only list the sites with these language IDs (comma-separated)",
+              args: { name: "value" },
+            },
+            {
+              name: "--lang__not_in",
+              requiresSeparator: true,
+              description:
+                "Exclude the sites with these language IDs (comma-separated)",
+              args: { name: "value" },
+            },
+            {
+              name: "--search",
+              requiresSeparator: true,
+              description:
+                "Only list the sites matching this search term. Searches the domain and path columns unless `--search_columns` narrows it",
+              args: { name: "string" },
+            },
+            {
+              name: "--search_columns",
+              requiresSeparator: true,
+              description:
+                "Comma-separated list of columns `--search` looks in. Accepts 'domain' and 'path'",
+              args: { name: "columns" },
+            },
+            {
+              name: "--meta_key",
+              requiresSeparator: true,
+              description:
+                "Filter by this site meta key. The site meta arguments need WordPress 5.1 or later, which is where multisite gained the table they read",
+              args: { name: "meta_key" },
+            },
+            {
+              name: "--meta_value",
+              requiresSeparator: true,
+              description:
+                "Filter by this site meta value. Used together with `--meta_key`",
+              args: { name: "meta_value" },
+            },
+            {
+              name: "--meta_compare",
+              requiresSeparator: true,
+              description:
+                "Operator to test the meta value against. Accepts the operators WP_Meta_Query supports, such as '=', '!=', 'LIKE' or 'IN'",
+              args: { name: "meta_compare" },
+            },
+            {
+              name: "--meta_type",
+              requiresSeparator: true,
+              description:
+                "Cast the meta value to this type, such as 'NUMERIC' or 'DATE'",
+              args: { name: "meta_type" },
+            },
+            {
+              name: "--meta_query",
+              requiresSeparator: true,
+              description:
+                "A WP_Meta_Query clause list, as JSON, for conditions the meta_* arguments above cannot express",
+              args: { name: "meta_query" },
+            },
+            {
+              name: "--date_query",
+              requiresSeparator: true,
+              description:
+                "A WP_Date_Query clause list, as JSON, for ranges `--registered` and `--last_updated` cannot express. Giving those as well narrows this further rather than replacing it",
+              args: { name: "date_query" },
+            },
+            {
+              name: "--number",
+              requiresSeparator: true,
+              description: "Limit the number of sites returned",
+              args: { name: "number" },
+            },
+            {
+              name: "--offset",
+              requiresSeparator: true,
+              description:
+                "Number of sites to skip. Used together with `--number`",
+              args: { name: "offset" },
+            },
+            {
+              name: "--no_found_rows",
+              requiresSeparator: true,
+              description:
+                "Whether to skip counting the total rows the query matches. Accepts 1 or 0",
+              args: { name: "no_found_rows" },
+            },
+            {
+              name: "--update_site_cache",
+              requiresSeparator: true,
+              description:
+                "Whether to prime the object cache with the sites found. Accepts 1 or 0. Turning it off saves work when listing a large network once",
+              args: { name: "update_site_cache" },
+            },
+            {
+              name: "--update_site_meta_cache",
+              requiresSeparator: true,
+              description:
+                "Whether to prime the object cache with the site meta of the sites found. Accepts 1 or 0",
+              args: { name: "update_site_meta_cache" },
+            },
+            {
+              name: "--orderby",
+              requiresSeparator: true,
+              description:
+                "Order the results by this field, such as 'blog_id', 'domain', 'path', 'registered', 'last_updated' or 'site__in'",
+              args: { name: "field" },
+            },
+            {
+              name: "--order",
+              requiresSeparator: true,
+              description:
+                "Whether to order the results ascending or descending",
+              args: { name: "order", suggestions: ["asc", "desc"] },
             },
             {
               name: "--field",
@@ -10034,7 +13011,8 @@ const completionSpec: Fig.Spec = {
           description: "Marks one or more sites as spam",
           args: {
             name: "id",
-            description: "One or more IDs of sites to set as spam",
+            description:
+              "One or more IDs of sites to be marked as spam. If not provided, you must set the --slug parameter",
             isOptional: true,
             isVariadic: true,
           },
@@ -10084,31 +13062,67 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "site-health",
+      description: "Manage Site Health",
+      options: [...globalParameters],
+      subcommands: [
+        {
+          name: "check",
+          description: "Run site health checks",
+          options: [
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description: "Limit the output to specific fields",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+          ],
+        },
+        {
+          name: "info",
+          description: "Displays site health info",
+          args: {
+            name: "section",
+            description: "Section slug",
+            isOptional: true,
+          },
+          options: [
+            { name: "--all", description: "Displays info for all sections" },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description: "Limit the output to specific fields",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+            {
+              name: "--private",
+              description: "Display private fields. Disabled by default",
+            },
+          ],
+        },
+        {
+          name: "list-info-sections",
+          description: "List site health info sections",
+          options: [
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description: "Limit the output to specific fields",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+          ],
+        },
+        { name: "status", description: "Check site health status" },
+      ],
+    },
+    {
       name: "super-admin",
       description:
         "Lists, adds, or removes super admin users on a multisite installation",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "add",
@@ -10156,28 +13170,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "taxonomy",
       description: "Retrieves information about registered taxonomies",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "get",
@@ -10263,28 +13256,7 @@ const completionSpec: Fig.Spec = {
       name: "term",
       description:
         "Manages taxonomy terms and term meta, with create, delete, and list commands",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "create",
@@ -10398,7 +13370,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "term",
-              description: "ID or slug of term to get",
+              description: "ID or slug of the term to get",
             },
           ],
           options: [
@@ -10791,6 +13763,23 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "prune",
+          description:
+            "Removes terms with 0 or 1 published posts from one or more taxonomies",
+          args: {
+            name: "taxonomy",
+            description: "One or more taxonomies to prune",
+            isVariadic: true,
+          },
+          options: [
+            {
+              name: "--dry-run",
+              description:
+                "Preview the terms to be pruned, without actually deleting them",
+            },
+          ],
+        },
+        {
           name: "recount",
           description: "Recalculates number of posts assigned to each term",
           args: {
@@ -10854,28 +13843,7 @@ const completionSpec: Fig.Spec = {
       name: "theme",
       description:
         "Manages themes, including installs, activations, and updates",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "activate",
@@ -10974,6 +13942,36 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "check-update",
+          description: "Checks for theme updates without performing them",
+          args: {
+            name: "theme",
+            description: "One or more themes to check for updates",
+            isOptional: true,
+            isVariadic: true,
+          },
+          options: [
+            {
+              name: "--all",
+              description: "If set, all themes will be checked for updates",
+            },
+            {
+              name: "--field",
+              requiresSeparator: true,
+              description: "Prints the value of a single field for each update",
+              args: { name: "field" },
+            },
+            {
+              name: "--fields",
+              requiresSeparator: true,
+              description:
+                "Limit the output to specific object fields. Defaults to name,status,version,update_version",
+              args: { name: "fields" },
+            },
+            formatOption(["table", "csv", "json", "yaml"], "table"),
+          ],
+        },
+        {
           name: ["delete", "uninstall"],
           description: "Deletes one or more themes",
           args: {
@@ -11006,6 +14004,37 @@ const completionSpec: Fig.Spec = {
               name: "--network",
               description:
                 "If set, the theme is disabled on the network level. Note that individual sites may still have this theme enabled if it was enabled for them independently",
+            },
+          ],
+        },
+        {
+          name: "download",
+          description:
+            "Downloads a theme zip package without loading WordPress",
+          args: { name: "slug", description: "Slug of the theme to download" },
+          options: [
+            {
+              name: "--target-path",
+              requiresSeparator: true,
+              description:
+                "Directory to store the downloaded zip file. Defaults to the current directory",
+              args: { name: "path", template: "folders" },
+            },
+            {
+              name: "--version",
+              requiresSeparator: true,
+              description:
+                "Version to download. Accepts a version number or `dev`",
+              args: { name: "version" },
+            },
+            {
+              name: "--force",
+              description: "Overwrite destination file if it already exists",
+            },
+            {
+              name: "--insecure",
+              description:
+                "Retry download without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
             },
           ],
         },
@@ -11074,7 +14103,7 @@ const completionSpec: Fig.Spec = {
             name: "theme|zip|url",
             isVariadic: true,
             description:
-              "One or more themes to install. Accepts a theme slug, the path to a local zip file, or a URL to a remote zip file",
+              "One or more themes to install. Accepts a theme slug, the path to a local zip file, a URL to a remote zip file, or a URL to a WordPress.org theme directory",
           },
           options: [
             {
@@ -11104,6 +14133,13 @@ const completionSpec: Fig.Spec = {
               description:
                 "Retry downloads without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
             },
+            {
+              name: "--slug",
+              requiresSeparator: true,
+              description:
+                "Use this as the target directory name when installing from a zip file. Cannot be used when installing multiple themes",
+              args: { name: "slug" },
+            },
           ],
         },
         {
@@ -11111,7 +14147,7 @@ const completionSpec: Fig.Spec = {
           description: "Checks if a given theme is active",
           args: {
             name: "theme",
-            description: "The plugin to check",
+            description: "The theme to check",
           },
         },
         {
@@ -11119,7 +14155,7 @@ const completionSpec: Fig.Spec = {
           description: "Checks if a given theme is installed",
           args: {
             name: "theme",
-            description: "The plugin to check",
+            description: "The theme to check",
           },
         },
         {
@@ -11162,6 +14198,7 @@ const completionSpec: Fig.Spec = {
               name: "--status",
               requiresSeparator: true,
               description: "Filter the output by theme status",
+              isRepeatable: true,
               args: {
                 name: "status",
                 suggestions: [
@@ -11457,6 +14494,16 @@ const completionSpec: Fig.Spec = {
               description:
                 "Retry downloads without certificate validation if TLS handshake fails. Note: This makes the request vulnerable to a MITM attack",
             },
+            {
+              name: "--auto-update-indicated",
+              description:
+                "Only update themes where the server response indicates an automatic update. Updates to the version indicated by the server, not necessarily the latest version. Cannot be used with `--version`, `--minor`, or `--patch`",
+            },
+            {
+              name: "--include-vcs",
+              description:
+                "Include themes that are version-controlled with a VCS (e.g. git, svn, hg). Skipped by default",
+            },
           ],
         },
       ],
@@ -11465,28 +14512,7 @@ const completionSpec: Fig.Spec = {
       name: "transient",
       description:
         "Adds, gets, and deletes entries in the WordPress Transient Cache",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "delete",
@@ -11687,28 +14713,7 @@ const completionSpec: Fig.Spec = {
       name: "user",
       description:
         "Manages users, along with their roles, capabilities, and meta",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "add-cap",
@@ -11829,6 +14834,53 @@ const completionSpec: Fig.Spec = {
                 "Lists all application passwords associated with a user",
               args: appPasswordUserArg,
               options: [
+                {
+                  name: "--uuid",
+                  requiresSeparator: true,
+                  description:
+                    "Filter by the universally unique ID of the application password",
+                  args: { name: "uuid" },
+                },
+                {
+                  name: ["--app_id", "--app-id"],
+                  requiresSeparator: true,
+                  description:
+                    "Filter by the application ID. `--app-id` is accepted as an alias",
+                  args: { name: "app_id" },
+                },
+                {
+                  name: "--name",
+                  requiresSeparator: true,
+                  description: "Filter by the name of the application password",
+                  args: { name: "name" },
+                },
+                {
+                  name: "--password",
+                  requiresSeparator: true,
+                  description: "Filter by the hashed password",
+                  args: { name: "password" },
+                },
+                {
+                  name: "--created",
+                  requiresSeparator: true,
+                  description:
+                    "Filter by the Unix timestamp the application password was created at",
+                  args: { name: "created" },
+                },
+                {
+                  name: ["--last_used", "--last-used"],
+                  requiresSeparator: true,
+                  description:
+                    "Filter by the Unix timestamp the application password was last used at. `--last-used` is accepted as an alias",
+                  args: { name: "last_used" },
+                },
+                {
+                  name: ["--last_ip", "--last-ip"],
+                  requiresSeparator: true,
+                  description:
+                    "Filter by the IP address the application password was last used from. `--last-ip` is accepted as an alias",
+                  args: { name: "last_ip" },
+                },
                 {
                   name: "--field",
                   requiresSeparator: true,
@@ -12011,8 +15063,15 @@ const completionSpec: Fig.Spec = {
               name: "--rich_editing",
               requiresSeparator: true,
               description:
-                "A string for whether to enable the rich editor or not. False if not empty",
+                "Whether to enable the rich editor for the user. Accepts 'true' or 'false', or their numeric forms 1 and 0. Default: true",
               args: { name: "rich_editing" },
+            },
+            {
+              name: "--syntax_highlighting",
+              requiresSeparator: true,
+              description:
+                "Whether to enable the rich code editor for the user. Accepts 'true' or 'false', or their numeric forms 1 and 0. Default: true",
+              args: { name: "syntax_highlighting" },
             },
             {
               name: "--send-email",
@@ -12166,7 +15225,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--network",
-              description: "List all users in the network for multisite",
+              description:
+                "List all users in the network for multisite. Roles are not included when using this flag, as users can have different roles on different sites in a multisite network",
             },
             {
               name: "--field",
@@ -12507,6 +15567,136 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "privacy-request",
+          description:
+            "Manages user privacy requests (GDPR personal data export and erasure)",
+          subcommands: [
+            {
+              name: "complete",
+              description: "Marks one or more privacy requests as completed",
+              args: {
+                name: "request-id",
+                description:
+                  "One or more IDs of the privacy requests to complete",
+                isVariadic: true,
+              },
+            },
+            {
+              name: "create",
+              description: "Creates a privacy request for a user",
+              args: [
+                {
+                  name: "email",
+                  description:
+                    "The email address of the user to create the request for",
+                },
+                {
+                  name: "action-type",
+                  description: "The type of personal data request",
+                  suggestions: ["export_personal_data", "remove_personal_data"],
+                },
+              ],
+              options: [
+                {
+                  name: "--status",
+                  requiresSeparator: true,
+                  description: "The initial status of the request",
+                  args: {
+                    name: "status",
+                    suggestions: ["pending", "confirmed"],
+                    default: "pending",
+                  },
+                },
+                {
+                  name: "--send-email",
+                  description: "If set, sends a confirmation email to the user",
+                },
+                {
+                  name: "--porcelain",
+                  description: "Output just the new request ID",
+                },
+              ],
+            },
+            {
+              name: "delete",
+              description: "Deletes one or more privacy requests",
+              args: {
+                name: "request-id",
+                description:
+                  "One or more IDs of the privacy requests to delete",
+                isVariadic: true,
+              },
+            },
+            {
+              name: "erase",
+              description: "Erases personal data for a given privacy request",
+              args: {
+                name: "request-id",
+                description:
+                  "The ID of the remove_personal_data privacy request to process",
+              },
+            },
+            {
+              name: "export",
+              description: "Exports personal data for a given privacy request",
+              args: {
+                name: "request-id",
+                description:
+                  "The ID of the export_personal_data privacy request to process",
+              },
+            },
+            {
+              name: "list",
+              description: "Lists privacy requests",
+              options: [
+                {
+                  name: "--action-type",
+                  requiresSeparator: true,
+                  description: "Filter the list by action type",
+                  args: {
+                    name: "action-type",
+                    suggestions: [
+                      "export_personal_data",
+                      "remove_personal_data",
+                    ],
+                  },
+                },
+                {
+                  name: "--status",
+                  requiresSeparator: true,
+                  description: "Filter the list by request status",
+                  args: {
+                    name: "status",
+                    suggestions: [
+                      "request-pending",
+                      "request-confirmed",
+                      "request-failed",
+                      "request-completed",
+                    ],
+                  },
+                },
+                {
+                  name: "--field",
+                  requiresSeparator: true,
+                  description:
+                    "Prints the value of a single field for each request",
+                  args: { name: "field" },
+                },
+                {
+                  name: "--fields",
+                  requiresSeparator: true,
+                  description: "Limit the output to specific object fields",
+                  args: { name: "fields" },
+                },
+                formatOption(
+                  ["table", "csv", "ids", "json", "count", "yaml"],
+                  "table"
+                ),
+              ],
+            },
+          ],
+        },
+        {
           name: "remove-cap",
           description: "Removes a user’s capability",
           args: [
@@ -12536,7 +15726,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "role",
-              description: "A specific role to remove",
+              description:
+                "Remove the specified role(s) from the user. If not passed, all roles are removed from the user",
               isOptional: true,
               isVariadic: true,
             },
@@ -12718,7 +15909,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "spam",
-          description: "Marks one or more users as spam",
+          description: "Marks one or more users as spam on multisite",
           args: {
             name: "user",
             description:
@@ -12824,7 +16015,7 @@ const completionSpec: Fig.Spec = {
                   isOptional: true,
                   isVariadic: true,
                   description:
-                    "The name of the term or terms to be removed from the object",
+                    "The slug of the term or terms to be removed from the object",
                 },
               ],
               options: [
@@ -12879,7 +16070,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "unspam",
-          description: "Removes one or more users from spam",
+          description: "Removes one or more users from spam on multisite",
           args: {
             name: "user",
             description:
@@ -12959,8 +16150,35 @@ const completionSpec: Fig.Spec = {
               name: "--rich_editing",
               requiresSeparator: true,
               description:
-                "A string for whether to enable the rich editor or not. False if not empty",
+                "Whether to enable the rich editor for the user. Accepts 'true' or 'false', or their numeric forms 1 and 0",
               args: { name: "rich_editing" },
+            },
+            {
+              name: "--syntax_highlighting",
+              requiresSeparator: true,
+              description:
+                "Whether to enable the rich code editor for the user. Accepts 'true' or 'false', or their numeric forms 1 and 0",
+              args: { name: "syntax_highlighting" },
+            },
+            {
+              name: "--comment_shortcuts",
+              requiresSeparator: true,
+              description:
+                "Whether to enable comment moderation keyboard shortcuts for the user. Accepts 'true' or 'false' as a string literal, not boolean",
+              args: { name: "comment_shortcuts" },
+            },
+            {
+              name: "--admin_color",
+              requiresSeparator: true,
+              description: "Admin color scheme for the user",
+              args: { name: "admin_color" },
+            },
+            {
+              name: "--use_ssl",
+              requiresSeparator: true,
+              description:
+                "Whether the user should always access the admin over https",
+              args: { name: "use_ssl" },
             },
             {
               name: "--user_registered",
@@ -12970,10 +16188,42 @@ const completionSpec: Fig.Spec = {
               args: { name: "yyyy-mm-dd-hh-ii-ss" },
             },
             {
+              name: "--user_activation_key",
+              requiresSeparator: true,
+              description: "Password reset key",
+              args: { name: "user_activation_key" },
+            },
+            {
+              name: "--spam",
+              requiresSeparator: true,
+              description: "Multisite only. Whether the user is marked as spam",
+              args: { name: "spam" },
+            },
+            {
+              name: "--show_admin_bar_front",
+              requiresSeparator: true,
+              description:
+                "Whether to display the admin bar for the user on the site's front end. Accepts 'true' or 'false' as a string literal, not boolean",
+              args: { name: "show_admin_bar_front" },
+            },
+            {
               name: "--role",
               requiresSeparator: true,
               description: "A string used to set the user’s role",
               args: { name: "role" },
+            },
+            {
+              name: "--locale",
+              requiresSeparator: true,
+              description: "The user's locale",
+              args: { name: "locale" },
+            },
+            {
+              name: "--meta_input",
+              requiresSeparator: true,
+              description:
+                "Array in JSON format of user meta values keyed by their user meta key",
+              args: { name: "meta_input" },
             },
             {
               name: "--field",
@@ -12994,28 +16244,7 @@ const completionSpec: Fig.Spec = {
       name: "widget",
       description:
         "Manages widgets, including adding and moving them within sidebars",
-      options: [
-        global_parameter_path,
-        global_parameter_url,
-        global_parameter_ssh,
-        global_parameter_http,
-        global_parameter_user,
-        global_parameter_skip_plugins1,
-        global_parameter_skip_plugins2,
-        global_parameter_skip_themes1,
-        global_parameter_skip_themes2,
-        global_parameter_skip_packages,
-        global_parameter_require,
-        global_parameter_exec,
-        global_parameter_color,
-        global_parameter_no_color,
-        global_parameter_debug1,
-        global_parameter_debug2,
-        global_parameter_prompt1,
-        global_parameter_prompt2,
-        global_parameter_quiet,
-        global_parameter_context,
-      ],
+      options: [...globalParameters],
       subcommands: [
         {
           name: "add",
@@ -13117,6 +16346,42 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "patch",
+          description: "Updates a nested value in a widget's options",
+          args: [
+            {
+              name: "action",
+              description: "Patch action to perform",
+              suggestions: ["insert", "update", "delete"],
+            },
+            { name: "widget-id", description: "Unique ID for the widget" },
+            {
+              name: "key-path",
+              description:
+                "The name(s) of the keys within the value to locate the value to patch",
+              isVariadic: true,
+            },
+            {
+              name: "value",
+              description:
+                "The new value. If omitted, the value is read from STDIN",
+              isOptional: true,
+            },
+          ],
+          options: [
+            {
+              name: "--format",
+              requiresSeparator: true,
+              description: "The serialization format for the value",
+              args: {
+                name: "format",
+                suggestions: ["plaintext", "json"],
+                default: "plaintext",
+              },
+            },
+          ],
+        },
+        {
           name: "reset",
           description: "Resets sidebar",
           args: {
@@ -13129,6 +16394,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--all",
               description: "If set, all sidebars will be reset",
+            },
+            {
+              name: "--inactive",
+              description:
+                "If set, all inactive sidebars will also be reset, in addition to any sidebars specified via <sidebar-id>... or selected with --all",
             },
           ],
         },

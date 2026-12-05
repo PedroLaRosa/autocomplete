@@ -1,7 +1,9 @@
-// Nuxt CLI (nuxi) v4.0.3 (npm "latest" of nuxi and @nuxt/cli, published 2026-11-03; used by nuxt 4.6.4, 2026-11-20).
-// Source: command and argument definitions in the published @nuxt/cli 4.0.3 npm
-// package (dist/*.mjs, plus its built-in `complete` data for --target and --port),
-// read statically; the binary was not run.
+// Nuxt CLI (nuxi) v4.1.1 (npm "latest" of nuxi and @nuxt/cli since 2026-11-29, required by nuxt 4.7.1, 2026-12-04).
+// Source: command and argument definitions in the published @nuxt/cli 4.1.1 npm
+// package (dist/*.mjs, plus its built-in `complete` data for --target and --port)
+// and the `init` command of the standalone nuxi 4.1.1 package, read statically;
+// the binary was not run. Package managers come from package-manager-detector
+// 1.10.0, which @nuxt/cli reads them from.
 
 // Template names accepted by `nuxt add-template`
 const TEMPLATES_SUGGESTIONS = [
@@ -51,8 +53,19 @@ const UPGRADE_CHANNELS = [
   "nightly",
   "v3",
   "v4",
-  "v4-nightly",
   "v3-nightly",
+  "v4-nightly",
+  "v5-nightly",
+];
+
+// Starter templates bundled with `nuxi init` for offline use; online it also
+// lists the other templates published in the nuxt/starter repository
+const INIT_TEMPLATES: Fig.Suggestion[] = [
+  { name: "minimal", description: "Minimal starter with a single app.vue" },
+  { name: "content", description: "Starter for a content-driven website" },
+  { name: "module", description: "Starter to create your first Nuxt module" },
+  { name: "ui", description: "Starter with Nuxt UI" },
+  { name: "v5-nightly", description: "Minimal setup for Nuxt 5 Nightly" },
 ];
 
 const TYPE_CHECKERS = ["vue-tsc", "golar"];
@@ -118,6 +131,12 @@ const defaultRootDirArg: Fig.Arg = {
   description: "The root directory of your Nuxt project (default: .)",
   template: "folders",
   isOptional: true,
+};
+
+// Root directory argument of `nuxt module build` and `nuxt module prepare`
+const moduleRootDirArg: Fig.Arg = {
+  ...defaultRootDirArg,
+  description: "The root directory of your Nuxt module (default: .)",
 };
 
 const logLevelOption: Fig.Option = {
@@ -426,6 +445,11 @@ const mainNuxiSubcommands: Fig.Subcommand[] = [
       {
         name: "--prerender",
         description: "Prerender routes while analyzing",
+      },
+      {
+        name: "--json",
+        description:
+          "Write the client and server bundle analysis as JSON instead of HTML (implies --no-serve)",
       },
     ],
   },
@@ -764,10 +788,85 @@ const mainNuxiSubcommands: Fig.Subcommand[] = [
     ],
   },
   {
+    // The standalone nuxi package runs `init` itself; the `nuxt` binary of
+    // @nuxt/cli only points at create-nuxt (see ./nuxt)
     name: "init",
-    description: "Moved to create-nuxt, run npm create nuxt@latest instead",
-    deprecated: true,
-    hidden: true,
+    icon: "🆕",
+    description: "Initialize a fresh project",
+    args: {
+      name: "dir",
+      description: "Project directory",
+      template: "folders",
+      isOptional: true,
+    },
+    options: [
+      logLevelOption,
+      {
+        name: ["--template", "-t"],
+        description: "Template name",
+        args: {
+          name: "template-name",
+          suggestions: INIT_TEMPLATES,
+        },
+      },
+      {
+        name: ["--force", "-f"],
+        description: "Override existing directory",
+      },
+      {
+        name: "--offline",
+        description: "Force offline mode",
+      },
+      {
+        name: "--preferOffline",
+        description: "Prefer offline mode",
+      },
+      {
+        name: "--install",
+        description:
+          "Install dependencies once the project has been scaffolded (default: on)",
+      },
+      {
+        name: "--no-install",
+        description: "Skip installing dependencies",
+      },
+      {
+        name: "--gitInit",
+        description: "Initialize git repository",
+      },
+      {
+        name: "--no-gitInit",
+        description: "Skip git repository initialization",
+      },
+      {
+        name: "--shell",
+        description: "Start shell after installation in project directory",
+      },
+      {
+        ...packageManagerOption,
+        description: "Package manager choice",
+      },
+      {
+        name: ["--modules", "-M"],
+        description: "Nuxt modules to install (comma separated without spaces)",
+        args: {
+          name: "module-names",
+        },
+      },
+      {
+        name: "--no-modules",
+        description: "Skip module installation prompt",
+      },
+      {
+        name: "--nightly",
+        description:
+          "Use Nuxt nightly release channel (a nuxt-nightly dist tag, defaulting to latest)",
+        args: {
+          name: "dist-tag",
+          isOptional: true,
+        },
+      },
+    ],
   },
   {
     name: "module",
@@ -836,6 +935,33 @@ const mainNuxiSubcommands: Fig.Subcommand[] = [
           },
           jsonOption,
         ],
+      },
+      {
+        name: "build",
+        description:
+          "Build a module for publishing (runs @nuxt/module-builder, which must be installed)",
+        args: moduleRootDirArg,
+        options: [
+          {
+            name: "--outDir",
+            description:
+              "Output directory, relative to the module root (default: dist)",
+            args: {
+              name: "directory",
+              template: "folders",
+            },
+          },
+          {
+            name: "--sourcemap",
+            description: "Emit source maps",
+          },
+        ],
+      },
+      {
+        name: "prepare",
+        description:
+          "Prepare a module environment by writing types (runs @nuxt/module-builder, which must be installed)",
+        args: moduleRootDirArg,
       },
     ],
   },
@@ -939,6 +1065,15 @@ const mainNuxiSubcommands: Fig.Subcommand[] = [
         name: "--no-build",
         description: "Type-check without TypeScript project references",
       },
+      {
+        name: "--incremental",
+        description: "Reuse type information from previous runs (default: on)",
+      },
+      {
+        name: "--no-incremental",
+        description:
+          "Type-check from scratch, without reusing type information from previous runs",
+      },
     ],
   },
   {
@@ -958,7 +1093,7 @@ const mainNuxiSubcommands: Fig.Subcommand[] = [
         description: "Force upgrade to recreate lockfile and node_modules",
       },
       {
-        name: "--channel",
+        name: ["--channel", "--ch"],
         description: "Specify a channel to install from (default: stable)",
         args: {
           name: "channel",

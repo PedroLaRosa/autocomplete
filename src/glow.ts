@@ -1,6 +1,7 @@
-// glow v3.0.0 (GitHub release tag, 2026-11-19). Source: charmbracelet/glow main.go,
-// config_cmd.go, man_cmd.go and glamour v2.0.1 styles at tag v3.0.0 (read statically, binary not run).
-// The `stash` subcommand and `--local` flag are gone since v2.0.0.
+// glow v3.1.0 (Go module proxy github.com/charmbracelet/glow/v3 @latest, tag v3.1.0, 2026-12-04). Source: --help of every command
+// of a binary built from the v3.1.0 module, cross-checked with main.go, config_cmd.go, man_cmd.go and the glamour styles it pins.
+// The `stash` subcommand and `--local` flag are gone since v2.0.0. Image settings without a flag (`GLOW_IMAGE_PROTOCOL`,
+// `loadRemoteImages`) are env/config only.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const shellCompletion = (shell: string): Fig.Subcommand => ({
@@ -41,6 +42,23 @@ const completionSpec: Fig.Spec = {
       name: ["-h", "--help"],
       description: "Help for glow",
       isPersistent: true,
+    },
+    {
+      name: "--image-max-rows",
+      description:
+        "Maximum number of terminal rows an image may occupy (0 for no limit, default 20)",
+      args: { name: "int", suggestions: ["0", "20"] },
+    },
+    {
+      name: "--images",
+      description:
+        "Render images when the terminal supports it (kitty or sixel graphics; GLOW_IMAGE_PROTOCOL to override, default true)",
+      requiresSeparator: true,
+      args: {
+        name: "bool",
+        isOptional: true,
+        suggestions: ["true", "false"],
+      },
     },
     {
       name: ["-l", "--line-numbers"],

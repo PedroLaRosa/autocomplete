@@ -1,4 +1,4 @@
-// Turborepo (turbo) v2.11.13 (npm latest and git tag v2.11.13, 2026-11-19).
+// Turborepo (turbo) v2.11.13 (npm latest and git tag v2.11.13, 2026-12-04).
 // Source: ran the npm turbo@2.11.13 binary (`turbo --help` and `--help` of every command and subcommand)
 // and read the usage-rs argument definitions in crates/turborepo-cli/src/cli/args.rs at tag v2.11.13.
 // Hidden commands (boundaries, trace, scan, config) and hidden flags are not listed.

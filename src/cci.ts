@@ -1,4 +1,4 @@
-// CumulusCI (cci) v4.11.0 (PyPI cumulusci latest, released 2026-10-30, 2026-11-19). Source: click command
+// CumulusCI (cci) v4.11.0 (PyPI cumulusci latest, released 2026-10-30, 2026-12-04). Source: click command
 // definitions in cumulusci/cli/*.py of the cumulusci-4.11.0 wheel plus its bundled cumulusci.yml (service types,
 // built-in scratch org configs, dependency resolution strategies), read statically; cci was not executed here.
 // Not covered: the task-specific `--<option>` flags of `cci task run <task>` and the extra service types a

@@ -1,4 +1,4 @@
-// yt-dlp v2026.11.23 (GitHub release "Latest" and PyPI, 2026-11-29). Source: `yt-dlp --help`
+// yt-dlp v2026.11.23 (GitHub release "Latest" and PyPI, 2026-12-04). Source: `yt-dlp --help`
 // of v2026.11.23 (via uvx), yt_dlp/options.py at tag 2026.11.23 for the hidden options and
 // undocumented aliases, and the README "Deprecated options" section for their replacements
 

@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -22,7 +22,7 @@ const optAccount: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -32,10 +32,21 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
+  },
+};
+
+const optEndpointMode: Fig.Option = {
+  name: "--endpoint-mode",
+  description:
+    "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+  args: {
+    name: "ENDPOINT_MODE",
+    description: "String",
+    suggestions: ["global", "regional", "regional-preferred"],
   },
 };
 
@@ -63,7 +74,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -83,7 +94,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -93,6 +104,7 @@ const optImpersonateServiceAccount: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -230,7 +242,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -304,6 +316,57 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--dataverse-environment-url",
+              description:
+                "Environment URL of the Microsoft Dataverse instance. Example: 'myenv.crm.dynamics.com'",
+              priority: 100,
+              args: {
+                name: "DATAVERSE_ENVIRONMENT_URL",
+                description: "String",
+              },
+            },
+            {
+              name: "--dataverse-oauth-client-id",
+              description: "OAuth 2.0 Client ID used to connect to Dataverse",
+              priority: 100,
+              args: {
+                name: "DATAVERSE_OAUTH_CLIENT_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--dataverse-oauth-client-secret",
+              description:
+                "OAuth 2.0 Client secret used to connect to Dataverse",
+              args: {
+                name: "DATAVERSE_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--dataverse-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to Dataverse",
+            },
+            {
+              name: "--dataverse-secret-manager-stored-oauth-client-secret",
+              description:
+                "Path to secret manager, storing the OAuth 2.0 Client secret used to connect to Dataverse",
+              args: {
+                name: "DATAVERSE_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--dataverse-tenant-id",
+              description: "Tenant ID of the Microsoft Dataverse instance",
+              priority: 100,
+              args: {
+                name: "DATAVERSE_TENANT_ID",
+                description: "String",
+              },
+            },
+            {
               name: "--display-name",
               description: "Friendly name for the connection profile",
               priority: 100,
@@ -312,6 +375,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             {
@@ -518,6 +582,12 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--no-dataverse-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to Dataverse",
+              hidden: true,
+            },
+            {
               name: "--no-force",
               description:
                 "Create the connection profile without validating it",
@@ -572,6 +642,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-salesforce-marketing-cloud-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud",
+              hidden: true,
+            },
+            {
               name: "--no-salesforce-prompt-for-oauth2-client-secret",
               description:
                 "Prompt for the OAuth 2.0 Client secret used to connect to Salesforce",
@@ -587,6 +663,18 @@ const completionSpec: Fig.Spec = {
               name: "--no-salesforce-prompt-for-security-token",
               description:
                 "Prompt for the security token used to connect to Salesforce",
+              hidden: true,
+            },
+            {
+              name: "--no-servicenow-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to ServiceNow",
+              hidden: true,
+            },
+            {
+              name: "--no-servicenow-prompt-for-password",
+              description:
+                "Prompt for the password used to connect to ServiceNow",
               hidden: true,
             },
             {
@@ -790,6 +878,49 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--salesforce-marketing-cloud-oauth-client-id",
+              description:
+                "OAuth 2.0 Client ID used to connect to Salesforce Marketing Cloud",
+              priority: 100,
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--salesforce-marketing-cloud-oauth-client-secret",
+              description:
+                "OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud",
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--salesforce-marketing-cloud-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud",
+            },
+            {
+              name: "--salesforce-marketing-cloud-secret-manager-stored-oauth-client-secret",
+              description:
+                "Path to secret manager, storing the OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud",
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--salesforce-marketing-cloud-subdomain",
+              description:
+                "Subdomain for the Salesforce Marketing Cloud connection",
+              priority: 100,
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_SUBDOMAIN",
+                description: "String",
+              },
+            },
+            {
               name: "--salesforce-oauth2-client-id",
               description: "OAuth 2.0 Client ID used to connect to Salesforce",
               priority: 100,
@@ -874,6 +1005,78 @@ const completionSpec: Fig.Spec = {
               priority: 100,
               args: {
                 name: "SALESFORCE_USERNAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-instance",
+              description: "The instance of the ServiceNow account",
+              priority: 100,
+              args: {
+                name: "SERVICENOW_INSTANCE",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-oauth-client-id",
+              description: "OAuth 2.0 Client ID used to connect to ServiceNow",
+              priority: 100,
+              args: {
+                name: "SERVICENOW_OAUTH_CLIENT_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-oauth-client-secret",
+              description:
+                "OAuth 2.0 Client secret used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-password",
+              description: "Password used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_PASSWORD",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to ServiceNow",
+            },
+            {
+              name: "--servicenow-prompt-for-password",
+              description:
+                "Prompt for the password used to connect to ServiceNow",
+            },
+            {
+              name: "--servicenow-secret-manager-stored-oauth-client-secret",
+              description:
+                "Path to secret manager, storing the OAuth 2.0 Client secret used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-secret-manager-stored-password",
+              description:
+                "Path to secret manager, storing the password used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_SECRET_MANAGER_STORED_PASSWORD",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-username",
+              description: "Username used to connect to ServiceNow",
+              priority: 100,
+              args: {
+                name: "SERVICENOW_USERNAME",
                 description: "String",
               },
             },
@@ -964,7 +1167,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--type",
               description:
-                "Type can be MYSQL, ORACLE, POSTGRESQL, SQLSERVER, SALESFORCE, GOOGLE-CLOUD-STORAGE or BIGQUERY",
+                "Type can be MYSQL, ORACLE, POSTGRESQL, SQLSERVER, SALESFORCE, SPANNER, MONGODB, GOOGLE-CLOUD-STORAGE, BIGQUERY, DATAVERSE, SALESFORCE-MARKETING-CLOUD or SERVICENOW",
               priority: 100,
               args: {
                 name: "TYPE",
@@ -988,6 +1191,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1018,6 +1222,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1068,6 +1273,7 @@ const completionSpec: Fig.Spec = {
                 template: "filepaths",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1176,6 +1382,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -1257,6 +1464,54 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--dataverse-environment-url",
+              description:
+                "Environment URL of the Microsoft Dataverse instance. Example: 'myenv.crm.dynamics.com'",
+              args: {
+                name: "DATAVERSE_ENVIRONMENT_URL",
+                description: "String",
+              },
+            },
+            {
+              name: "--dataverse-oauth-client-id",
+              description: "OAuth 2.0 Client ID used to connect to Dataverse",
+              args: {
+                name: "DATAVERSE_OAUTH_CLIENT_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--dataverse-oauth-client-secret",
+              description:
+                "OAuth 2.0 Client secret used to connect to Dataverse",
+              args: {
+                name: "DATAVERSE_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--dataverse-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to Dataverse",
+            },
+            {
+              name: "--dataverse-secret-manager-stored-oauth-client-secret",
+              description:
+                "Path to secret manager, storing the OAuth 2.0 Client secret used to connect to Dataverse",
+              args: {
+                name: "DATAVERSE_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--dataverse-tenant-id",
+              description: "Tenant ID of the Microsoft Dataverse instance",
+              args: {
+                name: "DATAVERSE_TENANT_ID",
+                description: "String",
+              },
+            },
+            {
               name: "--display-name",
               description: "Friendly name for the connection profile",
               args: {
@@ -1264,6 +1519,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             {
@@ -1468,6 +1724,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-dataverse-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to Dataverse",
+              hidden: true,
+            },
+            {
               name: "--no-force",
               description:
                 "Update the connection profile without validating it",
@@ -1522,6 +1784,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-salesforce-marketing-cloud-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud",
+              hidden: true,
+            },
+            {
               name: "--no-salesforce-prompt-for-oauth2-client-secret",
               description:
                 "Prompt for the OAuth 2.0 Client secret used to connect to Salesforce",
@@ -1537,6 +1805,18 @@ const completionSpec: Fig.Spec = {
               name: "--no-salesforce-prompt-for-security-token",
               description:
                 "Prompt for the security token used to connect to Salesforce",
+              hidden: true,
+            },
+            {
+              name: "--no-servicenow-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to ServiceNow",
+              hidden: true,
+            },
+            {
+              name: "--no-servicenow-prompt-for-password",
+              description:
+                "Prompt for the password used to connect to ServiceNow",
               hidden: true,
             },
             {
@@ -1715,6 +1995,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-labels",
               description:
                 "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -1734,6 +2015,47 @@ const completionSpec: Fig.Spec = {
                 "Domain of the Salesforce organization. For example, 'myorg.my.salesforce.com'",
               args: {
                 name: "SALESFORCE_DOMAIN",
+                description: "String",
+              },
+            },
+            {
+              name: "--salesforce-marketing-cloud-oauth-client-id",
+              description:
+                "OAuth 2.0 Client ID used to connect to Salesforce Marketing Cloud",
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--salesforce-marketing-cloud-oauth-client-secret",
+              description:
+                "OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud",
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--salesforce-marketing-cloud-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud",
+            },
+            {
+              name: "--salesforce-marketing-cloud-secret-manager-stored-oauth-client-secret",
+              description:
+                "Path to secret manager, storing the OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud",
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--salesforce-marketing-cloud-subdomain",
+              description:
+                "Subdomain for the Salesforce Marketing Cloud connection",
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_SUBDOMAIN",
                 description: "String",
               },
             },
@@ -1824,6 +2146,75 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--servicenow-instance",
+              description: "The instance of the ServiceNow account",
+              args: {
+                name: "SERVICENOW_INSTANCE",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-oauth-client-id",
+              description: "OAuth 2.0 Client ID used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_OAUTH_CLIENT_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-oauth-client-secret",
+              description:
+                "OAuth 2.0 Client secret used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-password",
+              description: "Password used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_PASSWORD",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-prompt-for-oauth-client-secret",
+              description:
+                "Prompt for the OAuth 2.0 Client secret used to connect to ServiceNow",
+            },
+            {
+              name: "--servicenow-prompt-for-password",
+              description:
+                "Prompt for the password used to connect to ServiceNow",
+            },
+            {
+              name: "--servicenow-secret-manager-stored-oauth-client-secret",
+              description:
+                "Path to secret manager, storing the OAuth 2.0 Client secret used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-secret-manager-stored-password",
+              description:
+                "Path to secret manager, storing the password used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_SECRET_MANAGER_STORED_PASSWORD",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-username",
+              description: "Username used to connect to ServiceNow",
+              args: {
+                name: "SERVICENOW_USERNAME",
+                description: "String",
+              },
+            },
+            {
               name: "--spanner-host",
               description:
                 "The regional Spanner endpoint. Format: https://spanner.{region}.rep.googleapis.com",
@@ -1896,7 +2287,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--type",
               description:
-                "Type can be MYSQL, ORACLE, POSTGRESQL, SQLSERVER, SALESFORCE, GOOGLE-CLOUD-STORAGE or BIGQUERY",
+                "Type can be MYSQL, ORACLE, POSTGRESQL, SQLSERVER, SALESFORCE, SPANNER, MONGODB, GOOGLE-CLOUD-STORAGE, BIGQUERY, DATAVERSE, SALESFORCE-MARKETING-CLOUD or SERVICENOW",
               priority: 100,
               args: {
                 name: "TYPE",
@@ -1907,6 +2298,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-labels",
               description:
                 "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -1955,6 +2347,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1984,6 +2377,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2013,6 +2407,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2069,6 +2464,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2100,6 +2496,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2141,6 +2538,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2274,6 +2672,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2286,6 +2685,15 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optProject,
             optQuiet,
+            {
+              name: "--sql-where-clause",
+              description:
+                "A SQL-query WHERE clause selecting which data should be included, not including the \"WHERE\" keyword itself. e.g., `t.key1 = 'value1' AND t.key2 = 'value2'`. Only supported for SQL sources",
+              args: {
+                name: "SQL_WHERE_CLAUSE",
+                description: "String",
+              },
+            },
             optStream,
             optTraceToken,
             optUserOutputEnabled,
@@ -2305,6 +2713,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2362,6 +2771,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2392,6 +2802,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2422,6 +2833,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2452,6 +2864,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2518,6 +2931,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2539,7 +2953,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--network-attachment",
               description:
-                "Full URI of the network attachment that datastream will connect to.For example, this would be of the form:`network-attachment=projects/test-project/regions/us-central1/networkAttachments/my-na`",
+                "Full URI of the network attachment that datastream will connect to. For example, this would be of the form: `network-attachment=projects/test-project/regions/us-central1/networkAttachments/my-na`",
               priority: 100,
               args: {
                 name: "NETWORK_ATTACHMENT",
@@ -2596,6 +3010,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             {
@@ -2637,6 +3052,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2667,6 +3083,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2750,6 +3167,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2796,6 +3214,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2834,6 +3253,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2872,6 +3292,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2950,6 +3371,15 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optConfiguration,
             {
+              name: "--dataverse-source-config",
+              description:
+                "Path to a YAML (or JSON) file containing the configuration for Dataverse Source Config",
+              args: {
+                name: "DATAVERSE_SOURCE_CONFIG",
+                description: "String",
+              },
+            },
+            {
               name: "--destination",
               description:
                 "ID of the connection_profile or fully qualified identifier for the connection_profile",
@@ -2968,6 +3398,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             {
@@ -3099,6 +3530,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--saas-excluded-objects",
+              description:
+                "Path to a YAML (or JSON) file containing the SaaS data sources to avoid backfilling",
+              args: {
+                name: "SAAS_EXCLUDED_OBJECTS",
+                description: "String",
+              },
+            },
+            {
               name: "--salesforce-excluded-objects",
               description:
                 "Path to a YAML (or JSON) file containing the Salesforce data sources to avoid backfilling",
@@ -3108,11 +3548,29 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--salesforce-marketing-cloud-source-config",
+              description:
+                "Path to a YAML (or JSON) file containing the configuration for Salesforce Marketing Cloud Source Config",
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_SOURCE_CONFIG",
+                description: "String",
+              },
+            },
+            {
               name: "--salesforce-source-config",
               description:
                 "Path to a YAML (or JSON) file containing the configuration for Salesforce Source Config",
               args: {
                 name: "SALESFORCE_SOURCE_CONFIG",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-source-config",
+              description:
+                "Path to a YAML (or JSON) file containing the configuration for ServiceNow Source Config",
+              args: {
+                name: "SERVICENOW_SOURCE_CONFIG",
                 description: "String",
               },
             },
@@ -3185,6 +3643,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3215,6 +3674,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3245,6 +3705,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -3301,6 +3762,15 @@ const completionSpec: Fig.Spec = {
             },
             optConfiguration,
             {
+              name: "--dataverse-source-config",
+              description:
+                "Path to a YAML (or JSON) file containing the configuration for Dataverse Source Config",
+              args: {
+                name: "DATAVERSE_SOURCE_CONFIG",
+                description: "String",
+              },
+            },
+            {
               name: "--destination",
               description:
                 "ID of the connection_profile or fully qualified identifier for the connection_profile",
@@ -3318,6 +3788,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             {
@@ -3448,6 +3919,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-labels",
               description:
                 "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
@@ -3463,6 +3935,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--saas-excluded-objects",
+              description:
+                "Path to a YAML (or JSON) file containing the SaaS data sources to avoid backfilling",
+              args: {
+                name: "SAAS_EXCLUDED_OBJECTS",
+                description: "String",
+              },
+            },
+            {
               name: "--salesforce-excluded-objects",
               description:
                 "Path to a YAML (or JSON) file containing the Salesforce data sources to avoid backfilling",
@@ -3472,11 +3953,29 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--salesforce-marketing-cloud-source-config",
+              description:
+                "Path to a YAML (or JSON) file containing the configuration for Salesforce Marketing Cloud Source Config",
+              args: {
+                name: "SALESFORCE_MARKETING_CLOUD_SOURCE_CONFIG",
+                description: "String",
+              },
+            },
+            {
               name: "--salesforce-source-config",
               description:
                 "Path to a YAML (or JSON) file containing the configuration for Salesforce Source Config",
               args: {
                 name: "SALESFORCE_SOURCE_CONFIG",
+                description: "String",
+              },
+            },
+            {
+              name: "--servicenow-source-config",
+              description:
+                "Path to a YAML (or JSON) file containing the configuration for ServiceNow Source Config",
+              args: {
+                name: "SERVICENOW_SOURCE_CONFIG",
                 description: "String",
               },
             },
@@ -3539,6 +4038,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-labels",
               description:
                 "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",

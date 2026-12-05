@@ -1,5 +1,6 @@
-// pipx v1.18.19 (PyPI latest, 2026-11-19). Source: pipx-1.18.19 sdist from PyPI read statically (argparse definitions in
-// src/pipx/main.py, commands/environment.py, constants.py, docs/man/pipx.1.rst); pipx itself was not run.
+// pipx v1.19.2 (PyPI latest, 2026-12-04). Source: pipx 1.19.2 installed from PyPI into a scratch venv; its argparse tree
+// (get_command_parser() in src/pipx/main.py) dumped and compared with this spec, and the 1.18.19 and 1.19.2 sdists diffed
+// (main.py, commands/environment.py, docs/man/pipx.1.rst). Only pipx --version was run.
 const packagesGenerator: Fig.Generator = {
   script: ["pipx", "list", "--short"],
   postProcess: (out) =>
@@ -110,7 +111,7 @@ const pythonOptions: Fig.Option[] = [
         {
           name: "always",
           description:
-            "Use a standalone build even when a system Python matches",
+            "Use a standalone build for a version passed with --python",
         },
         {
           name: "missing",

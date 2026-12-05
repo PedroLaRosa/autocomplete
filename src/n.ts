@@ -1,4 +1,4 @@
-// n v12.0.0 (tj/n tag v12.0.0, released 2026-11-18, npm and Homebrew agree, 2026-11-19). Source: bin/n of tj/n v12.0.0
+// n v12.0.0 (tj/n tag v12.0.0, released 2026-11-18, npm and Homebrew agree, 2026-12-04). Source: bin/n of tj/n v12.0.0
 // (display_help, argument parsing and dispatch read directly; script not run) plus CHANGELOG.md (v11.0.0 and v12.0.0).
 import node from "./node";
 

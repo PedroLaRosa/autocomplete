@@ -972,7 +972,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--on-stack-failure",
           description:
-            "Determines what action will be taken if stack creation fails. If this parameter is specified, the DisableRollback parameter to the ExecuteChangeSet API operation must not be specified. This must be one of these values:    DELETE - Deletes the change set if the stack creation fails. This is only valid when the ChangeSetType parameter is set to CREATE. If the deletion of the stack fails, the status of the stack is DELETE_FAILED.    DO_NOTHING - if the stack creation fails, do nothing. This is equivalent to specifying true for the DisableRollback parameter to the ExecuteChangeSet API operation.    ROLLBACK - if the stack creation fails, roll back the stack. This is equivalent to specifying false for the DisableRollback parameter to the ExecuteChangeSet API operation.   For nested stacks, when the OnStackFailure parameter is set to DELETE for the change set for the parent stack, any failure in a child stack will cause the parent stack creation to fail and all stacks to be deleted",
+            "Determines what action will be taken if stack creation fails. If this parameter is specified, the DisableRollback parameter to the ExecuteChangeSet API operation must not be specified. This must be one of these values:    DELETE – Deletes the stack if the stack creation fails. This is only valid when the ChangeSetType parameter is set to CREATE. If the deletion of the stack fails, the status of the stack is DELETE_FAILED.    DO_NOTHING – If the stack creation fails, do nothing. This is equivalent to specifying true for the DisableRollback parameter to the ExecuteChangeSet API operation.    ROLLBACK – If the stack creation fails, roll back the stack. This is equivalent to specifying false for the DisableRollback parameter to the ExecuteChangeSet API operation.   For nested stacks, when the OnStackFailure parameter is set to DELETE for the change set for the parent stack, any failure in a child stack will cause the parent stack creation to fail and all stacks to be deleted",
           args: {
             name: "string",
             suggestions: ["DO_NOTHING", "ROLLBACK", "DELETE"],
@@ -1544,7 +1544,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--capabilities",
           description:
-            "In some cases, you must explicitly acknowledge that your StackSet template contains certain capabilities in order for CloudFormation to create the StackSet and related stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account; for example, by creating new IAM users. For those StackSets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must create the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To create the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  StackSets with service-managed permissions don't currently support the use of macros in templates. (This includes the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) Even if you specify this capability for a StackSet with service-managed permissions, if you reference a macro in your template the StackSet operation will fail",
+            "In some cases, you must explicitly acknowledge that your StackSet template contains certain capabilities in order for CloudFormation to create the StackSet and related stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account; for example, by creating new IAM users. For those StackSets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must create the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To create the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  With service-managed permissions, CloudFormation can process macros, nested stacks, and transforms in your StackSet template only when you provide a custom execution role template. (Macros include the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) The default service-managed execution role can't provision them: if you reference a macro in your template, the StackSet operation fails even when you specify this capability. To use macros, nested stacks, or transforms with service-managed permissions, specify a custom execution role template in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, and specify both CAPABILITY_NAMED_IAM and CAPABILITY_AUTO_EXPAND",
           args: {
             name: "list",
             isVariadic: true,
@@ -1576,7 +1576,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--execution-role-name",
           description:
-            "The name of the IAM execution role to use to create the StackSet. If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. Valid only if the permissions model is SELF_MANAGED",
+            "The name of the IAM execution role that CloudFormation uses for StackSet operations in your target accounts. [Self-managed permissions] If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. [Service-managed permissions] Set this name when you use custom execution roles. The role that your custom execution role template provisions in your target accounts must have this same name, and the name must begin with stacksets-exec-custom-",
           args: {
             name: "string",
             generators: generators.listRoles,
@@ -1622,6 +1622,30 @@ const completionSpec: Fig.Spec = {
             "Describes whether CloudFormation performs non-conflicting operations concurrently and queues conflicting operations",
           args: {
             name: "structure",
+          },
+        },
+        {
+          name: "--execution-role-template-body",
+          description:
+            "The body of the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--execution-role-template-url",
+          description:
+            "The URL of an Amazon S3 object that contains the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--stack-set-output-bucket",
+          description:
+            "The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template",
+          args: {
+            name: "string",
           },
         },
         {
@@ -4195,7 +4219,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "list-hook-results",
       description:
-        "Returns summaries of invoked Hooks. For more information, see View invocation summaries for CloudFormation Hooks in the CloudFormation Hooks User Guide. This operation supports the following parameter combinations:   No parameters: Returns all Hook invocation summaries.    TypeArn only: Returns summaries for a specific Hook.    TypeArn and Status: Returns summaries for a specific Hook filtered by status.    TargetId and TargetType: Returns summaries for a specific Hook invocation target",
+        "Returns summaries of invoked Hooks. For more information, see View invocation summaries for CloudFormation Hooks in the CloudFormation Hooks User Guide. This operation supports the following parameter combinations:   No parameters: Returns all Hook invocation summaries.    TypeArn only: Returns summaries for a specific Hook.    TypeArn and Status: Returns summaries for a specific Hook filtered by status.    TargetId and TargetType: Returns summaries for a specific Hook invocation target.    HookCategory only: Returns summaries for the specified category.    HookCategory, TargetId, and TargetType set to CHANGE_SET: Returns summaries for the specified category and change set.   A response can contain no results and a NextToken. Continue calling with NextToken until no token is returned",
       options: [
         {
           name: "--target-type",
@@ -4242,6 +4266,15 @@ const completionSpec: Fig.Spec = {
             "The token for the next set of items to return. (You received this token from a previous call.)",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--hook-category",
+          description:
+            "Filters results by Hook category. Can be used alone or with a CHANGE_SET target. Can't be used with TypeArn or Status. Valid values are:   MANAGED   Results from Hooks managed by Amazon Web Services.   CUSTOM   Results from all other Hooks, including Amazon Web Services published Hooks that you activate",
+          args: {
+            name: "string",
+            suggestions: ["MANAGED", "CUSTOM"],
           },
         },
         {
@@ -7157,7 +7190,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--capabilities",
           description:
-            "In some cases, you must explicitly acknowledge that your stack template contains certain capabilities in order for CloudFormation to update the StackSet and its associated stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must update the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To update the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  StackSets with service-managed permissions do not currently support the use of macros in templates. (This includes the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) Even if you specify this capability for a StackSet with service-managed permissions, if you reference a macro in your template the StackSet operation will fail",
+            "In some cases, you must explicitly acknowledge that your stack template contains certain capabilities in order for CloudFormation to update the StackSet and its associated stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must update the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To update the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  With service-managed permissions, CloudFormation can process macros, nested stacks, and transforms in your StackSet template only when you provide a custom execution role template. (Macros include the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) The default service-managed execution role can't provision them: if you reference a macro in your template, the StackSet operation fails even when you specify this capability. To use macros, nested stacks, or transforms with service-managed permissions, specify a custom execution role template in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, and specify both CAPABILITY_NAMED_IAM and CAPABILITY_AUTO_EXPAND",
           args: {
             name: "list",
             isVariadic: true,
@@ -7197,7 +7230,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--execution-role-name",
           description:
-            "[Self-managed permissions] The name of the IAM execution role to use to update the stack set. If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. If you specify a customized execution role, CloudFormation uses that role to update the stack. If you do not specify a customized execution role, CloudFormation performs the update using the role previously associated with the StackSet, so long as you have permissions to perform operations on the StackSet",
+            "The name of the IAM execution role that CloudFormation uses for StackSet operations in your target accounts. [Self-managed permissions] The name of the IAM execution role to use to update the stack set. If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. If you specify a customized execution role, CloudFormation uses that role to update the stack. If you do not specify a customized execution role, CloudFormation performs the update using the role previously associated with the StackSet, so long as you have permissions to perform operations on the StackSet. [Service-managed permissions] Set this name when you use custom execution roles. The role that your custom execution role template provisions in your target accounts must have this same name, and the name must begin with stacksets-exec-custom-. You don't need to specify this parameter if an execution role name is already configured for the StackSet and you aren't changing it",
           args: {
             name: "string",
             generators: generators.listRoles,
@@ -7270,6 +7303,40 @@ const completionSpec: Fig.Spec = {
             "Describes whether CloudFormation performs non-conflicting operations concurrently and queues conflicting operations",
           args: {
             name: "structure",
+          },
+        },
+        {
+          name: "--execution-role-template-body",
+          description:
+            "The body of the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--execution-role-template-url",
+          description:
+            "The URL of an Amazon S3 object that contains the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--use-admin-execution-role",
+          description:
+            "Specifies whether CloudFormation uses the default service-managed execution role instead of a custom execution role in target accounts. If you set this to true, CloudFormation ignores any custom execution role template specified in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl",
+        },
+        {
+          name: "--no-use-admin-execution-role",
+          description:
+            "Specifies whether CloudFormation uses the default service-managed execution role instead of a custom execution role in target accounts. If you set this to true, CloudFormation ignores any custom execution role template specified in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl",
+        },
+        {
+          name: "--stack-set-output-bucket",
+          description:
+            "The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template",
+          args: {
+            name: "string",
           },
         },
         {

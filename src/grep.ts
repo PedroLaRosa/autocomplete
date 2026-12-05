@@ -1,4 +1,4 @@
-// grep 2.6.0-FreeBSD (macOS BSD grep; apple-oss-distributions/text_cmds tag text_cmds-199 and text_cmds-190.0.1 (macOS 15 era), 2026-11-20).
+// grep 2.6.0-FreeBSD (macOS BSD grep; apple-oss-distributions/text_cmds tag text_cmds-199 and text_cmds-190.0.1 (macOS 15 era), 2026-12-04).
 // Source: text_cmds/grep/grep.1 (man page dated 2021-11-10, identical in both tags) and text_cmds/grep/grep.c (Apple getopt_long table and optstr), read statically, not run on macOS.
 // GNU grep 3.11 `--help` was used to keep the GNU-only flags that the spec already listed (-P, -T); no new GNU-only flags were added.
 const completionSpec: Fig.Spec = {

@@ -1,4 +1,4 @@
-// GNU nano v9.3 (brew stable, 2026-11-19). Source: nano(1) at nano-editor.org/dist/latest
+// GNU nano v9.3 (brew stable, 2026-12-04). Source: nano(1) at nano-editor.org/dist/latest
 // ponytail: macOS /usr/bin/nano is UW pico; this spec follows GNU nano
 
 const flags: [string, string, string][] = [

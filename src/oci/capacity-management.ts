@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -47,7 +47,7 @@ const optWaitIntervalSeconds: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The ocid of the compartment or tenancy in which resources are to be listed",
   args: { name: "compartment-id" },
@@ -162,7 +162,7 @@ const optSortBy2: Fig.Option = {
   args: { suggestions: ["handoverDate"] },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to",
   args: { name: "compartment-id" },
@@ -310,7 +310,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--target-region",
               description:
-                "The name of the region for which the capacity request is made. required",
+                "The name of the region for which the capacity request is made",
               args: { name: "target-region" },
               isRequired: true,
             },
@@ -653,7 +653,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optNamespace,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment or tenancy in which resources are to be listed",
               args: { name: "compartment-id" },
@@ -1160,7 +1160,7 @@ const completionSpec: Fig.Spec = {
                 "This API will create a demand signal item representing a resource request",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the tenancy from which the demand signal item was created",
                   args: { name: "compartment-id" },
@@ -1233,7 +1233,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--target-region",
                   description:
-                    "The name of region for which you want to request the OCI resource. required",
+                    "The name of region for which you want to request the OCI resource",
                   args: { name: "target-region" },
                   isRequired: true,
                 },
@@ -1369,7 +1369,7 @@ const completionSpec: Fig.Spec = {
               description: "This is a post API to create occm demand signal",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the tenancy where we would like to create a demand signal",
                   args: { name: "compartment-id" },
@@ -1571,7 +1571,7 @@ const completionSpec: Fig.Spec = {
                 "This is a post API which is used to create a demand signal delivery resource. operationId",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the tenancy from which the demand signal delivery resource is created",
                   args: { name: "compartment-id" },

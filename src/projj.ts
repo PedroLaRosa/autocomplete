@@ -1,4 +1,4 @@
-// Projj v3.2.0 (crates.io latest = GitHub tag v3.2.0, 2026-11-19). Source: src/main.rs (clap derive), src/config.rs, src/task.rs and README.md at popomore/projj tag v3.2.0, read statically (binary not run)
+// Projj v3.2.0 (crates.io latest = GitHub tag v3.2.0, 2026-12-04). Source: src/main.rs (clap derive), src/config.rs, src/task.rs and README.md at popomore/projj tag v3.2.0, read statically (binary not run)
 // v3 is a Rust rewrite: the Node-era completion/import/sync commands and ~/.projj/cache.json are gone; the npm package "projj" is stuck at 2.1.0 (2021)
 
 const projjDir = (context: Fig.GeneratorContext) =>

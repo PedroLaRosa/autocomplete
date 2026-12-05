@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -68,7 +68,7 @@ const optAvailabilityDomain: Fig.Option = {
   args: { name: "availability-domain" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -225,7 +225,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optContainerInstanceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the container instance to",
               args: { name: "compartment-id" },
@@ -244,7 +244,7 @@ const completionSpec: Fig.Spec = {
             "Creates a container instance and deploys the containers on it",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -326,7 +326,7 @@ const completionSpec: Fig.Spec = {
             "Creates a container instance and deploys the containers on it",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The compartment OCID",
               args: { name: "compartment-id" },
               isRequired: true,

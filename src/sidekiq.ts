@@ -1,5 +1,5 @@
-// Sidekiq v8.1.7 (RubyGems latest, 2026-11-19). Source: lib/sidekiq/cli.rb (OptionParser definitions)
-// and bin/sidekiq from the sidekiq-8.1.7 gem, read statically (not run). The separate sidekiqmon binary is not covered here.
+// Sidekiq v8.1.8 (RubyGems latest, 2026-12-04). Source: lib/sidekiq/cli.rb (OptionParser definitions)
+// and bin/sidekiq from the sidekiq-8.1.8 gem, read statically (not run). The separate sidekiqmon binary is not covered here.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const completionSpec: Fig.Spec = {
@@ -38,7 +38,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["--timeout", "-t"],
-      description: "Shutdown timeout in seconds",
+      description: "Shutdown timeout in seconds (minimum 3)",
       args: { name: "NUM", default: "25" },
     },
     {

@@ -1,4 +1,4 @@
-// ncal (macOS 15.5 BSD cal/ncal, misc_cmds-45 from the Apple OSS mirror, man page dated 2019-03-07, 2026-11-19).
+// ncal (macOS 15.5 BSD cal/ncal, misc_cmds-45 from the Apple OSS mirror, man page dated 2019-03-07, 2026-12-04).
 // Source: ncal.1 and ncal.c read from github.com/apple-oss-distributions/misc_cmds (not run on macOS; misc_cmds-45 is
 // also the newest upstream tag). The country code list was regenerated from the switches table in ncal.c.
 export const monthSuggestions: Fig.Suggestion[] = [

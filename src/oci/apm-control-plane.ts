@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -139,7 +139,7 @@ const completionSpec: Fig.Spec = {
             "Returns a (paginated) list of work requests in a given compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -164,7 +164,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optApmDomainId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the destination compartment for the APM domain",
               args: { name: "compartment-id" },
@@ -188,7 +188,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment corresponding to the APM domain",
               args: { name: "compartment-id" },
@@ -256,7 +256,7 @@ const completionSpec: Fig.Spec = {
             "Lists all APM domains for the specified tenant compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },

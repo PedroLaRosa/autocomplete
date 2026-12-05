@@ -1,4 +1,4 @@
-// wc (macOS BSD, man page dated 2020-04-11, 2026-11-19). Source: apple-oss-distributions/text_cmds tag text_cmds-199 wc/wc.1 + wc/wc.c (getopt "clmwL", libxo args); man page and source only, not run on macOS. Changes: added -L and --libxo, descriptions refreshed, fixed "World" typo in the description. GNU-only long options (--bytes, --lines, --words, --chars, --max-line-length, --files0-from, --total) are not on macOS and are not listed.
+// wc (macOS BSD, man page dated 2020-04-11, 2026-12-04). Source: apple-oss-distributions/text_cmds tag text_cmds-199 wc/wc.1 + wc/wc.c (getopt "clmwL", libxo args); man page and source only, not run on macOS. Changes: added -L and --libxo, descriptions refreshed, fixed "World" typo in the description. GNU-only long options (--bytes, --lines, --words, --chars, --max-line-length, --files0-from, --total) are not on macOS and are not listed.
 const completionSpec: Fig.Spec = {
   name: "wc",
   description: "Word, line, character, and byte count",

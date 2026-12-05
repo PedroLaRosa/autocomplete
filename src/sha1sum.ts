@@ -1,4 +1,4 @@
-// sha1sum v9.12 (GNU coreutils, latest tag v9.12 from the coreutils/coreutils git mirror and Homebrew coreutils 9.12, 2026-11-19).
+// sha1sum v9.12 (GNU coreutils, latest tag v9.12 from the coreutils/coreutils git mirror and Homebrew coreutils 9.12, 2026-12-04).
 // Source: src/cksum.c usage() and long_options (sha1sum is a thin wrapper that runs cksum in legacy mode with algorithm sha1; legacy_long_options) at v9.12, checked against `sha1sum --help` of the local 9.4 build.
 // No option changes between 9.4 and 9.12. sha1sum is not part of macOS (use shasum / `sha1`); this spec describes the GNU tool.
 const completionSpec: Fig.Spec = {

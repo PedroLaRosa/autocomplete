@@ -1,4 +1,4 @@
-// SQLMesh v0.236.4 (PyPI latest, 2026-11-19). Source: sqlmesh/cli/main.py and
+// SQLMesh v0.236.4 (PyPI latest, 2026-12-04). Source: sqlmesh/cli/main.py and
 // sqlmesh/cli/options.py at tag v0.236.4 of github.com/SQLMesh/sqlmesh
 
 // ponytail: static list of CONNECTION_CONFIG_TO_TYPE keys in v0.236.4

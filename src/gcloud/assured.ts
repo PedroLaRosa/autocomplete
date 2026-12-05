@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -19,10 +19,16 @@ const optAccount: Fig.Option = {
   },
 };
 
+const optAsync: Fig.Option = {
+  name: "--async",
+  description:
+    "Return immediately, without waiting for the operation in progress to complete",
+};
+
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -32,7 +38,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -63,7 +69,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -83,7 +89,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -112,6 +118,13 @@ const optLogHttp: Fig.Option = {
   name: "--log-http",
   description:
     "Log all HTTP server requests and responses to stderr. Overrides the default *core/log_http* property value for this command invocation",
+};
+
+const optNoAsync: Fig.Option = {
+  name: "--no-async",
+  description:
+    "Return immediately, without waiting for the operation in progress to complete",
+  hidden: true,
 };
 
 const optNoUri: Fig.Option = {
@@ -190,11 +203,33 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
     suggestions: ["debug", "info", "warning", "error", "critical", "none"],
+  },
+};
+
+const optVersion: Fig.Option = {
+  name: "--version",
+  description:
+    "Assured Workloads API version to use. Options are v1 and v2. Defaults to v1. _VERSION_ must be one of: *v1*, *v2*",
+  args: {
+    name: "VERSION",
+    description: "String",
+    suggestions: ["v1", "v2"],
+  },
+};
+
+const optView: Fig.Option = {
+  name: "--view",
+  description:
+    "The violation view for fetching or acknowledging Assured Workloads violations. Defaults to `assured-workloads`",
+  hidden: true,
+  args: {
+    name: "VIEW",
+    suggestions: ["assured-workloads", "data-boundary"],
   },
 };
 
@@ -334,11 +369,11 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
+            optAsync,
             {
               name: "--billing-account",
               description:
-                "The billing account of the new Assured Workloads environment, for example, billingAccounts/0000AA-AAA00A-A0A0A0",
-              priority: 100,
+                "The billing account of the new Assured Workloads environment, for example, billingAccounts/0000AA-AAA00A-A0A0A0 (V1)",
               args: {
                 name: "BILLING_ACCOUNT",
                 description: "String",
@@ -346,10 +381,46 @@ const completionSpec: Fig.Spec = {
             },
             optBillingProject,
             {
+              name: "--cloud-control-config",
+              description: "Repeated inline control configuration (V2)",
+              isRepeatable: true,
+              args: {
+                name: "PROPERTY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--cloud-control-configs-from-file",
+              description:
+                "Path to JSON/YAML file specifying multiple control configurations (V2)",
+              args: {
+                name: "CLOUD_CONTROL_CONFIGS_FROM_FILE",
+                description: "String",
+                template: "filepaths",
+              },
+            },
+            {
+              name: "--cmek-dedicated-project-config",
+              description:
+                "Dedicated KMS project configuration (valid only with folder targets)",
+              args: {
+                name: "PROPERTY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--cmek-key-ring",
+              description:
+                "KMS Key Ring resource path for Customer-Managed Encryption Keys (V2)",
+              args: {
+                name: "CMEK_KEY_RING",
+                description: "String",
+              },
+            },
+            {
               name: "--compliance-regime",
               description:
-                "The compliance regime of the new Assured Workloads environment. _COMPLIANCE_REGIME_ must be one of: *assured-workloads-for-partners*, *au-regions-and-us-support*, *australia-data-boundary-and-support*, *ca-protected-b*, *ca-regions-and-support*, *canada-controlled-goods*, *canada-data-boundary-and-support*, *cjis*, *data-boundary-for-canada-controlled-goods*, *data-boundary-for-canada-protected-b*, *data-boundary-for-cjis*, *data-boundary-for-fedramp-high*, *data-boundary-for-fedramp-moderate*, *data-boundary-for-il2*, *data-boundary-for-il4*, *data-boundary-for-il5*, *data-boundary-for-irs-publication-1075*, *data-boundary-for-itar*, *eu-data-boundary-and-support*, *eu-regions-and-support*, *fedramp-high*, *fedramp-moderate*, *healthcare-and-life-sciences-controls*, *healthcare-and-life-sciences-controls-us-support*, *hipaa*, *hitrust*, *il2*, *il4*, *il5*, *irs-1075*, *isr-regions*, *isr-regions-and-support*, *israel-data-boundary-and-support*, *itar*, *japan-data-boundary*, *jp-regions-and-support*, *ksa-data-boundary-with-access-justifications*, *ksa-regions-and-support-with-sovereignty-controls*, *regional-controls*, *regional-data-boundary*, *us-data-boundary-and-support*, *us-data-boundary-for-healthcare-and-life-sciences*, *us-data-boundary-for-healthcare-and-life-sciences-with-support*, *us-regional-access*",
-              priority: 100,
+                "The compliance regime of the new Assured Workloads environment (V1). _COMPLIANCE_REGIME_ must be one of: *assured-workloads-for-partners*, *au-regions-and-us-support*, *australia-data-boundary-and-support*, *ca-protected-b*, *ca-regions-and-support*, *canada-controlled-goods*, *canada-data-boundary-and-support*, *cjis*, *data-boundary-for-canada-controlled-goods*, *data-boundary-for-canada-protected-b*, *data-boundary-for-cjis*, *data-boundary-for-fedramp-high*, *data-boundary-for-fedramp-moderate*, *data-boundary-for-il2*, *data-boundary-for-il4*, *data-boundary-for-il5*, *data-boundary-for-irs-publication-1075*, *data-boundary-for-itar*, *eu-data-boundary-and-support*, *eu-regions-and-support*, *fedramp-high*, *fedramp-moderate*, *healthcare-and-life-sciences-controls*, *healthcare-and-life-sciences-controls-us-support*, *hipaa*, *hitrust*, *il2*, *il4*, *il5*, *irs-1075*, *isr-regions*, *isr-regions-and-support*, *israel-data-boundary-and-support*, *itar*, *japan-data-boundary*, *jp-regions-and-support*, *ksa-data-boundary-with-access-justifications*, *ksa-regions-and-support-with-sovereignty-controls*, *regional-controls*, *regional-data-boundary*, *switzerland-data-boundary-with-access-justifications*, *us-data-boundary-and-support*, *us-data-boundary-for-healthcare-and-life-sciences*, *us-data-boundary-for-healthcare-and-life-sciences-with-support*, *us-regional-access*",
               args: {
                 name: "COMPLIANCE_REGIME",
                 suggestions: [
@@ -393,6 +464,7 @@ const completionSpec: Fig.Spec = {
                   "ksa-regions-and-support-with-sovereignty-controls",
                   "regional-controls",
                   "regional-data-boundary",
+                  "switzerland-data-boundary-with-access-justifications",
                   "us-data-boundary-and-support",
                   "us-data-boundary-for-healthcare-and-life-sciences",
                   "us-data-boundary-for-healthcare-and-life-sciences-with-support",
@@ -402,10 +474,17 @@ const completionSpec: Fig.Spec = {
             },
             optConfiguration,
             {
+              name: "--description",
+              description: "User-friendly description for the workload (V2)",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
               name: "--display-name",
               description:
-                "The display name of the new Assured Workloads environment",
-              priority: 100,
+                "The display name of the new Assured Workloads environment (V1)",
               args: {
                 name: "DISPLAY_NAME",
                 description: "String",
@@ -423,7 +502,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--external-identifier",
               description:
-                "The external identifier of the new Assured Workloads environment",
+                "The external identifier of the Assured Workloads environment",
               args: {
                 name: "EXTERNAL_IDENTIFIER",
                 description: "String",
@@ -432,6 +511,23 @@ const completionSpec: Fig.Spec = {
             optFlagsFile,
             optFlatten,
             optFormat,
+            {
+              name: "--framework",
+              description:
+                "Compliance framework resource name or ID, for example, fedramp-moderate (V2)",
+              args: {
+                name: "FRAMEWORK",
+                description: "String",
+              },
+            },
+            {
+              name: "--framework-major-revision",
+              description: "Major revision ID of the compliance framework (V2)",
+              args: {
+                name: "FRAMEWORK_MAJOR_REVISION",
+                description: "Int",
+              },
+            },
             {
               name: "--help",
               description: "Display detailed help",
@@ -449,7 +545,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--location",
               description:
-                "The location of the new Assured Workloads environment. For a current list of supported LOCATION values, see [Assured Workloads locations](https://cloud.google.com/assured-workloads/docs/locations)",
+                "The location of the Assured Workloads environment. For a current list of supported LOCATION values, see [Assured Workloads locations](https://cloud.google.com/assured-workloads/docs/locations)",
               priority: 100,
               args: {
                 name: "LOCATION",
@@ -457,6 +553,24 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
+            {
+              name: "--new-folder-config",
+              description:
+                "JSON/YAML specification for provisioning a new folder (V2)",
+              args: {
+                name: "PROPERTY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--new-project-config",
+              description:
+                "JSON/YAML specification for provisioning a new project (V2)",
+              args: {
+                name: "PROPERTY=VALUE",
+                description: "Dict",
+              },
+            },
             {
               name: "--next-rotation-time",
               description:
@@ -466,10 +580,11 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optNoAsync,
             {
               name: "--organization",
               description:
-                "The parent organization of the new Assured Workloads environment, provided as an organization ID",
+                "The parent organization of the Assured Workloads environment, provided as an organization ID",
               priority: 100,
               args: {
                 name: "ORGANIZATION",
@@ -540,10 +655,43 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--target-folder",
+              description:
+                "Existing Folder ID to onboard into Assured Workloads (V2)",
+              args: {
+                name: "TARGET_FOLDER",
+                description: "String",
+              },
+            },
+            {
+              name: "--target-project",
+              description:
+                "Existing Project ID or project number to onboard into Assured Workloads (V2)",
+              args: {
+                name: "TARGET_PROJECT",
+                description: "String",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
+            {
+              name: "--workload-id",
+              description: "User-assigned unique identifier for the workload",
+              args: {
+                name: "WORKLOAD_ID",
+                description: "String",
+              },
+            },
           ],
+          args: {
+            name: "WORKLOAD",
+            description:
+              "User-assigned unique identifier for the workload. If omitted, generated by the server",
+            isOptional: true,
+          },
         },
         {
           name: "delete",
@@ -551,12 +699,13 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
+            optAsync,
             optBillingProject,
             optConfiguration,
             {
               name: "--etag",
               description:
-                'The etag acquired by reading the Assured Workloads environment or AW "resource"',
+                "The etag acquired by reading the Assured Workloads environment",
               args: {
                 name: "ETAG",
                 description: "String",
@@ -572,12 +721,14 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation,
             optLogHttp,
+            optNoAsync,
             optOrganization,
             optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
           args: {
             name: "WORKLOAD",
@@ -609,6 +760,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
           args: {
             name: "WORKLOAD",
@@ -697,6 +849,7 @@ const completionSpec: Fig.Spec = {
             optUri,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
         },
         {
@@ -705,12 +858,32 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
+            optAsync,
             optBillingProject,
+            {
+              name: "--cloud-control-config",
+              description: "Updated repeated inline control configuration (V2)",
+              isRepeatable: true,
+              args: {
+                name: "PROPERTY=VALUE",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--cloud-control-configs-from-file",
+              description:
+                "Path to JSON/YAML file specifying updated control configurations (V2)",
+              args: {
+                name: "CLOUD_CONTROL_CONFIGS_FROM_FILE",
+                description: "String",
+                template: "filepaths",
+              },
+            },
             optConfiguration,
             {
               name: "--display-name",
               description:
-                "The new display name of the Assured Workloads environment",
+                "The new display name of the Assured Workloads environment (V1)",
               args: {
                 name: "DISPLAY_NAME",
                 description: "String",
@@ -729,6 +902,14 @@ const completionSpec: Fig.Spec = {
             optFlatten,
             optFormat,
             {
+              name: "--framework-major-revision",
+              description: "Updated major revision ID for the workload (V2)",
+              args: {
+                name: "FRAMEWORK_MAJOR_REVISION",
+                description: "Int",
+              },
+            },
+            {
               name: "--help",
               description: "Display detailed help",
             },
@@ -736,7 +917,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--labels",
               description:
-                "The new labels of the Assured Workloads environment, for example, LabelKey1=LabelValue1,LabelKey2=LabelValue2",
+                "The new labels of the Assured Workloads environment, for example, LabelKey1=LabelValue1,LabelKey2=LabelValue2 (V1)",
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -744,16 +925,18 @@ const completionSpec: Fig.Spec = {
             },
             optLocation,
             optLogHttp,
+            optNoAsync,
             optOrganization,
             optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
             {
               name: "--violation-notifications-enabled",
               description:
-                "The notification setting of the Assured Workloads environment",
+                "The notification setting of the Assured Workloads environment (V1)",
               args: {
                 name: "VIOLATION_NOTIFICATIONS_ENABLED",
                 description: "String",
@@ -828,6 +1011,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optView,
                 {
                   name: "--workload",
                   description: "The workload for the violation",
@@ -881,6 +1065,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optView,
                 {
                   name: "--workload",
                   description: "The workload for the violation",
@@ -945,6 +1130,7 @@ const completionSpec: Fig.Spec = {
                 optUri,
                 optUserOutputEnabled,
                 optVerbosity,
+                optView,
                 {
                   name: "--workload",
                   description:

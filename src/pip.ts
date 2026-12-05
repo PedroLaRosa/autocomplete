@@ -1,4 +1,4 @@
-// pip v26.3 (latest stable on PyPI, released 2026-11-02, checked 2026-11-20). Source: the pip 26.3 sdist from PyPI,
+// pip v26.3 (latest stable on PyPI, released 2026-11-02, checked 2026-12-04). Source: the pip 26.3 sdist from PyPI,
 // read statically (not run): src/pip/_internal/{cli/cmdoptions.py,cli/req_command.py,commands/*.py} for every
 // command and option, plus NEWS.rst. Spellings that optparse accepts but `--help` does not print (it shows only the
 // first short and long name of an option) are listed as `hidden: true`.

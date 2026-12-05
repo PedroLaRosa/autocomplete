@@ -1,4 +1,4 @@
-// Gortex v0.64.12 (brew + GitHub release v0.64.12, 2026-12-01). Source: `gortex help` walked recursively over all 180 command paths
+// Gortex v0.64.12 (brew + GitHub release v0.64.12, 2026-12-04). Source: `gortex help` walked recursively over all 180 command paths
 
 // ponytail: static list (78 kinds in v0.64.12) baked from `gortex analyze kinds`,
 // which prints text only; turn it into a generator if it ever grows --json.

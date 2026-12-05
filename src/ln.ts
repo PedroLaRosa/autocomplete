@@ -1,4 +1,4 @@
-// ln (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 2021-05-10, 2026-11-19). Source: apple-oss-distributions/file_cmds ln/ln.1 + ln.c (getopt "FLPfhinsvw"); man pages and source only, not run on macOS. The options no longer carry the copied source/target args (they are plain flags).
+// ln (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 2021-05-10, 2026-12-04). Source: apple-oss-distributions/file_cmds ln/ln.1 + ln.c (getopt "FLPfhinsvw"); man pages and source only, not run on macOS. The options no longer carry the copied source/target args (they are plain flags).
 const sourceDestArgs: Fig.Arg[] = [
   {
     name: "source_file",

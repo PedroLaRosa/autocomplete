@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -6,7 +6,7 @@ const optFromJson: Fig.Option = {
   args: { name: "file://path" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -80,7 +80,7 @@ const completionSpec: Fig.Spec = {
             "Creates a command or script to run on a compute instance that is managed by Oracle Cloud Agent",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the command in",
               args: { name: "compartment-id" },

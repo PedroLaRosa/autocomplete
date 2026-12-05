@@ -1,9 +1,9 @@
-// flyctl v0.5.13 (GitHub tag superfly/flyctl v0.5.13, the latest v0.x release tag, cross-checked with the Homebrew formula flyctl 0.5.13; 2026-11-19).
-// Source: static walk of the cobra command tree in the Go source at tag v0.5.13 (internal/command/** and internal/flag), extracted with a script, not a live run of the binary.
-// Command and flag names, aliases, shorthands, descriptions, hidden/deprecated state and literal defaults come from the source;
+// flyctl v0.5.27 (GitHub release superfly/flyctl v0.5.27, marked Latest and tagged 2026-12-04, also on the Go module proxy, Docker Hub flyio/flyctl and the Homebrew formula, 2026-12-04). Source: the cobra command tree of v0.5.27
+// (root.New, hidden and deprecated commands and flags included), dumped as JSON by a small Go program built against the module source at that tag and cross-checked with the help output of the released v0.5.27 binary;
+// the spec is regenerated from that dump with a script that keeps the hand-picked generators, suggestions, templates and positional args.
+// Command and flag names, aliases, shorthands, descriptions (first line of the help text), hidden/deprecated state and defaults come from the tree;
 // positional arguments come from each command's Use string. Defaults that are computed at runtime are omitted.
 // Omitted on purpose: the DEV-only agent debug commands (resolve, probe, instances, establish, connect) and the unregistered restart command.
-// The cobra built-ins help and completion are added by hand.
 
 type FlyApp = {
   ID: string;
@@ -59,6 +59,34 @@ const flyOrgsGenerator: Fig.Generator = {
         description: name,
         icon: id == "personal" ? "👤" : "🏢",
       }));
+  },
+};
+
+type FlySprite = {
+  name: string;
+  status: string;
+};
+
+// Autocompletion generator for Sprites using flyctl sprites list
+// https://fly.io/docs/flyctl/sprites-list/
+const flySpritesGenerator: Fig.Generator = {
+  script: ["flyctl", "sprites", "list", "--json"],
+  postProcess: (output) => {
+    try {
+      const json: { sprites: FlySprite[] } = JSON.parse(output);
+      return json.sprites.map((sprite) => ({
+        name: sprite.name,
+        description: `Status: ${sprite.status}`,
+        icon:
+          sprite.status == "running"
+            ? "🟢"
+            : sprite.status == "warm"
+              ? "🟡"
+              : "⚪",
+      }));
+    } catch {
+      return [];
+    }
   },
 };
 
@@ -488,12 +516,6 @@ const orgOption: Fig.Option = {
   args: { name: "org", generators: flyOrgsGenerator },
 };
 
-const orgOption2: Fig.Option = {
-  name: "--org",
-  description: "The organization that will own the app",
-  args: { name: "org", generators: flyOrgsGenerator },
-};
-
 const portOption: Fig.Option = {
   name: ["--port", "-p"],
   description:
@@ -509,7 +531,7 @@ const processGroupOption: Fig.Option = {
 };
 
 const ptyOption: Fig.Option = {
-  name: "--pty",
+  name: ["--pty", "--tty"],
   description:
     "Allocate a pseudo-terminal (default: on when no command is provided)",
 };
@@ -624,6 +646,13 @@ const skipDnsRegistrationOption: Fig.Option = {
     "Do not register the machine's 6PN IP with the internal DNS system",
 };
 
+const spriteOption: Fig.Option = {
+  name: ["--sprite", "-s"],
+  description:
+    "The target sprite. Defaults to the one set with 'fly sprites use'",
+  args: { name: "sprite", generators: flySpritesGenerator },
+};
+
 const stageOption: Fig.Option = {
   name: "--stage",
   description: "Set secrets but skip deployment for machine apps",
@@ -632,7 +661,12 @@ const stageOption: Fig.Option = {
 const standbyForOption: Fig.Option = {
   name: "--standby-for",
   description:
-    "For Machines without services, a comma separated list of Machine IDs to act as standby for",
+    "Deprecated. An empty value on 'fly machine update' clears the setting",
+  hidden: true,
+  deprecated: {
+    description:
+      "It is ignored, except that an empty value on 'fly machine update' clears the setting",
+  },
   isRepeatable: true,
   args: { name: "standby-for" },
 };
@@ -739,6 +773,12 @@ const yesOption: Fig.Option = {
   description: "Accept all confirmations (also --auto-confirm)",
 };
 
+const yesOption2: Fig.Option = {
+  name: ["--yes", "-y", "--auto-confirm"],
+  description:
+    "Accepted for consistency; this command has no confirmation to skip",
+};
+
 const zedOption: Fig.Option = {
   name: "--zed",
   description: "Add MCP server to the Zed client configuration",
@@ -750,8 +790,7 @@ const completionSpec: Fig.Spec = {
   subcommands: [
     {
       name: "agent",
-      description:
-        "Commands that manage the Fly agent, a background process that manages flyctl wireguard connections",
+      description: "Manage the Fly agent, the background WireGuard process",
       subcommands: [
         {
           name: "ping",
@@ -769,11 +808,11 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["apps", "app"],
-      description: "Manage apps",
+      description: "Manage Fly apps",
       subcommands: [
         {
           name: "create",
-          description: "Create a new application",
+          description: "Create a new app",
           args: { name: "app" },
           options: [
             generateNameOption,
@@ -815,7 +854,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["list", "ls"],
-          description: "List applications",
+          description: "List apps",
           options: [
             jsonOption,
             orgOption,
@@ -837,7 +876,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "open",
-          description: "Open browser to current deployed application",
+          description: "Open the app's URL in a browser",
           args: { name: "relative-uri", isOptional: true },
           options: [appOption, configOption],
         },
@@ -856,7 +895,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "restart",
-          description: "Restart an application",
+          description: "Restart an app's running Machines",
           args: { name: "app", generators: flyAppsGenerator },
           options: [
             {
@@ -889,10 +928,10 @@ const completionSpec: Fig.Spec = {
       name: "auth",
       description: "Manage authentication",
       subcommands: [
-        { name: "docker", description: "Authenticate docker" },
+        { name: "docker", description: "Log Docker in to the Fly.io registry" },
         {
           name: "login",
-          description: "Log in a user",
+          description: "Log in to Fly.io",
           options: [
             {
               name: "--code",
@@ -923,7 +962,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "logout",
-          description: "Logs out the currently logged in user",
+          description: "Log out and revoke the saved access token",
           options: [
             {
               name: "--force",
@@ -932,7 +971,7 @@ const completionSpec: Fig.Spec = {
             },
           ],
         },
-        { name: "signup", description: "Create a new fly account" },
+        { name: "signup", description: "Create a new Fly.io account" },
         {
           name: "token",
           description: "Show the current auth token in use by flyctl",
@@ -947,11 +986,122 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "whoami",
-          description:
-            "Displays the users email address/service identity currently",
+          description: "Show the currently authenticated user",
           options: [jsonOption],
         },
       ],
+    },
+    {
+      name: "billing",
+      description: "Show and manage an organization's billing",
+      subcommands: [
+        {
+          name: "alert",
+          description: "Show the organization's spend alert",
+          subcommands: [
+            {
+              name: "clear",
+              description: "Remove the organization's spend alert",
+              options: [jsonOption, orgOption, yesOption],
+            },
+            {
+              name: "set",
+              description: "Set the organization's spend alert",
+              args: { name: "usd" },
+              options: [jsonOption, orgOption, yesOption],
+            },
+          ],
+          options: [jsonOption, orgOption],
+        },
+        {
+          name: "credits",
+          description: "Show the organization's credits",
+          subcommands: [
+            {
+              name: "buy",
+              description: "Buy credit for the organization",
+              args: { name: "usd" },
+              options: [
+                jsonOption,
+                {
+                  name: "--no-wait",
+                  description:
+                    "Pay by Checkout: print the payment page's URL and exit",
+                },
+                orgOption,
+                {
+                  name: "--pay-with",
+                  description: "How to pay: link or checkout",
+                  args: { name: "pay-with", suggestions: ["link", "checkout"] },
+                },
+                {
+                  name: "--spt",
+                  description:
+                    "Pay with a Link shared payment token you already hold (implies --pay-with link). Prefer --spt - to read it from stdin, which keeps it out of the process list and shell history",
+                  args: { name: "spt" },
+                },
+                yesOption,
+              ],
+            },
+          ],
+          options: [jsonOption, orgOption],
+        },
+        {
+          name: "show",
+          description: "Show the organization's billing",
+          options: [jsonOption, orgOption],
+        },
+        {
+          name: "usage",
+          description: "Show usage by service, app or Sprite",
+          options: [
+            {
+              name: ["--app", "-a"],
+              description: "Only this app",
+              args: { name: "app", generators: flyAppsGenerator },
+            },
+            {
+              name: "--by",
+              description:
+                "Group by service (each with its products), app or sprite",
+              args: {
+                name: "by",
+                default: "service",
+                suggestions: ["service", "app", "sprite"],
+              },
+            },
+            {
+              name: "--from",
+              description:
+                "The first day, YYYY-MM-DD in UTC, from the 1st of the month 3 months ago (default: the 1st of --to's month)",
+              args: { name: "from" },
+            },
+            jsonOption,
+            orgOption,
+            {
+              name: "--service",
+              description: "Only one service: apps, sprites or other",
+              args: {
+                name: "service",
+                suggestions: ["apps", "sprites", "other"],
+              },
+            },
+            {
+              name: "--sprite",
+              description:
+                "Only this Sprite, by the name as --by sprite shows it",
+              args: { name: "sprite", generators: flySpritesGenerator },
+            },
+            {
+              name: "--to",
+              description:
+                "The last day, YYYY-MM-DD in UTC, at most 35 days after --from (default: today)",
+              args: { name: "to" },
+            },
+          ],
+        },
+      ],
+      options: [jsonOption, orgOption],
     },
     {
       name: "certs",
@@ -996,7 +1146,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["remove", "delete"],
-          description: "Removes a certificate from an app",
+          description: "Remove a certificate from an app",
           args: { name: "hostname" },
           options: [
             {
@@ -1016,7 +1166,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "setup",
-          description: "Shows certificate setup instructions",
+          description: "Show certificate setup instructions",
           args: { name: "hostname" },
           options: [appOption, configOption, jsonOption],
         },
@@ -1240,6 +1390,7 @@ const completionSpec: Fig.Spec = {
               description: "The secret name that will be removed from the app",
               args: { name: "variable-name", default: "FLY_CONSUL_URL" },
             },
+            yesOption2,
           ],
         },
       ],
@@ -1278,11 +1429,11 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["dashboard", "dash"],
-      description: "Open web browser on Fly Web UI for this app",
+      description: "Open the app's dashboard in a browser",
       subcommands: [
         {
           name: "metrics",
-          description: "Open web browser on Fly Web UI for this app's metrics",
+          description: "Open the app's metrics dashboard in a browser",
           options: [
             appOption,
             configOption,
@@ -1297,7 +1448,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "deploy",
-      description: "Deploy Fly applications",
+      description: "Deploy an app",
       args: {
         name: "working-directory",
         isOptional: true,
@@ -1614,13 +1765,11 @@ const completionSpec: Fig.Spec = {
     { name: "docs", description: "View Fly documentation" },
     {
       name: "doctor",
-      description:
-        "The DOCTOR command allows you to debug your Fly environment",
+      description: "Check your flyctl setup and connection to Fly.io",
       subcommands: [
         {
           name: "diag",
-          description:
-            "Send diagnostic information about your applications back to Fly.io",
+          description: "Send diagnostic information to Fly.io support",
           options: [
             appOption,
             configOption,
@@ -1654,12 +1803,11 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["extensions", "ext"],
-      description:
-        "Extensions are additional functionality that can be added to your Fly apps",
+      description: "Provision and manage extensions for Fly apps",
       subcommands: [
         {
           name: "arcjet",
-          description: "Provision and manage Arcjet",
+          description: "Provision and manage Arcjet sites",
           subcommands: [
             {
               name: "create",
@@ -1704,7 +1852,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["kubernetes", "k8s"],
-          description: "Provision and manage Kubernetes clusters",
+          description: "Provision and manage Fly Kubernetes clusters",
           subcommands: [
             {
               name: "create",
@@ -1742,7 +1890,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "save-kubeconfig",
-              description: "Save the kubeconfig file of your cluster",
+              description: "Save a Kubernetes cluster's kubeconfig to a file",
               args: { name: "cluster-name", isOptional: true },
               options: [
                 {
@@ -1756,7 +1904,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "sentry",
-          description: "Setup a Sentry project for this app",
+          description: "Provision and manage Sentry projects",
           subcommands: [
             {
               name: "create",
@@ -1770,7 +1918,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "destroy",
-              description: "Permanently destroy a Sentry project",
+              description: "Remove a Sentry project from Fly.io",
               args: { name: "project-name", isOptional: true },
               options: [appOption, configOption, yesOption],
             },
@@ -1873,11 +2021,11 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "vector",
-          description: "Provision and manage Upstash Vector index",
+          description: "Provision and manage Upstash Vector indexes",
           subcommands: [
             {
               name: "create",
-              description: "Provision a Upstash Vector index",
+              description: "Provision an Upstash Vector index",
               options: [
                 appOption,
                 configOption,
@@ -1893,8 +2041,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "dashboard",
-              description:
-                "Visit the Upstash Vector dashboard on the Upstash web console",
+              description: "Open the Upstash Vector dashboard in your browser",
               options: [appOption, configOption, orgOption, yesOption],
             },
             {
@@ -1905,7 +2052,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: ["list", "ls"],
-              description: "List your Upstash Vector index",
+              description: "List your Upstash Vector indexes",
               options: [orgOption, yesOption],
             },
             {
@@ -1996,17 +2143,16 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["image", "img"],
-      description: "Manage app image",
+      description: "Show and update the image an app's Machines run",
       subcommands: [
         {
           name: "show",
-          description: "Show image details",
+          description: "Show image details for an app's Machines",
           options: [appOption, configOption, jsonOption],
         },
         {
           name: "update",
-          description:
-            "Updates the app's image to the latest available version",
+          description: "Update an app's Machines to the latest image version",
           options: [
             appOption,
             configOption,
@@ -2026,22 +2172,22 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "incidents",
-      description: "Show incidents",
+      description: "Show Fly.io incidents that may affect your apps",
       subcommands: [
         {
           name: "hosts",
-          description: "Show hosts' incidents",
+          description: "Show host issues affecting an app",
           subcommands: [
             {
               name: ["list", "ls"],
-              description: "List hosts' issues affecting the application",
+              description: "List host issues affecting an app",
               options: [appOption, configOption, jsonOption],
             },
           ],
         },
         {
           name: "list",
-          description: "List active incidents",
+          description: "List active Fly.io platform incidents",
           options: [appOption, configOption, jsonOption, orgOption],
         },
       ],
@@ -2107,32 +2253,33 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "private",
-          description: "List instances private IP addresses",
+          description:
+            "List the private IP addresses of an app's Fly Launch Machines",
           options: [appOption, configOption, jsonOption],
         },
         {
           name: "release",
           description: "Release ingress IP addresses",
           args: { name: "address", isVariadic: true },
-          options: [appOption, configOption],
+          options: [appOption, configOption, yesOption2],
         },
         {
           name: "release-egress",
           description: "Release egress IP addresses",
           args: { name: "address", isVariadic: true },
-          options: [appOption, configOption],
+          options: [appOption, configOption, yesOption2],
         },
       ],
     },
     {
       name: "jobs",
-      description: "Show jobs at Fly.io",
+      description: "Show where to find jobs at Fly.io",
       subcommands: [{ name: "open", description: "Open fly.io/jobs" }],
     },
     {
       name: "launch",
       description:
-        "Create and configure a new app from source code or a Docker image",
+        "Create and configure a new app from source or a Docker image",
       subcommands: [
         {
           name: "plan",
@@ -2671,9 +2818,17 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "api-proxy",
-          description:
-            "Establish a proxy to the Machine API through a Wireguard tunnel for local connections",
-          options: [orgOption, quietOption],
+          description: "Proxy the Machines API to a local port over WireGuard",
+          options: [
+            {
+              name: ["--bind-addr", "-b"],
+              description:
+                "Local address to bind to. Use ::1 for IPv6, or 0.0.0.0 to accept connections from other hosts",
+              args: { name: "bind-addr", default: "127.0.0.1" },
+            },
+            orgOption,
+            quietOption,
+          ],
         },
         {
           name: "clone",
@@ -2719,8 +2874,9 @@ const completionSpec: Fig.Spec = {
             selectOption,
             {
               name: "--standby-for",
-              description:
-                "Comma separated list of Machine IDs to watch for. You can use '--standby-for=source' to create a standby for the cloned Machine",
+              description: "Deprecated",
+              hidden: true,
+              deprecated: { description: "It is ignored" },
               isRepeatable: true,
               args: { name: "standby-for" },
             },
@@ -2786,7 +2942,11 @@ const completionSpec: Fig.Spec = {
               args: { name: "name" },
             },
             noBuildCacheOption,
-            orgOption2,
+            {
+              name: ["--org", "-o"],
+              description: "The organization that will own the app",
+              args: { name: "org", generators: flyOrgsGenerator },
+            },
             portOption,
             regionOption,
             restartOption,
@@ -2823,7 +2983,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["destroy", "remove", "rm"],
-          description: "Destroy Fly machines",
+          description: "Destroy Fly Machines",
           args: { name: "id", isVariadic: true },
           options: [
             appOption,
@@ -2838,6 +2998,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "image" },
             },
             selectOption,
+            yesOption,
           ],
         },
         {
@@ -2903,9 +3064,9 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "kill",
-          description: "Kill (SIGKILL) a Fly machine",
+          description: "Kill (SIGKILL) a Fly Machine",
           args: { name: "id", isOptional: true },
-          options: [appOption, configOption, selectOption],
+          options: [appOption, configOption, selectOption, yesOption2],
         },
         {
           name: ["leases", "lease"],
@@ -2915,7 +3076,7 @@ const completionSpec: Fig.Spec = {
               name: "clear",
               description: "Clear machine leases",
               args: { name: "machine-id", isOptional: true },
-              options: [appOption, configOption, selectOption],
+              options: [appOption, configOption, selectOption, yesOption2],
             },
             {
               name: "view",
@@ -2927,7 +3088,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["list", "ls"],
-          description: "List Fly machines",
+          description: "List Fly Machines",
           options: [
             appOption,
             configOption,
@@ -2981,7 +3142,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "restart",
-          description: "Restart one or more Fly machines",
+          description: "Restart one or more Fly Machines",
           args: { name: "id", isOptional: true, isVariadic: true },
           options: [
             appOption,
@@ -3006,7 +3167,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "run",
-          description: "Run a machine",
+          description: "Create and start a Fly Machine from an image",
           args: [{ name: "image" }, { name: "command", isOptional: true }],
           options: [
             appOption,
@@ -3058,7 +3219,11 @@ const completionSpec: Fig.Spec = {
               args: { name: "name" },
             },
             noBuildCacheOption,
-            orgOption2,
+            {
+              name: ["--org", "-o"],
+              description: "The organization that will own the app",
+              args: { name: "org", generators: flyOrgsGenerator },
+            },
             portOption,
             regionOption,
             restartOption,
@@ -3107,7 +3272,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "start",
-          description: "Start one or more Fly machines",
+          description: "Start one or more Fly Machines",
           args: { name: "id", isOptional: true, isVariadic: true },
           options: [
             appOption,
@@ -3122,21 +3287,23 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "status",
-          description: "Show current status of a running machine",
+          description: "Show the status and details of a Fly Machine",
           args: { name: "id", isOptional: true },
           options: [
             appOption,
             configOption,
             {
               name: ["--display-config", "-d"],
-              description: "Display the machine config as JSON",
+              description:
+                "Display only the machine config as JSON, even with FLY_JSON set",
             },
+            jsonOption,
             selectOption,
           ],
         },
         {
           name: "stop",
-          description: "Stop one or more Fly machines",
+          description: "Stop one or more Fly Machines",
           args: { name: "id", isOptional: true, isVariadic: true },
           options: [
             appOption,
@@ -3163,7 +3330,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "suspend",
-          description: "Suspend one or more Fly machines",
+          description: "Suspend one or more Fly Machines",
           args: { name: "id", isOptional: true, isVariadic: true },
           options: [
             appOption,
@@ -3293,12 +3460,13 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "mcp",
-      description: "Flyctl Model Context Protocol",
+      description:
+        "Run, deploy and connect Model Context Protocol (MCP) servers",
       subcommands: [
         {
           name: "add",
           description:
-            "[experimental] Add MCP proxy client to a MCP client configuration",
+            "[experimental] Add an app's MCP server to MCP client configs",
           options: [
             appOption,
             {
@@ -3389,7 +3557,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "inspect",
-          description: "[experimental] Inspect a MCP stdio server",
+          description:
+            "[experimental] Inspect an MCP server with the MCP Inspector",
           options: [
             appOption,
             {
@@ -3512,7 +3681,11 @@ const completionSpec: Fig.Spec = {
               args: { name: "name" },
             },
             neovimOption,
-            orgOption2,
+            {
+              name: "--org",
+              description: "The organization that will own the app",
+              args: { name: "org", generators: flyOrgsGenerator },
+            },
             {
               name: "--password",
               description: "Password to authenticate with",
@@ -3603,7 +3776,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "logs",
-          description: "[experimental] Show log for an MCP server",
+          description: "[experimental] Show logs for an MCP server",
           options: [
             appOption,
             {
@@ -3701,7 +3874,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "remove",
           description:
-            "[experimental] Remove MCP proxy client from a MCP client configuration",
+            "[experimental] Remove an MCP server from an MCP client config",
           options: [
             appOption,
             {
@@ -3738,6 +3911,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "Remove MCP server from the Windsurf client configuration",
             },
+            yesOption2,
             {
               name: "--zed",
               description:
@@ -3819,6 +3993,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "auto-extend-size-threshold", default: "80" },
             },
             claudeOption,
+            configOption2,
             cursorOption,
             {
               name: "--destination",
@@ -3859,7 +4034,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--bearer-token",
               description:
-                "Bearer token to authenticate with. Defaults to the value of the FLY_MCP_BEARER_TOKEN environment variable",
+                "Bearer token to authenticate with. Ignored when FLY_MCP_BEARER_TOKEN is set",
               args: { name: "bearer-token" },
             },
             {
@@ -3870,7 +4045,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--password",
               description:
-                "Password to authenticate with. Defaults to the value of the FLY_MCP_PASSWORD environment variable",
+                "Password to authenticate with. Ignored when FLY_MCP_PASSWORD is set",
               args: { name: "password" },
             },
             {
@@ -3882,7 +4057,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--user",
               description:
-                "User to authenticate with. Defaults to the value of the FLY_MCP_USER environment variable",
+                "User to authenticate with. Ignored when FLY_MCP_USER is set",
               args: { name: "user" },
             },
           ],
@@ -3915,7 +4090,7 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "attach",
-          description: "Attach a managed Postgres cluster to an app",
+          description: "Attach a Managed Postgres cluster to an app",
           args: { name: "cluster-id" },
           options: [
             appOption,
@@ -3940,11 +4115,11 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["backup", "backups"],
-          description: "Backup commands",
+          description: "Manage Managed Postgres backups",
           subcommands: [
             {
               name: "create",
-              description: "Create MPG cluster backup",
+              description: "Create a backup of a Managed Postgres cluster",
               args: { name: "cluster-id" },
               options: [
                 {
@@ -3960,7 +4135,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: ["list", "ls"],
-              description: "List MPG cluster backups",
+              description: "List backups of a Managed Postgres cluster",
               args: { name: "cluster-id" },
               options: [
                 {
@@ -3974,7 +4149,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "connect",
-          description: "Connect to a MPG database using psql",
+          description: "Connect to a Managed Postgres database with psql",
           args: { name: "cluster-id" },
           options: [
             {
@@ -4005,12 +4180,13 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "create",
-          description: "Create a new Managed Postgres cluster",
+          description: "Create a Managed Postgres cluster",
           options: [
             {
               name: "--enable-postgis-support",
               description: "Enable PostGIS for the Postgres cluster",
             },
+            jsonOption,
             {
               name: ["--name", "-n"],
               description: "The name of your Postgres cluster",
@@ -4020,17 +4196,17 @@ const completionSpec: Fig.Spec = {
             {
               name: "--pg-major-version",
               description:
-                "The major version of Postgres to use for the Postgres cluster. Supported versions are 16 and 17",
+                "The major version of Postgres to use for the Postgres cluster. Supported versions are 16, 17 and 18",
               args: {
                 name: "pg-major-version",
-                default: "16",
-                suggestions: ["16", "17"],
+                default: "17",
+                suggestions: ["16", "17", "18"],
               },
             },
             {
               name: "--plan",
               description:
-                "The plan to use for the Postgres cluster: Basic, Starter, Launch, Scale, Performance",
+                "The plan to use for the Postgres cluster: Dev-256, Basic, Starter, Launch, Scale, Performance",
               args: { name: "plan" },
             },
             regionOption,
@@ -4050,11 +4226,11 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["databases", "database", "db", "dbs"],
-          description: "Manage databases in a managed postgres cluster",
+          description: "Manage databases in a Managed Postgres cluster",
           subcommands: [
             {
               name: "create",
-              description: "Create a database in an MPG cluster",
+              description: "Create a database in a Managed Postgres cluster",
               args: { name: "cluster-id" },
               options: [
                 {
@@ -4067,11 +4243,12 @@ const completionSpec: Fig.Spec = {
             {
               name: ["extensions", "extension", "ext"],
               description:
-                "Manage Postgres extensions in a managed postgres cluster database",
+                "Manage Postgres extensions in a Managed Postgres database",
               subcommands: [
                 {
                   name: "disable",
-                  description: "Disable a Postgres extension on a database",
+                  description:
+                    "Disable a Postgres extension in a Managed Postgres database",
                   args: { name: "extension" },
                   options: [
                     {
@@ -4088,7 +4265,8 @@ const completionSpec: Fig.Spec = {
                 },
                 {
                   name: "enable",
-                  description: "Enable a Postgres extension on a database",
+                  description:
+                    "Enable a Postgres extension in a Managed Postgres database",
                   args: { name: "extension" },
                   options: [
                     {
@@ -4112,7 +4290,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: ["list", "ls"],
                   description:
-                    "List Postgres extensions for a database in an MPG cluster",
+                    "List Postgres extensions in a Managed Postgres database",
                   args: { name: "cluster-id" },
                   options: [databaseOption, jsonOption],
                 },
@@ -4120,7 +4298,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: ["list", "ls"],
-              description: "List databases in an MPG cluster",
+              description: "List databases in a Managed Postgres cluster",
               args: { name: "cluster-id" },
               options: [jsonOption],
             },
@@ -4128,20 +4306,19 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["destroy", "delete", "remove", "rm"],
-          description: "Destroy a managed Postgres cluster",
+          description: "Destroy a Managed Postgres cluster",
           args: { name: "cluster-id" },
           options: [yesOption],
         },
         {
           name: "detach",
-          description: "Detach a managed Postgres cluster from an app",
+          description: "Detach a Managed Postgres cluster from an app",
           args: { name: "cluster-id" },
-          options: [appOption, configOption],
+          options: [appOption, configOption, yesOption2],
         },
         {
           name: "fork",
-          description:
-            "Fork MPG cluster into a new cluster from its current data",
+          description: "Fork a Managed Postgres cluster into a new cluster",
           args: { name: "cluster-id", isOptional: true },
           options: [
             {
@@ -4153,14 +4330,14 @@ const completionSpec: Fig.Spec = {
             {
               name: "--plan",
               description:
-                "The plan for the forked cluster: Basic, Starter, Launch, Scale, Performance (defaults to the source cluster's plan)",
+                "The plan for the forked cluster: Dev-256, Basic, Starter, Launch, Scale, Performance (defaults to the source cluster's plan)",
               args: { name: "plan" },
             },
           ],
         },
         {
           name: ["list", "ls"],
-          description: "List MPG clusters",
+          description: "List Managed Postgres clusters in an organization",
           options: [
             {
               name: "--deleted",
@@ -4176,7 +4353,8 @@ const completionSpec: Fig.Spec = {
           subcommands: [
             {
               name: "set",
-              description: "Change an MPG cluster's maintenance window",
+              description:
+                "Change a Managed Postgres cluster's maintenance window",
               args: { name: "cluster-id", isOptional: true },
               options: [
                 {
@@ -4201,7 +4379,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "show",
-              description: "Show an MPG cluster's maintenance window",
+              description:
+                "Show a Managed Postgres cluster's maintenance window",
               args: { name: "cluster-id", isOptional: true },
               options: [jsonOption],
             },
@@ -4209,7 +4388,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "proxy",
-          description: "Proxy to a MPG database",
+          description: "Proxy a local port to a Managed Postgres cluster",
           args: { name: "cluster-id" },
           options: [
             bindAddrOption,
@@ -4222,8 +4401,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "restore",
-          description:
-            "Restore MPG cluster from a backup or a point in time into a new cluster",
+          description: "Restore a Managed Postgres cluster into a new cluster",
           args: { name: "cluster-id" },
           options: [
             {
@@ -4247,17 +4425,17 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "status",
-          description: "Show MPG cluster status",
+          description: "Show the status of a Managed Postgres cluster",
           args: { name: "cluster-id", isOptional: true },
           options: [jsonOption],
         },
         {
           name: ["users", "user"],
-          description: "Manage users in a managed postgres cluster",
+          description: "Manage users in a Managed Postgres cluster",
           subcommands: [
             {
               name: "create",
-              description: "Create a user in an MPG cluster",
+              description: "Create a user in a Managed Postgres cluster",
               args: { name: "cluster-id" },
               options: [
                 {
@@ -4278,7 +4456,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: ["delete", "remove", "rm", "del"],
-              description: "Delete a user from an MPG cluster",
+              description: "Delete a user from a Managed Postgres cluster",
               args: { name: "cluster-id" },
               options: [
                 {
@@ -4291,13 +4469,14 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: ["list", "ls"],
-              description: "List users in an MPG cluster",
+              description: "List users in a Managed Postgres cluster",
               args: { name: "cluster-id" },
               options: [jsonOption],
             },
             {
               name: "rotate-password",
-              description: "Rotate a user's password in an MPG cluster",
+              description:
+                "Rotate a user's password in a Managed Postgres cluster",
               args: { name: "cluster-id" },
               options: [
                 jsonOption,
@@ -4316,7 +4495,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: ["set-role", "update-role"],
-              description: "Update a user's role in an MPG cluster",
+              description: "Change a user's role in a Managed Postgres cluster",
               args: { name: "cluster-id" },
               options: [
                 {
@@ -4342,7 +4521,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "open",
-      description: "Open browser to current deployed application",
+      description: "Open the app's URL in a browser",
       hidden: true,
       deprecated: { description: "Use `fly apps open` instead" },
       args: { name: "relative-uri", isOptional: true },
@@ -4350,7 +4529,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "orgs",
-      description: "Commands for managing Fly organizations",
+      description: "Manage Fly.io organizations",
       subcommands: [
         {
           name: "create",
@@ -4398,8 +4577,43 @@ const completionSpec: Fig.Spec = {
           options: [yesOption],
         },
         {
+          name: "invitations",
+          description: "Manage invitations to an organization",
+          subcommands: [
+            {
+              name: ["list", "ls"],
+              description: "List pending invitations to an organization",
+              args: {
+                name: "slug",
+                isOptional: true,
+                generators: flyOrgsGenerator,
+              },
+              options: [
+                {
+                  name: "--all",
+                  description: "Include invitations that were already accepted",
+                },
+                jsonOption,
+              ],
+            },
+            {
+              name: "revoke",
+              description: "Revoke pending invitations to an organization",
+              args: [
+                {
+                  name: "slug",
+                  isOptional: true,
+                  generators: flyOrgsGenerator,
+                },
+                { name: "email", isOptional: true },
+              ],
+              options: [jsonOption, yesOption2],
+            },
+          ],
+        },
+        {
           name: "invite",
-          description: "Invite user (by email) to organization",
+          description: "Invite a user to an organization by email",
           args: [
             { name: "slug", isOptional: true, generators: flyOrgsGenerator },
             { name: "email", isOptional: true },
@@ -4408,8 +4622,41 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["list", "ls"],
-          description: "Lists organizations for current user",
+          description: "List your organizations",
           options: [jsonOption],
+        },
+        {
+          name: "members",
+          description: "Manage organization members",
+          subcommands: [
+            {
+              name: "update",
+              description: "Change a member's role or email alerts",
+              args: [
+                {
+                  name: "slug",
+                  isOptional: true,
+                  generators: flyOrgsGenerator,
+                },
+                { name: "email", isOptional: true },
+              ],
+              options: [
+                {
+                  name: "--alerts",
+                  description:
+                    "Whether the member gets the organization's email alerts: on or off",
+                  args: { name: "alerts", suggestions: ["on", "off"] },
+                },
+                jsonOption,
+                {
+                  name: "--role",
+                  description: "The member's new role: admin or member",
+                  args: { name: "role", suggestions: ["admin", "member"] },
+                },
+                yesOption,
+              ],
+            },
+          ],
         },
         {
           name: "remove",
@@ -4418,6 +4665,7 @@ const completionSpec: Fig.Spec = {
             { name: "slug", isOptional: true, generators: flyOrgsGenerator },
             { name: "email", isOptional: true },
           ],
+          options: [yesOption2],
         },
         {
           name: "replay-sources",
@@ -4491,26 +4739,25 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "platform",
-      description: "Fly platform information",
+      description: "Show Fly.io platform information",
       subcommands: [
         { name: "regions", description: "List regions", options: [jsonOption] },
         {
           name: "status",
-          description:
-            "Show current platform status with an optional filter for maintenance or incidents in json mode (eg. incidents, maintenance)",
+          description: "Show Fly.io platform status",
           args: { name: "kind", isOptional: true },
           options: [jsonOption],
         },
         {
           name: "vm-sizes",
-          description: "List VM Sizes",
+          description: "List VM sizes",
           options: [jsonOption],
         },
       ],
     },
     {
       name: ["postgres", "pg"],
-      description: "Unmanaged Postgres cluster commands",
+      description: "Manage unmanaged Fly Postgres clusters",
       subcommands: [
         {
           name: "add_flycast",
@@ -4520,7 +4767,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "attach",
-          description: "Attach a postgres cluster to an app",
+          description: "Attach a Fly Postgres cluster to an app",
           args: { name: "postgres-app" },
           options: [
             appOption,
@@ -4552,7 +4799,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["backup", "backups"],
-          description: "Backup commands",
+          description: "Manage Fly Postgres backups",
           subcommands: [
             {
               name: "config",
@@ -4595,7 +4842,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "create",
-              description: "Create a backup",
+              description: "Create a backup of a Fly Postgres cluster",
               options: [
                 appOption,
                 configOption,
@@ -4613,19 +4860,17 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "enable",
-              description:
-                "Enable backups on a Postgres cluster, creating a Tigris bucket for storage",
+              description: "Enable backups on a Fly Postgres cluster",
               options: [appOption, configOption],
             },
             {
               name: "list",
-              description: "List backups",
+              description: "List backups of a Fly Postgres cluster",
               options: [appOption, configOption],
             },
             {
               name: "restore",
-              description:
-                "Performs a WAL-based restore into a new Postgres cluster",
+              description: "Restore a Fly Postgres cluster into a new cluster",
               args: { name: "destination-app-name" },
               options: [
                 appOption,
@@ -4732,7 +4977,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "config",
-          description: "Show and manage Postgres configuration",
+          description: "Show and update Postgres configuration",
           subcommands: [
             {
               name: ["show", "view"],
@@ -4847,7 +5092,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "create",
-          description: "Create a new Postgres cluster",
+          description: "Create a Fly Postgres cluster",
           options: [
             {
               name: "--autostart",
@@ -4934,11 +5179,11 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "db",
-          description: "Manage databases in a cluster",
+          description: "Manage databases in a Fly Postgres cluster",
           subcommands: [
             {
               name: ["list", "ls"],
-              description: "List databases",
+              description: "List databases in a Fly Postgres cluster",
               options: [appOption, configOption],
             },
           ],
@@ -4946,17 +5191,17 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "detach",
-          description: "Detach a postgres cluster from an app",
+          description: "Detach a Fly Postgres cluster from an app",
           args: { name: "postgres-app" },
-          options: [appOption, configOption],
+          options: [appOption, configOption, yesOption2],
         },
         {
           name: "events",
-          description: "Track major cluster events",
+          description: "View Fly Postgres cluster events",
           subcommands: [
             {
               name: "list",
-              description: "Outputs a formatted list of cluster events",
+              description: "List events for a Fly Postgres cluster",
               options: [
                 { name: ["--all", "-o"], description: "Outputs all entries" },
                 appOption,
@@ -4993,7 +5238,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "failover",
-          description: "Failover to a new primary",
+          description: "Fail over to a new primary",
           options: [
             {
               name: "--allow-secondary-region",
@@ -5005,13 +5250,13 @@ const completionSpec: Fig.Spec = {
             {
               name: "--force",
               description:
-                "Force a failover even if we can't connect to the active leader",
+                "On Flex clusters, pass -F to repmgr standby promote. Doesn't help when there is no primary",
             },
           ],
         },
         {
           name: "import",
-          description: "Imports database from a specified Postgres URI",
+          description: "Import a database from a Postgres URI",
           args: { name: "source-uri" },
           options: [
             appOption,
@@ -5055,12 +5300,12 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["list", "ls"],
-          description: "List postgres clusters",
+          description: "List Fly Postgres clusters",
           options: [jsonOption],
         },
         {
           name: "renew-certs",
-          description: "Renews the SSH certificates for the Postgres cluster",
+          description: "Renew the SSH certificates for a Fly Postgres cluster",
           options: [
             appOption,
             configOption,
@@ -5074,8 +5319,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "restart",
-          description:
-            "Restarts each member of the Postgres cluster one by one",
+          description: "Restart a Fly Postgres cluster one machine at a time",
           options: [
             appOption,
             configOption,
@@ -5093,11 +5337,11 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "users",
-          description: "Manage users in a postgres cluster",
+          description: "Manage users in a Fly Postgres cluster",
           subcommands: [
             {
               name: ["list", "ls"],
-              description: "List users",
+              description: "List users in a Fly Postgres cluster",
               options: [appOption, configOption, jsonOption],
             },
           ],
@@ -5106,7 +5350,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "proxy",
-      description: "Proxies connections to a Fly Machine",
+      description:
+        "Proxy a local port to a Fly Machine or private network host",
       args: [
         { name: "local:remote" },
         { name: "remote-host", isOptional: true },
@@ -5130,11 +5375,12 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "redis",
-      description: "Launch and manage Redis databases managed by Upstash.com",
+      description: "Manage Upstash Redis databases",
       subcommands: [
         {
           name: "connect",
           description: "Connect to a Redis database using redis-cli",
+          args: { name: "name", isOptional: true },
           options: [orgOption, regionOption],
         },
         {
@@ -5199,23 +5445,25 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["list", "ls"],
-          description: "List Upstash Redis databases for an organization",
+          description: "List Upstash Redis databases",
           options: [orgOption],
         },
-        { name: "plans", description: "List available Redis plans" },
+        { name: "plans", description: "List available Upstash Redis plans" },
         {
           name: "proxy",
-          description: "Proxy to a Redis database",
+          description: "Proxy a local port to an Upstash Redis database",
+          args: { name: "name", isOptional: true },
           options: [orgOption, regionOption],
         },
         {
           name: "reset",
           description: "Reset the password for an Upstash Redis database",
           args: { name: "name" },
+          options: [yesOption2],
         },
         {
           name: "status",
-          description: "Show status of a Redis database",
+          description: "Show the status of an Upstash Redis database",
           args: { name: "name" },
         },
         {
@@ -5489,8 +5737,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "vm",
-          description:
-            "Change an app's VM to a named size (eg. shared-cpu-1x, performance-1x, performance-2x...)",
+          description: "Change an app's VM to a named size",
           args: { name: "size", isOptional: true },
           options: [
             appOption,
@@ -5511,11 +5758,11 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "secrets",
-      description: "Manage application secrets with the set and unset commands",
+      description: "Manage app secrets",
       subcommands: [
         {
           name: "deploy",
-          description: "Deploy staged secrets for an application",
+          description: "Deploy staged secrets to an app's Machines",
           options: [appOption, configOption, detachOption, dnsChecksOption],
         },
         {
@@ -5589,7 +5836,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "set",
-          description: "Set one or more encrypted secrets for an application",
+          description: "Set one or more encrypted secrets for an app",
           args: { name: "name=value", isVariadic: true },
           options: [
             appOption,
@@ -5601,8 +5848,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "sync",
-          description:
-            "Sync flyctl with the latest versions of app secrets, even if they were set elsewhere",
+          description: "Sync local state with the latest app secrets",
           options: [
             appOption,
             configOption,
@@ -5613,7 +5859,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "unset",
-          description: "Unset one or more encrypted secrets for an application",
+          description: "Remove one or more secrets from an app",
           args: { name: "name", isVariadic: true },
           options: [
             appOption,
@@ -5621,18 +5867,19 @@ const completionSpec: Fig.Spec = {
             detachOption,
             dnsChecksOption,
             stageOption,
+            yesOption2,
           ],
         },
       ],
     },
     {
       name: "services",
-      description: "Show the application's services",
+      description: "Show an app's services",
       subcommands: [
         {
           name: ["list", "ls"],
           description: "List services",
-          options: [appOption, configOption],
+          options: [appOption, configOption, jsonOption],
         },
       ],
     },
@@ -5701,12 +5948,11 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "sftp",
-      description: "Get or put files from a remote VM",
+      description: "Transfer files to and from a Machine over SFTP",
       subcommands: [
         {
           name: "find",
-          description:
-            "The SFTP FIND command lists files (from an optional root directory) on a remote VM",
+          description: "List files on a Machine",
           args: { name: "path", isOptional: true },
           options: [
             addressOption,
@@ -5727,7 +5973,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "get",
-          description: "The SFTP GET retrieves a file from a remote VM",
+          description: "Download a file or directory from a Machine",
           args: [
             { name: "remote-path" },
             { name: "local-path", isOptional: true, template: "filepaths" },
@@ -5755,7 +6001,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "put",
-          description: "The SFTP PUT uploads a file to a remote VM",
+          description: "Upload a file or directory to a Machine",
           args: [
             { name: "local-path", template: "filepaths" },
             { name: "remote-path", isOptional: true },
@@ -5789,8 +6035,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "shell",
-          description:
-            "The SFTP SHELL command brings up an interactive SFTP session to fetch and push files from/to a VM",
+          description: "Start an interactive SFTP session on a Machine",
           options: [
             addressOption,
             appOption,
@@ -5838,7 +6083,7 @@ const completionSpec: Fig.Spec = {
         {
           name: ["remove", "rm", "uninstall"],
           description: "Remove the Fly agent skills from local coding agents",
-          options: [agentOption],
+          options: [agentOption, yesOption2],
         },
         {
           name: "status",
@@ -5897,12 +6142,496 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: ["sprites", "sprite"],
+      description:
+        "Manage Sprites: persistent Linux environments for development and agents",
+      subcommands: [
+        {
+          name: "api",
+          description: "Make an authenticated Sprites API request with curl",
+          args: [
+            { name: "path" },
+            { name: "curl-options", isOptional: true, isVariadic: true },
+          ],
+          options: [orgOption, spriteOption],
+        },
+        {
+          name: "attach",
+          description: "Attach to a running session",
+          args: { name: "session-id|command", isOptional: true },
+          options: [
+            {
+              name: "--no-port-forward",
+              description:
+                "Do not forward ports opened by the session to localhost",
+            },
+            orgOption,
+            spriteOption,
+          ],
+        },
+        {
+          name: ["checkpoint", "checkpoints"],
+          description: "Save and restore a sprite's filesystem state",
+          subcommands: [
+            {
+              name: "create",
+              description: "Create a checkpoint",
+              options: [
+                {
+                  name: "--comment",
+                  description: "A comment describing this checkpoint",
+                  args: { name: "comment" },
+                },
+                jsonOption,
+                orgOption,
+                spriteOption,
+              ],
+            },
+            {
+              name: ["delete", "rm"],
+              description: "Delete a checkpoint",
+              args: { name: "version-id" },
+              options: [jsonOption, orgOption, spriteOption, yesOption],
+            },
+            {
+              name: "info",
+              description: "Show a checkpoint's details",
+              args: { name: "version-id" },
+              options: [jsonOption, orgOption, spriteOption],
+            },
+            {
+              name: ["list", "ls"],
+              description: "List checkpoints",
+              options: [
+                {
+                  name: "--history",
+                  description:
+                    "Only list checkpoints with this version in their history",
+                  args: { name: "history" },
+                },
+                {
+                  name: "--include-auto",
+                  description: "Include automatically created checkpoints",
+                },
+                jsonOption,
+                orgOption,
+                spriteOption,
+              ],
+            },
+            {
+              name: "restore",
+              description: "Restore from a checkpoint",
+              args: { name: "version-id" },
+              options: [jsonOption, orgOption, spriteOption, yesOption],
+            },
+          ],
+        },
+        {
+          name: "config",
+          description: "Show or update a sprite's configuration",
+          args: {
+            name: "sprite-name",
+            isOptional: true,
+            generators: flySpritesGenerator,
+          },
+          subcommands: [
+            {
+              name: "update",
+              description: "Update a sprite's configuration",
+              args: {
+                name: "sprite-name",
+                isOptional: true,
+                generators: flySpritesGenerator,
+              },
+              options: [
+                {
+                  name: "--clear-labels",
+                  description:
+                    "Clear all existing labels before applying --label",
+                },
+                jsonOption,
+                {
+                  name: "--label",
+                  description: "Label to apply to the sprite (can be repeated)",
+                  isRepeatable: true,
+                  args: { name: "label" },
+                },
+                orgOption,
+                {
+                  name: "--private-access",
+                  description:
+                    'Who can reach a private sprite URL: "admins" or "org_users"',
+                  args: {
+                    name: "private-access",
+                    suggestions: ["admins", "org_users"],
+                  },
+                },
+                spriteOption,
+                {
+                  name: "--url-auth",
+                  description: 'URL authentication: "public" or "sprite"',
+                  args: { name: "url-auth", suggestions: ["public", "sprite"] },
+                },
+              ],
+            },
+          ],
+          options: [jsonOption, orgOption, spriteOption],
+        },
+        {
+          name: ["connectors", "connector"],
+          description: "Find third-party API connectors a sprite can use",
+          subcommands: [
+            {
+              name: ["find", "search"],
+              description: "Find the connector for a service, host or URL",
+              args: { name: "service-or-host" },
+              options: [jsonOption, orgOption, spriteOption],
+            },
+            {
+              name: ["list", "ls"],
+              description: "List the connectors a sprite can see",
+              options: [jsonOption, orgOption, spriteOption],
+            },
+          ],
+        },
+        {
+          name: ["console", "c"],
+          description: "Open an interactive shell in a sprite",
+          options: [
+            {
+              name: "--no-port-forward",
+              description:
+                "Do not forward ports opened by the console to localhost",
+            },
+            orgOption,
+            spriteOption,
+          ],
+        },
+        {
+          name: "create",
+          description: "Create a new sprite",
+          args: { name: "sprite-name", isOptional: true },
+          options: [
+            jsonOption,
+            {
+              name: "--label",
+              description: "Label to apply to the sprite (can be repeated)",
+              isRepeatable: true,
+              args: { name: "label" },
+            },
+            orgOption,
+            {
+              name: "--skip-console",
+              description:
+                "Exit after creating the sprite instead of opening a console",
+            },
+            spriteOption,
+          ],
+        },
+        {
+          name: ["destroy", "delete", "rm"],
+          description: "Destroy a sprite",
+          args: {
+            name: "sprite-name",
+            isOptional: true,
+            generators: flySpritesGenerator,
+          },
+          options: [
+            {
+              name: "--force",
+              description: "Skip the confirmation prompt (same as --yes)",
+              hidden: true,
+            },
+            jsonOption,
+            orgOption,
+            spriteOption,
+            yesOption,
+          ],
+        },
+        {
+          name: ["exec", "x"],
+          description: "Run a command in a sprite",
+          args: [
+            { name: "command" },
+            { name: "args", isOptional: true, isVariadic: true },
+          ],
+          options: [
+            {
+              name: "--dir",
+              description: "Working directory for the command",
+              args: { name: "dir" },
+            },
+            {
+              name: ["--env", "-e"],
+              description:
+                "Environment variables as KEY=value. Repeat the flag, or give it once with comma-separated pairs",
+              isRepeatable: true,
+              args: { name: "env" },
+            },
+            {
+              name: "--file",
+              description:
+                "Upload a local file before running, as source:dest (can be repeated)",
+              isRepeatable: true,
+              args: { name: "file", template: "filepaths" },
+            },
+            {
+              name: "--no-port-forward",
+              description:
+                "Do not forward ports opened by the command to localhost",
+            },
+            {
+              name: "--no-stdin",
+              description: "Do not read or forward stdin (without --tty)",
+            },
+            orgOption,
+            spriteOption,
+            {
+              name: "--stdin",
+              description: "Read and forward stdin (without --tty)",
+            },
+            {
+              name: ["--tty", "--pty"],
+              description: "Allocate a pseudo-terminal",
+            },
+          ],
+        },
+        {
+          name: ["file", "files"],
+          description: "Copy files to and from a sprite, or edit one in place",
+          subcommands: [
+            {
+              name: "edit",
+              description: "Edit a file in a sprite with your local editor",
+              args: { name: "[sprite:]path" },
+              options: [orgOption, spriteOption],
+            },
+            {
+              name: "pull",
+              description: "Copy files out of a sprite",
+              args: [
+                { name: "[sprite:]path", isVariadic: true },
+                { name: "target", template: "filepaths" },
+              ],
+              options: [
+                jsonOption,
+                orgOption,
+                {
+                  name: ["--parents", "-p"],
+                  description: "Create missing parent directories locally",
+                },
+                {
+                  name: ["--recursive", "-r"],
+                  description: "Copy directories recursively",
+                },
+                spriteOption,
+              ],
+            },
+            {
+              name: "push",
+              description: "Copy local files into a sprite",
+              args: [
+                { name: "source", isVariadic: true, template: "filepaths" },
+                { name: "[sprite:]path" },
+              ],
+              options: [
+                jsonOption,
+                orgOption,
+                {
+                  name: ["--parents", "-p"],
+                  description:
+                    "Create missing parent directories in the sprite",
+                },
+                {
+                  name: ["--recursive", "-r"],
+                  description: "Copy directories recursively",
+                },
+                spriteOption,
+              ],
+            },
+          ],
+        },
+        {
+          name: ["info", "status"],
+          description: "Show a sprite's details, including its URL and labels",
+          args: {
+            name: "sprite-name",
+            isOptional: true,
+            generators: flySpritesGenerator,
+          },
+          options: [jsonOption, orgOption, spriteOption],
+        },
+        {
+          name: ["list", "ls"],
+          description: "List sprites",
+          options: [
+            jsonOption,
+            orgOption,
+            {
+              name: "--prefix",
+              description:
+                "Only list sprites whose names start with this prefix",
+              args: { name: "prefix" },
+            },
+            {
+              name: ["--quiet", "-q"],
+              description:
+                "Only list sprite names, one per line, even in a terminal",
+            },
+            {
+              name: ["--sprite", "-s"],
+              description:
+                "Ignored: this command covers the whole organization",
+              hidden: true,
+              args: { name: "sprite" },
+            },
+            {
+              name: ["--watch", "-w"],
+              description: "Refresh the list until interrupted",
+            },
+          ],
+        },
+        {
+          name: "proxy",
+          description: "Forward local ports to a sprite",
+          args: { name: "port|local:remote", isVariadic: true },
+          options: [
+            orgOption,
+            spriteOption,
+            {
+              name: "--ssh",
+              description:
+                "Serve an SSH session with the sprite over stdio, for use as an ssh ProxyCommand",
+            },
+            {
+              name: ["--stdio", "-W"],
+              description:
+                "Forward stdin and stdout to [host]:port in the sprite",
+              args: { name: "stdio" },
+            },
+          ],
+        },
+        {
+          name: "restore",
+          description: "Restore a sprite from a checkpoint",
+          args: { name: "version-id" },
+          options: [jsonOption, orgOption, spriteOption, yesOption],
+        },
+        {
+          name: ["sessions", "session", "s"],
+          description: "Manage a sprite's running sessions",
+          subcommands: [
+            {
+              name: "attach",
+              description: "Attach to a running session by ID",
+              args: { name: "session-id" },
+              options: [
+                {
+                  name: "--no-port-forward",
+                  description:
+                    "Do not forward ports opened by the session to localhost",
+                },
+                orgOption,
+                spriteOption,
+              ],
+            },
+            {
+              name: "kill",
+              description: "Kill a running session",
+              args: { name: "session-id" },
+              options: [
+                jsonOption,
+                orgOption,
+                {
+                  name: "--signal",
+                  description: "Signal to send",
+                  args: {
+                    name: "signal",
+                    default: "TERM",
+                    suggestions: [
+                      "TERM",
+                      "INT",
+                      "HUP",
+                      "KILL",
+                      "QUIT",
+                      "USR1",
+                      "USR2",
+                    ],
+                  },
+                },
+                spriteOption,
+                {
+                  name: "--timeout",
+                  description: "How long to wait before sending SIGKILL",
+                  args: { name: "timeout", default: "10s" },
+                },
+                yesOption,
+              ],
+            },
+            {
+              name: ["list", "ls"],
+              description: "List running sessions",
+              options: [jsonOption, orgOption, spriteOption],
+            },
+          ],
+        },
+        {
+          name: "url",
+          description: "Show a sprite's URL",
+          args: {
+            name: "sprite-name",
+            isOptional: true,
+            generators: flySpritesGenerator,
+          },
+          subcommands: [
+            {
+              name: "update",
+              description: "Update a sprite's URL authentication",
+              hidden: true,
+              deprecated: {
+                description:
+                  "Use 'fly sprites config update --url-auth' instead",
+              },
+              options: [
+                {
+                  name: ["--auth", "-a"],
+                  description: 'Authentication type: "public" or "sprite"',
+                  args: { name: "auth", suggestions: ["public", "sprite"] },
+                },
+                orgOption,
+                spriteOption,
+              ],
+            },
+          ],
+          options: [jsonOption, orgOption, spriteOption],
+        },
+        {
+          name: "use",
+          description: "Set the sprite used in the current directory",
+          args: {
+            name: "sprite-name",
+            isOptional: true,
+            generators: flySpritesGenerator,
+          },
+          options: [
+            jsonOption,
+            orgOption,
+            spriteOption,
+            {
+              name: "--unset",
+              description: "Remove the .sprite file from the current directory",
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "ssh",
       description: "Use SSH to log into or run commands on Machines",
       subcommands: [
         {
           name: "console",
-          description: "Connect to a running instance of the current app",
+          description: "Open a shell or run a command on a Machine over SSH",
           options: [
             addressOption,
             appOption,
@@ -5954,17 +6683,16 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "log",
-          description: "Log of all issued SSH certs",
+          description: "List the SSH certificates issued for an organization",
           options: [jsonOption, orgOption],
         },
         {
           name: "sftp",
-          description: "Get or put files from a remote VM",
+          description: "Transfer files to and from a Machine over SFTP",
           subcommands: [
             {
               name: "find",
-              description:
-                "The SFTP FIND command lists files (from an optional root directory) on a remote VM",
+              description: "List files on a Machine",
               args: { name: "path", isOptional: true },
               options: [
                 addressOption,
@@ -5985,7 +6713,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "get",
-              description: "The SFTP GET retrieves a file from a remote VM",
+              description: "Download a file or directory from a Machine",
               args: [
                 { name: "remote-path" },
                 { name: "local-path", isOptional: true, template: "filepaths" },
@@ -6013,7 +6741,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "put",
-              description: "The SFTP PUT uploads a file to a remote VM",
+              description: "Upload a file or directory to a Machine",
               args: [
                 { name: "local-path", template: "filepaths" },
                 { name: "remote-path", isOptional: true },
@@ -6047,8 +6775,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "shell",
-              description:
-                "The SFTP SHELL command brings up an interactive SFTP session to fetch and push files from/to a VM",
+              description: "Start an interactive SFTP session on a Machine",
               options: [
                 addressOption,
                 appOption,
@@ -6186,10 +6913,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "synthetics",
-      description: "Synthetic monitoring",
-      subcommands: [
-        { name: "agent", description: "Runs the Synthetics agent" },
-      ],
+      description: "Commands for Fly.io synthetic monitoring",
+      subcommands: [{ name: "agent", description: "Run the synthetics agent" }],
     },
     {
       name: "tokens",
@@ -6264,7 +6989,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "attenuate",
-          description: "Attenuate Fly.io API tokens",
+          description: "Restrict a Fly.io API token by adding caveats",
           options: [
             {
               name: ["--file", "-f"],
@@ -6300,7 +7025,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "machine-exec",
-              description: "Create a machine exec token",
+              description:
+                "Create a token for running commands on an app's Machines",
               args: { name: "command", isOptional: true, isVariadic: true },
               options: [
                 appOption,
@@ -6363,7 +7089,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "ssh",
-              description: "Create token for SSH'ing to a single app",
+              description: "Create a token for SSH access to one app",
               options: [
                 appOption,
                 configOption,
@@ -6394,7 +7120,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "debug",
-          description: "Debug Fly.io API tokens",
+          description: "Decode and print a Fly.io API token",
           options: [
             {
               name: ["--file", "-f"],
@@ -6421,10 +7147,11 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["list", "ls"],
-          description: "List tokens",
+          description: "List API tokens for an app or organization",
           options: [
             appOption,
             configOption,
+            jsonOption,
             orgOption,
             {
               name: ["--scope", "-s"],
@@ -6450,14 +7177,17 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "revoke",
-          description: "Revoke tokens",
+          description: "Revoke API tokens by ID",
+          args: { name: "id", isVariadic: true },
           subcommands: [
             {
               name: "supplied",
               description:
                 "Revoke an access token supplied by flag or environment",
+              options: [yesOption2],
             },
           ],
+          options: [yesOption2],
         },
       ],
     },
@@ -6478,7 +7208,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "version",
-      description: "Show version information for the flyctl command",
+      description: "Show the flyctl version",
       subcommands: [
         {
           name: "save-install",
@@ -6498,8 +7228,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: ["upgrade", "update"],
-          description:
-            "Checks for available updates and automatically upgrades",
+          description: "Upgrade flyctl to the latest version",
         },
       ],
       options: [
@@ -6708,7 +7437,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["wireguard", "wg"],
-      description: "Commands that manage WireGuard peer connections",
+      description: "Manage WireGuard peer connections",
       subcommands: [
         {
           name: "create",
@@ -6740,11 +7469,14 @@ const completionSpec: Fig.Spec = {
             { name: "org", isOptional: true, generators: flyOrgsGenerator },
             { name: "name", isOptional: true },
           ],
+          options: [yesOption2],
         },
         {
           name: "reset",
-          description: "Reset WireGuard peer connection for an organization",
+          description:
+            "Reset the Fly agent's WireGuard peer for an organization",
           args: { name: "org", isOptional: true, generators: flyOrgsGenerator },
+          options: [yesOption2],
         },
         {
           name: "token-mode",
@@ -6770,7 +7502,8 @@ const completionSpec: Fig.Spec = {
   options: [
     {
       name: ["--access-token", "-t"],
-      description: "Fly API Access Token",
+      description:
+        "Fly.io API token to use, overriding FLY_ACCESS_TOKEN, FLY_API_TOKEN and the saved login",
       args: { name: "access-token" },
       isPersistent: true,
     },

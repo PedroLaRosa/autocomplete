@@ -1,5 +1,8 @@
-// MongoDB Atlas CLI v1.60.0 (GitHub release, 2026-11-12). Source: `--help` on
-// every subcommand of the release binary, walked with a Cobra help parser.
+// MongoDB Atlas CLI v1.60.2 (GitHub latest release, 2026-12-04). Source: `--help`
+// on every subcommand of the v1.60.2 release binary (mongodb/atlas:v1.60.2 image),
+// walked with a Cobra help parser. `kubernetes` is a plugin: its subtree comes from
+// atlas-cli-plugin-kubernetes v1.2.11 docs and source. `local` is a plugin stub;
+// its subcommands are not included.
 
 const outputFlag: Fig.Option = {
   name: ["--output", "-o"],
@@ -383,7 +386,7 @@ const versionFlag4: Fig.Option = {
   args: {
     name: "version",
     suggestions: ["2023-01-01", "2024-05-30", "preview"],
-    default: "preview",
+    default: "2024-05-30",
   },
 };
 const versionFlag5: Fig.Option = {
@@ -594,7 +597,7 @@ const versionFlag13: Fig.Option = {
   args: {
     name: "version",
     suggestions: ["2023-01-01", "preview"],
-    default: "preview",
+    default: "2023-01-01",
   },
 };
 const metricIntegrationIdFlag: Fig.Option = {
@@ -757,15 +760,6 @@ const tenantNameFlag2: Fig.Option = {
   name: "--tenantName",
   description: "Label that identifies the stream workspace",
   args: { name: "tenantName" },
-};
-const versionFlag17: Fig.Option = {
-  name: "--version",
-  description: "API version to use when calling the Atlas API endpoints",
-  args: {
-    name: "version",
-    suggestions: ["2025-03-12", "preview"],
-    default: "preview",
-  },
 };
 const connectionNameFlag: Fig.Option = {
   name: "--connectionName",
@@ -7245,7 +7239,7 @@ const completionSpec: Fig.Spec = {
                       "2025-03-12",
                       "preview",
                     ],
-                    default: "preview",
+                    default: "2025-03-12",
                   },
                 },
               ],
@@ -9304,6 +9298,20 @@ const completionSpec: Fig.Spec = {
                 outputFileFlag,
                 prettyFlag,
                 versionFlag2,
+              ],
+            },
+            {
+              name: "validateGroupClusterConfigurations",
+              description:
+                "Checks if the given cluster configuration is valid and ready to be used to create or edit a cluster",
+              options: [
+                envelopeFlag,
+                fileFlag3,
+                groupIdFlag,
+                outputFlag2,
+                outputFileFlag,
+                prettyFlag,
+                versionFlag,
               ],
             },
           ],
@@ -12641,7 +12649,7 @@ const completionSpec: Fig.Spec = {
                 outputFileFlag,
                 pageNumFlag,
                 prettyFlag,
-                versionFlag2,
+                versionFlag13,
               ],
             },
             {
@@ -15837,7 +15845,7 @@ const completionSpec: Fig.Spec = {
                 outputFlag2,
                 outputFileFlag,
                 prettyFlag,
-                versionFlag17,
+                versionFlag,
               ],
             },
             {
@@ -15956,7 +15964,7 @@ const completionSpec: Fig.Spec = {
                 groupIdFlag,
                 outputFlag2,
                 outputFileFlag,
-                versionFlag17,
+                versionFlag,
               ],
             },
             {
@@ -16157,7 +16165,7 @@ const completionSpec: Fig.Spec = {
                 groupIdFlag,
                 outputFlag2,
                 outputFileFlag,
-                versionFlag17,
+                versionFlag,
               ],
             },
             {
@@ -16285,7 +16293,7 @@ const completionSpec: Fig.Spec = {
                 outputFileFlag,
                 pageNumFlag,
                 prettyFlag,
-                versionFlag17,
+                versionFlag,
               ],
             },
             {
@@ -16908,7 +16916,7 @@ const completionSpec: Fig.Spec = {
                   name: "--operatorVersion",
                   description:
                     "Version of Atlas Kubernetes Operator to generate resources for",
-                  args: { name: "operatorVersion", default: "2.16.0" },
+                  args: { name: "operatorVersion", default: "2.19.0" },
                 },
                 orgIdFlag,
                 projectIdFlag,
@@ -16926,7 +16934,7 @@ const completionSpec: Fig.Spec = {
               name: "--operatorVersion",
               description:
                 "Version of Atlas Kubernetes Operator to generate resources for",
-              args: { name: "operatorVersion", default: "2.16.0" },
+              args: { name: "operatorVersion", default: "2.19.0" },
             },
             orgIdFlag,
             targetNamespaceFlag,

@@ -1,4 +1,18 @@
-// kotlinc (Kotlin compiler for JVM) v2.4.21 (latest stable tag of JetBrains/kotlin, 2026-11-19). Source: compiler/arguments DSL (CommonToolArguments.kt, CommonCompilerArguments.kt, JvmCompilerArguments.kt) at tag v2.4.21 and kotlin-web-site docs/topics/compiler/compiler-reference.md (compiler not run). Only the standard options are listed, the unstable advanced -X options are left out.
+// kotlinc (Kotlin compiler for JVM) v2.5.0 (Maven Central org.jetbrains.kotlin:kotlin-compiler release and Homebrew kotlin formula, 2026-12-04). Source: compiler/arguments DSL (CommonToolArguments.kt, CommonCompilerArguments.kt, JvmCompilerArguments.kt, types/JvmTarget.kt, types/KotlinVersion.kt) at tag v2.5.0 and kotlin-web-site docs/topics/compiler/compiler-reference.md (compiler not run). Only the standard options are listed, the unstable advanced -X options are left out.
+
+// Language/API versions accepted by kotlinc 2.5.0 (types/KotlinVersion.kt): 2.0 and 2.1 were removed in 2.5.0
+const kotlinVersions: Fig.Suggestion[] = [
+  { name: "2.5", description: "Latest stable version" },
+  { name: "2.4" },
+  { name: "2.3" },
+  {
+    name: "2.2",
+    description: "Oldest supported version, deprecated since 2.5.0",
+  },
+  { name: "2.6", description: "Experimental, not yet stable" },
+  { name: "2.7", description: "Experimental, not yet stable" },
+];
+
 const completionSpec: Fig.Spec = {
   name: "kotlinc",
   description: "Kotlin compiler for JVM",
@@ -83,14 +97,16 @@ const completionSpec: Fig.Spec = {
         "Provide source compatibility with the specified version of Kotlin",
       args: {
         name: "version",
+        suggestions: kotlinVersions,
       },
     },
     {
       name: "-api-version",
       description:
-        "Allow using declarations only from the specified version of Kotlin bundled libraries",
+        "Allow using declarations only from the specified version of Kotlin bundled libraries. Can't be higher than -language-version",
       args: {
         name: "version",
+        suggestions: kotlinVersions,
       },
     },
     {
@@ -167,7 +183,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "-jvm-target",
       description:
-        "Specify the target version of the generated JVM bytecode. Possible values are 1.8, 9, 10, ..., 26. The default value is 1.8",
+        "Specify the target version of the generated JVM bytecode. Possible values are 1.8, 9, 10, ..., 28. The default value is 1.8",
       args: {
         name: "version",
         suggestions: [
@@ -190,6 +206,8 @@ const completionSpec: Fig.Spec = {
           "24",
           "25",
           "26",
+          "27",
+          "28",
         ],
       },
     },

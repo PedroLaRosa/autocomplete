@@ -1,4 +1,4 @@
-// open (Xcode 27.2 man pages, 2026-11-19). Source: open(1) from keith/xcode-man-pages, the HTML export of the man pages bundled with Xcode 27.2 (27B52); identical in 27.3 beta 2.
+// open (Xcode 27.2 man pages, 2026-12-04). Source: open(1) from keith/xcode-man-pages, the HTML export of the man pages bundled with Xcode 27.2 (27B52); identical in 27.3 beta 2.
 // Read statically from the man page (revision April 14, 2017; the last change upstream added --arch in Xcode 15), not a live run on macOS.
 // Long aliases (--fresh, --reveal, --wait-apps, --new, --hide, --background, --header) match an older `open` usage dump (weareinteractive/node-mac-open README).
 // -D, --url, -i, -o and the /dev/null defaults are not in the man page; they remain from the previous spec and are unverified.

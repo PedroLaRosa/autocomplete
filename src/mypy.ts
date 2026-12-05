@@ -1,4 +1,4 @@
-// mypy v2.4.1 (PyPI latest, 2026-11-20). Source: python/mypy tag v2.4.1 read statically: mypy/main.py (define_options),
+// mypy v2.4.1 (PyPI latest, 2026-12-04). Source: python/mypy tag v2.4.1 read statically: mypy/main.py (define_options),
 // mypy/defaults.py, mypy/options.py, mypy/errorcodes.py and docs/source/command_line.rst. The sandbox refused to run
 // mypy, so `mypy --help` itself was not executed. Hidden (help-suppressed) flags are listed only where the source
 // comments say what they do.

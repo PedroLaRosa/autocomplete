@@ -1,40 +1,62 @@
-// OpenCodeReview v1.14.4 (GitHub release v1.14.4 / npm @alibaba-group/open-code-review, 2026-11-26).
-// Source: `ocr help <cmd>` on every subcommand, provider ids from `ocr llm providers`
+// OpenCodeReview v1.14.9 (npm @alibaba-group/open-code-review "latest", 2026-12-04).
+// Source: `ocr help <cmd>` on every subcommand of the v1.14.9 linux-x64 binary,
+// provider ids, display names and models from `ocr llm providers --json`
 
-// ponytail: static list (30 built-ins in v1.14.4); `ocr llm providers` has no
-// --json output to parse. Custom providers from config are not listed.
-const providers: Fig.Suggestion[] = [
-  "anthropic",
-  "baidu-qianfan",
-  "bedrock",
-  "chatgpt",
-  "dashscope",
-  "dashscope-tokenplan",
-  "deepseek",
-  "edenai",
-  "gemini",
-  "hy-tokenplan",
-  "iflytek",
-  "kimi",
-  "kimi-global",
-  "litellm",
-  "mimo",
-  "minimax",
-  "minimax-cn",
-  "mistral",
-  "novita",
-  "ollama-cloud",
-  "openai",
-  "openai-responses",
-  "openrouter",
-  "siliconflow",
-  "siliconflow-cn",
-  "tencent-tokenhub",
-  "volcengine",
-  "xai",
-  "z-ai",
-  "z-ai-coding",
-].map((name) => ({ name, icon: "fig://icon?type=box" }));
+interface BuiltinProvider {
+  name: string;
+  displayName?: string;
+  models?: string[];
+}
+
+const providersScript = ["ocr", "llm", "providers", "--json"];
+
+const parseProviders = (output: string): BuiltinProvider[] => {
+  try {
+    const data = JSON.parse(output);
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    return [];
+  }
+};
+
+// Built-in providers only (30 in v1.14.9); custom providers from config are
+// not listed by `ocr llm providers`
+const providers: Fig.Generator = {
+  script: providersScript,
+  postProcess: (output) =>
+    parseProviders(output).map((p) => ({
+      name: p.name,
+      description: p.displayName,
+      icon: "fig://icon?type=box",
+    })),
+};
+
+// Models of the built-in providers, narrowed to the one given with --provider
+const models: Fig.Generator = {
+  custom: async (tokens, executeShellCommand) => {
+    let provider: string | undefined;
+    tokens.forEach((token, i) => {
+      if (token === "--provider") provider = tokens[i + 1];
+      else if (token.startsWith("--provider="))
+        provider = token.slice("--provider=".length);
+    });
+    const { stdout } = await executeShellCommand({
+      command: providersScript[0],
+      args: providersScript.slice(1),
+    });
+    const seen = new Map<string, string[]>();
+    for (const p of parseProviders(stdout)) {
+      if (provider && p.name !== provider) continue;
+      for (const model of p.models ?? []) {
+        seen.set(model, [...(seen.get(model) ?? []), p.name]);
+      }
+    }
+    return [...seen].map(([name, owners]) => ({
+      name,
+      description: owners.join(", "),
+    }));
+  },
+};
 
 // ponytail: lists sessions of the repo in the cwd only (default --limit 20)
 const sessions: Fig.Generator = {
@@ -171,13 +193,16 @@ const llmRunOptions = (what: "review" | "scan"): Fig.Option[] => [
   },
   {
     name: "--max-tools",
-    description: "Max tool call rounds per subtask (0 = template default)",
+    description:
+      what === "review"
+        ? "Max tool call rounds per subtask (0 = template default; min 50)"
+        : "Max tool call rounds per subtask (only applies above the template default)",
     args: { name: "int" },
   },
   {
     name: "--model",
     description: "Override LLM model for this run (e.g. claude-opus-4-6)",
-    args: { name: "model" },
+    args: { name: "model", generators: models },
   },
   output,
   {
@@ -187,7 +212,7 @@ const llmRunOptions = (what: "review" | "scan"): Fig.Option[] => [
   {
     name: "--provider",
     description: "Override configured LLM provider for this run",
-    args: { name: "provider", suggestions: providers },
+    args: { name: "provider", generators: providers },
   },
   {
     name: "--resume",
@@ -368,7 +393,11 @@ const completionSpec: Fig.Spec = {
           name: "models",
           description: "List current account-specific ChatGPT models",
         },
-        { name: "providers", description: "List all built-in LLM providers" },
+        {
+          name: "providers",
+          description: "List all built-in LLM providers",
+          options: [json("Output provider data as JSON")],
+        },
         {
           name: "test",
           description: "Send a test conversation to the configured LLM model",
@@ -415,7 +444,9 @@ const completionSpec: Fig.Spec = {
           description: "Show which review rule applies to a given file path",
           args: { name: "file-path", template: "filepaths" },
           options: [
-            repo(),
+            repo(
+              "Project directory to inspect (default: current directory); inside a Git worktree, rules load from the worktree root"
+            ),
             {
               name: "--rule",
               description: "Path to a custom rule JSON file",

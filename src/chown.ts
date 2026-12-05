@@ -1,4 +1,4 @@
-// chown (macOS 15.5 BSD, man page dated 2022-08-24, synced 2026-11-19). Source: `man chown`
+// chown (macOS 15.5 BSD, man page dated 2022-08-24, synced 2026-12-04). Source: `man chown`
 export const existingUsersandGroups: Fig.Generator = {
   custom: async function (tokens, executeShellCommand) {
     const colonAdded = tokens.find((token) => token.includes(":"));

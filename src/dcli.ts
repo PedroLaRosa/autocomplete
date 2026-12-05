@@ -1,4 +1,4 @@
-// Dashlane CLI v6.2647.2 (GitHub release Dashlane/dashlane-cli, 2026-11-18). Source: src/commands/** at v6.2647.2
+// Dashlane CLI v6.2649.1 (GitHub release Dashlane/dashlane-cli, 2026-12-04). Source: src/commands/** at v6.2649.1 (identical to v6.2647.2; only CI and version files changed)
 type Device = {
   deviceId: string;
   deviceName: string;

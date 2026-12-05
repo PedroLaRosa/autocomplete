@@ -1,4 +1,4 @@
-// trap shell builtin (bash 5.3 `help trap`, zsh 5.9.2 zshbuiltins(1), 2026-11-19). Source: bash 5.3 builtins/trap.def (bash_5.3.orig.tar.xz) and zsh 5.9.2 Doc/Zsh/builtins.yo + Src/builtin.c (bin_trap); not run on macOS
+// trap shell builtin (bash 5.3 `help trap`, zsh 5.9.2 zshbuiltins(1), 2026-12-04). Source: bash 5.3 builtins/trap.def (bash_5.3.orig.tar.xz) and zsh 5.9.2 Doc/Zsh/builtins.yo + Src/builtin.c (bin_trap); not run on macOS
 /*
  * Certain shells output signals as "1) SIGHUP 2) SIGINT 3) SIGQUIT" (bash, zsh, ...)
  * Other shells output looks like "HUP INT QUIT" (fish, csh, ...)

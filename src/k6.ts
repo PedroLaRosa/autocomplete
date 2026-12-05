@@ -1,4 +1,4 @@
-// k6 v2.4.0 (grafana/k6 tag v2.4.0, latest stable via git tags + Homebrew formula, 2026-11-20).
+// k6 v2.4.0 (grafana/k6 tag v2.4.0, latest stable via git tags + Homebrew formula, 2026-12-04).
 // Source: Go cobra/pflag definitions in internal/cmd/*.go at tag v2.4.0 and the v2.0.0 release
 // notes (removed pause/resume/scale/status/login, --no-summary; convert no longer exists in the source). Read statically,
 // the binary was not run.

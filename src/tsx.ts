@@ -1,4 +1,4 @@
-// tsx v4.23.15 (npm latest, 2026-11-19). Source: installed tsx@4.23.15 from npm and ran `tsx --help`,
+// tsx v4.23.15 (npm latest, 2026-12-04). Source: installed tsx@4.23.15 from npm and ran `tsx --help`,
 // `tsx watch --help` and read dist/cli.mjs flag definitions. Node.js flags that tsx forwards to node are not listed.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 

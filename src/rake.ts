@@ -1,4 +1,4 @@
-// Rake v13.4.2 (RubyGems latest, released 2026-04-16; spec checked 2026-11-19). Source: lib/rake/application.rb
+// Rake v13.4.2 (RubyGems latest, released 2026-04-16; spec checked 2026-12-04). Source: lib/rake/application.rb
 // (standard_rake_options / handle_options / display_tasks_and_comments) of the rake-13.4.2 gem, read not executed.
 const traceOutputArg: Fig.Arg = {
   name: "OUT",

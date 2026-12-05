@@ -1,8 +1,9 @@
-// Podman v6.2.0 (latest stable tag of podman-container-tools/podman, formerly containers/podman; checked 2026-11-19).
-// Source: v6.2.0 source tree, not a live run of the binary. Command tree, flags and arguments come from the man page sources
+// Podman v6.2.1 (latest stable tag of podman-container-tools/podman, formerly containers/podman, per the Go module proxy and the Homebrew formula, 2026-12-04).
+// Source: v6.2.1 module source (go.podman.io/podman/v6), not a live run of the binary. Command tree, flags and arguments come from the man page sources
 // (docs/source/markdown/podman*.md[.in] with the options/*.md includes expanded; aliases from the links/ directory),
 // command aliases, hidden commands and positional arguments from the cobra definitions in cmd/podman/**,
-// and the global flags from cmd/podman/root.go. Hidden commands and flags are left out.
+// and the global flags from cmd/podman/root.go. cmd/podman, docs/ and the CLI library versions in go.mod are unchanged from v6.2.0.
+// Hidden commands and flags (such as the hidden `play kube` alias of `kube play`) are left out.
 
 const postProcessDockerPs: Fig.Generator["postProcess"] = (out) => {
   return out.split("\n").map((i) => {

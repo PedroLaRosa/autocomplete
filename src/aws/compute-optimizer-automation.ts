@@ -6,7 +6,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "associate-accounts",
       description:
-        'Associates one or more member accounts with your organization\'s management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it.  Only the management account or a delegated administrator can perform this action',
+        'Associates one or more member accounts with your organization\'s management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it. Requests that include an account to which an organization enrollment configuration applies are rejected.  Only the management account or a delegated administrator can perform this action',
       options: [
         {
           name: "--account-ids",
@@ -19,7 +19,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--client-token",
           description:
-            "A unique identifier to ensure idempotency of the request. Valid for 24 hours after creation",
+            "A unique identifier to ensure idempotency of the request. Valid for 30 minutes after creation",
           args: {
             name: "string",
           },
@@ -222,9 +222,65 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "delete-organization-enrollment-configuration",
+      description:
+        "Deletes the specified configuration types from an organization enrollment configuration. After deletion, Automation stays enabled for affected accounts and earlier account associations aren't restored. Affected accounts inherit the organization rule mode from the closest parent that has an organization enrollment configuration, or get None allowed if no parent has one.   Only the management account or a delegated administrator can perform this action",
+      options: [
+        {
+          name: "--target",
+          description:
+            "The account, organizational unit (OU), or organization root whose organization enrollment configuration you want to delete",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--configuration-types",
+          description:
+            "The organization enrollment configuration types to delete from the target",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "A unique identifier to ensure idempotency of the request",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "disassociate-accounts",
       description:
-        "Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) cannot create Automation rules for that account.   Only the management account or a delegated administrator can perform this action",
+        "Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) can't create automation rules for that account.  Requests that include an account to which an organization enrollment configuration applies are rejected.  Only the management account or a delegated administrator can perform this action",
       options: [
         {
           name: "--account-ids",
@@ -462,7 +518,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--max-results",
           description:
-            "The maximum number of automation event steps to return in a single response. Valid range is 1-1000",
+            "The maximum number of automation event steps to return in a single response. If you don't specify a value, the default is 100",
           args: {
             name: "integer",
           },
@@ -540,6 +596,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--organizational-unit-ids",
+          description:
+            "The organizational unit (OU) or organization root IDs to use to filter the results. The response includes event summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--start-date-inclusive",
           description:
             "The start date for filtering automation event summaries, inclusive. Events created on or after this date will be included",
@@ -558,7 +622,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--max-results",
           description:
-            "The maximum number of automation event summaries to return in a single response. Valid range is 1-1000",
+            "The maximum number of automation event summaries to return in a single response. If you don't specify a value, the default is 100",
           args: {
             name: "integer",
           },
@@ -635,6 +699,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--organizational-unit-ids",
+          description:
+            "The organizational unit (OU) or organization root IDs to use to filter the results. The response includes events for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--start-time-inclusive",
           description: "The start of the time range to query for events",
           args: {
@@ -651,7 +723,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--max-results",
           description:
-            "The maximum number of results to return in a single call",
+            "The maximum number of automation events to return in a single response. If you don't specify a value, the default is 100",
           args: {
             name: "integer",
           },
@@ -730,7 +802,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--organization-scope",
-          description: "The organizational scope for the rule preview",
+          description:
+            "The organizational scope for the rule preview. This parameter is required when ruleType is OrganizationRule. Don't specify it when ruleType is AccountRule",
           args: {
             name: "structure",
           },
@@ -754,7 +827,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--max-results",
           description:
-            "The maximum number of automation rule preview results to return in a single response. Valid range is 1-1000",
+            "The maximum number of automation rule preview results to return in a single response. If you don't specify a value, the default is 100",
           args: {
             name: "integer",
           },
@@ -833,7 +906,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--organization-scope",
-          description: "The organizational scope for the rule preview",
+          description:
+            "The organizational scope for the rule preview. This parameter is required when ruleType is OrganizationRule. Don't specify it when ruleType is AccountRule",
           args: {
             name: "structure",
           },
@@ -857,7 +931,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--max-results",
           description:
-            "The maximum number of automation rule preview summaries to return in a single response. Valid range is 1-1000",
+            "The maximum number of automation rule preview summaries to return in a single response. If you don't specify a value, the default is 100",
           args: {
             name: "integer",
           },
@@ -935,7 +1009,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--max-results",
           description:
-            "The maximum number of automation rules to return in a single response. Valid range is 1-1000",
+            "The maximum number of automation rules to return in a single response. If you don't specify a value, the default is 100",
           args: {
             name: "integer",
           },
@@ -1000,9 +1074,168 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "list-organization-enrollment-configurations",
+      description:
+        "Lists the organization enrollment configurations that are stored directly on accounts, organizational units (OUs), and the organization root.   Only the management account or a delegated administrator can perform this action",
+      options: [
+        {
+          name: "--target-type",
+          description:
+            "The target type to use to filter the results. If you specify OrganizationalUnit, the results also include configurations stored on the organization root. If you don't specify a target type, the operation returns configurations for every target type",
+          args: {
+            name: "string",
+            suggestions: ["Account", "OrganizationalUnit"],
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "The maximum number of organization enrollment configurations to return in a single response. If you don't specify a value, the default is 1,000",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--next-token",
+          description: "The token to use to retrieve the next page of results",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "list-organizational-units",
+      description:
+        "Lists the organization root and organizational units (OUs), including whether an applicable organization enrollment configuration enables Automation for member accounts and the effective organization rule mode for each root or OU.   Only the management account or a delegated administrator can perform this action",
+      options: [
+        {
+          name: "--organizational-unit-ids",
+          description:
+            "The organizational unit (OU) or organization root IDs to return. If you don't specify this parameter, the operation returns the organization root and every OU",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "The maximum number of organizational units to return in a single response. If you don't specify a value, the default is 1,000",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--next-token",
+          description: "The token to use to retrieve the next page of results",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "list-recommended-action-summaries",
       description:
-        "Provides a summary of recommended actions based on specified filters.   Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using AssociateAccounts",
+        "Provides a summary of recommended actions based on specified filters.   Management accounts and delegated administrators can retrieve recommended action summaries for member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed",
       options: [
         {
           name: "--filters",
@@ -1013,9 +1246,17 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--organizational-unit-ids",
+          description:
+            "The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended action summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--max-results",
           description:
-            "The maximum number of recommended action summaries to return in a single response. Valid range is 1-1000",
+            "The maximum number of recommended action summaries to return in a single response. If you don't specify a value, the default is 100",
           args: {
             name: "integer",
           },
@@ -1082,7 +1323,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "list-recommended-actions",
       description:
-        "Lists the recommended actions based that match specified filters.   Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using AssociateAccounts",
+        "Lists the recommended actions that match the specified filters.   Management accounts and delegated administrators can retrieve recommended actions for member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed",
       options: [
         {
           name: "--filters",
@@ -1093,9 +1334,17 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--organizational-unit-ids",
+          description:
+            "The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended actions for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--max-results",
           description:
-            "The maximum number of recommended actions to return in a single response. Valid range is 1-1000",
+            "The maximum number of recommended actions to return in a single response. If you don't specify a value, the default is 100",
           args: {
             name: "integer",
           },
@@ -1198,9 +1447,66 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "put-organization-enrollment-configuration",
+      description:
+        "Creates or updates an organization enrollment configuration. The organization enrollment configuration sets the organization rule mode on the specified account, organizational unit (OU), or organization root and enables Automation for affected member accounts that have opted in to Compute Optimizer, including accounts that join later. Changes on an OU or the organization root can take up to 5 minutes. Organization enrollment configurations take precedence over settings made by AssociateAccounts and DisassociateAccounts. You must specify at least one configuration in the request.   Only the management account or a delegated administrator can perform this action. Organization enrollment configurations can't be created for the management account",
+      options: [
+        {
+          name: "--target",
+          description:
+            "The account, organizational unit (OU), or organization root on which to create or update the organization enrollment configuration. You can't specify the management account",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--organization-rule-mode",
+          description:
+            "The organization rule mode to set on the target. An organization enrollment configuration with either AnyAllowed or NoneAllowed enables Automation for affected member accounts. AnyAllowed permits organization rules to apply to those accounts, while NoneAllowed doesn't",
+          args: {
+            name: "string",
+            suggestions: ["AnyAllowed", "NoneAllowed"],
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "A unique identifier to ensure idempotency of the request",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "rollback-automation-event",
       description:
-        "Initiates a rollback for a completed automation event.   Management accounts and delegated administrators can only initiate a rollback for events belonging to associated member accounts. You can associate a member account using AssociateAccounts",
+        "Initiates a rollback for a completed automation event.   Management accounts and delegated administrators can initiate a rollback for events belonging to member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed",
       options: [
         {
           name: "--event-id",
@@ -1247,7 +1553,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "start-automation-event",
       description:
-        "Initiates a one-time, on-demand automation for the specified recommended action.   Management accounts and delegated administrators can only initiate recommended actions for associated member accounts. You can associate a member account using AssociateAccounts",
+        "Initiates a one-time, on-demand automation for the specified recommended action.   Management accounts and delegated administrators can initiate recommended actions for member accounts that are associated using AssociateAccounts or have an applicable organization enrollment configuration with organizationRuleMode set to AnyAllowed",
       options: [
         {
           name: "--recommended-action-id",
@@ -1548,7 +1854,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--status",
           description:
-            "The desired enrollment status.    Active - Enables the Automation feature for your account.   Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.    The Pending and Failed options cannot be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account. If you are a member account, your account must be disassociated from your organization’s management account before you can disable Automation. Contact your administrator to make this change",
+            "The desired enrollment status.    Active - Enables the Automation feature for your account.   Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.    The Pending and Failed options can't be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account. If you are a member account, you can't disable Automation while an organization enrollment configuration applies. If no organization enrollment configuration applies, you also can't disable Automation while your organization rule mode is AnyAllowed. Ask your administrator to delete the organization enrollment configuration or disassociate your account, as applicable",
           args: {
             name: "string",
             suggestions: ["Active", "Inactive", "Pending", "Failed"],

@@ -1,7 +1,9 @@
-// Vultr CLI v3.11.0 (GitHub tag v3.11.0 = Go proxy @latest = Homebrew formula, released 2026-08-07; synced 2026-11-20).
-// Source: command tree extracted statically (Go AST) from the cobra definitions in cmd/**/*.go at tag v3.11.0
-// (command Use/Short/Aliases, flag definitions, required/mutually-exclusive flag groups); binary not run.
-// Enum suggestions come from the flag help texts. Cobra's built-in completion/help commands added by hand.
+// Vultr CLI v3.12.0 (Go proxy @latest = tag v3.12.0 = Homebrew formula, released 2026-12-01, 2026-12-04). Source:
+// the cobra command tree of the v3.12.0 module source (proxy.golang.org), compiled into a small Go program that
+// walks rootCmd and dumps every command's Use/Short/Aliases and flags (incl. required/mutually-exclusive annotations),
+// diffed against the same dump of v3.11.0; the vultr-cli binary itself was not run. Enum suggestions come from the
+// flag help texts. Cobra's built-in completion/help commands added by hand. Upstream gives `bare-metal get` the alias
+// `l`, which collides with `bare-metal list`'s `l`, so it is left out.
 
 const instanceId: Fig.Arg = {
   name: "Instance ID",
@@ -99,6 +101,10 @@ const databaseIdArg: Fig.Arg = {
   name: "Database ID",
 };
 
+const deploymentIdArg: Fig.Arg = {
+  name: "Deployment ID",
+};
+
 const domainNameArg: Fig.Arg = {
   name: "Domain Name",
 };
@@ -121,6 +127,10 @@ const imageIdArg: Fig.Arg = {
 
 const inferenceIdArg: Fig.Arg = {
   name: "Inference ID",
+};
+
+const labelIdArg: Fig.Arg = {
+  name: "Label ID",
 };
 
 const loadBalancerIdArg: Fig.Arg = {
@@ -167,6 +177,10 @@ const scriptIdArg: Fig.Arg = {
   name: "Script ID",
 };
 
+const taintIdArg: Fig.Arg = {
+  name: "Taint ID",
+};
+
 const topicNameArg: Fig.Arg = {
   name: "Topic Name",
 };
@@ -183,9 +197,61 @@ const vpcIdArg: Fig.Arg = {
   name: "VPC ID",
 };
 
+const vpnIdArg: Fig.Arg = {
+  name: "VPN ID",
+};
+
+const vpnEndpointIdArg: Fig.Arg = {
+  name: "Endpoint ID",
+};
+
 const zoneIdArg: Fig.Arg = {
   name: "Zone ID",
 };
+
+const vpnEndpointOptions: Fig.Option[] = [
+  {
+    name: "--ip-address",
+    description:
+      "The IPv4 address of the endpoint (required if the protocol is 'ipsec')",
+    args: {
+      name: "ip-address",
+    },
+  },
+  {
+    name: "--label",
+    description: "The label to apply to the endpoint",
+    args: {
+      name: "label",
+    },
+  },
+  {
+    name: "--pre-shared-key",
+    description: "The 32byte key with which to create the endpoint",
+    exclusiveOn: ["--pre-shared-key-b64"],
+    args: {
+      name: "pre-shared-key",
+    },
+  },
+  {
+    name: "--pre-shared-key-b64",
+    description:
+      "The 32byte base64 encoded key with which to create the endpoint",
+    exclusiveOn: ["--pre-shared-key"],
+    args: {
+      name: "pre-shared-key-b64",
+    },
+  },
+  {
+    name: "--remote-subnet",
+    description:
+      "A remote subnet to deploy on the endpoint, one CIDR per flag (e.g. 172.16.0.0/16). Required when the protocol is 'ipsec'",
+    isRepeatable: true,
+    args: {
+      name: "remote-subnet",
+    },
+  },
+];
 
 const completionSpec: Fig.Spec = {
   name: "vultr-cli",
@@ -332,6 +398,14 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "ipv6",
                 suggestions: ["yes", "no"],
+              },
+            },
+            {
+              name: "--ipxe-chain-url",
+              description:
+                "The URL for the iPXE chainloader. If present, the --os must be 159",
+              args: {
+                name: "ipxe-chain-url",
               },
             },
             {
@@ -542,6 +616,27 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: ["pxe", "ipxe"],
+          description: "Update the PXE boot options of a bare metal server",
+          subcommands: [
+            {
+              name: "set-chain-url",
+              description: "Set the iPXE chain URL for the bare metal server",
+              args: bareMetalIdArg,
+              options: [
+                {
+                  name: "--url",
+                  description: "The URL for the iPXE chain boot image",
+                  isRequired: true,
+                  args: {
+                    name: "url",
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
           name: ["reboot", "r"],
           description: "Reboot a bare metal server",
           args: bareMetalIdArg,
@@ -613,6 +708,27 @@ const completionSpec: Fig.Spec = {
           name: "vnc",
           description: "Get a bare metal server's VNC url",
           args: bareMetalIdArg,
+        },
+        {
+          name: ["vpc", "vpcs"],
+          description: "Commands to manage VPCs on bare metal servers",
+          subcommands: [
+            {
+              name: "attach",
+              description: "Attach a VPC to a bare metal server",
+              args: [bareMetalIdArg, vpcIdArg],
+            },
+            {
+              name: "detach",
+              description: "Detach a VPC from a bare metal server",
+              args: [bareMetalIdArg, vpcIdArg],
+            },
+            {
+              name: "list",
+              description: "List the attached VPC networks",
+              args: bareMetalIdArg,
+            },
+          ],
         },
       ],
     },
@@ -1174,6 +1290,7 @@ const completionSpec: Fig.Spec = {
               name: ["list", "l"],
               description: "List all container registry repositories",
               args: registryIdArg,
+              options: paging,
             },
             {
               name: ["update", "u"],
@@ -3268,6 +3385,16 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: ["service", "services"],
+          description: "Commands to refer to database services",
+          subcommands: [
+            {
+              name: "list",
+              description: "List all services available for database creation",
+            },
+          ],
+        },
+        {
           name: "topic",
           description: "Commands to handle database topics",
           subcommands: [
@@ -4733,7 +4860,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "vpc",
+          name: ["vpc", "vpcs"],
           description: "Commands to handle vpcs on an instance",
           subcommands: [
             {
@@ -4745,6 +4872,12 @@ const completionSpec: Fig.Spec = {
               name: "detach",
               description: "Detach a VPC from an instance",
               args: [instanceId, vpcIdArg],
+            },
+            {
+              name: "list",
+              description: "List the attached VPC networks",
+              args: instanceId,
+              options: paging,
             },
           ],
         },
@@ -4798,6 +4931,84 @@ const completionSpec: Fig.Spec = {
       name: ["kubernetes", "k"],
       description: "Commands to manage kubernetes clusters",
       subcommands: [
+        {
+          name: ["apps", "app"],
+          description: "Commands to manage apps in a kubernetes cluster",
+          subcommands: [
+            {
+              name: ["deployment", "deployments"],
+              description: "Commands for managing kubernetes app deployments",
+              subcommands: [
+                {
+                  name: "create",
+                  description: "Create a deployment in the cluster",
+                  args: clusterIdArg,
+                  options: [
+                    {
+                      name: "--app-id",
+                      description:
+                        "The app ID to be deployed onto the kubernetes cluster",
+                      isRequired: true,
+                      args: {
+                        name: "app-id",
+                      },
+                    },
+                    {
+                      name: "--config",
+                      description:
+                        "Custom Helm values to send with the deployment",
+                      args: {
+                        name: "config",
+                      },
+                    },
+                    {
+                      name: "--timeout",
+                      description:
+                        "The timeout to be used when creating the deployment",
+                      args: {
+                        name: "timeout",
+                      },
+                    },
+                  ],
+                },
+                {
+                  name: "delete",
+                  description: "Delete a deployment in the cluster",
+                  isDangerous: true,
+                  args: [clusterIdArg, deploymentIdArg],
+                },
+                {
+                  name: "get",
+                  description:
+                    "Get the details of an app deployment on the cluster",
+                  args: [clusterIdArg, deploymentIdArg],
+                },
+                {
+                  name: "list",
+                  description: "List all app deployments on the cluster",
+                  args: clusterIdArg,
+                },
+                {
+                  name: "upgrade",
+                  description:
+                    "Upgrade a deployment in the cluster to the latest available version",
+                  args: [clusterIdArg, deploymentIdArg],
+                },
+              ],
+            },
+            {
+              name: "details",
+              description: "Show detailed information for an app",
+              args: {
+                name: "App ID",
+              },
+            },
+            {
+              name: ["list", "available"],
+              description: "List catalog of available apps for deployment",
+            },
+          ],
+        },
         {
           name: "config",
           description: "Get a kubernetes cluster config",
@@ -4860,6 +5071,14 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
               args: {
                 name: "version",
+              },
+            },
+            {
+              name: "--vpc-id",
+              description:
+                "The VPC ID to use when initializing node private networking. A new VPC is created by default",
+              args: {
+                name: "vpc-id",
               },
             },
           ],
@@ -4960,6 +5179,11 @@ const completionSpec: Fig.Spec = {
                     name: "tag",
                   },
                 },
+                {
+                  name: "--vpc-only",
+                  description:
+                    "Enable VPC only network access on this node pool. Requires an active NAT gateway on the cluster's VPC; nodes get no public address and route all traffic through the NAT gateway",
+                },
               ],
             },
             {
@@ -4972,6 +5196,51 @@ const completionSpec: Fig.Spec = {
               name: ["get", "g"],
               description: "Get a node pool in kubernetes cluster",
               args: [clusterIdArg, nodePoolIdArg],
+            },
+            {
+              name: ["label", "labels"],
+              description: "Commands to manage node pool labels",
+              subcommands: [
+                {
+                  name: "create",
+                  description: "Create a label in a node pool",
+                  args: [clusterIdArg, nodePoolIdArg],
+                  options: [
+                    {
+                      name: "--key",
+                      description: "The key for the label",
+                      isRequired: true,
+                      args: {
+                        name: "key",
+                      },
+                    },
+                    {
+                      name: "--value",
+                      description: "The value for the label",
+                      isRequired: true,
+                      args: {
+                        name: "value",
+                      },
+                    },
+                  ],
+                },
+                {
+                  name: "delete",
+                  description: "Delete a node pool label",
+                  isDangerous: true,
+                  args: [clusterIdArg, nodePoolIdArg, labelIdArg],
+                },
+                {
+                  name: "get",
+                  description: "Get a label on the node pool",
+                  args: [clusterIdArg, nodePoolIdArg, labelIdArg],
+                },
+                {
+                  name: "list",
+                  description: "List all labels on the node pool",
+                  args: [clusterIdArg, nodePoolIdArg],
+                },
+              ],
             },
             {
               name: ["list", "l"],
@@ -5012,6 +5281,65 @@ const completionSpec: Fig.Spec = {
                       name: "Node ID",
                     },
                   ],
+                },
+              ],
+            },
+            {
+              name: ["taint", "taints"],
+              description: "Commands to manage node pool taints",
+              subcommands: [
+                {
+                  name: "create",
+                  description: "Create a taint in a node pool",
+                  args: [clusterIdArg, nodePoolIdArg],
+                  options: [
+                    {
+                      name: "--effect",
+                      description:
+                        "The effect of the taint. One of 'NoSchedule', 'PreferNoSchedule' and 'NoExecute'",
+                      isRequired: true,
+                      args: {
+                        name: "effect",
+                        suggestions: [
+                          "NoSchedule",
+                          "PreferNoSchedule",
+                          "NoExecute",
+                        ],
+                      },
+                    },
+                    {
+                      name: "--key",
+                      description: "The key for the taint",
+                      isRequired: true,
+                      args: {
+                        name: "key",
+                      },
+                    },
+                    {
+                      name: "--value",
+                      description: "The value for the taint",
+                      isRequired: true,
+                      args: {
+                        name: "value",
+                      },
+                    },
+                  ],
+                },
+                {
+                  name: "delete",
+                  description: "Delete a node pool taint",
+                  isDangerous: true,
+                  args: [clusterIdArg, nodePoolIdArg, taintIdArg],
+                },
+                {
+                  name: "get",
+                  description: "Get a taint on the node pool",
+                  args: [clusterIdArg, nodePoolIdArg, taintIdArg],
+                },
+                {
+                  name: "list",
+                  description: "List all taints on the node pool",
+                  args: [clusterIdArg, nodePoolIdArg],
                 },
               ],
             },
@@ -5195,12 +5523,12 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
-              name: "--global-regions",
+              name: "--global-region",
               description:
-                "Deploy the load balancer across multiple global regions",
+                "Deploy the load balancer across multiple regions. One region per flag: the three-letter region ID, optionally followed by a comma and the VPC UUID (defaults to the public interface)",
               isRepeatable: true,
               args: {
-                name: "global-regions",
+                name: "region[,vpc-id]",
               },
             },
             {
@@ -5567,12 +5895,12 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
-              name: "--global-regions",
+              name: "--global-region",
               description:
-                "Deploy the load balancer across multiple global regions",
+                "Deploy the load balancer across multiple regions. One region per flag: the three-letter region ID, optionally followed by a comma and the VPC UUID (defaults to the public interface). Include every region, or previously added regions are overwritten",
               isRepeatable: true,
               args: {
-                name: "global-regions",
+                name: "region[,vpc-id]",
               },
             },
             {
@@ -6476,6 +6804,12 @@ const completionSpec: Fig.Spec = {
           options: paging,
         },
         {
+          name: ["list-attachments", "la"],
+          description: "List all attachments on a VPC",
+          args: vpcIdArg,
+          options: paging,
+        },
+        {
           name: ["nat-gateway", "ng"],
           description: "Commands to handle NAT Gateways",
           subcommands: [
@@ -6788,6 +7122,124 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
               args: {
                 name: "description",
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: "vpn",
+      description: "Commands to manage VPNs",
+      subcommands: [
+        {
+          name: ["create", "c"],
+          description: "Create a VPN",
+          options: [
+            {
+              name: ["--label", "-l"],
+              description: "The label to apply to the VPN",
+              isRequired: true,
+              args: {
+                name: "label",
+              },
+            },
+            {
+              name: ["--protocol", "-p"],
+              description:
+                "The protocol to use for the VPN. One of `wireguard`, `openvpn`, or `ipsec`",
+              isRequired: true,
+              args: {
+                name: "protocol",
+                suggestions: ["wireguard", "openvpn", "ipsec"],
+              },
+            },
+            {
+              name: ["--subnet", "-s"],
+              description:
+                "CIDR for the subnet (ex. 10.0.2.0/24 or 172.16.0.0/16, etc..)",
+              args: {
+                name: "subnet",
+              },
+            },
+            {
+              name: ["--vpc-id", "-v"],
+              description:
+                "The ID of the VPC on which to add the VPN. Must be NAT gateway enabled",
+              isRequired: true,
+              args: {
+                name: "vpc-id",
+              },
+            },
+          ],
+        },
+        {
+          name: ["delete", "destroy", "d"],
+          description: "Delete a VPN",
+          isDangerous: true,
+          args: vpnIdArg,
+        },
+        {
+          name: "endpoint",
+          description: "Commands to manage VPN endpoints",
+          subcommands: [
+            {
+              name: ["config", "file", "c"],
+              description: "Get a VPN endpoint config file",
+              args: [vpnIdArg, vpnEndpointIdArg],
+            },
+            {
+              name: "create",
+              description: "Create a VPN endpoint",
+              args: vpnIdArg,
+              options: vpnEndpointOptions,
+            },
+            {
+              name: ["delete", "destroy", "d"],
+              description: "Delete a VPN endpoint",
+              isDangerous: true,
+              args: [vpnIdArg, vpnEndpointIdArg],
+            },
+            {
+              name: "get",
+              description: "Get a VPN endpoint",
+              args: [vpnIdArg, vpnEndpointIdArg],
+            },
+            {
+              name: "list",
+              description: "List all VPN endpoints",
+              args: vpnIdArg,
+              options: paging,
+            },
+            {
+              name: "update",
+              description: "Update a VPN endpoint",
+              args: [vpnIdArg, vpnEndpointIdArg],
+              options: vpnEndpointOptions,
+            },
+          ],
+        },
+        {
+          name: ["get", "g"],
+          description: "Get a VPN",
+          args: vpnIdArg,
+        },
+        {
+          name: ["list", "l"],
+          description: "List all VPNs",
+          options: paging,
+        },
+        {
+          name: ["update", "u"],
+          description: "Update a VPN",
+          args: vpnIdArg,
+          options: [
+            {
+              name: ["--label", "-l"],
+              description: "The label of the VPN",
+              isRequired: true,
+              args: {
+                name: "label",
               },
             },
           ],

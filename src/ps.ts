@@ -1,5 +1,7 @@
-// ps (macOS 15 BSD ps, Darwin 24.5, 2026-11-19). Source: `man ps` and `ps -L`
-// on macOS 15; Linux procps-ng options the spec already had are kept.
+// ps adv_cmds-237 (macOS 26.5 BSD ps, apple-oss-distributions distribution-macOS
+// macos-265 release.json, 2026-12-04). Source: ps/ps.1, the getopt string in
+// ps/ps.c and the keyword table in ps/keyword.c at adv_cmds-237 (byte-identical
+// to adv_cmds-235, macOS 15); Linux procps-ng options the spec already had are kept.
 
 // ponytail: static list from macOS `ps -L`; on Linux `-L` shows threads, so no generator
 const keywords = (

@@ -1,4 +1,4 @@
-// Nextflow v26.10.6 (GitHub release, 2026-11-12). Source: JCommander parsers in modules/nf-cli-v1 and docs/reference/cli at tag v26.10.6
+// Nextflow v26.10.7 (GitHub release, 2026-12-04). Source: JCommander parsers in modules/nf-cli-v1 and docs/reference/cli at tag v26.10.7 (byte-identical to v26.10.6)
 const sessionid: Fig.Generator = {
   script: ["bash", "-c", "cat .nextflow/history | awk '{ print $7 }'"],
   postProcess: (output) => {

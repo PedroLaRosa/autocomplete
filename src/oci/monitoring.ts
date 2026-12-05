@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -48,7 +48,7 @@ const optAll: Fig.Option = {
   description: "Fetches all pages of results",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment containing the resources monitored by the metric that you are searching for",
   args: { name: "compartment-id" },
@@ -222,7 +222,7 @@ const completionSpec: Fig.Spec = {
               args: { suggestions: ["ALARM", "DIMENSION"] },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment for searching",
               args: { name: "compartment-id" },
             },
@@ -427,7 +427,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAlarmId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the alarm to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -447,7 +447,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment containing the alarm",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -648,7 +648,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "display-name" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment containing the alarm",
               args: { name: "compartment-id" },
             },

@@ -1,4 +1,4 @@
-// gibo v3.0.23 (GitHub release, 2026-10-23). Source: cmd/*.go in simonwhitaker/gibo (cobra)
+// gibo v3.0.23 (GitHub release, 2026-12-04). Source: cmd/*.go in simonwhitaker/gibo (cobra)
 const boilerplates: Fig.Generator = {
   script: ["gibo", "list"],
   splitOn: "\n",

@@ -51,6 +51,69 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "cancel-channel-contract",
+      description:
+        "Cancels a pending channel contract created within the last 30 days. A request for a channel contract that isn't PENDING, including one that is already CANCELED, fails with a ValidationException",
+      options: [
+        {
+          name: "--catalog",
+          description: "The catalog identifier for the channel contract",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--identifier",
+          description:
+            "The unique identifier of the channel contract to cancel",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--reason",
+          description:
+            "The reason for canceling the channel contract. Later requests don't change or remove it",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "A unique, case-sensitive identifier to ensure idempotency of the request",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "cancel-channel-handshake",
       description: "Cancels a pending channel handshake request",
       options: [
@@ -67,6 +130,77 @@ const completionSpec: Fig.Spec = {
             "The unique identifier of the channel handshake to cancel",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "create-channel-contract",
+      description:
+        "Creates a new channel contract and sends it to the signatory for signature. In the Sandbox catalog, the channel contract is accepted automatically",
+      options: [
+        {
+          name: "--contract-type",
+          description:
+            "The type of channel contract to create (for example, managed services attestation)",
+          args: {
+            name: "string",
+            suggestions: ["MANAGED_SERVICES_ATTESTATION"],
+          },
+        },
+        {
+          name: "--catalog",
+          description: "The catalog identifier for the channel contract",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payload",
+          description:
+            "The payload containing specific details for the contract type",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "A unique, case-sensitive identifier to ensure idempotency of the request",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--tags",
+          description: "Key-value pairs to associate with the channel contract",
+          args: {
+            name: "list",
           },
         },
         {
@@ -202,6 +336,7 @@ const completionSpec: Fig.Spec = {
               "SOLUTION_PROVIDER",
               "DISTRIBUTION",
               "DISTRIBUTION_SELLER",
+              "MANAGED_SERVICES_PROVIDER",
             ],
           },
         },
@@ -235,6 +370,15 @@ const completionSpec: Fig.Spec = {
             "Key-value pairs to associate with the program management account",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--type",
+          description:
+            "The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program",
+          args: {
+            name: "string",
+            suggestions: ["RESALE_BILLING_TRANSFER", "MANAGED_SERVICES"],
           },
         },
         {
@@ -281,7 +425,12 @@ const completionSpec: Fig.Spec = {
             "The type of association for the relationship (e.g., reseller, distributor)",
           args: {
             name: "string",
-            suggestions: ["DOWNSTREAM_SELLER", "END_CUSTOMER", "INTERNAL"],
+            suggestions: [
+              "DOWNSTREAM_SELLER",
+              "END_CUSTOMER",
+              "INTERNAL",
+              "MANAGED_SERVICES_END_CUSTOMER",
+            ],
           },
         },
         {
@@ -308,7 +457,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--resale-account-model",
-          description: "The resale account model for the relationship",
+          description:
+            "The resale account model for the relationship. Applies only to billing transfer relationships",
           args: {
             name: "string",
             suggestions: ["DISTRIBUTOR", "END_CUSTOMER", "SOLUTION_PROVIDER"],
@@ -339,9 +489,27 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--requested-support-plan",
-          description: "The support plan requested for this relationship",
+          description:
+            "The support plan requested for this relationship. Applies only to billing transfer relationships",
           args: {
             name: "structure",
+          },
+        },
+        {
+          name: "--account-scope",
+          description:
+            "The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships",
+          args: {
+            name: "string",
+            suggestions: ["ENTIRE_ORGANIZATION", "SPECIFIC_MEMBER_ACCOUNTS"],
+          },
+        },
+        {
+          name: "--start-date",
+          description:
+            "The start date of the managed services relationship. Applies only to managed services relationships",
+          args: {
+            name: "timestamp",
           },
         },
         {
@@ -488,6 +656,52 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "get-channel-contract",
+      description: "Retrieves details of a specific channel contract",
+      options: [
+        {
+          name: "--catalog",
+          description: "The catalog identifier for the channel contract",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--identifier",
+          description:
+            "The unique identifier of the channel contract to retrieve",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "get-relationship",
       description: "Retrieves details of a specific partner relationship",
       options: [
@@ -527,6 +741,112 @@ const completionSpec: Fig.Spec = {
             "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "list-channel-contracts",
+      description: "Lists channel contracts based on specified criteria",
+      options: [
+        {
+          name: "--catalog",
+          description: "The catalog identifier to filter channel contracts",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--contract-type",
+          description: "Filter results by contract type",
+          args: {
+            name: "string",
+            suggestions: ["MANAGED_SERVICES_ATTESTATION"],
+          },
+        },
+        {
+          name: "--statuses",
+          description: "Filter results by channel contract status",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--contract-type-filters",
+          description: "Type-specific filters for channel contracts",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--contract-type-sort",
+          description: "Type-specific sorting options for channel contracts",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "The maximum number of results to return in a single call",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--next-token",
+          description: "Token for retrieving the next page of results",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
           },
         },
         {
@@ -725,6 +1045,14 @@ const completionSpec: Fig.Spec = {
           description: "Token for retrieving the next page of results",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--type",
+          description: "Filter by program management account type",
+          args: {
+            name: "string",
+            suggestions: ["RESALE_BILLING_TRANSFER", "MANAGED_SERVICES"],
           },
         },
         {
@@ -1171,7 +1499,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--requested-support-plan",
-          description: "The updated support plan for the relationship",
+          description:
+            "The updated support plan for the relationship. Applies only to billing transfer relationships",
           args: {
             name: "structure",
           },

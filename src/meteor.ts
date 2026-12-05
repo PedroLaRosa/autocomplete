@@ -1,5 +1,6 @@
-// Meteor v3.6.1 (npm registry latest = git tag release/METEOR@3.6.1, 2026-11-19). Source: tools/cli/help.txt, the option tables in tools/cli/commands*.js and docs/source/commandline.md
-// from a shallow clone of meteor/meteor at that tag, read statically (the CLI was not run). Internal-only commands (self-test, dummy, admin make-bootstrap-tarballs, ...) are omitted or hidden.
+// Meteor v3.6.2 (npm registry latest = git tag release/METEOR@3.6.2, meteor-tool@3.6.2, 2026-12-04). Source: tools/cli/help.txt, the option tables in tools/cli/commands*.js and docs/source/commandline.md
+// at that tag via raw.githubusercontent.com, read statically (the CLI was not run); all unchanged from 3.6.1. Internal-only commands (self-test, dummy, admin make-bootstrap-tarballs, ...),
+// the undocumented refresh and the Rails-reminder stubs (server, console, new, dbconsole) are omitted or hidden.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const stripAnsi = (text: string) =>

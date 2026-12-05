@@ -1,52 +1,56 @@
-// Storybook v10.6.9 (npm "latest", 2026-11-29). Source: commander definitions in
-// storybook@10.6.9 dist/bin/{dispatcher,core}.js (dev, build, index, ai, tools,
-// skills), @storybook/cli@10.6.9 (add, remove, upgrade, info, migrate, sandbox,
-// link, automigrate, doctor) and create-storybook@10.6.9 (init), cross-checked
-// with `storybook <cmd> --help` and docs/api/cli-options.mdx at v10.6.9.
-// `init` runs create-storybook, which has no -b/-t/-p short flags (the docs
-// still list them). Omitted: the `ai <command>` passthrough, which only exists
-// behind the AI CLI feature-flag env var.
+// Storybook v11.0.2 (npm "latest", 2026-12-04). Source: commander definitions in
+// storybook@11.0.2 dist/bin/{dispatcher,core}.js (dev, build, index, tools,
+// skills), @storybook/cli@11.0.2 (add, remove, upgrade, info, migrate, sandbox,
+// link, automigrate, doctor) and create-storybook@11.0.2 (init), cross-checked
+// with `storybook <cmd> --help` and docs/api/cli-options.mdx at v11.0.2.
+// `init` runs create-storybook, which has no -b/-t short flags (the docs still
+// list them). Storybook 11 removed the `ai` command: the dispatcher exits with
+// a pointer to `skills setup` and `tools`.
 
 const packageManagers = ["npm", "yarn1", "yarn2", "pnpm", "bun"];
 const logLevels = ["trace", "debug", "info", "warn", "error", "silent"];
 
-// ponytail: static lists from @storybook/cli and @storybook/codemod 10.6.9;
+// ponytail: static lists from @storybook/cli 11.0.2 (allFixes + commandFixes,
+// and the migrate codemods, which moved there from @storybook/codemod);
 // `automigrate --list` / `migrate --list` go through npx, too slow for a generator.
 const fixIds = [
-  "addon-a11y-addon-test",
-  "addon-a11y-parameters",
-  "addon-experimental-test",
-  "addon-globals-api",
-  "addon-mcp",
-  "addon-mdx-gfm-remove",
-  "addon-storysource-code-panel",
+  "addon-svelte-csf-to-core",
   "angular-to-angular-vite",
   "angular-vite-remove-compodoc",
-  "consolidated-imports",
+  "argtypes-default-value",
+  "component-subtitle",
   "csf-factories",
-  "enable-experimental-docgen-server",
-  "enable-experimental-review",
+  "csf-next-mocked-args",
+  "docgen-server",
   "eslintPlugin",
-  "fix-faux-esm-require",
-  "initial-globals",
-  "migrate-addon-console",
+  "globaltypes-default-value",
   "nextjs-to-nextjs-vite",
   "react-vite-to-tanstack-react",
-  "remove-addon-interactions",
-  "remove-docs-autodocs",
-  "remove-essential-addons",
-  "renderer-to-framework",
+  "remove-change-detection-flag",
+  "remove-experimental-review",
+  "remove-legacy-feature-flags",
   "rn-ondevice-addons-to-device-addons",
-  "rnstorybook-config",
+  "rn-remove-built-in-ondevice-addons",
+  "set-config-layout",
+  "sidebar-filters",
+  "skills",
+  "story-sort-to-main",
   "storybookPackageNameConflict",
+  "sveltekit-mocking-before-each",
+  "tag-filter-api",
+  "typescript-7-react-docgen",
+  "typescript-compiler-api",
+  "typescript-dependency",
+  "typescript-native-api",
   "upgrade-storybook-related-dependencies",
+  "vitest-setup-file",
+  "web-components-runtime-manifest",
   "wrap-getAbsolutePath",
 ];
 const codemods = [
   "csf-2-to-3",
   "find-implicit-spies",
   "upgrade-deprecated-types",
-  "upgrade-hierarchy-separators",
 ];
 
 const help: Fig.Option = {
@@ -91,13 +95,13 @@ const packageManager: Fig.Option = {
   args: { name: "type", suggestions: packageManagers },
 };
 
+// Hidden since v11: still parsed by `init` and `migrate`, but ignored
 const parser = (name: Fig.SingleOrArray<string>): Fig.Option => ({
   name,
-  description: "Jscodeshift parser",
-  args: {
-    name: "type",
-    suggestions: ["babel", "babylon", "flow", "ts", "tsx"],
-  },
+  description: "Ignored since Storybook 11 (was the jscodeshift parser)",
+  hidden: true,
+  deprecated: true,
+  args: { name: "parser" },
 });
 
 const yes = (description = "Skip prompting the user"): Fig.Option => ({
@@ -122,16 +126,6 @@ const devBuild: Fig.Option[] = [
     name: ["--stats-json", "--webpack-stats-json"],
     description: "Write stats JSON to disk",
     args: { name: "directory", isOptional: true, template: "folders" },
-  },
-  {
-    name: "--preview-url",
-    description:
-      "Disables the default storybook preview and lets you use your own",
-    args: { name: "url" },
-  },
-  {
-    name: "--force-build-preview",
-    description: "Build the preview iframe even if you are using --preview-url",
   },
   {
     name: "--docs",
@@ -195,8 +189,14 @@ const completionSpec: Fig.Spec = {
           description: "CI mode (skip interactive prompts, don't open browser)",
         },
         {
+          name: "--open",
+          description: "Open Storybook automatically in the browser",
+        },
+        {
           name: "--no-open",
-          description: "Do not open Storybook automatically in the browser",
+          description:
+            "Removed in Storybook 11 and ignored with a warning; opening the browser is opt-in via --open",
+          deprecated: true,
         },
         { name: "--no-version-updates", description: "Suppress update check" },
         {
@@ -262,8 +262,18 @@ const completionSpec: Fig.Spec = {
         },
         { name: ["-f", "--force"], description: "Force add Storybook" },
         { name: ["-s", "--skip-install"], description: "Skip installing deps" },
+        {
+          name: "--install-typescript",
+          description:
+            "Add TypeScript, which docgen needs, when the project has none, without asking",
+          exclusiveOn: ["--no-install-typescript"],
+        },
+        {
+          name: "--no-install-typescript",
+          description: "Do not add TypeScript when the project has none",
+          exclusiveOn: ["--install-typescript"],
+        },
         packageManager,
-        { name: "--use-pnp", description: "Enable pnp mode for Yarn 2+" },
         parser("--parser"),
         {
           name: "--type",
@@ -272,6 +282,7 @@ const completionSpec: Fig.Spec = {
             name: "type",
             suggestions: [
               "angular",
+              "astro",
               "ember",
               "html",
               "nextjs",
@@ -283,7 +294,6 @@ const completionSpec: Fig.Spec = {
               "react_native",
               "react_native_and_rnw",
               "react_native_web",
-              "react_scripts",
               "server",
               "solid",
               "svelte",
@@ -360,7 +370,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "upgrade",
-      description: "Upgrade your Storybook packages to v10.6.9",
+      description: "Upgrade your Storybook packages to v11.0.2",
       options: [
         packageManager,
         yes(),
@@ -368,10 +378,8 @@ const completionSpec: Fig.Spec = {
           name: "--features",
           description:
             "Comma-separated list of experimental feature flags to enable during the upgrade",
-          args: {
-            name: "list",
-            suggestions: ["experimentalReview", "experimentalDocgenServer"],
-          },
+          // v11.0.2 ships no upgrade feature flags (FEATURE_FLAG_FIXES is empty)
+          args: { name: "list" },
         },
         {
           name: ["-f", "--force"],
@@ -421,7 +429,7 @@ const completionSpec: Fig.Spec = {
         {
           name: ["-n", "--dry-run"],
           description:
-            "Verify the migration exists and show the files to which it will be applied",
+            "Verify the migration exists and show how many files it would change",
         },
         {
           name: ["-r", "--rename"],
@@ -481,12 +489,6 @@ const completionSpec: Fig.Spec = {
         { name: ["-l", "--list"], description: "List available migrations" },
         configDir("Directory of Storybook configurations to migrate"),
         { name: ["-s", "--skip-install"], description: "Skip installing deps" },
-        {
-          name: "--renderer",
-          description:
-            "The renderer package for the framework Storybook is using",
-          args: { name: "renderer-pkg-name" },
-        },
         { name: "--skip-doctor", description: "Skip doctor check" },
         {
           name: "--glob",
@@ -507,33 +509,6 @@ const completionSpec: Fig.Spec = {
         configDir("Directory of Storybook configuration"),
         ...common,
         help,
-      ],
-    },
-    {
-      name: "ai",
-      description: "AI agent helpers for Storybook (use `storybook skills`)",
-      deprecated: true,
-      subcommands: [
-        {
-          name: "setup",
-          description:
-            "Generate setup instructions to write stories for real components (use `storybook skills setup`)",
-          deprecated: true,
-          options: [
-            packageManager,
-            configDir("Directory of Storybook configuration"),
-          ],
-        },
-      ],
-      options: [
-        {
-          name: ["-o", "--output"],
-          description:
-            "Write the prompt output to a file instead of printing it to stdout",
-          isPersistent: true,
-          args: { name: "path", template: "filepaths" },
-        },
-        ...[...common, help].map((o) => ({ ...o, isPersistent: true })),
       ],
     },
     {
@@ -587,7 +562,7 @@ const completionSpec: Fig.Spec = {
         {
           name: ["-h", "--help"],
           description:
-            "Show every tool of the target Storybook, or one tool with its arguments",
+            "List the tools of the target Storybook, or show one tool with its arguments",
         },
       ],
     },
@@ -598,9 +573,30 @@ const completionSpec: Fig.Spec = {
         name: "id",
         isOptional: true,
         suggestions: [
-          { name: "stories", description: "Workflow for UI changes" },
-          { name: "write-story", description: "How to write stories" },
-          { name: "setup", description: "Setup instructions for stories" },
+          {
+            name: "component-docs",
+            description:
+              "Look up components, with their props and usage examples",
+          },
+          {
+            name: "write-stories",
+            description:
+              "How to write the stories of a component: imports, play functions and mocks",
+          },
+          {
+            name: "test-stories",
+            description: "Run the story tests, with their accessibility checks",
+          },
+          {
+            name: "ui-review",
+            description:
+              "Find the stories to review and create a review that shows them",
+          },
+          {
+            name: "setup",
+            description:
+              "Setup instructions to write stories for the real components",
+          },
         ],
       },
       options: [
@@ -611,6 +607,11 @@ const completionSpec: Fig.Spec = {
         },
         configDir("Storybook config directory of the target Storybook"),
         { name: "--all", description: "Print every skill in full" },
+        {
+          name: "--mcp",
+          description:
+            "Name the tools of the Storybook MCP server instead of CLI commands",
+        },
         ...common,
         {
           name: ["-h", "--help"],

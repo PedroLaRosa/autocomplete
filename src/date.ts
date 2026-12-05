@@ -1,4 +1,4 @@
-// date (macOS 15.5 BSD, `man date` dated 2024-09-10, 2026-11-19). Source: apple-oss-distributions shell_cmds-326 date.1 + date.c getopt string, matches the Xcode 16.4 man page; not run on macOS
+// date (macOS 26.5 BSD, Apple OSS shell_cmds-329 per distribution-macOS macos-265 release.json, date.1 dated 2024-09-10, 2026-12-04). Source: apple-oss-distributions/shell_cmds date/date.1 + date/date.c (getopt "f:I::jnRr:uv:z:") at shell_cmds-329, byte-identical to shell_cmds-326 (macOS 15.5); man page and source only, not run on macOS
 const completionSpec: Fig.Spec = {
   name: "date",
   description: "Display or set date and time",

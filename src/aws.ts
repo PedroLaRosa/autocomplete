@@ -1,9 +1,10 @@
-// AWS CLI v2 v2.41.1 (git tag 2.41.1 of aws/aws-cli, 2026-11-19). Source: awscli command/argument tables of that tag,
-// rebuilt statically (no awscli code was executed) from the vendored botocore service models and the awscli customizations
-// (handlers_registry, argrename, paginate, waiters, BasicCommand tables); s3/configure/history high-level commands come from
-// awscli/customizations, hand-written generators, regions and s3 argument helpers of the previous spec are kept and merged.
-// Limits: enum values are suggested only for members with <= 50 values; the internal `cli-dev` command is omitted;
-// not cross-checked against a live `aws help` run.
+// AWS CLI v2 v2.43.3 (git tag 2.43.3 of aws/aws-cli, v2 branch awscli/__init__.py, 2026-12-04). Source: awscli command/argument
+// tables of that tag, rebuilt statically (no awscli code was executed) from the vendored botocore service models and the awscli
+// customizations (handlers_registry, argrename, paginate, waiters, BasicCommand tables); s3/configure/history/amplifygen3 and
+// other high-level commands come from awscli/customizations. Services whose model files changed since 2.41.1 (content hashes
+// compared for every model file) were regenerated and three-way merged, so hand-written generators, regions and s3 argument
+// helpers are kept. Limits: enum values are suggested only for members with <= 50 values; the internal `cli-dev` command is
+// omitted; not cross-checked against a live `aws help` run.
 import awsRegions from "./aws/regions";
 export const awsProfileGenerator: Fig.Generator = {
   cache: {
@@ -211,6 +212,12 @@ const completionSpec: Fig.Spec = {
       loadSpec: "aws/acm-pca",
     },
     {
+      name: "agent-discovery",
+      description:
+        "Agent Discovery lets you search public records for AI agents, tools, skills, and other resources that their publishers have made discoverable",
+      loadSpec: "aws/agent-discovery",
+    },
+    {
       name: "agent-registry",
       description:
         "Agent Registry lets callers discover, list, and retrieve approved records published to a registry",
@@ -269,10 +276,22 @@ const completionSpec: Fig.Spec = {
       loadSpec: "aws/apigatewayv2",
     },
     {
+      name: "apiportal",
+      description:
+        "API Portal discovers the APIs running in your AWS accounts and organization, lets you manage them as Managed APIs, and publishes their documentation to developer portals",
+      loadSpec: "aws/apiportal",
+    },
+    {
       name: "appconfig",
       description:
         "AppConfig helps you safely change application behavior in production without redeploying code. Using feature flags and dynamic free-form configurations, you can control how your application runs in real time. This approach reduces risk, accelerates releases, and enables faster responses to issues. You can gradually roll out new features to specific users, monitor their impact, and expand availability with confidence. You can also update block lists, allow lists, throttling limits, and logging levels instantly, allowing you to mitigate issues and fine-tune performance without a deployment. AppConfig supports a broad spectrum of use cases:    Feature flags and toggles – Gradually release new capabilities to targeted users, monitor impact, and instantly roll back changes if issues occur.    Application tuning – Introduce changes safely in production, measure their effects, and refine behavior without redeploying code.    Allow list or block list – Control access to features or restrict specific users in real time, without modifying application code.     Centralized configuration storage – Manage configuration data consistently across workloads. AppConfig can deploy configuration from the AppConfig hosted configuration store, Secrets Manager, Systems Manager, Systems Manager Parameter Store, or Amazon S3.    How AppConfig works  This section provides a high-level description of how AppConfig works and how you get started.  1. Identify configuration data to manage in AppConfig  Before creating a configuration profile, identify the configuration data in your code that you want to manage dynamically using AppConfig. Common examples include feature flags, allow and block lists, logging levels, service limits, and throttling rules. These values tend to change frequently and can cause issues if misconfigured. If your configuration data already exists in cloud services such as Systems Manager Parameter Store or Amazon S3, you can use AppConfig to validate, deploy, and manage that data more effectively.  2. Create a configuration profile in AppConfig  A configuration profile defines how AppConfig locates and manages your configuration data. It includes a URI that points to the data source and a profile type. AppConfig supports two profile types    Feature flags – Enable controlled feature releases, gradual rollouts, and testing in production.    Free-form configurations – Store and retrieve configuration data from external sources and update it without redeploying code.   Both profile types help decouple configuration from code, support continuous delivery, and reduce deployment risk. You can also add optional validators to ensure that configuration data is syntactically and semantically correct. During deployment, AppConfig evaluates these validators and automatically rolls back changes if validation fails. Each configuration profile is associated with an application, which acts as a logical container for your configuration resources. For more information about creating a configuration profile, see Creating a configuration profile in AppConfig in the the AppConfig User Guide.  3. Deploy configuration data  When you start a deployment, AppConfig:   Retrieves configuration data from the source defined in the configuration profile   Validates the data using the configured validators   Delivers the validated configuration to AppConfig Agent   The delivered configuration becomes the deployed version used by your application. For more information about deploying a configuration, see Deploying feature flags and configuration data in AppConfig.  4. Retrieve configuration data  Your application retrieves configuration data by calling a local endpoint exposed by AppConfig Agent, which caches the deployed configuration. Retrieving data is a metered event. AppConfig Agent supports a variety of use cases, as described in How to use AppConfig Agent to retrieve configuration data. If the agent is not suitable for your use case, your application can retrieve configuration data directly from AppConfig by calling the StartConfigurationSession and GetLatestConfiguration API actions.  For more information about retrieving a configuration, see Retrieving feature flags and configuration data in AppConfig.   This reference is intended to be used with the AppConfig User Guide",
       loadSpec: "aws/appconfig",
+    },
+    {
+      name: "appconfigcloudextension",
+      description:
+        "Serves AWS AppConfig configurations and feature flags from a local cache through the AWS Cloud Extensions runtime. By default, send requests to http://localhost:5333/appconfig",
+      loadSpec: "aws/appconfigcloudextension",
     },
     {
       name: "appconfigdata",
@@ -283,7 +302,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "appfabric",
       description:
-        "Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your organization. This allows IT and security teams to easily manage and secure applications using a standard schema, and employees can complete everyday tasks faster using generative artificial intelligence (AI). You can use these APIs to complete AppFabric tasks, such as setting up audit log ingestions or viewing user access. For more information about AppFabric, including the required permissions to use the service, see the Amazon Web Services AppFabric Administration Guide. For more information about using the Command Line Interface (CLI) to manage your AppFabric resources, see the AppFabric section of the CLI Reference",
+        "Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your organization. This allows IT and security teams to easily manage and secure applications using a standard schema, and employees can complete everyday tasks faster using generative artificial intelligence (AI). You can use these APIs to complete AppFabric tasks, such as setting up audit log ingestions or viewing user access. For more information about AppFabric, including the required permissions to use the service, see the  Amazon Web Services AppFabric Administration Guide. For more information about using the Command Line Interface (CLI) to manage your AppFabric resources, see the AppFabric section of the CLI Reference",
       loadSpec: "aws/appfabric",
     },
     {
@@ -329,6 +348,12 @@ const completionSpec: Fig.Spec = {
       loadSpec: "aws/appmesh",
     },
     {
+      name: "appmonetization",
+      description:
+        "AWS App Monetization is a billing and entitlement service for applications that you build on AWS. You define pricing plans and usage metrics for an app, record usage as it occurs, and check whether a user is entitled to a feature. Your users subscribe, pay, and manage their billing through hosted pages that AWS App Monetization provides. The service also reports subscription, usage, revenue, and AWS infrastructure cost analytics for each app",
+      loadSpec: "aws/appmonetization",
+    },
+    {
       name: "apprunner",
       description:
         "App Runner App Runner is an application service that provides a fast, simple, and cost-effective way to go directly from an existing container image or source code to a running service in the Amazon Web Services Cloud in seconds. You don't need to learn new technologies, decide which compute service to use, or understand how to provision and configure Amazon Web Services resources. App Runner connects directly to your container registry or source code repository. It provides an automatic delivery pipeline with fully managed operations, high performance, scalability, and security. For more information about App Runner, see the App Runner Developer Guide. For release information, see the App Runner Release Notes.  To install the Software Development Kits (SDKs), Integrated Development Environment (IDE) Toolkits, and command line tools that you can use to access the API, see Tools for Amazon Web Services.  Endpoints  For a list of Region-specific endpoints that App Runner supports, see App Runner endpoints and quotas in the Amazon Web Services General Reference",
@@ -365,6 +390,12 @@ const completionSpec: Fig.Spec = {
       loadSpec: "aws/artifact",
     },
     {
+      name: "assurance",
+      description:
+        "AWS Assurance is a compliance service that helps you achieve and maintain compliance with security and governance frameworks by discovering in-scope resources, running assessments against framework controls, capturing evidence, and tracking remediation tasks",
+      loadSpec: "aws/assurance",
+    },
+    {
       name: "athena",
       description:
         "Amazon Athena is an interactive query service that lets you use standard SQL to analyze data directly in Amazon S3. You can point Athena at your data in Amazon S3 and run ad-hoc queries and get results in seconds. Athena is serverless, so there is no infrastructure to set up or manage. You pay only for the queries you run. Athena scales automatically—executing queries in parallel—so results are fast, even with large datasets and complex queries. For more information, see What is Amazon Athena in the Amazon Athena User Guide. If you connect to Athena using the JDBC driver, use version 1.1.0 of the driver or later with the Amazon Athena API. Earlier version drivers do not support the API. For more information and to download the driver, see Accessing Amazon Athena with JDBC",
@@ -399,6 +430,12 @@ const completionSpec: Fig.Spec = {
       description:
         "Backup Backup is a unified backup service designed to protect Amazon Web Services services and their associated data. Backup simplifies the creation, migration, restoration, and deletion of backups, while also providing reporting and auditing",
       loadSpec: "aws/backup",
+    },
+    {
+      name: "backup-external",
+      description:
+        "Provides operations to manage appliances, resource providers, and resource targets in AWS Backup External",
+      loadSpec: "aws/backup-external",
     },
     {
       name: "backup-gateway",
@@ -591,6 +628,12 @@ const completionSpec: Fig.Spec = {
       loadSpec: "aws/clouddirectory",
     },
     {
+      name: "cloudextensions",
+      description:
+        "AWS Cloud Extensions runs extensions on your hosts. An extension is a WebAssembly module that an AWS service publishes, and the Cloud Extensions Runtime runs it on a host and serves it to local clients. Use this API to find released extensions, add them to profiles as profile entries, and configure each entry's version policy, settings, approved capabilities, and authentication. A Cloud Extensions Runtime syncs one profile and runs that profile's entries",
+      loadSpec: "aws/cloudextensions",
+    },
+    {
       name: "cloudformation",
       description:
         "CloudFormation CloudFormation allows you to create and manage Amazon Web Services infrastructure deployments predictably and repeatedly. You can use CloudFormation to leverage Amazon Web Services products, such as Amazon Elastic Compute Cloud, Amazon Elastic Block Store, Amazon Simple Notification Service, Elastic Load Balancing, and Amazon EC2 Auto Scaling to build highly reliable, highly scalable, cost-effective applications without creating or configuring the underlying Amazon Web Services infrastructure. With CloudFormation, you declare all your resources and dependencies in a template file. The template defines a collection of resources as a single unit called a stack. CloudFormation creates and deletes all member resources of the stack together and manages all dependencies between the resources for you. For more information about CloudFormation, see the CloudFormation product page. CloudFormation makes use of other Amazon Web Services products. If you need additional technical information about a specific Amazon Web Services product, you can find the product's technical documentation at docs.aws.amazon.com",
@@ -605,7 +648,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "cloudfront-keyvaluestore",
       description:
-        "Amazon CloudFront KeyValueStore Service to View and Update Data in a KVS Resource",
+        "You can use Amazon CloudFront KeyValueStore to view and update data in a key value store resource. For more information, see Using CloudFront KeyValueStore in the Amazon CloudFront Developer Guide",
       loadSpec: "aws/cloudfront-keyvaluestore",
     },
     {
@@ -811,6 +854,12 @@ const completionSpec: Fig.Spec = {
       loadSpec: "aws/connectscheduling",
     },
     {
+      name: "context",
+      description:
+        "AWS Context is a service that connects to your data where it already lives and builds an agent context that maps your business: what your terms mean, how your numbers are calculated, and which rules apply. AI agents use an agent context to find and interpret the information they need. This API reference describes the operations that you use to connect data sources, create agent contexts, describe your data with ontologies, govern changes with curation policies and proposals, and search, traverse, query, or ask questions of an agent context",
+      loadSpec: "aws/context",
+    },
+    {
       name: "continuum",
       description:
         "AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments",
@@ -833,6 +882,18 @@ const completionSpec: Fig.Spec = {
       description:
         "You can use the Cost Optimization Hub API to programmatically identify, filter, aggregate, and quantify savings for your cost optimization recommendations across multiple Amazon Web Services Regions and Amazon Web Services accounts in your organization. The Cost Optimization Hub API provides the following endpoint:    https://cost-optimization-hub.us-east-1.amazonaws.com",
       loadSpec: "aws/cost-optimization-hub",
+    },
+    {
+      name: "credentialbroker",
+      description:
+        "AWS IAM CredentialBroker AWS IAM CredentialBroker manages credentials that your workloads use to call non-AWS parties. A workload presents its AWS IAM credentials, and the broker returns a credential obtained from the third party — exchanging and refreshing it against the authorization server on the workload's behalf — so the workload never holds the third party's long-lived secrets. Credential providers are configured with the AWS IAM CredentialBroker Control API. The operations here retrieve credentials from a provider that already exists",
+      loadSpec: "aws/credentialbroker",
+    },
+    {
+      name: "credentialbroker-control",
+      description:
+        "AWS IAM CredentialBroker Control AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers and authorization servers on behalf of your workloads, so the workloads never handle long-lived secrets directly",
+      loadSpec: "aws/credentialbroker-control",
     },
     {
       name: "cur",
@@ -1056,6 +1117,12 @@ const completionSpec: Fig.Spec = {
       loadSpec: "aws/elb",
     },
     {
+      name: "elb-proxy",
+      description:
+        "Elastic Load Balancing for Envoy is a fully managed service that runs the open-source Envoy proxy on your behalf. You bring your Envoy configuration, and AWS provisions the proxy, scales it, upgrades the Envoy version, patches the operating system, and monitors its health. The proxy runs on Amazon EC2 instances inside your own virtual private cloud (VPC), so you keep full control of your network, security groups, and IAM",
+      loadSpec: "aws/elb-proxy",
+    },
+    {
       name: "elbv2",
       description:
         "Elastic Load Balancing A load balancer distributes incoming traffic across targets, such as your EC2 instances. This enables you to increase the availability of your application. The load balancer also monitors the health of its registered targets and ensures that it routes traffic only to healthy targets. You configure your load balancer to accept incoming traffic by specifying one or more listeners, which are configured with a protocol and port number for connections from clients to the load balancer. You configure a target group with a protocol and port number for connections from the load balancer to the targets, and with health check settings to be used when checking the health status of the targets. Elastic Load Balancing supports the following types of load balancers: Application Load Balancers, Network Load Balancers, Gateway Load Balancers, and Classic Load Balancers. This reference covers the following load balancer types:   Application Load Balancer - Operates at the application layer (layer 7) and supports HTTP and HTTPS.   Network Load Balancer - Operates at the transport layer (layer 4) and supports TCP, TLS, UDP, and QUIC.   Gateway Load Balancer - Operates at the network layer (layer 3).   For more information, see the Elastic Load Balancing User Guide. All Elastic Load Balancing operations are idempotent, which means that they complete at most one time. If you repeat an operation, it succeeds",
@@ -1202,7 +1269,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "globalaccelerator",
       description:
-        "Global Accelerator This is the Global Accelerator API Reference. This guide is for developers who need detailed information about Global Accelerator API actions, data types, and errors. For more information about Global Accelerator features, see the Global Accelerator Developer Guide. Global Accelerator is a service in which you create accelerators to improve the performance of your applications for local and global users. Depending on the type of accelerator you choose, you can gain additional benefits.    By using a standard accelerator, you can improve availability of your internet applications that are used by a global audience. With a standard accelerator, Global Accelerator directs traffic to optimal endpoints over the Amazon Web Services global network.    For other scenarios, you might choose a custom routing accelerator. With a custom routing accelerator, you can use application logic to directly map one or more users to a specific endpoint among many endpoints.    Global Accelerator is a global service that supports endpoints in multiple Amazon Web Services Regions but you must specify the US West (Oregon) Region to create, update, or otherwise work with accelerators. That is, for example, specify --region us-west-2 on Amazon Web Services CLI commands.  By default, Global Accelerator provides you with static IP addresses that you associate with your accelerator. The static IP addresses are anycast from the Amazon Web Services edge network. For IPv4, Global Accelerator provides two static IPv4 addresses. For dual-stack, Global Accelerator provides a total of four addresses: two static IPv4 addresses and two static IPv6 addresses. With a standard accelerator for IPv4, instead of using the addresses that Global Accelerator provides, you can configure these entry points to be IPv4 addresses from your own IP address ranges that you bring to Global Accelerator (BYOIP).  For a standard accelerator, they distribute incoming application traffic across multiple endpoint resources in multiple Amazon Web Services Regions , which increases the availability of your applications. Endpoints for standard accelerators can be Network Load Balancers, Application Load Balancers, Amazon EC2 instances, or Elastic IP addresses that are located in one Amazon Web Services Region or multiple Amazon Web Services Regions. For custom routing accelerators, you map traffic that arrives to the static IP addresses to specific Amazon EC2 servers in endpoints that are virtual private cloud (VPC) subnets.  The static IP addresses remain assigned to your accelerator for as long as it exists, even if you disable the accelerator and it no longer accepts or routes traffic. However, when you delete an accelerator, you lose the static IP addresses that are assigned to it, so you can no longer route traffic by using them. You can use IAM policies like tag-based permissions with Global Accelerator to limit the users who have permissions to delete an accelerator. For more information, see Tag-based policies.  For standard accelerators, Global Accelerator uses the Amazon Web Services global network to route traffic to the optimal regional endpoint based on health, client location, and policies that you configure. The service reacts instantly to changes in health or configuration to ensure that internet traffic from clients is always directed to healthy endpoints. For more information about understanding and using Global Accelerator, see the Global Accelerator Developer Guide",
+        "Global Accelerator This is the Global Accelerator API Reference. This guide is for developers who need detailed information about Global Accelerator API actions, data types, and errors. For more information about Global Accelerator features, see the Global Accelerator Developer Guide. Global Accelerator is a service in which you create accelerators to improve the performance of your applications for local and global users. Depending on the type of accelerator you choose, you can gain additional benefits.    By using a standard accelerator, you can improve availability of your internet applications that are used by a global audience. With a standard accelerator, Global Accelerator directs traffic to optimal endpoints over the Amazon Web Services global network.    For other scenarios, you might choose a custom routing accelerator. With a custom routing accelerator, you can use application logic to directly map one or more users to a specific endpoint among many endpoints.    Global Accelerator is a global service that supports endpoints in multiple Amazon Web Services Regions but you must specify the US West (Oregon) Region to create, update, or otherwise work with accelerators. That is, for example, specify --region us-west-2 on Amazon Web Services CLI commands.  By default, Global Accelerator provides you with static IP addresses that you associate with your accelerator. The static IP addresses are anycast from the Amazon Web Services edge network. For IPv4, Global Accelerator provides two static IPv4 addresses. For dual-stack, Global Accelerator provides a total of four addresses: two static IPv4 addresses and two static IPv6 addresses. With a standard accelerator for IPv4, instead of using the addresses that Global Accelerator provides, you can configure these entry points to be IPv4 addresses from your own IP address ranges that you bring to Global Accelerator (BYOIP).  For a standard accelerator, it distributes incoming application traffic across multiple endpoint resources in multiple Amazon Web Services Regions , which increases the availability of your applications. Endpoints for standard accelerators can be Network Load Balancers, Application Load Balancers, Amazon EC2 instances, or Elastic IP addresses that are located in one Amazon Web Services Region or multiple Amazon Web Services Regions. For custom routing accelerators, you map traffic that arrives to the static IP addresses to specific Amazon EC2 servers in endpoints that are virtual private cloud (VPC) subnets.  The static IP addresses remain assigned to your accelerator for as long as it exists, even if you disable the accelerator and it no longer accepts or routes traffic. However, when you delete an accelerator, you lose the static IP addresses that are assigned to it, so you can no longer route traffic by using them. You can use IAM policies like tag-based permissions with Global Accelerator to limit the users who have permissions to delete an accelerator. For more information, see Tag-based policies.  For standard accelerators, Global Accelerator uses the Amazon Web Services global network to route traffic to the optimal regional endpoint based on health, client location, and policies that you configure. The service reacts instantly to changes in health or configuration to ensure that internet traffic from clients is always directed to healthy endpoints. For more information about understanding and using Global Accelerator, see the Global Accelerator Developer Guide",
       loadSpec: "aws/globalaccelerator",
     },
     {
@@ -1634,13 +1701,13 @@ const completionSpec: Fig.Spec = {
     {
       name: "marketplace-deployment",
       description:
-        "The AWS Marketplace Deployment Service supports the Quick Launch experience, which is a deployment option for software as a service (SaaS) products. Quick Launch simplifies and reduces the time, resources, and steps required to configure, deploy, and launch a products. The AWS Marketplace Deployment Service provides sellers with a secure method for passing deployment parameters, such as API keys and external IDs, to buyers during the Quick Launch experience",
+        "The AWS Marketplace Deployment Service supports the Quick Launch experience, which is a deployment option for software as a service (SaaS) products. Quick Launch simplifies and reduces the time, resources, and steps required to configure, deploy, and launch a product. The AWS Marketplace Deployment Service provides sellers with a secure method for passing deployment parameters, such as API keys and external IDs, to buyers during the Quick Launch experience. You can also use the AWS Marketplace Deployment Service to publish deployment configurations. A deployment configuration defines how buyers access a product's delivery option after they subscribe. For example, for the Data as a Service delivery option, it specifies the seller's fulfillment URL",
       loadSpec: "aws/marketplace-deployment",
     },
     {
       name: "marketplace-discovery",
       description:
-        "The AWS Marketplace Discovery API provides programmatic access to the AWS Marketplace catalog, including searching and browsing listings, retrieving product details and fulfillment options, and accessing public and private offer pricing and terms",
+        "With the AWS Marketplace Discovery API (Discovery API), you have programmatic access to the AWS Marketplace catalog. You can search and browse listings, retrieve product details and fulfillment options, and access public and private offer pricing and terms. For more information, see Using the AWS Marketplace Discovery API in the AWS Marketplace Developer Guide",
       loadSpec: "aws/marketplace-discovery",
     },
     {
@@ -1926,6 +1993,11 @@ const completionSpec: Fig.Spec = {
       loadSpec: "aws/partnercentral-account",
     },
     {
+      name: "partnercentral-analytics",
+      description: "Partner Central Analytics Service",
+      loadSpec: "aws/partnercentral-analytics",
+    },
+    {
       name: "partnercentral-benefits",
       description:
         "AWS Partner Central Benefits Service provides APIs for managing partner benefits, applications, and allocations within the AWS Partner Network ecosystem",
@@ -1936,6 +2008,12 @@ const completionSpec: Fig.Spec = {
       description:
         "AWS Partner Central Channel service for managing partner relationships, handshakes, and program management accounts",
       loadSpec: "aws/partnercentral-channel",
+    },
+    {
+      name: "partnercentral-marketing",
+      description:
+        "AWS Partner Central Marketing API for campaign and asset management",
+      loadSpec: "aws/partnercentral-marketing",
     },
     {
       name: "partnercentral-revenue-measurement",
@@ -1960,6 +2038,12 @@ const completionSpec: Fig.Spec = {
       description:
         "You use the Amazon Web Services Payment Cryptography Data Plane to manage how encryption keys are used for payment-related transaction processing and associated cryptographic operations. You can encrypt, decrypt, generate, verify, and translate payment-related cryptographic operations in Amazon Web Services Payment Cryptography. For more information, see Data operations in the Amazon Web Services Payment Cryptography User Guide. To manage your encryption keys, you use the Amazon Web Services Payment Cryptography Control Plane. You can create, import, export, share, manage, and delete keys. You can also manage Identity and Access Management (IAM) policies for keys",
       loadSpec: "aws/payment-cryptography-data",
+    },
+    {
+      name: "payments",
+      description:
+        "Amazon Web Services Payments manages how money moves between you and Amazon Web Services. It holds the payment instruments you use to pay Amazon Web Services and to receive money from Amazon Web Services, such as cards and bank accounts. It collects payment for your Amazon Web Services invoices, applies your payments and credit memos to them, and returns refunds. A payment instrument is a channel that moves money between you and Amazon Web Services, and its payment method is the kind of instrument, such as a card or a bank account. A financial record is an invoice or credit memo. It shows how much of its amount is outstanding, processing, settled, and canceled as Amazon Web Services applies payments and credits. With the Amazon Web Services Payments API, you can read your financial records and account balances, and read your payment instruments and their status. The Amazon Web Services Payments API provides the following endpoint:  https://payments.us-east-1.api.aws",
+      loadSpec: "aws/payments",
     },
     {
       name: "pca-connector-ad",
@@ -2074,7 +2158,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "quicksight",
       description:
-        "Amazon Quick API Reference Amazon Quick Sight is a fully managed, serverless business intelligence service for the Amazon Web Services Cloud that makes it easy to extend data and insights to every user in your organization. This API reference contains documentation for a programming interface that you can use to manage Amazon Quick Sight",
+        "Quick API Reference Amazon Quick Sight is a fully managed, serverless business intelligence service for the Amazon Web Services Cloud that makes it easy to extend data and insights to every user in your organization. This API reference contains documentation for a programming interface that you can use to manage Amazon Quick Sight",
       loadSpec: "aws/quicksight",
     },
     {
@@ -2169,7 +2253,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "route53",
       description:
-        "Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service. You can use Route 53 to:   Register domain names. For more information, see How domain registration works.   Route internet traffic to the resources for your domain For more information, see How internet traffic is routed to your website or web application.   Check the health of your resources. For more information, see How Route 53 checks the health of your resources",
+        "Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service. Route 53 performs four main functions:    Domain registration – Route 53 lets you register domain names such as example.com.    Domain Name System (DNS) service – Route 53 translates friendly domain names into IP addresses using a global network of authoritative DNS servers, and provides DNS resolution within your VPCs for private hosted zones.    Health checking – Route 53 sends automated requests to your application, over the internet or from within your VPC for private endpoints, to verify that it's reachable, available, and functional.    Resolver – Route 53 Resolver lets you forward DNS queries from a VPC that you created using Amazon VPC to DNS resolvers in your network, and from your network to resolvers in your VPC.   You can use the API to create and manage the following resources:  Public and Private Hosted Zones  A public hosted zone is a container that holds information about how you want to route traffic on the internet for a domain, such as example.com, and its subdomains. A private hosted zone is a container that holds information about how you want to route traffic for a domain and its subdomains within one or more VPCs that you created with the Amazon VPC service.  Reusable Delegation Sets  By default, each hosted zone that you create gets a different set of four name servers—a different delegation set. If you create a lot of hosted zones, maintaining different delegation sets can be difficult and time consuming. Route 53 lets you create a delegation set that you can reuse with multiple hosted zones.  Resource Record Sets  After you create a hosted zone for your domain, such as example.com, you create resource record sets to tell the Domain Name System (DNS) how to route traffic for that domain.  Traffic Policies and Traffic Policy Instances  You can create complex routing configurations, known as traffic policies, that use weighted, latency, failover, and geolocation resource record sets. You can then associate a traffic policy with a domain name or subdomain name, such as www.example.com, by creating a traffic policy instance. When users submit DNS queries for the domain or subdomain, Route 53 responds based on the traffic policy that you used to create the traffic policy instance.  Health Checks  Route 53 health checks monitor the health and performance of your web applications, web servers, and other resources. At regular intervals that you specify, Route 53 submits automated requests to your application, server, or other resource, over the internet or from within your VPC for private endpoints, to verify that it's reachable, available, and functional.  Domain Registrations  When you want to get a new domain name, such as example.com, you can register it with Route 53. You can also transfer the registration for existing domains from other registrars to Route 53.  DNS–DNSSEC  You can protect your domain from DNS spoofing or a man-in-the-middle attack, by configuring Domain Name System Security Extensions (DNSSEC).  Query Logs  You can configure Route 53 to log information about the DNS queries that Route 53 receives, such as the domain or subdomain that was requested, the date and time of the request, and the DNS record type (such as A or AAAA). You can also configure Route 53 Resolver to log information about the DNS queries that originate in Amazon VPCs.  Outbound and Inbound Endpoints, and Rules  You can configure Route 53 Resolver to forward DNS queries from your VPC to your network or vice versa. DNS queries pass through an outbound endpoint on their way from a VPC to your network, and they pass through an inbound endpoint on their way from your network to a VPC. For outbound queries, rules let you specify the domain names that you want to forward to your network and the IP addresses of the DNS resolvers in your network.  Tags  A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and a value, both of which you define. You can use tags for a variety of purposes; one common use is to categorize and track your Route 53 costs.  Profiles  A profile is a named container that groups DNS configurations—such as private hosted zone associations, Resolver rules, and DNS Firewall rule groups—into a single reusable unit. You can associate a profile with multiple VPCs and share it across Amazon Web Services accounts so that each VPC inherits the same DNS settings without requiring individual configuration.  DNS Firewall  A DNS Firewall rule group is an ordered collection of rules that each pair a domain list with an action—allow, block, or alert. You associate rule groups with your VPCs to filter outbound DNS queries made by VPC resources, preventing connections to known-malicious domains or restricting access to only approved domains.   You can also use the Route 53 API to get the current limit on Route 53 objects that you can create, such as hosted zones and health checks. For information about Route 53 concepts and about how to use the Route 53 console, see the Amazon Route 53 Developer Guide",
       loadSpec: "aws/route53",
     },
     {
@@ -2278,6 +2362,12 @@ const completionSpec: Fig.Spec = {
       description:
         "Contains all data plane API operations and data types for the Amazon SageMaker Feature Store. Use this API to put, delete, and retrieve (get) features from a feature store. Use the following operations to configure your OnlineStore and OfflineStore features, and to create and manage feature groups:    CreateFeatureGroup     DeleteFeatureGroup     DescribeFeatureGroup     ListFeatureGroups",
       loadSpec: "aws/sagemaker-featurestore-runtime",
+    },
+    {
+      name: "sagemaker-gateway-runtime",
+      description:
+        "Use the Amazon SageMaker Gateway Runtime API to run inference through a Global Inference Gateway. A Global Inference Gateway routes each request to an inference gateway that serves the model named in the request. The request body is an OpenAI-compatible JSON object, sent with Content-Type: application/json, and the model is selected by the model key in that body. The content of the body is passed to the model server unchanged, except for the stream flag, which each operation sets. Requests are signed with Signature Version 4 under the sagemaker signing name. IAM actions are in the sagemaker namespace, for example sagemaker:InvokeGlobalInferenceGateway. The default regional endpoint is gateway-runtime.sagemaker.{region}.amazonaws.com",
+      loadSpec: "aws/sagemaker-gateway-runtime",
     },
     {
       name: "sagemaker-geospatial",
@@ -2673,7 +2763,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "wafv2",
       description:
-        'WAF   This is the latest version of the WAF API, released in November, 2019. The names of the entities that you use to access this API, like endpoints and namespaces, all have the versioning information added, like "V2" or "v2", to distinguish from the prior version. We recommend migrating your resources to this version, because it has a number of significant improvements. If you used WAF prior to this release, you can\'t use this WAFV2 API to access any WAF resources that you created before. WAF Classic support will end on September 30, 2025.  For information about WAF, including how to migrate your WAF Classic resources to this version, see the WAF Developer Guide.   WAF is a web application firewall that lets you monitor the HTTP and HTTPS requests that are forwarded to a protected resource. Protected resource types include Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application, and Amazon Web Services Verified Access instance. WAF also lets you control access to your content, to protect the Amazon Web Services resource that WAF is monitoring. Based on conditions that you specify, such as the IP addresses that requests originate from or the values of query strings, the protected resource responds to requests with either the requested content, an HTTP 403 status code (Forbidden), or with a custom response.  This API guide is for developers who need detailed information about WAF API actions, data types, and errors. For detailed information about WAF features and guidance for configuring and using WAF, see the WAF Developer Guide. You can make calls using the endpoints listed in WAF endpoints and quotas.    For regional resources, you can use any of the endpoints in the list. A regional application can be an Application Load Balancer (ALB), an Amazon API Gateway REST API, an AppSync GraphQL API, an Amazon Cognito user pool, an App Runner service, or an Amazon Web Services Verified Access instance.    For Amazon CloudFront and Amplify, you must use the API endpoint listed for US East (N. Virginia): us-east-1.   Alternatively, you can use one of the Amazon Web Services SDKs to access an API that\'s tailored to the programming language or platform that you\'re using. For more information, see Amazon Web Services SDKs',
+        'WAF   This is the latest version of the WAF API, released in November, 2019. The names of the entities that you use to access this API, like endpoints and namespaces, all have the versioning information added, like "V2" or "v2", to distinguish from the prior version. We recommend migrating your resources to this version, because it has a number of significant improvements. If you used WAF prior to this release, you can\'t use this WAFV2 API to access any WAF resources that you created before. WAF Classic support will end on September 30, 2025.  For information about WAF, including how to migrate your WAF Classic resources to this version, see the WAF Developer Guide.   WAF is a web application firewall that lets you monitor the HTTP and HTTPS requests that are forwarded to a protected resource. Protected resource types include Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application, Amazon Web Services Amplify Gen 3 application, and Amazon Web Services Verified Access instance. WAF also lets you control access to your content, to protect the Amazon Web Services resource that WAF is monitoring. Based on conditions that you specify, such as the IP addresses that requests originate from or the values of query strings, the protected resource responds to requests with either the requested content, an HTTP 403 status code (Forbidden), or with a custom response.  This API guide is for developers who need detailed information about WAF API actions, data types, and errors. For detailed information about WAF features and guidance for configuring and using WAF, see the WAF Developer Guide. You can make calls using the endpoints listed in WAF endpoints and quotas.    For regional resources, you can use any of the endpoints in the list. A regional application can be an Application Load Balancer (ALB), an Elastic Load Balancing for Envoy proxy, an Amazon API Gateway REST API, an AppSync GraphQL API, an Amazon Cognito user pool, an App Runner service, or an Amazon Web Services Verified Access instance.    For Amazon CloudFront and Amplify, you must use the API endpoint listed for US East (N. Virginia): us-east-1.   Alternatively, you can use one of the Amazon Web Services SDKs to access an API that\'s tailored to the programming language or platform that you\'re using. For more information, see Amazon Web Services SDKs',
       loadSpec: "aws/wafv2",
     },
     {
@@ -2815,8 +2905,20 @@ const completionSpec: Fig.Spec = {
     {
       name: "eventsv2",
       description:
-        "Amazon EventBridge event bus API. An event bus receives events published by your applications and AWS services, stores them for a configurable retention period, and delivers them to subscribers. A subscriber filters events, optionally transforms them, and invokes a target such as Lambda, SQS, SNS, Kinesis, Step Functions, or an HTTP endpoint. The API manages event buses, subscribers, event sources, resource policies, and tags, and publishes events through PutEvents and PutRawEvents",
+        "Amazon EventBridge Custom Event Bus Amazon EventBridge event bus API. An event bus receives events published by your applications and AWS services, stores them for a configurable retention period, and delivers them to subscribers. A subscriber filters events, optionally transforms them, and invokes a target such as Lambda, SQS, SNS, Kinesis, Step Functions, or an HTTP endpoint. The API manages event buses, subscribers, event sources, resource policies, and tags, and publishes events through PutEvents and PutRawEvents",
       loadSpec: "aws/eventsv2",
+    },
+    {
+      name: "amplifygen3-api",
+      description:
+        "Provides API operations to create and manage Amplify Gen 3 apps, environments, deployments, custom domains, integrations, and related resources",
+      loadSpec: "aws/amplifygen3-api",
+    },
+    {
+      name: "amplifygen3",
+      description:
+        "Build, deploy, and manage web apps on Amplify.\n\nTo get started, run ``aws amplifygen3 create`` in your app directory. It creates the app and its IAM roles, and writes an amplify.jsonc file with the app settings. Then run ``aws amplifygen3 deploy`` to deploy the app, by default the app gets deployed to the preview environment",
+      loadSpec: "aws/amplifygen3",
     },
   ],
 };

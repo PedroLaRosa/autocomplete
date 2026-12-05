@@ -1,7 +1,7 @@
-// llama.cpp v1.1.0 (latest GitHub release of ggml-org/llama.cpp, 2026-12-01; binaries from its build
-// b12774, the same commit as Homebrew llama.cpp 1.1.0).
-// Source: `llama-gguf-split --help` from the official llama-b12774-bin-macos-arm64 release archive, checked
-// against tools/gguf-split/gguf-split.cpp at that tag.
+// llama.cpp v1.1.1 (latest GitHub release of ggml-org/llama.cpp, tag v1.1.1 = build b12977, 2026-12-04;
+// Homebrew llama.cpp is still 1.1.0).
+// Source: `llama-gguf-split --help` from the official v1.1.0 release archive (llama-b12774-bin-macos-arm64),
+// checked against tools/gguf-split/gguf-split.cpp at v1.1.1 (unchanged since v1.1.0).
 import { gguf } from "./llama-cli";
 
 const completionSpec: Fig.Spec = {

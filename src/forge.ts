@@ -1,10 +1,11 @@
-// Forge CLI v15.1.0 (npm @forge/cli dist-tag latest, 2026-11-20). Source: the published
-// @forge/cli@15.1.0 npm tarball (README and out/command-line/register-*.js commander
-// definitions) plus the help strings in @forge/cli-shared@9.10.0 (out/ui/text.js), read
-// statically; the CLI was not installed or run. Feature-gated options that are off by
-// default (tunnel --url and --local-port, the Teamwork Graph product) are left out.
-// Hidden commands and options are marked hidden. The tunnel -h flag is the debug host
-// there (it shadows the -h help alias, --help still works).
+// Forge CLI v16.0.0 (npm @forge/cli dist-tag latest, 2026-12-04). Source: the published
+// @forge/cli@16.0.0 npm tarball (README, CHANGELOG, out/command-line/register-*.js
+// commander definitions and out/autocomplete/autocomplete-config.json) plus the help
+// strings in @forge/cli-shared@10.0.0 (out/ui/text.js), read statically; the CLI was not
+// installed or run. Feature-gated options that are off by default (the Teamwork Graph
+// product) are left out. Hidden commands and options are marked hidden. Every command
+// takes --non-interactive, so it is a persistent root option. The tunnel -h flag is the
+// debug host there (it shadows the -h help alias, --help still works).
 
 const environmentSuggestions = ["development", "staging", "production"];
 
@@ -31,6 +32,7 @@ const jsonOption: Fig.Option = {
 const nonInteractiveOption: Fig.Option = {
   name: "--non-interactive",
   description: "Run the command without input prompts",
+  isPersistent: true,
 };
 
 const appIdOverrideOption: Fig.Option = {
@@ -59,6 +61,19 @@ const productOption: Fig.Option = {
     suggestions: productSuggestions,
   },
 };
+
+const installationIdOption: Fig.Option = {
+  name: ["-i", "--installation-id"],
+  description: "Specify the installation ID",
+  args: {
+    name: "installationId",
+  },
+};
+
+const forceOption = (description: string): Fig.Option => ({
+  name: ["-f", "--force"],
+  description,
+});
 
 const outFileOption: Fig.Option = {
   name: ["-f", "--out-file"],
@@ -131,6 +146,19 @@ const containerKeyOption = (description: string): Fig.Option => ({
   },
 });
 
+const createPresetSuggestions = [
+  "jira-global-page-issue-panel",
+  "jira-admin-page-issue-panel",
+  "confluence-macro-global-settings",
+  "rovo-agent-skill",
+  "global-ui-jira-issue-panel",
+];
+
+const skipDependenciesOption: Fig.Option = {
+  name: "--skip-dependencies",
+  description: "Skip installing dependencies",
+};
+
 const developerSpaceOptions: Fig.Option[] = [
   {
     name: ["-s", "--developer-space-id"],
@@ -191,8 +219,14 @@ const completionSpec: Fig.Spec = {
     {
       name: "autocomplete",
       description: "Configures autocomplete for the Forge CLI",
+      options: [
+        forceOption(
+          "Install without asking first (it appends a line to your shell's config file)"
+        ),
+      ],
       args: {
         name: "install|uninstall",
+        isOptional: true,
         suggestions: ["install", "uninstall"],
       },
       priority: 10,
@@ -209,13 +243,9 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
-          name: ["-t", "--token"],
-          description: "Specify the API token to use",
-          args: {
-            name: "api token",
-          },
+          name: "--read-token",
+          description: "Read the API token from stdin",
         },
-        nonInteractiveOption,
       ],
       icon: "🔐",
     },
@@ -236,14 +266,24 @@ const completionSpec: Fig.Spec = {
         {
           name: ["-t", "--template"],
           description: "Specify the template to use",
+          exclusiveOn: ["--preset"],
           args: {
             name: "template name",
           },
         },
         {
+          name: "--preset",
+          exclusiveOn: ["-t", "--template"],
+          description: `Specify the preset to use (one of: ${createPresetSuggestions.join(", ")})`,
+          args: {
+            name: "preset id",
+            suggestions: createPresetSuggestions,
+          },
+        },
+        {
           name: ["-d", "--directory"],
           description:
-            "Specify the directory to create (uses the template name by default)",
+            "Specify the directory to create (uses the app name by default)",
           args: {
             name: "directory name",
           },
@@ -252,23 +292,11 @@ const completionSpec: Fig.Spec = {
           name: "--personal",
           description: "Register as a personal app",
         },
+        skipDependenciesOption,
         ...developerSpaceOptions,
-        {
-          name: "--preset",
-          description: "Create the app from a preset set of modules",
-          hidden: true,
-          args: {
-            name: "preset id",
-            suggestions: [
-              "jira-global-page-issue-panel",
-              "jira-admin-page-issue-panel",
-              "confluence-macro-global-settings",
-            ],
-          },
-        },
       ],
       args: {
-        name: "name",
+        name: "app-name",
         isOptional: true,
       },
       icon: "🆕",
@@ -286,7 +314,7 @@ const completionSpec: Fig.Spec = {
         ...developerSpaceOptions,
       ],
       args: {
-        name: "name",
+        name: "app-name",
         isOptional: true,
       },
       icon: "📝",
@@ -309,7 +337,6 @@ const completionSpec: Fig.Spec = {
         noVerifyOption("Disable pre-build checks", "-f"),
         buildTagOption("Specify a custom build tag for build"),
         inspectOption,
-        nonInteractiveOption,
       ],
     },
     {
@@ -332,7 +359,6 @@ const completionSpec: Fig.Spec = {
               true
             ),
             environmentOption,
-            nonInteractiveOption,
             jsonOption,
           ],
         },
@@ -356,7 +382,6 @@ const completionSpec: Fig.Spec = {
               },
             },
             environmentOption,
-            nonInteractiveOption,
             jsonOption,
           ],
         },
@@ -372,7 +397,6 @@ const completionSpec: Fig.Spec = {
         },
         approveOption,
         environmentOption,
-        nonInteractiveOption,
       ],
       icon: "🚀",
       priority: 60,
@@ -384,7 +408,18 @@ const completionSpec: Fig.Spec = {
         {
           name: "list",
           description: "List app installations",
-          options: [jsonOption, appIdOverrideOption],
+          options: [
+            appIdOverrideOption,
+            {
+              name: ["-e", "--environment"],
+              description: "Filter installations by environment",
+              args: {
+                name: "environment",
+                suggestions: environmentSuggestions,
+              },
+            },
+            jsonOption,
+          ],
         },
         {
           name: "install:list",
@@ -469,7 +504,6 @@ const completionSpec: Fig.Spec = {
             name: "unitId",
           },
         },
-        nonInteractiveOption,
       ],
       icon: "💿",
       priority: 60,
@@ -485,13 +519,10 @@ const completionSpec: Fig.Spec = {
           name: "--batch",
           description: "Select up to 10 installations to uninstall",
         },
-        {
-          name: ["-i", "--installation-id"],
-          description: "Specify the installation ID",
-          args: {
-            name: "installationId",
-          },
-        },
+        forceOption(
+          "With --batch, uninstall the installations it found without asking to confirm"
+        ),
+        installationIdOption,
         appIdOverrideOption,
       ],
       icon: "❌",
@@ -536,6 +567,11 @@ const completionSpec: Fig.Spec = {
           },
         },
         noVerifyOption("Disable pre-tunnel checks", "-n"),
+        {
+          name: "--local-storage",
+          description:
+            "Route Forge KVS and SQL SDK calls to Docker-backed local storage",
+        },
       ],
       icon: "🔮",
       priority: 60,
@@ -656,11 +692,7 @@ const completionSpec: Fig.Spec = {
                 name: "json",
               },
             },
-            {
-              name: "--no-install",
-              description: "Skip installing dependencies",
-            },
-            nonInteractiveOption,
+            skipDependenciesOption,
           ],
         },
         {
@@ -679,7 +711,6 @@ const completionSpec: Fig.Spec = {
               "Filter by product (Jira, Jira Service Management, Confluence, etc.)"
             ),
             moduleUiTypeOption("Filter by UI framework (ui-kit, custom-ui)"),
-            nonInteractiveOption,
           ],
         },
         {
@@ -718,13 +749,12 @@ const completionSpec: Fig.Spec = {
                 isOptional: true,
               },
             },
-            nonInteractiveOption,
           ],
         },
         {
           name: "list",
           description: "View all environments for this app",
-          options: [nonInteractiveOption, jsonOption],
+          options: [jsonOption],
         },
         {
           name: "delete",
@@ -739,7 +769,6 @@ const completionSpec: Fig.Spec = {
                 isVariadic: true,
               },
             },
-            nonInteractiveOption,
           ],
         },
       ],
@@ -755,6 +784,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--encrypt",
               description: "Encrypt variable",
+            },
+            {
+              name: "--read-secret-value",
+              description: "Read the value of an encrypted variable from stdin",
+              dependsOn: ["--encrypt"],
             },
             environmentOption,
           ],
@@ -830,6 +864,7 @@ const completionSpec: Fig.Spec = {
             },
             siteOption,
             productOption,
+            installationIdOption,
             environmentOption,
           ],
         },
@@ -846,6 +881,7 @@ const completionSpec: Fig.Spec = {
             },
             siteOption,
             productOption,
+            installationIdOption,
             environmentOption,
             jsonOption,
           ],
@@ -863,6 +899,7 @@ const completionSpec: Fig.Spec = {
             },
             siteOption,
             productOption,
+            { ...installationIdOption, name: "--installation-id" },
             environmentOption,
           ],
         },
@@ -881,7 +918,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "set",
           description:
-            "Update Forge CLI setting (choices: usage-analytics, default-environment, seasonal-effects, proxy)",
+            "Update Forge CLI setting (choices: usage-analytics, default-environment, seasonal-effects, proxy, non-interactive)",
           args: [
             {
               name: "setting",
@@ -893,8 +930,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "non-interactive",
                   description:
-                    "Run commands without prompts: off (default), on, or auto",
-                  hidden: true,
+                    "Run commands without prompts: auto (default; when a known agent runs the command), on, or off",
                 },
               ],
             },
@@ -925,12 +961,8 @@ const completionSpec: Fig.Spec = {
           description: "Configure provider credentials",
           options: [
             {
-              name: ["-s", "--oauth-client-secret"],
-              description: "Client secret",
-              args: {
-                name: "oauthClientSecret",
-                isOptional: true,
-              },
+              name: "--read-oauth-client-secret",
+              description: "Read the OAuth client secret from stdin",
             },
             environmentOption,
           ],
@@ -977,13 +1009,71 @@ const completionSpec: Fig.Spec = {
       options: [
         environmentOption,
         majorVersionOption("Specify a major version", true),
-        nonInteractiveOption,
       ],
     },
     {
       name: "storage",
       description: "Manage storage for your app",
       subcommands: [
+        {
+          name: "local",
+          description: "Manage Docker-backed local storage for this app",
+          subcommands: [
+            {
+              name: "start",
+              description: "Start manifest-configured local-storage services",
+            },
+            {
+              name: "status",
+              description:
+                "Show local-storage configuration and runtime health",
+            },
+            {
+              name: "seed",
+              description:
+                "Seed one or more configured local-storage capabilities",
+              options: [
+                {
+                  name: "--kvs",
+                  description:
+                    "Seed KVS, Custom Entity, and Secret data from JSON",
+                  args: {
+                    name: "path",
+                    template: "filepaths",
+                  },
+                },
+                {
+                  name: "--sql",
+                  description: "Seed SQL from an ordered multi-statement file",
+                  args: {
+                    name: "path",
+                    template: "filepaths",
+                  },
+                },
+              ],
+            },
+            {
+              name: "reset",
+              description:
+                "Reset selected capabilities, or every configured capability when no flag is supplied",
+              options: [
+                {
+                  name: "--kvs",
+                  description: "Reset KVS, Custom Entity, and Secret data",
+                },
+                {
+                  name: "--sql",
+                  description: "Reset the SQL database",
+                },
+              ],
+            },
+            {
+              name: "stop",
+              description:
+                "Stop local-storage containers while preserving data",
+            },
+          ],
+        },
         {
           name: "entities",
           description: "Manage indexes for custom entities present in your app",
@@ -1014,7 +1104,6 @@ const completionSpec: Fig.Spec = {
           description: "Returns the details of a specific version of the app",
           options: [
             environmentOption,
-            nonInteractiveOption,
             jsonOption,
             majorVersionOption("Specify a major version", false),
             outFileOption,
@@ -1026,7 +1115,6 @@ const completionSpec: Fig.Spec = {
             "Returns the details of two versions of the app for comparison",
           options: [
             environmentOption,
-            nonInteractiveOption,
             {
               name: "--version1",
               description: "1st version to compare",
@@ -1063,12 +1151,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "list",
           description: "Returns a summary of all major versions of the app",
-          options: [
-            environmentOption,
-            nonInteractiveOption,
-            jsonOption,
-            outFileOption,
-          ],
+          options: [environmentOption, jsonOption, outFileOption],
         },
         {
           name: "bulk-upgrade",
@@ -1081,7 +1164,6 @@ const completionSpec: Fig.Spec = {
                 "Upgrades installations using one major version to another version",
               options: [
                 environmentOption,
-                nonInteractiveOption,
                 jsonOption,
                 outFileOption,
                 {
@@ -1108,19 +1190,13 @@ const completionSpec: Fig.Spec = {
             {
               name: "list",
               description: "Returns a summary of version update requests",
-              options: [
-                environmentOption,
-                nonInteractiveOption,
-                jsonOption,
-                outFileOption,
-              ],
+              options: [environmentOption, jsonOption, outFileOption],
             },
             {
               name: "cancel",
               description: "Cancels a version upgrade that is in progress",
               options: [
                 environmentOption,
-                nonInteractiveOption,
                 jsonOption,
                 {
                   name: "--app-upgrade-id",
@@ -1149,7 +1225,6 @@ const completionSpec: Fig.Spec = {
           options: [
             appIdOverrideOption,
             environmentOption,
-            nonInteractiveOption,
             jsonOption,
             limitOption(
               "Stop the rollout after a certain number of installations"
@@ -1183,10 +1258,31 @@ const completionSpec: Fig.Spec = {
             "Delete container definition along with the associated image repository and all of its images",
           options: [
             containerKeyOption("Specify the key of the container"),
+            forceOption("Force deletion without confirmation"),
+          ],
+        },
+        {
+          name: "reprovision",
+          description:
+            "Replace every running instance of a service with a fresh one, keeping its current version",
+          options: [
             {
-              name: ["-f", "--force"],
-              description: "Force deletion without confirmation",
+              name: ["-s", "--service"],
+              description: "Specify the name of the service",
+              args: {
+                name: "service",
+              },
             },
+            {
+              name: "--placement",
+              description:
+                "Placement IDs to re-provision, separated by spaces (defaults to every placement the service is deployed to)",
+              args: {
+                name: "placement",
+                isVariadic: true,
+              },
+            },
+            environmentOption,
           ],
         },
         {
@@ -1341,7 +1437,6 @@ const completionSpec: Fig.Spec = {
               description: "Show the changes without making them",
             },
             jsonOption,
-            nonInteractiveOption,
           ],
         },
         {
@@ -1354,12 +1449,7 @@ const completionSpec: Fig.Spec = {
           name: "remove",
           description:
             "Remove Forge skills and the Forge and ADS MCP servers from AI agents",
-          options: [
-            skillsAgentOption,
-            skillsScopeOption,
-            jsonOption,
-            nonInteractiveOption,
-          ],
+          options: [skillsAgentOption, skillsScopeOption, jsonOption],
         },
       ],
     },
@@ -1372,6 +1462,7 @@ const completionSpec: Fig.Spec = {
           name: "on",
           description:
             "[Experimental feature] Enable AI assistant for error analysis (specify name: rovo or gemini)",
+          options: [forceOption("Enable the assistant without asking first")],
           args: {
             name: "name",
             suggestions: ["rovo", "gemini"],
@@ -1386,6 +1477,15 @@ const completionSpec: Fig.Spec = {
     {
       name: "feedback",
       description: "Let us know what you think about Forge",
+      options: [
+        {
+          name: ["-m", "--message"],
+          description: "The feedback to send",
+          args: {
+            name: "message",
+          },
+        },
+      ],
       icon: "📢",
     },
   ],
@@ -1399,6 +1499,7 @@ const completionSpec: Fig.Spec = {
       description: "Enable verbose mode",
       isPersistent: true,
     },
+    nonInteractiveOption,
     {
       name: "--no-color",
       description: "Disable colored output",

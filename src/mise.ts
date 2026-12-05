@@ -1,6 +1,6 @@
-// mise v2026.11.14 (GitHub "latest" release, 2026-11-29). Source: mise.usage.kdl
-// at the v2026.11.14 tag (every command, alias, flag and arg), cross-checked
-// against docs/cli/*.md. Internal commands (`[internal]`, `__*`) are left out.
+// mise v2026.12.3 (GitHub "latest" release, 2026-12-04). Source: mise.usage.kdl
+// at the v2026.12.3 tag (every command, alias, flag and arg), diffed against
+// v2026.11.14's. Internal commands (`[internal]`, `__*`) are left out.
 // ponytail: subcommands that re-declare a root persistent flag (-y, -j, -q,
 // --raw...) rely on the root one; `run` completes task names, not each task's
 // own args (those come from `mise tasks --usage` at runtime).
@@ -373,6 +373,56 @@ const urls = (
 const write = (
   description = "Write to .devcontainer/devcontainer.json instead of printing"
 ): Fig.Option => ({ name: ["-w", "--write"], description });
+
+// `mise bootstrap --only/--skip` parts, in the order bootstrap runs them
+const bootstrapParts = [
+  "plugins",
+  "packages",
+  "accounts",
+  "files",
+  "ssh",
+  "services",
+  "firewall",
+  "compose",
+  "repos",
+  "dotfiles",
+  "mise-shell-activate",
+  "macos-defaults",
+  "settings",
+  "macos-launchd-agents",
+  "macos-launchd-daemons",
+  "linux-systemd-units",
+  "user",
+  "tools",
+  "task",
+  "final-hook",
+];
+
+const forceRestart = (
+  description = "Skip `restart_when` checks: restart services that need it without waiting"
+): Fig.Option => ({ name: "--force-restart", description });
+
+const pullDir = (
+  description = "Directory pull mode uses (see `install --dir`)"
+): Fig.Option => ({
+  name: "--dir",
+  description,
+  args: { name: "dir", template: "folders" },
+});
+
+const rollingConflicts = [
+  "--no-rolling",
+  "--parallel",
+  "--max-failures",
+  "--fail-fast",
+];
+
+const remoteTargets: Fig.Arg = {
+  name: "target",
+  description: "Inventory host names from `[bootstrap.remote.hosts]`",
+  isOptional: true,
+  isVariadic: true,
+};
 
 const dotfiles: Fig.Subcommand = {
   name: ["dotfiles", "dot"],
@@ -1050,6 +1100,58 @@ const dotfiles: Fig.Subcommand = {
   ],
 };
 
+// `mise tasks` with no subcommand takes the same flags as `mise tasks ls`
+const tasksLsOptions: Fig.Option[] = [
+  global("Only show global tasks"),
+  json(),
+  {
+    name: ["-l", "--local"],
+    description: "Deprecated alias for --no-global",
+    deprecated: true,
+  },
+  { name: "--no-global", description: "Only show non-global tasks" },
+  {
+    name: "--include-global",
+    description:
+      "Show global tasks alongside the project's tasks, even when `task.ls_global` is `false`",
+  },
+  { name: ["-x", "--extended"], description: "Show all columns" },
+  all(
+    "Include tasks from every project in the monorepo, not only the current directory's hierarchy"
+  ),
+  complete("Display tasks for usage completion"),
+  {
+    name: "--complete-word",
+    description:
+      "The word being completed, so `--complete` offers only the spellings that fit it",
+    hidden: true,
+    args: { name: "word" },
+  },
+  hidden,
+  {
+    name: "--name-only",
+    description:
+      "Print only task names, one per line (for fzf and similar tools)",
+    exclusiveOn: ["--json", "--extended", "--usage"],
+  },
+  tag(),
+  noHeader(),
+  {
+    name: "--sort",
+    description: "Column to sort by (default: name)",
+    args: {
+      name: "column",
+      suggestions: ["name", "alias", "description", "source"],
+    },
+  },
+  {
+    name: "--sort-order",
+    description: "Sort direction (default: asc)",
+    args: { name: "sort_order", suggestions: ["asc", "desc"] },
+  },
+  { name: "--usage", hidden: true },
+];
+
 const completionSpec: Fig.Spec = {
   name: "mise",
   description: "Dev tools, env vars, and tasks in one CLI",
@@ -1186,7 +1288,25 @@ const completionSpec: Fig.Spec = {
     {
       name: "audit",
       description: "Check tool versions for known vulnerabilities",
-      options: [json(), noHeader()],
+      options: [
+        json("Output in JSON format, the same as `--format json`"),
+        {
+          name: "--format",
+          description: "Output format (default: table)",
+          args: { name: "format", suggestions: ["table", "json", "sarif"] },
+        },
+        {
+          name: "--monorepo",
+          description:
+            "Also check the tools of every config root in `[monorepo].config_roots`",
+        },
+        {
+          name: "--no-global",
+          description:
+            "Skip tools from global and system configs and `MISE_<TOOL>_VERSION` environment variables",
+        },
+        noHeader(),
+      ],
       args: {
         name: "tool@version",
         description: "Tools to check, such as `node` or `node@20`",
@@ -1248,19 +1368,19 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "accounts",
-          description: "Manage Linux users and groups",
+          description: "Manage Linux and macOS users and groups",
           requiresSubcommand: true,
           subcommands: [
             {
               name: "apply",
               description:
-                "Create, update, or remove the configured Linux users and groups",
+                "Create, update, or remove the configured Linux and macOS users and groups",
               options: [dryRun()],
             },
             {
               name: "status",
               description:
-                "Show the state of the configured Linux users and groups",
+                "Show the state of the configured Linux and macOS users and groups",
               options: [
                 json(),
                 missing(
@@ -1333,19 +1453,19 @@ const completionSpec: Fig.Spec = {
         {
           name: "firewall",
           description:
-            "Manage the Linux host firewall from `[bootstrap.linux.firewall]`",
+            "Manage the host firewall from `[bootstrap.linux.firewall]` or `[bootstrap.macos.firewall]`",
           requiresSubcommand: true,
           subcommands: [
             {
               name: "apply",
               description:
-                "Apply the firewall from `[bootstrap.linux.firewall]`",
+                "Apply the firewall from `[bootstrap.linux.firewall]` or `[bootstrap.macos.firewall]`",
               options: [dryRun()],
             },
             {
               name: "status",
               description:
-                "Show the state of the firewall from `[bootstrap.linux.firewall]`",
+                "Show the state of the firewall from `[bootstrap.linux.firewall]` or `[bootstrap.macos.firewall]`",
               options: [
                 json(),
                 missing(
@@ -1367,7 +1487,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "Install and load LaunchAgents from `[bootstrap.macos.launchd.agents]`",
               hidden: true,
-              options: [dryRun()],
+              options: [dryRun(), forceRestart()],
             },
             {
               name: "status",
@@ -1393,7 +1513,7 @@ const completionSpec: Fig.Spec = {
                   name: "apply",
                   description:
                     "Install and start the configured systemd user units",
-                  options: [dryRun()],
+                  options: [dryRun(), forceRestart()],
                 },
                 {
                   name: "status",
@@ -1413,9 +1533,34 @@ const completionSpec: Fig.Spec = {
         {
           name: "macos",
           description:
-            "Manage macOS preferences and LaunchAgents from `[bootstrap.settings.macos]` and `[bootstrap.macos.launchd]`",
+            "Manage macOS preferences, LaunchAgents, LaunchDaemons, and the Xcode Command Line Tools",
           requiresSubcommand: true,
           subcommands: [
+            {
+              name: "command-line-tools",
+              description:
+                "Install the Xcode Command Line Tools without the GUI dialog",
+              requiresSubcommand: true,
+              subcommands: [
+                {
+                  name: "apply",
+                  description:
+                    "Install the Xcode Command Line Tools if they are missing",
+                  options: [dryRun()],
+                },
+                {
+                  name: "status",
+                  description:
+                    "Show whether the Xcode Command Line Tools are installed",
+                  options: [
+                    json(),
+                    missing(
+                      "Exit with status 1 if the tools are not installed"
+                    ),
+                  ],
+                },
+              ],
+            },
             {
               name: "defaults",
               description:
@@ -1450,12 +1595,36 @@ const completionSpec: Fig.Spec = {
                   name: "apply",
                   description:
                     "Install and load LaunchAgents from `[bootstrap.macos.launchd.agents]`",
-                  options: [dryRun()],
+                  options: [dryRun(), forceRestart()],
                 },
                 {
                   name: "status",
                   description: "Show the state of the configured LaunchAgents",
                   options: [json(), missing()],
+                },
+              ],
+            },
+            {
+              name: "launchd-daemons",
+              description:
+                "Manage macOS LaunchDaemons from `[bootstrap.macos.launchd.daemons]`",
+              requiresSubcommand: true,
+              subcommands: [
+                {
+                  name: "apply",
+                  description:
+                    "Install and load LaunchDaemons from `[bootstrap.macos.launchd.daemons]`",
+                  options: [dryRun(), forceRestart()],
+                },
+                {
+                  name: "status",
+                  description: "Show the state of the configured LaunchDaemons",
+                  options: [
+                    json(),
+                    missing(
+                      "Exit with status 1 if any LaunchDaemon differs from the config (all are still listed)"
+                    ),
+                  ],
                 },
               ],
             },
@@ -1757,6 +1926,11 @@ const completionSpec: Fig.Spec = {
                 "Exit 0 if nothing would change, 2 if something would, 1 on errors or unknown state",
             },
             promptSecrets(),
+            {
+              name: "--unprivileged",
+              description:
+                "Never ask for a sudo password; report state only root can read as unknown",
+            },
           ],
         },
         {
@@ -1788,8 +1962,228 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "pull",
+          description:
+            "Keep this host converged with a configuration repository, as root",
+          requiresSubcommand: true,
+          subcommands: [
+            {
+              name: "install",
+              description:
+                "Pin a repository and its signers, and install the service that applies it",
+              options: [
+                {
+                  name: "--repo",
+                  description:
+                    "The repository to apply: an HTTPS or SSH URL, or a local path",
+                  args: { name: "git_url" },
+                },
+                {
+                  name: "--ref",
+                  description:
+                    "The branch to follow, or a full ref such as `refs/tags/live`",
+                  args: { name: "ref" },
+                },
+                {
+                  name: "--allowed-signers",
+                  description:
+                    "File of SSH keys allowed to sign applied commits",
+                  args: { name: "file", template: "filepaths" },
+                },
+                {
+                  name: ["-E", "--env"],
+                  description:
+                    "Config environments for the bootstrap, as `MISE_ENV`; repeat or separate with commas",
+                  isRepeatable: true,
+                  exclusiveOn: ["--no-env"],
+                  args: { name: "env" },
+                },
+                {
+                  name: "--no-env",
+                  description:
+                    "Clear the pinned environments, so the host's own miserc chooses",
+                },
+                {
+                  name: "--interval",
+                  description:
+                    "How often to fetch, such as `30m` or `1h` (at least one minute)",
+                  args: { name: "duration" },
+                },
+                {
+                  name: "--mise-bin",
+                  description: "The mise executable the service runs",
+                  args: { name: "path", template: "filepaths" },
+                },
+                {
+                  name: "--user",
+                  description:
+                    "The account the bootstrap acts for, such as the one that owns Homebrew",
+                  exclusiveOn: ["--no-user"],
+                  args: { name: "name" },
+                },
+                {
+                  name: "--no-user",
+                  description:
+                    "Clear the pinned account, so root acts for itself",
+                },
+                {
+                  name: "--self-update",
+                  description: "Keep the mise executable at the newest release",
+                },
+                {
+                  name: "--no-self-update",
+                  description: "Stop updating the mise executable",
+                },
+                {
+                  name: "--self-update-interval",
+                  description:
+                    "How often `--self-update` checks for a new release without a new commit",
+                  args: { name: "duration" },
+                },
+                pullDir("Directory for the pin, state, log and checkout"),
+                {
+                  name: "--no-service",
+                  description:
+                    "Write the pin, but no service; run `mise bootstrap pull run` yourself",
+                },
+                dryRun("Show what would be written without writing it"),
+              ],
+            },
+            {
+              name: "run",
+              description: "Fetch, verify and apply the pinned repository once",
+              options: [
+                pullDir(),
+                {
+                  name: "--force",
+                  description:
+                    "Apply even when the commit already applied or is backing off",
+                },
+              ],
+            },
+            {
+              name: "status",
+              description:
+                "Show the pinned repository, the applied commit, the last run and the last error",
+              options: [pullDir(), json()],
+            },
+            {
+              name: "uninstall",
+              description: "Stop and remove the pull service",
+              options: [
+                pullDir(),
+                {
+                  name: "--purge",
+                  description:
+                    "Also delete the pull directory: the pin, state, log and checkout",
+                },
+              ],
+            },
+          ],
+        },
+        {
           name: "remote",
           description: "Bootstrap one or more machines over SSH",
+          subcommands: [
+            {
+              name: "status",
+              description: "Check inventory hosts without changing them",
+              options: [
+                {
+                  name: "--all",
+                  description:
+                    "Select every inventory host (the default when no host or tag is given)",
+                },
+                tag(
+                  "Select configured hosts with this tag; repeat to match any tag"
+                ),
+                {
+                  name: "--connect-timeout",
+                  description: "SSH connection timeout in seconds",
+                  args: { name: "seconds", default: "10" },
+                },
+                {
+                  name: "--timeout",
+                  description:
+                    "Give up on a host after this many seconds, counted from connecting",
+                  args: { name: "seconds", default: "600" },
+                },
+                json(),
+                {
+                  name: "--no-fail",
+                  description:
+                    "Exit 0 even when a host is unreachable or has drifted",
+                },
+              ],
+              args: remoteTargets,
+            },
+            {
+              name: "exec",
+              description: "Run one command on inventory hosts over SSH",
+              options: [
+                { name: "--all", description: "Select every inventory host" },
+                tag(
+                  "Select configured hosts with this tag; repeat to match any tag"
+                ),
+                {
+                  name: "--host",
+                  description:
+                    "SSH destination that is not in the inventory (`[user@]host`); repeat for more",
+                  isRepeatable: true,
+                  args: { name: "[user@]host" },
+                },
+                {
+                  name: "--sudo",
+                  description: "Run the command with `sudo` on each host",
+                },
+                {
+                  name: ["-t", "--tty"],
+                  description:
+                    "Allocate a terminal on the host, for prompts such as sudo's password",
+                  exclusiveOn: ["--parallel"],
+                },
+                {
+                  name: "--parallel",
+                  description:
+                    "Run on every selected host at once instead of one after another",
+                },
+                {
+                  name: "--connect-timeout",
+                  description: "SSH connection timeout in seconds",
+                  args: { name: "seconds", default: "10" },
+                },
+                {
+                  name: ["-i", "--identity-file"],
+                  description:
+                    "SSH identity file, overriding the inventory and SSH config",
+                  args: { name: "path", template: "filepaths" },
+                },
+                {
+                  name: "--port",
+                  description:
+                    "SSH port, overriding the inventory and SSH config",
+                  args: { name: "port" },
+                },
+                {
+                  name: "--ssh-option",
+                  description:
+                    "OpenSSH `-o` option; repeat for multiple options",
+                  isRepeatable: true,
+                  args: { name: "option" },
+                },
+              ],
+              args: [
+                remoteTargets,
+                {
+                  name: "command",
+                  description:
+                    "Command and arguments to run on each host, after `--`",
+                  isVariadic: true,
+                  isCommand: true,
+                },
+              ],
+            },
+          ],
           options: [
             {
               name: "--adopt",
@@ -1805,6 +2199,12 @@ const completionSpec: Fig.Spec = {
             },
             { name: "--all", description: "Select every inventory host" },
             {
+              name: "--ask-sudo-password",
+              description:
+                "Ask for each target's sudo password once, before anything changes there",
+              exclusiveOn: ["--sudo-askpass"],
+            },
+            {
               name: "--bootstrap-command",
               description:
                 "Shell command, run on each target, that installs mise and puts it on PATH",
@@ -1813,8 +2213,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--connect-timeout",
-              description: "SSH connection timeout in seconds",
-              args: { name: "seconds", default: "10" },
+              description: "SSH connection timeout in seconds (default: 10)",
+              args: { name: "seconds" },
             },
             {
               name: "--copy-link",
@@ -1837,13 +2237,18 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--fail-fast",
-              description: "Stop after the first failed target",
+              description:
+                "Stop after the first failed target (the same as `--max-failures 1`)",
+              exclusiveOn: ["--max-failures"],
             },
             {
               name: "--force-dotfiles",
               description:
                 "Overwrite files on each target that conflict with whole-file dotfile entries",
             },
+            forceRestart(
+              "Skip `restart_when` checks on each target: restart services that need it without waiting"
+            ),
             {
               name: "--host",
               description:
@@ -1874,6 +2279,11 @@ const completionSpec: Fig.Spec = {
               description: "Keep the remote staging directory for debugging",
             },
             {
+              name: "--max-failures",
+              description: "Start no more targets once this many have failed",
+              args: { name: "n" },
+            },
+            {
               name: "--mise-bin",
               description:
                 "Upload this local mise executable, for platforms without an official release binary",
@@ -1892,27 +2302,60 @@ const completionSpec: Fig.Spec = {
               exclusiveOn: ["--skip"],
               args: {
                 name: "part",
-                suggestions: [
-                  "plugins",
-                  "packages",
-                  "accounts",
-                  "files",
-                  "services",
-                  "firewall",
-                  "compose",
-                  "repos",
-                  "dotfiles",
-                  "mise-shell-activate",
-                  "macos-defaults",
-                  "settings",
-                  "macos-launchd-agents",
-                  "linux-systemd-units",
-                  "user",
-                  "tools",
-                  "task",
-                  "final-hook",
-                ],
+                suggestions: bootstrapParts,
               },
+            },
+            {
+              name: "--parallel",
+              description:
+                "Run up to this many targets at the same time (default: 1)",
+              args: { name: "n" },
+            },
+            {
+              name: "--rolling",
+              description:
+                "Apply in batches and stop at the first batch with a failure or an unhealthy target",
+              exclusiveOn: rollingConflicts,
+            },
+            {
+              name: "--no-rolling",
+              description:
+                "Turn off the rolling apply that `[bootstrap.remote.rollout]` configures",
+            },
+            {
+              name: "--batch-size",
+              description:
+                "Targets applied at the same time in each batch of a rolling apply (default: 1)",
+              exclusiveOn: rollingConflicts,
+              args: { name: "n" },
+            },
+            {
+              name: "--health-check-local",
+              description:
+                "Health check command run here after each target's apply, in a rolling apply",
+              exclusiveOn: [...rollingConflicts, "--health-check-host"],
+              args: { name: "command" },
+            },
+            {
+              name: "--health-check-host",
+              description:
+                "Health check command run on each target over SSH after its apply, in a rolling apply",
+              exclusiveOn: rollingConflicts,
+              args: { name: "command" },
+            },
+            {
+              name: "--health-check-timeout",
+              description:
+                "How long to retry a failing health check, such as `10m` (default: `5m`)",
+              exclusiveOn: rollingConflicts,
+              args: { name: "duration" },
+            },
+            {
+              name: "--health-check-interval",
+              description:
+                "Time between health check attempts, such as `15s` (default: `10s`)",
+              exclusiveOn: rollingConflicts,
+              args: { name: "duration" },
             },
             {
               name: "--port",
@@ -1946,26 +2389,7 @@ const completionSpec: Fig.Spec = {
               isRepeatable: true,
               args: {
                 name: "part",
-                suggestions: [
-                  "plugins",
-                  "packages",
-                  "accounts",
-                  "files",
-                  "services",
-                  "firewall",
-                  "compose",
-                  "repos",
-                  "dotfiles",
-                  "mise-shell-activate",
-                  "macos-defaults",
-                  "settings",
-                  "macos-launchd-agents",
-                  "linux-systemd-units",
-                  "user",
-                  "tools",
-                  "task",
-                  "final-hook",
-                ],
+                suggestions: bootstrapParts,
               },
             },
             {
@@ -1978,6 +2402,12 @@ const completionSpec: Fig.Spec = {
               description: "OpenSSH `-o` option; repeat for multiple options",
               isRepeatable: true,
               args: { name: "option" },
+            },
+            {
+              name: "--sudo-askpass",
+              description:
+                "Shell command, run here, that prints a target's sudo password",
+              args: { name: "command" },
             },
             tag(
               "Select configured hosts with this tag; repeat to match any tag"
@@ -2026,12 +2456,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "duration" },
             },
           ],
-          args: {
-            name: "target",
-            description: "Inventory host names from `[bootstrap.remote.hosts]`",
-            isOptional: true,
-            isVariadic: true,
-          },
+          args: remoteTargets,
         },
         {
           name: "repos",
@@ -2126,7 +2551,7 @@ const completionSpec: Fig.Spec = {
               name: "apply",
               description:
                 "Apply the service state declared in `[bootstrap.services]`",
-              options: [dryRun()],
+              options: [dryRun(), forceRestart()],
             },
             {
               name: "remove",
@@ -2198,10 +2623,46 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "ssh",
+          description: "Manage SSH trust from `[bootstrap.ssh]`",
+          requiresSubcommand: true,
+          subcommands: [
+            {
+              name: "apply",
+              description:
+                "Write the configured authorized keys and ~/.ssh/config Host entries",
+              options: [
+                dryRun(),
+                {
+                  name: "--force",
+                  description:
+                    "Apply an exact authorized_keys entry even when it could lock you out",
+                },
+              ],
+            },
+            {
+              name: "status",
+              description:
+                "Show the state of the configured authorized keys and ~/.ssh/config Host entries",
+              options: [
+                json(),
+                missing(
+                  "Exit with status 1 if any entry differs from the config (all are still listed)"
+                ),
+              ],
+            },
+          ],
+        },
+        {
           name: ["status", "ls"],
           description: "Show the state of every configured bootstrap part",
           options: [
             json(),
+            {
+              name: "--last-applied",
+              description:
+                "Show only the record of the last successful `mise bootstrap` apply",
+            },
             missing(
               "Exit with status 1 if anything differs from the config (all entries are still listed)"
             ),
@@ -2220,7 +2681,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "Install and start the configured systemd user units",
               hidden: true,
-              options: [dryRun()],
+              options: [dryRun(), forceRestart()],
             },
             {
               name: "status",
@@ -2325,6 +2786,7 @@ const completionSpec: Fig.Spec = {
           description:
             "Overwrite existing files that conflict with whole-file dotfile entries",
         },
+        forceRestart(),
         {
           name: "--prune-dotfiles",
           description:
@@ -2337,29 +2799,18 @@ const completionSpec: Fig.Spec = {
           exclusiveOn: ["--skip"],
           args: {
             name: "part",
-            suggestions: [
-              "plugins",
-              "packages",
-              "accounts",
-              "files",
-              "services",
-              "firewall",
-              "compose",
-              "repos",
-              "dotfiles",
-              "mise-shell-activate",
-              "macos-defaults",
-              "settings",
-              "macos-launchd-agents",
-              "linux-systemd-units",
-              "user",
-              "tools",
-              "task",
-              "final-hook",
-            ],
+            suggestions: bootstrapParts,
           },
         },
         promptSecrets(),
+        {
+          name: "--forwarded-env",
+          description:
+            "Environment variables `mise bootstrap remote` forwarded to this run",
+          hidden: true,
+          isRepeatable: true,
+          args: { name: "name" },
+        },
         {
           name: "--prompt-vars",
           description:
@@ -2376,26 +2827,7 @@ const completionSpec: Fig.Spec = {
           isRepeatable: true,
           args: {
             name: "part",
-            suggestions: [
-              "plugins",
-              "packages",
-              "accounts",
-              "files",
-              "services",
-              "firewall",
-              "compose",
-              "repos",
-              "dotfiles",
-              "mise-shell-activate",
-              "macos-defaults",
-              "settings",
-              "macos-launchd-agents",
-              "linux-systemd-units",
-              "user",
-              "tools",
-              "task",
-              "final-hook",
-            ],
+            suggestions: bootstrapParts,
           },
         },
         update(),
@@ -2941,6 +3373,13 @@ const completionSpec: Fig.Spec = {
           "Pass only VAR through from the environment (implies --deny-env)"
         ),
         allowNet,
+        {
+          name: "--allow-connect-port",
+          description:
+            "Allow outbound TCP connections to PORT on any IP address (Linux 6.7 or later)",
+          isRepeatable: true,
+          args: { name: "port" },
+        },
         {
           name: "--allow-read",
           description:
@@ -5079,6 +5518,13 @@ const completionSpec: Fig.Spec = {
           args: { name: "repository_preview_directory" },
         },
         { name: "--global-config-directory", hidden: true },
+        {
+          name: "--sudo-askpass",
+          description:
+            "Internal `SUDO_ASKPASS` helper of `mise bootstrap remote`: print the password the controlling mise serves on this socket",
+          hidden: true,
+          args: { name: "socket" },
+        },
       ],
       args: [
         {
@@ -5132,17 +5578,16 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["skills", "skill"],
-      description: "List and link the agent skills that active tools ship",
+      description: "List and link agent skills",
       subcommands: [
         {
           name: ["ls", "list"],
-          description: "List the skills the active tools declare",
+          description: "List the skills of the active tools and of `[skills]`",
           options: [json()],
         },
         {
           name: "sync",
-          description:
-            "Link the active tools' skills where an agent looks for them",
+          description: "Link skills where an agent looks for them",
           options: [
             {
               name: "--dir",
@@ -5159,6 +5604,25 @@ const completionSpec: Fig.Spec = {
               "Remove links mise made for skills that are no longer active"
             ),
           ],
+        },
+        {
+          name: "upgrade",
+          description:
+            "Move declared skills to the newest commit their `ref` names",
+          options: [
+            global("Only upgrade the skills of the global config"),
+            dryRun(),
+            minimumReleaseAge(
+              "Only move to commits made before this date or older than this duration"
+            ),
+          ],
+          args: {
+            name: "name",
+            description:
+              "Skills to upgrade, by their names in `[skills]`; all of them when omitted",
+            isOptional: true,
+            isVariadic: true,
+          },
         },
       ],
     },
@@ -5441,51 +5905,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "ls",
           description: "List available tasks",
-          options: [
-            global("Only show global tasks"),
-            json(),
-            {
-              name: ["-l", "--local"],
-              description: "Deprecated alias for --no-global",
-              deprecated: true,
-            },
-            { name: "--no-global", description: "Only show non-global tasks" },
-            { name: ["-x", "--extended"], description: "Show all columns" },
-            all(
-              "Include tasks from every project in the monorepo, not only the current directory's hierarchy"
-            ),
-            complete("Display tasks for usage completion"),
-            {
-              name: "--complete-word",
-              description:
-                "The word being completed, so `--complete` offers only the spellings that fit it",
-              hidden: true,
-              args: { name: "word" },
-            },
-            hidden,
-            {
-              name: "--name-only",
-              description:
-                "Print only task names, one per line (for fzf and similar tools)",
-              exclusiveOn: ["--json", "--extended", "--usage"],
-            },
-            tag(),
-            noHeader(),
-            {
-              name: "--sort",
-              description: "Column to sort by (default: name)",
-              args: {
-                name: "column",
-                suggestions: ["name", "alias", "description", "source"],
-              },
-            },
-            {
-              name: "--sort-order",
-              description: "Sort direction (default: asc)",
-              args: { name: "sort_order", suggestions: ["asc", "desc"] },
-            },
-            { name: "--usage", hidden: true },
-          ],
+          options: tasksLsOptions,
         },
         {
           name: ["run", "r"],
@@ -5914,51 +6334,7 @@ const completionSpec: Fig.Spec = {
           },
         },
       ],
-      options: [
-        global("Only show global tasks"),
-        json(),
-        {
-          name: ["-l", "--local"],
-          description: "Deprecated alias for --no-global",
-          deprecated: true,
-        },
-        { name: "--no-global", description: "Only show non-global tasks" },
-        { name: ["-x", "--extended"], description: "Show all columns" },
-        all(
-          "Include tasks from every project in the monorepo, not only the current directory's hierarchy"
-        ),
-        complete("Display tasks for usage completion"),
-        {
-          name: "--complete-word",
-          description:
-            "The word being completed, so `--complete` offers only the spellings that fit it",
-          hidden: true,
-          args: { name: "word" },
-        },
-        hidden,
-        {
-          name: "--name-only",
-          description:
-            "Print only task names, one per line (for fzf and similar tools)",
-          exclusiveOn: ["--json", "--extended", "--usage"],
-        },
-        tag(),
-        noHeader(),
-        {
-          name: "--sort",
-          description: "Column to sort by (default: name)",
-          args: {
-            name: "column",
-            suggestions: ["name", "alias", "description", "source"],
-          },
-        },
-        {
-          name: "--sort-order",
-          description: "Sort direction (default: asc)",
-          args: { name: "sort_order", suggestions: ["asc", "desc"] },
-        },
-        { name: "--usage", hidden: true },
-      ],
+      options: tasksLsOptions,
       args: {
         name: "task",
         description: "Task to show, as `mise tasks info` does",
@@ -6115,6 +6491,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "--untrust",
           description: "Remove explicit trust for this config",
+        },
+        {
+          name: "--worktrees",
+          description:
+            "Trust this config in every checkout of its git repository",
+          exclusiveOn: ["--all", "--ignore", "--show"],
         },
       ],
       args: {

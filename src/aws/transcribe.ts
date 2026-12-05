@@ -118,7 +118,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--encryption-configuration",
           description:
-            "Specifies the encryption configuration for your custom language model. Your model artifacts are encrypted with the specified KMS key or with an AWS-owned key if a key is not supplied",
+            "Specifies the encryption configuration for your custom language model. Your model artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied",
           args: {
             name: "structure",
           },
@@ -278,7 +278,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--encryption-configuration",
           description:
-            "Specifies the encryption configuration for your custom vocabulary. Your vocabulary artifacts are encrypted with the specified KMS key or with an AWS-owned key if a key is not supplied",
+            "Specifies the encryption configuration for your custom vocabulary. Your vocabulary artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied",
           args: {
             name: "structure",
           },
@@ -366,7 +366,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--encryption-configuration",
           description:
-            "Specifies the encryption configuration for your custom vocabulary filter. Your vocabulary filter artifacts are encrypted with the specified KMS key or with an AWS-owned key if a key is not supplied",
+            "Specifies the encryption configuration for your custom vocabulary filter. Your vocabulary filter artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied",
           args: {
             name: "structure",
           },
@@ -2194,7 +2194,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--content-redaction",
           description:
-            "Makes it possible to redact or flag specified personally identifiable information (PII) in your transcript. If you use ContentRedaction, you must also include the sub-parameters: RedactionOutput and RedactionType. You can optionally include PiiEntityTypes to choose which types of PII you want to redact. If you do not include PiiEntityTypes in your request, all PII is redacted",
+            "Makes it possible to redact specified personally identifiable information (PII) in your transcript. If you use ContentRedaction, you must also include the sub-parameters: RedactionOutput and RedactionType. You can optionally include PiiEntityTypes to choose which types of PII you want to redact. If you do not include PiiEntityTypes in your request, all PII is redacted",
           args: {
             name: "structure",
           },
@@ -2305,6 +2305,144 @@ const completionSpec: Fig.Spec = {
             "Adds one or more custom tags, each in the form of a key:value pair, to the specified resource. To learn more about using tags with Amazon Transcribe, refer to Tagging resources",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "transcribe-audio",
+      description:
+        'Transcribes a media file and returns the transcript in the same response. There is no job to start and no status to poll. Use TranscribeAudio when you already have a complete media file and want the transcript right away. For large files, long audio, or bulk processing, use . You must include the following parameters in your TranscribeAudio request:    Media: Your audio, either as inline bytes (MediaBytes) or as the Amazon S3 location of a media file (MediaFileUri).   One of Language or LanguageDetectionMode: Specify the language of your audio, or have Amazon Transcribe identify it.   Your audio must be between 0.5 seconds and 1 hour long. Supported formats are WAV, MP3, FLAC, M4A, MP4, Ogg, WebM, and AMR. If you send your audio in the request (MediaBytes), the file can be up to 25 MB. If you provide an Amazon S3 location (MediaFileUri), the file can be up to 500 MB. Amazon Transcribe always turns on smart formatting, also known as inverse text normalization (ITN). It writes numbers, dates, currency, and similar items in their usual written form. For example, "one hundred" becomes "100". You can\'t turn smart formatting off. By default, Amazon Transcribe returns the transcript in TranscriptResponse. If you include OutputConfiguration, Amazon Transcribe writes the transcript to the Amazon S3 location you specify instead, and the response contains only that location',
+      options: [
+        {
+          name: "--media",
+          description:
+            "The audio to transcribe. Specify exactly one of MediaBytes or MediaFileUri. Audio sent in the request (MediaBytes) can be up to 25 MB. Audio in Amazon S3 (MediaFileUri) can be up to 500 MB",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--language",
+          description:
+            "The language spoken in your audio, as a base language code (for example, en or es). Include either Language or LanguageDetectionMode in your request, but not both",
+          args: {
+            name: "string",
+            suggestions: [
+              "en",
+              "es",
+              "fr",
+              "it",
+              "de",
+              "ja",
+              "pt",
+              "ko",
+              "zh-CN",
+              "zh-TW",
+              "zh-HK",
+            ],
+          },
+        },
+        {
+          name: "--language-detection-mode",
+          description:
+            "Enables automatic language identification. Use IDENTIFY_LANGUAGE if your audio contains a single language that you don't know in advance. You can optionally include LanguageOptions to limit identification to languages you think may be present, which can improve accuracy. Amazon Transcribe returns the identified language, as a locale (for example, en-US), in the response metadata. Include either Language or LanguageDetectionMode in your request, but not both",
+          args: {
+            name: "string",
+            suggestions: ["IDENTIFY_LANGUAGE"],
+          },
+        },
+        {
+          name: "--language-options",
+          description:
+            "A list of two or more languages that you think may be present in your audio, as base language codes (for example, en and es). Each language can appear only once. A list with only one language returns a BadRequestException. You can use LanguageOptions only with LanguageDetectionMode",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--channel-identification",
+          description:
+            "Enables channel identification in multi-channel audio. Each channel is transcribed independently, and each item in the transcript is labeled with its channel. Channel identification supports up to two channels",
+        },
+        {
+          name: "--no-channel-identification",
+          description:
+            "Enables channel identification in multi-channel audio. Each channel is transcribed independently, and each item in the transcript is labeled with its channel. Channel identification supports up to two channels",
+        },
+        {
+          name: "--show-speaker-labels",
+          description:
+            "Enables speaker partitioning (diarization) in your transcript. Speaker partitioning labels the speech from individual speakers in your media file. If you set ShowSpeakerLabels to true, you must also include MaxSpeakerLabels. For more information, see Partitioning speakers (diarization)",
+        },
+        {
+          name: "--no-show-speaker-labels",
+          description:
+            "Enables speaker partitioning (diarization) in your transcript. Speaker partitioning labels the speech from individual speakers in your media file. If you set ShowSpeakerLabels to true, you must also include MaxSpeakerLabels. For more information, see Partitioning speakers (diarization)",
+        },
+        {
+          name: "--max-speaker-labels",
+          description:
+            "Specify the maximum number of speakers you want to partition in your media. Note that if your media contains more speakers than the specified number, Amazon Transcribe treats multiple speakers as a single speaker. You can set MaxSpeakerLabels only if ShowSpeakerLabels is true",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--vocabulary-settings",
+          description:
+            "Custom vocabularies to apply to your transcript, with one entry per language. In each entry, you can reference a custom vocabulary you created or provide phrases inline. All entries must use the same type, either all by name or all inline. If you specify Language, include exactly one entry, and its Language must match. If you use LanguageDetectionMode, you can include one entry for each language in LanguageOptions",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--vocabulary-filter-settings",
+          description:
+            "Custom vocabulary filters to apply to your transcript, and how to apply them",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--content-redaction",
+          description:
+            "Redacts personally identifiable information (PII) from your transcript. Amazon Transcribe returns the redacted transcript in RedactedResults. If you set RedactionOutput to redacted_and_unredacted, Amazon Transcribe also returns the unredacted transcript in Results. In Sync, content redaction has these limits:    Languages: English (en), Spanish (es), French (fr), Italian (it), German (de), and Portuguese (pt).    Language identification: If you use LanguageDetectionMode, you must also include LanguageOptions, and every language in it must be one of the languages above. A request that has no LanguageOptions, or that lists a language that isn't supported, returns a BadRequestException.    Regions: Content redaction isn't available in the South America (São Paulo) Region (sa-east-1). It's available in the other Amazon Web Services Regions where Sync is available",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--output-configuration",
+          description:
+            "Writes the transcript to an Amazon S3 location instead of returning it in the response. If you include OutputConfiguration, the response contains only the output location. You must have write permission for the location you specify",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -2463,7 +2601,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--encryption-configuration",
           description:
-            "Specifies the new encryption configuration for your custom language model. The model artifacts are re-encrypted in place using the specified KMS key or with an AWS-owned key if a key is not supplied",
+            "Specifies the new encryption configuration for your custom language model. The model artifacts are re-encrypted in place using the specified KMS key or with an Amazon Web Services owned key if a key is not supplied",
           args: {
             name: "structure",
           },
@@ -2599,7 +2737,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--encryption-configuration",
           description:
-            "Specifies the new encryption configuration for your custom vocabulary. The vocabulary artifacts are re-encrypted in place using the specified KMS key or with an AWS-owned key if a key is not supplied",
+            "Specifies the encryption configuration for your custom vocabulary. Your vocabulary artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied",
           args: {
             name: "structure",
           },
@@ -2671,7 +2809,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--encryption-configuration",
           description:
-            "Specifies the new encryption configuration for your custom vocabulary filter. The vocabulary filter artifacts are re-encrypted in place using the specified KMS key or with an AWS-owned key if a key is not supplied",
+            "Specifies the encryption configuration for your custom vocabulary filter. Your vocabulary filter artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied",
           args: {
             name: "structure",
           },

@@ -1,6 +1,6 @@
-// Jupyter (jupyter_core 5.9.1 meta command; notebook 7.6.5, jupyterlab 4.6.6, jupyter_server 2.21.1, nbconvert 7.17.2, jupyter_client 8.10.0, jupyter-console 6.6.3, nbclient 0.11.0, jupyter_builder 1.3.0; PyPI latest, 2026-11-19).
-// Source: `--help` of every `jupyter <subcommand>` (and nested subcommand) walked in a pip venv. Legacy bundlerextension/nbextension/serverextension (removed in Notebook 7) checked against notebook 6.5.7 and kept as deprecated.
-// Not verified: `jupyter labhub` options (needs jupyterhub), `jupyter qtconsole` and other third-party `jupyter-<name>` plugins are not listed.
+// Jupyter v5.9.1 (jupyter_core meta command; notebook 7.6.6, jupyterlab 4.6.7, jupyter_server 2.21.1, nbconvert 7.17.2, jupyter_client 8.10.0, jupyter-console 6.6.3, nbclient 0.11.0, jupyter_builder 1.3.1, jupyter-events 0.12.1; PyPI latest, 2026-12-04). Source: `--help-all` of every `jupyter <subcommand>` (and nested subcommand) walked in a pip venv and diffed against the previous release set; `jupyter labhub` walked with jupyterhub 6.2.0 installed.
+// Legacy bundlerextension/nbextension/serverextension (removed in Notebook 7) checked against notebook 6.5.7 and kept as deprecated.
+// Not listed: `jupyter qtconsole` and other third-party `jupyter-<name>` plugins.
 
 const kernelspecGenerator: Fig.Generator = {
   script: ["jupyter", "kernelspec", "list", "--json"],
@@ -26,16 +26,20 @@ const kernelspecNamesArg: Fig.Arg = {
   generators: kernelspecGenerator,
 };
 
-const commonOptions: Fig.Option[] = [
-  {
-    name: "--debug",
-    description: "Set log level to logging.DEBUG (maximize logging output)",
-  },
+const helpOptions: Fig.Option[] = [
   { name: ["-h", "--help"], description: "Show this message" },
   {
     name: "--help-all",
     description: "Show help including all configurable class-options",
   },
+];
+
+const commonOptions: Fig.Option[] = [
+  {
+    name: "--debug",
+    description: "Set log level to logging.DEBUG (maximize logging output)",
+  },
+  ...helpOptions,
 ];
 
 const showConfigOptions: Fig.Option[] = [
@@ -310,6 +314,119 @@ const serverAliasOptions: Fig.Option[] = [
       "Disabled: use %pylab or %matplotlib in the notebook to enable matplotlib",
     args: { name: "pylab" },
     deprecated: true,
+  },
+];
+
+// jupyter server / labhub (aliases that jupyter lab and jupyter notebook do not expose)
+const serverSocketOptions: Fig.Option[] = [
+  {
+    name: "--sock",
+    description: "The UNIX socket the Jupyter server will listen on",
+    args: { name: "socket", template: "filepaths" },
+  },
+  {
+    name: "--sock-mode",
+    description:
+      "The permissions mode for UNIX socket creation (default: 0600)",
+    args: { name: "mode" },
+  },
+  {
+    name: "--transport",
+    description: "Kernel transport",
+    args: { name: "transport", suggestions: ["tcp", "ipc"] },
+  },
+  {
+    name: "--preferred-dir",
+    description:
+      "Preferred starting directory to use for notebooks and kernels",
+    args: { name: "directory", template: "folders" },
+  },
+  {
+    name: "--gateway-url",
+    description:
+      "The url of the Kernel or Enterprise Gateway server where kernel specifications are defined and kernel management takes place (env: JUPYTER_GATEWAY_URL)",
+    args: { name: "url" },
+  },
+];
+
+// jupyter lab / labhub
+const labModeOptions: Fig.Option[] = [
+  {
+    name: "--core-mode",
+    description: "Start the app in core mode",
+  },
+  {
+    name: "--dev-mode",
+    description: "Start the app in dev mode for running from source",
+  },
+  {
+    name: "--skip-dev-build",
+    description: "Skip the initial install and JS build of the app in dev mode",
+  },
+  {
+    name: "--watch",
+    description: "Start the app in watch mode",
+  },
+  {
+    name: "--splice-source",
+    description: "Splice source packages into app directory",
+  },
+  {
+    name: "--expose-app-in-browser",
+    description:
+      "Expose the global app instance to browser via window.jupyterapp",
+  },
+  {
+    name: "--extensions-in-dev-mode",
+    description: "Load prebuilt extensions in dev-mode",
+  },
+  {
+    name: "--collaborative",
+    description:
+      "Enable real-time collaboration (requires the jupyter_collaboration extension, deprecated and to be removed in JupyterLab v5)",
+    deprecated: true,
+  },
+  {
+    name: "--custom-css",
+    description: "Load custom CSS in template html files",
+  },
+];
+
+// jupyter labhub (JupyterHub single-user server options)
+const hubOptions: Fig.Option[] = [
+  {
+    name: "--disable-user-config",
+    description: "Disable user-controlled configuration of the notebook server",
+  },
+  {
+    name: "--user",
+    description: "The JupyterHub user name of this server",
+    args: { name: "user" },
+  },
+  {
+    name: "--group",
+    description: "The JupyterHub group of this server",
+    args: { name: "group" },
+  },
+  {
+    name: "--hub-prefix",
+    description: "The URL prefix of the Hub (default: /hub/)",
+    args: { name: "prefix" },
+  },
+  {
+    name: "--hub-host",
+    description: "The host of the Hub",
+    args: { name: "host" },
+  },
+  {
+    name: "--hub-api-url",
+    description: "The URL of the Hub API",
+    args: { name: "url" },
+  },
+  {
+    name: "--base-url",
+    description: "The base URL for the Jupyter server",
+    args: { name: "url" },
   },
 ];
 
@@ -726,11 +843,7 @@ const completionSpec: Fig.Spec = {
       name: "execute",
       description: "Execute notebook files (*.ipynb)",
       options: [
-        { name: ["-h", "--help"], description: "Show this message" },
-        {
-          name: "--help-all",
-          description: "Show help including all configurable class-options",
-        },
+        ...helpOptions,
         {
           name: "--allow-errors",
           description:
@@ -788,7 +901,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "kernelspec",
       description: "Manage Jupyter kernel specifications",
-      options: [{ name: ["-h", "--help"], description: "Show this message" }],
+      options: helpOptions,
       subcommands: [
         {
           name: "list",
@@ -991,7 +1104,9 @@ const completionSpec: Fig.Spec = {
               name: "import",
               description: "Import a JupyterLab workspace",
               options: [
-                ...appOptions,
+                ...commonOptions,
+                ...showConfigOptions,
+                ...generateConfigOptions,
                 {
                   name: "--name",
                   description:
@@ -1009,7 +1124,8 @@ const completionSpec: Fig.Spec = {
               name: "list",
               description: "Print all the workspaces available",
               options: [
-                ...appOptions,
+                ...helpOptions,
+                ...logConfigOptions,
                 {
                   name: "--jsonlines",
                   description: "Produce machine-readable JSON Lines output",
@@ -1067,46 +1183,7 @@ const completionSpec: Fig.Spec = {
       options: [
         ...serverCommonOptions,
         ...serverAliasOptions,
-        {
-          name: "--core-mode",
-          description: "Start the app in core mode",
-        },
-        {
-          name: "--dev-mode",
-          description: "Start the app in dev mode for running from source",
-        },
-        {
-          name: "--skip-dev-build",
-          description:
-            "Skip the initial install and JS build of the app in dev mode",
-        },
-        {
-          name: "--watch",
-          description: "Start the app in watch mode",
-        },
-        {
-          name: "--splice-source",
-          description: "Splice source packages into app directory",
-        },
-        {
-          name: "--expose-app-in-browser",
-          description:
-            "Expose the global app instance to browser via window.jupyterapp",
-        },
-        {
-          name: "--extensions-in-dev-mode",
-          description: "Load prebuilt extensions in dev-mode",
-        },
-        {
-          name: "--collaborative",
-          description:
-            "Enable real-time collaboration (requires the jupyter_collaboration extension, deprecated and to be removed in JupyterLab v5)",
-          deprecated: true,
-        },
-        {
-          name: "--custom-css",
-          description: "Load custom CSS in template html files",
-        },
+        ...labModeOptions,
         {
           name: "--app-dir",
           description: "The app directory to launch JupyterLab from",
@@ -1286,7 +1363,14 @@ const completionSpec: Fig.Spec = {
     {
       name: "labhub",
       description:
-        "Start JupyterLab as a JupyterHub single-user server (requires jupyterhub)",
+        "Start JupyterLab as a JupyterHub single-user server (requires jupyterhub, meant to be invoked by JupyterHub spawners)",
+      options: [
+        ...serverCommonOptions,
+        ...serverAliasOptions,
+        ...serverSocketOptions,
+        ...labModeOptions,
+        ...hubOptions,
+      ],
     },
     {
       name: "migrate",
@@ -1451,11 +1535,8 @@ const completionSpec: Fig.Spec = {
           name: "list",
           description: "List currently running Jupyter servers",
           options: [
-            { name: "--debug", description: "Output debug information" },
-            {
-              name: ["-h", "--help"],
-              description: "Show this message",
-            },
+            ...helpOptions,
+            ...logConfigOptions,
             {
               name: "--jsonlist",
               description: "Produce machine-readable JSON list output",
@@ -1512,34 +1593,7 @@ const completionSpec: Fig.Spec = {
       options: [
         ...serverCommonOptions,
         ...serverAliasOptions,
-        {
-          name: "--sock",
-          description: "The UNIX socket the Jupyter server will listen on",
-          args: { name: "socket", template: "filepaths" },
-        },
-        {
-          name: "--sock-mode",
-          description:
-            "The permissions mode for UNIX socket creation (default: 0600)",
-          args: { name: "mode" },
-        },
-        {
-          name: "--transport",
-          description: "Kernel transport",
-          args: { name: "transport", suggestions: ["tcp", "ipc"] },
-        },
-        {
-          name: "--preferred-dir",
-          description:
-            "Preferred starting directory to use for notebooks and kernels",
-          args: { name: "directory", template: "folders" },
-        },
-        {
-          name: "--gateway-url",
-          description:
-            "The url of the Kernel or Enterprise Gateway server where kernel specifications are defined and kernel management takes place (env: JUPYTER_GATEWAY_URL)",
-          args: { name: "url" },
-        },
+        ...serverSocketOptions,
       ],
       args: serverRootArg,
     },

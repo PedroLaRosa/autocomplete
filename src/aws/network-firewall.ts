@@ -81,6 +81,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -141,6 +150,15 @@ const completionSpec: Fig.Spec = {
           description: "The Amazon Resource Name (ARN) of the firewall policy",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
           },
         },
         {
@@ -435,6 +453,14 @@ const completionSpec: Fig.Spec = {
           name: "--no-availability-zone-change-protection",
           description:
             "Optional. A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to TRUE, you cannot add or remove Availability Zones without first disabling this protection using UpdateAvailabilityZoneChangeProtection. Default value: FALSE",
+        },
+        {
+          name: "--igw-firewall-configuration",
+          description:
+            "Settings that make this firewall an internet gateway firewall. An internet gateway firewall inspects all traffic between a VPC and its internet gateway, without changes to your subnets or route tables. Amazon Web Services Network Security Manager creates and manages internet gateway firewalls on your behalf, so you don't include this setting when you create a standard Network Firewall firewall. When this setting is present, FirewallName must equal the VpcId, AvailabilityZoneMappings is required and must use Availability Zone IDs, and you can't specify SubnetMappings or a transit gateway",
+          args: {
+            name: "structure",
+          },
         },
         {
           name: "--nat-gateway-create-mappings",
@@ -1018,6 +1044,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
+          },
+        },
+        {
           name: "--delete-associated-nat-gateways",
           description:
             "Specifies whether to delete the NAT gateways that Network Firewall created for a proxy mode firewall when you delete the firewall. You can choose from the following values:    FALSE - Network Firewall detaches the NAT gateways from the firewall and keeps them. This is the default.    TRUE - Network Firewall also deletes the NAT gateways. The firewall status stays DELETING until they're deleted. You need permission to call the Amazon EC2 DeleteNatGateway action.   You can't specify TRUE for a firewall that isn't a proxy mode firewall",
@@ -1501,6 +1536,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -1767,6 +1811,15 @@ const completionSpec: Fig.Spec = {
             "The descriptive name of the firewall. You can't change the name of a firewall after you create it. You must specify the ARN or the name, and you can specify both",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
           },
         },
         {
@@ -2213,6 +2266,15 @@ const completionSpec: Fig.Spec = {
             "Required. The Availability Zones to remove from the firewall's configuration",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
           },
         },
         {
@@ -2805,6 +2867,15 @@ const completionSpec: Fig.Spec = {
             "The maximum number of objects that you want Network Firewall to return for this request. If more objects are available, in the response, Network Firewall provides a NextToken value that you can use in a subsequent call to get the next batch of objects",
           args: {
             name: "integer",
+          },
+        },
+        {
+          name: "--firewall-type",
+          description:
+            "Specifies the firewall type to filter the results by. You can specify one of the following values:    IGW_FIREWALL - Returns only internet gateway firewalls, which Amazon Web Services Network Security Manager creates and manages for your VPCs.    FIREWALL - Returns only standard Network Firewall firewalls.   If you don't specify a type, the default is to return firewalls of both types",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
           },
         },
         {
@@ -4136,6 +4207,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -4202,6 +4282,15 @@ const completionSpec: Fig.Spec = {
             "A flag indicating whether it is possible to delete the firewall. A setting of TRUE indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to TRUE",
         },
         {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -4266,6 +4355,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -4326,6 +4424,15 @@ const completionSpec: Fig.Spec = {
             "A complex type that contains optional Amazon Web Services Key Management Service (KMS) encryption settings for your Network Firewall resources. Your data is encrypted by default with an Amazon Web Services owned key that Amazon Web Services owns and manages for you. You can use either the Amazon Web Services owned key, or provide your own customer managed key. To learn more about KMS encryption of your Network Firewall resources, see Encryption at rest with Amazon Web Services Key Managment Service in the Network Firewall Developer Guide",
           args: {
             name: "structure",
+          },
+        },
+        {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
           },
         },
         {
@@ -4483,6 +4590,15 @@ const completionSpec: Fig.Spec = {
             "A setting indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. When you create a firewall, the operation initializes this setting to TRUE",
         },
         {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -4617,6 +4733,15 @@ const completionSpec: Fig.Spec = {
             "The descriptive name of the firewall. You can't change the name of a firewall after you create it. You must specify the ARN or the name, and you can specify both",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--firewall-type",
+          description:
+            "The type of firewall that the request targets. Network Firewall supports the following firewall types:    IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.    FIREWALL - A standard Network Firewall firewall.   If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is FIREWALL",
+          args: {
+            name: "string",
+            suggestions: ["FIREWALL", "IGW_FIREWALL"],
           },
         },
         {

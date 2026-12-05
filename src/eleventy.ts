@@ -1,4 +1,4 @@
-// Eleventy v3.1.8 (@11ty/eleventy npm "latest" dist-tag, 2026-11-19).
+// Eleventy v3.1.8 (@11ty/eleventy npm "latest" dist-tag, 2026-12-04).
 // Source: cmd.cjs (minimist option definitions) and Eleventy.getHelp() read statically from the npm tarball; binary not run.
 // Note: the CLI rejects unknown arguments (including positionals and -h/-v), so it takes no positional args and no short flags.
 // Author: Yavko

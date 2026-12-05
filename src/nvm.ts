@@ -1,4 +1,4 @@
-// nvm v0.41.0 (latest tag v0.41.0, Homebrew nvm 0.41.0, 2026-11-20). Source: `nvm --help` text, option parsing and command dispatch in nvm.sh@v0.41.0, shipped bash_completion and README (static read, not run)
+// nvm v0.41.0 (latest tag v0.41.0, Homebrew nvm 0.41.0, 2026-12-04). Source: `nvm --help` text, option parsing and command dispatch in nvm.sh@v0.41.0, shipped bash_completion and README (static read, not run)
 // Also covers commands and flags accepted by nvm.sh but absent from `nvm --help`: help, debug, clear-cache, command aliases (i, list, list-remote, copy-packages), install -j and --copy-packages-from, use --delete-prefix, -h and -v
 
 // args

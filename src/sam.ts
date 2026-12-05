@@ -1,7 +1,9 @@
-// AWS SAM CLI v1.174.0 (PyPI aws-sam-cli latest and git tag v1.174.0, 2026-11-20). Source: the click command and
-// option definitions in the v1.174.0 source tree (samcli/commands/**, samcli/cli/**), schema/samcli.json for enum values and
-// samcli/lib/generated_sample_events/event-mapping.json for generate-event, all read statically with an ast script.
-// The sam binary was not run. `sam bootstrap` is not exposed upstream and is omitted; the hidden `--no-event` is kept as deprecated.
+// AWS SAM CLI v1.174.1 (PyPI aws-sam-cli latest, 2026-12-04). Source: the click command tree of the 1.174.1 wheel, walked
+// programmatically from samcli.cli.main without running any command, plus a diff of the 1.174.0 and 1.174.1 sdists (only the
+// version string and the bundled Lambda RIE binaries changed) and of schema/samcli.json at both tags (identical). Descriptions
+// and enum values come from the click option definitions (samcli/commands/**, samcli/cli/**), schema/samcli.json and
+// samcli/lib/generated_sample_events/event-mapping.json. `sam bootstrap` is not exposed upstream and is omitted; the hidden
+// `--no-event` is kept as deprecated.
 import { awsProfileGenerator } from "./aws";
 
 const addHostOption: Fig.Option = {
@@ -2423,8 +2425,12 @@ const completionSpec: Fig.Spec = {
             {
               name: "--output",
               description:
-                "Output the results from the command in a given output format",
-              args: { name: "format" },
+                "Output the results from the command in a given output format. The text format prints a readable AWS API response. The json format prints the full AWS API response",
+              args: {
+                name: "format",
+                suggestions: ["text", "json"],
+                default: "text",
+              },
             },
             {
               name: "--parameter",

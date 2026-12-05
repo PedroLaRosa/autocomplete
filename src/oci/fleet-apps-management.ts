@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -108,13 +108,13 @@ const optDisplayName3: Fig.Option = {
   args: { name: "display-name" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment OCID",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -128,13 +128,13 @@ const optForce2: Fig.Option = {
   description: "Perform deletion without prompting for confirmation",
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "OCID of the compartment to which the resource belongs to",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -194,6 +194,7 @@ const optSeverity: Fig.Option = {
   name: "--severity",
   description: "Severity to which this CompliancePolicyRule applies",
   args: { suggestions: ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
+  isRepeatable: true,
 };
 const optCatalogItemId: Fig.Option = {
   name: "--catalog-item-id",
@@ -228,7 +229,7 @@ const optVersionDescription: Fig.Option = {
   args: { name: "version-description" },
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -662,7 +663,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optFleetId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to move the Fleet to",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1083,7 +1084,7 @@ const completionSpec: Fig.Spec = {
             "Returns a list of Inventory Resources based on the criteria provided. instance, dbsystem",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "A filter to return only resources whose base Compartment ID(TenancyId) matches the given base Compartment ID",
               args: { name: "compartment-id" },
@@ -1475,7 +1476,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "tenancy-id" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "OCID of the compartment to which the resource belongs to",
               args: { name: "compartment-id" },
@@ -2042,7 +2043,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optPlatformConfigurationId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to move the Platform Configuration to",
                   args: { name: "compartment-id" },
@@ -2479,7 +2480,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optPropertyId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to move the Property to",
                   args: { name: "compartment-id" },
@@ -2598,7 +2599,7 @@ const completionSpec: Fig.Spec = {
               description: "Onboard a tenant to Fleet Application Management",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "Tenancy OCID",
                   args: { name: "compartment-id" },
                   isRequired: true,
@@ -2917,7 +2918,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optCatalogItemId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to move the CatalogItem",
                   args: { name: "compartment-id" },
@@ -2937,7 +2938,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optCatalogItemId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to clone the CatalogItem",
                   args: { name: "compartment-id" },
@@ -2971,7 +2972,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "OCID of the Compartment",
                   args: { name: "compartment-id" },
                   isRequired: true,
@@ -3608,7 +3609,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optPatchId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to move the patch to",
                   args: { name: "compartment-id" },
@@ -4988,7 +4989,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optProvisionId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to move the FamProvision to",
                   args: { name: "compartment-id" },
@@ -5006,7 +5007,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates a Provision",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to create the FamProvision in",
                   args: { name: "compartment-id" },
@@ -5447,7 +5448,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optTaskRecordId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to move the task record to",
                   args: { name: "compartment-id" },
@@ -5747,7 +5748,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optRunbookId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to move the Planner to",
                   args: { name: "compartment-id" },

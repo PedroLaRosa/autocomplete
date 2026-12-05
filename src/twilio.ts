@@ -1,5 +1,5 @@
 // Twilio CLI v7.3.0 (npm twilio-cli latest, tag twilio/twilio-cli 7.3.0, published
-// 2026-11-11; re-verified 2026-11-20). Source: src/commands and package.json oclif
+// 2026-11-11; re-verified 2026-12-04). Source: src/commands and package.json oclif
 // plugins at tag 7.3.0 (plugin-autocomplete 1.4.6, plugin-plugins 2.4.7,
 // plugin-update 4.8.0, plugin-version 1.3.10 as locked), @twilio/cli-core 9.3.0 base
 // flags and its twilio_api_v2010.json (phone-numbers:buy flags). Read statically,

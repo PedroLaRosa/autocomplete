@@ -1,4 +1,4 @@
-// lima v2.3.0 (GitHub tag lima-vm/lima v2.3.0, same as Homebrew core lima 2.3.0, 2026-11-20).
+// lima v2.3.0 (GitHub tag lima-vm/lima v2.3.0, same as Homebrew core lima 2.3.0, 2026-12-04).
 // Source: static read of the cmd/lima shell wrapper script at tag v2.3.0 (its -h/--help and -v/--version handling,
 // LIMA_INSTANCE/LIMA_SHELL/LIMA_WORKDIR/LIMACTL variables); not run, since executing cloned code is not allowed in this sandbox.
 const completionSpec: Fig.Spec = {

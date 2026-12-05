@@ -174,7 +174,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "batch-delete-bill-scenario-commitment-modification",
       description:
-        "Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and cannot model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate  BillScenarioCommitmentModificationAction of  BatchCreateBillScenarioCommitmentModification operation.   The BatchDeleteBillScenarioCommitmentModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioCommitmentModification in your policies",
+        "Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and can't model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate  BillScenarioCommitmentModificationAction of  BatchCreateBillScenarioCommitmentModification operation.   The BatchDeleteBillScenarioCommitmentModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioCommitmentModification in your policies",
       options: [
         {
           name: "--bill-scenario-id",
@@ -222,7 +222,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "batch-delete-bill-scenario-usage-modification",
       description:
-        "Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateBillScenarioUsageModification.   The BatchDeleteBillScenarioUsageModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioUsageModification in your policies",
+        "Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateBillScenarioUsageModification.   The BatchDeleteBillScenarioUsageModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioUsageModification in your policies",
       options: [
         {
           name: "--bill-scenario-id",
@@ -270,7 +270,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "batch-delete-workload-estimate-usage",
       description:
-        "Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateWorkloadEstimateUsage.   The BatchDeleteWorkloadEstimateUsage operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteWorkloadEstimateUsage in your policies",
+        "Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateWorkloadEstimateUsage.   The BatchDeleteWorkloadEstimateUsage operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteWorkloadEstimateUsage in your policies",
       options: [
         {
           name: "--workload-estimate-id",
@@ -553,7 +553,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--group-sharing-preference",
           description:
-            "The setting for the reserved instance and savings plan group sharing used in this estimate",
+            "The setting for the reserved instance and savings plans group sharing used in this estimate",
           args: {
             name: "string",
             suggestions: ["OPEN", "PRIORITIZED", "RESTRICTED"],
@@ -616,7 +616,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--rate-type",
-          description: "The type of pricing rates to use for the estimate",
+          description:
+            "The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS",
           args: {
             name: "string",
             suggestions: [
@@ -855,6 +856,59 @@ const completionSpec: Fig.Spec = {
       name: "get-preferences",
       description: "Retrieves the current preferences for Pricing Calculator",
       options: [
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "get-usage-lines-estimated-cost",
+      description:
+        "Retrieves the estimated cost of a list of usage lines. Each usage line identifies a billing line by its service code, usage type, and operation, and includes the usage amount to price. The estimate is based on Amazon Web Services pricing data and the rate type you choose. It doesn't include taxes, and your actual charges depend on your usage.   The response includes the estimated cost of each usage line that was priced. It also includes each usage line that couldn't be priced, and the reason it couldn't be priced",
+      options: [
+        {
+          name: "--usage",
+          description:
+            "The usage lines that you want to estimate. You can include up to 500 usage lines in a request",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--rate-type",
+          description:
+            "The type of pricing rates to use to estimate the cost of the usage lines. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS",
+          args: {
+            name: "string",
+            suggestions: [
+              "BEFORE_DISCOUNTS",
+              "AFTER_DISCOUNTS",
+              "AFTER_DISCOUNTS_AND_COMMITMENTS",
+            ],
+          },
+        },
         {
           name: "--cli-input-json",
           description:
@@ -1974,7 +2028,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--group-sharing-preference",
           description:
-            "The setting for the reserved instance and savings plan group sharing used in this estimate",
+            "The setting for the reserved instance and savings plans group sharing used in this estimate",
           args: {
             name: "string",
             suggestions: ["OPEN", "PRIORITIZED", "RESTRICTED"],

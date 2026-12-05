@@ -1,4 +1,4 @@
-// GNU coreutils basenc v9.12 (coreutils NEWS + src/basenc.c at v9.12, 2026-11-19). Source: `basenc --help` (9.11)
+// GNU coreutils basenc v9.12 (coreutils NEWS + src/basenc.c at v9.12, 2026-12-04). Source: `basenc --help` (9.11)
 const completionSpec: Fig.Spec = {
   name: "basenc",
   description: "Encode/decode data and print to standard output",

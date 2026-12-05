@@ -158,6 +158,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--kms-key-identifier",
+          description:
+            "The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:   Key ARN   Alias ARN   If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--name",
           description:
             "The name of the MicroVM image. Must be unique within the AWS account",
@@ -1166,6 +1174,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--kms-key-identifier",
+          description:
+            "The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN. If you don't specify a key, your MicroVM uses an Amazon Web Services owned key",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--run-hook-payload",
           description:
             "Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes",
@@ -1478,6 +1494,14 @@ const completionSpec: Fig.Spec = {
             "Environment variables set in the MicroVM runtime environment",
           args: {
             name: "map",
+          },
+        },
+        {
+          name: "--kms-key-identifier",
+          description:
+            "The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:   Key ARN   Alias ARN   If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key",
+          args: {
+            name: "string",
           },
         },
         {

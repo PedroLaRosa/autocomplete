@@ -1,6 +1,7 @@
-// RubyGems v4.1.0 (rubygems-update gem on rubygems.org, released 2026-11-16, 2026-11-19). Source: read statically, not executed:
-// lib/rubygems/command_manager.rb, commands/*_command.rb, the shared option modules (local_remote_options, version_option, install_update_options,
-// cooldown_option, security_option, query_utils, gemcutter_utilities), command.rb (common options) and CHANGELOG.md from the rubygems-update-4.1.0 gem;
+// RubyGems v4.1.1 (rubygems-update gem on rubygems.org, released 2026-11-25, 2026-12-04). Source: the OptionParser of every command in
+// Gem::CommandManager, dumped by loading lib/ from the rubygems-update-4.1.1 gem (identical to 4.1.0), plus lib/rubygems/command_manager.rb,
+// commands/*_command.rb, the shared option modules (local_remote_options, version_option, install_update_options, cooldown_option,
+// security_option, query_utils, gemcutter_utilities), command.rb (common options) and CHANGELOG.md;
 // generate_index options from the rubygems-generate_index 1.2.0 plugin gem (the command lives there now).
 // mirror and server are stubs for the rubygems-mirror / rubygems-server plugin gems and take no options in core.
 // Removed in 4.0: gem query, gem build -C. A short option defined by two groups is resolved by optparse in favour of the later one (-p is proxy, -h is help).

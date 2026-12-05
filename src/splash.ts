@@ -1,4 +1,4 @@
-// Splash CLI v4.2.0 (GitHub release rawnly/splash-cli tag 4.2.0, 2026-11-20). Source: Go/cobra sources (cmd/**/*.go, config/*.go) read statically at tag 4.2.0, plus its README usage; the binary was not run.
+// Splash CLI v4.2.0 (GitHub release rawnly/splash-cli tag 4.2.0, 2026-12-04). Source: Go/cobra sources (cmd/**/*.go, config/*.go) read statically at tag 4.2.0, plus its README usage; the binary was not run.
 // The old Node.js v3 CLI (npm splash-cli 3.4.x, subcommands dir/user and flags like --curated/--flip/--rotate) was replaced by this Go rewrite, so the v3 tree was dropped.
 // Notes: main (post-4.2.0, 2026-10) changes no commands or flags; `--scale` is declared but unused in the 4.2.0 source, so it has no value list; no generators (every run needs UNSPLASH_CLIENT_ID/SECRET and may hit the network).
 const noDescriptionsOption: Fig.Option = {

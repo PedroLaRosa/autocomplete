@@ -221,6 +221,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--instance-health-checks",
+          description:
+            "The instance health check settings for the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose. You can configure health monitoring, deep health checks, or both. You can't specify an empty object ({}). Instance health checks require Slurm version 26.05 or later",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--client-token",
           description:
             "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you",
@@ -1217,6 +1225,14 @@ const completionSpec: Fig.Spec = {
           name: "--node-lifecycle-actions",
           description:
             "The lifecycle actions to run on compute nodes in the compute node group. Use lifecycle actions to run custom scripts at defined stages of a compute node's lifecycle, such as when a compute node finishes bootstrapping or becomes ready to accept jobs",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--instance-health-checks",
+          description:
+            "The instance health check settings for the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose. You can configure health monitoring, deep health checks, or both. You can't specify an empty object ({}). Instance health checks require Slurm version 26.05 or later. The settings that you specify replace all of the current instance health check settings of the compute node group. Include every setting that you want to keep. If you omit this member, the current settings don't change. If you omit healthMonitoring or deepHealthChecks, that check is turned off. You can also turn off a check: set healthMonitoring.mode or deepHealthChecks.onStart.profile to NONE and omit its repairAction. When you change these settings, PCS drains and replaces the instances in the compute node group",
           args: {
             name: "structure",
           },

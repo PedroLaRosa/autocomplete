@@ -1,7 +1,7 @@
-// Fastly CLI v17.2.0 (git tag v17.2.0 of github.com/fastly/cli, 2026-11-19). Source: kingpin command and flag definitions in pkg/commands/** and pkg/app/run.go
-// at tag v17.2.0 (released 2026-11-17 per CHANGELOG.md), plus go-fastly v19.3.1 enum constants, read statically with a script.
-// The release binary was NOT run (execution was denied in this session), so the tree was not compared against `fastly help --format json` output.
-// Previous spec was v3.1.0. Deprecated top-level aliases (acl, backend, logging, ...) are hidden commands that mirror their `service ...` replacements.
+// Fastly CLI v17.3.0 (npm @fastly/cli dist-tag latest and Homebrew fastly.rb tag v17.3.0, 2026-12-04). Source: kingpin command and flag definitions in pkg/commands/** and pkg/app/run.go
+// at tag v17.3.0 (commit ad78ade, released 2026-12-03 per CHANGELOG.md; source from the Go module proxy), diffed against v17.2.0, plus go-fastly v19.4.1 enum constants, read statically with a script.
+// The release binary was NOT run (execution was denied in this session), so the tree was not compared against `fastly help --format json` output; a static walk of pkg/commands/commands.go gives 1008 command paths, all present here.
+// Deprecated top-level aliases (acl, backend, logging, ...) are hidden commands that mirror their `service ...` replacements.
 
 const jsonOption: Fig.Option = {
   name: ["-j", "--json"],
@@ -31,6 +31,25 @@ const versionOption: Fig.Option = {
   isRequired: true,
   args: {
     name: "version",
+  },
+};
+
+const draftVersionOption: Fig.Option = {
+  name: "--version",
+  description: "The number of a specific draft Fastly service version",
+  isRequired: true,
+  args: {
+    name: "version",
+  },
+};
+
+const sslEnablePqKexOption: Fig.Option = {
+  name: "--ssl-enable-pq-kex",
+  description:
+    "Whether to offer post-quantum key exchange for TLS 1.3 connections to this backend. CDN services only; Compute services offer it by default. Use default to follow the platform default (currently disabled) [default, true, false]",
+  args: {
+    name: "ssl-enable-pq-kex",
+    suggestions: ["default", "true", "false"],
   },
 };
 
@@ -1239,6 +1258,7 @@ const serviceBackendSubcommands: Fig.Subcommand[] = [
           name: "ssl-client-key",
         },
       },
+      sslEnablePqKexOption,
       {
         name: "--ssl-sni-hostname",
         description:
@@ -1566,6 +1586,7 @@ const serviceBackendSubcommands: Fig.Subcommand[] = [
           name: "ssl-client-key",
         },
       },
+      sslEnablePqKexOption,
       {
         name: "--ssl-sni-hostname",
         description:
@@ -16856,13 +16877,13 @@ const completionSpec: Fig.Spec = {
                 autocloneOption,
                 serviceIdOption,
                 serviceNameOption,
-                versionOption,
+                draftVersionOption,
               ],
             },
             {
               name: "unstage",
               description: "Unstage a Fastly service version",
-              options: [serviceIdOption, serviceNameOption, versionOption],
+              options: [serviceIdOption, serviceNameOption, draftVersionOption],
             },
             {
               name: "update",
@@ -16952,13 +16973,13 @@ const completionSpec: Fig.Spec = {
             autocloneOption,
             serviceIdOption,
             serviceNameOption,
-            versionOption,
+            draftVersionOption,
           ],
         },
         {
           name: "unstage",
           description: "Unstage a Fastly service version",
-          options: [serviceIdOption, serviceNameOption, versionOption],
+          options: [serviceIdOption, serviceNameOption, draftVersionOption],
         },
         {
           name: "update",

@@ -1,5 +1,9 @@
-// OpenAI Codex CLI, documented against codex-cli 0.166.0
-// (installed 0.160.0 `--help` tree + openai/codex clap sources at rust-v0.166.0)
+// OpenAI Codex CLI v0.174.0 (npm "latest", 2026-12-04). Source: `codex help`
+// on every command of the 0.174.0 linux-x64 binary (diffed against 0.166.0),
+// plus openai/codex clap sources at rust-v0.174.0 for hidden aliases, the
+// hidden execpolicy command, the macOS/Windows-only `app` command and the
+// per-OS `sandbox` flags. Internal hidden commands (tcp-tunnel,
+// git-credential, responses-api-proxy) are left out.
 
 const sandboxModes: Fig.Suggestion[] = [
   { name: "read-only", description: "Read files only; no writes or network" },
@@ -44,19 +48,39 @@ const strictConfigOption: Fig.Option = {
     "Error out when config.toml contains fields not recognized by this version",
 };
 
+const trustOption: Fig.Option = {
+  name: "--trust",
+  description:
+    "Save trust for this project and future chats, including MCP commands outside the sandbox",
+};
+
+// CloudOptions in codex-rs/utils/cli
+const cloudOptions: Fig.Option[] = [
+  { name: "--cloud", description: "Open the session on Codex Cloud" },
+  {
+    name: "--env",
+    description:
+      "Saved Cloud environment to use when starting a thread with --cloud",
+    dependsOn: ["--cloud"],
+    args: { name: "env_id" },
+  },
+];
+
 const jsonOption = (description: string): Fig.Option => ({
   name: "--json",
   description,
 });
 
+const remoteAddrArg: Fig.Arg = {
+  name: "addr",
+  suggestions: ["ws://", "wss://", "unix://"],
+};
+
 const remoteOptions: Fig.Option[] = [
   {
     name: "--remote",
     description: "Connect the TUI to a remote app server endpoint",
-    args: {
-      name: "addr",
-      suggestions: ["ws://", "wss://", "unix://"],
-    },
+    args: remoteAddrArg,
   },
   {
     name: "--remote-auth-token-env",
@@ -148,6 +172,7 @@ const sharedOptions: Fig.Option[] = [
 const tuiOptions: Fig.Option[] = [
   ...remoteOptions,
   strictConfigOption,
+  ...cloudOptions,
   ...sharedOptions,
   {
     name: ["-a", "--ask-for-approval"],
@@ -228,6 +253,18 @@ const persistent = (options: Fig.Option[]): Fig.Option[] =>
 
 // Options marked `global = true` inside `codex exec`
 const execPersistentOptions = persistent([
+  {
+    name: "--remote",
+    description:
+      "Connect to an existing app server (explicit --model and reasoning-effort overrides update the remote thread)",
+    args: remoteAddrArg,
+  },
+  {
+    name: "--remote-auth-token-env",
+    description:
+      "Environment variable containing the remote WebSocket bearer token",
+    args: { name: "env_var" },
+  },
   strictConfigOption,
   modelOption,
   dangerouslyBypassOption,
@@ -251,6 +288,7 @@ const execPersistentOptions = persistent([
     name: "--skip-git-repo-check",
     description: "Allow running Codex outside a Git repository",
   },
+  trustOption,
   {
     name: "--ephemeral",
     description: "Run without persisting session files to disk",
@@ -316,6 +354,16 @@ const execServerPersistentOptions = persistent([
     args: { name: "mode", suggestions: ["isolate", "inherit"] },
   },
   {
+    name: "--linux-sandbox-transparent-tcp",
+    description: "Route managed Linux sandbox TCP through the SOCKS proxy",
+  },
+  {
+    name: "--tcp-upstream-proxy",
+    description:
+      "Require this HTTP CONNECT proxy for raw TCP from the managed SOCKS listener",
+    args: { name: "host:port" },
+  },
+  {
     name: "--proxy-private-ips-via-upstream",
     description:
       "Allow permitted private IP destinations to use the configured upstream proxy",
@@ -344,6 +392,10 @@ const execServerPersistentOptions = persistent([
   {
     name: "--use-agent-identity-auth",
     description: "Use Agent Identity auth from CODEX_ACCESS_TOKEN",
+  },
+  {
+    name: "--registration-bearer-stdin",
+    description: "Read one registration bearer from stdin",
   },
   {
     name: "--executor-credential-stdin",
@@ -402,8 +454,13 @@ const completionSpec: Fig.Spec = {
     {
       name: "agents",
       description:
-        "Browse all agent sessions on the shared local app-server daemon",
+        "Open the agent command center to browse and switch sessions",
       options: [
+        ...cloudOptions,
+        {
+          name: "--no-daemon",
+          description: "Run the agents overview with an embedded app server",
+        },
         ...remoteOptions,
         {
           name: ["-C", "--cd"],
@@ -534,7 +591,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "review",
       description: "Run a code review non-interactively",
-      options: [strictConfigOption, ...reviewOptions],
+      options: [strictConfigOption, trustOption, ...reviewOptions],
       args: reviewPromptArg,
     },
     {
@@ -877,6 +934,11 @@ const completionSpec: Fig.Spec = {
       ],
       options: [
         {
+          name: "--startup-oauth",
+          description:
+            "Serve startup requirements and configuration-server OAuth requests over stdio",
+        },
+        {
           name: "--print-startup-config",
           description:
             "Validate configuration and print requirements as JSON without starting",
@@ -1021,6 +1083,11 @@ const completionSpec: Fig.Spec = {
         },
       ],
       options: [
+        {
+          name: "--transparent-tcp",
+          description:
+            "Route outbound TCP through the managed SOCKS proxy (Linux)",
+        },
         {
           name: "--sandbox-state-json",
           description: "Opaque JSON value from codex/sandbox-state to apply",
@@ -1426,6 +1493,17 @@ const completionSpec: Fig.Spec = {
           name: "--concurrent-requests",
           description: "Maximum concurrent requests per connection",
           args: { name: "count", default: "1" },
+        },
+        {
+          name: "--chatgpt-token-stdin",
+          description:
+            "Read a ChatGPT access token from stdin for HTTPS registration",
+        },
+        {
+          name: "--chatgpt-account-id",
+          description:
+            "ChatGPT account ID (must match the token's account claim when present)",
+          args: { name: "id" },
         },
         {
           name: "--listen",

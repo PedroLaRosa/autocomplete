@@ -1,4 +1,4 @@
-// dprint v0.65.0 (GitHub tag 0.65.0 of dprint/dprint, 2026-11-19). Source: static read of crates/dprint/src/arg_parser.rs (clap definitions) and website/src/cli.md at tag 0.65.0; the binary was not run.
+// dprint v0.66.1 (crates.io max_stable_version, matching Homebrew and npm, 2026-12-04). Source: static read of crates/dprint/src/arg_parser.rs (clap definitions), crates/dprint/src/incremental/mode.rs and website/src/cli.md at GitHub tag 0.66.1 of dprint/dprint; the binary was not run.
 // Windows-only hidden installer commands are left out.
 const helpSubcommand: Fig.Subcommand = {
   name: "help",
@@ -208,7 +208,24 @@ const incrementalOption: Fig.Option = {
   requiresSeparator: true,
   args: {
     name: "incremental",
-    suggestions: ["true", "false"],
+    suggestions: [
+      {
+        name: "true",
+        description:
+          "Default. Uses `metadata` on macOS except on a CI and `content` everywhere else, or the mode set in the configuration file",
+      },
+      { name: "false", description: "Formats every file" },
+      {
+        name: "content",
+        description:
+          "Opens every file and compares its content. Use this where file metadata isn't reliable (ex. some network drives)",
+      },
+      {
+        name: "metadata",
+        description:
+          "Skips opening files whose metadata (size, modified time, and change time) has not changed",
+      },
+    ],
     isOptional: true,
   },
 };
@@ -428,6 +445,14 @@ const completionSpec: Fig.Spec = {
       icon: "⤴️",
       description: "Upgrades the dprint executable",
       priority: 55,
+      args: {
+        // Conflicts with --minimum-dependency-age, which only picks the latest version
+        name: "version",
+        description:
+          "Version to install, which may be older than the current one. Defaults to the latest version",
+        isOptional: true,
+      },
+      options: minimumDependencyAgeOptions,
     },
     {
       name: "completions",

@@ -1,9 +1,10 @@
-// Rollup v4.68.7 (npm latest and GitHub tag v4.68.7, verified 2026-11-20).
-// Source: cli/help.md, cli/cli.ts, src/utils/options/mergeOptions.ts and
-// docs/command-line-interface at the v4.68.7 tag, plus the CLI rows (flags,
-// presets, enums) of docs/configuration-options that help.md omits (--jsx.*,
-// --treeshake presets, --experimental*, --virtualDirname,
-// --preserveEntrySignatures). Read statically, not run.
+// Rollup v4.70.0 (npm "latest" and the v4.70.0 tarball, 2026-12-04). Source:
+// the help text in the shipped dist/bin/rollup, cli/cli.ts,
+// src/utils/options/mergeOptions.ts and docs/command-line-interface at the
+// v4.70.0 tag, plus the CLI rows (flags, presets, enums) of
+// docs/configuration-options that the help omits (--jsx.*, --treeshake
+// presets, --experimental*, --virtualDirname, --preserveEntrySignatures,
+// config-file flags). Read statically, not run.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 const watchHooks: Fig.Option[] = [
@@ -79,6 +80,7 @@ const completionSpec: Fig.Spec = {
         name: "filename",
         description: "Input (alternative to <entry file>)",
         template: "filepaths",
+        suggestions: [{ name: "-", description: "Read the entry from stdin" }],
       },
     },
     {

@@ -1,9 +1,9 @@
-// Hardhat v3.22.0 (npm "latest" dist-tag, 2026-11-19). Source: the hardhat@3.22.0 npm tarball, read statically (not
-// executed): task and global option definitions in src/internal/builtin-plugins/*/index.ts and
-// src/internal/builtin-global-options.ts, argument parsing in src/internal/cli/parser.ts, templates/.
+// Hardhat v3.24.0 (npm "latest" dist-tag, 2026-12-04). Source: the hardhat@3.24.0 npm tarball, read statically (not
+// executed) and diffed against 3.22.0: task and global option definitions in src/internal/builtin-plugins/*/index.ts
+// and src/internal/builtin-global-options.ts, argument parsing in src/internal/cli/parser.ts, templates/, CHANGELOG.
 // Only tasks of the core package are covered. Tasks added by plugins (ignition, verify, keystore, test nodejs,
-// test mocha, ...) are not. The Hardhat 2 only tasks (accounts, check, help) and global options (--emoji,
-// --max-memory, --verbose) were removed. The Hardhat 2 line (dist-tag hh2, 2.29.2) is no longer described.
+// test mocha, ...) are not, nor are the unreleased, unwired hhu/utils tasks or the hidden test solidity options.
+// The Hardhat 2 line (dist-tag hh2, 2.30.0) is not described.
 
 const buildOptions: Fig.Option[] = [
   {

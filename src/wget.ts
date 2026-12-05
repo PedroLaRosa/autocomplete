@@ -1,4 +1,4 @@
-// GNU Wget v1.25.0 (latest stable: gitlab.com/gnuwget/wget tag v1.25.0 / Homebrew formula, 2026-11-20).
+// GNU Wget v1.25.0 (latest stable: gitlab.com/gnuwget/wget tag v1.25.0 / Homebrew formula, 2026-12-04).
 // Source: read statically, not run. src/main.c option table + print_help() and doc/wget.texi at tag v1.25.0
 // (the 1.21.4 `wget --help` shipped in Ubuntu was only used to cross-check). Options that exist only in some
 // builds (c-ares: --dns-servers/--bind-dns-address, Metalink, OpenSSL/LibreSSL --random-file, HAVE_DEBUG -d) are

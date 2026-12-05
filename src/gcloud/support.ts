@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -22,7 +22,7 @@ const optAccount: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -32,7 +32,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -53,7 +53,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -73,18 +73,9 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
-    description: "String",
-  },
-};
-
-const optLocation: Fig.Option = {
-  name: "--location",
-  description: "The location name",
-  args: {
-    name: "LOCATION",
     description: "String",
   },
 };
@@ -93,6 +84,15 @@ const optLogHttp: Fig.Option = {
   name: "--log-http",
   description:
     "Log all HTTP server requests and responses to stderr. Overrides the default *core/log_http* property value for this command invocation",
+};
+
+const optOrganization: Fig.Option = {
+  name: "--organization",
+  description: "The organization id of the supportEventSubscription resource",
+  args: {
+    name: "ORGANIZATION",
+    description: "String",
+  },
 };
 
 const optProject: Fig.Option = {
@@ -130,7 +130,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -139,235 +139,62 @@ const optVerbosity: Fig.Option = {
 };
 
 const completionSpec: Fig.Spec = {
-  name: "telco-automation",
-  description: "Manage Telco Automation resources",
+  name: "support",
+  description: "Manage Support resources",
   subcommands: [
     {
-      name: "operations",
-      description: "Command group for working with telco automation operations",
-      subcommands: [
-        {
-          name: "describe",
-          description:
-            "Get description of a long-running telco automation operation",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation,
-            optLogHttp,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "OPERATION",
-            description:
-              "ID of the operation or fully qualified identifier for the operation",
-          },
-        },
-        {
-          name: "wait",
-          description:
-            "Poll long-running telco automation operation until it completes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation,
-            optLogHttp,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "OPERATION",
-            description:
-              "ID of the operation or fully qualified identifier for the operation",
-          },
-        },
-      ],
-      options: [
-        optAccessTokenFile,
-        optAccount,
-        optBillingProject,
-        optConfiguration,
-        optFlagsFile,
-        optFlatten,
-        optFormat,
-        {
-          name: "--help",
-          description: "Display detailed help",
-        },
-        optImpersonateServiceAccount,
-        optLogHttp,
-        optProject,
-        optQuiet,
-        optTraceToken,
-        optUserOutputEnabled,
-        optVerbosity,
-      ],
-    },
-    {
-      name: "orchestration-cluster",
-      description: "Manage telco automation orchestration cluster instances",
+      name: "support-event-subscriptions",
+      description: "Manage Support Event Subscription resources",
       subcommands: [
         {
           name: "create",
-          description: "Create a telco automation orchestration cluster",
+          description: "Create a support event subscription",
           options: [
             optAccessTokenFile,
             optAccount,
-            {
-              name: "--async",
-              description:
-                "Return immediately, without waiting for the operation in progress to complete",
-            },
             optBillingProject,
-            {
-              name: "--cidr-blocks",
-              description:
-                "Master Authorized Network that supports multiple CIDR blocks. Allows access to the k8s master from multiple blocks",
-              args: {
-                name: "CIDR_BLOCKS",
-              },
-            },
-            {
-              name: "--cluster-cidr-block",
-              description:
-                "IP address range for the cluster pod IPs. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. /14) to have a range chosen with a specific netmask. Set to a CIDR notation (e.g. 10.96.0.0/14) from the RFC-1918 private networks (e.g. 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) to pick a specific range to use",
-              args: {
-                name: "CLUSTER_CIDR_BLOCK",
-                description: "String",
-              },
-            },
-            {
-              name: "--cluster-named-range",
-              description:
-                "Name of the existing secondary range in the cluster's subnetwork to use for pod IP addresses. Alternatively, cluster_cidr_block can be used to automatically create a GKE-managed one",
-              args: {
-                name: "CLUSTER_NAMED_RANGE",
-                description: "String",
-              },
-            },
             optConfiguration,
             optFlagsFile,
             optFlatten,
             optFormat,
             {
-              name: "--full-management-config",
-              description:
-                "This parameter is to marked true only if the management configuration arguments which are provided, belong to full (Autopilot) cluster management",
-            },
-            {
               name: "--help",
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation,
             optLogHttp,
             {
-              name: "--master-ipv4-cidr-block",
-              description: "/28 network that the control plane will use",
-              args: {
-                name: "MASTER_IPV4_CIDR_BLOCK",
-                description: "String",
-              },
-            },
-            {
-              name: "--network",
-              description:
-                "Name of the VPC Network to put the GKE cluster and nodes in. The VPC will be created if it doesn't exist",
+              name: "--organization",
+              description: "Organization ID for the support event subscription",
               priority: 100,
               args: {
-                name: "NETWORK",
+                name: "ORGANIZATION",
                 description: "String",
               },
-            },
-            {
-              name: "--no-async",
-              description:
-                "Return immediately, without waiting for the operation in progress to complete",
-              hidden: true,
-            },
-            {
-              name: "--no-full-management-config",
-              description:
-                "This parameter is to marked true only if the management configuration arguments which are provided, belong to full (Autopilot) cluster management",
-              hidden: true,
             },
             optProject,
+            {
+              name: "--pub-sub-topic",
+              description:
+                "The name of the Pub/Sub topic to publish notifications to. Format: projects/{project}/topics/{topic}",
+              priority: 100,
+              args: {
+                name: "PUB_SUB_TOPIC",
+                description: "String",
+              },
+            },
             optQuiet,
-            {
-              name: "--services-cidr-block",
-              description:
-                "IP address range for the cluster service IPs. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. /14) to have a range chosen with a specific netmask. Set to a CIDR notation (e.g. 10.96.0.0/14) from the RFC-1918 private networks (e.g. 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) to pick a specific range to use",
-              args: {
-                name: "SERVICES_CIDR_BLOCK",
-                description: "String",
-              },
-            },
-            {
-              name: "--services-named-range",
-              description:
-                "Name of the existing secondary range in the cluster's subnetwork to use for service ClusterIPs. Alternatively, services_cidr_block can be used to automatically create a GKE-managed one",
-              args: {
-                name: "SERVICES_NAMED_RANGE",
-                description: "String",
-              },
-            },
-            {
-              name: "--subnet",
-              description:
-                "Specifies the subnet that the interface will be part of. Network key must be specified and the subnet must be a subnetwork of the specified network",
-              args: {
-                name: "SUBNET",
-                description: "String",
-              },
-            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
           ],
-          args: {
-            name: "ORCHESTRATION_CLUSTER",
-            description:
-              "ID of the Orchestration Cluster or fully qualified identifier for the Orchestration Cluster",
-          },
         },
         {
           name: "delete",
-          description: "Delete a telco automation orchestration cluster",
+          description: "Delete supportEventSubscriptions",
           options: [
             optAccessTokenFile,
             optAccount,
-            {
-              name: "--async",
-              description:
-                "Return immediately, without waiting for the operation in progress to complete",
-            },
             optBillingProject,
             optConfiguration,
             optFlagsFile,
@@ -378,14 +205,8 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation,
             optLogHttp,
-            {
-              name: "--no-async",
-              description:
-                "Return immediately, without waiting for the operation in progress to complete",
-              hidden: true,
-            },
+            optOrganization,
             optProject,
             optQuiet,
             optTraceToken,
@@ -393,14 +214,14 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
           args: {
-            name: "ORCHESTRATION_CLUSTER",
+            name: "SUPPORT_EVENT_SUBSCRIPTION",
             description:
-              "ID of the Orchestration Cluster or fully qualified identifier for the Orchestration Cluster",
+              "ID of the supportEventSubscription or fully qualified identifier for the supportEventSubscription",
           },
         },
         {
           name: "describe",
-          description: "Show details about the orchestration cluster",
+          description: "Describe supportEventSubscriptions",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -414,8 +235,8 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation,
             optLogHttp,
+            optOrganization,
             optProject,
             optQuiet,
             optTraceToken,
@@ -423,14 +244,44 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
           args: {
-            name: "ORCHESTRATION_CLUSTER",
+            name: "SUPPORT_EVENT_SUBSCRIPTION",
             description:
-              "ID of the Orchestration Cluster or fully qualified identifier for the Orchestration Cluster",
+              "ID of the supportEventSubscription or fully qualified identifier for the supportEventSubscription",
+          },
+        },
+        {
+          name: "expunge",
+          description: "Expunge supportEventSubscriptions",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "SUPPORT_EVENT_SUBSCRIPTION",
+            description:
+              "ID of the supportEventSubscription or fully qualified identifier for the supportEventSubscription",
           },
         },
         {
           name: "list",
-          description: "List telco automation orchestration clusters",
+          description: "List supportEventSubscriptions",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -461,22 +312,28 @@ const completionSpec: Fig.Spec = {
                 name: "LIMIT",
               },
             },
-            {
-              name: "--location",
-              description:
-                "ID of the location or fully qualified identifier for the location",
-              priority: 100,
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
             optLogHttp,
+            {
+              name: "--no-show-deleted",
+              description:
+                "Whether to show deleted subscriptions. By default, deleted subscriptions are not returned",
+              hidden: true,
+            },
             {
               name: "--no-uri",
               description:
                 "Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. If this flag is used with *--format*, the formatting is applied on this URI list. To display URIs alongside other keys instead, use the *uri()* transform",
               hidden: true,
+            },
+            {
+              name: "--organization",
+              description:
+                "ID of the organization or fully qualified identifier for the organization",
+              priority: 100,
+              args: {
+                name: "ORGANIZATION",
+                description: "String",
+              },
             },
             {
               name: "--page-size",
@@ -488,6 +345,11 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
+            {
+              name: "--show-deleted",
+              description:
+                "Whether to show deleted subscriptions. By default, deleted subscriptions are not returned",
+            },
             {
               name: "--sort-by",
               description:
@@ -506,6 +368,75 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+        {
+          name: "undelete",
+          description: "Undelete supportEventSubscriptions",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "SUPPORT_EVENT_SUBSCRIPTION",
+            description:
+              "ID of the supportEventSubscription or fully qualified identifier for the supportEventSubscription",
+          },
+        },
+        {
+          name: "update",
+          description: "Update supportEventSubscriptions",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optOrganization,
+            optProject,
+            {
+              name: "--pub-sub-topic",
+              description:
+                "The name of the Pub/Sub topic to publish notifications to. Format: projects/{project}/topics/{topic}",
+              args: {
+                name: "PUB_SUB_TOPIC",
+                description: "String",
+              },
+            },
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "SUPPORT_EVENT_SUBSCRIPTION",
+            description:
+              "ID of the supportEventSubscription or fully qualified identifier for the supportEventSubscription",
+          },
         },
       ],
       options: [

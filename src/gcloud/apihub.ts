@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -16,6 +16,17 @@ const optAccount: Fig.Option = {
   args: {
     name: "ACCOUNT",
     description: "String",
+  },
+};
+
+const optAddDeployments: Fig.Option = {
+  name: "--add-deployments",
+  description:
+    "IDs of the deployments or fully qualified identifiers for the deployments",
+  priority: 100,
+  args: {
+    name: "ADD_DEPLOYMENTS",
+    description: "List",
   },
 };
 
@@ -55,7 +66,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -67,13 +78,29 @@ const optClearAttributes: Fig.Option = {
   description: "Clear attributes value and set to empty map",
 };
 
+const optClearDeployments: Fig.Option = {
+  name: "--clear-deployments",
+  description: "Clear deployments value and set to empty list",
+};
+
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
+  },
+};
+
+const optDeployments: Fig.Option = {
+  name: "--deployments",
+  description:
+    "IDs of the deployments or fully qualified identifiers for the deployments",
+  priority: 100,
+  args: {
+    name: "DEPLOYMENTS",
+    description: "List",
   },
 };
 
@@ -110,7 +137,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -130,7 +157,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -293,6 +320,12 @@ const optNoClearAttributes: Fig.Option = {
   hidden: true,
 };
 
+const optNoClearDeployments: Fig.Option = {
+  name: "--no-clear-deployments",
+  description: "Clear deployments value and set to empty list",
+  hidden: true,
+};
+
 const optNoUri: Fig.Option = {
   name: "--no-uri",
   description:
@@ -344,6 +377,17 @@ const optRemoveAttributes: Fig.Option = {
   },
 };
 
+const optRemoveDeployments: Fig.Option = {
+  name: "--remove-deployments",
+  description:
+    "IDs of the deployments or fully qualified identifiers for the deployments",
+  priority: 100,
+  args: {
+    name: "REMOVE_DEPLOYMENTS",
+    description: "List",
+  },
+};
+
 const optSortBy: Fig.Option = {
   name: "--sort-by",
   description:
@@ -379,11 +423,29 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
     suggestions: ["debug", "info", "warning", "error", "critical", "none"],
+  },
+};
+
+const optVersion: Fig.Option = {
+  name: "--version",
+  description: "The version id of the operation resource",
+  args: {
+    name: "VERSION",
+    description: "String",
+  },
+};
+
+const optVersion2: Fig.Option = {
+  name: "--version",
+  description: "The version id of the spec resource",
+  args: {
+    name: "VERSION",
+    description: "String",
   },
 };
 
@@ -1321,6 +1383,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--add-service-type-enum-values",
+              description:
+                "Add new value to service_type_enum_values list. The attribute values in case attribute data type is enum",
+              args: {
+                name: "ADD_SERVICE_TYPE_ENUM_VALUES",
+              },
+            },
+            {
               name: "--add-target-user-enum-values",
               description:
                 "Add new value to target_user_enum_values list. The attribute values in case attribute data type is enum",
@@ -1605,6 +1675,16 @@ const completionSpec: Fig.Spec = {
               description: "Clear selected_version value and set to null",
             },
             {
+              name: "--clear-service-type",
+              description:
+                "Set googleCloudApihubV1Api.serviceType back to default value",
+            },
+            {
+              name: "--clear-service-type-enum-values",
+              description:
+                "Clear service_type_enum_values value and set to empty list",
+            },
+            {
               name: "--clear-target-user",
               description:
                 "Set googleCloudApihubV1Api.targetUser back to default value",
@@ -1794,6 +1874,18 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-clear-service-type",
+              description:
+                "Set googleCloudApihubV1Api.serviceType back to default value",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-service-type-enum-values",
+              description:
+                "Clear service_type_enum_values value and set to empty list",
+              hidden: true,
+            },
+            {
               name: "--no-clear-target-user",
               description:
                 "Set googleCloudApihubV1Api.targetUser back to default value",
@@ -1884,6 +1976,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--remove-service-type-enum-values",
+              description:
+                "Remove existing value from service_type_enum_values list. The attribute values in case attribute data type is enum",
+              args: {
+                name: "REMOVE_SERVICE_TYPE_ENUM_VALUES",
+              },
+            },
+            {
               name: "--remove-target-user-enum-values",
               description:
                 "Remove existing value from target_user_enum_values list. The attribute values in case attribute data type is enum",
@@ -1907,6 +2007,14 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "SELECTED_VERSION",
                 description: "String",
+              },
+            },
+            {
+              name: "--service-type-enum-values",
+              description:
+                "Set service_type_enum_values to new value. The attribute values in case attribute data type is enum",
+              args: {
+                name: "SERVICE_TYPE_ENUM_VALUES",
               },
             },
             {
@@ -2091,16 +2199,7 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optConfiguration,
-                {
-                  name: "--deployments",
-                  description:
-                    "IDs of the deployments or fully qualified identifiers for the deployments",
-                  priority: 100,
-                  args: {
-                    name: "DEPLOYMENTS",
-                    description: "List",
-                  },
-                },
+                optDeployments,
                 {
                   name: "--description",
                   description: "The description of the version",
@@ -2333,6 +2432,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optBillingProject,
                     optConfiguration,
+                    optDeployments,
                     {
                       name: "--details-deprecated",
                       description:
@@ -2392,7 +2492,15 @@ const completionSpec: Fig.Spec = {
                       },
                     },
                     optImpersonateServiceAccount,
-                    optLocation10,
+                    {
+                      name: "--location",
+                      description:
+                        "For resources [operation, deployments], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+                      args: {
+                        name: "LOCATION",
+                        description: "String",
+                      },
+                    },
                     optLogHttp,
                     {
                       name: "--mcp-tool-annotations-additional-hints",
@@ -2504,6 +2612,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "OPERATION",
@@ -2535,6 +2644,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "OPERATION",
@@ -2566,6 +2676,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "OPERATION",
@@ -2603,6 +2714,16 @@ const completionSpec: Fig.Spec = {
                     optUri,
                     optUserOutputEnabled,
                     optVerbosity,
+                    {
+                      name: "--version",
+                      description:
+                        "ID of the version or fully qualified identifier for the version",
+                      priority: 100,
+                      args: {
+                        name: "VERSION",
+                        description: "String",
+                      },
+                    },
                   ],
                 },
                 {
@@ -2611,6 +2732,7 @@ const completionSpec: Fig.Spec = {
                   options: [
                     optAccessTokenFile,
                     optAccount,
+                    optAddDeployments,
                     optApi,
                     {
                       name: "--attributes",
@@ -2622,6 +2744,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optBillingProject,
                     optClearAttributes,
+                    optClearDeployments,
                     {
                       name: "--clear-details",
                       description:
@@ -2633,6 +2756,7 @@ const completionSpec: Fig.Spec = {
                         "Clear mcp_tool_annotations_additional_hints value and set to empty map",
                     },
                     optConfiguration,
+                    optDeployments,
                     {
                       name: "--details-deprecated",
                       description:
@@ -2692,7 +2816,15 @@ const completionSpec: Fig.Spec = {
                       },
                     },
                     optImpersonateServiceAccount,
-                    optLocation10,
+                    {
+                      name: "--location",
+                      description:
+                        "For resources [operation, deployments], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+                      args: {
+                        name: "LOCATION",
+                        description: "String",
+                      },
+                    },
                     optLogHttp,
                     {
                       name: "--mcp-tool-annotations-additional-hints",
@@ -2773,6 +2905,7 @@ const completionSpec: Fig.Spec = {
                       },
                     },
                     optNoClearAttributes,
+                    optNoClearDeployments,
                     {
                       name: "--no-clear-details",
                       description:
@@ -2811,6 +2944,7 @@ const completionSpec: Fig.Spec = {
                     optProject,
                     optQuiet,
                     optRemoveAttributes,
+                    optRemoveDeployments,
                     {
                       name: "--remove-mcp-tool-annotations-additional-hints",
                       description:
@@ -2839,6 +2973,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "OPERATION",
@@ -2907,6 +3042,7 @@ const completionSpec: Fig.Spec = {
                         description: "String",
                       },
                     },
+                    optDeployments,
                     {
                       name: "--display-name",
                       description:
@@ -2980,7 +3116,15 @@ const completionSpec: Fig.Spec = {
                         name: "LINT_RESPONSE_SUMMARY",
                       },
                     },
-                    optLocation13,
+                    {
+                      name: "--location",
+                      description:
+                        "For resources [spec, deployments], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+                      args: {
+                        name: "LOCATION",
+                        description: "String",
+                      },
+                    },
                     optLogHttp,
                     {
                       name: "--parsing-mode",
@@ -3044,6 +3188,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",
@@ -3075,6 +3220,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",
@@ -3106,6 +3252,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",
@@ -3153,6 +3300,15 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    {
+                      name: "--version",
+                      description: "The version ID",
+                      priority: 100,
+                      args: {
+                        name: "VERSION",
+                        description: "String",
+                      },
+                    },
                   ],
                   args: {
                     name: "SPEC",
@@ -3183,6 +3339,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",
@@ -3220,6 +3377,16 @@ const completionSpec: Fig.Spec = {
                     optUri,
                     optUserOutputEnabled,
                     optVerbosity,
+                    {
+                      name: "--version",
+                      description:
+                        "ID of the version or fully qualified identifier for the version",
+                      priority: 100,
+                      args: {
+                        name: "VERSION",
+                        description: "String",
+                      },
+                    },
                   ],
                 },
                 {
@@ -3228,6 +3395,7 @@ const completionSpec: Fig.Spec = {
                   options: [
                     optAccessTokenFile,
                     optAccount,
+                    optAddDeployments,
                     {
                       name: "--add-lint-response-issues",
                       description:
@@ -3268,6 +3436,7 @@ const completionSpec: Fig.Spec = {
                       description:
                         "Set googleCloudApihubV1Spec.contents back to default value",
                     },
+                    optClearDeployments,
                     {
                       name: "--clear-documentation",
                       description:
@@ -3315,6 +3484,7 @@ const completionSpec: Fig.Spec = {
                         description: "String",
                       },
                     },
+                    optDeployments,
                     {
                       name: "--display-name",
                       description:
@@ -3383,7 +3553,15 @@ const completionSpec: Fig.Spec = {
                         name: "LINT_RESPONSE_SUMMARY",
                       },
                     },
-                    optLocation13,
+                    {
+                      name: "--location",
+                      description:
+                        "For resources [spec, deployments], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+                      args: {
+                        name: "LOCATION",
+                        description: "String",
+                      },
+                    },
                     optLogHttp,
                     optNoClearAttributes,
                     {
@@ -3392,6 +3570,7 @@ const completionSpec: Fig.Spec = {
                         "Set googleCloudApihubV1Spec.contents back to default value",
                       hidden: true,
                     },
+                    optNoClearDeployments,
                     {
                       name: "--no-clear-documentation",
                       description:
@@ -3440,6 +3619,7 @@ const completionSpec: Fig.Spec = {
                     optProject,
                     optQuiet,
                     optRemoveAttributes,
+                    optRemoveDeployments,
                     {
                       name: "--remove-lint-response-issues",
                       description:
@@ -3519,6 +3699,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",
@@ -3605,16 +3786,7 @@ const completionSpec: Fig.Spec = {
                     name: "ADD_COMPLIANCE_ENUM_VALUES",
                   },
                 },
-                {
-                  name: "--add-deployments",
-                  description:
-                    "IDs of the deployments or fully qualified identifiers for the deployments",
-                  priority: 100,
-                  args: {
-                    name: "ADD_DEPLOYMENTS",
-                    description: "List",
-                  },
-                },
+                optAddDeployments,
                 {
                   name: "--add-lifecycle-enum-values",
                   description:
@@ -3654,10 +3826,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Clear compliance_enum_values value and set to empty list",
                 },
-                {
-                  name: "--clear-deployments",
-                  description: "Clear deployments value and set to empty list",
-                },
+                optClearDeployments,
                 {
                   name: "--clear-documentation",
                   description:
@@ -3714,16 +3883,7 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optConfiguration,
-                {
-                  name: "--deployments",
-                  description:
-                    "IDs of the deployments or fully qualified identifiers for the deployments",
-                  priority: 100,
-                  args: {
-                    name: "DEPLOYMENTS",
-                    description: "List",
-                  },
-                },
+                optDeployments,
                 {
                   name: "--description",
                   description: "The description of the version",
@@ -3819,11 +3979,7 @@ const completionSpec: Fig.Spec = {
                     "Clear compliance_enum_values value and set to empty list",
                   hidden: true,
                 },
-                {
-                  name: "--no-clear-deployments",
-                  description: "Clear deployments value and set to empty list",
-                  hidden: true,
-                },
+                optNoClearDeployments,
                 {
                   name: "--no-clear-documentation",
                   description:
@@ -3867,16 +4023,7 @@ const completionSpec: Fig.Spec = {
                     name: "REMOVE_COMPLIANCE_ENUM_VALUES",
                   },
                 },
-                {
-                  name: "--remove-deployments",
-                  description:
-                    "IDs of the deployments or fully qualified identifiers for the deployments",
-                  priority: 100,
-                  args: {
-                    name: "REMOVE_DEPLOYMENTS",
-                    description: "List",
-                  },
-                },
+                optRemoveDeployments,
                 {
                   name: "--remove-lifecycle-enum-values",
                   description:
@@ -5044,6 +5191,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--source-revision",
+              description:
+                "A revision identifier for the underlying gateway configuration that this deployment serves. For Apigee gateway variants, this is typically the proxy revision number populated automatically when the deployment is discovered",
+              args: {
+                name: "SOURCE_REVISION",
+                description: "String",
+              },
+            },
+            {
               name: "--source-uri-enum-values",
               description:
                 "Required, The attribute values in case attribute data type is enum",
@@ -5603,6 +5759,15 @@ const completionSpec: Fig.Spec = {
                 "The project to which the deployment belongs. For Google Cloud gateways, this will refer to the project identifier. For others like Edge/OPDK, this will refer to the org identifier",
               args: {
                 name: "SOURCE_PROJECT",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-revision",
+              description:
+                "A revision identifier for the underlying gateway configuration that this deployment serves. For Apigee gateway variants, this is typically the proxy revision number populated automatically when the deployment is discovered",
+              args: {
+                name: "SOURCE_REVISION",
                 description: "String",
               },
             },
@@ -6348,6 +6513,130 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "locations",
+      description: "Location-scoped operations for API Hub",
+      subcommands: [
+        {
+          name: "configure-and-deploy-server",
+          description: "Configure and deploy an API Hub server",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--apigee-x-environment",
+              description:
+                "The specific Apigee X environment where the server will be deployed",
+              priority: 100,
+              args: {
+                name: "APIGEE_X_ENVIRONMENT",
+                description: "String",
+              },
+            },
+            {
+              name: "--apigee-x-proxy",
+              description:
+                'Name identifying the proxy resource in Apigee X. Standard alphanumeric format (e.g. "mcp-discovery-server")',
+              priority: 100,
+              args: {
+                name: "APIGEE_X_PROXY",
+                description: "String",
+              },
+            },
+            {
+              name: "--apigee-x-proxy-description",
+              description:
+                "Description for the deployed proxy revision in Apigee X",
+              args: {
+                name: "APIGEE_X_PROXY_DESCRIPTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--apigee-x-proxy-display-name",
+              description:
+                "Display name for the deployed proxy revision in Apigee X",
+              args: {
+                name: "APIGEE_X_PROXY_DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--apigee-x-target-project",
+              description:
+                "The runtime project that hosts the Apigee X organization. This must be one of the runtime projects attached to the API Hub host project",
+              priority: 100,
+              args: {
+                name: "APIGEE_X_TARGET_PROJECT",
+                description: "String",
+              },
+            },
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--mcp-tools",
+              description:
+                "A tool to expose on the MCP server. Repeatable. Each value is a comma-separated dict with keys:",
+              isRepeatable: true,
+              args: {
+                name: "MCP_TOOLS",
+              },
+            },
+            {
+              name: "--mcp-tools-from-file",
+              description:
+                "Path to a YAML or JSON file containing a list of MCP tools. Each list item maps 1:1 to a tool, with keys:",
+              args: {
+                name: "MCP_TOOLS_FROM_FILE",
+                description: "String",
+                template: "filepaths",
+              },
+            },
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "LOCATION",
+            description:
+              "ID of the location or fully qualified identifier for the location",
+          },
         },
       ],
       options: [

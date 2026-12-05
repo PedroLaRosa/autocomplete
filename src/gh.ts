@@ -1,6 +1,8 @@
-// GitHub CLI v2.103.3 (2026-10-26). Source: `gh help reference` + `--help` on
-// every subcommand. Installed extensions (dash, enhance, notify, stack) and the
-// user alias `co` are left out: they are per-machine, not part of gh.
+// GitHub CLI v2.106.1 (Go module proxy @latest, 2026-12-04). Source: `gh help
+// reference` + `--help` on every subcommand of v2.106.1 built from the module
+// source, diffed against v2.103.3. Installed extensions (dash, enhance, notify,
+// stack) and the config alias `co` (gh's default `pr checkout`) are left out:
+// they are per-machine config, not part of gh.
 
 import {
   filepaths,
@@ -216,6 +218,31 @@ const ghGenerators: Record<string, Fig.Generator> = {
         description: `Alias for '${content}'`,
         icon: "fig://icon?type=commandkey",
       }));
+    },
+  },
+  listEventSubscriptions: {
+    script: [
+      "gh",
+      "event",
+      "subscription",
+      "list",
+      "--json=id,resourceUrl,expiresAt",
+    ],
+    postProcess: (out) => {
+      interface Subscription {
+        expiresAt: string;
+        id: string;
+        resourceUrl: string;
+      }
+      try {
+        const items = JSON.parse(out) as Subscription[];
+        return items.map(({ id, resourceUrl, expiresAt }) => ({
+          name: id,
+          description: `${resourceUrl} | expires ${expiresAt}`,
+        }));
+      } catch {
+        return [];
+      }
     },
   },
   remoteBranches: {
@@ -442,6 +469,40 @@ const discussionViewJsonFields = [
   "title",
   "updatedAt",
   "url",
+];
+
+const eventSubscriptionJsonFields = [
+  "createdAt",
+  "eventTypes",
+  "eventsUrl",
+  "expiresAt",
+  "id",
+  "resourceUrl",
+  "url",
+];
+
+const eventTypes: Fig.Suggestion[] = [
+  {
+    name: "com.github.pull_request.review.submitted.v1",
+    description: "A review was submitted",
+  },
+  {
+    name: "com.github.pull_request.state.changed.v1",
+    description:
+      "The pull request was merged, closed, reopened, marked ready for review, or converted to draft",
+  },
+  {
+    name: "com.github.pull_request.head.changed.v1",
+    description: "The head branch changed, for example after a push",
+  },
+  {
+    name: "com.github.pull_request.merge_conflict.v1",
+    description: "The pull request has a merge conflict",
+  },
+  {
+    name: "com.github.pull_request.check_suite.status.changed.v1",
+    description: "A check suite on the head commit completed",
+  },
 ];
 
 const extensionSearchJsonFields = [
@@ -908,6 +969,7 @@ const skillAgents: Fig.Suggestion[] = [
   { name: "trae-cn", description: "Trae CN" },
   { name: "universal", description: "Universal" },
   { name: "warp", description: "Warp" },
+  { name: "wp-studio", description: "WordPress Studio" },
   { name: "zencoder", description: "Zencoder" },
 ];
 
@@ -1505,6 +1567,11 @@ const completionSpec: Fig.Spec = {
               args: { name: "hostname" },
             },
             {
+              name: "--no-revoke",
+              description:
+                "Remove local credentials without revoking the GitHub CLI OAuth token",
+            },
+            {
               name: ["-u", "--user"],
               description: "The account to log out of",
               args: { name: "user" },
@@ -1561,6 +1628,7 @@ const completionSpec: Fig.Spec = {
               name: ["-f", "--force"],
               description:
                 "Force setup even if the host is not known. Must be used in conjunction with --hostname",
+              dependsOn: ["--hostname"],
             },
             {
               name: ["-h", "--hostname"],
@@ -1723,6 +1791,7 @@ const completionSpec: Fig.Spec = {
               name: "--succeed-on-no-caches",
               description:
                 "Return exit code 0 if no caches found. Must be used in conjunction with --all",
+              dependsOn: ["--all"],
             },
           ],
         },
@@ -2829,6 +2898,187 @@ const completionSpec: Fig.Spec = {
             ],
           },
           isPersistent: true,
+        },
+      ],
+    },
+    {
+      name: "event",
+      description: "Listen to GitHub events (preview)",
+      subcommands: [
+        {
+          name: "listen",
+          description: "Wait for events on a specific resource",
+          options: [
+            {
+              name: "--count",
+              description: "Exit after this many events",
+              args: { name: "int", default: "1" },
+            },
+            {
+              name: "--event",
+              description:
+                "Event type to listen to; repeat or separate with commas for more than one",
+              isRepeatable: true,
+              args: {
+                name: "type",
+                generators: valueList({ values: eventTypes }),
+              },
+            },
+            {
+              name: "--follow",
+              description: "Keep listening for events until stopped",
+            },
+            {
+              name: ["-q", "--jq"],
+              description: "Filter each event using a jq expression",
+              args: { name: "expression" },
+            },
+            {
+              name: "--resource",
+              description: "URL of the pull request to listen to",
+              args: { name: "url" },
+            },
+            {
+              name: "--subscription",
+              description: "ID of an existing subscription to listen to",
+              args: {
+                name: "id",
+                generators: ghGenerators.listEventSubscriptions,
+              },
+            },
+            {
+              name: ["-t", "--template"],
+              description:
+                'Format each event using a Go template; see "gh help formatting"',
+              args: { name: "template" },
+            },
+            {
+              name: "--timeout",
+              description:
+                "Exit with status 8 after this long, in seconds or as a duration such as 30s or 10m",
+              args: { name: "duration" },
+            },
+          ],
+        },
+        {
+          name: "subscription",
+          description: "Manage event subscriptions (preview)",
+          subcommands: [
+            {
+              name: "create",
+              description: "Create an event subscription (preview)",
+              options: [
+                {
+                  name: "--event",
+                  description:
+                    "Event type to subscribe to; repeat or separate with commas for more than one",
+                  isRepeatable: true,
+                  args: {
+                    name: "type",
+                    generators: valueList({ values: eventTypes }),
+                  },
+                },
+                {
+                  name: ["-q", "--jq"],
+                  description: "Filter JSON output using a jq expression",
+                  args: { name: "expression" },
+                },
+                {
+                  name: "--json",
+                  description: "Output JSON with the specified fields",
+                  args: {
+                    name: "fields",
+                    generators: valueList({
+                      values: eventSubscriptionJsonFields,
+                    }),
+                  },
+                },
+                {
+                  name: ["-t", "--template"],
+                  description:
+                    'Format JSON output using a Go template; see "gh help formatting"',
+                  args: { name: "template" },
+                },
+                {
+                  name: "--resource",
+                  description: "URL of the resource to subscribe to",
+                  args: { name: "url" },
+                },
+              ],
+            },
+            {
+              name: "delete",
+              description: "Delete an event subscription (preview)",
+              isDangerous: true,
+              args: {
+                name: "id",
+                generators: ghGenerators.listEventSubscriptions,
+              },
+            },
+            {
+              name: ["list", "ls"],
+              description: "List event subscriptions (preview)",
+              options: [
+                {
+                  name: ["-q", "--jq"],
+                  description: "Filter JSON output using a jq expression",
+                  args: { name: "expression" },
+                },
+                {
+                  name: "--json",
+                  description: "Output JSON with the specified fields",
+                  args: {
+                    name: "fields",
+                    generators: valueList({
+                      values: eventSubscriptionJsonFields,
+                    }),
+                  },
+                },
+                {
+                  name: ["-L", "--limit"],
+                  description: "Maximum number of subscriptions to list",
+                  args: { name: "int", default: "30" },
+                },
+                {
+                  name: ["-t", "--template"],
+                  description:
+                    'Format JSON output using a Go template; see "gh help formatting"',
+                  args: { name: "template" },
+                },
+              ],
+            },
+            {
+              name: "view",
+              description: "View an event subscription (preview)",
+              args: {
+                name: "id",
+                generators: ghGenerators.listEventSubscriptions,
+              },
+              options: [
+                {
+                  name: ["-q", "--jq"],
+                  description: "Filter JSON output using a jq expression",
+                  args: { name: "expression" },
+                },
+                {
+                  name: "--json",
+                  description: "Output JSON with the specified fields",
+                  args: {
+                    name: "fields",
+                    generators: valueList({
+                      values: eventSubscriptionJsonFields,
+                    }),
+                  },
+                },
+                {
+                  name: ["-t", "--template"],
+                  description:
+                    'Format JSON output using a Go template; see "gh help formatting"',
+                  args: { name: "template" },
+                },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -6258,8 +6508,14 @@ const completionSpec: Fig.Spec = {
           },
           options: [
             {
+              name: "--accept-cascading-deletion-of-private-forks",
+              description:
+                "Accept that deleting a private repository also deletes its forks",
+            },
+            {
               name: "--yes",
-              description: "Confirm deletion without prompting",
+              description:
+                "Confirm deletion without prompting for confirmation",
             },
             {
               name: "--confirm",
@@ -8263,7 +8519,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--agent",
               description:
-                "Filter by target agent: {github-copilot|claude-code|cursor|codex|gemini-cli|antigravity|antigravity-cli|antigravity2.0|adal|amp|augment|bob|cline|codebuddy|command-code|continue|cortex|crush|deepagents|devin|droid|firebender|goose|grok|iflow-cli|junie|kilo|kimi-cli|kiro-cli|kode|mcpjam|mistral-vibe|mux|neovate|openclaw|opencode|openhands|pi|pochi|qoder|qwen-code|replit|roo|trae|trae-cn|universal|warp|zencoder}",
+                "Filter by target agent: {github-copilot|claude-code|cursor|codex|gemini-cli|antigravity|antigravity-cli|antigravity2.0|adal|amp|augment|bob|cline|codebuddy|command-code|continue|cortex|crush|deepagents|devin|droid|firebender|goose|grok|iflow-cli|junie|kilo|kimi-cli|kiro-cli|kode|mcpjam|mistral-vibe|mux|neovate|openclaw|opencode|openhands|pi|pochi|qoder|qwen-code|replit|roo|trae|trae-cn|universal|warp|wp-studio|zencoder}",
               args: { name: "agent", suggestions: skillAgents },
             },
             {

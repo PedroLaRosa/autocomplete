@@ -1,4 +1,4 @@
-// Agrippa v2.0.4 (npm latest dist-tag, 2026-11-19; upstream last released 2023-06). Source: yargs definitions in src/cli at
+// Agrippa v2.0.4 (npm latest dist-tag, 2026-12-04; upstream last released 2023-06). Source: yargs definitions in src/cli at
 // NitzanHen/agrippa HEAD (package.json 2.0.4), cross-checked with bin/index.mjs of the npm tarball; read statically, not run.
 // v2 replaced the v1 flags (--props, --children, --memo, --react-native, --flat, --separate-index) with the ones below.
 const completionSpec: Fig.Spec = {

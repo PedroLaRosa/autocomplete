@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -21,13 +21,14 @@ const optAccount: Fig.Option = {
 
 const optAutoCommit: Fig.Option = {
   name: "--auto-commit",
-  description: "Auto commits the conversion workspace",
+  description:
+    "Auto-commit the conversion workspace (default: True). Use *--auto-commit* to enable and *--no-auto-commit* to disable",
 };
 
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -47,7 +48,7 @@ const optCaCertificate: Fig.Option = {
 const optClientCertificate: Fig.Option = {
   name: "--client-certificate",
   description:
-    "X509 PEM-encoded certificate that will be used by the replica to authenticate against the database server. The value for this flag needs to be the content of the certificate file, not the path to the file. For example, on a Linux machine you can use command substitution: <code>--ca-certificate=$(</path/to/certificate_file.pem)</code>. Database Migration Service encrypts the value when storing it",
+    "X509 PEM-encoded certificate that will be used by the replica to authenticate against the database server. The value for this flag needs to be the content of the certificate file, not the path to the file. For example, on a Linux machine you can use command substitution: <code>--client-certificate=$(</path/to/certificate_file.pem)</code>. Database Migration Service encrypts the value when storing it",
   args: {
     name: "CLIENT_CERTIFICATE",
     description: "String",
@@ -77,7 +78,7 @@ const optCommitId: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -91,6 +92,17 @@ const optDisplayName: Fig.Option = {
   args: {
     name: "DISPLAY_NAME",
     description: "String",
+  },
+};
+
+const optEndpointMode: Fig.Option = {
+  name: "--endpoint-mode",
+  description:
+    "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+  args: {
+    name: "ENDPOINT_MODE",
+    description: "String",
+    suggestions: ["global", "regional", "regional-preferred"],
   },
 };
 
@@ -128,7 +140,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -194,9 +206,7 @@ const optForwardSshUsername: Fig.Option = {
 
 const optHost: Fig.Option = {
   name: "--host",
-  description:
-    "IP or hostname of the database. When `--psc-service-attachment` is also specified, this field value should be:",
-  priority: 100,
+  description: "IP or hostname of the database",
   args: {
     name: "HOST",
     description: "String",
@@ -206,7 +216,7 @@ const optHost: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -216,6 +226,7 @@ const optImpersonateServiceAccount: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -245,8 +256,7 @@ const optNoAsync: Fig.Option = {
 
 const optNoAutoCommit: Fig.Option = {
   name: "--no-auto-commit",
-  description: "Auto commits the conversion workspace",
-  hidden: true,
+  description: "Auto-commit the conversion workspace (default: True)",
 };
 
 const optNoPromptForPassword: Fig.Option = {
@@ -307,7 +317,6 @@ const optPassword: Fig.Option = {
 const optPort: Fig.Option = {
   name: "--port",
   description: "Network port of the database",
-  priority: 100,
   args: {
     name: "PORT",
     description: "Int",
@@ -328,7 +337,7 @@ const optPrivateConnection: Fig.Option = {
 const optPrivateKey: Fig.Option = {
   name: "--private-key",
   description:
-    "Unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. The value for this flag needs to be the content of the certificate file, not the path to the file. For example, on a Linux machine you can use command substitution: <code>--ca-certificate=$(</path/to/certificate_file.pem)</code>. Database Migration Service encrypts the value when storing it",
+    "Unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. The value for this flag needs to be the content of the certificate file, not the path to the file. For example, on a Linux machine you can use command substitution: <code>--private-key=$(</path/to/private_key_file.pem)</code>. Database Migration Service encrypts the value when storing it",
   args: {
     name: "PRIVATE_KEY",
     description: "String",
@@ -348,6 +357,17 @@ const optProject: Fig.Option = {
 const optPromptForPassword: Fig.Option = {
   name: "--prompt-for-password",
   description: "Prompt for the password used to connect to the database",
+};
+
+const optPscServiceAttachment: Fig.Option = {
+  name: "--psc-service-attachment",
+  description:
+    "ID of the service_attachment or fully qualified identifier for the service_attachment",
+  priority: 100,
+  args: {
+    name: "PSC_SERVICE_ATTACHMENT",
+    description: "String",
+  },
 };
 
 const optQuiet: Fig.Option = {
@@ -423,6 +443,16 @@ const optSortBy: Fig.Option = {
   },
 };
 
+const optSslFlags: Fig.Option = {
+  name: "--ssl-flags",
+  description:
+    "List of SSL flags used for establishing SSL connection to the database. Use an equals sign to separate the flag name and value. By default, flags are separated by commas. Example: `--ssl-flags ssl_mode=enable,server_certificate_hostname=server.com`",
+  args: {
+    name: "FLAG=VALUE",
+    description: "Dict",
+  },
+};
+
 const optSslType: Fig.Option = {
   name: "--ssl-type",
   description:
@@ -467,21 +497,10 @@ const optUserOutputEnabled: Fig.Option = {
     "Print user intended output to the console. Overrides the default *core/user_output_enabled* property value for this command invocation. Use *--no-user-output-enabled* to disable",
 };
 
-const optUsername: Fig.Option = {
-  name: "--username",
-  description:
-    "Username that Database Migration Service uses to connect to the database. Database Migration Service encrypts the value when storing it",
-  priority: 100,
-  args: {
-    name: "USERNAME",
-    description: "String",
-  },
-};
-
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -574,6 +593,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "If true, the AlloyDB instance will be accessible via public IP",
                 },
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -610,6 +630,15 @@ const completionSpec: Fig.Spec = {
                 },
                 optLabels,
                 optLogHttp,
+                {
+                  name: "--machine-type",
+                  description:
+                    'Machine type of the VM instance. E.g. "n2-highmem-4", "n2-highmem-8", "c4a-highmem-4-lssd". cpu_count must match the number of vCPUs in the machine type',
+                  args: {
+                    name: "MACHINE_TYPE",
+                    description: "String",
+                  },
+                },
                 {
                   name: "--network",
                   description:
@@ -843,6 +872,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Whether the instance should be assigned an IPv4 address or not. Enabled by default, use *--no-enable-ip-v4* to disable",
                 },
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -993,6 +1023,7 @@ const completionSpec: Fig.Spec = {
                 optCloudsqlInstance,
                 optConfiguration,
                 optDisplayName,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -1006,8 +1037,10 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optNoAsync,
                 optNoPromptForPassword,
+                optNoStaticIpConnectivity,
                 optPassword,
                 optPort,
+                optPrivateConnection,
                 optPrivateKey,
                 optProject,
                 optPromptForPassword,
@@ -1021,13 +1054,23 @@ const completionSpec: Fig.Spec = {
                     suggestions: ["RDS", "CLOUDSQL"],
                   },
                 },
+                optPscServiceAttachment,
                 optQuiet,
                 optRegion2,
                 optRole,
                 optSslType,
+                optStaticIpConnectivity,
                 optTraceToken,
                 optUserOutputEnabled,
-                optUsername,
+                {
+                  name: "--username",
+                  description:
+                    "Username that Database Migration Service uses to connect to the database. Database Migration Service encrypts the value when storing it",
+                  args: {
+                    name: "USERNAME",
+                    description: "String",
+                  },
+                },
                 optVerbosity,
               ],
               args: {
@@ -1043,6 +1086,51 @@ const completionSpec: Fig.Spec = {
               options: [
                 optAccessTokenFile,
                 optAccount,
+                {
+                  name: "--asm-host",
+                  description: "Hostname for the Oracle ASM connection",
+                  priority: 100,
+                  args: {
+                    name: "ASM_HOST",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--asm-password",
+                  description: "Password for the Oracle ASM connection",
+                  priority: 100,
+                  args: {
+                    name: "ASM_PASSWORD",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--asm-port",
+                  description: "Port for the Oracle ASM connection",
+                  priority: 100,
+                  args: {
+                    name: "ASM_PORT",
+                    description: "Int",
+                  },
+                },
+                {
+                  name: "--asm-service-name",
+                  description: "ASM service name for the Oracle ASM connection",
+                  priority: 100,
+                  args: {
+                    name: "ASM_SERVICE_NAME",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--asm-user",
+                  description: "Username for the Oracle ASM connection",
+                  priority: 100,
+                  args: {
+                    name: "ASM_USER",
+                    description: "String",
+                  },
+                },
                 optBillingProject,
                 {
                   name: "--ca-certificate",
@@ -1066,6 +1154,7 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optDisplayName,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -1078,7 +1167,15 @@ const completionSpec: Fig.Spec = {
                   name: "--help",
                   description: "Display detailed help",
                 },
-                optHost,
+                {
+                  name: "--host",
+                  description: "IP or hostname of the database",
+                  priority: 100,
+                  args: {
+                    name: "HOST",
+                    description: "String",
+                  },
+                },
                 optImpersonateServiceAccount,
                 optLabels,
                 optLogHttp,
@@ -1086,7 +1183,15 @@ const completionSpec: Fig.Spec = {
                 optNoPromptForPassword,
                 optNoStaticIpConnectivity,
                 optPassword,
-                optPort,
+                {
+                  name: "--port",
+                  description: "Network port of the database",
+                  priority: 100,
+                  args: {
+                    name: "PORT",
+                    description: "Int",
+                  },
+                },
                 optPrivateConnection,
                 optProject,
                 optPromptForPassword,
@@ -1096,7 +1201,16 @@ const completionSpec: Fig.Spec = {
                 optStaticIpConnectivity,
                 optTraceToken,
                 optUserOutputEnabled,
-                optUsername,
+                {
+                  name: "--username",
+                  description:
+                    "Username that Database Migration Service uses to connect to the database. Database Migration Service encrypts the value when storing it",
+                  priority: 100,
+                  args: {
+                    name: "USERNAME",
+                    description: "String",
+                  },
+                },
                 optVerbosity,
               ],
               args: {
@@ -1141,6 +1255,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Use IAM database authentication to connect to the database. The username will be overridden by the DMS service agent principal. This flag is only supported for PostgreSQL Destinations",
                 },
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -1166,24 +1281,25 @@ const completionSpec: Fig.Spec = {
                 optPrivateKey,
                 optProject,
                 optPromptForPassword,
-                {
-                  name: "--psc-service-attachment",
-                  description:
-                    "ID of the service_attachment or fully qualified identifier for the service_attachment",
-                  priority: 100,
-                  args: {
-                    name: "PSC_SERVICE_ATTACHMENT",
-                    description: "String",
-                  },
-                },
+                optPscServiceAttachment,
                 optQuiet,
                 optRegion2,
                 optRole,
+                optSslFlags,
                 optSslType,
                 optStaticIpConnectivity,
                 optTraceToken,
                 optUserOutputEnabled,
-                optUsername,
+                {
+                  name: "--username",
+                  description:
+                    "Username that Database Migration Service uses to connect to the database. Database Migration Service encrypts the value when storing it",
+                  priority: 100,
+                  args: {
+                    name: "USERNAME",
+                    description: "String",
+                  },
+                },
                 optVerbosity,
               ],
               args: {
@@ -1224,13 +1340,13 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--dbm-port",
                   description: "The Database Mirroring (DBM) port",
-                  hidden: true,
                   args: {
                     name: "DBM_PORT",
                     description: "Int",
                   },
                 },
                 optDisplayName,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -1262,7 +1378,15 @@ const completionSpec: Fig.Spec = {
                   name: "--help",
                   description: "Display detailed help",
                 },
-                optHost,
+                {
+                  name: "--host",
+                  description: "IP or hostname of the database",
+                  priority: 100,
+                  args: {
+                    name: "HOST",
+                    description: "String",
+                  },
+                },
                 optImpersonateServiceAccount,
                 optLabels,
                 optLogHttp,
@@ -1270,7 +1394,15 @@ const completionSpec: Fig.Spec = {
                 optNoPromptForPassword,
                 optNoStaticIpConnectivity,
                 optPassword,
-                optPort,
+                {
+                  name: "--port",
+                  description: "Network port of the database",
+                  priority: 100,
+                  args: {
+                    name: "PORT",
+                    description: "Int",
+                  },
+                },
                 optPrivateConnection,
                 optProject,
                 optPromptForPassword,
@@ -1284,28 +1416,11 @@ const completionSpec: Fig.Spec = {
                     suggestions: ["CLOUDSQL", "RDS"],
                   },
                 },
-                {
-                  name: "--psc-service-attachment",
-                  description:
-                    "ID of the service_attachment or fully qualified identifier for the service_attachment",
-                  priority: 100,
-                  args: {
-                    name: "PSC_SERVICE_ATTACHMENT",
-                    description: "String",
-                  },
-                },
+                optPscServiceAttachment,
                 optQuiet,
                 optRegion2,
                 optRole,
-                {
-                  name: "--ssl-flags",
-                  description:
-                    "Comma-separated list of SSL flags used for establishing SSL connection to the database. Use an equals sign to separate the flag name and value. Example: `--ssl-flags ssl_mode=enable,server_certificate_hostname=server.com`",
-                  args: {
-                    name: "FLAG=VALUE",
-                    description: "Dict",
-                  },
-                },
+                optSslFlags,
                 {
                   name: "--ssl-type",
                   description:
@@ -1367,6 +1482,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             {
@@ -1409,6 +1525,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1439,6 +1556,12 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
+            {
+              name: "--fetch-reserved-public-ips",
+              description:
+                "Indicates whether to fetch the reserved public IP addresses allocated for private connections in this location",
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1448,6 +1571,12 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
+            {
+              name: "--no-fetch-reserved-public-ips",
+              description:
+                "Indicates whether to fetch the reserved public IP addresses allocated for private connections in this location",
+              hidden: true,
+            },
             optProject,
             optQuiet,
             optTraceToken,
@@ -1468,6 +1597,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -1499,6 +1629,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1575,7 +1706,6 @@ const completionSpec: Fig.Spec = {
             {
               name: "--dbm-port",
               description: "The Database Mirroring (DBM) port",
-              hidden: true,
               args: {
                 name: "DBM_PORT",
                 description: "Int",
@@ -1592,9 +1722,15 @@ const completionSpec: Fig.Spec = {
               description:
                 "Use IAM database authentication to connect to the database. The username will be overridden by the DMS service agent principal. This flag is only supported for PostgreSQL Destinations",
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
+            optForwardSshHostname,
+            optForwardSshPassword,
+            optForwardSshPort,
+            optForwardSshPrivateKey,
+            optForwardSshUsername,
             {
               name: "--gcs-bucket",
               description:
@@ -1618,15 +1754,7 @@ const completionSpec: Fig.Spec = {
               name: "--help",
               description: "Display detailed help",
             },
-            {
-              name: "--host",
-              description:
-                "IP or hostname of the database. When `--psc-service-attachment` is also specified, this field value should be:",
-              args: {
-                name: "HOST",
-                description: "String",
-              },
-            },
+            optHost,
             optImpersonateServiceAccount,
             optLogHttp,
             {
@@ -1636,35 +1764,35 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoPromptForPassword,
+            optNoStaticIpConnectivity,
             optPassword,
-            {
-              name: "--port",
-              description: "Network port of the database",
-              args: {
-                name: "PORT",
-                description: "Int",
-              },
-            },
+            optPort,
+            optPrivateConnection,
             optPrivateKey,
             optProject,
             optPromptForPassword,
+            optPscServiceAttachment,
             optQuiet,
             optRegion2,
             {
               name: "--remove-labels",
               description:
                 "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
               args: {
                 name: "KEY",
                 description: "List",
               },
             },
+            optSslFlags,
             optSslType,
+            optStaticIpConnectivity,
             optTraceToken,
             {
               name: "--update-labels",
               description:
                 "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -1733,6 +1861,12 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--dry-run",
+              description:
+                "Only validates the apply process, but doesn't change the destination database. Only works for PostgreSQL destination connection profile",
+            },
+            optEndpointMode,
             optFilter2,
             optFlagsFile,
             optFlatten,
@@ -1744,6 +1878,12 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optNoAsync,
+            {
+              name: "--no-dry-run",
+              description:
+                "Only validates the apply process, but doesn't change the destination database. Only works for PostgreSQL destination connection profile",
+              hidden: true,
+            },
             optProject,
             optQuiet,
             optRegion3,
@@ -1775,6 +1915,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1808,6 +1949,7 @@ const completionSpec: Fig.Spec = {
             optAutoCommit,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter2,
             optFlagsFile,
             optFlatten,
@@ -1840,6 +1982,15 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
+            {
+              name: "--ai-processing-location",
+              description:
+                "The location where Gemini features process the conversion workspace data, which can be outside of the conversion workspace region. Setting this flag gives explicit consent to process data in the selected location. Required to use Gemini features on regional endpoints. Supported values are:",
+              args: {
+                name: "AI_PROCESSING_LOCATION",
+                description: "String",
+              },
+            },
             {
               name: "--auto-conversion",
               description:
@@ -1889,6 +2040,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1989,6 +2141,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2021,6 +2174,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2053,6 +2207,7 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optCommitId,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2103,6 +2258,7 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optCommitId,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2154,6 +2310,7 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optCommitId,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2185,6 +2342,116 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "fetch-entities",
+          description:
+            "Fetch entities status view in a Database Migration conversion workspace",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optRegion3,
+            optSortBy,
+            optTraceToken,
+            {
+              name: "--tree-type",
+              description:
+                "Tree type for database entities. _TREE_TYPE_ must be one of: *SOURCE*, *DRAFT*",
+              priority: 100,
+              args: {
+                name: "TREE_TYPE",
+                description: "String",
+                suggestions: ["SOURCE", "DRAFT"],
+              },
+            },
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--view",
+              description:
+                "The view to fetch. _VIEW_ must be one of: *FULL*, *FULL_WITH_DEPENDENCIES*, *SUMMARY*",
+              args: {
+                name: "VIEW",
+                description: "String",
+                suggestions: ["FULL", "FULL_WITH_DEPENDENCIES", "SUMMARY"],
+              },
+            },
+          ],
+          args: {
+            name: "CONVERSION_WORKSPACE",
+            description:
+              "ID of the conversion_workspace or fully qualified identifier for the conversion_workspace",
+          },
+        },
+        {
+          name: "fetch-issues",
+          description:
+            "Fetch issues in a Database Migration conversion workspace",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--all-issues",
+              description:
+                "If set, gets all issues matching the filter. Otherwise, for each entity only the issues matching the DdlKind chosen for application on the destination are returned",
+            },
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            {
+              name: "--no-all-issues",
+              description:
+                "If set, gets all issues matching the filter. Otherwise, for each entity only the issues matching the DdlKind chosen for application on the destination are returned",
+              hidden: true,
+            },
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optRegion3,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CONVERSION_WORKSPACE",
+            description:
+              "ID of the conversion_workspace or fully qualified identifier for the conversion_workspace",
+          },
+        },
+        {
           name: "import-rules",
           description:
             "Import mapping rules in a Database Migration Service conversion workspace",
@@ -2205,6 +2472,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optConfiguration,
+            optEndpointMode,
             {
               name: "--file-format",
               description:
@@ -2246,6 +2514,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2277,6 +2546,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2340,6 +2610,7 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
+                optEndpointMode,
                 optFilter,
                 optFlagsFile,
                 optFlatten,
@@ -2394,6 +2665,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2436,9 +2708,18 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
+            {
+              name: "--gcs-path",
+              description:
+                "The Cloud Storage path containing the schema report files. Must be in the format gs://bucket/prefix",
+              args: {
+                name: "GCS_PATH",
+              },
+            },
             {
               name: "--help",
               description: "Display detailed help",
@@ -2460,6 +2741,15 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--source-database-name-override",
+              description:
+                "The database name to use when seeding from a connection profile. If not specified, the database name from the connection profile is used. Currently only supported for SQL Server source seeding",
+              args: {
+                name: "SOURCE_DATABASE_NAME_OVERRIDE",
+                description: "String",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -2477,6 +2767,15 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
+            {
+              name: "--ai-processing-location",
+              description:
+                "The location where Gemini features process the conversion workspace data, which can be outside of the conversion workspace region. Setting this flag gives explicit consent to process data in the selected location. Required to use Gemini features on regional endpoints. Supported values are:",
+              args: {
+                name: "AI_PROCESSING_LOCATION",
+                description: "String",
+              },
+            },
             {
               name: "--auto-conversion",
               description:
@@ -2498,6 +2797,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2546,6 +2846,15 @@ const completionSpec: Fig.Spec = {
             },
             optQuiet,
             optRegion3,
+            {
+              name: "--source-database-name-override",
+              description:
+                "The database name to use when seeding from a connection profile. If not specified, the database name from the connection profile is used. Currently only supported for SQL Server source seeding",
+              args: {
+                name: "SOURCE_DATABASE_NAME_OVERRIDE",
+                description: "String",
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
@@ -2706,6 +3015,25 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["LOGICAL", "PHYSICAL"],
               },
             },
+            optEndpointMode,
+            {
+              name: "--excluded-schemas-filter",
+              description:
+                'A list of schemas to be excluded from migration to the destination instance. Provide schemas as a comma separated list in the format DATABASE.SCHEMA, or SCHEMA if a single database is specified in --databases-filter. If a database or schema name contains a dot (.), enclose it in double quotes (e.g. `db1."my.schema"`) or escape the dot with a backslash (e.g. `db1.my\\.schema`). This flag is used only for migrations from PostgreSQL to AlloyDB or Cloud SQL for PostgreSQL',
+              args: {
+                name: "DATABASE.SCHEMA",
+                description: "List",
+              },
+            },
+            {
+              name: "--excluded-tables-filter",
+              description:
+                'A list of tables to be excluded from migration to the destination instance. Provide tables as a comma separated list in the format DATABASE.SCHEMA.TABLE, or SCHEMA.TABLE if a single database is specified in --databases-filter. If a database, schema, or table name contains a dot (.), enclose it in double quotes (e.g. `db1."my.schema"."my.table"`) or escape the dot with a backslash (e.g. `db1.my\\.schema.my\\.table`). This flag is used only for migrations from PostgreSQL to AlloyDB or Cloud SQL for PostgreSQL',
+              args: {
+                name: "DATABASE.SCHEMA.TABLE",
+                description: "List",
+              },
+            },
             optFilter2,
             optFlagsFile,
             optFlatten,
@@ -2716,6 +3044,16 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLabels,
+            {
+              name: "--load-parallel-level",
+              description:
+                "Parallelization level during initial load of the migration job. If not specified, will be defaulted to OPTIMAL. Only applicable for MySQL to MySQL migrations. _LOAD_PARALLEL_LEVEL_ must be one of: *MIN*, *OPTIMAL*, *MAX*",
+              args: {
+                name: "LOAD_PARALLEL_LEVEL",
+                description: "String",
+                suggestions: ["MIN", "OPTIMAL", "MAX"],
+              },
+            },
             optLogHttp,
             {
               name: "--max-concurrent-cdc-connections",
@@ -2745,12 +3083,23 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--mysql-is-primary-destination",
+              description:
+                "Whether the destination for the migration job is a primary instance",
+            },
+            {
               name: "--no-all-databases",
               description:
                 "Migrate all databases for the migration job. This flag is used only for Postgres to AlloyDB, and Postgres to Cloud SQL Postgres and MySQL to Cloud SQL MySQL migrations",
               hidden: true,
             },
             optNoAsync,
+            {
+              name: "--no-mysql-is-primary-destination",
+              description:
+                "Whether the destination for the migration job is a primary instance",
+              hidden: true,
+            },
             {
               name: "--no-skip-full-dump",
               description: "Whether to skip full dump or not",
@@ -2821,6 +3170,15 @@ const completionSpec: Fig.Spec = {
             optQuiet,
             optRegion4,
             {
+              name: "--schemas-filter",
+              description:
+                'A list of schemas to be migrated to the destination instance. Provide schemas as a comma separated list in the format DATABASE.SCHEMA, or SCHEMA if a single database is specified in --databases-filter. If a database or schema name contains a dot (.), enclose it in double quotes (e.g. `db1."my.schema"`) or escape the dot with a backslash (e.g. `db1.my\\.schema`). This flag is used only for migrations from PostgreSQL to AlloyDB or Cloud SQL for PostgreSQL',
+              args: {
+                name: "DATABASE.SCHEMA",
+                description: "List",
+              },
+            },
+            {
               name: "--skip-full-dump",
               description: "Whether to skip full dump or not",
             },
@@ -2857,7 +3215,6 @@ const completionSpec: Fig.Spec = {
               name: "--sqlserver-dag-linked-server",
               description:
                 "The name of the linked server that points to the source SQL Server instance",
-              hidden: true,
               priority: 100,
               args: {
                 name: "SQLSERVER_DAG_LINKED_SERVER",
@@ -2867,7 +3224,6 @@ const completionSpec: Fig.Spec = {
             {
               name: "--sqlserver-dag-source-ag",
               description: "The name of the source availability group",
-              hidden: true,
               priority: 100,
               args: {
                 name: "SQLSERVER_DAG_SOURCE_AG",
@@ -2907,6 +3263,15 @@ const completionSpec: Fig.Spec = {
               name: "--static-ip",
               description:
                 "Use the default IP allowlist method. This method creates a public IP that will be used with the destination Cloud SQL database. The method works by configuring the source database server to accept connections from the outgoing IP of the Cloud SQL instance",
+            },
+            {
+              name: "--tables-filter",
+              description:
+                'A list of tables to be migrated to the destination instance. Provide tables as a comma separated list in the format DATABASE.SCHEMA.TABLE, or SCHEMA.TABLE if a single database is specified in --databases-filter. If a database, schema, or table name contains a dot (.), enclose it in double quotes (e.g. `db1."my.schema"."my.table"`) or escape the dot with a backslash (e.g. `db1.my\\.schema.my\\.table`). This flag is used only for migrations from PostgreSQL to AlloyDB or Cloud SQL for PostgreSQL',
+              args: {
+                name: "DATABASE.SCHEMA.TABLE",
+                description: "List",
+              },
             },
             optTraceToken,
             {
@@ -2984,6 +3349,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             {
@@ -3026,6 +3392,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3057,6 +3424,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3088,6 +3456,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3119,6 +3488,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3203,6 +3573,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -3243,6 +3614,12 @@ const completionSpec: Fig.Spec = {
                 description: "List",
               },
             },
+            optEndpointMode,
+            {
+              name: "--failback",
+              description:
+                "If set, promotes the migration job from destination back to source during the FAILBACK phase",
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3252,6 +3629,12 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
+            {
+              name: "--no-failback",
+              description:
+                "If set, promotes the migration job from destination back to source during the FAILBACK phase",
+              hidden: true,
+            },
             optProject,
             optQuiet,
             optRegion4,
@@ -3282,6 +3665,7 @@ const completionSpec: Fig.Spec = {
                 description: "List",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3308,6 +3692,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "A list of schema and table names to be migrated to the destination instance. Usage: --object-filter schema=schema1,table=table1 --object-filter schema=schema2,table=table2 This flag is used only for heterogeneous migrations",
               hidden: true,
+              isRepeatable: true,
               args: {
                 name: "OBJECT_FILTER",
                 description: "Dict",
@@ -3344,6 +3729,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3385,6 +3771,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3426,6 +3813,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3541,6 +3929,25 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["LOGICAL", "PHYSICAL"],
               },
             },
+            optEndpointMode,
+            {
+              name: "--excluded-schemas-filter",
+              description:
+                'A list of schemas to be excluded from migration to the destination instance. Provide schemas as a comma separated list in the format DATABASE.SCHEMA, or SCHEMA if a single database is specified in --databases-filter. If a database or schema name contains a dot (.), enclose it in double quotes (e.g. `db1."my.schema"`) or escape the dot with a backslash (e.g. `db1.my\\.schema`). This flag is used only for migrations from PostgreSQL to AlloyDB or Cloud SQL for PostgreSQL',
+              args: {
+                name: "DATABASE.SCHEMA",
+                description: "List",
+              },
+            },
+            {
+              name: "--excluded-tables-filter",
+              description:
+                'A list of tables to be excluded from migration to the destination instance. Provide tables as a comma separated list in the format DATABASE.SCHEMA.TABLE, or SCHEMA.TABLE if a single database is specified in --databases-filter. If a database, schema, or table name contains a dot (.), enclose it in double quotes (e.g. `db1."my.schema"."my.table"`) or escape the dot with a backslash (e.g. `db1.my\\.schema.my\\.table`). This flag is used only for migrations from PostgreSQL to AlloyDB or Cloud SQL for PostgreSQL',
+              args: {
+                name: "DATABASE.SCHEMA.TABLE",
+                description: "List",
+              },
+            },
             optFilter2,
             optFlagsFile,
             optFlatten,
@@ -3550,6 +3957,16 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--load-parallel-level",
+              description:
+                "Parallelization level during initial load of the migration job. If not specified, will be defaulted to OPTIMAL. Only applicable for MySQL to MySQL migrations. _LOAD_PARALLEL_LEVEL_ must be one of: *MIN*, *OPTIMAL*, *MAX*",
+              args: {
+                name: "LOAD_PARALLEL_LEVEL",
+                description: "String",
+                suggestions: ["MIN", "OPTIMAL", "MAX"],
+              },
+            },
             optLogHttp,
             {
               name: "--max-concurrent-cdc-connections",
@@ -3634,8 +4051,18 @@ const completionSpec: Fig.Spec = {
               name: "--remove-labels",
               description:
                 "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+              isRepeatable: true,
               args: {
                 name: "KEY",
+                description: "List",
+              },
+            },
+            {
+              name: "--schemas-filter",
+              description:
+                'A list of schemas to be migrated to the destination instance. Provide schemas as a comma separated list in the format DATABASE.SCHEMA, or SCHEMA if a single database is specified in --databases-filter. If a database or schema name contains a dot (.), enclose it in double quotes (e.g. `db1."my.schema"`) or escape the dot with a backslash (e.g. `db1.my\\.schema`). This flag is used only for migrations from PostgreSQL to AlloyDB or Cloud SQL for PostgreSQL',
+              args: {
+                name: "DATABASE.SCHEMA",
                 description: "List",
               },
             },
@@ -3663,7 +4090,6 @@ const completionSpec: Fig.Spec = {
               name: "--sqlserver-dag-linked-server",
               description:
                 "The name of the linked server that points to the source SQL Server instance",
-              hidden: true,
               args: {
                 name: "SQLSERVER_DAG_LINKED_SERVER",
                 description: "String",
@@ -3672,7 +4098,6 @@ const completionSpec: Fig.Spec = {
             {
               name: "--sqlserver-dag-source-ag",
               description: "The name of the source availability group",
-              hidden: true,
               args: {
                 name: "SQLSERVER_DAG_SOURCE_AG",
                 description: "String",
@@ -3711,6 +4136,15 @@ const completionSpec: Fig.Spec = {
               description:
                 "Use the default IP allowlist method. This method creates a public IP that will be used with the destination Cloud SQL database. The method works by configuring the source database server to accept connections from the outgoing IP of the Cloud SQL instance",
             },
+            {
+              name: "--tables-filter",
+              description:
+                'A list of tables to be migrated to the destination instance. Provide tables as a comma separated list in the format DATABASE.SCHEMA.TABLE, or SCHEMA.TABLE if a single database is specified in --databases-filter. If a database, schema, or table name contains a dot (.), enclose it in double quotes (e.g. `db1."my.schema"."my.table"`) or escape the dot with a backslash (e.g. `db1.my\\.schema.my\\.table`). This flag is used only for migrations from PostgreSQL to AlloyDB or Cloud SQL for PostgreSQL',
+              args: {
+                name: "DATABASE.SCHEMA.TABLE",
+                description: "List",
+              },
+            },
             optTraceToken,
             {
               name: "--transaction-timeout",
@@ -3733,6 +4167,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-labels",
               description:
                 "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -3787,6 +4222,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3843,6 +4279,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -3892,6 +4329,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3979,6 +4417,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4009,6 +4448,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4039,6 +4479,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -4106,6 +4547,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4128,6 +4570,12 @@ const completionSpec: Fig.Spec = {
             },
             optNoAsync,
             {
+              name: "--no-reserved-public-ip",
+              description:
+                "Creates the private connection using reserved public IP addresses. If this flag is provided without --reserved-public-ip-nat-ips-count, a default of 1 IP address is reserved",
+              hidden: true,
+            },
+            {
               name: "--no-skip-validation",
               description:
                 "Creates the private connection without running prior verifications",
@@ -4147,6 +4595,20 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "REGION",
                 description: "String",
+              },
+            },
+            {
+              name: "--reserved-public-ip",
+              description:
+                "Creates the private connection using reserved public IP addresses. If this flag is provided without --reserved-public-ip-nat-ips-count, a default of 1 IP address is reserved",
+            },
+            {
+              name: "--reserved-public-ip-nat-ips-count",
+              description:
+                "Number of static public IP addresses to reserve for the private connection. Specifying this flag automatically enables reserved public IPs, making the --reserved-public-ip flag optional",
+              args: {
+                name: "RESERVED_PUBLIC_IP_NAT_IPS_COUNT",
+                description: "Int",
               },
             },
             {
@@ -4196,6 +4658,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4235,6 +4698,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4265,6 +4729,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,

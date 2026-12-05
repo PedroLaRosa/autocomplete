@@ -1,4 +1,4 @@
-// scc v4.1.0 (GitHub release boyter/scc, 2026-11-19). Source: main.go and config.go (registerFlags) at tag v4.1.0
+// scc v4.1.0 (GitHub release boyter/scc, 2026-12-04). Source: main.go and config.go (registerFlags) at tag v4.1.0
 import {
   valueList,
   keyValueList,

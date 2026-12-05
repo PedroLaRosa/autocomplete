@@ -1,6 +1,6 @@
-// bat v0.26.1 (latest git tag/release via git ls-remote and the Homebrew formula, 2026-11-20).
-// Source: src/bin/bat/clap_app.rs, assets/manual/bat.1.in and assets/completions/{bat.zsh.in,bat.fish.in} at tag v0.26.1,
-// read statically from a shallow clone (the binary was not run). --lessopen/--no-lessopen only exist in builds that enable
+// bat v0.27.0 (crates.io max_stable_version and the Homebrew formula, 2026-12-04).
+// Source: src/bin/bat/clap_app.rs (identical to tag v0.27.0 on GitHub), assets/manual/bat.1.in,
+// assets/completions/{bat.zsh.in,bat.fish.in} and CHANGELOG.md from the v0.27.0 crate, read statically (the binary was not run). --lessopen/--no-lessopen only exist in builds that enable
 // the optional 'lessopen' cargo feature (not part of upstream's default features).
 const languageGenerator: Fig.Generator = {
   script: ["bat", "--list-languages"],
@@ -55,10 +55,12 @@ const completionSpec: Fig.Spec = {
         {
           name: ["-b", "--build"],
           description: "Initialize (or update) the syntax/theme cache",
+          exclusiveOn: ["-c", "--clear"],
         },
         {
           name: ["-c", "--clear"],
           description: "Remove the cached syntax definitions and themes",
+          exclusiveOn: ["-b", "--build"],
         },
         {
           name: "--source",
@@ -159,6 +161,15 @@ const completionSpec: Fig.Spec = {
       },
     },
     {
+      name: ["--fallback-syntax", "--fallback-language"],
+      description:
+        "Set a fallback language for syntax highlighting, used only when auto-detection fails",
+      args: {
+        name: "language",
+        generators: languageGenerator,
+      },
+    },
+    {
       name: ["-H", "--highlight-line"],
       description:
         "Highlight the specified line ranges (e.g. 40, 30:40, :40, 40:, 30:+10)",
@@ -212,7 +223,16 @@ const completionSpec: Fig.Spec = {
       args: {
         name: "mode",
         default: "auto",
-        suggestions: ["auto", "never", "character"],
+        suggestions: [
+          "auto",
+          "never",
+          "character",
+          {
+            name: "word",
+            description:
+              "Break lines at whitespace (falls back to character wrapping for over-long words)",
+          },
+        ],
       },
     },
     {
@@ -223,7 +243,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "--terminal-width",
       description:
-        "Explicitly set the width of the terminal instead of determining it automatically. If prefixed with '+' or '-', the value is treated as an offset",
+        "Explicitly set the width of the terminal instead of determining it automatically (also configurable via BAT_WIDTH). If prefixed with '+' or '-', the value is treated as an offset",
       args: {
         name: "width",
         description: "Width, or an offset prefixed with '+' or '-'",
@@ -233,6 +253,11 @@ const completionSpec: Fig.Spec = {
       name: ["-n", "--number"],
       description:
         "Show line numbers, no other decorations (alias for '--style=numbers')",
+    },
+    {
+      name: ["-b", "--number-nonblank"],
+      description:
+        "Show line numbers for non-blank lines only (alias for '--style=numbers'); takes precedence over '--number'",
     },
     {
       name: "--color",
@@ -368,6 +393,12 @@ const completionSpec: Fig.Spec = {
       args: whenArg(["auto", "always", "never"], "never"),
     },
     {
+      name: "--sanitize",
+      description:
+        "Specify when to replace terminal control bytes and bidi/zero-width characters with U+FFFD for safe display of untrusted input (overrides '--strip-ansi')",
+      args: whenArg(["auto", "always", "never"], "never"),
+    },
+    {
       name: "--style",
       description:
         "Comma-separated list of style components to display (prefix with '+' or '-' to modify the previous set)",
@@ -425,7 +456,7 @@ const completionSpec: Fig.Spec = {
     {
       name: ["-u", "--unbuffered"],
       description:
-        "Make output unbuffered (exists for POSIX-compliance reasons and is simply ignored)",
+        "Enable unbuffered input reading: display data as soon as it is available, without waiting for a complete line (disables line numbers)",
     },
     {
       name: "--no-config",
@@ -464,6 +495,10 @@ const completionSpec: Fig.Spec = {
     {
       name: "--diagnostic",
       description: "Show diagnostic information for bug reports",
+    },
+    {
+      name: ["-E", "--quiet-empty"],
+      description: "Produce no output when the input is empty",
     },
     {
       name: "--acknowledgements",

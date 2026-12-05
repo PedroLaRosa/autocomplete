@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optDomainid: Fig.Option = {
   name: "--domainid",
   description: "The OCID of identity domain",
@@ -34,7 +34,7 @@ const optBearertokentype: Fig.Option = {
   args: { name: "bearertokentype" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the tenancy",
   args: { name: "compartment-id" },
   isRequired: true,

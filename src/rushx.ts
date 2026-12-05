@@ -1,4 +1,4 @@
-// Rush rushx v5.182.1 (npm "latest", 2026-11-19). Source: libraries/rush-lib/src/cli/RushXCommandLine.ts on microsoft/rushstack main
+// Rush rushx v5.182.1 (npm "latest", 2026-12-04). Source: libraries/rush-lib/src/cli/RushXCommandLine.ts on microsoft/rushstack main
 import { npmScriptsGenerator } from "./npm";
 import { yarnScriptParserDirectives } from "./yarn";
 

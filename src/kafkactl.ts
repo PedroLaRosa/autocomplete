@@ -1,4 +1,4 @@
-// kafkactl v5.21.0 (latest release tag of deviceinsight/kafkactl, same as Homebrew core, 2026-11-20). Source: static read of the cobra command definitions (cmd/**/*.go, internal/global/config.go), README.adoc and CHANGELOG.md at tag v5.21.0; the binary was not run.
+// kafkactl v5.22.0 (latest release tag of deviceinsight/kafkactl, same as Homebrew core and the Go module proxy, 2026-12-04). Source: static read of the cobra command definitions (cmd/**/*.go, internal/global/config.go), README.adoc and CHANGELOG.md at tag v5.22.0 (module zip from proxy.golang.org); the binary was not run.
 // Only context names (local config, `config get-contexts -o compact`) are generated; topics, groups and brokers need a live Kafka connection and are left to the user.
 
 const contextGenerator: Fig.Generator = {
@@ -85,6 +85,16 @@ const protoOptions: Fig.Option[] = [
     args: { name: "value-proto-type" },
   },
 ];
+
+const avroSchemaFileOption = (
+  description: string,
+  exclusiveOn?: string[]
+): Fig.Option => ({
+  name: "--avro-schema-file",
+  description,
+  ...(exclusiveOn && { exclusiveOn }),
+  args: { name: "avro-schema-file", template: "filepaths" },
+});
 
 const mechanismOption = (description: string): Fig.Option => ({
   name: ["--mechanism", "-m"],
@@ -253,6 +263,15 @@ const commands: Fig.Subcommand[] = [
     name: "consume",
     description: "Consume messages from a topic",
     options: [
+      avroSchemaFileOption(
+        "Static Avro schema (local path, file:// or http(s) URL) used to decode the message value, bypassing the schema registry"
+      ),
+      {
+        name: "--avro-schema-header",
+        description:
+          "Message header containing the Avro schema URI (http(s):// or file://, e.g. ce_dataschema), opt-in",
+        args: { name: "avro-schema-header", suggestions: ["ce_dataschema"] },
+      },
       {
         name: ["--exit", "-e"],
         description: "Stop consuming when latest offset is reached",
@@ -720,6 +739,10 @@ const commands: Fig.Subcommand[] = [
     name: "produce",
     description: "Produce messages to a topic",
     options: [
+      avroSchemaFileOption(
+        "Avro schema (local path, file:// or http(s) URL) used to encode the message value, bypassing the schema registry",
+        ["--value-proto-type"]
+      ),
       {
         name: ["--file", "-f"],
         description: "File to read input from",

@@ -1,3 +1,9 @@
+// Docker CLI v29.10.1 (Go proxy github.com/docker/cli @latest, Homebrew, Docker Hub, 2026-12-04). Source: cobra tree
+// of docker/cli v29.10.1 and docker/buildx v0.39.1 built from source and dumped (flags, aliases, hidden/deprecated).
+// `build`, `builder build`, `image build` and `bake` follow the buildx flags they forward to when buildx is installed.
+// Plugins outside docker/cli: buildx is inlined, compose loads docker-compose, sbom is kept as-is. `docker trust`
+// left the core CLI in v29.0 but still ships as the docker-trust plugin (cmd/docker-trust at v29.10.1); it is kept
+// as deprecated because Docker Content Trust is being retired.
 const postProcessDockerPs: Fig.Generator["postProcess"] = (out) => {
   return out.split("\n").map((i) => {
     try {
@@ -216,6 +222,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
     options: [
       {
         name: "--add-host",
+        description: 'Add a custom host-to-IP mapping (format: "host:ip")',
         args: {
           name: "list",
           description: "Add a custom host-to-IP mapping (host:ip)",
@@ -224,7 +231,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       {
         name: "--allow",
         description:
-          "Allow extra privileged entitlement (e.g., network.host, security.insecure)",
+          'Allow extra privileged entitlement (e.g., "network.host", "security.insecure", "device", "buildx.local.delete")',
         args: {
           name: "stringArray",
         },
@@ -246,6 +253,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       },
       {
         name: "--build-arg",
+        description: "Set build-time variables",
         args: {
           name: "list",
           description: "Set build-time variables",
@@ -260,6 +268,8 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       },
       {
         name: "--cache-from",
+        description:
+          'External cache sources (e.g., "user/app:cache", "type=local,src=path/to/dir")',
         args: {
           name: "strings",
           description: "Images to consider as cache sources",
@@ -297,11 +307,11 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       {
         name: "--disable-content-trust",
         deprecated: true,
-        description: "Skip image verification (default true)",
+        description: "Skip image verification (deprecated) (default true)",
       },
       {
         name: ["-f", "--file"],
-        description: "Name of the Dockerfile (Default is 'PATH/Dockerfile')",
+        description: 'Name of the Dockerfile (default: "PATH/Dockerfile")',
         args: {
           name: "string",
           generators: {
@@ -311,7 +321,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       },
       {
         name: "--iidfile",
-        description: "Write the image ID to the file",
+        description: "Write the image ID to a file",
         args: {
           name: "string",
         },
@@ -369,7 +379,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       },
       {
         name: "--platform",
-        description: "Set platform if server is multi-platform capable",
+        description: "Set target platform for build",
         args: {
           name: "string",
         },
@@ -377,7 +387,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       {
         name: "--policy",
         description:
-          "Policy configuration (format: filename=path[,reset=true|false][,disabled=true|false][,strict=true|false][,log-level=level])",
+          'Policy configuration (format: "filename=path[,filename=path][,reset=true|false][,disabled=true|false][,strict=true|false][,log-level=level]")',
         args: {
           name: "stringArray",
         },
@@ -402,7 +412,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       },
       {
         name: "--pull",
-        description: "Always attempt to pull a newer version of the image",
+        description: "Always attempt to pull all referenced images",
       },
       {
         name: "--push",
@@ -413,6 +423,13 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
         description: "Suppress the build output and print image ID on success",
       },
       {
+        name: "--resource",
+        description:
+          'Resource limits for build containers (format: "memory=2g", "cpu-quota=50000")',
+        isRepeatable: true,
+        args: { name: "stringArray" },
+      },
+      {
         name: "--sbom",
         description: "Shorthand for --attest=type=sbom",
         args: {
@@ -421,7 +438,8 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       },
       {
         name: "--secret",
-        description: `Secret file to expose to the build (only if BuildKit enabled): id=mysecret,src=/local/secret`,
+        description:
+          'Secret to expose to the build (format: "id=mysecret[,src=/local/secret]")',
         args: {
           name: "stringArray",
         },
@@ -435,18 +453,21 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       },
       {
         name: "--squash",
-        description: "Squash newly built layers into a single new layer",
+        description:
+          "Squash newly built layers into a single new layer (EXPERIMENTAL)",
       },
       {
         name: "--ssh",
-        description: `SSH agent socket or keys to expose to the build (only if BuildKit enabled) (format: default|<id>[=<socket>|<key>[,<key>]])`,
+        description:
+          'SSH agent socket or keys to expose to the build (format: "default|<id>[=<socket>|<key>[,<key>]]")',
         args: {
           name: "stringArray",
         },
       },
       {
         name: ["-t", "--tag"],
-        description: "Name and optionally a tag in the 'name:tag' format",
+        args: { name: "stringArray" },
+        description: 'Image identifier (format: "[registry/]repository[:tag]")',
       },
       {
         name: "--target",
@@ -704,7 +725,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
         name: "--device-write-iops",
       },
       {
-        description: "Skip image verification (default true)",
+        description: "Skip image verification (deprecated) (default true)",
         name: "--disable-content-trust",
         deprecated: true,
       },
@@ -891,7 +912,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
         args: {
           name: "bytes",
         },
-        description: "Kernel memory limit",
+        description: "Kernel memory limit (deprecated)",
         name: "--kernel-memory",
         deprecated: true,
       },
@@ -1077,7 +1098,8 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
         name: "--restart",
       },
       {
-        description: "Automatically remove the container when it exits",
+        description:
+          "Automatically remove the container and its associated anonymous volumes when it exits",
         name: "--rm",
       },
       {
@@ -1105,7 +1127,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
         args: {
           name: "string",
         },
-        description: 'Signal to stop a container (default "SIGTERM")',
+        description: "Signal to stop the container",
         name: "--stop-signal",
       },
       {
@@ -1212,7 +1234,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
   attach: {
     name: "attach",
     description:
-      "Attach local standard input, output, and error streams to a running container,",
+      "Attach local standard input, output, and error streams to a running container",
     options: [
       {
         name: "--detach-keys",
@@ -1268,7 +1290,8 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
         name: "--no-pause",
       },
       {
-        description: "Pause container during commit (default true)",
+        description:
+          "Pause container during commit (deprecated: use --no-pause instead) (default true)",
         name: ["-p", "--pause"],
         deprecated: true,
       },
@@ -1287,7 +1310,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
         name: ["-a", "--archive"],
       },
       {
-        description: "Always follow symbol link in SRC_PATH",
+        description: "Always follow symlinks in SRC_PATH",
         name: ["-L", "--follow-link"],
       },
       {
@@ -1305,7 +1328,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
   },
   exec: {
     name: "exec",
-    description: "Run a command in a running container",
+    description: "Execute a command in a running container",
     options: [
       {
         name: "-it",
@@ -1475,8 +1498,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
         },
       },
       {
-        description:
-          "Seconds to wait for stop before killing the container (default 10)",
+        description: "Seconds to wait before killing the container",
         name: ["-t", "--timeout"],
         args: {
           name: "int",
@@ -1485,7 +1507,8 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       {
         name: "--time",
         deprecated: true,
-        description: "Seconds to wait before killing the container",
+        description:
+          "Seconds to wait before killing the container (deprecated: use --timeout)",
         args: {
           name: "int",
         },
@@ -1511,14 +1534,13 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       },
       {
         name: ["-v", "--volumes"],
-        description:
-          "Remove the anonymous volumes associated with the container",
+        description: "Remove anonymous volumes associated with the container",
       },
     ],
   },
   run: {
     name: "run",
-    description: "Run a command in a new container",
+    description: "Create and run a new container from an image",
     options: [
       {
         name: "-it",
@@ -1585,11 +1607,7 @@ const sharedCommands: Record<string, Fig.Subcommand> = {
       },
       {
         name: "--cgroupns",
-        description: `Cgroup namespace to use (host|private)
-'host':    Run the container in the Docker host's cgroup namespace
-'private': Run the container in its own private cgroup namespace
-'':        Use the cgroup namespace as configured by the
-default-cgroupns-mode option on the daemon (default)`,
+        description: "Cgroup namespace to use (host|private)",
         args: {
           name: "string",
         },
@@ -1731,7 +1749,7 @@ default-cgroupns-mode option on the daemon (default)`,
       {
         name: "--disable-content-trust",
         deprecated: true,
-        description: "Skip image verification (default true)",
+        description: "Skip image verification (deprecated) (default true)",
       },
       {
         name: "--dns",
@@ -1915,7 +1933,7 @@ default-cgroupns-mode option on the daemon (default)`,
       {
         name: "--kernel-memory",
         deprecated: true,
-        description: "Kernel memory limit",
+        description: "Kernel memory limit (deprecated)",
         args: {
           name: "bytes",
         },
@@ -2115,7 +2133,8 @@ default-cgroupns-mode option on the daemon (default)`,
       },
       {
         name: "--rm",
-        description: "Automatically remove the container when it exits",
+        description:
+          "Automatically remove the container and its associated anonymous volumes when it exits",
       },
       {
         name: "--runtime",
@@ -2144,7 +2163,7 @@ default-cgroupns-mode option on the daemon (default)`,
       },
       {
         name: "--stop-signal",
-        description: "Signal to stop a container (default 'SIGTERM')",
+        description: "Signal to stop the container",
         args: {
           name: "string",
         },
@@ -2403,7 +2422,8 @@ default-cgroupns-mode option on the daemon (default)`,
         name: ["-a", "--all"],
       },
       {
-        description: "Pretty-print images using a Go template",
+        description:
+          "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
         name: "--format",
         args: {
           name: "string",
@@ -2433,7 +2453,7 @@ default-cgroupns-mode option on the daemon (default)`,
       },
       {
         name: ["-t", "--timeout"],
-        description: "Seconds to wait for stop before killing it (default 10)",
+        description: "Seconds to wait before killing the container",
         args: {
           name: "int",
         },
@@ -2441,7 +2461,8 @@ default-cgroupns-mode option on the daemon (default)`,
       {
         name: "--time",
         deprecated: true,
-        description: "Seconds to wait before killing the container",
+        description:
+          "Seconds to wait before killing the container (deprecated: use --timeout)",
         args: {
           name: "int",
         },
@@ -2537,7 +2558,7 @@ default-cgroupns-mode option on the daemon (default)`,
         args: {
           name: "bytes",
         },
-        description: "Kernel memory limit",
+        description: "Kernel memory limit (deprecated)",
         name: "--kernel-memory",
         deprecated: true,
       },
@@ -2604,7 +2625,8 @@ default-cgroupns-mode option on the daemon (default)`,
         args: {
           name: "string",
         },
-        description: "Pretty-print containers using a Go template",
+        description:
+          "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
         name: "--format",
       },
       {
@@ -2639,7 +2661,8 @@ default-cgroupns-mode option on the daemon (default)`,
     args: imagesArg,
     options: [
       {
-        description: "Pretty-print images using a Go template",
+        description:
+          "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
         name: "--format",
         args: {
           name: "string",
@@ -2723,7 +2746,8 @@ default-cgroupns-mode option on the daemon (default)`,
       },
       {
         name: "--format",
-        description: "Pretty-print images using a Go template",
+        description:
+          "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
         args: {
           name: "string",
         },
@@ -2756,7 +2780,7 @@ default-cgroupns-mode option on the daemon (default)`,
       {
         name: "--platform",
         description:
-          "Load only the given platform variant. Formatted as os[/arch[/variant]] (e.g., linux/amd64)",
+          'Load only the given platform(s). Formatted as a comma-separated list of "os[/arch[/variant]]" (e.g., "linux/amd64,linux/arm64/v8")',
         args: {
           name: "string",
         },
@@ -2769,7 +2793,7 @@ default-cgroupns-mode option on the daemon (default)`,
   },
   pull: {
     name: "pull",
-    description: "Pull an image or a repository from a registry",
+    description: "Download an image from a registry",
     args: {
       name: "NAME[:TAG|@DIGEST]",
       generators: dockerGenerators.dockerHubSearch,
@@ -2781,7 +2805,7 @@ default-cgroupns-mode option on the daemon (default)`,
         name: ["-a", "--all-tags"],
       },
       {
-        description: "Skip image verification (default true)",
+        description: "Skip image verification (deprecated) (default true)",
         name: "--disable-content-trust",
         deprecated: true,
       },
@@ -2800,18 +2824,18 @@ default-cgroupns-mode option on the daemon (default)`,
   },
   push: {
     name: "push",
-    description: "Push an image or a repository to a registry",
+    description: "Upload an image to a registry",
     // TODO: Autocomplete images
     args: {
       name: "NAME[:TAG]",
     },
     options: [
       {
-        description: "Push all tagged images in the repository",
+        description: "Push all tags of an image to the repository",
         name: ["-a", "--all-tags"],
       },
       {
-        description: "Skip image signing (default true)",
+        description: "Skip image verification (deprecated) (default true)",
         name: "--disable-content-trust",
         deprecated: true,
       },
@@ -2851,7 +2875,7 @@ default-cgroupns-mode option on the daemon (default)`,
       },
       {
         description:
-          "Save only the given platform variant. Formatted as os[/arch[/variant]] (e.g., linux/amd64)",
+          'Save only the given platform(s). Formatted as a comma-separated list of "os[/arch[/variant]]" (e.g., "linux/amd64,linux/arm64/v8")',
         name: "--platform",
         args: {
           name: "string",
@@ -2876,6 +2900,486 @@ default-cgroupns-mode option on the daemon (default)`,
         name: "--platform",
         description:
           "Remove only the given platform variant. Formatted as os[/arch[/variant]] (e.g., linux/amd64)",
+        args: {
+          name: "string",
+        },
+      },
+    ],
+  },
+  bake: {
+    name: "bake",
+    description: "Build from a file",
+    args: {
+      name: "TARGET",
+      isOptional: true,
+      isVariadic: true,
+    },
+    options: [
+      {
+        name: "--allow",
+        description: "Allow build to access specified resources",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--call",
+        description:
+          'Set method for evaluating build ("check", "outline", "targets") (default "build")',
+        args: {
+          name: "string",
+          suggestions: ["build", "check", "outline", "targets"],
+        },
+      },
+      {
+        name: "--check",
+        description: "Shorthand for --call=check",
+      },
+      {
+        name: ["-f", "--file"],
+        description: "Build definition file",
+        args: {
+          name: "string",
+          isVariadic: true,
+        },
+      },
+      {
+        name: ["-j", "--jobs"],
+        description:
+          'Set target execution behavior (format: "N" or "mode[,parallel=N]") (default "fail-fast")',
+        args: { name: "string" },
+      },
+      {
+        name: "--list",
+        description: "List targets or variables",
+        args: {
+          name: "string",
+          suggestions: ["targets", "variables"],
+        },
+      },
+      {
+        name: "--load",
+        description: 'Shorthand for "--set=*.output=type=docker". Conditional',
+      },
+      {
+        name: "--metadata-file",
+        description: "Write build result metadata to a file",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--no-cache",
+        description: "Do not use cache when building the image",
+      },
+      {
+        name: "--policy",
+        description:
+          "Global policy evaluation options (format: [disabled=true|false][,strict=true|false][,log-level=level])",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--print",
+        description: "Print the options without building",
+      },
+      {
+        name: "--progress",
+        description:
+          "Set type of progress output (auto, none, plain, quiet, rawjson, tty). Use plain to show container output",
+        args: {
+          name: "progress",
+          default: "auto",
+          suggestions: ["auto", "none", "plain", "quiet", "rawjson", "tty"],
+        },
+      },
+      {
+        name: "--provenance",
+        description: "Shorthand for --set=*.attest=type=provenance",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--pull",
+        description: "Always attempt to pull all referenced images",
+      },
+      {
+        name: "--push",
+        description:
+          'Shorthand for "--set=*.output=type=registry". Conditional',
+      },
+      {
+        name: "--sbom",
+        description: "Shorthand for --set=*.attest=type=sbom",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--set",
+        description: "Override target value (e.g., targetpattern.key=value)",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--var",
+        description: "Set a variable value (e.g., name=value)",
+        args: {
+          name: "string",
+        },
+      },
+    ],
+  },
+  buildxBuild: {
+    name: "build",
+    description: "Start a build",
+    args: {
+      name: "string",
+    },
+    options: [
+      {
+        name: "--add-host",
+        description: 'Add a custom host-to-IP mapping (format: "host:ip")',
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--allow",
+        description:
+          'Allow extra privileged entitlement (e.g., "network.host", "security.insecure", "device", "buildx.local.delete")',
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--annotation",
+        description: "Add annotation to the image",
+        args: {
+          name: "stringArray",
+        },
+      },
+      {
+        name: "--attest",
+        description:
+          "Attestation parameters (format: type=sbom,generator=image)",
+        args: {
+          name: "stringArray",
+        },
+      },
+      {
+        name: "--build-arg",
+        description: "Set build-time variables",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--build-context",
+        description: "Additional build contexts (e.g., name=path)",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--cache-from",
+        description:
+          'External cache sources (e.g., "user/app:cache", "type=local,src=path/to/dir")',
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--cache-to",
+        description:
+          'Cache export destinations (e.g., "user/app:cache", "type=local,dest=path/to/dir")',
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--call",
+        description:
+          'Set method for evaluating build ("check", "outline", "targets") (default "build")',
+        args: {
+          name: "string",
+          suggestions: ["build", "check", "outline", "targets"],
+        },
+      },
+      {
+        name: "--cgroup-parent",
+        description:
+          'Set the parent cgroup for the "RUN" instructions during build',
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--check",
+        description: "Shorthand for --call=check",
+      },
+      {
+        name: "--compress",
+        deprecated: true,
+        description: "Compress the build context using gzip",
+      },
+      {
+        name: "--cpu-period",
+        deprecated: true,
+        description: "Limit the CPU CFS (Completely Fair Scheduler) period",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--cpu-quota",
+        deprecated: true,
+        description: "Limit the CPU CFS (Completely Fair Scheduler) quota",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: ["--cpu-shares", "-c"],
+        deprecated: true,
+        description: "CPU shares (relative weight)",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--cpuset-cpus",
+        deprecated: true,
+        description: "CPUs in which to allow execution (0-3, 0,1)",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--cpuset-mems",
+        deprecated: true,
+        description: "MEMs in which to allow execution (0-3, 0,1)",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: ["--file", "-f"],
+        description: 'Name of the Dockerfile (default: "PATH/Dockerfile")',
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--force-rm",
+        deprecated: true,
+        description: "Always remove intermediate containers",
+      },
+      {
+        name: "--iidfile",
+        description: "Write the image ID to a file",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--isolation",
+        deprecated: true,
+        description: "Container isolation technology",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--label",
+        description: "Set metadata for an image",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--load",
+        description: "Shorthand for --output=type=docker",
+      },
+      {
+        name: ["--memory", "-m"],
+        deprecated: true,
+        description: "Memory limit",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--memory-swap",
+        deprecated: true,
+        description:
+          "Swap limit equal to memory plus swap: -1 to enable unlimited swap",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--metadata-file",
+        description: "Write build result metadata to a file",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--network",
+        description:
+          "Set the networking mode for the RUN instructions during build",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--no-cache",
+        description: "Do not use cache when building the image",
+      },
+      {
+        name: "--no-cache-filter",
+        description: "Do not cache specified stages",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: ["--output", "-o"],
+        description: "Output destination (format: type=local,dest=path)",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--platform",
+        description: "Set target platform for build",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--policy",
+        description:
+          'Policy configuration (format: "filename=path[,filename=path][,reset=true|false][,disabled=true|false][,strict=true|false][,log-level=level]")',
+        args: {
+          name: "stringArray",
+        },
+      },
+      {
+        name: "--print",
+        deprecated: true,
+        description:
+          "Print result of information request (e.g., outline, targets) (EXPERIMENTAL)",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--progress",
+        description:
+          "Set type of progress output (auto, none, plain, quiet, rawjson, tty). Use plain to show container output",
+        args: {
+          name: "progress",
+          default: "auto",
+          suggestions: ["auto", "none", "plain", "quiet", "rawjson", "tty"],
+        },
+      },
+      {
+        name: "--provenance",
+        description: "Shorthand for --attest=type=provenance",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--pull",
+        description: "Always attempt to pull all referenced images",
+      },
+      {
+        name: "--push",
+        description: 'Shorthand for "--output=type=registry,unpack=false"',
+      },
+      {
+        name: ["--quiet", "-q"],
+        description: "Suppress the build output and print image ID on success",
+      },
+      {
+        name: "--resource",
+        description:
+          'Resource limits for build containers (format: "memory=2g", "cpu-quota=50000")',
+        isRepeatable: true,
+        args: { name: "stringArray" },
+      },
+      {
+        name: "--rm",
+        deprecated: true,
+        description: "Remove intermediate containers after a successful build",
+      },
+      {
+        name: "--sbom",
+        description: "Shorthand for --attest=type=sbom",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--secret",
+        description:
+          "Secret to expose to the build (format: id=mysecret[,src=/local/secret])",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--security-opt",
+        deprecated: true,
+        description: "Security options",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--shm-size",
+        description: "Shared memory size for build containers",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--squash",
+        deprecated: true,
+        description:
+          "Squash newly built layers into a single new layer (EXPERIMENTAL)",
+      },
+      {
+        name: "--ssh",
+        description:
+          'SSH agent socket or keys to expose to the build (format: "default|<id>[=<socket>|<key>[,<key>]]")',
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: ["--tag", "-t"],
+        description: 'Image identifier (format: "[registry/]repository[:tag]")',
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--target",
+        description: "Set the target build stage to build",
+        args: {
+          name: "string",
+        },
+      },
+      {
+        name: "--ulimit",
+        description: "Ulimit options",
         args: {
           name: "string",
         },
@@ -2957,6 +3461,7 @@ const completionSpec: Fig.Spec = {
   ],
   subcommands: [
     sharedCommands.attach,
+    sharedCommands.bake,
     sharedCommands.build,
     sharedCommands.commit,
     sharedCommands.cp,
@@ -2977,7 +3482,8 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
           },
-          description: "Format the output using the given Go template",
+          description:
+            "Format output using a custom template ('json' or 'TEMPLATE')",
           name: "--format",
         },
         {
@@ -3009,7 +3515,8 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
           },
-          description: "Format the output using the given Go template",
+          description:
+            "Format output using a custom template ('json' or 'TEMPLATE')",
           name: ["-f", "--format"],
         },
       ],
@@ -3069,7 +3576,8 @@ const completionSpec: Fig.Spec = {
       options: [
         {
           name: ["-f", "--format"],
-          description: "Format the output using the given Go template",
+          description:
+            "Format output using a custom template ('json' or 'TEMPLATE')",
           args: {
             name: "string",
           },
@@ -3080,7 +3588,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--type",
-          description: "Return JSON for specified type",
+          description: "Only inspect objects of the given type",
           args: {
             name: "string",
           },
@@ -3091,24 +3599,24 @@ const completionSpec: Fig.Spec = {
     sharedCommands.load,
     {
       name: "login",
-      description: "Log in to a Docker registry",
+      description: "Authenticate to a registry",
       args: {
         name: "server",
       },
       options: [
         {
-          description: "Password",
+          description: 'Password or access token. Use "-" to read from stdin',
           name: ["-p", "--password"],
           args: {
             name: "string",
           },
         },
         {
-          description: "Take the password from stdin",
+          description: "Read password or access token from stdin",
           name: "--password-stdin",
         },
         {
-          description: "Username",
+          description: "Username or organization name (for OATs)",
           name: ["-u", "--username"],
           args: {
             name: "string",
@@ -3118,7 +3626,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "logout",
-      description: "Log out from a Docker registry",
+      description: "Log out from a registry",
       args: {
         name: "server",
       },
@@ -3137,7 +3645,7 @@ const completionSpec: Fig.Spec = {
     sharedCommands.imageSave,
     {
       name: "search",
-      description: "Search the Docker Hub for images",
+      description: "Search Docker Hub for images",
       args: {
         name: "TERM",
         description: "Search term",
@@ -3184,19 +3692,11 @@ const completionSpec: Fig.Spec = {
       options: [
         {
           description:
-            "Format the output. Values: [pretty | json]. (Default: pretty)",
+            "Format output using a custom template ('json' or 'TEMPLATE')",
           name: ["-f", "--format"],
           args: {
             name: "string",
             suggestions: ["pretty", "json"],
-          },
-        },
-        {
-          description: "Kubernetes config file",
-          name: "--kubeconfig",
-          deprecated: true,
-          args: {
-            name: "string",
           },
         },
       ],
@@ -3209,7 +3709,7 @@ const completionSpec: Fig.Spec = {
         sharedCommands.build,
         {
           name: "prune",
-          description: "Amount of disk space to keep for cache",
+          description: "Remove build cache",
           options: [
             {
               name: ["-a", "--all"],
@@ -3267,7 +3767,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "ls",
+          name: ["ls", "list"],
           description: "List checkpoints for a container",
           args: {
             name: "container",
@@ -3285,7 +3785,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove"],
           description: "Remove a checkpoint",
           args: [
             {
@@ -3311,7 +3811,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "config",
-      description: "Manage Docker configs",
+      description: "Manage Swarm configs",
       subcommands: [
         {
           name: "create",
@@ -3347,7 +3847,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -3359,7 +3860,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "ls",
+          name: ["ls", "list"],
           description: "List configs",
           options: [
             {
@@ -3371,7 +3872,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Pretty-print configs using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -3383,7 +3885,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove"],
           description: "Remove one or more configs",
           args: {
             name: "CONFIG",
@@ -3405,25 +3907,26 @@ const completionSpec: Fig.Spec = {
         sharedCommands.export,
         {
           name: "inspect",
-          description: "Return low-level information on Docker objects",
+          description: "Display detailed information on one or more containers",
           args: containersArg,
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
             },
             {
               name: ["-s", "--size"],
-              description: "Display total file sizes if the type is container",
+              description: "Display total file sizes",
             },
           ],
         },
         sharedCommands.kill,
         sharedCommands.logs,
-        { ...sharedCommands.ps, name: "ls" },
+        { ...sharedCommands.ps, name: ["ls", "ps", "list"] },
         sharedCommands.pause,
         sharedCommands.port,
         {
@@ -3445,7 +3948,7 @@ const completionSpec: Fig.Spec = {
         },
         sharedCommands.rename,
         sharedCommands.restart,
-        sharedCommands.rm,
+        { ...sharedCommands.rm, name: ["rm", "remove"] },
         sharedCommands.run,
         sharedCommands.start,
         sharedCommands.stats,
@@ -3462,107 +3965,8 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "create",
-          description: "Create new context",
-          subcommands: [
-            {
-              name: "aci",
-              deprecated: true,
-              description: "Create a context for Azure Container Instances",
-              args: {
-                name: "CONTEXT",
-              },
-              options: [
-                {
-                  name: "--description",
-                  description: "Description of the context",
-                  args: {
-                    name: "string",
-                  },
-                },
-                {
-                  name: ["-h", "--help"],
-                  description: "Help for aci",
-                },
-                {
-                  name: "--location",
-                  description: 'Location (default "eastus")',
-                  args: {
-                    name: "string",
-                  },
-                },
-                {
-                  name: "--resource-group",
-                  description: "Resource group",
-                  args: {
-                    name: "string",
-                  },
-                },
-                {
-                  name: "--subscription-id",
-                  description: "Location",
-                  args: {
-                    name: "string",
-                  },
-                },
-              ],
-            },
-            {
-              name: "ecs",
-              deprecated: true,
-              description: "Create a context for Amazon ECS",
-              args: {
-                name: "CONTEXT",
-              },
-              options: [
-                {
-                  name: "--access-keys",
-                  description: "Use AWS access keys from file",
-                  args: {
-                    name: "string",
-                  },
-                },
-                {
-                  name: "--description",
-                  description: "Description of the context",
-                  args: {
-                    name: "string",
-                  },
-                },
-                {
-                  name: "--from-env",
-                  description:
-                    "Use AWS environment variables for profile, or credentials and region",
-                },
-                {
-                  name: ["-h", "--help"],
-                  description: "Help for ecs",
-                },
-                {
-                  name: "--local-simulation",
-                  description:
-                    "Create context for ECS local simulation endpoints",
-                },
-                {
-                  name: "--profile",
-                  description: "Use an existing AWS profile",
-                  args: {
-                    name: "string",
-                  },
-                },
-              ],
-            },
-          ],
+          description: "Create a context",
           options: [
-            {
-              name: "--default-stack-orchestrator",
-              deprecated: true,
-              description:
-                "Default orchestrator for stack operations to use with this context (swarm|kubernetes|all)",
-              args: {
-                name: "string",
-                suggestions: ["swarm", "kubernetes", "all"],
-              },
-            },
             {
               name: "--description",
               description: "Description of the context",
@@ -3588,19 +3992,12 @@ const completionSpec: Fig.Spec = {
               name: ["-h", "--help"],
               description: "Help for create",
             },
-            {
-              name: "--kubernetes",
-              deprecated: true,
-              description: "Set the kubernetes endpoint (default [])",
-              args: {
-                name: "stringToString",
-              },
-            },
           ],
         },
         {
           name: "export",
-          description: "Export a context to a tar or kubeconfig file",
+          description:
+            "Export a context to a tar archive FILE or a tar stream on STDOUT",
           args: [
             contextsArg,
             {
@@ -3612,11 +4009,6 @@ const completionSpec: Fig.Spec = {
             {
               name: ["-h", "--help"],
               description: "Help for export",
-            },
-            {
-              name: "--kubeconfig",
-              deprecated: true,
-              description: "Export as a kubeconfig file",
             },
           ],
         },
@@ -3646,7 +4038,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -3658,13 +4051,13 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "list",
-          description: "List available contexts",
+          name: ["ls", "list"],
+          description: "List contexts",
           options: [
             {
               name: "--format",
               description:
-                "Format the output. Values: [pretty | json]. (Default: pretty)",
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
                 suggestions: ["pretty", "json"],
@@ -3681,13 +4074,13 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove"],
           description: "Remove one or more contexts",
           args: { ...contextsArg, isVariadic: true },
           options: [
             {
               name: ["-f", "--force"],
-              description: "Force removing current context",
+              description: "Force the removal of a context in use",
             },
             {
               name: ["-h", "--help"],
@@ -3697,7 +4090,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "show",
-          description: "Print the current context",
+          description: "Print the name of the current context",
           options: [
             {
               name: ["-h", "--help"],
@@ -3710,16 +4103,6 @@ const completionSpec: Fig.Spec = {
           description: "Update a context",
           args: contextsArg,
           options: [
-            {
-              name: "--default-stack-orchestrator",
-              deprecated: true,
-              description:
-                "Default orchestrator for stack operations to use with this context (swarm|kubernetes|all)",
-              args: {
-                name: "string",
-                suggestions: ["swarm", "kubernetes", "all"],
-              },
-            },
             {
               name: "--description",
               description: "Description of the context",
@@ -3738,19 +4121,11 @@ const completionSpec: Fig.Spec = {
               name: ["-h", "--help"],
               description: "Help for update",
             },
-            {
-              name: "--kubernetes",
-              deprecated: true,
-              description: "Set the kubernetes endpoint (default [])",
-              args: {
-                name: "stringToString",
-              },
-            },
           ],
         },
         {
           name: "use",
-          description: "Set the default context",
+          description: "Set the default docker context",
           args: contextsArg,
           options: [
             {
@@ -3781,7 +4156,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -3797,7 +4173,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         sharedCommands.load,
-        { ...sharedCommands.imageList, name: "ls" },
+        { ...sharedCommands.imageList, name: ["ls", "list"] },
         {
           name: "prune",
           description: "Remove unused images",
@@ -3821,7 +4197,7 @@ const completionSpec: Fig.Spec = {
         },
         sharedCommands.pull,
         sharedCommands.push,
-        { ...sharedCommands.removeImage, name: "rm" },
+        { ...sharedCommands.removeImage, name: ["rm", "rmi", "remove"] },
         sharedCommands.imageSave,
         sharedCommands.tag,
       ],
@@ -3847,6 +4223,33 @@ const completionSpec: Fig.Spec = {
               description: "Set architecture",
               args: {
                 name: "string",
+                // ponytail: knownArches from cli/command/manifest/annotate.go
+                suggestions: [
+                  "386",
+                  "amd64",
+                  "amd64p32",
+                  "arm",
+                  "armbe",
+                  "arm64",
+                  "arm64be",
+                  "ppc64",
+                  "ppc64le",
+                  "loong64",
+                  "mips",
+                  "mipsle",
+                  "mips64",
+                  "mips64le",
+                  "mips64p32",
+                  "mips64p32le",
+                  "ppc",
+                  "riscv",
+                  "riscv64",
+                  "s390",
+                  "s390x",
+                  "sparc",
+                  "sparc64",
+                  "wasm",
+                ],
               },
             },
             {
@@ -3854,6 +4257,26 @@ const completionSpec: Fig.Spec = {
               description: "Set operating system",
               args: {
                 name: "string",
+                // ponytail: knownOSes from cli/command/manifest/annotate.go
+                suggestions: [
+                  "aix",
+                  "android",
+                  "darwin",
+                  "dragonfly",
+                  "freebsd",
+                  "hurd",
+                  "illumos",
+                  "ios",
+                  "js",
+                  "linux",
+                  "nacl",
+                  "netbsd",
+                  "openbsd",
+                  "plan9",
+                  "solaris",
+                  "windows",
+                  "zos",
+                ],
               },
             },
             {
@@ -4101,7 +4524,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--ipv6",
-              description: "Enable IPv6 networking",
+              description: "Enable or disable IPv6 address assignment",
             },
             {
               name: "--label",
@@ -4162,7 +4585,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -4174,7 +4598,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "ls",
+          name: ["ls", "list"],
           description: "List networks",
           options: [
             {
@@ -4186,7 +4610,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Pretty-print networks using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -4219,7 +4644,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove"],
           description: "Remove one or more networks",
           args: {
             name: "NETWORK",
@@ -4259,7 +4684,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -4271,7 +4697,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "ls",
+          name: ["ls", "list"],
           description: "List nodes in the swarm",
           options: [
             {
@@ -4283,7 +4709,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Pretty-print nodes using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -4342,7 +4769,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove"],
           description: "Remove one or more nodes from the swarm",
           args: {
             name: "NODE",
@@ -4402,537 +4829,8 @@ const completionSpec: Fig.Spec = {
       name: "buildx",
       description: "Extended build capabilities with BuildKit",
       subcommands: [
-        {
-          name: "bake",
-          description:
-            "Bake is a high-level build command. Each specified target will run in parallel as part of the build",
-          args: {
-            name: "string",
-          },
-          options: [
-            {
-              name: "--allow",
-              description: "Allow build to access specified resources",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--call",
-              description:
-                'Set method for evaluating build ("check", "outline", "targets") (default "build")',
-              args: {
-                name: "string",
-                suggestions: ["build", "check", "outline", "targets"],
-              },
-            },
-            {
-              name: "--check",
-              description: "Shorthand for --call=check",
-            },
-            {
-              name: ["-f", "--file"],
-              description: "Build definition file",
-              args: {
-                name: "string",
-                isVariadic: true,
-              },
-            },
-            {
-              name: "--list",
-              description: "List targets or variables",
-              args: {
-                name: "string",
-                suggestions: ["targets", "variables"],
-              },
-            },
-            {
-              name: "--load",
-              description: "Shorthand for --set=*.output=type=docker",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--metadata-file",
-              description: "Write build result metadata to the file",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--no-cache",
-              description: "Do not use cache when building the image",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--policy",
-              description:
-                "Global policy evaluation options (format: [disabled=true|false][,strict=true|false][,log-level=level])",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--print",
-              description: "Print the options without building",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--progress",
-              description:
-                "Set type of progress output (auto, none, plain, quiet, rawjson, tty). Use plain to show container output",
-              args: {
-                name: "progress",
-                default: "auto",
-                suggestions: [
-                  "auto",
-                  "none",
-                  "plain",
-                  "quiet",
-                  "rawjson",
-                  "tty",
-                ],
-              },
-            },
-            {
-              name: "--provenance",
-              description: "Shorthand for --set=*.attest=type=provenance",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--pull",
-              description: "Always attempt to pull all referenced images",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--push",
-              description: "Shorthand for --set=*.output=type=registry",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--sbom",
-              description: "Shorthand for --set=*.attest=type=sbom",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--set",
-              description:
-                "Override target value (e.g., targetpattern.key=value)",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--var",
-              description: "Set a variable value (e.g., name=value)",
-              args: {
-                name: "string",
-              },
-            },
-          ],
-        },
-        {
-          name: "build",
-          description:
-            "The buildx build command starts a build using BuildKit. This command is similar to the UI of docker build command and takes the same flags and arguments",
-          args: {
-            name: "string",
-          },
-          options: [
-            {
-              name: "--add-host",
-              description: "Add a custom host-to-IP mapping",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--allow",
-              description: "Allow extra privileged entitlement",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--annotation",
-              description: "Add annotation to the image",
-              args: {
-                name: "stringArray",
-              },
-            },
-            {
-              name: "--attest",
-              description:
-                "Attestation parameters (format: type=sbom,generator=image)",
-              args: {
-                name: "stringArray",
-              },
-            },
-            {
-              name: "--build-arg",
-              description: "Set build-time variables",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--build-context",
-              description: "Additional build contexts",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--cache-from",
-              description: "External cache sources",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--cache-to",
-              description: "Cache export destinations",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--call",
-              description:
-                'Set method for evaluating build ("check", "outline", "targets") (default "build")',
-              args: {
-                name: "string",
-                suggestions: ["build", "check", "outline", "targets"],
-              },
-            },
-            {
-              name: "--cgroup-parent",
-              description: "Optional parent cgroup for the container",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--check",
-              description: "Shorthand for --call=check",
-            },
-            {
-              name: "--compress",
-              deprecated: true,
-              description: "Compress the build context using gzip",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--cpu-period",
-              deprecated: true,
-              description:
-                "Limit the CPU CFS (Completely Fair Scheduler) period",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--cpu-quota",
-              deprecated: true,
-              description:
-                "Limit the CPU CFS (Completely Fair Scheduler) quota",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: ["--cpu-shares", "-c"],
-              deprecated: true,
-              description: "CPU shares (relative weight)",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--cpuset-cpus",
-              deprecated: true,
-              description: "CPUs in which to allow execution (0-3, 0,1)",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--cpuset-mems",
-              deprecated: true,
-              description: "MEMs in which to allow execution (0-3, 0,1)",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: ["--file", "-f"],
-              description: "Name of the Dockerfile",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--force-rm",
-              deprecated: true,
-              description: "Always remove intermediate containers",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--iidfile",
-              description: "Write the image ID to the file",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--invoke",
-              deprecated: true,
-              description: "Invoke a command after the build [experimental]",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--isolation",
-              deprecated: true,
-              description: "Container isolation technology",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--label",
-              description: "Set metadata for an image",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--load",
-              description: "Shorthand for --output=type=docker",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: ["--memory", "-m"],
-              deprecated: true,
-              description: "Memory limit",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--memory-swap",
-              deprecated: true,
-              description:
-                "Swap limit equal to memory plus swap: -1 to enable unlimited swap",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--metadata-file",
-              description: "Write build result metadata to the file",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--network",
-              description:
-                "Set the networking mode for the RUN instructions during build",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--no-cache",
-              description: "Do not use cache when building the image",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--no-cache-filter",
-              description: "Do not cache specified stages",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: ["--output", "-o"],
-              description: "Output destination (format: type=local,dest=path)",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--platform",
-              description: "Set target platform for build",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--policy",
-              description:
-                "Policy configuration (format: filename=path[,reset=true|false][,disabled=true|false][,strict=true|false][,log-level=level])",
-              args: {
-                name: "stringArray",
-              },
-            },
-            {
-              name: "--print",
-              deprecated: true,
-              description:
-                "Print result of information request (e.g., outline, targets) [experimental]",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--progress",
-              description:
-                "Set type of progress output (auto, none, plain, quiet, rawjson, tty). Use plain to show container output",
-              args: {
-                name: "progress",
-                default: "auto",
-                suggestions: [
-                  "auto",
-                  "none",
-                  "plain",
-                  "quiet",
-                  "rawjson",
-                  "tty",
-                ],
-              },
-            },
-            {
-              name: "--provenance",
-              description: "Shorthand for --attest=type=provenance",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--pull",
-              description: "Always attempt to pull all referenced images",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--push",
-              description: "Shorthand for --output=type=registry",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: ["--quiet", "-q"],
-              description:
-                "Suppress the build output and print image ID on success",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--rm",
-              deprecated: true,
-              description:
-                "Remove intermediate containers after a successful build",
-              args: {
-                name: "container",
-                default: "true",
-              },
-            },
-            {
-              name: "--sbom",
-              description: "Shorthand for --attest=type=sbom",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--secret",
-              description:
-                "Secret to expose to the build (format: id=mysecret[,src=/local/secret])",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--security-opt",
-              deprecated: true,
-              description: "Security options",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--shm-size",
-              description: "Size of /dev/shm",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--squash",
-              deprecated: true,
-              description: "Squash newly built layers into a single new layer",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--ssh",
-              description:
-                "SSH agent socket or keys to expose to the build (format: default|&lt;id&gt;[=&lt;socket&gt;|&lt;key&gt;[,&lt;key&gt;]])",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: ["--tag", "-t"],
-              description: "Name and optionally a tag (format: name:tag)",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--target",
-              description: "Set the target build stage to build",
-              args: {
-                name: "string",
-              },
-            },
-            {
-              name: "--ulimit",
-              description: "Ulimit options",
-              args: {
-                name: "string",
-              },
-            },
-          ],
-        },
+        { ...sharedCommands.bake, name: ["bake", "f"] },
+        { ...sharedCommands.buildxBuild, name: ["build", "b"] },
         {
           name: "create",
           description: "Create a new builder instance",
@@ -4943,16 +4841,10 @@ const completionSpec: Fig.Spec = {
             {
               name: "--append",
               description: "Append a node to builder instead of changing it",
-              args: {
-                name: "string",
-              },
             },
             {
               name: "--bootstrap",
               description: "Boot builder after creation",
-              args: {
-                name: "string",
-              },
             },
             {
               name: "--buildkitd-config",
@@ -4964,7 +4856,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--buildkitd-flags",
-              description: "Flags for buildkitd daemon",
+              description: "BuildKit daemon flags",
               args: {
                 name: "string",
               },
@@ -4972,7 +4864,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--config",
               deprecated: true,
-              description: "BuildKit config file",
+              description: "BuildKit daemon config file",
               args: {
                 name: "string",
               },
@@ -4995,9 +4887,6 @@ const completionSpec: Fig.Spec = {
             {
               name: "--leave",
               description: "Remove a node from builder instead of changing it",
-              args: {
-                name: "string",
-              },
             },
             {
               name: "--name",
@@ -5031,9 +4920,16 @@ const completionSpec: Fig.Spec = {
             {
               name: "--use",
               description: "Set the current builder instance",
-              args: {
-                name: "string",
-              },
+            },
+          ],
+        },
+        {
+          name: "dap",
+          description: "Start debug adapter protocol compatible debugger",
+          subcommands: [
+            {
+              ...sharedCommands.buildxBuild,
+              args: { name: "string", isOptional: true },
             },
           ],
         },
@@ -5066,7 +4962,11 @@ const completionSpec: Fig.Spec = {
             name: "string",
           },
           options: [
-            { name: "--filter", description: "Provide filter values" },
+            {
+              name: "--filter",
+              args: { name: "filter" },
+              description: "Provide filter values",
+            },
             {
               name: "--format",
               description: "Format the output",
@@ -5084,7 +4984,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--verbose",
-              description: "Provide a more verbose output",
+              description: 'Shorthand for "--format=pretty"',
             },
           ],
         },
@@ -5282,8 +5182,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "imagetools",
-          description:
-            "Imagetools contains commands for working with manifest lists in the registry. These commands are useful for inspecting multi-platform build results",
+          description: "Commands to work on images in registry",
           args: {
             name: "string",
           },
@@ -5305,16 +5204,10 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--append",
                   description: "Append to existing manifest",
-                  args: {
-                    name: "string",
-                  },
                 },
                 {
                   name: "--dry-run",
                   description: "Show final image instead of pushing",
-                  args: {
-                    name: "string",
-                  },
                 },
                 {
                   name: ["--file", "-f"],
@@ -5363,7 +5256,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "inspect",
-              description: "Inspect current builder instance",
+              description: "Show details of an image in the registry",
               args: {
                 name: "string",
               },
@@ -5394,9 +5287,6 @@ const completionSpec: Fig.Spec = {
             {
               name: "--bootstrap",
               description: "Ensure builder has booted before inspecting",
-              args: {
-                name: "string",
-              },
             },
             {
               name: "--timeout",
@@ -5410,6 +5300,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "install",
+          hidden: true,
           deprecated: true,
           description: "Install buildx as a ‘docker builder’ alias",
         },
@@ -5439,6 +5330,56 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "policy",
+          description: "Commands for working with build policies",
+          subcommands: [
+            {
+              name: "eval",
+              description: "Evaluate policy for a source",
+              args: { name: "source" },
+              options: [
+                {
+                  name: "--fields",
+                  description: "Fields to evaluate",
+                  isRepeatable: true,
+                  args: { name: "stringSlice" },
+                },
+                {
+                  name: ["-f", "--file"],
+                  description:
+                    'Policy filename to evaluate (default "Dockerfile")',
+                  args: { name: "string" },
+                },
+                {
+                  name: "--platform",
+                  description: "Target platform for policy evaluation",
+                  args: { name: "string" },
+                },
+                { name: "--print", description: "Print policy output" },
+              ],
+            },
+            {
+              name: "test",
+              description: "Run policy tests",
+              args: { name: "path", template: "filepaths" },
+              options: [
+                {
+                  name: "--filename",
+                  description:
+                    'Name of the Dockerfile to validate (default "Dockerfile")',
+                  args: { name: "string" },
+                },
+                {
+                  name: "--run",
+                  description:
+                    "Run only tests with name containing this substring",
+                  args: { name: "string" },
+                },
+              ],
+            },
+          ],
+        },
+        {
           name: "prune",
           description: "Remove build cache",
           args: {
@@ -5448,13 +5389,10 @@ const completionSpec: Fig.Spec = {
             {
               name: ["--all", "-a"],
               description: "Include internal/frontend images",
-              args: {
-                name: "string",
-              },
             },
             {
               name: "--filter",
-              description: "Provide filter values (e.g., until=24h)",
+              description: "Provide filter values",
               args: {
                 name: "string",
               },
@@ -5462,9 +5400,6 @@ const completionSpec: Fig.Spec = {
             {
               name: ["--force", "-f"],
               description: "Do not prompt for confirmation",
-              args: {
-                name: "string",
-              },
             },
             {
               name: "--keep-storage",
@@ -5508,15 +5443,105 @@ const completionSpec: Fig.Spec = {
             {
               name: "--verbose",
               description: "Provide a more verbose output",
-              args: {
-                name: "string",
-              },
+            },
+          ],
+        },
+        {
+          name: "replay",
+          description: "Replay a build from its provenance (EXPERIMENTAL)",
+          subcommands: [
+            {
+              name: "build",
+              description:
+                "Rebuild an image from provenance and pinned materials",
+              args: { name: "SUBJECT" },
+              options: [
+                {
+                  name: "--dry-run",
+                  description:
+                    "Print a plan of the replay without solving or exporting",
+                },
+                {
+                  name: "--format",
+                  description:
+                    'Format dry-run output ("pretty" | "json") (default "pretty")',
+                  args: { name: "string", suggestions: ["pretty", "json"] },
+                },
+                {
+                  name: "--load",
+                  description: 'Shorthand for "--output=type=docker"',
+                },
+                {
+                  name: "--network",
+                  description:
+                    'Network mode for RUN instructions ("default" | "none"; defaults to the mode of the original build)',
+                  args: { name: "string", suggestions: ["default", "none"] },
+                },
+                {
+                  name: ["-o", "--output"],
+                  description:
+                    'Output destination (format: "type=local,dest=path")',
+                  isRepeatable: true,
+                  args: { name: "stringArray" },
+                },
+                {
+                  name: "--platform",
+                  description:
+                    "Platform of the subject to replay (defaults to the only platform of the subject or the builder default platform)",
+                  isRepeatable: true,
+                  args: { name: "stringArray" },
+                },
+                {
+                  name: "--progress",
+                  description:
+                    'Set type of progress output ("auto" | "plain" | "tty" | "quiet" | "rawjson") (default "auto")',
+                  args: {
+                    name: "string",
+                    suggestions: ["auto", "plain", "tty", "quiet", "rawjson"],
+                  },
+                },
+                {
+                  name: "--push",
+                  description:
+                    'Shorthand for "--output=type=registry,unpack=false"',
+                },
+                {
+                  name: "--replay-mode",
+                  description:
+                    'Replay mode ("materials" | "frontend") (default "materials")',
+                  args: {
+                    name: "string",
+                    suggestions: ["materials", "frontend"],
+                  },
+                },
+                {
+                  name: "--secret",
+                  description:
+                    'Secret to expose to the replayed build (format: "id=mysecret[,src=/local/secret]")',
+                  isRepeatable: true,
+                  args: { name: "stringArray" },
+                },
+                {
+                  name: "--ssh",
+                  description:
+                    'SSH agent socket or keys to expose (format: "default|<id>[=<socket>|<key>[,<key>]]")',
+                  isRepeatable: true,
+                  args: { name: "stringArray" },
+                },
+                {
+                  name: ["-t", "--tag"],
+                  description:
+                    'Image identifier (format: "[registry/]repository[:tag]")',
+                  isRepeatable: true,
+                  args: { name: "stringArray" },
+                },
+              ],
             },
           ],
         },
         {
           name: "rm",
-          description: "Remove a builder instance",
+          description: "Remove one or more builder instances",
           args: {
             name: "string",
           },
@@ -5524,30 +5549,18 @@ const completionSpec: Fig.Spec = {
             {
               name: "--all-inactive",
               description: "Remove all inactive builders",
-              args: {
-                name: "string",
-              },
             },
             {
               name: ["--force", "-f"],
               description: "Do not prompt for confirmation",
-              args: {
-                name: "string",
-              },
             },
             {
               name: "--keep-daemon",
-              description: "Keep the buildkitd daemon running",
-              args: {
-                name: "string",
-              },
+              description: "Keep the BuildKit daemon running",
             },
             {
               name: "--keep-state",
               description: "Keep BuildKit state",
-              args: {
-                name: "string",
-              },
             },
             {
               name: "--timeout",
@@ -5568,6 +5581,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "uninstall",
+          hidden: true,
           deprecated: true,
           description: "Uninstall the ‘docker builder’ alias",
         },
@@ -5581,16 +5595,10 @@ const completionSpec: Fig.Spec = {
             {
               name: "--default",
               description: "Set builder as default for current context",
-              args: {
-                name: "string",
-              },
             },
             {
               name: "--global",
               description: "Builder persists context changes",
-              args: {
-                name: "string",
-              },
             },
           ],
         },
@@ -5607,6 +5615,11 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
           },
+        },
+        {
+          name: ["-D", "--debug"],
+          description: "Enable debug logging",
+          isPersistent: true,
         },
       ],
     },
@@ -5671,7 +5684,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -5697,7 +5711,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--disable-content-trust",
               deprecated: true,
-              description: "Skip image verification (default true)",
+              description:
+                "Skip image verification (deprecated) (default true)",
             },
             {
               name: "--grant-all-permissions",
@@ -5706,7 +5721,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "ls",
+          name: ["ls", "list"],
           description: "List plugins",
           options: [
             {
@@ -5718,7 +5733,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Pretty-print plugins using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -5741,12 +5757,13 @@ const completionSpec: Fig.Spec = {
             {
               name: "--disable-content-trust",
               deprecated: true,
-              description: "Skip image signing (default true)",
+              description:
+                "Skip image verification (deprecated) (default true)",
             },
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove"],
           description: "Remove one or more plugins",
           args: {
             name: "PLUGIN",
@@ -5785,7 +5802,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--disable-content-trust",
               deprecated: true,
-              description: "Skip image verification (default true)",
+              description:
+                "Skip image verification (deprecated) (default true)",
             },
             {
               name: "--grant-all-permissions",
@@ -5802,7 +5820,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "secret",
-      description: "Manage Docker secrets",
+      description: "Manage Swarm secrets",
       subcommands: [
         {
           name: "create",
@@ -5851,7 +5869,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -5863,7 +5882,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "ls",
+          name: ["ls", "list"],
           description: "List secrets",
           options: [
             {
@@ -5875,7 +5894,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Pretty-print secrets using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -5887,7 +5907,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove"],
           description: "Remove one or more secrets",
           args: {
             name: "SECRET",
@@ -5899,7 +5919,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "service",
-      description: "Manage services",
+      description: "Manage Swarm services",
       subcommands: [
         {
           name: "create",
@@ -6165,7 +6185,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--mode",
               description:
-                'Service mode (replicated, global, replicated-job, or global-job) (default "replicated")',
+                'Service mode ("replicated", "global", "replicated-job", "global-job") (default "replicated")',
               args: {
                 name: "string",
                 suggestions: [
@@ -6463,7 +6483,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -6529,7 +6550,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "ls",
+          name: ["ls", "list"],
           description: "List services",
           options: [
             {
@@ -6541,7 +6562,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Pretty-print services using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -6590,7 +6612,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove"],
           description: "Remove one or more services",
           args: {
             name: "SERVICE",
@@ -7296,7 +7318,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "stack",
-      description: "Manage Docker stacks",
+      description: "Manage Swarm stacks",
       subcommands: [
         {
           name: "config",
@@ -7318,7 +7340,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "deploy",
+          name: ["deploy", "up"],
           description: "Deploy a new stack or update an existing stack",
           args: {
             name: "STACK",
@@ -7340,7 +7362,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--orchestrator",
               deprecated: true,
-              description: "Orchestrator to use (swarm|kubernetes|all)",
+              description: "Orchestrator to use (swarm|all)",
               args: {
                 name: "string",
               },
@@ -7369,12 +7391,13 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "ls",
+          name: ["ls", "list"],
           description: "List stacks",
           options: [
             {
               name: "--format",
-              description: "Pretty-print stacks using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -7382,7 +7405,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--orchestrator",
               deprecated: true,
-              description: "Orchestrator to use (swarm|kubernetes|all)",
+              description: "Orchestrator to use (swarm|all)",
               args: {
                 name: "string",
               },
@@ -7406,7 +7429,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Pretty-print tasks using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -7422,7 +7446,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--orchestrator",
               deprecated: true,
-              description: "Orchestrator to use (swarm|kubernetes|all)",
+              description: "Orchestrator to use (swarm|all)",
               args: {
                 name: "string",
               },
@@ -7434,7 +7458,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove", "down"],
           description: "Remove one or more stacks",
           args: {
             name: "STACK",
@@ -7449,7 +7473,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--orchestrator",
               deprecated: true,
-              description: "Orchestrator to use (swarm|kubernetes|all)",
+              description: "Orchestrator to use (swarm|all)",
               args: {
                 name: "string",
               },
@@ -7473,7 +7497,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Pretty-print services using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -7481,7 +7506,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--orchestrator",
               deprecated: true,
-              description: "Orchestrator to use (swarm|kubernetes|all)",
+              description: "Orchestrator to use (swarm|all)",
               args: {
                 name: "string",
               },
@@ -7768,7 +7793,10 @@ const completionSpec: Fig.Spec = {
             {
               name: "--autolock",
               description: "Change manager autolocking setting (true|false)",
+              requiresSeparator: true,
               args: {
+                name: "bool",
+                isOptional: true,
                 suggestions: ["true", "false"],
               },
             },
@@ -7836,7 +7864,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--filter",
-              description: `Provide filter values (e.g. 'label=<key>=<value')`,
+              description: 'Provide filter values (e.g. "label=<key>=<value>")',
               args: {
                 name: "filter",
               },
@@ -7847,7 +7875,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--volumes",
-              description: "Prune volumes",
+              description: "Prune anonymous volumes",
             },
           ],
         },
@@ -7857,7 +7885,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--format",
-              description: "Pretty-print images using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -7881,7 +7910,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -7908,7 +7938,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -7919,7 +7950,9 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "trust",
-      description: "Manage trust on Docker images",
+      description:
+        "Manage trust on Docker images (docker-trust plugin; Docker Content Trust is being retired)",
+      deprecated: true,
       subcommands: [
         {
           name: "inspect",
@@ -8174,7 +8207,8 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: ["-f", "--format"],
-              description: "Format the output using the given Go template",
+              description:
+                "Format output using a custom template ('json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -8182,7 +8216,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "ls",
+          name: ["ls", "list"],
           description: "List volumes",
           options: [
             {
@@ -8199,7 +8233,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--format",
-              description: "Pretty-print volumes using a Go template",
+              description:
+                "Format output using a custom template ('table', 'table TEMPLATE', 'json' or 'TEMPLATE')",
               args: {
                 name: "string",
               },
@@ -8212,7 +8247,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "prune",
-          description: "Remove all unused local volumes",
+          description: "Remove unused local volumes",
           options: [
             {
               name: ["-a", "--all"],
@@ -8232,7 +8267,7 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "rm",
+          name: ["rm", "remove"],
           description: "Remove one or more volumes",
           args: {
             name: "VOLUME",

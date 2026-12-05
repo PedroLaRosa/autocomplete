@@ -1,8 +1,14 @@
-// Sanity CLI v8.32.1 (@sanity/cli npm latest, shipped by the `sanity` package 6.24.0, 2026-11-20). Source: oclif.manifest.json of @sanity/cli 8.32.1 plus those of its
-// bundled oclif plugins @sanity/runtime-cli 17.21.6 (blueprints, functions) and @sanity/workflows-cli 0.39.0 (workflows), read from the npm tarballs together with the
+// Sanity CLI v8.39.1 (@sanity/cli npm latest, shipped by the `sanity` package 6.27.0, 2026-12-04). Source: oclif.manifest.json of @sanity/cli 8.39.1 plus those of its
+// bundled oclif plugins @sanity/runtime-cli 17.26.0 (blueprints, functions) and @sanity/workflows-cli 0.39.0 (workflows), read from the npm tarballs together with the
 // dist sources (login providers, codemod names, topic aliases). Read statically, the CLI was not run. `help` comes from @oclif/plugin-help; `start` is a hidden alias of
 // `preview` and singular topic names (dataset, hook, ...) are accepted aliases. Hidden commands/flags are marked hidden; camelCase flag aliases are left out; project,
 // dataset and organization flag descriptions are shortened to one shared text. Dropped vs the v2-era spec: configcheck, uninstall, upgrade and the root `-h` (only --help is registered).
+
+const blueprintsOption: Fig.Option = {
+  name: ["--blueprints", "--with-blueprints"],
+  description: "Use Blueprints mode",
+  hidden: true,
+};
 
 const datasetOption: Fig.Option = {
   name: ["-d", "--dataset"],
@@ -80,6 +86,13 @@ const limitOption: Fig.Option = {
   args: { name: "limit" },
 };
 
+const logoOption: Fig.Option = {
+  name: "--logo",
+  description:
+    "Image file to use as the logo: PNG, JPEG, GIF, WebP, SVG, BMP, TIFF, HEIF or AVIF, at most 5 MB",
+  args: { name: "path", template: "filepaths" },
+};
+
 const mediaLibraryIdOption: Fig.Option = {
   name: "--media-library-id",
   description: "Media Library to read (overrides sanity.workflow.ts)",
@@ -119,6 +132,12 @@ const nameArg4: Fig.Arg = {
 const noAutoUpdatesOption: Fig.Option = {
   name: "--no-auto-updates",
   description: "Negate --auto-updates",
+};
+
+const noBlueprintsOption: Fig.Option = {
+  name: "--no-blueprints",
+  description: "Negate --blueprints",
+  hidden: true,
 };
 
 const noValidateResourcesOption: Fig.Option = {
@@ -1044,6 +1063,11 @@ const completionSpec: Fig.Spec = {
             name: "dashboard",
             description:
               "Move an existing Studio or SDK app onto the Dashboard",
+          },
+          {
+            name: "dashboard-views-v1",
+            description:
+              "Migrate Dashboard tiles, asset sources and web workers to plain default exports",
           },
           {
             name: "deskRename",
@@ -2226,6 +2250,8 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["custom", "private", "public"],
               },
             },
+            blueprintsOption,
+            noBlueprintsOption,
           ],
           args: {
             name: "name",
@@ -2243,6 +2269,8 @@ const completionSpec: Fig.Spec = {
               description:
                 "Do not prompt for delete confirmation - forcefully delete",
             },
+            blueprintsOption,
+            noBlueprintsOption,
           ],
           args: { name: "datasetName", description: "Dataset name to delete" },
           isDangerous: true,
@@ -2439,7 +2467,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "list",
           description: "List datasets for the project",
-          options: [projectOption],
+          options: [projectOption, blueprintsOption, noBlueprintsOption],
         },
         {
           name: "visibility",
@@ -2637,6 +2665,8 @@ const completionSpec: Fig.Spec = {
       description: "Run diagnostics on your Sanity project",
       options: [
         { name: ["-j", "--json"], description: "Output results as JSON" },
+        blueprintsOption,
+        noBlueprintsOption,
       ],
       args: {
         name: "checks",
@@ -2723,6 +2753,8 @@ const completionSpec: Fig.Spec = {
               args: { name: "api-version" },
             },
             prettyOption,
+            blueprintsOption,
+            noBlueprintsOption,
           ],
           args: {
             name: "query",
@@ -2836,7 +2868,8 @@ const completionSpec: Fig.Spec = {
               args: { name: "example" },
               exclusiveOn: [
                 "--name",
-                "--type",
+                "--trigger",
+                "--durable",
                 "--language",
                 "--javascript",
                 "--helpers",
@@ -2850,27 +2883,30 @@ const completionSpec: Fig.Spec = {
               args: { name: "name" },
             },
             {
-              name: "--type",
-              description:
-                "Document change event(s) that should trigger the function; you can specify multiple events by specifying this flag multiple times",
+              name: ["--trigger", "--type"],
+              description: "Event that can trigger a Function",
               args: {
-                name: "type",
+                name: "trigger",
                 suggestions: [
-                  "document-publish",
-                  "document-create",
-                  "document-delete",
-                  "document-update",
-                  "media-library-asset-create",
-                  "media-library-asset-delete",
-                  "media-library-asset-update",
                   "pub-sub",
-                  "scheduled-function",
+                  "document-create",
+                  "document-publish",
+                  "document-update",
+                  "document-delete",
+                  "media-library-asset-create",
+                  "media-library-asset-update",
+                  "media-library-asset-delete",
                   "sync-tag-invalidate",
-                  "durable-function",
+                  "scheduled-function",
                 ],
               },
               isRepeatable: true,
               dependsOn: ["--name"],
+            },
+            {
+              name: "--durable",
+              description:
+                "Creates a durable function. See why you might want to use a durable function at https://www.sanity.io/docs/functions/durable-functions",
             },
             {
               name: ["--language", "--lang"],
@@ -3436,6 +3472,13 @@ const completionSpec: Fig.Spec = {
             "Skip the Studio initialization and only print the selected project ID and dataset name to stdout",
         },
         {
+          name: ["--blueprints", "--with-blueprints"],
+          description: "Set up a Blueprint workspace",
+          hidden: true,
+          exclusiveOn: ["--bare", "--dashboard", "--env", "--template"],
+        },
+        noBlueprintsOption,
+        {
           name: "--coupon",
           description:
             "Optionally select a coupon for a new project (cannot be used with --project-plan)",
@@ -3717,7 +3760,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "configure",
           description:
-            "Configure Sanity MCP server for AI editors (Antigravity, Claude Code, Cline, Codex CLI, Cursor, Gemini CLI, GitHub Copilot CLI, MCPorter, OpenCode, VS Code, VS Code Insiders, Zed)",
+            "Configure Sanity MCP server for AI editors (Antigravity, Claude Code, Cline, Codex CLI, Cursor, Gemini CLI, GitHub Copilot CLI, MCPorter, OpenCode, Pi, VS Code, VS Code Insiders, Zed)",
         },
       ],
     },
@@ -4041,12 +4084,7 @@ const completionSpec: Fig.Spec = {
               description: "Default role assigned to new members",
               args: { name: "default-role" },
             },
-            {
-              name: "--logo",
-              description:
-                "Image file to use as the logo: PNG, JPEG, GIF, WebP, SVG, BMP, TIFF, HEIF or AVIF, at most 5 MB",
-              args: { name: "path", template: "filepaths" },
-            },
+            logoOption,
             {
               name: "--name",
               description: "Organization name",
@@ -4155,6 +4193,7 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["private", "public"],
               },
             },
+            logoOption,
             {
               name: "--organization",
               description: "Organization to create the project in",
@@ -4428,7 +4467,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "install",
           description:
-            "Install Sanity agent skills for detected AI editors (Antigravity, Claude Code, Cline, Codex CLI, Cursor, Gemini CLI, GitHub Copilot CLI, OpenCode, VS Code, VS Code Insiders)",
+            "Install Sanity agent skills for detected AI editors (Antigravity, Claude Code, Cline, Codex CLI, Cursor, Gemini CLI, GitHub Copilot CLI, OpenCode, Pi, VS Code, VS Code Insiders)",
         },
       ],
     },

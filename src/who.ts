@@ -1,4 +1,4 @@
-// who (macOS BSD, man page dated 2020-08-30, 2026-11-19). Source: apple-oss-distributions/shell_cmds tag shell_cmds-329 who/who.1 + who/who.c (Apple getopt "abdHlmpqrstTu"); man page and source only, not run on macOS. Changes: descriptions refreshed from the man page; -d, -l, -p, -r and -t are accepted by who.c but not documented in who.1, so they are marked hidden.
+// who (macOS BSD, man page dated 2020-08-30, 2026-12-04). Source: apple-oss-distributions/shell_cmds tag shell_cmds-329 who/who.1 + who/who.c (Apple getopt "abdHlmpqrstTu"); man page and source only, not run on macOS. Changes: descriptions refreshed from the man page; -d, -l, -p, -r and -t are accepted by who.c but not documented in who.1, so they are marked hidden.
 const completionSpec: Fig.Spec = {
   name: "who",
   description: "Display who is logged in",

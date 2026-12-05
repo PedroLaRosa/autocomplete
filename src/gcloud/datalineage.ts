@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -19,16 +19,10 @@ const optAccount: Fig.Option = {
   },
 };
 
-const optAsync: Fig.Option = {
-  name: "--async",
-  description:
-    "Return immediately, without waiting for the operation in progress to complete",
-};
-
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -38,7 +32,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -69,7 +63,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -89,7 +83,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -107,7 +101,7 @@ const optLimit: Fig.Option = {
 
 const optLocation: Fig.Option = {
   name: "--location",
-  description: "The location id of the instance resource",
+  description: "The location of the lineage_event",
   args: {
     name: "LOCATION",
     description: "String",
@@ -116,7 +110,16 @@ const optLocation: Fig.Option = {
 
 const optLocation2: Fig.Option = {
   name: "--location",
-  description: "The location id of the operation resource",
+  description: "The location of the process",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation3: Fig.Option = {
+  name: "--location",
+  description: "The location of the run",
   args: {
     name: "LOCATION",
     description: "String",
@@ -127,13 +130,6 @@ const optLogHttp: Fig.Option = {
   name: "--log-http",
   description:
     "Log all HTTP server requests and responses to stderr. Overrides the default *core/log_http* property value for this command invocation",
-};
-
-const optNoAsync: Fig.Option = {
-  name: "--no-async",
-  description:
-    "Return immediately, without waiting for the operation in progress to complete",
-  hidden: true,
 };
 
 const optNoUri: Fig.Option = {
@@ -149,6 +145,15 @@ const optPageSize: Fig.Option = {
     "Some services group resource list output into pages. This flag specifies the maximum number of resources per page. The default is determined by the service if it supports paging, otherwise it is *unlimited* (no paging). Paging may be applied before or after *--filter* and *--limit* depending on the service",
   args: {
     name: "PAGE_SIZE",
+  },
+};
+
+const optProcess: Fig.Option = {
+  name: "--process",
+  description: "The name of the process",
+  args: {
+    name: "PROCESS",
+    description: "String",
   },
 };
 
@@ -168,12 +173,11 @@ const optQuiet: Fig.Option = {
     "Disable all interactive prompts when running `gcloud` commands. If input is required, defaults will be used, or an error will be raised",
 };
 
-const optRequestId: Fig.Option = {
-  name: "--request-id",
-  description:
-    "An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request",
+const optRun: Fig.Option = {
+  name: "--run",
+  description: "The name of the run",
   args: {
-    name: "REQUEST_ID",
+    name: "RUN",
     description: "String",
   },
 };
@@ -213,7 +217,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -222,75 +226,159 @@ const optVerbosity: Fig.Option = {
 };
 
 const completionSpec: Fig.Spec = {
-  name: "parallelstore",
-  description: "Manage Parallelstore resources",
-  hidden: true,
+  name: "datalineage",
+  description: "Manage Google Cloud Data Lineage resources",
   subcommands: [
     {
-      name: "instances",
-      description: "Manage Parallelstore instance resources",
-      hidden: true,
+      name: "config",
+      description: "Manage Data Lineage configurations",
       subcommands: [
         {
-          name: "create",
-          description: "Creates a Parallelstore instance",
-          hidden: true,
+          name: "describe",
+          description: "Describe Data Lineage configuration",
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
             optBillingProject,
-            {
-              name: "--capacity-gib",
-              description:
-                "The instance's storage capacity in Gibibytes (GiB). Allowed values are between 12000 and 100000, in multiples of 4000; e.g., 12000, 16000, 20000,",
-              priority: 100,
-              args: {
-                name: "CAPACITY_GIB",
-                description: "Int",
-              },
-            },
             optConfiguration,
+            optFlagsFile,
+            optFlatten,
             {
-              name: "--deployment-type",
-              description:
-                "The deployment type of the instance. Allowed values are:",
+              name: "--folder",
+              description: "Folder ID",
               args: {
-                name: "DEPLOYMENT_TYPE",
-                suggestions: ["persistent", "scratch"],
+                name: "FOLDER",
+                description: "String",
               },
             },
+            optFormat,
             {
-              name: "--description",
-              description:
-                "The description of the instance. 2048 characters or less",
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--organization",
+              description: "Organization ID",
               args: {
-                name: "DESCRIPTION",
+                name: "ORGANIZATION",
                 description: "String",
               },
             },
             {
-              name: "--directory-stripe-level",
-              description: "Stripe level for directories. Allowed values are:",
+              name: "--project",
+              description:
+                "Project ID or number. If none of --project, --folder, or --organization are provided, the current project will be used",
               args: {
-                name: "DIRECTORY_STRIPE_LEVEL",
-                suggestions: [
-                  "directory-stripe-level-balanced",
-                  "directory-stripe-level-max",
-                  "directory-stripe-level-min",
-                ],
+                name: "PROJECT",
+                description: "String",
+              },
+            },
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update Data Lineage configuration",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            {
+              name: "--config",
+              description:
+                "Inline JSON/YAML config or path to a file containing it",
+              priority: 100,
+              args: {
+                name: "CONFIG",
+                description: "String",
+              },
+            },
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            {
+              name: "--folder",
+              description: "Folder ID",
+              args: {
+                name: "FOLDER",
+                description: "String",
+              },
+            },
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--organization",
+              description: "Organization ID",
+              args: {
+                name: "ORGANIZATION",
+                description: "String",
               },
             },
             {
-              name: "--file-stripe-level",
-              description: "Stripe level for files. Allowed values are:",
+              name: "--project",
+              description:
+                "Project ID or number. If none of --project, --folder, or --organization are provided, the current project will be used",
               args: {
-                name: "FILE_STRIPE_LEVEL",
-                suggestions: [
-                  "file-stripe-level-balanced",
-                  "file-stripe-level-max",
-                  "file-stripe-level-min",
-                ],
+                name: "PROJECT",
+                description: "String",
+              },
+            },
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "lineage-events",
+      description: "Manage Data Lineage events",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a Data Lineage event",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--end-time",
+              description: "The end time of the lineage event",
+              args: {
+                name: "END_TIME",
+                description: "String",
               },
             },
             optFlagsFile,
@@ -302,44 +390,25 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             {
-              name: "--labels",
+              name: "--links",
               description:
-                "Cloud Labels are a flexible and lightweight mechanism for organizing cloud resources into groups that reflect a customer's organizational needs and deployment strategies. See https://cloud.google.com/resource-manager/docs/labels-overview for details",
+                "A list of source-target links representing data lineage",
               args: {
-                name: "LABELS",
+                name: "LINKS",
               },
             },
             optLocation,
             optLogHttp,
-            {
-              name: "--network",
-              description:
-                "ID of the network or fully qualified identifier for the network",
-              priority: 100,
-              args: {
-                name: "NETWORK",
-                description: "String",
-              },
-            },
-            optNoAsync,
+            optProcess,
             optProject,
             optQuiet,
+            optRun,
             {
-              name: "--region",
-              description: "The region id of the address resource",
-              args: {
-                name: "REGION",
-                description: "String",
-              },
-            },
-            optRequestId,
-            {
-              name: "--reserved-ip-range",
-              description:
-                "ID of the address or fully qualified identifier for the address",
+              name: "--start-time",
+              description: "The start time of the lineage event",
               priority: 100,
               args: {
-                name: "RESERVED_IP_RANGE",
+                name: "START_TIME",
                 description: "String",
               },
             },
@@ -348,19 +417,17 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
           args: {
-            name: "INSTANCE",
+            name: "LINEAGE_EVENT",
             description:
-              "ID of the instance or fully qualified identifier for the instance",
+              "ID of the lineage_event or fully qualified identifier for the lineage_event",
           },
         },
         {
           name: "delete",
-          description: "Deletes a single Parallelstore instance",
-          hidden: true,
+          description: "Delete a Data Lineage event",
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
             optBillingProject,
             optConfiguration,
             optFlagsFile,
@@ -373,32 +440,23 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation,
             optLogHttp,
-            optNoAsync,
+            optProcess,
             optProject,
             optQuiet,
-            {
-              name: "--request-id",
-              description:
-                "An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request",
-              args: {
-                name: "REQUEST_ID",
-                description: "String",
-              },
-            },
+            optRun,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
           ],
           args: {
-            name: "INSTANCE",
+            name: "LINEAGE_EVENT",
             description:
-              "ID of the instance or fully qualified identifier for the instance",
+              "ID of the lineage_event or fully qualified identifier for the lineage_event",
           },
         },
         {
           name: "describe",
-          description: "Gets details of a single Parallelstore instance",
-          hidden: true,
+          description: "Describe a Data Lineage event",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -414,204 +472,236 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation,
             optLogHttp,
+            optProcess,
             optProject,
             optQuiet,
+            optRun,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
           ],
           args: {
-            name: "INSTANCE",
+            name: "LINEAGE_EVENT",
             description:
-              "ID of the instance or fully qualified identifier for the instance",
-          },
-        },
-        {
-          name: "export-data",
-          description:
-            "Exports data from Parallelstore instance to Cloud Storage",
-          hidden: true,
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            {
-              name: "--destination-gcs-bucket-uri",
-              description:
-                "URI to a Cloud Storage bucket in the format: `gs://<bucket_name>/<path_inside_bucket>`. The path inside the bucket is optional",
-              priority: 100,
-              args: {
-                name: "DESTINATION_GCS_BUCKET_URI",
-                description: "String",
-              },
-            },
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation,
-            optLogHttp,
-            {
-              name: "--metadata-options-gid",
-              description:
-                "The GID preservation behavior. _METADATA_OPTIONS_GID_ must be one of:",
-              args: {
-                name: "METADATA_OPTIONS_GID",
-                suggestions: ["gid-number-preserve", "gid-skip"],
-              },
-            },
-            {
-              name: "--metadata-options-mode",
-              description:
-                "The mode preservation behavior. _METADATA_OPTIONS_MODE_ must be one of:",
-              args: {
-                name: "METADATA_OPTIONS_MODE",
-                suggestions: ["mode-preserve", "mode-skip"],
-              },
-            },
-            {
-              name: "--metadata-options-uid",
-              description:
-                "The UID preservation behavior. _METADATA_OPTIONS_UID_ must be one of:",
-              args: {
-                name: "METADATA_OPTIONS_UID",
-                suggestions: ["uid-number-preserve", "uid-skip"],
-              },
-            },
-            optNoAsync,
-            optProject,
-            optQuiet,
-            optRequestId,
-            {
-              name: "--service-account",
-              description:
-                "ID of the serviceAccount or fully qualified identifier for the serviceAccount",
-              priority: 100,
-              args: {
-                name: "SERVICE_ACCOUNT",
-                description: "String",
-              },
-            },
-            {
-              name: "--source-parallelstore-path",
-              description:
-                "Root directory path to the Paralellstore filesystem, starting with `/`. Defaults to `/` if unset",
-              args: {
-                name: "SOURCE_PARALLELSTORE_PATH",
-                description: "String",
-              },
-            },
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "INSTANCE",
-            description:
-              "ID of the instance or fully qualified identifier for the instance",
-          },
-        },
-        {
-          name: "import-data",
-          description:
-            "Imports data from Cloud Storage to Parallelstore instance",
-          hidden: true,
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            {
-              name: "--destination-parallelstore-path",
-              description:
-                "Root directory path to the Paralellstore filesystem, starting with `/`. Defaults to `/` if unset",
-              args: {
-                name: "DESTINATION_PARALLELSTORE_PATH",
-                description: "String",
-              },
-            },
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation,
-            optLogHttp,
-            {
-              name: "--metadata-options-gid",
-              description:
-                "The GID preservation behavior. _METADATA_OPTIONS_GID_ must be one of:",
-              args: {
-                name: "METADATA_OPTIONS_GID",
-                suggestions: ["gid-number-preserve", "gid-skip"],
-              },
-            },
-            {
-              name: "--metadata-options-mode",
-              description:
-                "The mode preservation behavior. _METADATA_OPTIONS_MODE_ must be one of:",
-              args: {
-                name: "METADATA_OPTIONS_MODE",
-                suggestions: ["mode-preserve", "mode-skip"],
-              },
-            },
-            {
-              name: "--metadata-options-uid",
-              description:
-                "The UID preservation behavior. _METADATA_OPTIONS_UID_ must be one of:",
-              args: {
-                name: "METADATA_OPTIONS_UID",
-                suggestions: ["uid-number-preserve", "uid-skip"],
-              },
-            },
-            optNoAsync,
-            optProject,
-            optQuiet,
-            optRequestId,
-            {
-              name: "--service-account",
-              description:
-                "ID of the serviceAccount or fully qualified identifier for the serviceAccount",
-              priority: 100,
-              args: {
-                name: "SERVICE_ACCOUNT",
-                description: "String",
-              },
-            },
-            {
-              name: "--source-gcs-bucket-uri",
-              description:
-                "URI to a Cloud Storage bucket in the format: `gs://<bucket_name>/<path_inside_bucket>`. The path inside the bucket is optional",
-              priority: 100,
-              args: {
-                name: "SOURCE_GCS_BUCKET_URI",
-                description: "String",
-              },
-            },
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "INSTANCE",
-            description:
-              "ID of the instance or fully qualified identifier for the instance",
+              "ID of the lineage_event or fully qualified identifier for the lineage_event",
           },
         },
         {
           name: "list",
-          description: "List Parallelstore instances",
-          hidden: true,
+          description: "List Data Lineage events",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation3,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProcess,
+            optProject,
+            optQuiet,
+            {
+              name: "--run",
+              description:
+                "ID of the run or fully qualified identifier for the run",
+              priority: 100,
+              args: {
+                name: "RUN",
+                description: "String",
+              },
+            },
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "processes",
+      description: "Manage Data Lineage processes",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a Data Lineage process",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--attributes",
+              description: "Additional attributes for the process",
+              args: {
+                name: "ATTRIBUTES",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--display-name",
+              description: "A human-readable name for the process",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation2,
+            optLogHttp,
+            {
+              name: "--origin-name",
+              description:
+                "The name of the origin (e.g. the application or pipeline name)",
+              args: {
+                name: "ORIGIN_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--origin-source-type",
+              description:
+                "Type of the source. Use of a source type other than `custom` for process creation or updating is highly discouraged. It might be restricted in the future without notice. There will be increase in cost if you use any of the source types other than `custom`. _ORIGIN_SOURCE_TYPE_ must be one of: *bigquery*, *composer*, *custom*, *dataflow*, *dataproc*, *data-fusion*, *looker-core*, *looker-studio*, *source-type-unspecified*, *vertex-ai*",
+              args: {
+                name: "ORIGIN_SOURCE_TYPE",
+                suggestions: [
+                  "bigquery",
+                  "composer",
+                  "custom",
+                  "dataflow",
+                  "dataproc",
+                  "data-fusion",
+                  "looker-core",
+                  "looker-studio",
+                  "source-type-unspecified",
+                  "vertex-ai",
+                ],
+              },
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "PROCESS",
+            description:
+              "ID of the process or fully qualified identifier for the process",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete a Data Lineage process",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--async",
+              description:
+                "Return immediately, without waiting for the operation in progress to complete",
+            },
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation2,
+            optLogHttp,
+            {
+              name: "--no-async",
+              description:
+                "Return immediately, without waiting for the operation in progress to complete",
+              hidden: true,
+            },
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "PROCESS",
+            description:
+              "ID of the process or fully qualified identifier for the process",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe a Data Lineage process",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation2,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "PROCESS",
+            description:
+              "ID of the process or fully qualified identifier for the process",
+          },
+        },
+        {
+          name: "list",
+          description: "List Data Lineage processes",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -651,206 +741,28 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "update",
-          description:
-            "Updates the parameters of a single Parallelstore instance",
-          hidden: true,
+          description: "Update a data lineage process",
           options: [
             optAccessTokenFile,
             optAccount,
-            optAsync,
-            optBillingProject,
             {
-              name: "--clear-labels",
-              description: "Clear labels value and set to empty map",
+              name: "--attributes",
+              description:
+                "The new attributes of the process. This will replace any existing attributes",
+              args: {
+                name: "ATTRIBUTES",
+              },
             },
+            optBillingProject,
             optConfiguration,
             {
-              name: "--description",
-              description:
-                "The description of the instance. 2048 characters or less",
+              name: "--display-name",
+              description: "The new display name of the process",
               args: {
-                name: "DESCRIPTION",
+                name: "DISPLAY_NAME",
                 description: "String",
               },
             },
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            {
-              name: "--labels",
-              description:
-                "Set labels to new value. Cloud Labels are a flexible and lightweight mechanism for organizing cloud resources into groups that reflect a customer's organizational needs and deployment strategies. See https://cloud.google.com/resource-manager/docs/labels-overview for details",
-              args: {
-                name: "LABELS",
-              },
-            },
-            optLocation,
-            optLogHttp,
-            optNoAsync,
-            {
-              name: "--no-clear-labels",
-              description: "Clear labels value and set to empty map",
-              hidden: true,
-            },
-            optProject,
-            optQuiet,
-            {
-              name: "--remove-labels",
-              description:
-                "Remove existing value from map labels. Sets `remove_labels` value",
-              args: {
-                name: "REMOVE_LABELS",
-                description: "Dict",
-              },
-            },
-            optRequestId,
-            optTraceToken,
-            {
-              name: "--update-labels",
-              description:
-                "Update labels value or add key value pair. Cloud Labels are a flexible and lightweight mechanism for organizing cloud resources into groups that reflect a customer's organizational needs and deployment strategies. See https://cloud.google.com/resource-manager/docs/labels-overview for details",
-              args: {
-                name: "UPDATE_LABELS",
-              },
-            },
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "INSTANCE",
-            description:
-              "ID of the instance or fully qualified identifier for the instance",
-          },
-        },
-      ],
-      options: [
-        optAccessTokenFile,
-        optAccount,
-        optBillingProject,
-        optConfiguration,
-        optFlagsFile,
-        optFlatten,
-        optFormat,
-        {
-          name: "--help",
-          description: "Display detailed help",
-        },
-        optImpersonateServiceAccount,
-        optLogHttp,
-        optProject,
-        optQuiet,
-        optTraceToken,
-        optUserOutputEnabled,
-        optVerbosity,
-      ],
-    },
-    {
-      name: "locations",
-      description: "View Locations resources",
-      hidden: true,
-      subcommands: [
-        {
-          name: "describe",
-          description: "Describe locations",
-          hidden: true,
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLogHttp,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "LOCATION",
-            description:
-              "ID of the location or fully qualified identifier for the location",
-          },
-        },
-        {
-          name: "list",
-          description: "List locations",
-          hidden: true,
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFilter,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLimit,
-            optLogHttp,
-            optNoUri,
-            optPageSize,
-            optProject,
-            optQuiet,
-            optSortBy,
-            optTraceToken,
-            optUri,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-        },
-      ],
-      options: [
-        optAccessTokenFile,
-        optAccount,
-        optBillingProject,
-        optConfiguration,
-        optFlagsFile,
-        optFlatten,
-        optFormat,
-        {
-          name: "--help",
-          description: "Display detailed help",
-        },
-        optImpersonateServiceAccount,
-        optLogHttp,
-        optProject,
-        optQuiet,
-        optTraceToken,
-        optUserOutputEnabled,
-        optVerbosity,
-      ],
-    },
-    {
-      name: "operations",
-      description: "Manage Operation resources",
-      hidden: true,
-      subcommands: [
-        {
-          name: "cancel",
-          description: "Cancel operations",
-          hidden: true,
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -868,18 +780,127 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
           args: {
-            name: "OPERATION",
+            name: "PROCESS",
             description:
-              "ID of the operation or fully qualified identifier for the operation",
+              "ID of the process or fully qualified identifier for the process",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "runs",
+      description: "Manage Data Lineage runs",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create a data lineage run",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--attributes",
+              description: "Additional attributes for the run",
+              args: {
+                name: "ATTRIBUTES",
+              },
+            },
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--display-name",
+              description: "The display name of the run",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--end-time",
+              description: "The end time of the run",
+              args: {
+                name: "END_TIME",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation3,
+            optLogHttp,
+            optProcess,
+            optProject,
+            optQuiet,
+            {
+              name: "--start-time",
+              description: "The start time of the run",
+              priority: 100,
+              args: {
+                name: "START_TIME",
+                description: "String",
+              },
+            },
+            {
+              name: "--state",
+              description:
+                "The state of the run. _STATE_ must be one of: *aborted*, *completed*, *failed*, *started*, *unknown*",
+              priority: 100,
+              args: {
+                name: "STATE",
+                suggestions: [
+                  "aborted",
+                  "completed",
+                  "failed",
+                  "started",
+                  "unknown",
+                ],
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "RUN",
+            description:
+              "ID of the run or fully qualified identifier for the run",
           },
         },
         {
           name: "delete",
-          description: "Delete operations",
-          hidden: true,
+          description: "Delete a Data Lineage run",
           options: [
             optAccessTokenFile,
             optAccount,
+            {
+              name: "--async",
+              description:
+                "Return immediately, without waiting for the operation in progress to complete",
+            },
             optBillingProject,
             optConfiguration,
             optFlagsFile,
@@ -890,8 +911,15 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation2,
+            optLocation3,
             optLogHttp,
+            {
+              name: "--no-async",
+              description:
+                "Return immediately, without waiting for the operation in progress to complete",
+              hidden: true,
+            },
+            optProcess,
             optProject,
             optQuiet,
             optTraceToken,
@@ -899,15 +927,14 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
           args: {
-            name: "OPERATION",
+            name: "RUN",
             description:
-              "ID of the operation or fully qualified identifier for the operation",
+              "ID of the run or fully qualified identifier for the run",
           },
         },
         {
           name: "describe",
-          description: "Describe operations",
-          hidden: true,
+          description: "Describe a Data Lineage run",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -921,8 +948,9 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation2,
+            optLocation3,
             optLogHttp,
+            optProcess,
             optProject,
             optQuiet,
             optTraceToken,
@@ -930,15 +958,14 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
           args: {
-            name: "OPERATION",
+            name: "RUN",
             description:
-              "ID of the operation or fully qualified identifier for the operation",
+              "ID of the run or fully qualified identifier for the run",
           },
         },
         {
           name: "list",
-          description: "List operations",
-          hidden: true,
+          description: "List Data Lineage runs",
           options: [
             optAccessTokenFile,
             optAccount,
@@ -954,19 +981,20 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLimit,
-            {
-              name: "--location",
-              description:
-                "ID of the location or fully qualified identifier for the location",
-              priority: 100,
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
+            optLocation2,
             optLogHttp,
             optNoUri,
             optPageSize,
+            {
+              name: "--process",
+              description:
+                "ID of the process or fully qualified identifier for the process",
+              priority: 100,
+              args: {
+                name: "PROCESS",
+                description: "String",
+              },
+            },
             optProject,
             optQuiet,
             optSortBy,
@@ -977,14 +1005,37 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
-          name: "wait",
-          description: "Wait operations",
-          hidden: true,
+          name: "update",
+          description: "Update a data lineage run",
           options: [
             optAccessTokenFile,
             optAccount,
+            {
+              name: "--attributes",
+              description:
+                "The new attributes of the run. This will replace any existing attributes",
+              args: {
+                name: "ATTRIBUTES",
+              },
+            },
             optBillingProject,
             optConfiguration,
+            {
+              name: "--display-name",
+              description: "The new display name of the run",
+              args: {
+                name: "DISPLAY_NAME",
+                description: "String",
+              },
+            },
+            {
+              name: "--end-time",
+              description: "The end time of the run",
+              args: {
+                name: "END_TIME",
+                description: "String",
+              },
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -993,18 +1044,34 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLocation2,
+            optLocation3,
             optLogHttp,
+            optProcess,
             optProject,
             optQuiet,
+            {
+              name: "--state",
+              description:
+                "The new state of the run. _STATE_ must be one of: *aborted*, *completed*, *failed*, *started*, *unknown*",
+              args: {
+                name: "STATE",
+                suggestions: [
+                  "aborted",
+                  "completed",
+                  "failed",
+                  "started",
+                  "unknown",
+                ],
+              },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
           ],
           args: {
-            name: "OPERATION",
+            name: "RUN",
             description:
-              "ID of the operation or fully qualified identifier for the operation",
+              "ID of the run or fully qualified identifier for the run",
           },
         },
       ],

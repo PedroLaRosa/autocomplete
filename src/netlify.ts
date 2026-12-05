@@ -1,6 +1,8 @@
-// Netlify CLI v27.20.1 (npm netlify-cli latest, 2026-11-19). Source: command definitions in dist/commands/** of the
-// netlify-cli@27.20.1 npm package, cross-checked with docs/commands/*.md at tag v27.20.1 of github.com/netlify/cli.
-// Read statically (the CLI was not executed). Removed upstream: addons:*, dev:trace, lm:*, completion:generate:alias.
+// Netlify CLI v27.23.0 (npm netlify-cli latest, 2026-12-04). Source: command definitions in dist/commands/** of the
+// netlify-cli@27.23.0 npm package (diffed against 27.20.1), cross-checked with docs/commands/*.md at tag v27.23.0 of
+// github.com/netlify/cli. Read statically (the CLI was not executed). Removed upstream: addons:*, dev:trace, lm:*,
+// completion:generate:alias. `netlify curl` passes its arguments to curl, so it loads the curl spec and its
+// --auth/--debug flags are not completed.
 
 const contextSuggestions = [
   "production",
@@ -11,7 +13,16 @@ const contextSuggestions = [
 
 const scopeSuggestions = ["builds", "functions", "post-processing", "runtime"];
 
-const agentSuggestions = ["claude", "codex", "gemini"];
+const agentSuggestions: Fig.Suggestion[] = [
+  { name: "claude" },
+  { name: "codex" },
+  { name: "antigravity" },
+  {
+    name: "gemini",
+    description: "Deprecated alias for antigravity",
+    deprecated: true,
+  },
+];
 
 const contextDescription = (subject: string, suffix = "") =>
   `Specify a deploy context for ${subject} ("production", "deploy-preview", "branch-deploy", "dev") or \`branch:your-branch\` where \`your-branch\` is the name of a branch${suffix}`;
@@ -69,7 +80,7 @@ const workspaceOptions: Fig.Option[] = [
 
 /**
  * Appends the options every Netlify command inherits. All commands except a
- * few (api, recipes, completion, status, switch, login, teams) also accept
+ * few (api, recipes, completion, curl, status, switch, login, teams) also accept
  * `--filter`.
  */
 const withBaseOptions = (
@@ -135,7 +146,7 @@ const regionOption: Fig.Option = {
 
 const agentOption = (name: Fig.SingleOrArray<string>): Fig.Option => ({
   name,
-  description: "Agent type (claude, codex, gemini)",
+  description: "Agent type (claude, codex, antigravity)",
   args: {
     name: "agent",
     suggestions: agentSuggestions,
@@ -563,6 +574,15 @@ const create: Fig.Subcommand = withBaseOptions({
   ],
 });
 
+// Takes the same arguments as curl, so the curl spec replaces this subcommand
+// (its inherited --auth and --debug flags are not completed)
+const curl: Fig.Subcommand = {
+  name: "curl",
+  description:
+    "Run curl with access to projects behind Netlify team login protection",
+  loadSpec: "curl",
+};
+
 const database: Fig.Subcommand = withBaseOptions({
   name: ["database", "db"],
   description:
@@ -831,7 +851,7 @@ const deploy: Fig.Subcommand = withBaseOptions({
     {
       name: "--env",
       description:
-        "Set an environment variable for this deploy only. Applies to deployed functions only. Can be specified multiple times",
+        "Set an environment variable for this deploy only. Available to deployed Functions, Edge Functions and Server, not to builds. Can be specified multiple times",
       isRepeatable: true,
       args: {
         name: "KEY=VALUE",
@@ -840,7 +860,7 @@ const deploy: Fig.Subcommand = withBaseOptions({
     {
       name: "--secret-env",
       description:
-        "Set a secret environment variable for this deploy only. Applies to deployed functions only. The value is masked in the Netlify UI and API. Can be specified multiple times",
+        "Set a secret environment variable for this deploy only. Available to deployed Functions, Edge Functions and Server, not to builds. The value is masked in the Netlify UI and API. Can be specified multiple times",
       isRepeatable: true,
       args: {
         name: "KEY=VALUE",
@@ -1895,6 +1915,7 @@ const subcommands: Fig.Subcommand[] = [
   completionInstall,
   completionUninstall,
   create,
+  curl,
   database,
   deploy,
   dev,

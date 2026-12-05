@@ -1,4 +1,4 @@
-// OpenSSH v10.6 (openssh-portable tag V_10_6_P2, 2026-11-19). Source: ssh.1 / ssh_config.5 man pages and ssh.c getopt/usage from the tagged source tree.
+// OpenSSH v10.6 (openssh-portable tag V_10_6_P2, 2026-12-04). Source: ssh.1 / ssh_config.5 man pages and ssh.c getopt/usage from the tagged source tree.
 // Not run against a live ssh binary. Shared with the scp spec (host generators and -o keywords).
 const knownHostRegex = /(?:[a-zA-Z0-9-]+\.)+[a-zA-Z0-9]+/; // will match numerical IPs as well as domains/subdomains
 

@@ -1,4 +1,4 @@
-// Elixir v1.20.5 (latest stable tag elixir-lang/elixir, cross-checked with Homebrew formula, 2026-11-19).
+// Elixir v1.20.5 (latest stable tag elixir-lang/elixir, cross-checked with Homebrew formula, 2026-12-04).
 // Source: usage text of bin/elixir and bin/elixir.bat plus the option parser lib/elixir/lib/kernel/cli.ex at tag v1.20.5, not a live run.
 // Changes vs the previous spec: added --color/--no-color and --short-version, removed --werl and --app (neither is in the 1.20 usage text or Kernel.CLI),
 // refreshed the -h/--help and -v/--version descriptions.

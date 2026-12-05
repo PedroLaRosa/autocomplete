@@ -4,6 +4,84 @@ const completionSpec: Fig.Spec = {
     "Welcome to the Amazon Bedrock AgentCore Data Plane API reference. Data Plane actions process and handle data or workloads within Amazon Web Services services",
   subcommands: [
     {
+      name: "authorize-payment-intent",
+      description:
+        "Authorize a payment intent with its stored payment connector. Completes provider authorization and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission. The partnerCallbackResult varies by partner:  Stripe: not required (confirmed client-side) PayPal: not required Amazon Pay: amazonCheckoutSessionId (required)  Authentication: IAM or OAuth",
+      options: [
+        {
+          name: "--user-id",
+          description: "The user ID associated with this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--agent-name",
+          description:
+            "The agent name associated with this request, used for observability",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-manager-arn",
+          description:
+            "The ARN of the payment manager that owns this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-intent-id",
+          description:
+            "The ID of the payment intent to authorize (must be in INITIATED status)",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--partner-callback-result",
+          description:
+            "Optional callback result returned by the payment partner after browser interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay uses it",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--client-token",
+          description: "Idempotency token to ensure request uniqueness",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "batch-create-memory-records",
       description:
         "Creates multiple memory records in a single batch operation for the specified memory with custom content",
@@ -172,6 +250,154 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "cancel-payment-intent",
+      description:
+        "Cancel a payment intent. Cancels an intent that has not been captured: a pre-authorization intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled. Authentication: IAM or OAuth",
+      options: [
+        {
+          name: "--user-id",
+          description: "The user ID associated with this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--agent-name",
+          description:
+            "The agent name associated with this request, used for observability",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-manager-arn",
+          description:
+            "The ARN of the payment manager that owns this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-intent-id",
+          description: "The ID of the payment intent to cancel",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--client-token",
+          description: "Idempotency token to ensure request uniqueness",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "capture-payment-intent",
+      description:
+        "Capture previously-authorized funds for a payment intent (FUTURE capture strategy). Settles funds held at Authorize using the intent's partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal. If the provider accepts the capture but has not settled it yet (e.g. PayPal capture status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted in the intent's capturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent call first refreshes pending captures, and GetPaymentIntent lists them. Authentication: IAM or OAuth",
+      options: [
+        {
+          name: "--user-id",
+          description: "The user ID associated with this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--agent-name",
+          description:
+            "The agent name associated with this request, used for observability",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-manager-arn",
+          description:
+            "The ARN of the payment manager that owns this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-intent-id",
+          description:
+            "The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status)",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--capture-amount",
+          description:
+            "The amount to capture. Omit to capture the remaining authorized amount",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically. An intent can be captured more than once (partial captures), so the service cannot tell a retry from a new capture on its own: the token is what makes them distinguishable. Reuse the same clientToken when retrying the same capture (the original result is returned and the provider is not charged again); a new clientToken always requests a new capture",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "complete-resource-token-auth",
       description:
         "Confirms the user authentication session for obtaining OAuth2.0 tokens for a resource",
@@ -303,6 +529,85 @@ const completionSpec: Fig.Spec = {
             "A map of tag keys and values to associate with the A/B test",
           args: {
             name: "map",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "create-buyer-approval-url",
+      description:
+        "Create an opaque URL for collecting buyer approval of the current PaymentIntent version. Authentication: IAM or OAuth",
+      options: [
+        {
+          name: "--user-id",
+          description: "The user ID associated with this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--agent-name",
+          description:
+            "The agent name associated with this request, used for observability",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-manager-arn",
+          description:
+            "The ARN of the payment manager that owns this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-intent-id",
+          description:
+            "The ID of the payment intent whose current version requires approval",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--parent-origin",
+          description:
+            "The exact origin that is permitted to embed the Buyer Approval widget",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "Idempotency token used to replay the original created URL response",
+          args: {
+            name: "string",
           },
         },
         {
@@ -498,6 +803,91 @@ const completionSpec: Fig.Spec = {
           name: "--client-token",
           description:
             "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "create-payment-intent",
+      description:
+        "Create a new payment intent. A payment intent represents a customer's intention to make a payment. It captures the checkout details (line items, total amount, return URL) and serves as the entry point for the traditional payment flow before a specific connector is selected. Authentication: IAM or OAuth",
+      options: [
+        {
+          name: "--user-id",
+          description: "The user ID associated with this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--agent-name",
+          description:
+            "The agent name associated with this request, used for observability",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-manager-arn",
+          description:
+            "The ARN of the payment manager that owns this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-connector-id",
+          description: "The connector used for this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--checkout-details",
+          description:
+            "The checkout details for this payment intent including line items and total amount",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--capture-strategy",
+          description: "The capture timing strategy (INSTANT | FUTURE)",
+          args: {
+            name: "string",
+            suggestions: ["INSTANT", "FUTURE", "SETUP"],
+          },
+        },
+        {
+          name: "--client-token",
+          description: "Idempotency token to ensure request uniqueness",
           args: {
             name: "string",
           },
@@ -1715,6 +2105,68 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "get-payment-intent",
+      description:
+        "Get a payment intent by ID. Returns the full payment intent record from the database. Authentication: IAM or OAuth",
+      options: [
+        {
+          name: "--user-id",
+          description: "The user ID associated with this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--agent-name",
+          description:
+            "The agent name associated with this request, used for observability",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-manager-arn",
+          description:
+            "The ARN of the payment manager that owns this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-intent-id",
+          description: "The ID of the payment intent to retrieve",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "get-payment-session",
       description: "Get a payment session",
       options: [
@@ -2268,6 +2720,75 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "initiate-payment-intent",
+      description:
+        "Initiate the approved payment intent with its stored payment connector. Creates a partner-side payment session only after Buyer Approval is confirmed for the current PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded by the service. Authentication: IAM or OAuth",
+      options: [
+        {
+          name: "--user-id",
+          description: "The user ID associated with this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--agent-name",
+          description:
+            "The agent name associated with this request, used for observability",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-manager-arn",
+          description:
+            "The ARN of the payment manager that owns this payment intent",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--payment-intent-id",
+          description: "The ID of the payment intent to initiate",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--client-token",
+          description: "Idempotency token to ensure request uniqueness",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "invoke-agent-runtime",
       description:
         "Sends a request to an agent or tool hosted in an Amazon Bedrock AgentCore Runtime and receives responses in real-time.  To invoke an agent, you can specify either the AgentCore Runtime ARN or the agent ID with an account ID, and provide a payload containing your request. When you use the agent ID instead of the full ARN, you don't need to URL-encode the identifier. You can optionally specify a qualifier to target a specific endpoint of the agent. This operation supports streaming responses, allowing you to receive partial responses as they become available. We recommend using pagination to ensure that the operation returns quickly and successfully when processing large responses. For example code, see Invoke an AgentCore Runtime agent.  If you're integrating your agent with OAuth, you can't use the Amazon Web Services SDK to call InvokeAgentRuntime. Instead, make a HTTPS request to InvokeAgentRuntime. For an example, see Authenticate and authorize with Inbound Auth and Outbound Auth. To use this operation, you must have the bedrock-agentcore:InvokeAgentRuntime permission. If you are making a call to InvokeAgentRuntime on behalf of a user ID with the X-Amzn-Bedrock-AgentCore-Runtime-User-Id header, You require permissions to both actions (bedrock-agentcore:InvokeAgentRuntime and bedrock-agentcore:InvokeAgentRuntimeForUser)",
@@ -2486,6 +3007,14 @@ const completionSpec: Fig.Spec = {
         {
           name: "--filters",
           description: "The filters to apply to the search results",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--user-location",
+          description:
+            "UserLocation may allow for Web Search results to be refined for that location. This is done by supplying a country. The field is optional. The value is checked against assigned ISO 3166-1 alpha-2 codes, so unassigned and user-assigned codes such as UK and XK, empty or whitespace-only values are rejected. An omitted value is treated as absent. Without location, as a fallback Web Search may use your query to localize results or default to en_US",
           args: {
             name: "structure",
           },
@@ -3766,7 +4295,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--payment-instrument-id",
-          description: "The ID of the payment instrument to use",
+          description:
+            "The ID of the payment instrument to use. For the CRYPTO_X402 and MPP payment types, specify the ID of a payment instrument that you created. For the AWS_BILLING_X402 payment type, specify the service-managed instrument ID aws.agentcorepayments.awsbilling.v1. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector",
           args: {
             name: "string",
           },
@@ -3776,7 +4306,7 @@ const completionSpec: Fig.Spec = {
           description: "The type of payment to process",
           args: {
             name: "string",
-            suggestions: ["CRYPTO_X402", "MPP"],
+            suggestions: ["CRYPTO_X402", "MPP", "AWS_BILLING_X402"],
           },
         },
         {

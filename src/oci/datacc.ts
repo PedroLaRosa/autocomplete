@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -82,7 +82,7 @@ const optPageSize: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -292,7 +292,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optVmClusterNetworkId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the VM cluster network is moving",
               args: { name: "compartment-id" },
@@ -311,7 +311,7 @@ const completionSpec: Fig.Spec = {
             "Create an VM cluster on Database Infrastructure network using the specified details",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the VM cluster network",
               args: { name: "compartment-id" },
@@ -374,7 +374,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optInfrastructureId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the VM cluster network",
               args: { name: "compartment-id" },
@@ -544,7 +544,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optInfrastructureId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the Database Infrastructure Cloud@Customer is moving",
               args: { name: "compartment-id" },
@@ -723,15 +723,13 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--control-plane-server2",
-              description:
-                "The IP address for the second control plane server. required",
+              description: "The IP address for the second control plane server",
               args: { name: "control-plane-server2" },
               isRequired: true,
             },
             {
               name: "--control-plane-server1",
-              description:
-                "The IP address for the first control plane server. required",
+              description: "The IP address for the first control plane server",
               args: { name: "control-plane-server1" },
               isRequired: true,
             },
@@ -1057,7 +1055,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optVmInstanceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the VM instance is moving",
               args: { name: "compartment-id" },
@@ -1076,7 +1074,7 @@ const completionSpec: Fig.Spec = {
             "Create an VM instance on Database Infrastructure using the specified details",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the VM instance",
               args: { name: "compartment-id" },

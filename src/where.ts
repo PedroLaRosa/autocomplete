@@ -1,4 +1,4 @@
-// where zsh builtin (zsh 5.9.2 release tag zsh-5.9.2, 2026-11-19). Source: zsh Doc/Zsh/builtins.yo (zshbuiltins(1)) at zsh-5.9.2 and the option string in Src/builtin.c; equivalent to `whence -ca`, bash has no where.
+// where zsh builtin (zsh 5.9.2 release tag zsh-5.9.2, 2026-12-04). Source: zsh Doc/Zsh/builtins.yo (zshbuiltins(1)) at zsh-5.9.2 and the option string in Src/builtin.c; equivalent to `whence -ca`, bash has no where.
 const completionSpec: Fig.Spec = {
   name: "where",
   description:

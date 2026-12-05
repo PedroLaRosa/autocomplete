@@ -1,4 +1,4 @@
-// dpkg v1.23.12 (latest tag of github.com/guillemj/dpkg, released 2026-11-13, 2026-11-20). Source: static read of the
+// dpkg v1.23.12 (latest tag of github.com/guillemj/dpkg, released 2026-11-13, 2026-12-04). Source: static read of the
 // sources at tag 1.23.12 (src/main/main.c command and option tables and --help text, src/common/force.c force table,
 // src/main/enquiry.c assert features, man/dpkg.pod). Cross-checked against --force-help and --assert-help of the installed
 // dpkg 1.22.6. The binary built from 1.23.12 was not run. dpkg has no subcommands: every command is an option

@@ -1,4 +1,4 @@
-// OpenHands CLI v1.16.0 (PyPI "openhands" latest, OpenHands/OpenHands-CLI release 1.16.0, 2026-12-01). Source: argparse
+// OpenHands CLI v1.16.0 (PyPI "openhands" latest, OpenHands/OpenHands-CLI release 1.16.0, 2026-12-04). Source: argparse
 // definitions in openhands_cli/argparsers/*.py at the 1.16.0 tag, cross-checked with `--help` on every command.
 // The `openhands` binary ships only in PyPI `openhands` (OpenHands/OpenHands-CLI, marked unmaintained 2026-08).
 // PyPI `openhands-ai` and the OpenHands/OpenHands repo (now Agent Canvas, bin `agent-canvas`) install no `openhands`.

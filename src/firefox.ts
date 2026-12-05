@@ -1,8 +1,10 @@
-// Firefox v160.0.1 (mozilla-firefox/firefox tag FIREFOX_160_0_1_RELEASE, cross-checked with the Homebrew cask firefox 160.0.1; 2026-11-19).
-// Source: static read of the command line handlers at that tag, not a live run of the binary:
+// Firefox v161.0.1 (Homebrew cask firefox 161.0.1, cross-checked with the mozilla-firefox/firefox tag FIREFOX_161_0_1_RELEASE; 2026-12-04).
+// Source: static read of the command line handlers at that tag, diffed against FIREFOX_160_0_1_RELEASE, not a live run of the binary:
 // toolkit/xre/nsAppRunner.cpp (DumpHelp), browser/components/BrowserContentHandler.sys.mjs,
 // browser/components/shell/HeadlessShell.sys.mjs, devtools/startup/DevToolsStartup.sys.mjs,
-// remote/components/RemoteAgent.sys.mjs and remote/components/Marionette.sys.mjs.
+// remote/components/RemoteAgent.sys.mjs, remote/components/Marionette.sys.mjs and the command-line-handler
+// registrations in the components.conf files. Internal IPC/test flags without help text (--backgroundtask,
+// the selectable-profile hand-off flags) are omitted.
 // Platform-specific flags that only exist on Windows (--console) are omitted; --dbus-service is Linux (GTK) only.
 
 const completionSpec: Fig.Spec = {

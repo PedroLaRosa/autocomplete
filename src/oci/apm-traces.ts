@@ -1,15 +1,15 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
-const optFromJson: Fig.Option = {
-  name: "--from-json",
-  description:
-    "Provide input to this command as a JSON document from a file (file://path)",
-  args: { name: "file://path" },
-};
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optApmDomainId: Fig.Option = {
   name: "--apm-domain-id",
   description: "The APM Domain ID for the intended request",
   args: { name: "apm-domain-id" },
   isRequired: true,
+};
+const optFromJson: Fig.Option = {
+  name: "--from-json",
+  description:
+    "Provide input to this command as a JSON document from a file (file://path)",
+  args: { name: "file://path" },
 };
 const optTraceKey: Fig.Option = {
   name: "--trace-key",
@@ -20,7 +20,7 @@ const optTraceKey: Fig.Option = {
 };
 const optId: Fig.Option = {
   name: "--id",
-  description: "Id of the scheduled query. required",
+  description: "Id of the scheduled query",
   args: { name: "id" },
   isRequired: true,
 };
@@ -275,17 +275,11 @@ const completionSpec: Fig.Spec = {
           description:
             "Turn on or off autoactivate for private data key or public data key traffic a given APM Domain",
           options: [
-            {
-              name: "--apm-domain-id",
-              description:
-                "The APM Domain ID for the intended request. required",
-              args: { name: "apm-domain-id" },
-              isRequired: true,
-            },
+            optApmDomainId,
             {
               name: "--data-key-type",
               description:
-                "Data key type for which auto-activate needs to be turned on or off. required",
+                "Data key type for which auto-activate needs to be turned on or off",
               args: { suggestions: ["PRIVATE_DATA_KEY", "PUBLIC_DATA_KEY"] },
               isRequired: true,
             },

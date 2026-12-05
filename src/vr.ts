@@ -1,4 +1,4 @@
-// Velociraptor (vr) v1.5.0 (GitHub tag umbopepato/velociraptor 1.5.0, 2026-11-19). Source: cliffy command definitions in src/cli/commands/*.ts and src/scripts_info.ts at v1.5.0.
+// Velociraptor (vr) v1.5.0 (GitHub tag umbopepato/velociraptor 1.5.0, 2026-12-04). Source: cliffy command definitions in src/cli/commands/*.ts and src/scripts_info.ts at v1.5.0.
 // Upstream is dormant: 1.5.0 (2022-03-07) is still the latest release and the HEAD commit. Not run (needs Deno), spec checked against the source only.
 // Fixed: --out-dir belongs to `export` (it was on `upgrade`); added the additional script arguments; export takes optional scripts.
 

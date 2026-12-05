@@ -1,4 +1,4 @@
-// Blitz v3.0.2 (npm latest, 2026-11-19). Source: Blitz CLI source at tag blitz@3.0.2 (packages/blitz/src/cli), cross-checked with the published npm dist and `blitz --help`.
+// Blitz v3.0.2 (npm latest, 2026-12-04). Source: Blitz CLI source at tag blitz@3.0.2 (packages/blitz/src/cli), cross-checked with the published npm dist and `blitz --help`.
 // Notes: the 3.x CLI no longer has help, install or autocomplete commands (and the cg and p aliases); dev and start forward their arguments to the Next.js CLI, only the flags Blitz itself parses are listed.
 import prismaSpec from "./prisma";
 

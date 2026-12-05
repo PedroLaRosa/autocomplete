@@ -1644,6 +1644,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--web-authn-redirection",
+          description:
+            "Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--agent-access-config",
           description:
             "The configuration for agent access on the stack. If specified, agent access is enabled for the stack",
@@ -5749,6 +5757,14 @@ const completionSpec: Fig.Spec = {
           name: "--content-redirection",
           description:
             "Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--web-authn-redirection",
+          description:
+            "Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets. To remove WebAuthn redirection, use AttributesToDelete with the WEB_AUTHN_REDIRECTION value",
           args: {
             name: "structure",
           },

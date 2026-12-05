@@ -1,4 +1,4 @@
-// Hexo CLI hexo-cli v4.3.2 with hexo v8.1.2 and hexo-server v3.0.0 (latest on npm, 2026-11-20).
+// Hexo CLI hexo-cli v4.3.2 with hexo v8.1.2 and hexo-server v3.0.0 (latest on npm, 2026-12-04).
 // Source: statically read the npm packages (hexo-cli dist/console + completion, hexo dist/plugins/console, hexo-server
 // index.js/lib/server.js) and the hexojs/site docs (commands.md, migration.md); the CLI was not run.
 const draftGenerator: Fig.Generator = {

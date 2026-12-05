@@ -1,4 +1,4 @@
-// touch (macOS 15 BSD, `man touch` dated 2018-06-01, 2026-11-19). Source: apple-oss-distributions/file_cmds tags file_cmds-457.140.3 (macOS 15-era) and file_cmds-479 (latest published), touch/touch.1 and touch/touch.c getopt "A:acd:fhmr:t:" (identical in both); not a live run on macOS
+// touch (macOS 15 BSD, `man touch` dated 2018-06-01, 2026-12-04). Source: apple-oss-distributions/file_cmds tags file_cmds-457.140.3 (macOS 15-era) and file_cmds-479 (latest published), touch/touch.1 and touch/touch.c getopt "A:acd:fhmr:t:" (identical in both); not a live run on macOS
 const completionSpec: Fig.Spec = {
   name: "touch",
   description: "Change file access and modification times",

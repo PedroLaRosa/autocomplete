@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -17,7 +17,7 @@ const optPage: Fig.Option = {
   args: { name: "page" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -212,7 +212,7 @@ const optTargetResponderRecipeId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment OCID where the resource is created",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -241,7 +241,7 @@ const optAdhocQueryId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment OCID where the resource is created",
   args: { name: "compartment-id" },
 };
@@ -351,13 +351,13 @@ const optWorkRequestId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment OCID of the data source",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment OCID",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -602,6 +602,7 @@ const completionSpec: Fig.Spec = {
                   "SECURITY_ZONE",
                 ],
               },
+              isRepeatable: true,
             },
             optWaitForState,
             optMaxWaitSeconds,
@@ -701,6 +702,7 @@ const completionSpec: Fig.Spec = {
                   "SECURITY_ZONE",
                 ],
               },
+              isRepeatable: true,
             },
             optForce,
             optWaitForState,
@@ -835,6 +837,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "request-summarized-trend-security-scores",
           description: "DEPRECATED",
+          deprecated: true,
           options: [
             optCompartmentId,
             optTimeScoreComputedGreaterThanOrEqualTo,
@@ -1245,7 +1248,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a AdhocQuery resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment OCID of adhoc query",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1430,7 +1433,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optResponderRecipeId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the responder recipe is to be moved",
               args: { name: "compartment-id" },
@@ -1780,7 +1783,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDetectorRecipeId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the detector recipe is to be moved",
               args: { name: "compartment-id" },
@@ -2043,7 +2046,7 @@ const completionSpec: Fig.Spec = {
             "Creates and registers a WLP agent for an on-premise resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment OCID of the host",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2132,7 +2135,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDataSourceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the data source is to be moved",
               args: { name: "compartment-id" },
@@ -2235,6 +2238,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "DEPRECATED - The integer value that must be exceeded, fall below or equal to (depending on the operator)",
               args: { name: "integer" },
+              deprecated: true,
             },
             {
               name: "--data-source-details-query-start-time",
@@ -2252,6 +2256,7 @@ const completionSpec: Fig.Spec = {
                   "LESSTHANEQUALTO",
                 ],
               },
+              deprecated: true,
             },
             {
               name: "--data-source-details-logging-query-type",
@@ -2439,6 +2444,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "DEPRECATED - The integer value that must be exceeded, fall below or equal to (depending on the operator)",
               args: { name: "integer" },
+              deprecated: true,
             },
             {
               name: "--data-source-details-query-start-time",
@@ -2456,6 +2462,7 @@ const completionSpec: Fig.Spec = {
                   "LESSTHANEQUALTO",
                 ],
               },
+              deprecated: true,
             },
             {
               name: "--data-source-details-logging-query-type",
@@ -2626,7 +2633,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityZoneId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to be added to the security zone",
               args: { name: "compartment-id" },
@@ -2646,7 +2653,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityZoneId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -2675,7 +2682,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment for the security zone",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2725,7 +2732,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityZoneId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to be removed from SecurityZone",
               args: { name: "compartment-id" },
@@ -3233,6 +3240,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "request-summarized-security-scores",
           description: "DEPRECATED",
+          deprecated: true,
           options: [optCompartmentId, optLimit, optPage, optFromJson],
         },
       ],
@@ -3484,7 +3492,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSecurityRecipeId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -3513,7 +3521,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to create the recipe",
               args: { name: "compartment-id" },
@@ -3963,7 +3971,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optManagedListId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the managed list is to be moved",
               args: { name: "compartment-id" },
@@ -4284,7 +4292,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSavedQueryId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the SavedQuery is to be moved",
               args: { name: "compartment-id" },
@@ -4305,7 +4313,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Compartment OCID of the saved query",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -4441,6 +4449,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "request-summarized-risk-scores",
           description: "DEPRECATED",
+          deprecated: true,
           options: [optCompartmentId, optLimit, optPage, optFromJson],
         },
       ],

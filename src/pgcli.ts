@@ -1,4 +1,4 @@
-// pgcli v4.7.1 (latest on PyPI, released 2026-09-20, 2026-11-19).
+// pgcli v4.7.1 (latest on PyPI, released 2026-09-20, 2026-12-04).
 // Source: click option/argument decorators in pgcli/main.py from the 4.7.1 wheel (read from source, the CLI was not run).
 const completionSpec: Fig.Spec = {
   name: "pgcli",

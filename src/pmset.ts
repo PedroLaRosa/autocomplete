@@ -1,5 +1,10 @@
-// pmset (macOS 15.5 / Darwin 24.5, /usr/bin/pmset, 2026-11-19). Source: `man pmset`,
-// cross-checked against the argument strings in the /usr/bin/pmset binary
+// pmset from macOS v27.2.1 (latest stable macOS per Apple's "What's new in the updates for macOS 27" page, 2026-12-04). Source: pmset(1)
+// from the Xcode 27.2 (27B52) man page export in keith/xcode-man-pages (page last changed in Xcode 26.5 beta 1, which added
+// autorestartatconnect), cross-checked against pmset.1 and pmset/pmset.m in apple-oss-distributions/PowerManagement tag
+// PowerManagement-1846.120.8.0.1 (macOS 26.5; Apple has not published macOS 27 source yet) and blacktop/ipsw-diffs (pmset __cstring
+// unchanged across the macOS 27.0 betas, binary unchanged 27.0 -> 27.2 beta); read statically, not run on macOS. Undocumented and
+// internal arguments the binary accepts (lowpowermode, powermode, tcpkeepalive, disablesleep, gpuswitch, gamingmode, ldmHibernate,
+// debug commands, extra -g getters) are left out
 const settings: Fig.Suggestion[] = [
   {
     name: "displaysleep",
@@ -43,6 +48,11 @@ const settings: Fig.Suggestion[] = [
   {
     name: "autorestart",
     description: "Automatic restart on power loss (value = 0/1)",
+  },
+  {
+    name: "autorestartatconnect",
+    description:
+      "Automatic restart on power connect, on supported Macs; enabling it turns off autorestart (value = 0/1)",
   },
   {
     name: "lidwake",

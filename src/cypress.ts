@@ -1,6 +1,8 @@
-// Cypress v16.4.0 (npm "latest", 2026-11-30). Source: cli/lib/cli.ts,
-// cli/lib/tap/build-program.ts and packages/cypress-sessions/lib/tap-contract.ts
-// at tag v16.4.0, plus https://docs.cypress.io/app/references/command-line
+// Cypress v16.5.0 (npm "latest", 2026-12-04). Source: --help of every command
+// of the npm package, cli/lib/cli.ts, cli/lib/tap/build-program.ts,
+// packages/cypress-sessions/lib/tap-contract.ts and
+// packages/launcher/lib/known-browsers.ts at tag v16.5.0, plus
+// https://docs.cypress.io/app/references/command-line
 
 // `cypress tap sessions --json` prints a guidance string, not JSON, when nothing
 // is running, so both generators fall back to an empty list.
@@ -38,14 +40,18 @@ const browsers: Fig.Suggestion[] = [
   { name: "chrome", description: "Google Chrome" },
   { name: "chrome:beta", description: "Google Chrome Beta" },
   { name: "chrome:canary", description: "Google Chrome Canary" },
+  { name: "chrome-for-testing", description: "Google Chrome for Testing" },
   { name: "chromium", description: "Chromium" },
   { name: "edge", description: "Microsoft Edge" },
+  { name: "edge:beta", description: "Microsoft Edge Beta" },
   { name: "edge:canary", description: "Microsoft Edge Canary" },
+  { name: "edge:dev", description: "Microsoft Edge Dev" },
   {
     name: "electron",
     description: "Electron (bundled; deprecated, use another browser)",
   },
   { name: "firefox", description: "Mozilla Firefox" },
+  { name: "firefox:dev", description: "Firefox Developer Edition" },
   { name: "firefox:nightly", description: "Firefox Nightly" },
 ];
 
@@ -74,13 +80,13 @@ const shared: Fig.Option[] = [
   {
     name: ["-c", "--config"],
     description:
-      "Set configuration values, comma separated; overrides cypress.config.{js,ts,mjs,cjs}",
+      "Set configuration values, comma separated; overrides cypress.config.{js,ts,mjs,cjs,mts,cts}",
     args: { name: "config" },
   },
   {
     name: ["-C", "--config-file"],
     description:
-      'Path to the config file (default: "cypress.config.{js,ts,mjs,cjs}")',
+      'Path to the config file (default: "cypress.config.{js,ts,mjs,cjs,mts,cts}")',
     args: { name: "config-file", template: "filepaths" },
   },
   {

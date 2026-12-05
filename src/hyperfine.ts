@@ -1,4 +1,4 @@
-// hyperfine v2.0.0 (GitHub release, 2026-10-07). Source: src/cli.rs at tag v2.0.0
+// hyperfine v2.0.0 (GitHub release, 2026-12-04). Source: src/cli.rs at tag v2.0.0
 const exportOption = (format: string, description: string): Fig.Option => ({
   name: `--export-${format}`,
   description,

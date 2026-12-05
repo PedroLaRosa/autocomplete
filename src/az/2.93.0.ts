@@ -1,4 +1,4 @@
-// Azure CLI v2.93.0 root: one file per top-level group/command in az/2.93.0/ (see index.ts for the source)
+// Azure CLI root for v2.93.0 and later (synced with v2.94.0): one file per top-level group/command in az/2.93.0/ (see index.ts for the source)
 const completion: Fig.Spec = {
   name: "az",
   subcommands: [

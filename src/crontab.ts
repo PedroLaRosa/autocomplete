@@ -1,5 +1,6 @@
-// crontab (macOS 15 Vixie cron V3, apple-oss-distributions/cron cron-50, crontab.1 dated 1993-12-29, 2026-11-19). Source: crontab.1 man page and
-// crontab.c (getopt "u:lerx:"). Not run on macOS. Only the options macOS crontab accepts are listed (no Linux-only -i, -n, -s).
+// crontab cron-52 (macOS 26 Vixie cron V3, apple-oss-distributions/cron latest tag cron-52, shipped in macOS 26.0 through 26.5 per distribution-macOS macos-265, 2026-12-04).
+// Source: crontab/crontab.1 (dated 1993-12-29) and crontab/crontab.c (getopt "u:lerx:") at cron-52, both byte-identical to cron-50. Not run on macOS.
+// Only the options macOS crontab documents are listed: no Linux-only -i, -n, -s, and no -x (undocumented debug flags, only in DEBUGGING builds).
 const completionSpec: Fig.Spec = {
   name: "crontab",
   description: "Maintain crontab file for individual users",

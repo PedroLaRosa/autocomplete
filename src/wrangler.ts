@@ -1,7 +1,7 @@
-// Wrangler v4.165.0 (npm latest dist-tag, 2026-11-20). Source: cloudflare/workers-sdk tag wrangler@4.165.0, packages/wrangler/src
-// (commands registered in src/index.ts via createCommand/createNamespace/createAlias, plus the global flags defined there).
-// Wrangler was NOT executed (downloaded code cannot be run in the sync sandbox): the command tree, args, choices and aliases were
-// read statically from the TypeScript source with a script that evaluates the definitions without running them.
+// Wrangler v4.171.0 (npm latest dist-tag, 2026-12-04). Source: the npm tarball wrangler@4.171.0, wrangler-dist/cli.js (the bundled
+// packages/wrangler/src: commands registered via registry.define with createCommand/createNamespace/createAlias, plus the global flags
+// from createCLIParser), diffed against wrangler@4.165.0. Wrangler was NOT executed: the command tree, args, choices and aliases were
+// read statically from the bundle with the TypeScript parser and a script that evaluates the definitions without running them.
 // The spec replaces the Wrangler v1 (Rust) command set (generate, kv:namespace, publish, preview, config, ...) that no longer exists.
 // Command statuses other than stable are appended to descriptions as in `wrangler complete`; hidden commands and flags are marked hidden.
 // Not covered: the hidden --temporary / --event-code flags (supported by many commands), yargs --no-<flag> negations and camelCase flag spellings.
@@ -1573,7 +1573,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--upload-source-maps",
           description:
-            "Include source maps when uploading this Worker (defaults to true)",
+            "Include source maps when uploading this Worker (defaults to true when observability is enabled)",
         },
         OPTION_NODE_COMPAT,
         {
@@ -2051,7 +2051,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--upload-source-maps",
               description:
-                "Include source maps when uploading this Worker (defaults to true)",
+                "Include source maps when uploading this Worker (defaults to true when observability is enabled)",
             },
             OPTION_NODE_COMPAT,
             {
@@ -2259,6 +2259,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--dry-run",
               description: "Don't actually deploy",
+            },
+            {
+              name: "--show-diff",
+              description:
+                "Show changes to routes, custom domains, cron schedules, workers.dev, and Preview URLs before deploying",
             },
             OPTION_EXPERIMENTAL_DEPLOY_HELPERS,
           ],
@@ -4688,7 +4693,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--local",
               description:
-                "Execute commands/files against a local DB for use with wrangler dev",
+                "Execute commands/files against a local DB for use with wrangler dev (default)",
             },
             {
               name: "--remote",
@@ -4724,7 +4729,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--local",
               description:
-                "Export from your local DB you use with wrangler dev",
+                "Export from your local DB you use with wrangler dev (default)",
               exclusiveOn: ["--remote"],
             },
             {
@@ -4824,7 +4829,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--timestamp",
                   description:
-                    "Accepts a Unix (seconds from epoch) or RFC3339 timestamp (e.g. 2023-07-13T08:46:42.228Z) to retrieve a bookmark for (within the last 30 days)",
+                    "Unix (seconds since epoch) or RFC3339 timestamp (for example, 2023-07-13T08:46:42.228Z) to restore to. Use a timestamp within your plan's retention window: 7 days on Workers Free or 30 days on Workers Paid",
                   args: {
                     name: "timestamp",
                   },
@@ -4863,7 +4868,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--local",
                   description:
-                    "Check migrations against a local DB for use with wrangler dev",
+                    "Check migrations against a local DB for use with wrangler dev (default)",
                 },
                 {
                   name: "--remote",
@@ -4896,7 +4901,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--local",
                   description:
-                    "Execute commands/files against a local DB for use with wrangler dev",
+                    "Execute commands/files against a local DB for use with wrangler dev (default)",
                 },
                 {
                   name: "--remote",
@@ -9108,20 +9113,6 @@ const completionSpec: Fig.Spec = {
             name: "name",
             description: "Name of the dispatch namespace",
           },
-        },
-        {
-          name: "rename",
-          description: "Rename a dispatch namespace",
-          args: [
-            {
-              name: "oldName",
-              description: "Name of the dispatch namespace",
-            },
-            {
-              name: "newName",
-              description: "New name of the dispatch namespace",
-            },
-          ],
         },
       ],
     },

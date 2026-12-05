@@ -1,6 +1,6 @@
-// create-vite v9.3.4 (npm latest, 2026-11-19). Source: npm tarball dist/index.js (built-in help text, mri argument
+// create-vite v9.4.0 (npm latest, 2026-12-04). Source: npm tarball dist/index.js (built-in help text, mri argument
 // config, template table) + README, read statically (package not executed).
-// Notes: the removed react-swc/react-swc-ts templates were dropped and react-compiler/react-compiler-ts added.
+// Notes: v9.4.0 added --devtools/--no-devtools; templates are unchanged since v9.3.4.
 // Only the 18 template presets documented in the README are suggested; the CLI also accepts further variants
 // that delegate to other scaffolders (custom-*, rsc, redwoodsdk-standard, ember-app, ...).
 const FAVICONS = {
@@ -21,6 +21,19 @@ const FAVICONS = {
 const iconWrap = (name: string): Fig.Suggestion => {
   const icon = FAVICONS[name] || FAVICONS[name.split("-")[0]];
   return { name, icon };
+};
+
+// Paired --x / --no-x boolean flags (mri negation)
+const toggle = (
+  names: string[],
+  description: string,
+  negatedDescription: string
+): Fig.Option[] => {
+  const negated = `--no-${names[names.length - 1].replace(/^--/, "")}`;
+  return [
+    { name: names, description, exclusiveOn: [negated] },
+    { name: negated, description: negatedDescription, exclusiveOn: names },
+  ];
 };
 
 const spec: Fig.Spec = {
@@ -61,40 +74,26 @@ const spec: Fig.Spec = {
         ],
       },
     },
-    {
-      name: ["-i", "--immediate"],
-      description: "Install dependencies and start dev",
-      exclusiveOn: ["--no-immediate"],
-    },
-    {
-      name: "--no-immediate",
-      description: "Do not install dependencies and start dev",
-      exclusiveOn: ["-i", "--immediate"],
-    },
-    {
-      name: "--eslint",
-      description: "Use ESLint instead of Oxlint (only for React templates)",
-      exclusiveOn: ["--no-eslint"],
-    },
-    {
-      name: "--no-eslint",
-      description: "Use Oxlint instead of ESLint (only for React templates)",
-      exclusiveOn: ["--eslint"],
-    },
+    ...toggle(
+      ["-i", "--immediate"],
+      "Install dependencies and start dev",
+      "Do not install dependencies and start dev"
+    ),
+    ...toggle(
+      ["--eslint"],
+      "Use ESLint instead of Oxlint (only for React templates)",
+      "Use Oxlint instead of ESLint (only for React templates)"
+    ),
+    ...toggle(["--devtools"], "Add Vite DevTools", "Do not add Vite DevTools"),
     {
       name: "--overwrite",
       description: "Remove existing files if target directory is not empty",
     },
-    {
-      name: "--interactive",
-      description: "Force interactive mode",
-      exclusiveOn: ["--no-interactive"],
-    },
-    {
-      name: "--no-interactive",
-      description: "Force non-interactive mode",
-      exclusiveOn: ["--interactive"],
-    },
+    ...toggle(
+      ["--interactive"],
+      "Force interactive mode",
+      "Force non-interactive mode"
+    ),
     {
       name: ["-h", "--help"],
       description: "Display this help message",

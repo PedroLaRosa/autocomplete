@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -21,16 +21,16 @@ const optWaitIntervalSeconds: Fig.Option = {
   description: "Check interval for --wait-for-state in seconds (default 30)",
   args: { name: "integer" },
 };
-const optKeyId: Fig.Option = {
-  name: "--key-id",
-  description: "The OCID of the key",
-  args: { name: "key-id" },
-  isRequired: true,
-};
 const optHsmClusterId: Fig.Option = {
   name: "--hsm-cluster-id",
   description: "The OCID of the HSM Cluster",
   args: { name: "hsm-cluster-id" },
+  isRequired: true,
+};
+const optKeyId: Fig.Option = {
+  name: "--key-id",
+  description: "The OCID of the key",
+  args: { name: "key-id" },
   isRequired: true,
 };
 const optVaultId: Fig.Option = {
@@ -105,64 +105,12 @@ const optWaitForState: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
 };
-const optKeyVersionId: Fig.Option = {
-  name: "--key-version-id",
-  description: "The OCID of the key version",
-  args: { name: "key-version-id" },
-  isRequired: true,
-};
 const optWaitForState2: Fig.Option = {
-  name: "--wait-for-state",
-  description:
-    "Wait until the resource or work request reaches the given state",
-  args: {
-    suggestions: [
-      "CREATING",
-      "ENABLING",
-      "ENABLED",
-      "DISABLING",
-      "DISABLED",
-      "DELETING",
-      "DELETED",
-      "PENDING_DELETION",
-      "SCHEDULING_DELETION",
-      "CANCELLING_DELETION",
-    ],
-  },
-  isRepeatable: true,
-};
-const optBucketName: Fig.Option = {
-  name: "--bucket-name",
-  args: { name: "bucket-name" },
-};
-const optForce: Fig.Option = {
-  name: "--force",
-  description: "Perform update without prompting for confirmation",
-};
-const optIfMatch2: Fig.Option = {
-  name: "--if-match",
-  args: { name: "if-match" },
-};
-const optLoggingContext: Fig.Option = {
-  name: "--logging-context",
-  description: "Information that provides context for audit logging",
-  args: { name: "json" },
-};
-const optNamespace: Fig.Option = {
-  name: "--namespace",
-  args: { name: "namespace" },
-};
-const optObjectName: Fig.Option = {
-  name: "--object-name",
-  args: { name: "object-name" },
-};
-const optUri: Fig.Option = { name: "--uri", args: { name: "uri" } };
-const optWaitForState3: Fig.Option = {
   name: "--wait-for-state",
   description:
     "Wait until the resource or work request reaches the given state",
@@ -182,7 +130,29 @@ const optWaitForState3: Fig.Option = {
   },
   isRepeatable: true,
 };
-const optWaitForState4: Fig.Option = {
+const optBucketName: Fig.Option = {
+  name: "--bucket-name",
+  args: { name: "bucket-name" },
+};
+const optForce: Fig.Option = {
+  name: "--force",
+  description: "Perform update without prompting for confirmation",
+};
+const optLoggingContext: Fig.Option = {
+  name: "--logging-context",
+  description: "Information that provides context for audit logging",
+  args: { name: "json" },
+};
+const optNamespace: Fig.Option = {
+  name: "--namespace",
+  args: { name: "namespace" },
+};
+const optObjectName: Fig.Option = {
+  name: "--object-name",
+  args: { name: "object-name" },
+};
+const optUri: Fig.Option = { name: "--uri", args: { name: "uri" } };
+const optWaitForState3: Fig.Option = {
   name: "--wait-for-state",
   description:
     "Wait until the resource or work request reaches the given state",
@@ -235,12 +205,38 @@ const optKeyShape: Fig.Option = {
   args: { name: "json" },
   isRequired: true,
 };
-const optWaitForState5: Fig.Option = {
+const optKeyVersionId: Fig.Option = {
+  name: "--key-version-id",
+  description: "The OCID of the key version",
+  args: { name: "key-version-id" },
+  isRequired: true,
+};
+const optWaitForState4: Fig.Option = {
   name: "--wait-for-state",
   description:
     "Wait until the resource or work request reaches the given state",
   args: {
     suggestions: ["CREATING", "ACTIVE", "DELETING", "DELETED", "FAILED"],
+  },
+  isRepeatable: true,
+};
+const optWaitForState5: Fig.Option = {
+  name: "--wait-for-state",
+  description:
+    "Wait until the resource or work request reaches the given state",
+  args: {
+    suggestions: [
+      "CREATING",
+      "ENABLING",
+      "ENABLED",
+      "DISABLING",
+      "DISABLED",
+      "DELETING",
+      "DELETED",
+      "PENDING_DELETION",
+      "SCHEDULING_DELETION",
+      "CANCELLING_DELETION",
+    ],
   },
   isRepeatable: true,
 };
@@ -270,7 +266,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description: "Compartment identifier",
                   args: { name: "compartment-id" },
                   isRequired: true,
@@ -308,7 +304,7 @@ const completionSpec: Fig.Spec = {
                   description: "The port of the external key manager system",
                   args: { name: "integer" },
                 },
-                optWaitForState5,
+                optWaitForState4,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -325,7 +321,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Perform deletion without prompting for confirmation",
                 },
-                optWaitForState5,
+                optWaitForState4,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -370,7 +366,7 @@ const completionSpec: Fig.Spec = {
                 optDefinedTags2,
                 optIfMatch,
                 optForce,
-                optWaitForState5,
+                optWaitForState4,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -395,7 +391,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optHsmClusterId,
                 optIfMatch,
-                optWaitForState4,
+                optWaitForState3,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -408,7 +404,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optHsmClusterId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to move the hsm cluster to",
                   args: { name: "compartment-id" },
@@ -423,7 +419,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates a new HSM cluster resource",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment where you want to create this HSM cluster resource",
                   args: { name: "compartment-id" },
@@ -439,7 +435,7 @@ const completionSpec: Fig.Spec = {
                 optDefinedTags,
                 optFreeformTags,
                 { name: "--audit-log-config", args: { name: "json" } },
-                optWaitForState4,
+                optWaitForState3,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -496,7 +492,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The compartmentId OCID under namespace to which audit logs will be stored",
                   args: { name: "compartment-id" },
@@ -534,7 +530,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "datetime" },
                 },
                 optIfMatch,
-                optWaitForState4,
+                optWaitForState3,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -561,7 +557,7 @@ const completionSpec: Fig.Spec = {
                   isRequired: true,
                 },
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The compartmentId OCID under namespace to which audit logs will be stored",
                   args: { name: "compartment-id" },
@@ -586,7 +582,7 @@ const completionSpec: Fig.Spec = {
                 optFreeformTags,
                 optIfMatch,
                 optForce,
-                optWaitForState4,
+                optWaitForState3,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -993,7 +989,7 @@ const completionSpec: Fig.Spec = {
                     "Key version ID associated with the external key",
                   args: { name: "external-key-version-id" },
                 },
-                optWaitForState2,
+                optWaitForState5,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -1043,7 +1039,7 @@ const completionSpec: Fig.Spec = {
                 optKeyId,
                 optKeyVersionId,
                 optIfMatch,
-                optWaitForState2,
+                optWaitForState5,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -1063,41 +1059,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "datetime" },
                 },
                 optIfMatch,
-                optWaitForState2,
-                optMaxWaitSeconds,
-                optWaitIntervalSeconds,
-                optFromJson,
-              ],
-            },
-            {
-              name: "schedule-key-version-deletion",
-              description:
-                "Schedules the deletion of the specified key version",
-              options: [
-                optKeyId,
-                optKeyVersionId,
-                {
-                  name: "--time-of-deletion",
-                  description:
-                    "An optional property to indicate when to delete the key version, expressed in RFC 3339 timestamp format",
-                  args: { name: "datetime" },
-                },
-                optIfMatch,
-                optWaitForState2,
-                optMaxWaitSeconds,
-                optWaitIntervalSeconds,
-                optFromJson,
-              ],
-            },
-            {
-              name: "cancel-key-version-deletion",
-              description:
-                "Cancels the scheduled deletion of the specified key version",
-              options: [
-                optKeyId,
-                optKeyVersionId,
-                optIfMatch,
-                optWaitForState2,
+                optWaitForState5,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -1115,22 +1077,13 @@ const completionSpec: Fig.Spec = {
               description:
                 "Backs up an encrypted file that contains all key versions and metadata of the specified key so that you can",
               options: [
-                {
-                  name: "--key-id",
-                  args: { name: "key-id" },
-                  isRequired: true,
-                },
+                optKeyId,
                 optNamespace,
                 optBucketName,
                 optObjectName,
                 optUri,
-                optIfMatch2,
-                {
-                  name: "--wait-for-state",
-                  description:
-                    "Wait until the resource or work request reaches the given state",
-                  args: { name: "wait-for-state" },
-                },
+                optIfMatch,
+                optWaitForState,
                 {
                   name: "--max-wait-seconds",
                   description:
@@ -1153,7 +1106,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optKeyId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that you want to move the key to",
                   args: { name: "compartment-id" },
@@ -1168,7 +1121,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates a new master encryption key",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment where you want to create the master encryption key",
                   args: { name: "compartment-id" },
@@ -1235,7 +1188,7 @@ const completionSpec: Fig.Spec = {
               description: "Imports AES and RSA keys to create a new key",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment that contains this key",
                   args: { name: "compartment-id" },
@@ -1374,7 +1327,7 @@ const completionSpec: Fig.Spec = {
                 optBucketName,
                 optObjectName,
                 optUri,
-                optIfMatch2,
+                optIfMatch,
                 optFromJson,
               ],
             },
@@ -1439,22 +1392,13 @@ const completionSpec: Fig.Spec = {
               description:
                 "Backs up an encrypted file that contains all the metadata of a vault so that you can restore the vault later",
               options: [
-                {
-                  name: "--vault-id",
-                  args: { name: "vault-id" },
-                  isRequired: true,
-                },
+                optVaultId,
                 optNamespace,
                 optBucketName,
                 optObjectName,
                 optUri,
-                optIfMatch2,
-                {
-                  name: "--wait-for-state",
-                  description:
-                    "Wait until the resource or work request reaches the given state",
-                  args: { name: "wait-for-state" },
-                },
+                optIfMatch,
+                optWaitForState2,
                 {
                   name: "--max-wait-seconds",
                   description:
@@ -1469,7 +1413,12 @@ const completionSpec: Fig.Spec = {
                 },
                 {
                   name: "--is-include-keys",
-                  args: { name: "is-include-keys" },
+                  description:
+                    "A Boolean value that indicates whether the Keys should be included during backing up the Vault",
+                  args: {
+                    name: "is-include-keys",
+                    suggestions: ["true", "false"],
+                  },
                 },
                 optFromJson,
               ],
@@ -1481,7 +1430,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optVaultId,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment to move the vault to",
                   args: { name: "compartment-id" },
@@ -1496,7 +1445,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates a new vault",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment where you want to create this vault",
                   args: { name: "compartment-id" },
@@ -1522,7 +1471,7 @@ const completionSpec: Fig.Spec = {
                   name: "--external-key-manager-metadata",
                   args: { name: "json" },
                 },
-                optWaitForState3,
+                optWaitForState2,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -1611,7 +1560,7 @@ const completionSpec: Fig.Spec = {
                 optFreeformTags,
                 optIfMatch,
                 optForce,
-                optWaitForState3,
+                optWaitForState2,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -1624,7 +1573,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optVaultId,
                 optIfMatch,
-                optWaitForState3,
+                optWaitForState2,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -1642,7 +1591,7 @@ const completionSpec: Fig.Spec = {
                   args: { name: "datetime" },
                 },
                 optIfMatch,
-                optWaitForState3,
+                optWaitForState2,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
                 optFromJson,
@@ -1666,16 +1615,12 @@ const completionSpec: Fig.Spec = {
               description:
                 "Restores a vault from an encrypted backup file stored in Oracle Cloud Infrastructure Object Storage",
               options: [
-                {
-                  name: "--compartment-id",
-                  args: { name: "compartment-id" },
-                  isRequired: true,
-                },
+                optCompartmentId,
                 optNamespace,
                 optBucketName,
                 optObjectName,
                 optUri,
-                optIfMatch2,
+                optIfMatch,
                 optFromJson,
               ],
             },

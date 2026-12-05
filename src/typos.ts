@@ -1,5 +1,6 @@
-// Typos v1.52.2 (crates.io typos-cli / GitHub tag v1.52.2, 2026-11-19). Source: static read of the
-// clap definitions in crates/typos-cli/src/bin/typos-cli/args.rs (shallow clone at the v1.52.2 tag), the
+// Typos v1.53.0 (crates.io typos-cli max_stable_version / GitHub tag v1.53.0, 2026-12-04). Source: static
+// read of the clap definitions in src/bin/typos-cli/args.rs of the typos-cli 1.53.0 crate (identical to
+// the v1.53.0 tag and unchanged since v1.52.2; the release only updates the dictionary), the
 // clap-verbosity-flag 3.0.4 and colorchoice-clap 1.0.8 crates for -v/-q/--color, and Locale::variants()
 // in config.rs. The binary was not run.
 const completionSpec: Fig.Spec = {

@@ -1,4 +1,4 @@
-// TypeScript v7.0.2 (npm typescript@latest, published 2026-07-08, checked 2026-11-20). Source: option tables and help generator of the native
+// TypeScript v7.0.2 (npm typescript@latest, published 2026-07-08, checked 2026-12-04). Source: option tables and help generator of the native
 // compiler, read statically from microsoft/typescript-go tag typescript/v7.0.2 (internal/tsoptions/decls*.go, enummaps.go, commandlineparser.go,
 // internal/execute/tsc/help.go, diagnostics messages used as help text) and cross-checked with the lib files shipped in the npm package.
 // The native binary was not run (no live `tsc --all` dump). Notes: --build/-b is a subcommand because tsc requires it as the first argument and

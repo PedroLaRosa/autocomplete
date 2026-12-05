@@ -549,7 +549,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--kms-key-arn",
           description:
-            "The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data",
+            "The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data",
           args: {
             name: "string",
           },
@@ -1448,6 +1448,33 @@ const completionSpec: Fig.Spec = {
           },
         },
       ],
+    },
+    {
+      name: "get-query-result-stream",
+      description:
+        "Returns query results as a raw binary stream for a single query execution specified by QueryExecutionId. Streams the raw result data in Apache Arrow Inter-Process Communication (IPC) Stream format without transformation. Use StartQueryExecution to run a query",
+      options: [
+        {
+          name: "--query-execution-id",
+          description: "The unique ID of the query execution",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--range",
+          description:
+            "An optional byte range header. Format: bytes=N-M. When specified, returns HTTP 206 with the requested byte slice",
+          args: {
+            name: "string",
+          },
+        },
+      ],
+      args: {
+        name: "outfile",
+        description: "Filename where the content will be saved",
+        template: "filepaths",
+      },
     },
     {
       name: "get-query-results",
@@ -3304,6 +3331,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--engine-version",
+          description:
+            "The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of ListEngineVersions. AUTO is not supported. If not specified, the query runs on the engine version of the workgroup",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -4019,7 +4054,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--kms-key-arn",
           description:
-            "The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted",
+            "The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted",
           args: {
             name: "string",
           },

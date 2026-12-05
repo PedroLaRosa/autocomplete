@@ -1,5 +1,5 @@
-// Task (go-task) v3.54.0 (GitHub release, 2026-10-01). Source: internal/flags/flags.go
-// and completion.go at tag v3.54.0
+// Task (go-task) v3.55.0 (Go module proxy @latest + Homebrew go-task.rb, released 2026-12-01, checked 2026-12-04).
+// Source: internal/flags/flags.go and completion.go at tag v3.55.0 (no flag changes since v3.54.0)
 const TASKS_PRIORITY = 80;
 const TASKFILE_FLAGS = ["-t", "--taskfile"];
 const DIRECTORY_FLAGS = ["-d", "--dir"];

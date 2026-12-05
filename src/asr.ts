@@ -1,4 +1,4 @@
-// asr(8) from macOS (Xcode 27.3 beta 2 man page mirror keith/xcode-man-pages, 2026-11-19; asr.8 itself is dated 2020-12-10). Source: man page only, read statically
+// asr(8) from macOS (Xcode 27.3 beta 2 man page mirror keith/xcode-man-pages, 2026-12-04; asr.8 itself is dated 2020-12-10). Source: man page only, read statically
 // (macOS tool, not run on macOS; Apple does not publish asr source). Legacy single-dash spellings (-source, -target, -server, ...) are not modelled: only -s/-t from
 // the man page EXAMPLES and the deprecated -nocheck/-blockonly from COMPATIBILITY.
 import { filepaths } from "@tabsmith/autocomplete-generators";

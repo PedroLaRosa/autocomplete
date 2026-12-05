@@ -1024,6 +1024,13 @@ const completionSpec: Fig.Spec = {
             "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
         },
         {
+          name: "--identity-configuration",
+          description: "The identity configuration for the cluster",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -3267,7 +3274,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "describe-account-attributes",
-      description: "Returns a list of attributes attached to an account",
+      description:
+        "Returns the attributes and account-level settings of your Amazon Redshift account, grouped by functional area",
       options: [
         {
           name: "--attribute-names",
@@ -7745,6 +7753,45 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "modify-account-attributes",
+      description:
+        "Modifies the account-level settings for Amazon Redshift in the current Amazon Web Services Region. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them",
+      options: [
+        {
+          name: "--identity-configuration",
+          description: "The identity configuration to apply to the account",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "modify-aqua-configuration",
       description:
         "This operation is retired. Calling this operation does not change AQUA configuration. Amazon Redshift automatically determines whether to use AQUA (Advanced Query Accelerator)",
@@ -7894,7 +7941,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--master-user-password",
           description:
-            "The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the MasterUserPassword element exists in the PendingModifiedValues element of the operation response.  You can't use MasterUserPassword if ManageMasterPassword is true.  Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.  Default: Uses existing setting. Constraints:   Must be between 8 and 64 characters in length.   Must contain at least one uppercase letter.   Must contain at least one lowercase letter.   Must contain one number.   Can be any printable ASCII character (ASCII code 33-126) except ' (single quote), \" (double quote), \\, /, or @",
+            "The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the MasterUserPassword element exists in the PendingModifiedValues element of the operation response.  You can't use MasterUserPassword if ManageMasterPassword is true. If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.  Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.  Default: Uses existing setting. Constraints:   Must be between 8 and 64 characters in length.   Must contain at least one uppercase letter.   Must contain at least one lowercase letter.   Must contain one number.   Can be any printable ASCII character (ASCII code 33-126) except ' (single quote), \" (double quote), \\, /, or @",
           args: {
             name: "string",
           },
@@ -8098,6 +8145,13 @@ const completionSpec: Fig.Spec = {
           name: "--no-extra-compute-for-automatic-optimization",
           description:
             "If true, allocates additional compute resources for running automatic optimization operations. Default: false",
+        },
+        {
+          name: "--identity-configuration",
+          description: "The identity configuration for the cluster",
+          args: {
+            name: "structure",
+          },
         },
         {
           name: "--cli-input-json",
@@ -9976,6 +10030,13 @@ const completionSpec: Fig.Spec = {
             "The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a cluster enabled with Amazon Redshift federated permissions",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--identity-configuration",
+          description: "The identity configuration for the restored cluster",
+          args: {
+            name: "structure",
           },
         },
         {

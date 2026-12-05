@@ -1,4 +1,4 @@
-// Wing v0.85.51 (npm winglang latest + GitHub tag winglang/wing v0.85.51, 2026-11-19). Source: commander definitions in packages/winglang/src/cli.ts and project-templates/ at tag v0.85.51 (read statically, binary not run).
+// Wing v0.85.51 (npm winglang latest + GitHub tag winglang/wing v0.85.51, 2026-12-04). Source: commander definitions in packages/winglang/src/cli.ts and project-templates/ at tag v0.85.51 (read statically, binary not run).
 // The `upgrade` command is gone from the CLI definition (the update check lives in src/commands/upgrade.ts only). `--target`/`--out-dir` became `--platform`/`--output`.
 const helpOption: Fig.Option = {
   name: ["-h", "--help"],

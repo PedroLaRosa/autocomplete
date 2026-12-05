@@ -1,4 +1,4 @@
-// YoMo v2.1.7 (GitHub tag yomorun/yomo, 2026-10-24; its Cargo.toml still says 2.1.6, 2026-11-19). Source: src/bin/yomo.rs (clap definitions) and README.md read statically at tag v2.1.7 (binary not run).
+// YoMo v2.1.8 (GitHub release yomorun/yomo marked Latest, tag v2.1.8 of 2026-11-24, Cargo.toml agrees, 2026-12-04). Source: src/bin/yomo.rs (clap 4 derive definitions, unchanged since v2.1.7) and README.md read statically at tag v2.1.8 (binary not run).
 // YoMo v2 is a Rust rewrite: the v1 Go commands `build` and the `--rx`, `--target`, `--modfile` flags no longer exist; `serve` is new.
 
 const toolLanguages = ["node", "go"];
@@ -115,6 +115,16 @@ const completionSpec: Fig.Spec = {
         default: ".",
         isOptional: true,
         template: "folders",
+      },
+    },
+    {
+      name: "help",
+      description: "Print this message or the help of the given subcommand(s)",
+      priority: 49,
+      args: {
+        name: "subcommand",
+        isOptional: true,
+        suggestions: ["serve", "init", "run"],
       },
     },
   ],

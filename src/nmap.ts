@@ -1,4 +1,7 @@
-// Nmap v7.992 (GitHub tag nmap/nmap v7.992, 2026-10-07 release, 2026-11-19). Source: nmap.cc long_options/getopt table, docs/nmap.usage.txt and docs/refguide.xml at v7.992
+// Nmap v7.993 (nmap.org release of 2026-10-23 per CHANGELOG and the Homebrew formula; nmap/nmap has no v7.993 tag, 2026-12-04). Source: nmap.cc
+// long_options/getopt table, docs/nmap.usage.txt and docs/refguide.xml at tag v7.992 and at master (7.993SVN): the option set is identical, 7.993 only fixed bugs.
+// Leaves out undocumented aliases and debug flags: --proxy, --rH, -oM, -oH, --debug, --verbose, --timing, -ff, --thc, --nogcc, --release-memory, --log-errors,
+// --deprecated-xml-osclass, --route-dst
 const timeArg = (name: string): Fig.Arg => ({
   name,
   description:

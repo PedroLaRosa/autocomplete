@@ -1,4 +1,4 @@
-// GNU Make v4.4.1 (latest release, tag 4.4.1 of the mirror/make GitHub mirror, Homebrew formula agrees; 2026-11-19).
+// GNU Make v4.4.1 (latest release, tag 4.4.1 of the mirror/make GitHub mirror, Homebrew formula agrees; 2026-12-04).
 // Source: static read of src/main.c (usage text and switch table), doc/make.1 and doc/make.texi at that tag; make was not run on
 // macOS (Apple ships make 3.81). Removed the invented -N/--Next-option; dropped the target args that -B and -e never took.
 const listTargets: Fig.Generator = {

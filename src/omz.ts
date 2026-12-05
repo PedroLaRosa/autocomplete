@@ -1,6 +1,7 @@
-// Oh My Zsh `omz` at ohmyzsh/ohmyzsh master 6010fb6 (2026-11-09; the project
-// ships no releases). Source: lib/cli.zsh (`_omz` completion and help text)
-// and tools/shellsaver.zsh --help.
+// Oh My Zsh `omz` master 2dee1cb (newest ohmyzsh/ohmyzsh master commit on
+// GitHub, 2026-12-04; the project ships no releases). Source:
+// lib/cli.zsh (`_omz` completion, help text and command functions) and
+// tools/shellsaver.zsh --help at 2dee1cb.
 
 // $ZSH is exported by .zshrc; $ZSH_CUSTOM usually is not, so fall back to the
 // same default oh-my-zsh.sh uses.
@@ -77,7 +78,7 @@ const shellsaver: Fig.Subcommand = {
       description: "Print a 96x28 plain-text still (no terminal needed)",
       args: { name: "frame", isOptional: true },
     },
-    { name: "--help", description: "Show Shellsaver help" },
+    { name: ["--help", "-h"], description: "Show Shellsaver help" },
   ],
 };
 
@@ -95,6 +96,10 @@ const completionSpec: Fig.Spec = {
         isOptional: true,
         generators: refs,
       },
+    },
+    {
+      name: "diagnose",
+      description: "Run configuration diagnostics (UTF-8 locale, plugins list)",
     },
     {
       name: "plugin",

@@ -1,4 +1,4 @@
-// kill (macOS BSD, man page dated 2016-10-03, 2026-11-19). Source: apple-oss-distributions/shell_cmds tag shell_cmds-329 kill/kill.1 + kill/kill.c (usage string and argument parsing); man page and source only, not run on macOS. Changes: added the documented `-signal_name` / `-signal_number` forms (commonly used signals from the man page), descriptions refreshed.
+// kill (macOS BSD, man page dated 2016-10-03, 2026-12-04). Source: apple-oss-distributions/shell_cmds tag shell_cmds-329 kill/kill.1 + kill/kill.c (usage string and argument parsing); man page and source only, not run on macOS. Changes: added the documented `-signal_name` / `-signal_number` forms (commonly used signals from the man page), descriptions refreshed.
 // Compatibility: macOS
 
 // Commonly used signals listed in kill(1): number, name, description

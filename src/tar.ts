@@ -1,4 +1,4 @@
-// GNU tar v1.35 (newest upstream release, 2023-07-18; cross-checked against Homebrew gnu-tar and the Ubuntu archive, 2026-11-19).
+// GNU tar v1.35 (newest upstream release, 2023-07-18; cross-checked against Homebrew gnu-tar and the Ubuntu archive, 2026-12-04).
 // Source: tar-1.35 source tree read statically (src/tar.c + src/names.c argp option tables, src/warning.c, src/checkpoint.c,
 // doc/tar.1 from the Ubuntu tar_1.35+dfsg.orig tarball) and `tar --help` of the installed GNU tar 1.35.
 // Not covered: the Texinfo manual (stripped from the +dfsg tarball); ftp.gnu.org and savannah are unreachable from the sandbox.

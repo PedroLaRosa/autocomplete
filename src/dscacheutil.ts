@@ -1,4 +1,4 @@
-// dscacheutil (macOS, Xcode 27.2 (27B52) man page dated 2007-01-14, 2026-11-19). Source: dscacheutil(1) from the keith/xcode-man-pages mirror (commit 03c4382); man page only, not run on macOS.
+// dscacheutil (macOS, Xcode 27.2 (27B52) man page dated 2007-01-14, 2026-12-04). Source: dscacheutil(1) from the keith/xcode-man-pages mirror (commit 03c4382); man page only, not run on macOS.
 // Flags, categories and their keys (group, host, mount, protocol, rpc, service, user) match the man page; descriptions and the optional -entries category were corrected.
 const categoryKeysMapping = {
   group: ["name", "gid"],

@@ -749,6 +749,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--cloud-providers",
+          description:
+            "The cloud providers that the document can run against. Valid values include the following:    AWS - The document runs against Amazon Web Services resources.    Azure - The document runs against Microsoft Azure resources.    GCP - The document runs against Google Cloud resources.   If you don't specify a value, the default is AWS",
+          args: {
+            name: "list",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -7443,7 +7451,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--filters",
           description:
-            "One or more DocumentKeyValuesFilter objects. Use a filter to return a more specific list of results. For keys, you can specify one or more key-value pair tags that have been applied to a document. Other valid keys include Owner, Name, PlatformTypes, DocumentType, and TargetType. For example, to return documents you own use Key=Owner,Values=Self. To specify a custom key-value pair, use the format Key=tag:tagName,Values=valueName.  This API operation only supports filtering documents by using a single tag key and one or more tag values. For example: Key=tag:tagName,Values=valueName1,valueName2",
+            "One or more DocumentKeyValuesFilter objects. Use a filter to return a more specific list of results. For keys, you can specify one or more key-value pair tags that have been applied to a document. Other valid keys include Owner, Name, PlatformTypes, DocumentType, TargetType, and CloudProviders. For example, to return documents you own use Key=Owner,Values=Self. To specify a custom key-value pair, use the format Key=tag:tagName,Values=valueName.  This API operation only supports filtering documents by using a single tag key and one or more tag values. For example: Key=tag:tagName,Values=valueName1,valueName2",
           args: {
             name: "list",
           },
@@ -10413,6 +10421,14 @@ const completionSpec: Fig.Spec = {
           description: "Specify a new target type for the document",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--cloud-providers",
+          description:
+            "The cloud providers that the new document version can run against. Valid values include the following:    AWS - The document runs against Amazon Web Services resources.    Azure - The document runs against Microsoft Azure resources.    GCP - The document runs against Google Cloud resources.   If you don't specify a value, the new version uses the cloud providers of the latest version",
+          args: {
+            name: "list",
           },
         },
         {

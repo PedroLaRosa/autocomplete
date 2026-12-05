@@ -1,8 +1,9 @@
-// Playwright v1.65.1 (latest `playwright` / `@playwright/test` on npm, 2026-11-19).
-// Source: the commander definitions read statically from the published npm tarballs, checked against the registry
-// integrity hashes: playwright/lib/program.js (test, show-report, merge-reports, clear-cache, init-agents, init-skills)
-// and playwright-core/lib/coreBundle.js (open, codegen, install, install-deps, uninstall, cr/ff/wk, screenshot, pdf,
-// show-trace, trace, cli and mcp). The binary was not run.
+// Playwright v1.65.2 (latest `playwright` / `@playwright/test` on npm, 2026-12-04). Source: the commander
+// definitions read statically from the published 1.65.2 npm tarballs, checked against the registry integrity hashes:
+// playwright/lib/program.js (test, show-report, merge-reports, clear-cache, init-agents, init-skills) and
+// playwright-core/lib/coreBundle.js (open, codegen, install, install-deps, uninstall, cr/ff/wk, screenshot, pdf,
+// show-trace, trace, cli and mcp). Both files are byte-identical to 1.65.1 (the patch only bumps the bundled
+// cross-spawn and the trace viewer UI), so the command tree is unchanged. The binary was not run.
 // Omitted on purpose: hidden internal commands (run-driver, run-server, launch-server, mark-docker-image, test-server,
 // run-test-mcp-server), the hidden mcp options (--remote-header, --vision) and the sub-commands of `playwright cli`
 // (the separate playwright-cli tool). Not covered: the Python, Java and .NET flavours of the CLI.

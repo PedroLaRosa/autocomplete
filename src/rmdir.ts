@@ -1,4 +1,4 @@
-// rmdir (macOS 15 BSD, rmdir.1 dated 2013-03-15 in Apple OSS file_cmds-457.140.3 and file_cmds-479, 2026-11-19).
+// rmdir (macOS 15 BSD, rmdir.1 dated 2013-03-15 in Apple OSS file_cmds-457.140.3 and file_cmds-479, 2026-12-04).
 // Source: rmdir.1 + rmdir.c (getopt "pv") from apple-oss-distributions/file_cmds; man page / OSS mirror only, not run on macOS.
 const completionSpec: Fig.Spec = {
   name: "rmdir",

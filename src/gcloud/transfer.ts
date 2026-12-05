@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -22,7 +22,7 @@ const optAccount: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -32,7 +32,7 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -53,7 +53,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -73,7 +73,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -138,7 +138,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -598,8 +598,9 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-s3-compatible-mode",
               description:
-                "Allow the agent to work with S3-compatible sources. This flag blocks the agent's ability to work with other source types (e.g., file systems)",
+                "(DEPRECATED) Allow the agent to work with S3-compatible sources. This flag blocks the agent's ability to work with other source types (e.g., file systems)",
               hidden: true,
+              deprecated: true,
             },
             {
               name: "--pool",
@@ -625,7 +626,9 @@ const completionSpec: Fig.Spec = {
             {
               name: "--s3-compatible-mode",
               description:
-                "Allow the agent to work with S3-compatible sources. This flag blocks the agent's ability to work with other source types (e.g., file systems)",
+                "(DEPRECATED) Allow the agent to work with S3-compatible sources. This flag blocks the agent's ability to work with other source types (e.g., file systems)",
+              hidden: true,
+              deprecated: true,
             },
             optTraceToken,
             optUserOutputEnabled,
@@ -656,7 +659,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "authorize",
-      description: "Authorize an account for all Transfer Service features",
+      description:
+        "Authorize an account for all Storage Transfer Service features",
       options: [
         optAccessTokenFile,
         optAccount,
@@ -761,7 +765,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--event-stream-expires",
               description:
-                "Set when to stop listening for events UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). If not set, the job will continue running and listening for events indefinitely",
+                "When to stop listening for events, in UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., `2020-04-12T06:42:12+04:00`). If not set, the job continues running and listening for events indefinitely",
               args: {
                 name: "EVENT_STREAM_EXPIRES",
                 description: "String",
@@ -770,7 +774,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--event-stream-name",
               description:
-                'Specify an event stream that Storage Transfer Service can use to listen for when objects are created or updated. For Google Cloud Storage sources, specify a Cloud Pub/Sub subscription, using format "projects/yourproject/subscriptions/yoursubscription". For Amazon S3 sources, specify the Amazon Resource Name (ARN) of an Amazon Simple Queue Service (SQS) queue using format "arn:aws:sqs:region:account_id:queue_name"',
+                "Specify the event stream used to listen for object creations and updates. Supported formats by source are: - Cloud Storage: A Cloud Pub/Sub subscription (`projects/project_id/subscriptions/subscription_id`). - Amazon S3: An Amazon SQS queue ARN (`arn:aws:sqs:region:account_id:queue_name`). - Azure Storage: An Azure Event Grid topic (`azure_storage_account.queue.core.windows.net/queue_name`)",
               args: {
                 name: "EVENT_STREAM_NAME",
                 description: "String",
@@ -779,7 +783,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--event-stream-starts",
               description:
-                "Set when to start listening for events UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). If not set, the job will start running and listening for events upon the successful submission of the create job command",
+                "When to start listening for events, in UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., `2020-04-12T06:42:12+04:00`). If not set, the job starts running and listening for events upon the successful submission of the create job command",
               args: {
                 name: "EVENT_STREAM_STARTS",
                 description: "String",
@@ -844,6 +848,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--include-storage-classes",
+              description:
+                "Include only objects belonging to the specified Amazon S3 Storage classes. Objects in other storage classes are skipped. Separate multiple classes with commas, omitting spaces E.g., --include-storage-classes=STANDARD,GLACIER. See Filter source objects by storage class (https://cloud.google.com/storage-transfer/docs/filtering-objects#filter-storage-class) for more information",
+              args: {
+                name: "INCLUDED_STORAGE_CLASSES",
+                description: "List",
+              },
+            },
+            {
               name: "--intermediate-storage-path",
               description:
                 "If transferring between filesystems, specify the path to a folder in a Google Cloud Storage bucket (gs://example-bucket/example-folder) to use as intermediary storage. Recommended: Use an empty folder reserved for this transfer job to ensure transferred data doesn't interact with any of your existing Cloud Storage data",
@@ -882,6 +895,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--match-glob",
+              description:
+                "Include only objects that match the specified glob pattern. For more information about glob patterns, see https://docs.cloud.google.com/storage-transfer/docs/filter-by-glob-pattern",
+              args: {
+                name: "MATCH_GLOB",
+                description: "String",
+              },
+            },
+            {
               name: "--name",
               description:
                 "A unique identifier for the job. Referring to your source and destination is recommended. If left blank, the name is auto-generated upon submission of the job",
@@ -909,7 +931,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-replication",
               description:
-                "Enable replication to automatically copy all new and existing objects from the source to the destination. Note: Objects deleted from the source bucket will not be deleted from the destination bucket. Please note that it is an event-driven transfer",
+                "Enable replication to automatically copy all new and existing objects from one Cloud Storage bucket to another. Objects deleted from the source bucket will not be deleted from the destination bucket. See https://docs.cloud.google.com/storage-transfer/docs/cross-bucket-replication for details",
               hidden: true,
             },
             {
@@ -963,7 +985,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--replication",
               description:
-                "Enable replication to automatically copy all new and existing objects from the source to the destination. Note: Objects deleted from the source bucket will not be deleted from the destination bucket. Please note that it is an event-driven transfer",
+                "Enable replication to automatically copy all new and existing objects from one Cloud Storage bucket to another. Objects deleted from the source bucket will not be deleted from the destination bucket. See https://docs.cloud.google.com/storage-transfer/docs/cross-bucket-replication for details",
             },
             {
               name: "--s3-cloudfront-domain",
@@ -1305,7 +1327,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--clear-event-stream",
               description:
-                "Remove the job's entire event stream configuration by clearing all scheduling all event stream flags. The job will no longer listen for events unless a new configuratin is specified",
+                "Remove the job's entire event stream configuration by clearing all event stream flags. The job will no longer listen for events unless a new configuration is specified",
             },
             {
               name: "--clear-exclude-prefixes",
@@ -1338,6 +1360,11 @@ const completionSpec: Fig.Spec = {
                 "Remove the list of object prefixes to include from the object conditions",
             },
             {
+              name: "--clear-include-storage-classes",
+              description:
+                "Remove the storage class filter from the object conditions",
+            },
+            {
               name: "--clear-intermediate-storage-path",
               description:
                 "Remove the intermediate storage path from the transfer job",
@@ -1349,6 +1376,10 @@ const completionSpec: Fig.Spec = {
             {
               name: "--clear-manifest-file",
               description: "Remove the manifest file from the transfer job",
+            },
+            {
+              name: "--clear-match-glob",
+              description: "Remove the glob pattern from the object conditions",
             },
             {
               name: "--clear-notification-config",
@@ -1461,7 +1492,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--event-stream-expires",
               description:
-                "Set when to stop listening for events UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). If not set, the job will continue running and listening for events indefinitely",
+                "When to stop listening for events, in UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., `2020-04-12T06:42:12+04:00`). If not set, the job continues running and listening for events indefinitely",
               args: {
                 name: "EVENT_STREAM_EXPIRES",
                 description: "String",
@@ -1470,7 +1501,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--event-stream-name",
               description:
-                'Specify an event stream that Storage Transfer Service can use to listen for when objects are created or updated. For Google Cloud Storage sources, specify a Cloud Pub/Sub subscription, using format "projects/yourproject/subscriptions/yoursubscription". For Amazon S3 sources, specify the Amazon Resource Name (ARN) of an Amazon Simple Queue Service (SQS) queue using format "arn:aws:sqs:region:account_id:queue_name"',
+                "Specify the event stream used to listen for object creations and updates. Supported formats by source are: - Cloud Storage: A Cloud Pub/Sub subscription (`projects/project_id/subscriptions/subscription_id`). - Amazon S3: An Amazon SQS queue ARN (`arn:aws:sqs:region:account_id:queue_name`). - Azure Storage: An Azure Event Grid topic (`azure_storage_account.queue.core.windows.net/queue_name`)",
               args: {
                 name: "EVENT_STREAM_NAME",
                 description: "String",
@@ -1479,7 +1510,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--event-stream-starts",
               description:
-                "Set when to start listening for events UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., 2020-04-12T06:42:12+04:00). If not set, the job will start running and listening for events upon the successful submission of the create job command",
+                "When to start listening for events, in UTC using the %Y-%m-%dT%H:%M:%S%z datetime format (e.g., `2020-04-12T06:42:12+04:00`). If not set, the job starts running and listening for events upon the successful submission of the create job command",
               args: {
                 name: "EVENT_STREAM_STARTS",
                 description: "String",
@@ -1544,6 +1575,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--include-storage-classes",
+              description:
+                "Include only objects belonging to the specified Amazon S3 Storage classes. Objects in other storage classes are skipped. Separate multiple classes with commas, omitting spaces E.g., --include-storage-classes=STANDARD,GLACIER. See Filter source objects by storage class (https://cloud.google.com/storage-transfer/docs/filtering-objects#filter-storage-class) for more information",
+              args: {
+                name: "INCLUDED_STORAGE_CLASSES",
+                description: "List",
+              },
+            },
+            {
               name: "--intermediate-storage-path",
               description:
                 "If transferring between filesystems, specify the path to a folder in a Google Cloud Storage bucket (gs://example-bucket/example-folder) to use as intermediary storage. Recommended: Use an empty folder reserved for this transfer job to ensure transferred data doesn't interact with any of your existing Cloud Storage data",
@@ -1582,6 +1622,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--match-glob",
+              description:
+                "Include only objects that match the specified glob pattern. For more information about glob patterns, see https://docs.cloud.google.com/storage-transfer/docs/filter-by-glob-pattern",
+              args: {
+                name: "MATCH_GLOB",
+                description: "String",
+              },
+            },
+            {
               name: "--no-clear-custom-storage-class",
               description: "Reverts to using destination default storage class",
               hidden: true,
@@ -1606,7 +1655,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-clear-event-stream",
               description:
-                "Remove the job's entire event stream configuration by clearing all scheduling all event stream flags. The job will no longer listen for events unless a new configuratin is specified",
+                "Remove the job's entire event stream configuration by clearing all event stream flags. The job will no longer listen for events unless a new configuration is specified",
               hidden: true,
             },
             {
@@ -1646,6 +1695,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-clear-include-storage-classes",
+              description:
+                "Remove the storage class filter from the object conditions",
+              hidden: true,
+            },
+            {
               name: "--no-clear-intermediate-storage-path",
               description:
                 "Remove the intermediate storage path from the transfer job",
@@ -1659,6 +1714,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-clear-manifest-file",
               description: "Remove the manifest file from the transfer job",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-match-glob",
+              description: "Remove the glob pattern from the object conditions",
               hidden: true,
             },
             {

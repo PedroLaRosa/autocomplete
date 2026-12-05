@@ -1,4 +1,4 @@
-// knex v3.3.0 (GitHub release, 2026-06-26). Source: bin/cli.js and package.json on knex/knex master
+// knex v3.3.0 (GitHub release, 2026-12-04). Source: bin/cli.js and package.json on knex/knex master
 const extensionOption = (what: string): Fig.Option => ({
   name: "-x",
   description: `Specify the ${what} extension (default js)`,

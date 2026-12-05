@@ -1,4 +1,4 @@
-// mkinitcpio v42.2 (latest git tag of archlinux/mkinitcpio, 2026-11-19). Source: usage() and option parsing of the mkinitcpio script, man/mkinitcpio.8.adoc and shell/zsh-completion at v42.2; not run (Arch Linux tool).
+// mkinitcpio v42.2 (latest git tag of archlinux/mkinitcpio, 2026-12-04). Source: usage() and option parsing of the mkinitcpio script, man/mkinitcpio.8.adoc and shell/zsh-completion at v42.2; not run (Arch Linux tool).
 // Hook names come from /usr/lib/initcpio/install; lsinitcpio (separate tool) is not covered.
 const hookGenerator: Fig.Generator = {
   script: ["ls", "/usr/lib/initcpio/install"],

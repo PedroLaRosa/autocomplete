@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -58,7 +58,7 @@ const optWaitForState: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -183,7 +183,7 @@ const completionSpec: Fig.Spec = {
           description: "Begins the registration process for claiming a domain",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the tenancy",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -314,7 +314,7 @@ const completionSpec: Fig.Spec = {
           description: "Adds domain governance to a claimed domain",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the tenancy",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -744,7 +744,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a child tenancy asynchronously",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The tenancy ID of the parent tenancy",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -914,7 +914,7 @@ const completionSpec: Fig.Spec = {
             "Creates a sender invitation and asynchronously sends the invitation to the recipient",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the sender tenancy",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1053,7 +1053,7 @@ const completionSpec: Fig.Spec = {
             "Assign the tenancy record identified by the compartment ID to the given subscription ID",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "OCID of the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1148,7 +1148,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "subscription-mapping-id" },
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -1246,7 +1246,7 @@ const completionSpec: Fig.Spec = {
           description: "List the subscriptions that a compartment owns",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The ID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -1284,7 +1284,7 @@ const completionSpec: Fig.Spec = {
             "Triggers an order activation workflow on behalf of the tenant, given by compartment ID in the body",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "Tenant ID to activate the order",
               args: { name: "compartment-id" },
               isRequired: true,

@@ -1,4 +1,4 @@
-// create-react-router v8.5.3 (npm latest, 2026-11-29). Source: npm tarball dist/cli.js (parseArgs options, printHelp text,
+// create-react-router v8.5.3 (npm latest, 2026-12-04). Source: npm tarball dist/cli.js (parseArgs options, printHelp text,
 // package manager list) read statically, plus the remix-run/react-router-templates repo for the official templates.
 // --token, --overwrite and --debug are not in the options list of --help but are documented in its body and error messages.
 // The --help example remix-run/react-router/templates/basic is left out: that directory no longer exists on GitHub.

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -94,7 +94,7 @@ const optSortOrder: Fig.Option = {
   args: { suggestions: ["ASC", "DESC"] },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -106,7 +106,7 @@ const optMetadata: Fig.Option = {
   args: { name: "metadata" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment to move the resource to",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -424,7 +424,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates a Globally distributed autonomous database",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the Globally distributed autonomous database compartment",
                   args: { name: "compartment-id" },
@@ -919,7 +919,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates a DistributedDatabasePrivateEndpoint",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "Identifier of the compartment where private endpoint is to be created",
                   args: { name: "compartment-id" },
@@ -1293,7 +1293,7 @@ const completionSpec: Fig.Spec = {
               description: "Creates a Globally distributed database",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the Globally distributed database compartment",
                   args: { name: "compartment-id" },

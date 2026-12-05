@@ -1,4 +1,4 @@
-// seq (macOS 15 BSD, seq.1 dated 2020-06-20 in Apple OSS shell_cmds-319.0.1 through 329, 2026-11-19).
+// seq (macOS 15 BSD, seq.1 dated 2020-06-20 in Apple OSS shell_cmds-319.0.1 through 329, 2026-12-04).
 // Source: seq.1 + seq.c (getopt_long "+f:hs:t:w") from apple-oss-distributions/shell_cmds; man page / OSS mirror only, not run on macOS.
 // seq.1 lists --fixed-width but seq.c only defines --equal-width (also the GNU name), so the long form is --equal-width.
 // Usage: seq [-w] [-f format] [-s string] [-t string] [first [incr]] last. -t is BSD-only; GNU seq has no -t.

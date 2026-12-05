@@ -1,4 +1,4 @@
-// top (macOS 26 Darwin top, apple-oss-distributions/top tag top-144, 2026-11-19). Source: top.1 (dated 2020-02-10), options.c option table + usage text and preferences.c stat key table; not run on macOS.
+// top (macOS 26 Darwin top, apple-oss-distributions/top tag top-144, 2026-12-04). Source: top.1 (dated 2020-02-10), options.c option table + usage text and preferences.c stat key table; not run on macOS.
 // The previous spec described Linux procps-ng top; only -b (procps-ng, checked against `top -h` of procps-ng 4.0.4) is kept as a Linux extra, the other Linux flags clash with the macOS ones.
 import { valueList } from "@tabsmith/autocomplete-generators";
 

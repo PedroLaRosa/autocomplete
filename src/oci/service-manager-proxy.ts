@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const completionSpec: Fig.Spec = {
   name: "service-manager-proxy",
   description: "Service Manager Proxy",
@@ -20,7 +20,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID for the compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -39,7 +39,7 @@ const completionSpec: Fig.Spec = {
             "List the details of Software as a Service (SaaS) environments provisioned by Service Manager",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID for the compartment",
               args: { name: "compartment-id" },
               isRequired: true,

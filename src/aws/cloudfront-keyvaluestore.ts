@@ -1,15 +1,15 @@
 const completionSpec: Fig.Spec = {
   name: "cloudfront-keyvaluestore",
   description:
-    "Amazon CloudFront KeyValueStore Service to View and Update Data in a KVS Resource",
+    "You can use Amazon CloudFront KeyValueStore to view and update data in a key value store resource. For more information, see Using CloudFront KeyValueStore in the Amazon CloudFront Developer Guide",
   subcommands: [
     {
       name: "delete-key",
-      description: "Deletes the key value pair specified by the key",
+      description: "Deletes the key-value pair specified by the key",
       options: [
         {
           name: "--kvs-arn",
-          description: "The Amazon Resource Name (ARN) of the Key Value Store",
+          description: "The Amazon Resource Name (ARN) of the key value store",
           args: {
             name: "string",
           },
@@ -24,7 +24,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--if-match",
           description:
-            "The current version (ETag) of the Key Value Store that you are deleting keys from, which you can get using DescribeKeyValueStore",
+            "The current version (ETag) of the key value store that you are deleting keys from, which you can get by using the DescribeKeyValueStore API operation",
           args: {
             name: "string",
           },
@@ -58,11 +58,11 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "describe-key-value-store",
-      description: "Returns metadata information about Key Value Store",
+      description: "Returns metadata information about the key value store",
       options: [
         {
           name: "--kvs-arn",
-          description: "The Amazon Resource Name (ARN) of the Key Value Store",
+          description: "The Amazon Resource Name (ARN) of the key value store",
           args: {
             name: "string",
           },
@@ -96,11 +96,11 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "get-key",
-      description: "Returns a key value pair",
+      description: "Returns a key-value pair",
       options: [
         {
           name: "--kvs-arn",
-          description: "The Amazon Resource Name (ARN) of the Key Value Store",
+          description: "The Amazon Resource Name (ARN) of the key value store",
           args: {
             name: "string",
           },
@@ -141,11 +141,11 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "list-keys",
-      description: "Returns a list of key value pairs",
+      description: "Returns a list of key-value pairs",
       options: [
         {
           name: "--kvs-arn",
-          description: "The Amazon Resource Name (ARN) of the Key Value Store",
+          description: "The Amazon Resource Name (ARN) of the key value store",
           args: {
             name: "string",
           },
@@ -220,7 +220,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "put-key",
       description:
-        "Creates a new key value pair or replaces the value of an existing key",
+        "Creates a new key-value pair or replaces the value of an existing key",
       options: [
         {
           name: "--key",
@@ -238,7 +238,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--kvs-arn",
-          description: "The Amazon Resource Name (ARN) of the Key Value Store",
+          description: "The Amazon Resource Name (ARN) of the key value store",
           args: {
             name: "string",
           },
@@ -246,7 +246,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--if-match",
           description:
-            "The current version (ETag) of the Key Value Store that you are putting keys into, which you can get using DescribeKeyValueStore",
+            "The current version (ETag) of the key value store that you are putting keys into, which you can get by using the DescribeKeyValueStore API operation",
           args: {
             name: "string",
           },
@@ -281,11 +281,11 @@ const completionSpec: Fig.Spec = {
     {
       name: "update-keys",
       description:
-        "Puts or Deletes multiple key value pairs in a single, all-or-nothing operation",
+        "Puts or deletes multiple key-value pairs in a single, all-or-nothing operation",
       options: [
         {
           name: "--kvs-arn",
-          description: "The Amazon Resource Name (ARN) of the Key Value Store",
+          description: "The Amazon Resource Name (ARN) of the key value store",
           args: {
             name: "string",
           },
@@ -293,14 +293,14 @@ const completionSpec: Fig.Spec = {
         {
           name: "--if-match",
           description:
-            "The current version (ETag) of the Key Value Store that you are updating keys of, which you can get using DescribeKeyValueStore",
+            "The current version (ETag) of the key value store that you are updating keys of, which you can get by using the DescribeKeyValueStore API operation",
           args: {
             name: "string",
           },
         },
         {
           name: "--puts",
-          description: "List of key value pairs to put",
+          description: "List of key-value pairs to put",
           args: {
             name: "list",
           },

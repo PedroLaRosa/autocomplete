@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -47,7 +47,7 @@ const optIfMatch: Fig.Option = {
   args: { name: "if-match" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the tenancy",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -145,7 +145,7 @@ const completionSpec: Fig.Spec = {
             "Create a new report in the specified format containing the download details for the tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID here should be the tenancy OCID",
               args: { name: "compartment-id" },
@@ -364,7 +364,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the tenancy scoped to the JavaDownloadToken",
               args: { name: "compartment-id" },
@@ -574,7 +574,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The tenancy OCID of the user initiating the download",
               args: { name: "compartment-id" },
@@ -666,7 +666,7 @@ const completionSpec: Fig.Spec = {
             "Creates a Java license acceptance record for the specified license type in a tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The tenancy OCID of the user accepting the license",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -856,7 +856,7 @@ const completionSpec: Fig.Spec = {
             "Returns list of download counts grouped by the specified property",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID here should be the tenancy OCID",
               args: { name: "compartment-id" },

@@ -1,4 +1,4 @@
-// LLM v0.38 (PyPI "latest" of llm, 2026-12-01). Source: the Click command tree of `llm` 0.38 dumped by
+// LLM v0.38 (PyPI "latest" of llm, 2026-12-04). Source: the Click command tree of `llm` 0.38 dumped by
 // introspection (llm.cli:cli via `uv run --with llm==0.38`), cross-checked with `--help` on every command.
 // Core commands only, including `llm openai` from the built-in openai_models plugin; commands added by
 // installed plugins are per-machine and left out.

@@ -1,4 +1,4 @@
-// Mackup v0.11.3 (PyPI / lra/mackup tag 0.11.3, 2026-11-19). Source: docopt usage in src/mackup/main.py at tag 0.11.3, read statically; the CLI was not run.
+// Mackup v0.11.4 (PyPI mackup 0.11.4, released 2026-12-03; Homebrew formula agrees, 2026-12-04). Source: docopt usage in src/mackup/main.py of the 0.11.4 sdist, diffed against 0.11.3 (usage and options unchanged), plus `mackup --help` and `mackup list` run from a pip venv.
 // The old `uninstall` command is gone upstream: it is now `link uninstall`.
 
 const applicationGenerator: Fig.Generator = {

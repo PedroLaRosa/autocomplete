@@ -1,4 +1,4 @@
-// ncdu v2.9.2 (latest release on dev.yorhel.nl/download, matches Homebrew, 2026-11-30). Source: the 2.9
+// ncdu v2.9.2 (latest release on dev.yorhel.nl/download, matches Homebrew, 2026-12-04). Source: the 2.9
 // manual (dev.yorhel.nl/ncdu/man2) checked against the option parser in src/main.zig at tag v2.9.2, which
 // adds the `-?` help alias and the undocumented --quit-after-scan; binary not run.
 

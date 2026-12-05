@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optApmDomainId: Fig.Option = {
   name: "--apm-domain-id",
   description: "The APM domain ID the request is intended for",
@@ -415,7 +415,7 @@ const completionSpec: Fig.Spec = {
             optDefinedTags,
             {
               name: "--dvp-region",
-              description: "Name of the region. required",
+              description: "Name of the region",
               args: { name: "dvp-region" },
               isRequired: true,
             },
@@ -1860,8 +1860,7 @@ const completionSpec: Fig.Spec = {
             optDefinedTags,
             {
               name: "--worker-version",
-              description:
-                "Image version of the On-premise VP worker. required",
+              description: "Image version of the On-premise VP worker",
               args: { name: "worker-version" },
               isRequired: true,
             },

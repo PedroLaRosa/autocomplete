@@ -1,7 +1,7 @@
-// GitHub Copilot CLI v1.0.118 (npm "latest" of @github/copilot, 2026-12-01). Source: `copilot <cmd> --help` walked
+// GitHub Copilot CLI v1.0.120 (npm "latest" of @github/copilot, 2026-12-04). Source: `copilot <cmd> --help` walked
 // over every subcommand, plus repeatable/optional markers, conflicts and hidden flags from `copilot completion zsh`
 // and `copilot completion fish`. Flags only in the completion scripts (not in --help) are `hidden`, except -w/--worktree,
-// which --help itself refers to. Not listed: `--remote` (no description anywhere).
+// which --help itself refers to.
 // Model list and config keys baked from `copilot completion fish`. ponytail: re-bake on sync. No generators: the
 // `mcp/skill/plugin list --json` shapes were not sampled (only help/version invocations were run).
 
@@ -40,6 +40,9 @@ const models = [
   "grok-4.7",
   "grok-4.6",
   "kimi-k3",
+  "claude-mythos-5",
+  "claude-mythos-5.1",
+  "claude-mythos-5.2",
 ];
 
 // Readable keys for every scope; `sandbox.credentials.envVars.*.injectHosts` left out (needs a name in place of *)
@@ -76,7 +79,7 @@ sandbox.userPolicy.network.allowOutbound sandbox.userPolicy.network.blockedHosts
 sandbox.userPolicy.network.extraCaCertificates sandbox.userPolicy.network.proxy.password
 sandbox.userPolicy.network.proxy.url sandbox.userPolicy.network.proxy.username
 sandbox.userPolicy.seatbelt.extraMachLookups sandbox.userPolicy.seatbelt.keychainAccess
-screenReader scrollbar sessionManagementTools.close sessionManagementTools.create
+screenReader scrollbar sessionDirectoryTool sessionManagementTools.close sessionManagementTools.create
 sessionManagementTools.enabled sessionManagementTools.list sessionManagementTools.message
 sessionManagementTools.scope shellShortcut showReasoning showTimelineTimestamps showTimestamps
 showTipsOnStartup showToolDurations sidebar.accentActiveSession sidebar.coloredHints
@@ -99,6 +102,7 @@ worktreeBaseRef worktreePathTemplate
 
 const helpTopics: Fig.Suggestion[] = [
   { name: "acp", description: "Agent Client Protocol and foreground activity" },
+  { name: "agents", description: "Custom agents" },
   { name: "billing", description: "AI credit usage" },
   { name: "commands", description: "Interactive Mode Commands" },
   { name: "config", description: "Configuration Settings" },
@@ -237,9 +241,23 @@ const hiddenOptions: Fig.Option[] = (
       args: { name: "level", suggestions: effortLevels },
     },
     {
+      name: "--remote",
+      description:
+        "Compatibility switch: enable session remote control (SDK servers retain legacy behavior)",
+    },
+    {
+      name: "--no-remote",
+      description: "Disable session remote control for this run",
+    },
+    {
+      name: "--remote-export",
+      description: "Compatibility spelling for --sync-session on",
+      deprecated: { description: "Use --sync-session=on" },
+    },
+    {
       name: "--no-remote-export",
-      description: "Disable account history sync",
-      deprecated: { description: "Use --sync-session=off" },
+      description:
+        "Disable account history sync and session remote control for this run",
     },
     {
       name: "--fusion-tier",
@@ -1029,6 +1047,13 @@ const completionSpec: Fig.Spec = {
       args: { name: "agent" },
     },
     {
+      name: "--blind",
+      description:
+        "Blind model evaluation: hide model identity and usage details for this launch; disables the Sessions sidebar",
+      dependsOn: ["--model"],
+      exclusiveOn: [...resumeConflicts, "--connect", "--cloud", "--agent"],
+    },
+    {
       name: ["-r", "--resume"],
       description:
         "Resume from a previous session (optionally specify existing session ID, task ID, ID prefix, or name)",
@@ -1317,6 +1342,24 @@ const completionSpec: Fig.Spec = {
           "default",
         ],
       },
+    },
+    {
+      name: "--extension-preload",
+      description:
+        "Load a trusted Node.js module (absolute .cjs or .mjs path) into every extension process before the extension",
+      isRepeatable: true,
+      exclusiveOn: [
+        "--acp",
+        "--ahp",
+        "--host-ahp",
+        "--host-environment",
+        "--environment",
+        "--connect",
+        "--cloud",
+        "--embedded-host",
+        "--decision",
+      ],
+      args: { name: "file", template: "filepaths" },
     },
     {
       name: "--extension-sdk-path",

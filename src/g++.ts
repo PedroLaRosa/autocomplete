@@ -1,4 +1,4 @@
-// g++ v16.2.0 (latest stable tag releases/gcc-16.2.0 of gcc-mirror/gcc via git ls-remote, 2026-11-20). Source: gcc/c-family/c.opt, gcc/common.opt
+// g++ v16.2.0 (latest stable tag releases/gcc-16.2.0 of gcc-mirror/gcc via git ls-remote, 2026-12-04). Source: gcc/c-family/c.opt, gcc/common.opt
 // and the "Options Controlling C++ Dialect" / -std sections of gcc/doc/invoke.texi at that tag, read statically; the g++ binary was not run.
 // Options shared with gcc come from the gccBase spec (src/gcc.ts); this file adds the C++-only options and a C++-only -std. Options that GCC
 // still accepts but ignores or has removed (WarnRemoved/Ignore entries in c.opt) and the deprecated -std aliases (c++0x, c++1y, c++1z, c++2a,

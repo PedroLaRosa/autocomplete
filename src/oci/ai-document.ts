@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -27,7 +27,7 @@ const optIsLockOverride: Fig.Option = {
   args: { name: "boolean", suggestions: ["true", "false"] },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment identifier",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -112,7 +112,7 @@ const optWaitForState2: Fig.Option = {
   isRepeatable: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -156,7 +156,7 @@ const optWorkRequestId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment identifier",
   args: { name: "compartment-id" },
 };

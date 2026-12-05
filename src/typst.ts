@@ -1,5 +1,5 @@
 // Typst v0.15.1 (gh release typst/typst 2026-07-17, still the newest stable on crates.io typst-cli and
-// Homebrew on 2026-11-20). Source: crates/typst-cli/src/args.rs and compile.rs at v0.15.1, read
+// Homebrew on 2026-12-04). Source: crates/typst-cli/src/args.rs and compile.rs at v0.15.1, read
 // statically (the binary was not run).
 import { filepaths } from "@tabsmith/autocomplete-generators";
 

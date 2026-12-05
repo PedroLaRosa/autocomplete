@@ -1,4 +1,4 @@
-// jq v1.8.2 (latest release tag jq-1.8.2 / Homebrew, 2026-11-19). Source: jq-1.8.2 release tarball (src/main.c usage() and option parser, docs/content/manual/manual.yml "Invoking jq")
+// jq v1.8.2 (latest release tag jq-1.8.2 / Homebrew, 2026-12-04). Source: jq-1.8.2 release tarball (src/main.c usage() and option parser, docs/content/manual/manual.yml "Invoking jq")
 
 const sharedOptions: Fig.Option[] = [
   {

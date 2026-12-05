@@ -1,4 +1,4 @@
-// DotSlash v0.5.9 (GitHub tag v0.5.9 of facebook/dotslash, matches the Homebrew formula, 2026-11-19). Source: static read of src/execution.rs
+// DotSlash v0.5.9 (GitHub tag v0.5.9 of facebook/dotslash, matches the Homebrew formula, 2026-12-04). Source: static read of src/execution.rs
 // (flag handling) and src/subcommand.rs (the `dotslash -- <command>` help text) at tag v0.5.9; the binary was not run.
 const completionSpec: Fig.Spec = {
   name: "dotslash",

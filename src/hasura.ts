@@ -1,4 +1,4 @@
-// Hasura CLI v2.51.9 (latest stable cli/v2.51.9 tag of hasura/graphql-engine, tag dated 2026-11-10; checked 2026-11-20). Source: cobra command and flag definitions in cli/commands/*.go read statically at that tag (binary not executed).
+// Hasura CLI v2.51.9 (latest stable cli/v2.51.9 tag of hasura/graphql-engine, tag dated 2026-11-10; checked 2026-12-04). Source: cobra command and flag definitions in cli/commands/*.go read statically at that tag (binary not executed).
 // The v3 / DDN `ddn` CLI is a separate tool and is not covered here.
 
 const rootOptions: Fig.Option[] = [

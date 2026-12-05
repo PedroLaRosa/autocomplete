@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -7,7 +7,7 @@ const optFromJson: Fig.Option = {
 };
 const optId: Fig.Option = {
   name: "--id",
-  description: "The OCID of the limit increase request. required",
+  description: "The OCID of the limit increase request",
   args: { name: "id" },
   isRequired: true,
 };
@@ -49,7 +49,7 @@ const optAll: Fig.Option = {
   description: "Fetches all pages of results",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the parent compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -107,7 +107,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment for the new limit increase request",
               args: { name: "compartment-id" },

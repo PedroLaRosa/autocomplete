@@ -1,4 +1,4 @@
-// Herdr v0.9.5 (GitHub release, 2026-10-14). Source: clap spec in
+// Herdr v0.9.5 (GitHub release, 2026-10-14, 2026-12-04). Source: clap spec in
 // src/cli/spec.rs and the hand-written parsers in src/cli/*.rs at v0.9.5,
 // cross-checked with https://herdr.dev/tui/docs/cli-reference/
 

@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -64,7 +64,7 @@ const optType: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which the resource is created",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -122,7 +122,7 @@ const optApiId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ocid of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -236,26 +236,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new Certificate",
           options: [
             optCompartmentId,
-            {
-              name: "--private-key",
-              description:
-                "The private key associated with the certificate in pem format",
-              args: { name: "private-key" },
-              isRequired: true,
-            },
-            {
-              name: "--certificate",
-              description: "The data of the leaf certificate in pem format",
-              args: { name: "certificate" },
-              isRequired: true,
-            },
             optDisplayName,
-            {
-              name: "--intermediate-certificates",
-              description:
-                "The intermediate certificate data associated with the certificate in pem format",
-              args: { name: "intermediate-certificates" },
-            },
             optFreeformTags,
             optDefinedTags,
             optLocks,

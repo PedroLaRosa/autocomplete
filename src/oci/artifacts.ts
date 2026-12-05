@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -45,7 +45,7 @@ const optRepositoryId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -131,7 +131,7 @@ const optRepositoryId2: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment in which the container repository exists",
   args: { name: "compartment-id" },
@@ -177,7 +177,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optRepositoryId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the repository should be moved",
               args: { name: "compartment-id" },
@@ -192,7 +192,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new repository for storing artifacts",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the repository's compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -334,7 +334,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new repository for storing artifacts",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the repository's compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -587,7 +587,7 @@ const completionSpec: Fig.Spec = {
               options: [
                 optRepositoryId2,
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment into which to move the resource",
                   args: { name: "compartment-id" },
@@ -602,7 +602,7 @@ const completionSpec: Fig.Spec = {
               description: "Create a new empty container repository",
               options: [
                 {
-                  name: "--compartment-id",
+                  name: ["--compartment-id", "-c"],
                   description:
                     "The OCID of the compartment in which to create the resource",
                   args: { name: "compartment-id" },
@@ -789,7 +789,11 @@ const completionSpec: Fig.Spec = {
                 optWaitForState2,
                 optMaxWaitSeconds,
                 optWaitIntervalSeconds,
-                { name: "--image-version", args: { name: "image-version" } },
+                {
+                  name: "--image-version",
+                  description: "Optional version to associate with image",
+                  args: { name: "image-version" },
+                },
                 optFromJson,
               ],
             },
@@ -816,6 +820,7 @@ const completionSpec: Fig.Spec = {
                 optIfMatch,
                 {
                   name: "--image-version",
+                  description: "The version to remove",
                   args: { name: "image-version" },
                   isRequired: true,
                 },

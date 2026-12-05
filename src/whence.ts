@@ -1,4 +1,4 @@
-// whence zsh builtin (zsh 5.9.2 release tag zsh-5.9.2, 2026-11-19). Source: zsh Doc/Zsh/builtins.yo (zshbuiltins(1)) at zsh-5.9.2 and the option string in Src/builtin.c; bash has no whence.
+// whence zsh builtin (zsh 5.9.2 release tag zsh-5.9.2, 2026-12-04). Source: zsh Doc/Zsh/builtins.yo (zshbuiltins(1)) at zsh-5.9.2 and the option string in Src/builtin.c; bash has no whence.
 const completionSpec: Fig.Spec = {
   name: "whence",
   description: "For each name, indicate how it should be interpreted",

@@ -1,4 +1,4 @@
-// Vale v3.28.1 (git tag + Homebrew formula, repo moved to vale-cli/vale, 2026-11-20). Source: cmd/vale/{flag,api,command,info,main}.go at v3.28.1, diffed against v3.27.0 (CLI surface unchanged)
+// Vale v3.29.0 (Go module proxy @latest + Homebrew formula, repo at vale-cli/vale, 2026-12-04). Source: cmd/vale/{flag,api,command,info,main}.go at v3.29.0, diffed against v3.28.1 (CLI surface unchanged; the new sha256 pinning of `Packages` entries is config-only)
 const completionSpec: Fig.Spec = {
   name: "vale",
   description:
@@ -111,7 +111,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "install",
-      description: "Install a style package from a URL",
+      description: "Install a package from a URL",
       hidden: true,
       args: [{ name: "name" }, { name: "url" }],
     },

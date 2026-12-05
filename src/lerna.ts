@@ -1,4 +1,4 @@
-// Lerna v10.1.3 (npm "latest" dist-tag, 2026-11-20). Source: lerna/lerna repo at tag v10.1.3 read statically
+// Lerna v10.1.3 (npm "latest" dist-tag, 2026-12-04). Source: lerna/lerna repo at tag v10.1.3 read statically
 // (yargs command modules in libs/commands/*/src/command.ts, packages/lerna/src/{index.ts,commands/*},
 // shared global/filter/listable options in libs/core/src/lib, and the per-command READMEs); the binary was not run.
 // `add`, `bootstrap` and `link` were removed in v9 (only an error stub remains), so they are no longer listed.

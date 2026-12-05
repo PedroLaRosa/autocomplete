@@ -1,6 +1,6 @@
-// cot v7.1.2 (bundled with CotEditor 7.1.3, the latest stable release per Homebrew cask and git tags, 2026-11-19).
-// Source: static read of the argparse definitions in CotEditor/Resources/cot at tag 7.1.3 (the script's __version__
-// is 7.1.2); macOS-only, not run here. The old coteditor/cot repo is unmaintained since CotEditor 5.0.2.
+// cot v7.2.0 (bundled with CotEditor 7.2.0, the latest stable release per the Homebrew cask and GitHub releases, 2026-12-04).
+// Source: static read of the argparse definitions in CotEditor/Resources/cot at tag 7.2.0 (the script's __version__
+// is 7.2.0); macOS-only, not run here. The old coteditor/cot repo is unmaintained since CotEditor 5.0.2.
 // Author: Yavko
 const completionSpec: Fig.Spec = {
   name: "cot",
@@ -8,9 +8,11 @@ const completionSpec: Fig.Spec = {
   description: "Command-line utility for CotEditor",
   args: {
     name: "file",
+    description: "Path to file or folder to open (- for stdin)",
     isOptional: true,
     isVariadic: true,
     template: "filepaths",
+    suggestions: [{ name: "-", description: "Read the text from stdin" }],
   },
   options: [
     {
@@ -22,7 +24,7 @@ const completionSpec: Fig.Spec = {
       name: ["-v", "--version"],
     },
     {
-      description: "Wait for opened file to be closed",
+      description: "Wait for a single opened document to be closed",
       name: ["-w", "--wait"],
     },
     {
@@ -34,7 +36,7 @@ const completionSpec: Fig.Spec = {
       name: ["-r", "--readonly"],
     },
     {
-      description: "Create a new blank document",
+      description: "Create a new blank document or missing FILE",
       name: ["-n", "--new"],
     },
     {
@@ -45,14 +47,14 @@ const completionSpec: Fig.Spec = {
       },
     },
     {
-      description: "Jump to specific line in opened document",
+      description: "Jump to specific line in frontmost document",
       name: ["-l", "--line"],
       args: {
         name: "line",
       },
     },
     {
-      description: "Jump to specific column in opened document",
+      description: "Jump to specific column in frontmost document",
       name: ["-c", "--column"],
       args: {
         name: "column",

@@ -1,4 +1,4 @@
-// ansible-galaxy v2.22.0 (ansible-core latest on PyPI, 2026-11-19). Source: `ansible-galaxy [role|collection] <action> --help` of ansible-core 2.22.0 run from a venv, plus ansible/cli/galaxy.py (argument parser); the legacy implicit-role forms such as `ansible-galaxy install` are not modelled
+// ansible-galaxy v2.22.1 (ansible-core latest on PyPI, 2026-12-04). Source: `ansible-galaxy [role|collection] <action> --help` of ansible-core 2.22.1 run from a venv, diffed against 2.22.0 (identical help output and unchanged ansible/cli/galaxy.py argument parser); the legacy implicit-role forms such as `ansible-galaxy install` are not modelled
 
 const serverOptions: Fig.Option[] = [
   {
@@ -866,7 +866,6 @@ const completionSpec: Fig.Spec = {
       name: "--version",
       description:
         "Show program's version number, config file location, configured module search path, module location, executable location",
-      isPersistent: true,
     },
   ],
 };

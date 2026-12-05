@@ -1,4 +1,4 @@
-// Dapr CLI v1.19.1 (latest stable tag of github.com/dapr/cli via git ls-remote, 2026-11-19). Source: static read of the cobra command definitions in cmd/*.go, cmd/scheduler/*.go and cmd/workflow/*.go at tag v1.19.1 (binary not executed).
+// Dapr CLI v1.19.1 (latest stable tag of github.com/dapr/cli via git ls-remote, 2026-12-04). Source: static read of the cobra command definitions in cmd/*.go, cmd/scheduler/*.go and cmd/workflow/*.go at tag v1.19.1 (binary not executed).
 // Changes vs the previous spec: `dashboard` command and `--dashboard-version` removed upstream (v1.18.0); added `mcpservers`, `scheduler` and `workflow` commands, init `--scheduler-*`/`--redis-stack` flags and run `--scheduler-host-address`; `--max-body-size`/`--read-buffer-size` replace the removed `--dapr-http-*` size flags.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 

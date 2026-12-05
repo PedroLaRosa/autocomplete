@@ -1,4 +1,4 @@
-// create-redwood-app v8.9.0 (npm latest, released 2025-10-21, 2026-11-19). Source: read the yargs definition in src/create-redwood-app.js at tag v8.9.0 of redwoodjs/redwood and cross-checked it against the bundled dist/ of the npm tarball (statically, not executed).
+// create-redwood-app v8.9.0 (npm latest, released 2025-10-21, 2026-12-04). Source: read the yargs definition in src/create-redwood-app.js at tag v8.9.0 of redwoodjs/redwood and cross-checked it against the bundled dist/ of the npm tarball (statically, not executed).
 // Changes: yargs only registers --help and --version (no -h/-v aliases), --telemetry description updated, positional is a project directory.
 const spec: Fig.Spec = {
   name: "create-redwood-app",

@@ -1,7 +1,8 @@
-// Capacitor CLI v8.6.2 (npm @capacitor/cli dist-tag latest, 2026-11-20). Source: statically read the
-// published @capacitor/cli@8.6.2 package (dist/index.js commander definitions, telemetry.js choices, tasks/*.js)
+// Capacitor CLI v9.1.0 (npm @capacitor/cli dist-tag latest, 2026-12-04). Source: statically read the
+// published @capacitor/cli@9.1.0 package (dist/index.js commander definitions, telemetry.js choices, tasks/*.js)
 // and the capacitor-docs CLI command pages; the CLI itself was not executed. `cap` (src/cap.ts) is the same CLI's bin alias.
-// Hidden upstream commands config/telemetry are marked hidden; create, serve and plugin:generate are internal stubs and omitted.
+// Hidden upstream commands config/telemetry and run's --json are marked hidden; create, serve, plugin:generate and the
+// "📡" IPC receiver are internal stubs and omitted. v9 replaced run's --live-reload/--host/--port/--https with --url.
 const platforms: Fig.Suggestion[] = [
   { name: "android", icon: "fig://icon?type=android" },
   { name: "ios", icon: "fig://icon?type=apple" },
@@ -314,27 +315,17 @@ const completionSpec: Fig.Spec = {
           args: { name: "port:port" },
         },
         {
-          name: ["-l", "--live-reload"],
+          name: "--url",
           description:
-            "Set live-reload URL via CLI (uses defaults, overrides server.url config)",
-        },
-        {
-          name: "--host",
-          description:
-            "Configure host for live-reload URL (used with --live-reload)",
-          args: { name: "host" },
-        },
-        {
-          name: "--port",
-          description:
-            "Configure port for live-reload URL (used with --live-reload)",
-          args: { name: "port" },
+            "Load an external URL in the Web View, useful for live-reload (overrides server.url config)",
+          args: { name: "url", description: "An http:// or https:// URL" },
         },
         configurationOption,
         {
-          name: "--https",
-          description:
-            "Use https:// instead of http:// for live-reload URL (used with --live-reload)",
+          name: "--json",
+          description: "Print the target list as JSON (used with --list)",
+          hidden: true,
+          dependsOn: ["--list"],
         },
       ],
     },

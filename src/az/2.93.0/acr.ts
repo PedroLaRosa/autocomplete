@@ -522,7 +522,7 @@ const completion: Fig.Spec = {
         {
           name: "--suffix",
           description:
-            "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+            "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
           args: { name: "suffix" },
         },
         {
@@ -1079,7 +1079,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -1115,7 +1115,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -1164,7 +1164,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -1219,7 +1219,7 @@ const completion: Fig.Spec = {
                 {
                   name: "--suffix",
                   description:
-                    "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                    "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
                   args: { name: "suffix" },
                 },
                 {
@@ -1268,7 +1268,7 @@ const completion: Fig.Spec = {
                 {
                   name: "--suffix",
                   description:
-                    "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                    "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
                   args: { name: "suffix" },
                 },
                 {
@@ -2622,7 +2622,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -2686,7 +2686,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -2722,7 +2722,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -2755,7 +2755,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -2799,7 +2799,7 @@ const completion: Fig.Spec = {
                 {
                   name: "--suffix",
                   description:
-                    "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                    "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
                   args: { name: "suffix" },
                 },
                 {
@@ -2926,7 +2926,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -2977,7 +2977,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -3025,7 +3025,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -3069,7 +3069,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -3118,7 +3118,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -3176,7 +3176,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -3229,7 +3229,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -3278,7 +3278,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -3322,7 +3322,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -3394,7 +3394,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -4011,7 +4011,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -4044,7 +4044,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -4081,7 +4081,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -4122,7 +4122,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -4167,7 +4167,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -4210,7 +4210,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {
@@ -4281,7 +4281,7 @@ const completion: Fig.Spec = {
             {
               name: "--suffix",
               description:
-                "The tenant suffix in registry login server. You may specify '--suffix tenant' if your registry login server is in the format 'registry-tenant.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
+                "The suffix in the registry login server, such as a tenant suffix or domain name label (DNL) hash. Specify '--suffix tenant' for 'registry-tenant.azurecr.io' or '--suffix hash' for 'registry-hash.azurecr.io'. Applicable if you're accessing the registry from a different subscription or you have permission to access images but not the permission to manage the registry resource",
               args: { name: "suffix" },
             },
             {

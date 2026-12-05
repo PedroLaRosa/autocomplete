@@ -1,6 +1,6 @@
-// Cargo v1.100.0 (latest stable: rust-lang/rust tag 1.100.0 = cargo 3acc79c0c = rust-lang/cargo tag 0.101.0, 2026-11-20).
-// Source: `cargo --help` / `cargo help <cmd> --help` of the installed cargo 1.100.0 for every built-in command (incl. config get, report future-incompatibilities|timings|sessions|rebuilds),
-// cross-checked against the clap definitions in src/bin/cargo/commands + util/command_prelude.rs and the generated man pages at tag 0.101.0.
+// Cargo v1.100.1 (latest stable: static.rust-lang.org channel-rust-stable.toml of 2026-11-27 and Homebrew rust.rb rustc-1.100.1; ships cargo 3acc79c0c, the same commit as 1.100.0 = rust-lang/cargo tag 0.101.0, 2026-12-04).
+// Source: `cargo --list` and `cargo <cmd> [<sub>] --help` of the official cargo 1.100.1 x86_64-linux binary for every built-in command (incl. config get, report future-incompatibilities|timings|sessions|rebuilds);
+// tree and flags unchanged from the 1.100.0 sync, which was cross-checked against the clap definitions in src/bin/cargo/commands + util/command_prelude.rs and the generated man pages at tag 0.101.0.
 // Not covered: unstable hidden subcommands (clean gc), undocumented aliases (install --vers), and the fmt/clippy/fuzz/make sections, which are generated or kept as before.
 import { filepaths, keyValue } from "@tabsmith/autocomplete-generators";
 

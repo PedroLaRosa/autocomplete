@@ -1,4 +1,4 @@
-// Bitwarden Secrets Manager CLI (bws) v2.1.0 (GitHub tag bws-v2.1.0 of bitwarden/sdk-sm, latest bws release, 2026-11-19). Source: clap definitions in crates/bws/src/cli.rs,
+// Bitwarden Secrets Manager CLI (bws) v2.1.0 (GitHub tag bws-v2.1.0 of bitwarden/sdk-sm, latest bws release, 2026-12-04). Source: clap definitions in crates/bws/src/cli.rs,
 // command/mod.rs and config.rs at that tag. Read from source, the release binary was not executed.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 const bwLogo32x32 = "https://bitwarden.com/images/icon_32x32.png";

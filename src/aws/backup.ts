@@ -499,6 +499,77 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "create-local-backup-vault",
+      description:
+        "Creates a local backup vault for a backup appliance. A local backup vault represents, in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in your own environment. Recovery points in a local backup vault are stored on the appliance. Resources that you register with a backup appliance always back up to the appliance's local backup vault. To store those recovery points in the Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped backup vault. Each backup appliance can have one local backup vault. A local backup vault must be encrypted with a customer managed KMS key, and you can't change the key after you create the vault.  Do not include sensitive data, such as passport numbers, in the name of a backup vault",
+      options: [
+        {
+          name: "--appliance-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the backup appliance to associate with the local backup vault. The appliance must be activated and exist in the same account and Region. You cannot create a local backup vault for an appliance that is pending activation or being deleted",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--backup-vault-name",
+          description:
+            "The name of the local backup vault. The local backup vault represents, in the Amazon Web Services Cloud, the backup storage on the backup appliance. Recovery points in a local backup vault are stored on the appliance, not in the Amazon Web Services Cloud. Backup vault names are unique to the account used to create them and the Amazon Web Services Region where they are created. They consist of letters, numbers, and hyphens",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--backup-vault-tags",
+          description: "The tags to assign to the local backup vault",
+          args: {
+            name: "map",
+          },
+        },
+        {
+          name: "--encryption-key-arn",
+          description:
+            "The ARN of the customer managed KMS key that is used to encrypt backups in the local backup vault; for example, arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab. A local backup vault can't use an Amazon Web Services owned key. You can't change the key after the vault is created",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--creator-request-id",
+          description:
+            "A unique string that identifies the request and allows failed requests to be retried without the risk of running the operation twice. This parameter is optional. If used, this parameter must contain 1 to 50 alphanumeric or '-_.' characters",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "create-logically-air-gapped-backup-vault",
       description:
         "Creates a logical container to where backups may be copied. This request includes a name, the Region, the maximum number of retention days, the minimum number of retention days, and optionally can include tags and a creator request ID.  Do not include sensitive data, such as passport numbers, in the name of a backup vault",
@@ -3673,6 +3744,7 @@ const completionSpec: Fig.Spec = {
               "BACKUP_VAULT",
               "LOGICALLY_AIR_GAPPED_BACKUP_VAULT",
               "RESTORE_ACCESS_BACKUP_VAULT",
+              "LOCAL_BACKUP_VAULT",
             ],
           },
         },
@@ -5989,6 +6061,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--reports-in-s3",
+          description:
+            "The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job. This parameter is supported only for local backup vaults",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -6980,6 +7060,14 @@ const completionSpec: Fig.Spec = {
           name: "--resource-type-management-preference",
           description:
             "Enables or disables full Backup management of backups for a resource type. To enable full Backup management for DynamoDB along with  Backup's advanced DynamoDB backup features, follow the procedure to  enable advanced DynamoDB backup programmatically",
+          args: {
+            name: "map",
+          },
+        },
+        {
+          name: "--resource-type-opt-in-incremental",
+          description:
+            "Specifies whether you opt in to incremental backups for each resource type in the Region. Opt in when you want to reduce backup storage and backup time for large resources that change infrequently. Incremental backup opt-in is currently available for Amazon DynamoDB. To view your current incremental backup settings, use the DescribeRegionSettings API. For the resource types that each Backup feature supports, see the Feature availability by resource table",
           args: {
             name: "map",
           },

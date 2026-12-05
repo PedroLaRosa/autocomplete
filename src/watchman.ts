@@ -1,4 +1,4 @@
-// Watchman v2026.11.16.00 (GitHub tag facebook/watchman, 2026-11-19). Source: watchman/Options.cpp, watchman/cmds/*.cpp, watchman/listener.cpp and website/docs/cmd/*.md at tag v2026.11.16.00 (read statically, binary not run).
+// Watchman v2026.11.30.00 (GitHub latest release meta/watchman, also the Homebrew formula, 2026-12-04). Source: watchman/Options.cpp, every watchman/*.cpp in CMakeLists.txt (W_CMD_REG and typed command registrations) and website/docs/cmd/*.md at tag v2026.11.30.00, diffed against v2026.11.16.00 (read statically, binary not run).
 // Internal debug-* test commands (JSON only) are intentionally not listed.
 const rootArg: Fig.Arg = {
   name: "path",

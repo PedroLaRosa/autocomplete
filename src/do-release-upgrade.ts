@@ -1,4 +1,4 @@
-// do-release-upgrade (ubuntu-release-upgrader 26.10.11 in Ubuntu 26.10 "stonking"; 26.04.27 in 26.04 has an identical script, 2026-11-19).
+// do-release-upgrade (ubuntu-release-upgrader 26.10.11 in Ubuntu 26.10 "stonking"; 26.04.27 in 26.04 has an identical script, 2026-12-04).
 // Source: static read of the `do-release-upgrade` optparse definitions and do-release-upgrade(8) from the
 // ubuntu-release-upgrader source package / ubuntu-release-upgrader-core deb from archive.ubuntu.com (the script was not executed).
 // The man page still documents `-e/--env`, but the script has no such option; `-m/--mode` was dropped from the script as well.

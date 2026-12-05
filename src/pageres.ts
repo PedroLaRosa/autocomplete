@@ -1,4 +1,4 @@
-// Pageres CLI (pageres-cli) v9.0.0 (npm latest, 2026-11-19). Source: pageres-cli 9.0.0 cli.js (meow flag definitions and help text) and readme, pageres 9.0.0 library dist/index.js.
+// Pageres CLI (pageres-cli) v9.0.0 (npm latest, 2026-12-04). Source: pageres-cli 9.0.0 cli.js (meow flag definitions and help text) and readme, pageres 9.0.0 library dist/index.js.
 // Device keywords (e.g. iphone5s) were removed in 9.0; resolutions must be explicit WxH sizes.
 const completionSpec: Fig.Spec = {
   name: "pageres",

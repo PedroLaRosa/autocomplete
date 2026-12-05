@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -48,13 +48,6 @@ const optPageSize: Fig.Option = {
   description: "When fetching results, the number of results to fetch per call",
   args: { name: "integer" },
 };
-const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
-  description:
-    "The OCID of the compartment (remember that the tenancy is simply the root compartment)",
-  args: { name: "compartment-id" },
-  isRequired: true,
-};
 const optWaitForState: Fig.Option = {
   name: "--wait-for-state",
   description:
@@ -100,6 +93,13 @@ const optTagNamespaceId: Fig.Option = {
   args: { name: "tag-namespace-id" },
   isRequired: true,
 };
+const optCompartmentId: Fig.Option = {
+  name: ["--compartment-id", "-c"],
+  description:
+    "The OCID of the compartment (remember that the tenancy is simply the root compartment)",
+  args: { name: "compartment-id" },
+  isRequired: true,
+};
 const optForce2: Fig.Option = {
   name: "--force",
   description: "Perform update without prompting for confirmation",
@@ -111,7 +111,7 @@ const optSortOrder: Fig.Option = {
   args: { suggestions: ["ASC", "DESC"] },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -131,6 +131,12 @@ const optSortBy: Fig.Option = {
   name: "--sort-by",
   description: "The field to sort by",
   args: { suggestions: ["TIMECREATED", "NAME"] },
+};
+const optCompartmentId3: Fig.Option = {
+  name: ["--compartment-id", "-c"],
+  description:
+    "The OCID of the compartment (remember that the tenancy is simply the root compartment)",
+  args: { name: "compartment-id" },
 };
 const optLifecycleState: Fig.Option = {
   name: "--lifecycle-state",
@@ -230,12 +236,6 @@ const optResourceIdentifier: Fig.Option = {
   name: "--resource-identifier",
   description: "The identifier of the resource the work request affects",
   args: { name: "resource-identifier" },
-};
-const optTenancyId: Fig.Option = {
-  name: "--tenancy-id",
-  description: "The OCID of the tenancy",
-  args: { name: "tenancy-id" },
-  isRequired: true,
 };
 const completionSpec: Fig.Spec = {
   name: "iam",
@@ -357,7 +357,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new compartment in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the parent compartment containing the compartment",
               args: { name: "compartment-id" },
@@ -407,7 +407,7 @@ const completionSpec: Fig.Spec = {
           name: "list",
           description: "Lists the compartments in a specified compartment",
           options: [
-            optCompartmentId,
+            optCompartmentId3,
             optPage,
             optLimit,
             {
@@ -501,7 +501,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new network source in your tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the tenancy (root compartment) containing the network source object",
               args: { name: "compartment-id" },
@@ -734,7 +734,7 @@ const completionSpec: Fig.Spec = {
             "Edits the specified list of tag key definitions for the selected resources",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the bulk tag edit request is submitted",
               args: { name: "compartment-id" },
@@ -819,7 +819,7 @@ const completionSpec: Fig.Spec = {
             "OCI will release Tag Namespaces that our customers can import",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the bulk create request is submitted and where the tag namespaces will",
               args: { name: "compartment-id" },
@@ -958,10 +958,9 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new group in your tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the tenancy containing the group",
               args: { name: "compartment-id" },
-              isRequired: true,
             },
             {
               name: "--name",
@@ -1006,7 +1005,7 @@ const completionSpec: Fig.Spec = {
           name: "list",
           description: "Lists the groups in your tenancy",
           options: [
-            optCompartmentId,
+            optCompartmentId3,
             optPage,
             optLimit,
             optName,
@@ -1042,7 +1041,7 @@ const completionSpec: Fig.Spec = {
           name: "list-users",
           description: "Lists the users in the specified group",
           options: [
-            optCompartmentId,
+            optCompartmentId3,
             optGroupId,
             optPage,
             optLimit,
@@ -1060,7 +1059,7 @@ const completionSpec: Fig.Spec = {
           name: "remove-user",
           description: "Removes a user from a group",
           options: [
-            optCompartmentId,
+            optCompartmentId3,
             optUserId,
             optGroupId,
             {
@@ -1083,7 +1082,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new policy in the specified compartment (either the tenancy or another of your compartments)",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the policy (either the tenancy or another compartment)",
               args: { name: "compartment-id" },
@@ -1244,7 +1243,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optTagNamespaceId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The Oracle Cloud ID (OCID) of the destination compartment",
               args: { name: "compartment-id" },
@@ -1260,7 +1259,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new tag namespace in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the tenancy containing the tag namespace",
               args: { name: "compartment-id" },
@@ -1392,7 +1391,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "list",
           description: "Lists the availability domains in your tenancy",
-          options: [optCompartmentId, optAll, optFromJson],
+          options: [optCompartmentId3, optAll, optFromJson],
         },
       ],
     },
@@ -1495,7 +1494,15 @@ const completionSpec: Fig.Spec = {
         {
           name: "get",
           description: "Get the specified tenancy's information",
-          options: [optTenancyId, optFromJson],
+          options: [
+            {
+              name: "--tenancy-id",
+              description: "The OCID of the tenancy",
+              args: { name: "tenancy-id" },
+              isRequired: true,
+            },
+            optFromJson,
+          ],
         },
       ],
     },
@@ -1600,7 +1607,7 @@ const completionSpec: Fig.Spec = {
           deprecated: true,
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of your tenancy",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -1758,7 +1765,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDomainId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the destination compartment into which to move the identity domain",
               args: { name: "compartment-id" },
@@ -1795,7 +1802,7 @@ const completionSpec: Fig.Spec = {
             "(For tenancies that support identity domains) Creates a new identity domain in the tenancy with the identity",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the identity domain is created",
               args: { name: "compartment-id" },
@@ -2059,7 +2066,12 @@ const completionSpec: Fig.Spec = {
               args: { name: "region-key" },
               isRequired: true,
             },
-            optTenancyId,
+            {
+              name: "--tenancy-id",
+              description: "The OCID of the tenancy",
+              args: { name: "tenancy-id" },
+              isRequired: true,
+            },
             optFromJson,
           ],
         },
@@ -2067,7 +2079,15 @@ const completionSpec: Fig.Spec = {
           name: "list",
           description:
             "Lists the region subscriptions for the specified tenancy",
-          options: [optTenancyId, optAll, optFromJson],
+          options: [
+            {
+              name: "--tenancy-id",
+              description: "The OCID of the tenancy",
+              args: { name: "tenancy-id" },
+            },
+            optAll,
+            optFromJson,
+          ],
         },
       ],
     },
@@ -2178,10 +2198,9 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new dynamic group in your tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the tenancy containing the group",
               args: { name: "compartment-id" },
-              isRequired: true,
             },
             {
               name: "--name",
@@ -2233,7 +2252,7 @@ const completionSpec: Fig.Spec = {
           name: "list",
           description: "Lists the dynamic groups in your tenancy",
           options: [
-            optCompartmentId,
+            optCompartmentId3,
             optPage,
             optLimit,
             optName,
@@ -2460,12 +2479,7 @@ const completionSpec: Fig.Spec = {
                 "A filter to only return resources that match the specified OCID exactly",
               args: { name: "id" },
             },
-            {
-              name: "--compartment-id",
-              description:
-                "The OCID of the compartment (remember that the tenancy is simply the root compartment)",
-              args: { name: "compartment-id" },
-            },
+            optCompartmentId3,
             {
               name: "--tag-definition-id",
               description: "The OCID of the tag definition",
@@ -2554,10 +2568,9 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new user in your tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the tenancy containing the user",
               args: { name: "compartment-id" },
-              isRequired: true,
             },
             {
               name: "--name",
@@ -2647,7 +2660,7 @@ const completionSpec: Fig.Spec = {
           name: "list",
           description: "Lists the users in your tenancy",
           options: [
-            optCompartmentId,
+            optCompartmentId3,
             optPage,
             optLimit,
             {
@@ -2898,7 +2911,7 @@ const completionSpec: Fig.Spec = {
           description:
             "Lists the groups for which the specified user is a member",
           options: [
-            optCompartmentId,
+            optCompartmentId3,
             optUserId,
             optPage,
             optLimit,

@@ -1,4 +1,4 @@
-// Rich CLI (rich-cli) v1.8.1 (latest release on PyPI, tag v1.8.1, 2026-11-19).
+// Rich CLI (rich-cli) v1.8.1 (latest release on PyPI, tag v1.8.1, 2026-12-04).
 // Source: statically read the rich-cli 1.8.1 sdist (src/rich_cli/__main__.py click options and README), the
 // pygments 2.21.0 wheel (lexer and style mappings) and the rich 12.6.0 wheel (colors, style attributes, syntax
 // themes); nothing was executed. The --lexer suggestions are the primary pygments alias of each lexer and the

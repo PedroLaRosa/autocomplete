@@ -1,4 +1,4 @@
-// limactl v2.3.0 (GitHub tag lima-vm/lima v2.3.0, same as Homebrew core lima 2.3.0, 2026-11-20).
+// limactl v2.3.0 (GitHub tag lima-vm/lima v2.3.0, same as Homebrew core lima 2.3.0, 2026-12-04).
 // Source: static read of the cobra command definitions in cmd/limactl/*.go and cmd/limactl/editflags/editflags.go
 // (plus pkg/networks and pkg/driver for enums, cmd/limactl-mcp and cmd/limactl-menu for the bundled plugins) at tag v2.3.0.
 // The binary was not run: executing downloaded or cloned code is not allowed in this sandbox, so nothing was checked against live --help output.

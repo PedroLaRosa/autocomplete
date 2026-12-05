@@ -1,4 +1,4 @@
-// fvm v4.3.2 (gh release leoafarias/fvm, 2026-11-19). Source: lib/src/runner.dart
+// fvm v4.3.2 (gh release leoafarias/fvm, 2026-12-04). Source: lib/src/runner.dart
 // and lib/src/commands/*.dart at tag 4.3.2
 
 const semverRegex =

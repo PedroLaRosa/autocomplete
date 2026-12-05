@@ -1,6 +1,6 @@
-// uv v0.13.9 (PyPI and GitHub tag astral-sh/uv 0.13.9, released 2026-11-17, checked 2026-11-19). Source: static read of the clap definitions in crates/uv-cli/src/lib.rs at tag 0.13.9
-// (plus crates/uv-cache/src/cli.rs and the ValueEnum types in uv-configuration, uv-audit, uv-fs, uv-python-types and uv-torch); the uv binary was not run.
-// Not covered: hidden pip-compat flags without help text, `uv build-backend`, `uv tool uvx`, `uv pip debug`; hidden flags/commands that have help text are kept with `hidden: true`.
+// uv v0.13.13 (PyPI and GitHub tag astral-sh/uv 0.13.13, released 2026-12-04, checked 2026-12-04). Source: recursive `--help` walk of the uv 0.13.13 binary from the PyPI wheel, diffed against 0.13.9,
+// plus the clap definitions in crates/uv-cli/src/{lib,compat}.rs, crates/uv-cache/src/cli.rs and uv-configuration's target_triple.rs diffed between tags 0.13.9 and 0.13.13.
+// Not covered: pip-compat flags without help text (hidden ones, and `uv pip install --user`, which only errors), `uv build-backend`, `uv tool uvx`, `uv pip debug`; hidden flags/commands that have help text are kept with `hidden: true`.
 
 // ////////////////////////////////////////////////////////////////// Generators //////////////////////////////////////////////////////////////////
 
@@ -87,6 +87,7 @@ const targetTripleValues = [
   "x86_64-linux-android",
   "wasm32-pyodide2024",
   "wasm32-pyodide2025",
+  "wasm32-pyemscripten_2026_0",
   "arm64-apple-ios",
   "arm64-apple-ios-simulator",
   "x86_64-apple-ios-simulator",
@@ -2853,6 +2854,19 @@ const installerOptions: Fig.Option[] = [
   ...sourcesOptions,
 ];
 
+const breakSystemPackagesOptions: Fig.Option[] = [
+  {
+    name: "--break-system-packages",
+    description:
+      "Allow uv to modify an `EXTERNALLY-MANAGED` Python installation",
+  },
+  {
+    name: "--no-break-system-packages",
+    description:
+      "Don't allow uv to modify an `EXTERNALLY-MANAGED` Python installation (overrides `--break-system-packages`)",
+  },
+];
+
 const pipSyncOptions: Fig.Option[] = [
   {
     name: ["-c", "--constraints", "--constraint"],
@@ -2896,11 +2910,7 @@ const pipSyncOptions: Fig.Option[] = [
     name: "--system",
     description: "Install packages into the system Python environment",
   },
-  {
-    name: "--break-system-packages",
-    description:
-      "Allow uv to modify an `EXTERNALLY-MANAGED` Python installation",
-  },
+  ...breakSystemPackagesOptions,
   {
     name: ["-t", "--target"],
     description:
@@ -2930,6 +2940,11 @@ const pipSyncOptions: Fig.Option[] = [
     name: "--allow-empty-requirements",
     description:
       "Allow sync of empty requirements, which will clear the environment of all packages",
+  },
+  {
+    name: "--no-allow-empty-requirements",
+    description:
+      "Don't allow sync of empty requirements (overrides `--allow-empty-requirements`)",
   },
   {
     name: "--python-version",
@@ -3031,11 +3046,7 @@ const pipInstallOptions: Fig.Option[] = [
     name: "--system",
     description: "Install packages into the system Python environment",
   },
-  {
-    name: "--break-system-packages",
-    description:
-      "Allow uv to modify an `EXTERNALLY-MANAGED` Python installation",
-  },
+  ...breakSystemPackagesOptions,
   {
     name: ["-t", "--target"],
     description:
@@ -3144,11 +3155,7 @@ const pipUninstallOptions: Fig.Option[] = [
     name: "--system",
     description: "Use the system Python to uninstall packages",
   },
-  {
-    name: "--break-system-packages",
-    description:
-      "Allow uv to modify an `EXTERNALLY-MANAGED` Python installation",
-  },
+  ...breakSystemPackagesOptions,
   {
     name: ["-t", "--target"],
     description: "Uninstall packages from the specified `--target` directory",

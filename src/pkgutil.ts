@@ -1,4 +1,4 @@
-// pkgutil (macOS built-in tool, no standalone version; man page bundled with Xcode 27.3 beta 2, 2026-11-19).
+// pkgutil (macOS built-in tool, no standalone version; man page bundled with Xcode 27.3 beta 2, 2026-12-04).
 // Source: pkgutil(1) from the keith/xcode-man-pages mirror (commit 6ddd0b2) plus the existing spec; NOT a live run on macOS.
 // Added --expand-full / --flatten-full, fixed --groups-plist (was --group-plist), removed --verify / --repair
 // (they relied on repair_packages(8), which no longer exists and is absent from the current man page).

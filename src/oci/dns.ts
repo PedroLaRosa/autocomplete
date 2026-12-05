@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -46,7 +46,7 @@ const optZoneNameOrId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment the zone belongs to",
   args: { name: "compartment-id" },
 };
@@ -80,7 +80,7 @@ const optPage: Fig.Option = {
   args: { name: "page" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment the resource belongs to",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -261,7 +261,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optResolverId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resolver",
               args: { name: "compartment-id" },
@@ -353,7 +353,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optViewId2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the view should be moved",
               args: { name: "compartment-id" },
@@ -372,7 +372,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new view in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the owning compartment",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -508,7 +508,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optZoneId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the zone should be moved",
               args: { name: "compartment-id" },
@@ -968,7 +968,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optTsigKeyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the TSIG key should be moved",
               args: { name: "compartment-id" },
@@ -998,7 +998,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the TSIG key",
               args: { name: "compartment-id" },
@@ -1101,7 +1101,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSteeringPolicyId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the steering policy should be moved",
               args: { name: "compartment-id" },
@@ -1121,7 +1121,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new steering policy in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the steering policy",
               args: { name: "compartment-id" },

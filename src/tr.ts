@@ -1,4 +1,4 @@
-// tr (macOS 15 BSD, `man tr` dated 2006-10-13, 2026-11-19). Source: apple-oss-distributions/text_cmds tags text_cmds-195 (macOS 15-era) and text_cmds-199 (latest published), tr/tr.1 and tr/tr.c getopt "Ccdsu" (identical in both); not a live run on macOS
+// tr (macOS 15 BSD, `man tr` dated 2006-10-13, 2026-12-04). Source: apple-oss-distributions/text_cmds tags text_cmds-195 (macOS 15-era) and text_cmds-199 (latest published), tr/tr.1 and tr/tr.c getopt "Ccdsu" (identical in both); not a live run on macOS
 const stringSuggestions: Fig.Suggestion[] = [
   {
     name: "a",

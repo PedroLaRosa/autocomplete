@@ -1,4 +1,4 @@
-// dscl (macOS Directory Service CLI, no standalone version; dscl(1) man page shipped with Xcode 27.2 (27B52), 2026-11-20).
+// dscl (macOS Directory Service CLI, no standalone version; dscl(1) man page shipped with Xcode 27.2 (27B52), 2026-12-04).
 // Source: dscl(1) from keith/xcode-man-pages at Xcode 27.2 (page unchanged since Xcode 16.0 RC 1), cross-checked against
 // apple-oss-distributions/DSTools tag DSTools-162 (dscl/dscl.m) for option parsing and command aliases. Man pages and OSS
 // source only, not a live run on macOS. Not covered on purpose: the interactive-only commands (cd, pushd/pd, popd, auth/su,

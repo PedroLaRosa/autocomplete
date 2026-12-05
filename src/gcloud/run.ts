@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -52,6 +52,7 @@ const optAddVolumeMount: Fig.Option = {
   name: "--add-volume-mount",
   description:
     "Adds a mount to the current container. Must contain the keys `volume=NAME` and `mount-path=/PATH` where NAME is the name of a volume on this resource and PATH is the path within the container's filesystem to mount this volume",
+  isRepeatable: true,
   args: {
     name: "volume=NAME,mount-path=MOUNT_PATH",
     description: "Dict",
@@ -62,6 +63,7 @@ const optArgs: Fig.Option = {
   name: "--args",
   description:
     "Comma-separated arguments passed to the command run by the container image. If not specified and no '--command' is provided, the container image's default Cmd is used. Otherwise, if not specified, no arguments are passed. To reset this field to its default, pass an empty string",
+  isRepeatable: true,
   args: {
     name: "ARG",
     description: "List",
@@ -83,7 +85,7 @@ const optAsync2: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -227,6 +229,7 @@ const optCommand: Fig.Option = {
   name: "--command",
   description:
     "Entrypoint for the container image. If not specified, the container image's default Entrypoint is run. To reset this field to its default, pass an empty string",
+  isRepeatable: true,
   args: {
     name: "COMMAND",
     description: "List",
@@ -255,7 +258,7 @@ const optConditionFromFile: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -326,6 +329,7 @@ const optDefaultUrl: Fig.Option = {
 const optDependsOn: Fig.Option = {
   name: "--depends-on",
   description: "List of container dependencies to add to the current container",
+  isRepeatable: true,
   args: {
     name: "CONTAINER",
     description: "List",
@@ -362,7 +366,7 @@ const optDomain: Fig.Option = {
 const optDryRun: Fig.Option = {
   name: "--dry-run",
   description:
-    "If set to true, only validates the configuration. The configuration will not be applied",
+    "If set to true, only validates the configuration. The configuration is not applied",
 };
 
 const optEncryptionKeyShutdownHours: Fig.Option = {
@@ -372,6 +376,17 @@ const optEncryptionKeyShutdownHours: Fig.Option = {
   args: {
     name: "ENCRYPTION_KEY_SHUTDOWN_HOURS",
     description: "String",
+  },
+};
+
+const optEndpointMode: Fig.Option = {
+  name: "--endpoint-mode",
+  description:
+    "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+  args: {
+    name: "ENDPOINT_MODE",
+    description: "String",
+    suggestions: ["global", "regional", "regional-preferred"],
   },
 };
 
@@ -438,7 +453,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -518,7 +533,7 @@ const optImage2: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -565,6 +580,7 @@ const optKubeconfig: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -737,6 +753,7 @@ const optNetworkTags: Fig.Option = {
   name: "--network-tags",
   description:
     "Applies the given network tags (comma separated) to the Cloud Run job. To clear existing tags, use --clear-network-tags",
+  isRepeatable: true,
   args: {
     name: "TAG",
     description: "List",
@@ -747,6 +764,7 @@ const optNetworkTags2: Fig.Option = {
   name: "--network-tags",
   description:
     "Applies the given network tags (comma separated) to the Cloud Run service. To clear existing tags, use --clear-network-tags",
+  isRepeatable: true,
   args: {
     name: "TAG",
     description: "List",
@@ -886,7 +904,7 @@ const optNoDeployHealthCheck: Fig.Option = {
 const optNoDryRun: Fig.Option = {
   name: "--no-dry-run",
   description:
-    "If set to true, only validates the configuration. The configuration will not be applied",
+    "If set to true, only validates the configuration. The configuration is not applied",
   hidden: true,
 };
 
@@ -1017,6 +1035,16 @@ const optQuiet: Fig.Option = {
     "Disable all interactive prompts when running `gcloud` commands. If input is required, defaults will be used, or an error will be raised",
 };
 
+const optReadinessProbe: Fig.Option = {
+  name: "--readiness-probe",
+  description:
+    "Comma separated settings for readiness probe in the form KEY=VALUE. Each key stands for a field of the probe described in https://cloud.google.com/run/docs/reference/rest/v1/Container#Probe. Currently supported keys are: timeoutSeconds, periodSeconds, failureThreshold, successThreshold, httpGet.port, httpGet.path, grpc.port, grpc.service",
+  args: {
+    name: "KEY=VALUE",
+    description: "Dict",
+  },
+};
+
 const optRegion: Fig.Option = {
   name: "--region",
   description:
@@ -1059,6 +1087,7 @@ const optRemoveConfigMaps: Fig.Option = {
   name: "--remove-config-maps",
   description: "List of config-maps to be removed",
   hidden: true,
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
@@ -1068,6 +1097,7 @@ const optRemoveConfigMaps: Fig.Option = {
 const optRemoveContainers: Fig.Option = {
   name: "--remove-containers",
   description: "List of containers to remove",
+  isRepeatable: true,
   args: {
     name: "CONTAINER",
     description: "List",
@@ -1086,6 +1116,7 @@ const optRemoveCustomAudiences: Fig.Option = {
 const optRemoveEnvVars: Fig.Option = {
   name: "--remove-env-vars",
   description: "List of environment variables to be removed",
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
@@ -1096,6 +1127,7 @@ const optRemoveLabels: Fig.Option = {
   name: "--remove-labels",
   description:
     "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
@@ -1105,6 +1137,7 @@ const optRemoveLabels: Fig.Option = {
 const optRemoveSecrets: Fig.Option = {
   name: "--remove-secrets",
   description: "List of secrets to be removed",
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
@@ -1114,6 +1147,7 @@ const optRemoveSecrets: Fig.Option = {
 const optRemoveVolume: Fig.Option = {
   name: "--remove-volume",
   description: "Removes volumes from the Cloud Run resource",
+  isRepeatable: true,
   args: {
     name: "VOLUME",
     description: "List",
@@ -1124,6 +1158,7 @@ const optRemoveVolumeMount: Fig.Option = {
   name: "--remove-volume-mount",
   description:
     "Removes the volume mounted at the specified path from the current container",
+  isRepeatable: true,
   args: {
     name: "MOUNT_PATH",
     description: "List",
@@ -1167,6 +1202,24 @@ const optScaling: Fig.Option = {
     'The scaling mode to use for this service. Flag value could be either "auto" for automatic scaling, or a positive integer to configure manual scaling with the given integer as a fixed instance count',
   args: {
     name: "SCALING",
+  },
+};
+
+const optScalingConcurrencyTarget: Fig.Option = {
+  name: "--scaling-concurrency-target",
+  description:
+    'This represents the concurrency utilization target threshold for scaling up new instances. Set any value between 0.1 and 0.95 inclusive. To unset this field, pass the special value "default". To disable this scaling factor, pass the value "disabled". Please note that values are rounded at the second decimal place, and that CPU and concurrency scaling cannot both be disabled',
+  args: {
+    name: "SCALING_CONCURRENCY_TARGET",
+  },
+};
+
+const optScalingCpuTarget: Fig.Option = {
+  name: "--scaling-cpu-target",
+  description:
+    'This represents the CPU utilization target threshold for scaling up new instances. Set any value between 0.1 and 0.90 inclusive. To unset this field, pass the special value "default". To disable this scaling factor, pass the value "disabled". Please note that values are rounded at the second decimal place. CPU and concurrency scaling cannot both be disabled',
+  args: {
+    name: "SCALING_CPU_TARGET",
   },
 };
 
@@ -1221,6 +1274,7 @@ const optSetConfigMaps: Fig.Option = {
   description:
     "List of key-value pairs to set as config-maps. All existing config-maps will be removed first",
   hidden: true,
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1241,6 +1295,7 @@ const optSetEnvVars: Fig.Option = {
   name: "--set-env-vars",
   description:
     "List of key-value pairs to set as environment variables. All existing environment variables will be removed first",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1251,6 +1306,7 @@ const optSetSecrets: Fig.Option = {
   name: "--set-secrets",
   description:
     "List of key-value pairs to set as secrets. All existing secrets will be removed first",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1366,6 +1422,7 @@ const optUpdateAnnotations: Fig.Option = {
   description:
     "List of annotation KEY=VALUE pairs to update. If an annotation exists, its value is modified. Otherwise, a new annotation is created",
   hidden: true,
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1376,6 +1433,7 @@ const optUpdateConfigMaps: Fig.Option = {
   name: "--update-config-maps",
   description: "List of key-value pairs to set as config-maps",
   hidden: true,
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1385,6 +1443,7 @@ const optUpdateConfigMaps: Fig.Option = {
 const optUpdateEnvVars: Fig.Option = {
   name: "--update-env-vars",
   description: "List of key-value pairs to set as environment variables",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1395,6 +1454,7 @@ const optUpdateLabels: Fig.Option = {
   name: "--update-labels",
   description:
     "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1404,6 +1464,7 @@ const optUpdateLabels: Fig.Option = {
 const optUpdateSecrets: Fig.Option = {
   name: "--update-secrets",
   description: "List of key-value pairs to set as secrets",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1431,7 +1492,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -1463,6 +1524,16 @@ const optWait: Fig.Option = {
   name: "--wait",
   description:
     "Wait until the execution has completed running before exiting. If not set, gcloud exits successfully when the execution has started. Implies --execute-now",
+};
+
+const optWorkdir: Fig.Option = {
+  name: "--workdir",
+  description:
+    "Working directory of the container process. If not specified, the container image's default working directory is used. To reset this field to its default, pass an empty string",
+  args: {
+    name: "WORKDIR",
+    description: "String",
+  },
 };
 
 const completionSpec: Fig.Spec = {
@@ -1594,7 +1665,7 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
           args: {
-            name: "CONFIGURATION",
+            name: "CONFIGURATION_NAME",
             description:
               "ID of the configuration or fully qualified identifier for the configuration",
           },
@@ -1726,7 +1797,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--build-worker-pool",
           description:
-            "Name of the Cloud Build Custom Worker Pool that should be used to build the function. The format of this field is `projects/${PROJECT}/locations/${LOCATION}/workerPools/${WORKERPOOL}` where ${PROJECT} is the project id and ${LOCATION} is the location where the worker pool is defined and ${WORKERPOOL} is the short name of the worker pool",
+            "Name of the Cloud Build private pool that should be used to build the function. The format of this field is `projects/${PROJECT}/locations/${LOCATION}/workerPools/${WORKERPOOL}` where ${PROJECT} is the project id and ${LOCATION} is the location where the worker pool is defined and ${WORKERPOOL} is the short name of the worker pool",
           args: {
             name: "BUILD_WORKER_POOL",
             description: "String",
@@ -1747,7 +1818,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--clear-build-worker-pool",
-          description: "Clears the Cloud Build Custom Worker Pool field",
+          description: "Clears the Cloud Build private pool field",
         },
         optClearCloudsqlInstances,
         optClearConfigMaps,
@@ -1787,6 +1858,7 @@ const completionSpec: Fig.Spec = {
         optDeployHealthCheck,
         optDescription,
         optEncryptionKeyShutdownHours,
+        optEndpointMode,
         optEnvVarsFile,
         optExecutionEnvironment2,
         optFlagsFile,
@@ -1870,7 +1942,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--no-clear-build-worker-pool",
-          description: "Clears the Cloud Build Custom Worker Pool field",
+          description: "Clears the Cloud Build private pool field",
           hidden: true,
         },
         optNoClearCloudsqlInstances,
@@ -1908,6 +1980,7 @@ const completionSpec: Fig.Spec = {
         optPostKeyRevocationActionType,
         optProject,
         optQuiet,
+        optReadinessProbe,
         optRegion,
         {
           name: "--regions",
@@ -1921,6 +1994,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--remove-build-env-vars",
           description: "List of build environment variables to be removed",
+          isRepeatable: true,
           args: {
             name: "KEY",
             description: "List",
@@ -1937,6 +2011,8 @@ const completionSpec: Fig.Spec = {
         optRemoveVolumeMount,
         optRevisionSuffix,
         optScaling,
+        optScalingConcurrencyTarget,
+        optScalingCpuTarget,
         optServiceAccount,
         optServiceMaxInstances,
         optServiceMinInstances,
@@ -1945,6 +2021,7 @@ const completionSpec: Fig.Spec = {
           name: "--set-build-env-vars",
           description:
             "List of key-value pairs to set as build environment variables. All existing build environment variables will be removed first",
+          isRepeatable: true,
           args: {
             name: "KEY=VALUE",
             description: "Dict",
@@ -1966,6 +2043,7 @@ const completionSpec: Fig.Spec = {
           name: "--update-build-env-vars",
           description:
             "List of key-value pairs to set as build environment variables",
+          isRepeatable: true,
           args: {
             name: "KEY=VALUE",
             description: "Dict",
@@ -1980,6 +2058,7 @@ const completionSpec: Fig.Spec = {
         optVerbosity,
         optVpcConnector,
         optVpcEgress,
+        optWorkdir,
       ],
       args: {
         name: "SERVICE",
@@ -2182,6 +2261,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2236,6 +2316,7 @@ const completionSpec: Fig.Spec = {
             optContainer,
             optCpu,
             optDependsOn,
+            optEndpointMode,
             optEnvVarsFile,
             optExecuteNow,
             optExecutionEnvironment,
@@ -2302,6 +2383,7 @@ const completionSpec: Fig.Spec = {
             optVpcConnector,
             optVpcEgress,
             optWait,
+            optWorkdir,
           ],
           args: {
             name: "JOB",
@@ -2319,6 +2401,7 @@ const completionSpec: Fig.Spec = {
             optAsync2,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2382,6 +2465,7 @@ const completionSpec: Fig.Spec = {
             optContainer,
             optCpu,
             optDependsOn,
+            optEndpointMode,
             optEnvVarsFile,
             optExecuteNow,
             optExecutionEnvironment,
@@ -2462,6 +2546,7 @@ const completionSpec: Fig.Spec = {
             optVpcConnector,
             optVpcEgress,
             optWait,
+            optWorkdir,
           ],
           args: {
             name: "JOB",
@@ -2478,6 +2563,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2510,6 +2596,7 @@ const completionSpec: Fig.Spec = {
               name: "--args",
               description:
                 "Comma-separated arguments passed to the command run by the container image. If provided, an execution will be created with the input values. Otherwise, the existing arguments of the job are used",
+              isRepeatable: true,
               args: {
                 name: "ARG",
                 description: "List",
@@ -2519,6 +2606,7 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optConfiguration,
             optContainer,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2559,6 +2647,7 @@ const completionSpec: Fig.Spec = {
               name: "--update-env-vars",
               description:
                 "List of key-value pairs to set as environment variables overrides for an execution of a job. If provided, an execution will be created with the merge result of the input values and the existing environment variables. New value overrides existing value if they have the same key. If not provided, existing environment variables are used",
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -2592,6 +2681,7 @@ const completionSpec: Fig.Spec = {
                 optAsync2,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -2624,6 +2714,7 @@ const completionSpec: Fig.Spec = {
                 optAsync2,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -2655,6 +2746,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -2678,6 +2770,42 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "describe-latest",
+              description: "Obtain details about the latest execution of a job",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optEndpointMode,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                {
+                  name: "--job",
+                  description:
+                    "ID of the Job or fully qualified identifier for the Job",
+                  priority: 100,
+                  args: {
+                    name: "JOB",
+                    description: "String",
+                  },
+                },
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optRegion,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
               name: "list",
               description: "List executions",
               options: [
@@ -2685,6 +2813,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFilter,
                 optFlagsFile,
                 optFlatten,
@@ -2729,6 +2858,7 @@ const completionSpec: Fig.Spec = {
                     optAccount,
                     optBillingProject,
                     optConfiguration,
+                    optEndpointMode,
                     optFlagsFile,
                     optFlatten,
                     optFormat,
@@ -2772,6 +2902,7 @@ const completionSpec: Fig.Spec = {
                         "Include succeeded, failed, and cancelled tasks",
                     },
                     optConfiguration,
+                    optEndpointMode,
                     {
                       name: "--execution",
                       description:
@@ -2888,6 +3019,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -2922,6 +3054,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -3014,6 +3147,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3049,6 +3183,7 @@ const completionSpec: Fig.Spec = {
             optClientName,
             optClientVersion,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3069,7 +3204,8 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "FILE",
             description:
-              "The absolute path to the YAML file with a Cloud Run job definition for the job to update or create",
+              "The absolute path to the YAML file with a Cloud Run job definition for the job to update or create. Defaults to `job.yaml` if not specified",
+            isOptional: true,
             template: "filepaths",
           },
         },
@@ -3081,6 +3217,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3156,6 +3293,7 @@ const completionSpec: Fig.Spec = {
             optContainer,
             optCpu,
             optDependsOn,
+            optEndpointMode,
             optEnvVarsFile,
             optExecuteNow,
             optExecutionEnvironment,
@@ -3234,6 +3372,7 @@ const completionSpec: Fig.Spec = {
             optVpcConnector,
             optVpcEgress,
             optWait,
+            optWorkdir,
           ],
           args: {
             name: "JOB",
@@ -3448,7 +3587,8 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "FILE",
             description:
-              "The absolute path to the YAML file with a Knative service definition for the service to update or deploy",
+              "The absolute path to the YAML file with a Knative service definition for the service to update or deploy. Defaults to `service.yaml` if not specified",
+            isOptional: true,
             template: "filepaths",
           },
         },
@@ -3583,6 +3723,7 @@ const completionSpec: Fig.Spec = {
             optPostKeyRevocationActionType,
             optProject,
             optQuiet,
+            optReadinessProbe,
             optRegion,
             optRemoveCloudsqlInstances,
             optRemoveConfigMaps,
@@ -3605,6 +3746,8 @@ const completionSpec: Fig.Spec = {
             optRemoveVolumeMount,
             optRevisionSuffix,
             optScaling,
+            optScalingConcurrencyTarget,
+            optScalingCpuTarget,
             optServiceAccount,
             optServiceMaxInstances,
             optServiceMinInstances,
@@ -3629,15 +3772,7 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
             optVpcConnector,
             optVpcEgress,
-            {
-              name: "--workdir",
-              description:
-                "Working directory of the container process. If not specified, the container image's default working directory is used. To reset this field to its default, pass an empty string",
-              args: {
-                name: "WORKDIR",
-                description: "String",
-              },
-            },
+            optWorkdir,
           ],
           args: {
             name: "SERVICE",
@@ -3748,6 +3883,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3793,6 +3929,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -3837,6 +3974,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -4040,6 +4178,7 @@ const completionSpec: Fig.Spec = {
             optConditionFromFile,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4078,6 +4217,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4115,6 +4255,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4151,6 +4292,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -4190,6 +4332,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -4298,6 +4441,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4377,6 +4521,7 @@ const completionSpec: Fig.Spec = {
             optConditionFromFile,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4425,6 +4570,7 @@ const completionSpec: Fig.Spec = {
             optConfiguration,
             optContext,
             optDryRun,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4449,7 +4595,8 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "FILE",
             description:
-              "The absolute path to the YAML file with a Knative service definition for the service to update or deploy",
+              "The absolute path to the YAML file with a Knative service definition for the service to update or deploy. Defaults to `service.yaml` if not specified",
+            isOptional: true,
             template: "filepaths",
           },
         },
@@ -4464,6 +4611,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4550,6 +4698,7 @@ const completionSpec: Fig.Spec = {
             optDependsOn,
             optDeployHealthCheck,
             optEncryptionKeyShutdownHours,
+            optEndpointMode,
             optEnvVarsFile,
             optExecutionEnvironment2,
             optFlagsFile,
@@ -4617,6 +4766,7 @@ const completionSpec: Fig.Spec = {
             optPostKeyRevocationActionType,
             optProject,
             optQuiet,
+            optReadinessProbe,
             optRegion,
             optRemoveCloudsqlInstances,
             optRemoveConfigMaps,
@@ -4629,6 +4779,8 @@ const completionSpec: Fig.Spec = {
             optRemoveVolumeMount,
             optRevisionSuffix,
             optScaling,
+            optScalingConcurrencyTarget,
+            optScalingCpuTarget,
             optServiceAccount,
             optServiceMaxInstances,
             optServiceMinInstances,
@@ -4653,6 +4805,7 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
             optVpcConnector,
             optVpcEgress,
+            optWorkdir,
           ],
           args: {
             name: "SERVICE",
@@ -4677,6 +4830,7 @@ const completionSpec: Fig.Spec = {
             optClusterLocation,
             optConfiguration,
             optContext,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4707,6 +4861,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--remove-tags",
               description: "List of tags to be removed",
+              isRepeatable: true,
               args: {
                 name: "TAG",
                 description: "List",
@@ -4716,6 +4871,7 @@ const completionSpec: Fig.Spec = {
               name: "--set-tags",
               description:
                 "List of key-value pairs to set as tags. All existing tags will be removed first",
+              isRepeatable: true,
               args: {
                 name: "TAG=REVISION",
                 description: "Dict",
@@ -4730,6 +4886,7 @@ const completionSpec: Fig.Spec = {
               name: "--to-revisions",
               description:
                 "Comma separated list of traffic assignments in the form REVISION-NAME=PERCENTAGE. REVISION-NAME must be the name for a revision for the service as returned by 'gcloud beta run list revisions'. PERCENTAGE must be an integer percentage between 0 and 100 inclusive. Ex service-nw9hs=10,service-nw9hs=20 Up to 100 percent of traffic may be assigned. If 100 percent of traffic is assigned, the Service traffic is updated as specified. If under 100 percent of traffic is assigned, the Service traffic is updated as specified for revisions with assignments and traffic is scaled up or down down proportionally as needed for revision that are currently serving traffic but that do not have new assignments. For example assume revision-1 is serving 40 percent of traffic and revision-2 is serving 60 percent. If revision-1 is assigned 45 percent of traffic and no assignment is made for revision-2, the service is updated with revsion-1 assigned 45 percent of traffic and revision-2 scaled down to 55 percent. You can use \"LATEST\" as a special revision name to always put the given percentage of traffic on the latest ready revision",
+              isRepeatable: true,
               args: {
                 name: "REVISION-NAME=PERCENTAGE",
                 description: "Dict",
@@ -4739,6 +4896,7 @@ const completionSpec: Fig.Spec = {
               name: "--to-tags",
               description:
                 "Comma separated list of traffic assignments in the form TAG=PERCENTAGE. TAG must match a traffic tag on a revision of the service. It may match a previously-set tag, or one assigned using the `--set-tags` or `--update-tags` flags on this command. PERCENTAGE must be an integer percentage between 0 and 100 inclusive. Up to 100 percent of traffic may be assigned. If 100 percent of traffic is assigned, the service traffic is updated as specified. If under 100 percent of traffic is assigned, the service traffic is updated as specified to the given tags, and other traffic is scaled up or down proportionally. For example, assume the revision tagged `next` is serving 40 percent of traffic and the revision tagged `current` is serving 60 percent. If `next` is assigned 45 percent of traffic and no assignment is made for `current`, the service is updated with `next` assigned 45 percent of traffic and `current` scaled down to 55 percent",
+              isRepeatable: true,
               args: {
                 name: "TAG=PERCENTAGE",
                 description: "Dict",
@@ -4748,6 +4906,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--update-tags",
               description: "List of key-value pairs to set as tags",
+              isRepeatable: true,
               args: {
                 name: "TAG=REVISION",
                 description: "Dict",
@@ -4813,6 +4972,7 @@ const completionSpec: Fig.Spec = {
             },
             optConditionFromFile,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4846,6 +5006,7 @@ const completionSpec: Fig.Spec = {
             optAsync,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4909,6 +5070,7 @@ const completionSpec: Fig.Spec = {
             },
             optClearVolumeMounts,
             optClearVolumes,
+            optClearVpcConnector,
             optClientName,
             optClientVersion,
             optCommand,
@@ -4918,6 +5080,7 @@ const completionSpec: Fig.Spec = {
             optDependsOn,
             optDescription,
             optEncryptionKeyShutdownHours,
+            optEndpointMode,
             optEnvVarsFile,
             optFlagsFile,
             optFlatten,
@@ -4956,6 +5119,7 @@ const completionSpec: Fig.Spec = {
               name: "--network-tags",
               description:
                 "Applies the given network tags (comma separated) to the Cloud Run worker. To clear existing tags, use --clear-network-tags",
+              isRepeatable: true,
               args: {
                 name: "TAG",
                 description: "List",
@@ -4984,6 +5148,7 @@ const completionSpec: Fig.Spec = {
             optNoClearSecrets,
             optNoClearVolumeMounts,
             optNoClearVolumes,
+            optNoClearVpcConnector,
             {
               name: "--no-gpu-zonal-redundancy",
               description: "Set GPU zonal redundancy",
@@ -5018,7 +5183,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--scaling",
               description:
-                'The scaling mode to use for this service. Flag value could be either "auto" for automatic scaling, or a positive integer to configure manual scaling with the given integer as a fixed instance count',
+                'The scaling mode to use for this WorkerPool. Flag value could be either "auto" for automatic scaling, or a positive integer to configure manual scaling with the given integer as a fixed instance count. If "auto" is specified without any other scaling factor (CPU utilization), it will default to CPU utilization scaling with the system default target',
               hidden: true,
               args: {
                 name: "SCALING",
@@ -5045,7 +5210,9 @@ const completionSpec: Fig.Spec = {
             optUpdateSecrets,
             optUserOutputEnabled,
             optVerbosity,
+            optVpcConnector,
             optVpcEgress,
+            optWorkdir,
           ],
           args: {
             name: "WORKER_POOL",
@@ -5062,6 +5229,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -5092,6 +5260,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -5126,6 +5295,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFilter,
             optFlagsFile,
             optFlatten,
@@ -5139,6 +5309,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optNoUri,
             optPageSize,
+            optProject,
             optQuiet,
             optRegion,
             optSortBy,
@@ -5263,6 +5434,7 @@ const completionSpec: Fig.Spec = {
             },
             optConditionFromFile,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -5306,6 +5478,7 @@ const completionSpec: Fig.Spec = {
             optClientVersion,
             optConfiguration,
             optDryRun,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -5326,7 +5499,8 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "FILE",
             description:
-              "The absolute path to the YAML file with a Cloud Run worker-pool definition for the worker-pool to update or create",
+              "The absolute path to the YAML file with a Cloud Run worker-pool definition for the worker-pool to update or create. Defaults to `worker-pool.yaml` if not specified",
+            isOptional: true,
             template: "filepaths",
           },
         },
@@ -5343,6 +5517,7 @@ const completionSpec: Fig.Spec = {
                 optAsync,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -5390,6 +5565,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -5420,6 +5596,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optEndpointMode,
                 optFilter,
                 optFlagsFile,
                 optFlatten,
@@ -5482,6 +5659,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -5553,6 +5731,7 @@ const completionSpec: Fig.Spec = {
             },
             optClearVolumeMounts,
             optClearVolumes,
+            optClearVpcConnector,
             optClientName,
             optClientVersion,
             optCommand,
@@ -5562,6 +5741,7 @@ const completionSpec: Fig.Spec = {
             optDependsOn,
             optDescription,
             optEncryptionKeyShutdownHours,
+            optEndpointMode,
             optEnvVarsFile,
             optFlagsFile,
             optFlatten,
@@ -5600,6 +5780,7 @@ const completionSpec: Fig.Spec = {
               name: "--network-tags",
               description:
                 "Applies the given network tags (comma separated) to the Cloud Run worker. To clear existing tags, use --clear-network-tags",
+              isRepeatable: true,
               args: {
                 name: "TAG",
                 description: "List",
@@ -5628,6 +5809,7 @@ const completionSpec: Fig.Spec = {
             optNoClearSecrets,
             optNoClearVolumeMounts,
             optNoClearVolumes,
+            optNoClearVpcConnector,
             {
               name: "--no-gpu-zonal-redundancy",
               description: "Set GPU zonal redundancy",
@@ -5662,7 +5844,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--scaling",
               description:
-                'The scaling mode to use for this service. Flag value could be either "auto" for automatic scaling, or a positive integer to configure manual scaling with the given integer as a fixed instance count',
+                'The scaling mode to use for this WorkerPool. Flag value could be either "auto" for automatic scaling, or a positive integer to configure manual scaling with the given integer as a fixed instance count. If "auto" is specified without any other scaling factor (CPU utilization), it will default to CPU utilization scaling with the system default target',
               hidden: true,
               args: {
                 name: "SCALING",
@@ -5688,7 +5870,9 @@ const completionSpec: Fig.Spec = {
             optUpdateSecrets,
             optUserOutputEnabled,
             optVerbosity,
+            optVpcConnector,
             optVpcEgress,
+            optWorkdir,
           ],
           args: {
             name: "WORKER_POOL",
@@ -5708,6 +5892,7 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optBreakglass,
             optConfiguration,
+            optEndpointMode,
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -5736,6 +5921,7 @@ const completionSpec: Fig.Spec = {
               name: "--to-revisions",
               description:
                 "Comma separated list of instance assignments in the form REVISION-NAME=PERCENTAGE. REVISION-NAME must be the name for a revision for the worker as returned by 'gcloud run workers revisions list --worker=WORKER' . PERCENTAGE must be an integer percentage between 0 and 100 inclusive. Ex worker-nw9hs=10,worker-nw9hs=20 Up to 100 percent of instances may be assigned. If the total of 100 percent of instances is assigned, the Worker instance split is updated as specified. If under 100 percent of instance split is assigned, the Worker instance split is updated as specified for revisions with assignments and instance split is scaled up or down proportionally as needed for revision that are currently serving workload but that do not have new assignments. For example assume revision-1 is serving 40 percent of workload and revision-2 is serving 60 percent. If revision-1 is assigned 45 percent of instances and no assignment is made for revision-2, the worker is updated with revsion-1 assigned 45 percent of instances and revision-2 scaled down to 55 percent. You can use \"LATEST\" as a special revision name to always put the given percentage of instance split on the latest ready revision",
+              isRepeatable: true,
               args: {
                 name: "REVISION-NAME=PERCENTAGE",
                 description: "Dict",

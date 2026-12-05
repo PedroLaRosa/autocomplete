@@ -1,4 +1,4 @@
-// Bazel v9.3.3 (newest stable git tag of bazelbuild/bazel via git ls-remote, 2026-11-20). Source: static read of the 9.3.3 sources (release of 2026-11-19), no binary was run.
+// Bazel v9.3.3 (newest stable git tag of bazelbuild/bazel via git ls-remote, 2026-12-04). Source: static read of the 9.3.3 sources (release of 2026-11-19), no binary was run.
 // Commands come from the @Command annotations (lib/runtime/commands, lib/bazel/commands, lib/runtime/mobileinstall) and
 // BuiltinCommandModule/BazelBuiltinCommandModule. Options come from the @Option annotations of every options class that
 // BlazeCommandUtils.getOptions() assembles for a command (startup/common/command options of the modules listed in

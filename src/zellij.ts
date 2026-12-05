@@ -1,7 +1,8 @@
-// Zellij v0.46.0 (GitHub release/tag zellij-org/zellij v0.46.0, confirmed by the Homebrew formula, 2026-11-19).
-// Source: static read of the clap definitions at tag v0.46.0 (zellij-utils/src/cli.rs, setup.rs, input/options.rs,
-// data.rs enums, input/terminal.rs) and CHANGELOG.md; the binary was not run (downloaded binaries and cloned
-// source cannot be executed in the sandbox), so help text was taken from the doc comments in the source.
+// Zellij v0.46.1 (crates.io max_stable_version, confirmed by the GitHub latest release and the Homebrew formula, 2026-12-04).
+// Source: static read of the clap definitions at tag v0.46.1 (zellij-utils/src/cli.rs, session_events.rs, setup.rs,
+// input/options.rs, data.rs enums, input/terminal.rs), diffed against v0.46.0, and CHANGELOG.md; the binary was not
+// run (downloaded binaries and cloned source cannot be executed in the sandbox), so help text was taken from the doc
+// comments in the source.
 
 interface PaneListEntry {
   id: number;
@@ -104,6 +105,29 @@ const inputModes = [
   "prompt",
   "tmux",
   "rename-session",
+];
+// CliEventType in zellij-utils/src/session_events.rs (initial_state is skipped by clap)
+const eventTypes = [
+  "pane_opened",
+  "pane_closed",
+  "pane_focused",
+  "pane_renamed",
+  "pane_moved",
+  "pane_floating_changed",
+  "pane_fullscreen_changed",
+  "pane_exited",
+  "pane_cwd_changed",
+  "pane_command_changed",
+  "tab_created",
+  "tab_closed",
+  "tab_renamed",
+  "tab_moved",
+  "tab_focused",
+  "mode_changed",
+  "client_attached",
+  "client_detached",
+  "session_renamed",
+  "session_ending",
 ];
 const shells = ["bash", "elvish", "fish", "powershell", "zsh"];
 const keybindPresets = ["default", "unlock-first"];
@@ -739,6 +763,12 @@ const configOptions: Fig.Option[] = [
     description:
       "Whether to show release notes on first run of a new version, default is true",
     args: boolArg("SHOW_RELEASE_NOTES"),
+  },
+  {
+    name: "--show-setup-screen",
+    description:
+      "Whether to offer the desktop integration setup screen when a new session starts, default is true",
+    args: boolArg("SHOW_SETUP_SCREEN"),
   },
   {
     name: "--show-startup-tips",
@@ -2689,6 +2719,43 @@ const subcommands: Fig.Subcommand[] = [
       {
         name: "--ansi",
         description: "Preserve ANSI styling in the output",
+      },
+    ],
+  },
+  {
+    name: "events",
+    description:
+      "Stream structured session events (pane, tab, focus, mode, client and session changes) as JSON lines",
+    options: [
+      {
+        name: ["-t", "--type"],
+        description:
+          "Only emit events of these types (e.g. --type pane_focused tab_created)",
+        isRepeatable: true,
+        args: {
+          name: "EVENT_TYPES",
+          suggestions: eventTypes,
+          isVariadic: true,
+        },
+      },
+      {
+        name: ["-p", "--pane-id"],
+        description:
+          "Only emit events about these panes (e.g. terminal_1, plugin_2, or a bare number like 1)",
+        isRepeatable: true,
+        args: { ...paneIdArg, isVariadic: true },
+      },
+      {
+        name: "--tab-id",
+        description:
+          "Only emit events about these tabs or panes in them (stable tab ids, as shown by list-tabs)",
+        isRepeatable: true,
+        args: { ...tabIdArg, isVariadic: true },
+      },
+      {
+        name: "--no-initial-state",
+        description:
+          "Do not emit the initial_state event describing the session when listening starts",
       },
     ],
   },

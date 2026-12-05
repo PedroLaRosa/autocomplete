@@ -1,4 +1,4 @@
-// xcode-select (Xcode 27.2 (27B52) bundled man page, 2026-11-19). Source: xcode-select(1) HTML export from
+// xcode-select (Xcode 27.2 (27B52) bundled man page, 2026-12-04). Source: xcode-select(1) HTML export from
 // keith/xcode-man-pages at the Xcode 27.2 commit (page last changed in Xcode 16.0 beta 1), read statically; not run on macOS.
 const completionSpec: Fig.Spec = {
   name: "xcode-select",

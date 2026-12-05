@@ -1,6 +1,7 @@
-// cloudflared 2026.11.1 (newest git tag of cloudflare/cloudflared, same as the Homebrew formula, 2026-11-20).
-// Source: urfave/cli definitions in cmd/cloudflared and cfapi at tag 2026.11.1, walked statically with a go/ast
-// extractor (binary not installed). Hidden legacy flags (ssh server, quic tuning, ...) are left out on purpose.
+// cloudflared v2026.12.0 (GitHub release marked Latest, same as the Homebrew formula, 2026-12-04).
+// Source: `--help` of every command (hidden ones included) of a binary built from the 2026.12.0 tag source, checked
+// against the urfave/cli definitions in cmd/cloudflared (unchanged since 2026.11.1). Hidden legacy flags (ssh server,
+// quic tuning, ...) are left out on purpose.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
 // ponytail: upstream appends this note to every legacy origin flag

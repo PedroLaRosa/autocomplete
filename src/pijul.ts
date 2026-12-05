@@ -1,4 +1,4 @@
-// Pijul v1.0.0-beta.26 (latest release on crates.io, 2026-11-19). Source: clap definitions in src/main.rs and src/commands/*.rs
+// Pijul v1.0.0-beta.26 (latest release on crates.io, 2026-12-04). Source: clap definitions in src/main.rs and src/commands/*.rs
 // of the published pijul-1.0.0-beta.26 crate, read statically (the binary was not run).
 // Hidden upstream: protocol, docgen, debug (no help text), the deprecated diff --json alias and the --salt/--stats flags.
 

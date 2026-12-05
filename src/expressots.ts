@@ -1,7 +1,9 @@
-// ExpressoTS CLI (@expressots/cli) v4.3.0 (npm latest, 2026-11-19).
-// Source: npm tarball @expressots/cli@4.3.0 unpacked and read statically (bin/cli.js, bin/*/cli.js yargs
-// command/option definitions, help/main-help.js and help/command-help-registry.js). The CLI binary was not run.
-// The old `expressots templates` / `expressots package manager` generators were removed: those commands do not exist.
+// ExpressoTS CLI (@expressots/cli) v4.5.0 (npm latest, 2026-12-04).
+// Source: npm tarball @expressots/cli@4.5.0 unpacked and read statically (bin/cli.js, bin/*/cli.js yargs
+// command/option definitions, help/main-help.js and help/command-help-registry.js), diffed against 4.3.0.
+// The CLI binary was not run. The package also installs the same CLI as `ex`; this spec covers `expressots`.
+// No generators: `expressots templates` manages CI/CD templates (it does not list project templates) and there is
+// no `expressots package manager` command, so the old generators that ran them stay removed.
 // Boolean options that default to true also accept the yargs `--no-<name>` negation, listed explicitly below.
 const ciPlatforms = [
   "github",
@@ -18,6 +20,17 @@ const ciStrategies = ["basic", "comprehensive", "security-focused"];
 const packageManagers = ["npm", "yarn", "pnpm", "bun"];
 
 const templateChoices = ["application", "micro"];
+
+// Shared by dev, prod and check
+const runtimeOption: Fig.Option = {
+  name: ["-r", "--runtime"],
+  description:
+    "Runtime that launches the app (default: bun when the project uses Bun and it is installed, otherwise node; or set EXPRESSOTS_RUNTIME)",
+  args: {
+    name: "runtime",
+    suggestions: ["node", "bun"],
+  },
+};
 
 // A boolean option that defaults to true, plus its yargs negation
 const defaultOnFlag = (
@@ -180,15 +193,7 @@ const completionSpec: Fig.Spec = {
           description: "Run container in background",
           dependsOn: ["-c", "--container"],
         },
-        {
-          name: ["-r", "--runtime"],
-          description:
-            "Runtime that launches the app (default: bun if the project uses it and it is installed, else node)",
-          args: {
-            name: "runtime",
-            suggestions: ["node", "bun"],
-          },
-        },
+        runtimeOption,
       ],
     },
     {
@@ -198,14 +203,41 @@ const completionSpec: Fig.Spec = {
     {
       name: "prod",
       description: "Run in production mode",
+      options: [runtimeOption],
+    },
+    {
+      name: "check",
+      description: "Check that the app would start, without starting it",
       options: [
         {
-          name: ["-r", "--runtime"],
-          description:
-            "Runtime that launches the app (default: bun if the project uses it and it is installed, else node)",
+          name: "--json",
+          description: "Print the result as one JSON object",
+        },
+        {
+          name: "--timeout",
+          description: "Seconds to wait for the application (default: 60)",
           args: {
-            name: "runtime",
-            suggestions: ["node", "bun"],
+            name: "seconds",
+          },
+        },
+        runtimeOption,
+      ],
+    },
+    {
+      name: "inspect",
+      description:
+        "Print routes, providers and dependencies, read from source (needs @expressots/studio)",
+      options: [
+        {
+          name: "--json",
+          description: "Print the whole report as one JSON object",
+        },
+        {
+          name: "--src",
+          description: "Source directory to scan (default: ./src)",
+          args: {
+            name: "directory",
+            template: "folders",
           },
         },
       ],

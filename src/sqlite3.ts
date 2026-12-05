@@ -1,4 +1,4 @@
-// SQLite sqlite3 shell v3.54.1 (Homebrew formula + github.com/sqlite/sqlite tag version-3.54.1, 2026-11-19).
+// SQLite sqlite3 shell v3.54.1 (Homebrew formula + github.com/sqlite/sqlite tag version-3.54.1, 2026-12-04).
 // Source: zOptions usage text and the command-line parser in src/shell.c.in at that tag (not run, sqlite.org is unreachable).
 // Every option is also accepted with a double dash (--csv); only the single-dash spelling is listed.
 // Options that only exist in non-default builds (-heap, -multiplex, -sorterref) and undocumented test options are left out.

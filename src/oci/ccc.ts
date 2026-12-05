@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -66,7 +66,7 @@ const completionSpec: Fig.Spec = {
             "Moves a Compute Cloud@Customer infrastructure resource from one compartment to another",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -89,7 +89,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The compartment OCID associated with the infrastructure",
               args: { name: "compartment-id" },
@@ -215,7 +215,7 @@ const completionSpec: Fig.Spec = {
             "Returns a list of Compute Cloud@Customer infrastructures",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -299,7 +299,7 @@ const completionSpec: Fig.Spec = {
             "Moves a Compute Cloud@Customer upgrade schedule from one compartment to another using the specified OCID",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the resource should be moved",
               args: { name: "compartment-id" },
@@ -322,7 +322,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "Compartment OCID for the Compute Cloud@Customer Upgrade Schedule",
               args: { name: "compartment-id" },
@@ -415,7 +415,7 @@ const completionSpec: Fig.Spec = {
             "Returns a list of Compute Cloud@Customer upgrade schedules",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },

@@ -1,4 +1,4 @@
-// minikube v1.39.0 (GitHub release kubernetes/minikube, tag v1.39.0 of 2026-09-02, Homebrew formula agrees; 2026-11-20).
+// minikube v1.39.0 (GitHub release kubernetes/minikube, tag v1.39.0 of 2026-09-02, Homebrew formula agrees; 2026-12-04).
 // Source: the cobra command tree in cmd/minikube/cmd/** and the generated command reference
 // site/content/en/docs/commands/*.md at tag v1.39.0, read statically from a source checkout; the
 // binary was not run. Global flags are the inherited-flags block of that reference.

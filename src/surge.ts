@@ -1,5 +1,6 @@
-// Surge v0.58.0 (npm "latest", 2026-11-22). Source: usage table in
+// Surge v0.58.1 (npm "latest", 2026-12-04). Source: usage table in
 // lib/middleware/help.js and the router in lib/surge.js of the npm package,
+// diffed against v0.58.0 (only a robots.txt notice on publish, no CLI change),
 // https://surge.sh/docs/cli/reference and https://surge.sh/docs/cli/domains
 
 // ponytail: modelled verb-first (`surge teardown <domain>`), which surge keeps

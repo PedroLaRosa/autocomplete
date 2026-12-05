@@ -1,6 +1,8 @@
-// chezmoi v2.74.1 (GitHub tag twpayne/chezmoi, 2026-11-19). Source: static read of the cobra command definitions
-// (internal/cmd/*cmd.go, internal/cmd/config.go) and docs (assets/chezmoi.io/docs/reference) at tag v2.74.1; binary not run.
-// Flag details follow the Go code where the docs disagree (e.g. -W for --working-tree, --config-format json|toml|yaml).
+// chezmoi v2.74.2 (Go module proxy github.com/twpayne/chezmoi/v2@latest, 2026-12-04). Source: `chezmoi help <cmd>`
+// walked recursively on a v2.74.2 binary built from the module zip (66 command paths), plus a diff of internal/cmd
+// and docs (assets/chezmoi.io/docs/reference) against v2.74.1. Flag details follow the binary where the docs
+// disagree (e.g. -W for --working-tree, --config-format json|toml|yaml). Hidden commands (internal-test,
+// macOS-only mackup) are left out.
 import { valueList } from "@tabsmith/autocomplete-generators";
 
 const modifiers: Fig.Suggestion[] = [
@@ -657,6 +659,11 @@ const subcommands: Fig.Subcommand[] = [
     name: "doctor",
     description: "Check your system for potential problems",
     options: [
+      {
+        name: "--check",
+        description: "Only run checks with names matching the regexp",
+        args: { name: "regexp" },
+      },
       {
         name: "--no-network",
         description: "Do not use network connections",

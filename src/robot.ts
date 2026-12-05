@@ -1,4 +1,4 @@
-// Robot Framework v7.5.1 (PyPI robotframework 7.5.1, 2026-11-20). Source: USAGE text in src/robot/run.py
+// Robot Framework v7.5.1 (PyPI robotframework 7.5.1, 2026-12-04). Source: USAGE text in src/robot/run.py
 // of the 7.5.1 sdist, read statically (the downloaded package was not executed).
 import { filepaths } from "@tabsmith/autocomplete-generators";
 

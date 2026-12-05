@@ -1,4 +1,4 @@
-// bcd (bookmark-cd) v1.1.0 (crates.io latest, 2026-11-19). Source: src/cli.rs and src/main.rs of https://github.com/a1ecbr0wn/bcd at tag v1.1.0 (read, binary not run).
+// bcd (bookmark-cd) v1.1.0 (crates.io latest, 2026-12-04). Source: src/cli.rs and src/main.rs of https://github.com/a1ecbr0wn/bcd at tag v1.1.0 (read, binary not run).
 const completion: Fig.Spec = {
   name: "bcd",
   description: "Bookmark directories and move to them",

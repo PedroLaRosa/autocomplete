@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -49,7 +49,7 @@ const optAsync: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -59,11 +59,17 @@ const optBillingProject: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
   },
+};
+
+const optDeletionNotificationsEnabled: Fig.Option = {
+  name: "--deletion-notifications-enabled",
+  description:
+    "Indicates whether the notifications will be sent for deleted findings. Use *--deletion-notifications-enabled* to enable and *--no-deletion-notifications-enabled* to disable",
 };
 
 const optFilter: Fig.Option = {
@@ -90,7 +96,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -168,7 +174,7 @@ const optFormat: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -226,6 +232,12 @@ const optNoAsync: Fig.Option = {
   description:
     "Return immediately, without waiting for the operation in progress to complete",
   hidden: true,
+};
+
+const optNoDeletionNotificationsEnabled: Fig.Option = {
+  name: "--no-deletion-notifications-enabled",
+  description:
+    "Indicates whether the notifications will be sent for deleted findings",
 };
 
 const optNoValidateOnly: Fig.Option = {
@@ -354,9 +366,68 @@ const optParent: Fig.Option = {
 const optProject: Fig.Option = {
   name: "--project",
   description:
+    "ID or number of the project where the Security Health Analytics custom module resides. Formatted as `projects/789` or just `789`",
+  args: {
+    name: "PROJECT",
+    description: "String",
+  },
+};
+
+const optProject2: Fig.Option = {
+  name: "--project",
+  description:
+    "Project (ID or number) where the notification config resides. Formatted as ``projects/789'' or just ``789''",
+  args: {
+    name: "PROJECT",
+    description: "String",
+  },
+};
+
+const optProject3: Fig.Option = {
+  name: "--project",
+  description:
+    "Project (id or number) where the BigQuery export resides. Formatted as projects/789 or just 789",
+  args: {
+    name: "PROJECT",
+    description: "String",
+  },
+};
+
+const optProject4: Fig.Option = {
+  name: "--project",
+  description:
+    "Project (id or number) where the mute config resides. Formatted as ``projects/789'' or just ``789''",
+  args: {
+    name: "PROJECT",
+    description: "String",
+  },
+};
+
+const optProject5: Fig.Option = {
+  name: "--project",
+  description:
+    "The project ID (e.g., example-project) that contains the finding",
+  args: {
+    name: "PROJECT",
+    description: "String",
+  },
+};
+
+const optProject6: Fig.Option = {
+  name: "--project",
+  description:
     "The Google Cloud project ID to use for this invocation. If omitted, then the current project is assumed; the current project can be listed using `gcloud config list --format='text(core.project)'` and can be set using `gcloud config set project PROJECTID`",
   args: {
     name: "PROJECT_ID",
+    description: "String",
+  },
+};
+
+const optProject7: Fig.Option = {
+  name: "--project",
+  description: "Project associated with the custom module",
+  args: {
+    name: "PROJECT_ID_OR_NUMBER",
     description: "String",
   },
 };
@@ -451,7 +522,7 @@ const optValidateOnly: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -487,7 +558,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             optResourceName,
             optTraceToken,
@@ -521,7 +592,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             optResourceName,
             optTraceToken,
@@ -555,7 +626,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             optResourceName,
             optTraceToken,
@@ -632,7 +703,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optProject,
+            optProject6,
             optQuiet,
             optReadTime2,
             optTraceToken,
@@ -703,7 +774,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optProject,
+            optProject6,
             optQuiet,
             optReadTime2,
             optSortBy,
@@ -741,7 +812,7 @@ const completionSpec: Fig.Spec = {
             optOrganization,
             optPageSize,
             optPageToken,
-            optProject,
+            optProject6,
             optQuiet,
             optReadTime2,
             optSortBy,
@@ -774,7 +845,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -806,7 +877,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
-            optProject,
+            optProject6,
             optQuiet,
             {
               name: "--security-marks",
@@ -859,7 +930,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -889,6 +960,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optDeletionNotificationsEnabled,
             {
               name: "--description",
               description:
@@ -918,7 +990,9 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation3,
             optLogHttp,
+            optNoDeletionNotificationsEnabled,
             optOrganization3,
+            optProject3,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -951,6 +1025,7 @@ const completionSpec: Fig.Spec = {
             optLocation3,
             optLogHttp,
             optOrganization3,
+            optProject3,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -983,6 +1058,7 @@ const completionSpec: Fig.Spec = {
             optLocation3,
             optLogHttp,
             optOrganization3,
+            optProject3,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1018,6 +1094,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optOrganization3,
             optPageSize,
+            optProject3,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -1042,6 +1119,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optDeletionNotificationsEnabled,
             {
               name: "--description",
               description:
@@ -1071,7 +1149,9 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation3,
             optLogHttp,
+            optNoDeletionNotificationsEnabled,
             optOrganization3,
+            optProject3,
             optQuiet,
             optTraceToken,
             optUpdateMask,
@@ -1099,7 +1179,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -1168,6 +1248,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optOrganization4,
+                optProject,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1193,6 +1274,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optOrganization4,
+                optProject,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1240,6 +1322,15 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
+                {
+                  name: "--project",
+                  description:
+                    "ID or number of the project from which to get the custom module details. Formatted as `projects/789` or just `789`",
+                  args: {
+                    name: "PROJECT",
+                    description: "String",
+                  },
+                },
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -1284,6 +1375,15 @@ const completionSpec: Fig.Spec = {
                     "Organization from which to get the custom module details. Formatted as `organizations/123` or just `123`",
                   args: {
                     name: "ORGANIZATION",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--project",
+                  description:
+                    "ID or number of the project from which to get the custom module details. Formatted as `projects/789` or just `789`",
+                  args: {
+                    name: "PROJECT",
                     description: "String",
                   },
                 },
@@ -1337,6 +1437,15 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optPageSize,
+                {
+                  name: "--project",
+                  description:
+                    "ID or number of the project for listing the Security Health Analytics custom modules created at current project level and inherited modules from CRM ancestors. Formatted as `projects/789` or just `789`",
+                  args: {
+                    name: "PROJECT",
+                    description: "String",
+                  },
+                },
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -1383,6 +1492,15 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optPageSize,
+                {
+                  name: "--project",
+                  description:
+                    "ID or number of the project for listing the Security Health Analytics custom modules at current project level. Formatted as `projects/789` or just `789`",
+                  args: {
+                    name: "PROJECT",
+                    description: "String",
+                  },
+                },
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -1429,6 +1547,15 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optPageSize,
+                {
+                  name: "--project",
+                  description:
+                    "ID or number of the project for listing the effective Security Health Analytics custom modules for the current project level and inherited modules from CRM ancestors. Formatted as `projects/789` or just `789`",
+                  args: {
+                    name: "PROJECT",
+                    description: "String",
+                  },
+                },
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -1479,6 +1606,15 @@ const completionSpec: Fig.Spec = {
                     "Organization that will own the Security Health Analytics custom module. Formatted as `organizations/123` or just `123`",
                   args: {
                     name: "ORGANIZATION",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--project",
+                  description:
+                    "ID or number of the project that will own the Security Health Analytics custom module. Formatted as `projects/789` or just `789`",
+                  args: {
+                    name: "PROJECT",
                     description: "String",
                   },
                 },
@@ -1540,6 +1676,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLogHttp,
                 optOrganization4,
+                optProject,
                 optQuiet,
                 optTraceToken,
                 optUpdateMask,
@@ -1567,7 +1704,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1589,7 +1726,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -1657,6 +1794,15 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description:
+                "Project (id or number) where the findings reside. Formatted as ``projects/789'' or just ``789''",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1712,7 +1858,7 @@ const completionSpec: Fig.Spec = {
             optLocation3,
             optLogHttp,
             optOrganization,
-            optProject,
+            optProject6,
             optQuiet,
             {
               name: "--resource-name",
@@ -1788,7 +1934,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation3,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             optSource,
             optTraceToken,
@@ -1859,7 +2005,7 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageToken,
-            optProject,
+            optProject6,
             optQuiet,
             optReadTime,
             optSource,
@@ -1927,6 +2073,7 @@ const completionSpec: Fig.Spec = {
             optOrganization7,
             optPageSize,
             optPageToken,
+            optProject5,
             optQuiet,
             optReadTime,
             optSortBy,
@@ -1967,6 +2114,7 @@ const completionSpec: Fig.Spec = {
             optOrganization7,
             optPageSize,
             optPageToken,
+            optProject5,
             optQuiet,
             optReadTime,
             optSortBy,
@@ -2028,6 +2176,15 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description:
+                "Project (id or number) where the finding resides. Formatted as ``projects/789'' or just ``789''",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--source",
@@ -2086,6 +2243,7 @@ const completionSpec: Fig.Spec = {
             optLocation3,
             optLogHttp,
             optOrganization7,
+            optProject5,
             optQuiet,
             optSource,
             {
@@ -2147,6 +2305,7 @@ const completionSpec: Fig.Spec = {
             optLocation3,
             optLogHttp,
             optOrganization7,
+            optProject5,
             optQuiet,
             {
               name: "--security-marks",
@@ -2201,7 +2360,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -2261,7 +2420,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             {
               name: "--project-id",
               description: "Project ID of the LLM enabled project",
@@ -2301,7 +2460,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -2333,7 +2492,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optNoAsync,
-            optProject,
+            optProject6,
             optQuiet,
             {
               name: "--tf-plan-file",
@@ -2375,7 +2534,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optOrganization2,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -2410,7 +2569,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optOrganization8,
             optPageSize,
-            optProject,
+            optProject6,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -2439,7 +2598,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -2519,6 +2678,7 @@ const completionSpec: Fig.Spec = {
                     optNoValidateOnly,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -2547,6 +2707,7 @@ const completionSpec: Fig.Spec = {
                     optNoValidateOnly,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -2580,6 +2741,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -2612,6 +2774,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -2647,6 +2810,7 @@ const completionSpec: Fig.Spec = {
                     optOrganization9,
                     optPageSize,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optSortBy,
                     optTraceToken,
@@ -2678,6 +2842,7 @@ const completionSpec: Fig.Spec = {
                     optOrganization9,
                     optPageSize,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optSortBy,
                     optTraceToken,
@@ -2709,6 +2874,7 @@ const completionSpec: Fig.Spec = {
                     optOrganization9,
                     optPageSize,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optSortBy,
                     optTraceToken,
@@ -2755,6 +2921,7 @@ const completionSpec: Fig.Spec = {
                     optNoValidateOnly,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -2807,6 +2974,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -2828,7 +2996,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject6,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -2890,6 +3058,7 @@ const completionSpec: Fig.Spec = {
                     optNoValidateOnly,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -2919,6 +3088,7 @@ const completionSpec: Fig.Spec = {
                     optNoValidateOnly,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -2952,6 +3122,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -2984,6 +3155,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -3019,6 +3191,7 @@ const completionSpec: Fig.Spec = {
                     optOrganization9,
                     optPageSize,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optSortBy,
                     optTraceToken,
@@ -3050,6 +3223,7 @@ const completionSpec: Fig.Spec = {
                     optOrganization9,
                     optPageSize,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optSortBy,
                     optTraceToken,
@@ -3081,6 +3255,7 @@ const completionSpec: Fig.Spec = {
                     optOrganization9,
                     optPageSize,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optSortBy,
                     optTraceToken,
@@ -3118,6 +3293,7 @@ const completionSpec: Fig.Spec = {
                     optLogHttp,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     {
                       name: "--resource-from-file",
@@ -3174,6 +3350,7 @@ const completionSpec: Fig.Spec = {
                     optNoValidateOnly,
                     optOrganization9,
                     optParent,
+                    optProject7,
                     optQuiet,
                     optTraceToken,
                     optUserOutputEnabled,
@@ -3201,7 +3378,7 @@ const completionSpec: Fig.Spec = {
                 },
                 optImpersonateServiceAccount,
                 optLogHttp,
-                optProject,
+                optProject6,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -3223,7 +3400,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3264,6 +3441,7 @@ const completionSpec: Fig.Spec = {
                 optLogHttp,
                 optOrganization9,
                 optParent,
+                optProject7,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -3323,6 +3501,15 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
+                {
+                  name: "--project",
+                  description:
+                    "Project associated with the Security Center service",
+                  args: {
+                    name: "PROJECT_ID_OR_NUMBER",
+                    description: "String",
+                  },
+                },
                 optQuiet,
                 optSortBy,
                 optTraceToken,
@@ -3369,6 +3556,7 @@ const completionSpec: Fig.Spec = {
                 optNoValidateOnly,
                 optOrganization9,
                 optParent,
+                optProject7,
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -3396,7 +3584,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3418,7 +3606,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -3477,6 +3665,7 @@ const completionSpec: Fig.Spec = {
             optLocation3,
             optLogHttp,
             optOrganization5,
+            optProject4,
             optQuiet,
             optTraceToken,
             {
@@ -3518,6 +3707,7 @@ const completionSpec: Fig.Spec = {
             optLocation3,
             optLogHttp,
             optOrganization5,
+            optProject4,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3550,6 +3740,7 @@ const completionSpec: Fig.Spec = {
             optLocation3,
             optLogHttp,
             optOrganization5,
+            optProject4,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3585,6 +3776,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optOrganization5,
             optPageSize,
+            optProject4,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -3640,6 +3832,7 @@ const completionSpec: Fig.Spec = {
             optLocation3,
             optLogHttp,
             optOrganization5,
+            optProject4,
             optQuiet,
             optTraceToken,
             optUpdateMask,
@@ -3667,7 +3860,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -3687,6 +3880,7 @@ const completionSpec: Fig.Spec = {
             optApiVersion,
             optBillingProject,
             optConfiguration,
+            optDeletionNotificationsEnabled,
             {
               name: "--description",
               description:
@@ -3723,7 +3917,9 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
+            optNoDeletionNotificationsEnabled,
             optOrganization6,
+            optProject2,
             {
               name: "--pubsub-topic",
               description:
@@ -3774,6 +3970,7 @@ const completionSpec: Fig.Spec = {
             },
             optLogHttp,
             optOrganization6,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3814,6 +4011,7 @@ const completionSpec: Fig.Spec = {
             },
             optLogHttp,
             optOrganization6,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3857,6 +4055,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optOrganization6,
             optPageSize,
+            optProject2,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -3879,6 +4078,7 @@ const completionSpec: Fig.Spec = {
             optApiVersion,
             optBillingProject,
             optConfiguration,
+            optDeletionNotificationsEnabled,
             {
               name: "--description",
               description:
@@ -3916,7 +4116,9 @@ const completionSpec: Fig.Spec = {
               },
             },
             optLogHttp,
+            optNoDeletionNotificationsEnabled,
             optOrganization6,
+            optProject2,
             {
               name: "--pubsub-topic",
               description:
@@ -3952,7 +4154,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -3981,7 +4183,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4008,7 +4210,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -4070,7 +4272,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optProject,
+            optProject6,
             optQuiet,
             {
               name: "--target-resource",
@@ -4123,7 +4325,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optNoAsync,
             optOrganization2,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4155,7 +4357,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optOrganization2,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4190,7 +4392,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optOrganization8,
             optPageSize,
-            optProject,
+            optProject6,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -4262,7 +4464,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             {
@@ -4298,7 +4500,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -4328,7 +4530,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4355,7 +4557,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -4387,7 +4589,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optOrganization2,
-            optProject,
+            optProject6,
             optQuiet,
             {
               name: "--revision-id",
@@ -4431,7 +4633,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optOrganization8,
             optPageSize,
-            optProject,
+            optProject6,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -4460,7 +4662,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -4502,7 +4704,7 @@ const completionSpec: Fig.Spec = {
                 template: "filepaths",
               },
             },
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4544,7 +4746,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optNoAsync,
             optOrganization2,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4575,7 +4777,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optOrganization2,
-            optProject,
+            optProject6,
             optQuiet,
             {
               name: "--revision-id",
@@ -4618,7 +4820,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optNoAsync,
             optOrganization2,
-            optProject,
+            optProject6,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4663,7 +4865,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optOrganization8,
             optPageSize,
-            optProject,
+            optProject6,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -4700,7 +4902,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optOrganization2,
             optPageSize,
-            optProject,
+            optProject6,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -4745,7 +4947,7 @@ const completionSpec: Fig.Spec = {
                 template: "filepaths",
               },
             },
-            optProject,
+            optProject6,
             optQuiet,
             {
               name: "--revision-id",
@@ -4791,7 +4993,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -4819,7 +5021,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject6,
             optQuiet,
             {
               name: "--source",
@@ -4870,7 +5072,7 @@ const completionSpec: Fig.Spec = {
             optLimit,
             optLogHttp,
             optPageSize,
-            optProject,
+            optProject6,
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -4899,7 +5101,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject6,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -4921,7 +5123,7 @@ const completionSpec: Fig.Spec = {
     },
     optImpersonateServiceAccount,
     optLogHttp,
-    optProject,
+    optProject6,
     optQuiet,
     optTraceToken,
     optUserOutputEnabled,

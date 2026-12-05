@@ -1,4 +1,4 @@
-// Browsersync v3.0.4 (npm latest, published 2025-04-02, 2026-11-19). Source: the published browser-sync@3.0.4 npm tarball read statically, not executed
+// Browsersync v3.0.4 (npm latest, published 2025-04-02, 2026-12-04). Source: the published browser-sync@3.0.4 npm tarball read statically, not executed
 // (dist/bin.js yargs commands, cli-options/opts.{start,reload,recipe}.json). Removed --xip (not present in 3.0.4).
 const completionSpec: Fig.Spec = {
   name: "browser-sync",

@@ -488,6 +488,14 @@ const completionSpec: Fig.Spec = {
           description: "Enable the connection group",
         },
         {
+          name: "--viewer-fallback",
+          description:
+            "The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI)",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -684,6 +692,15 @@ const completionSpec: Fig.Spec = {
           name: "--no-enabled",
           description:
             "Indicates whether the distribution tenant should be enabled when created. If the distribution tenant is disabled, the distribution tenant won't serve traffic",
+        },
+        {
+          name: "--on-domain-takeover",
+          description:
+            "Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:    allow – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.    reject – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value",
+          args: {
+            name: "string",
+            suggestions: ["allow", "reject"],
+          },
         },
         {
           name: "--cli-input-json",
@@ -7338,6 +7355,14 @@ const completionSpec: Fig.Spec = {
           description: "Whether the connection group is enabled",
         },
         {
+          name: "--viewer-fallback",
+          description:
+            "The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI)",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -7555,6 +7580,15 @@ const completionSpec: Fig.Spec = {
           name: "--no-enabled",
           description:
             "Indicates whether the distribution tenant should be updated to an enabled state. If you update the distribution tenant and it's not enabled, the distribution tenant won't serve traffic",
+        },
+        {
+          name: "--on-domain-takeover",
+          description:
+            "Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:    allow – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.    reject – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value",
+          args: {
+            name: "string",
+            suggestions: ["allow", "reject"],
+          },
         },
         {
           name: "--cli-input-json",

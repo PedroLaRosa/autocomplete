@@ -1,7 +1,8 @@
-// 1Password CLI (op) v2.42.0 (current stable per the Homebrew cask 1password-cli, 2026-11-19). Source: official CLI reference pages
-// (https://www.1password.dev/cli/reference, one page per command; they mirror `op <cmd> --help`) plus the item fields / SSH key guides, read statically via
-// doc snippets. op is closed source and the sandbox cannot run downloaded binaries, so the binary itself was not executed or inspected.
-// `op environment` is documented as beta-only (2.33.0-beta.02+) and may be absent from the stable build; `op run --environment` is documented as 2.41.0+.
+// 1Password CLI (op) v2.43.0 (latest stable on https://app-updates.agilebits.com/product_history/CLI2, released 2026-11-23; 2.44.0 and 2.45.0 are betas,
+// 2026-12-04). Source: `op <cmd> --help` walked recursively, offline, on the linux amd64 2.43.0 zip from cache.agilebits.com (op.sig checked against the
+// 1Password code-signing key 3FEF9748469ADBE15DA7CA80AC2D62742012EA22), plus `--help` on the hidden `op daemon`; cross-checked with the CLI reference at
+// https://www.1password.dev/cli/reference and its SSH key guide. `op environment read` and `op provisioning configure` exist only in beta builds (the
+// stable 2.43.0 binary has neither) and are left out.
 
 const icon =
   "data:image/png;base64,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";
@@ -200,6 +201,179 @@ const travelModeOption = (what: string): Fig.Option => ({
   name: "--travel-mode",
   description: `Turn Travel Mode on or off for the ${what} (default off)`,
   args: { name: "on|off", suggestions: ["on", "off"] },
+});
+
+// Shell plugin executables, from the list in `op plugin credential import --help` (2.43.0)
+const pluginExecutableNames: [string, string][] = [
+  ["agent", "Cursor"],
+  ["akamai", "Akamai"],
+  ["argocd", "Argo CD"],
+  ["atlas", "MongoDB Atlas"],
+  ["aws", "AWS"],
+  ["awslogs", "AWS"],
+  ["axiom", "Axiom"],
+  ["bao", "OpenBao"],
+  ["binance-cli", "Binance"],
+  ["brew", "Homebrew"],
+  ["cachix", "Cachix"],
+  ["cargo", "Cargo"],
+  ["cdk", "AWS"],
+  ["circleci", "CircleCI"],
+  ["civo", "Civo"],
+  ["claude", "Anthropic"],
+  ["cline", "Cline"],
+  ["cockroach", "CockroachDB"],
+  ["codex", "OpenAI"],
+  ["copilot", "GitHub Copilot"],
+  ["crash", "CrateDB"],
+  ["crowdin", "Crowdin"],
+  ["databricks", "Databricks"],
+  ["descope", "Descope"],
+  ["doctl", "DigitalOcean"],
+  ["dog", "Datadog"],
+  ["doppler", "Doppler"],
+  ["duckdb", "MotherDuck"],
+  ["eas", "Expo"],
+  ["eksctl", "AWS"],
+  ["exercism", "Exercism"],
+  ["expo", "Expo"],
+  ["fastly", "Fastly"],
+  ["flit", "PyPI"],
+  ["fly", "Fly.io"],
+  ["flyctl", "Fly.io"],
+  ["forge", "Laravel Forge"],
+  ["fossa", "FOSSA"],
+  ["gemini", "Google Gemini CLI"],
+  ["gh", "GitHub"],
+  ["glab", "GitLab"],
+  ["grok", "xAI Grok"],
+  ["hatch", "PyPI"],
+  ["hcloud", "Hetzner Cloud"],
+  ["heroku", "Heroku"],
+  ["hf", "Hugging Face"],
+  ["influx", "InfluxDB"],
+  ["junie", "JetBrains Junie"],
+  ["kaggle", "Kaggle"],
+  ["kiro-cli", "Kiro"],
+  ["lacework", "Lacework"],
+  ["linode-cli", "Linode"],
+  ["localstack", "LocalStack"],
+  ["loclx", "LocalXpose"],
+  ["mysql", "MySQL"],
+  ["netlify", "Netlify"],
+  ["ngrok", "ngrok"],
+  ["npm", "npm"],
+  ["oaieval", "OpenAI"],
+  ["oaievalset", "OpenAI"],
+  ["octopus", "Octopus Deploy"],
+  ["ohdear", "Oh Dear"],
+  ["okta", "Okta"],
+  ["openai", "OpenAI"],
+  ["opencode", "OpenCode"],
+  ["pd", "Pipedream"],
+  ["pg_dump", "PostgreSQL"],
+  ["pg_restore", "PostgreSQL"],
+  ["pgcli", "PostgreSQL"],
+  ["pnpm", "npm"],
+  ["postman", "Postman"],
+  ["psql", "PostgreSQL"],
+  ["pulumi", "Pulumi"],
+  ["rdme", "ReadMe"],
+  ["redis-cli", "Redis"],
+  ["sam", "AWS"],
+  ["scw", "Scaleway"],
+  ["sentry-cli", "Sentry"],
+  ["snowsql", "Snowflake"],
+  ["snyk", "Snyk"],
+  ["spacectl", "Spacelift"],
+  ["src", "Sourcegraph"],
+  ["stackhero", "Stackhero"],
+  ["stripe", "Stripe"],
+  ["td", "Treasure Data"],
+  ["tea", "Gitea"],
+  ["todoist", "Todoist"],
+  ["tofu", "OpenTofu"],
+  ["tugboat", "Tugboat"],
+  ["twilio", "Twilio"],
+  ["twine", "PyPI"],
+  ["upctl", "UpCloud"],
+  ["upstash", "Upstash"],
+  ["vapor", "Laravel Vapor"],
+  ["vault", "HashiCorp Vault"],
+  ["vercel", "Vercel"],
+  ["vsql", "Vertica"],
+  ["vultr-cli", "Vultr"],
+  ["wrangler", "Cloudflare Workers"],
+  ["ysqlsh", "YugabyteDB"],
+  ["zapier", "Zapier"],
+  ["zcli", "Zendesk"],
+];
+
+const pluginArg = (name: string, isOptional = false): Fig.Arg => ({
+  name,
+  ...(isOptional && { isOptional }),
+  suggestions: pluginExecutableNames.map(([plugin, platform]) => ({
+    name: plugin,
+    description: platform,
+  })),
+});
+
+// 1Password Environments (op environment; create/delete/edit/get/list and the secret CRUD commands are GA since 2.43.0)
+const environmentArg: Fig.Arg = {
+  name: "environmentID | environmentName",
+  suggestions: [stdinSuggestion],
+};
+
+// `<secretName> [ - ]`: the name is required, then '-' optionally reads the details as JSON from stdin
+const secretNameAndStdinArgs: Fig.Arg[] = [
+  { name: "secretName" },
+  { name: "-", isOptional: true, suggestions: [stdinSuggestion] },
+];
+
+const secretEnvironmentOption = (action: string): Fig.Option => ({
+  name: "--environment",
+  description: `${action} this 1Password Environment, specified by ID or name`,
+  args: { name: "environment" },
+});
+
+const secretValueOption: Fig.Option = {
+  name: "--value",
+  description: "Set the secret's value",
+  args: { name: "value" },
+};
+
+const secretConcealedOption: Fig.Option = {
+  name: "--concealed",
+  description:
+    "Conceal the secret's value (default true). Pass '--concealed=false' to stop concealing it",
+  requiresSeparator: true,
+  args: {
+    name: "true|false",
+    isOptional: true,
+    suggestions: ["true", "false"],
+  },
+};
+
+const secretRevealOption = (what: string): Fig.Option => ({
+  name: "--reveal",
+  description: `Show ${what} in the output, even when concealed`,
+});
+
+// Each environment command registers its own --format, adding 'csv' (and 'dotenv' for secrets) to the global choices
+const environmentFormatOption = (withDotenv: boolean): Fig.Option => ({
+  name: "--format",
+  description: `Use this output format. Can be 'human-readable', 'json', ${
+    withDotenv ? "'csv', or 'dotenv'" : "or 'csv'"
+  }. Can be set as the OP_FORMAT environment variable`,
+  args: {
+    name: "string",
+    suggestions: [
+      "human-readable",
+      "json",
+      "csv",
+      ...(withDotenv ? ["dotenv"] : []),
+    ],
+  },
 });
 
 const vaultAccessSubcommands = (
@@ -429,7 +603,7 @@ const spec: Fig.Spec = {
         },
         {
           name: "token",
-          description: "Manage Connect tokens",
+          description: "Manage Connect server tokens",
           subcommands: [
             {
               name: "create",
@@ -461,7 +635,7 @@ const spec: Fig.Spec = {
             },
             {
               name: "edit",
-              description: "Rename a Connect token",
+              description: "Rename a Connect server token",
               options: [
                 {
                   name: "--name",
@@ -595,7 +769,9 @@ const spec: Fig.Spec = {
                 name: "title",
               },
             },
-            vaultOption("Save the document in this vault. Default: Private"),
+            vaultOption(
+              "Save the document in this vault. Default: Private, Personal, or Employee, depending on your account type"
+            ),
           ],
           args: {
             name: "file",
@@ -609,9 +785,12 @@ const spec: Fig.Spec = {
           description: "Download a document",
           options: [
             fileModeOption,
-            forceOption(
-              "Forcibly print an unintelligible document to an interactive terminal. If --out-file is specified, save the document to a file without prompting for confirmation"
-            ),
+            {
+              // No -f shorthand here, unlike the other --force flags
+              name: "--force",
+              description:
+                "Forcibly print an unintelligible document to an interactive terminal. If --out-file is specified, save the document to a file without prompting for confirmation",
+            },
             includeArchiveOption("document items"),
             outFileOption(
               "Save the document to the file path instead of stdout"
@@ -686,17 +865,103 @@ const spec: Fig.Spec = {
     },
     {
       name: "environment",
-      description:
-        "Manage your 1Password Environments and their variables (Beta)",
+      description: "Manage your 1Password Environments and their secrets",
       icon,
       subcommands: [
         {
-          name: "read",
-          description:
-            "Read environment variables from a 1Password Environment",
-          args: {
-            name: "environmentID",
-          },
+          name: "create",
+          description: "Create a 1Password Environment",
+          options: [environmentFormatOption(false)],
+          args: { name: "environmentName", suggestions: [stdinSuggestion] },
+        },
+        {
+          name: ["delete", "remove", "rm"],
+          description: "Delete a 1Password Environment",
+          args: environmentArg,
+        },
+        {
+          name: "edit",
+          description: "Edit a 1Password Environment",
+          options: [
+            environmentFormatOption(false),
+            {
+              name: "--name",
+              description: "Change the Environment's name",
+              args: { name: "name" },
+            },
+          ],
+          args: environmentArg,
+        },
+        {
+          name: "get",
+          description: "Get details about a 1Password Environment",
+          options: [environmentFormatOption(false)],
+          args: environmentArg,
+        },
+        {
+          name: ["list", "ls"],
+          description: "List the 1Password Environments you have access to",
+          options: [environmentFormatOption(false)],
+        },
+        {
+          name: "secret",
+          description: "Manage the secrets in a 1Password Environment",
+          subcommands: [
+            {
+              name: "create",
+              description: "Create a secret in a 1Password Environment",
+              options: [
+                secretConcealedOption,
+                secretEnvironmentOption("Create the secret in"),
+                environmentFormatOption(true),
+                secretRevealOption("the secret's value"),
+                secretValueOption,
+              ],
+              args: secretNameAndStdinArgs,
+            },
+            {
+              name: ["delete", "remove", "rm"],
+              description: "Delete a secret from a 1Password Environment",
+              options: [secretEnvironmentOption("Delete the secret from")],
+              args: { name: "secretName" },
+            },
+            {
+              name: "edit",
+              description: "Edit a secret in a 1Password Environment",
+              options: [
+                secretConcealedOption,
+                secretEnvironmentOption("Edit the secret in"),
+                environmentFormatOption(true),
+                {
+                  name: "--name",
+                  description: "Rename the secret to this name",
+                  args: { name: "name" },
+                },
+                secretRevealOption("the secret's value"),
+                secretValueOption,
+              ],
+              args: secretNameAndStdinArgs,
+            },
+            {
+              name: "get",
+              description: "Get a secret from a 1Password Environment",
+              options: [
+                secretEnvironmentOption("Get the secret from"),
+                environmentFormatOption(true),
+                secretRevealOption("the secret's value"),
+              ],
+              args: { name: "secretName", suggestions: [stdinSuggestion] },
+            },
+            {
+              name: ["list", "ls"],
+              description: "List the secrets in a 1Password Environment",
+              options: [
+                environmentFormatOption(true),
+                secretRevealOption("the secrets' values"),
+              ],
+              args: environmentArg,
+            },
+          ],
         },
       ],
     },
@@ -735,15 +1000,15 @@ const spec: Fig.Spec = {
       subcommands: [
         {
           name: "user",
-          description: "Manage users in groups",
+          description: "Manage group membership",
           subcommands: [
             {
               name: "grant",
-              description: "Grant a user access to a group",
+              description: "Add a user to a group",
               options: [
                 {
                   name: "--group",
-                  description: "Specify the group to grant the user access to",
+                  description: "Specify the group to add the user to",
                   args: {
                     name: "string",
                   },
@@ -759,7 +1024,7 @@ const spec: Fig.Spec = {
                 },
                 {
                   name: "--user",
-                  description: "Specify the user to grant group access to",
+                  description: "Specify the user to add to the group",
                   args: {
                     name: "string",
                   },
@@ -768,7 +1033,7 @@ const spec: Fig.Spec = {
             },
             {
               name: "revoke",
-              description: "Revoke a user's access to a group",
+              description: "Remove a user from a group",
               options: [
                 {
                   name: "--group",
@@ -877,7 +1142,7 @@ const spec: Fig.Spec = {
           subcommands: [
             {
               name: "get",
-              description: "Return a template for an item type",
+              description: "Get an item template",
               options: [
                 fileModeOption,
                 forceOption(),
@@ -946,7 +1211,8 @@ const spec: Fig.Spec = {
             },
             {
               name: "--template",
-              description: "Specify the filepath to read an item template from",
+              description:
+                "Specify the file path to read an item template from",
               args: {
                 name: "string",
                 template: "filepaths",
@@ -961,13 +1227,14 @@ const spec: Fig.Spec = {
             },
             {
               name: "--url",
-              description:
-                "Set the website where 1Password suggests and fills a Login, Password, or API Credential item",
+              description: "Set the URL associated with the item",
               args: {
                 name: "URL",
               },
             },
-            vaultOption("Save the item in this vault. Default: Private"),
+            vaultOption(
+              "Save the item in this vault. Default: Private, Personal, or Employee, depending on your account type"
+            ),
           ],
           args: {
             name: "assignment",
@@ -1060,8 +1327,7 @@ const spec: Fig.Spec = {
             },
             {
               name: "--url",
-              description:
-                "Set the website where 1Password suggests and fills a Login, Password, or API Credential item",
+              description: "Set the URL associated with the item",
               args: {
                 name: "URL",
               },
@@ -1125,7 +1391,7 @@ const spec: Fig.Spec = {
           ],
         },
         {
-          name: "move",
+          name: ["move", "mv"],
           description: "Move an item between vaults",
           options: [
             {
@@ -1181,8 +1447,23 @@ const spec: Fig.Spec = {
       icon,
       subcommands: [
         {
-          name: "clear",
-          description: "Clear an existing shell plugin configuration",
+          name: "credential",
+          description: "Manage credentials for shell plugins",
+          subcommands: [
+            {
+              name: "import",
+              description: "Import credentials for a shell plugin",
+              args: pluginArg("plugin-name"),
+            },
+          ],
+        },
+        {
+          name: ["list", "ls"],
+          description: "List all available shell plugins",
+        },
+        {
+          name: ["clear", "reset"],
+          description: "Clear shell plugin configuration",
           options: [
             {
               name: "--all",
@@ -1191,38 +1472,54 @@ const spec: Fig.Spec = {
             },
             forceOption("Apply immediately without asking for confirmation"),
           ],
-          args: {
-            name: "plugin-executable",
-          },
+          args: pluginArg("plugin-name"),
         },
         {
           name: "init",
-          description:
-            "Choose a shell plugin to install and configure your default credentials",
-          args: {
-            name: "plugin-executable",
-            isOptional: true,
-          },
+          description: "Configure a shell plugin",
+          args: pluginArg("plugin-executable", true),
         },
         {
-          name: "inspect",
+          name: ["inspect", "info"],
           description: "Inspect your existing shell plugin configurations",
-          args: {
-            name: "plugin-executable",
-            isOptional: true,
-          },
-        },
-        {
-          name: "list",
-          description: "List all available shell plugins",
+          args: pluginArg("plugin-name", true),
         },
         {
           name: "run",
-          description: "Provision credentials from 1Password and run a command",
+          description:
+            "Provision credentials from 1Password and run this command",
           args: {
             name: "command",
             isCommand: true,
           },
+        },
+      ],
+    },
+    {
+      name: "provisioning",
+      description: "Manage provisioning integration settings",
+      icon,
+      subcommands: [
+        {
+          name: "google",
+          description:
+            "Manage Google Workspace provisioning for your 1Password account",
+          subcommands: [
+            {
+              name: "sync",
+              description:
+                "Sync selected Google Workspace groups with 1Password",
+              options: [
+                {
+                  name: "--integration",
+                  description:
+                    "UUID of the Google Workspace integration to sync. Shown during Google Workspace setup",
+                  isRequired: true,
+                  args: { name: "UUID" },
+                },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -1262,7 +1559,7 @@ const spec: Fig.Spec = {
           },
         },
         {
-          name: "ratelimit",
+          name: ["ratelimit", "ratelimits"],
           description:
             "Retrieve hourly and daily rate limit usage for a service account",
           args: {
@@ -1277,6 +1574,21 @@ const spec: Fig.Spec = {
       description: "Manage users within this 1Password account",
       icon,
       subcommands: [
+        {
+          name: "recovery",
+          description: "Manage user recovery in your 1Password account",
+          subcommands: [
+            {
+              name: "begin",
+              description: "Begin recovery for users in your 1Password account",
+              args: {
+                name: "email | name | userID",
+                isOptional: true,
+                isVariadic: true,
+              },
+            },
+          ],
+        },
         {
           name: "provision",
           description: "Provision a user in the authenticated account",
@@ -1483,7 +1795,7 @@ const spec: Fig.Spec = {
         {
           name: "edit",
           description:
-            "Edit a vault's name, description, icon or Travel Mode status",
+            "Edit a vault's name, description, icon, or Travel Mode status",
           icon: "🔏",
           options: [
             {
@@ -1560,6 +1872,28 @@ const spec: Fig.Spec = {
       },
     },
     {
+      // Internal: the cache daemon that op starts by itself
+      name: ["daemon", "cleanup"],
+      description: "Start a daemon process",
+      hidden: true,
+      options: [
+        {
+          name: ["-d", "--background"],
+          description: "Run in the background",
+        },
+        {
+          name: ["-t", "--timeout"],
+          description:
+            "Set duration until daemon quits from inactivity (default 24h0m0s)",
+          args: { name: "duration" },
+        },
+        {
+          name: ["-v", "--verbose"],
+          description: "Print diagnostic messages to stdout",
+        },
+      ],
+    },
+    {
       name: "inject",
       description: "Inject secrets into a config file",
       icon,
@@ -1574,9 +1908,19 @@ const spec: Fig.Spec = {
             template: "filepaths",
           },
         },
+        {
+          name: "--no-warning",
+          description:
+            "Don't print a warning when a secret value could change the structure of the output file. Can also be set with the OP_INJECT_NO_WARNING environment variable",
+        },
         outFileOption(
           "Write the injected template to a file instead of stdout"
         ),
+        {
+          name: "--strict",
+          description:
+            "Exit with an error, without writing any output, if a secret value could change the structure of the output file",
+        },
       ],
     },
     {
@@ -1620,7 +1964,7 @@ const spec: Fig.Spec = {
         {
           name: "--environment",
           description:
-            "Load environment variables from one or more 1Password Environments by ID. If the same variable exists in multiple Environments, the last one takes precedence",
+            "Load secrets from one or more 1Password Environments by ID. If the same secret exists in multiple Environments, the last one takes precedence",
           isRepeatable: true,
           args: {
             name: "strings",
@@ -1703,7 +2047,7 @@ const spec: Fig.Spec = {
     {
       name: "--cache",
       description:
-        "Store and use cached information. Caching is enabled by default on UNIX-like systems and not available on Windows. Options: true, false. Can also be set with the OP_CACHE environment variable",
+        "Store and use cached information. Caching is enabled by default on UNIX-like systems. Caching is not available on Windows. Options: true, false. Can also be set with the OP_CACHE environment variable (default true)",
       isPersistent: true,
       requiresSeparator: true,
       args: {

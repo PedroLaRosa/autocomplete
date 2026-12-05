@@ -1,4 +1,4 @@
-// clilol v1.1.3 (latest on the Go module proxy, published 2025-07-15; the upstream GitHub repo no longer answers, 2026-11-20).
+// clilol v1.1.3 (latest on the Go module proxy, published 2025-07-15; the upstream GitHub repo no longer answers, 2026-12-04).
 // Source: read statically from the v1.1.3 module zip (cmd/*.go cobra definitions, docs/commands/*.md, fang v0.3.0 for the
 // hidden man command and --version flag); the binary was not run.
 

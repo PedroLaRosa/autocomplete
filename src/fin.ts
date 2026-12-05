@@ -1,4 +1,4 @@
-// Docksal fin v1.118.0 / Docksal v1.19.0 (newest tag of github.com/docksal/docksal, released 2024-05-24, checked 2026-11-19). Source: bin/fin (show_help_* functions, command dispatcher, option parsing) and docs/content at tag v1.19.0 read statically from a shallow clone; fin was not run.
+// Docksal fin v1.118.0 / Docksal v1.19.0 (newest tag of github.com/docksal/docksal, released 2024-05-24, checked 2026-12-04). Source: bin/fin (show_help_* functions, command dispatcher, option parsing) and docs/content at tag v1.19.0 read statically from a shallow clone; fin was not run.
 // Notes: upstream has had no release since v1.19.0. "fin pull" is no longer part of the core script (it is the "pull" addon) and is not described here. "fin hosts list" is documented in the help but the script itself only handles a bare "fin hosts".
 // DB charset/collation defaults follow bin/fin (utf8mb4 / utf8mb4_unicode_ci), which differ from the help text (utf8 / utf8_general_ci).
 

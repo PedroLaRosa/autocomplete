@@ -126,7 +126,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "create-graph",
-      description: "Creates a new Neptune Analytics graph",
+      description:
+        "Creates a new Neptune Analytics graph. Neptune Analytics supports two types of graphs, selected using computeConfiguration:    Provisioned graphs use dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory or predictable latency.    Graph sessions use ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped after a few minutes with no traffic. The next query sent to the graph bootstraps the compute again, so queries that bootstrap the compute are subject to cold start latency",
       options: [
         {
           name: "--graph-name",
@@ -191,9 +192,17 @@ const completionSpec: Fig.Spec = {
         {
           name: "--provisioned-memory",
           description:
-            "The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16",
+            "The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16  This field is deprecated. We recommend using computeConfiguration instead",
           args: {
             name: "integer",
+          },
+        },
+        {
+          name: "--compute-configuration",
+          description:
+            "The compute configuration for the new graph. Specify provisionedGraph to create a provisioned graph with dedicated, always-available compute, or graphSession to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -280,7 +289,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "create-graph-using-import-task",
       description:
-        "Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. The data can be loaded from files in S3 that in either the Gremlin CSV format or the openCypher load format",
+        "Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. The data can be loaded from files in S3 that in either the Gremlin CSV format or the openCypher load format.  Graph session cannot be created using this API. Create an empty Graph Session using CreateGraph or restore a snapshot as Graph Session using RestoreGraphFromSnapshot and use neptune.load CALL procedure to load data into the Graph Session instead",
       options: [
         {
           name: "--graph-name",
@@ -1546,9 +1555,17 @@ const completionSpec: Fig.Spec = {
         {
           name: "--provisioned-memory",
           description:
-            "The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16",
+            "The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16  This field is deprecated. We recommend using computeConfiguration instead",
           args: {
             name: "integer",
+          },
+        },
+        {
+          name: "--compute-configuration",
+          description:
+            "The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -1707,7 +1724,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "start-graph",
-      description: "Starts the specific graph",
+      description:
+        "Starts the specific graph.  Graph sessions are started automatically when a query is sent to the graph. While this API is supported for graph sessions, it isn't required",
       options: [
         {
           name: "--graph-identifier",
@@ -1746,11 +1764,12 @@ const completionSpec: Fig.Spec = {
     {
       name: "start-import-task",
       description:
-        "Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state",
+        "Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state.  Graph sessions don't support this API. Use neptune.load CALL procedure to load data into the Graph Session instead",
       options: [
         {
           name: "--import-options",
-          description: "Options for how to perform an import",
+          description:
+            "Contains options for controlling the import process. For example, if the failOnError key is set to false, the import skips problem data and attempts to continue (whereas if set to true, the default, or if omitted, the import operation halts immediately when an error is encountered",
           args: {
             name: "structure",
           },
@@ -1843,7 +1862,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "stop-graph",
-      description: "Stops the specific graph",
+      description:
+        "Stops the specific graph.  Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required",
       options: [
         {
           name: "--graph-identifier",
@@ -1995,9 +2015,17 @@ const completionSpec: Fig.Spec = {
         {
           name: "--provisioned-memory",
           description:
-            "The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16",
+            "The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16  This field is deprecated. We recommend using computeConfiguration instead",
           args: {
             name: "integer",
+          },
+        },
+        {
+          name: "--compute-configuration",
+          description:
+            "The updated compute configuration for the graph. A graph session can be scaled up to a provisioned graph, and a provisioned graph can be scaled down to a graph session, as long as the data in the graph fits within the graph session",
+          args: {
+            name: "structure",
           },
         },
         {

@@ -1,4 +1,4 @@
-// cliff-jumper v6.1.0 (@favware/cliff-jumper on npm, 2026-11-19). Source: ran `cliff-jumper --help` from the
+// cliff-jumper v6.1.0 (@favware/cliff-jumper on npm, 2026-12-04). Source: ran `cliff-jumper --help` from the
 // published package and read the commander option definitions in src/cli.ts of favware/cliff-jumper at tag @favware/cliff-jumper@6.1.0.
 // Upstream declares --git-repo and --git-token without a value placeholder, so commander parses them as bare flags; they are modelled that way.
 const monoRepoDescription = [

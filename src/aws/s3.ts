@@ -1535,7 +1535,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "mb",
-      description: "Creates an S3 bucket",
+      description:
+        "Creates an S3 bucket. For information about bucket naming restrictions, see Bucket naming rules in the Amazon S3 User Guide",
       options: [
         {
           name: "--tags",
@@ -1570,7 +1571,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "presign",
       description:
-        "Generate a pre-signed URL for an Amazon S3 object. This allows anyone who receives the pre-signed URL to retrieve the S3 object with an HTTP GET request. All presigned URL's now use sigv4 so the region needs to be configured explicitly",
+        "Generate a pre-signed URL for an Amazon S3 object. This allows anyone who receives the pre-signed URL to retrieve the S3 object with an HTTP GET request. All presigned URL's now use sigv4 so the region needs to be configured explicitly. If ``--upload-id`` and ``--part-number`` are specified, the pre-signed URL retrieves a single part of a multipart upload instead of the whole object",
       options: [
         {
           name: "--expires-in",
@@ -1579,6 +1580,24 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "integer",
           },
+        },
+        {
+          name: "--upload-id",
+          description:
+            "Upload ID of the multipart upload containing the part to retrieve. Must be specified with ``--part-number``. When specified, the pre-signed URL is generated for the ``GetPart`` operation instead of ``GetObject``",
+          args: {
+            name: "string",
+          },
+          dependsOn: ["--part-number"],
+        },
+        {
+          name: "--part-number",
+          description:
+            "Part number of the part to retrieve. This is a positive integer between 1 and 10,000. Must be specified with ``--upload-id``",
+          args: {
+            name: "integer",
+          },
+          dependsOn: ["--upload-id"],
         },
       ],
       args: {

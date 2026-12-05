@@ -1,4 +1,4 @@
-// envchain v1.1.0 (GitHub release sorah/envchain, 2024-04-23). Source: envchain.c usage and argv parser at v1.1.0
+// envchain v1.1.0 (GitHub release sorah/envchain, 2026-12-04). Source: envchain.c usage and argv parser at v1.1.0
 const namespaces: Fig.Generator = {
   script: ["envchain", "--list"],
   postProcess: (output) => {

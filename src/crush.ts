@@ -1,8 +1,11 @@
-// Crush v0.104.0 (latest GitHub release of charmbracelet/crush, same as npm "latest" of @charmland/crush, 2026-11-27).
-// Source: `crush help <cmd>` on every command of the darwin-arm64 release binary, plus cobra definitions
-// (aliases, ValidArgs, hidden commands/flags) in internal/cmd/*.go and PromptNames in internal/config/config.go at v0.104.0.
+// Crush v0.105.0 (latest GitHub release of charmbracelet/crush, same as npm "latest" of @charmland/crush and Go proxy @latest, 2026-12-04).
+// Source: `crush help <cmd>` on every command of a v0.105.0 binary built from the Go module, plus cobra definitions
+// (aliases, ValidArgs, hidden commands/flags, mutually exclusive flags) in internal/cmd/*.go and PromptNames in
+// internal/config/config.go at v0.105.0.
 // ponytail: no session/model generators; `crush session list --json` and `crush models` boot the config,
-// create the project database and send telemetry, too heavy for a tab press.
+// create the project database and send telemetry, too heavy for a tab press. `crush usage [provider]` has no
+// list command for its providers. Installed plugins come from `crush plugin list --json`, which only reads
+// the plugin directories.
 
 const platforms: Fig.Suggestion[] = [
   { name: "hyper", description: "Charm Hyper" },
@@ -37,15 +40,62 @@ const resume: Fig.Option[] = [
   {
     name: ["-s", "--session"],
     description: "Continue a previous session by ID",
-    exclusiveOn: ["-C", "--continue"],
+    exclusiveOn: ["-C", "--continue", "--clean"],
     args: sessionId,
   },
   {
     name: ["-C", "--continue"],
     description: "Continue the most recent session",
-    exclusiveOn: ["-s", "--session"],
+    exclusiveOn: ["-s", "--session", "--clean"],
   },
 ];
+
+// `crush plugin list --json` only reads the plugin directories on disk
+const pluginsGenerator: Fig.Generator = {
+  script: ["crush", "plugin", "list", "--json"],
+  postProcess: (output) => {
+    try {
+      const installs = new Map<string, string[]>();
+      for (const { scope, manifest } of JSON.parse(output)) {
+        if (!manifest?.source) continue;
+        const where = `${scope}: ${manifest.ref}@${manifest.commit?.slice(0, 7)}`;
+        installs.set(manifest.source, [
+          ...(installs.get(manifest.source) ?? []),
+          where,
+        ]);
+      }
+      return Array.from(installs, ([name, where]) => ({
+        name,
+        description: where.join(", "),
+      }));
+    } catch (error) {
+      return [];
+    }
+  },
+};
+
+const installedPlugin: Fig.Arg = {
+  name: "author/repo",
+  generators: pluginsGenerator,
+};
+
+const pluginScope: Fig.Option[] = [
+  {
+    name: "--global",
+    description: "Act on the user-wide plugins directory only",
+    exclusiveOn: ["--project"],
+  },
+  {
+    name: "--project",
+    description: "Act on .crush/plugins only",
+    exclusiveOn: ["--global"],
+  },
+];
+
+const pluginForce: Fig.Option = {
+  name: "--force",
+  description: "Overwrite local changes instead of leaving an install alone",
+};
 
 const shells = ["bash", "fish", "powershell", "zsh"];
 
@@ -73,6 +123,8 @@ const subcommands: Fig.Subcommand[] = [
     description: "Login Crush to a platform",
     args: {
       name: "platform",
+      description:
+        "Built-in platform, or a provider that declares an OAuth flow in config (e.g. from a plugin)",
       isOptional: true,
       default: "hyper",
       suggestions: platforms,
@@ -84,7 +136,8 @@ const subcommands: Fig.Subcommand[] = [
     description: "Logout Crush from a platform",
     args: {
       name: "platform",
-      description: "Platform to log out of; omit to pick from logged-in ones",
+      description:
+        "Platform or OAuth provider to log out of; omit to pick from logged-in ones",
       isOptional: true,
       suggestions: platforms,
     },
@@ -109,6 +162,56 @@ const subcommands: Fig.Subcommand[] = [
     name: "models",
     description: "List all available models from known providers",
     args: { name: "search", isOptional: true, isVariadic: true },
+  },
+  {
+    name: ["plugin", "plugins"],
+    description: "Manage plugins (providers and tools)",
+    subcommands: [
+      {
+        name: "install",
+        description: "Install plugins from a GitHub repository",
+        args: {
+          name: "author/repo[@ref]",
+          description: "Repository, optionally at a branch, tag or commit",
+        },
+        options: [
+          {
+            name: "--project",
+            description:
+              "Install into .crush/plugins instead of the user-wide directory",
+          },
+          pluginForce,
+        ],
+      },
+      {
+        name: "update",
+        description: "Update one or all installed plugins",
+        args: {
+          ...installedPlugin,
+          name: "author/repo[@ref]",
+          description: "Installed repository; @ref switches the ref it follows",
+          isOptional: true,
+        },
+        options: [...pluginScope, pluginForce],
+      },
+      {
+        name: ["list", "ls"],
+        description: "List installed plugin repositories",
+        options: [...pluginScope, json],
+      },
+      {
+        name: ["uninstall", "rm", "remove"],
+        description: "Delete an installed plugin repository",
+        args: installedPlugin,
+        options: pluginScope,
+      },
+      {
+        name: "trust",
+        description: "Accept an install's files as they now stand",
+        args: installedPlugin,
+        options: pluginScope,
+      },
+    ],
   },
   {
     name: "projects",
@@ -238,6 +341,15 @@ const subcommands: Fig.Subcommand[] = [
     ],
   },
   {
+    name: "usage",
+    description: "Show the quota left on a provider's plan",
+    args: {
+      name: "provider",
+      description: "Provider with a declared usage endpoint; omit for all",
+      isOptional: true,
+    },
+  },
+  {
     name: "schema",
     description: "Generate JSON schema for configuration",
     hidden: true,
@@ -287,6 +399,7 @@ const completionSpec: Fig.Spec = {
       name: ["-D", "--data-dir"],
       description: "Custom crush data directory",
       isPersistent: true,
+      exclusiveOn: ["--clean"],
       args: { name: "dir", template: "folders" },
     },
     {
@@ -299,7 +412,24 @@ const completionSpec: Fig.Spec = {
       description:
         "Connect to a specific crush server host (for advanced users)",
       isPersistent: true,
+      exclusiveOn: ["--clean"],
       args: { name: "host", suggestions: ["http://", "tcp://", "unix://"] },
+    },
+    {
+      name: "--clean",
+      description:
+        "Start without reading any config, plugins, skills, context files, custom commands, or saved sessions",
+      isPersistent: true,
+      exclusiveOn: [
+        "-D",
+        "--data-dir",
+        "-H",
+        "--host",
+        "-s",
+        "--session",
+        "-C",
+        "--continue",
+      ],
     },
     {
       name: "--prompt",
@@ -320,6 +450,14 @@ const completionSpec: Fig.Spec = {
         "Skip permission prompts: -y blocks dangerous commands, -yy allows them too",
       isPersistent: true,
       isRepeatable: 2,
+      exclusiveOn: ["--normal"],
+    },
+    {
+      name: "--normal",
+      description:
+        "Ask before running commands that need permission, overriding a yolo or sysadmin default_mode",
+      isPersistent: true,
+      exclusiveOn: ["-y", "--yolo"],
     },
     {
       name: "--channels",

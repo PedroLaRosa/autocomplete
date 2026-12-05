@@ -1,4 +1,4 @@
-// create-next-app v16.4.6 (npm latest, 2026-11-19). Source: packages/create-next-app/index.ts at tag v16.4.6 (commander definition) cross-checked against the option list in the published npm tarball; read statically, binary not run.
+// create-next-app v16.5.0 (npm latest, 2026-12-04). Source: packages/create-next-app/index.ts at tag v16.5.0 (commander definition, diffed against v16.4.6: no option changes, the App Router prompt was dropped so App Router is always used unless --no-app) cross-checked against `--help` of the published 16.5.0 npm tarball.
 // The --no-* negations below are not printed by --help but are handled explicitly in index.ts (and printed by the CLI itself as alternatives).
 
 const completionSpec: Fig.Spec = {
@@ -61,7 +61,7 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "--app",
-      description: "Initialize as an App Router project",
+      description: "Initialize as an App Router project (default)",
     },
     {
       name: "--no-app",

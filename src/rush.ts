@@ -1,4 +1,4 @@
-// Rush v5.182.1 (npm @microsoft/rush "latest", published 2026-10-30; re-verified 2026-11-20).
+// Rush v5.182.1 (npm @microsoft/rush "latest", published 2026-10-30; re-verified 2026-12-04).
 // Source: command/flag tables from the CommandLineHelp snapshot of the 5.182.1 release commit of
 // microsoft/rushstack (libraries/rush-lib/src/cli), cross-checked against the parameter definitions
 // in the published @microsoft/rush-lib 5.182.1 bundle. Not run. Unreleased main-branch changes

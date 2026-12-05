@@ -1195,7 +1195,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--code",
           description:
-            "Path to the directory that contains the Web Function source code. This option is required when you create a Web Function unless you use ``--hello-world``. For an existing Web Function, omit this option to update configuration and reuse the deployed code. With ``--hello-world``, the default is ``./<name>``",
+            "Path to the directory that contains the Web Function source code. This option is required when you create a Web Function unless you use ``--hello-world``. When you create a Web Function and omit ``--runtime``, the command detects a Node.js or Python project from files such as ``package.json`` or ``requirements.txt``. For an existing Web Function, omit this option to update configuration and reuse the deployed code. With ``--hello-world``, the default is ``./<name>``",
           args: {
             name: "string",
           },
@@ -1203,7 +1203,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--hello-world",
           description:
-            "Create and deploy a minimal TypeScript starter that listens on port ``3000``. Set ``LOCAL_PORT`` to use a different port for local development. The starter uses ``nodejs24.x``. Only ``--name`` is required",
+            "Create and deploy a minimal starter application. By default, the starter is a TypeScript HTTP server on ``nodejs24.x`` that listens on port ``3000``. With ``--runtime python``, the starter is a Python WSGI application on ``python3.15``. Set ``LOCAL_PORT`` to use a different port for local development. Only ``--name`` is required",
         },
         {
           name: "--create",
@@ -1213,7 +1213,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--runtime",
           description:
-            "Runtime identifier for the Web Function. When you create a Web Function, the default is ``nodejs24.x``. When you update a Web Function, the command reuses its current runtime",
+            "Runtime for the Web Function. Specify a runtime identifier, such as ``nodejs24.x`` or ``python3.15``, or specify ``node`` or ``python`` to use the latest version of that runtime. When you create a Web Function and omit this option, the command detects a Python project from its files and otherwise uses ``nodejs24.x``. When you update a Web Function, the command reuses its current runtime",
           args: {
             name: "string",
           },
@@ -1221,7 +1221,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--entry-point",
           description:
-            "Path to the entry file, relative to ``--code``. The entry file must start the HTTP server. If you omit this option, the command checks the ``main`` and ``exports`` fields in ``package.json``, then checks common files such as ``index.js`` and ``server.js``. If the entry file is not ``index.js``, the command adds an ``index.js`` wrapper that imports it. To have the runtime load a file directly, set ``AWS_LAMBDA_NODEJS_ENTRYPOINT`` with ``--env`` instead. Do not use ``--entry-point`` and ``AWS_LAMBDA_NODEJS_ENTRYPOINT`` together",
+            "Entry point of the application, relative to ``--code``. For a Node.js runtime, specify the path to the entry file, which must start the HTTP server. If you omit this option, the command checks the ``main`` and ``exports`` fields in ``package.json``, then checks common files such as ``index.js`` and ``server.js``. If the entry file is not ``index.js``, the command adds an ``index.js`` wrapper that imports it. To have the runtime load a file directly, set ``AWS_LAMBDA_NODEJS_ENTRYPOINT`` with ``--env`` instead. For a Python runtime, specify the application object as ``module:object``, as you would for uvicorn or gunicorn (for example, ``app.main:app``), optionally prefixed with ``asgi:`` or ``wsgi:``, or specify the path to a ``.py`` file. If you omit this option, the command checks common modules such as ``main.py`` and ``app.py`` and Django projects. The default is ``main:app``. For another entry point, the command sets ``AWS_LAMBDA_PYTHON_ENTRYPOINT`` on the revision. Do not use ``--entry-point`` together with ``AWS_LAMBDA_NODEJS_ENTRYPOINT`` or ``AWS_LAMBDA_PYTHON_ENTRYPOINT``",
           args: {
             name: "string",
           },
@@ -1245,7 +1245,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--env",
           description:
-            "Environment variable in ``KEY=VALUE`` format. To specify multiple variables, repeat this option for each variable. For example, ``--env KEY1=VALUE1 --env KEY2=VALUE2``. For an existing Web Function, the command adds or replaces the specified keys and preserves other variables. To remove a variable, use ``--unset-env``. To select the file that the runtime loads, set ``AWS_LAMBDA_NODEJS_ENTRYPOINT`` with this option. Do not use ``AWS_LAMBDA_NODEJS_ENTRYPOINT`` with ``--entry-point``",
+            "Environment variable in ``KEY=VALUE`` format. To specify multiple variables, repeat this option for each variable. For example, ``--env KEY1=VALUE1 --env KEY2=VALUE2``. For an existing Web Function, the command adds or replaces the specified keys and preserves other variables. To remove a variable, use ``--unset-env``. To select the entry point that the runtime loads, set ``AWS_LAMBDA_NODEJS_ENTRYPOINT`` (Node.js) or ``AWS_LAMBDA_PYTHON_ENTRYPOINT`` (Python) with this option. Do not use these variables with ``--entry-point``",
           args: {
             name: "string",
           },

@@ -1,4 +1,4 @@
-// basename (macOS 15 BSD, `man basename` dated 2020-05-26, 2026-11-19). Source: apple-oss-distributions/shell_cmds tag shell_cmds-326 (2025-04-30 drop; basename/basename.1 and basename.c getopt "as:"); not a live run on macOS. Spec already matched upstream
+// basename shell_cmds-329 (apple-oss-distributions/shell_cmds latest tag, 2026-04-13 drop, `man basename` dated 2020-05-26, 2026-12-04). Source: basename/basename.1 and basename.c getopt "as:" at tag shell_cmds-329, identical to shell_cmds-326; not a live run on macOS. Spec already matched upstream
 const completionSpec: Fig.Spec = {
   name: "basename",
   description: "Return filename portion of pathname",

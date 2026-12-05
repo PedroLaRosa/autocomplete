@@ -199,7 +199,7 @@ const completionSpec: Fig.Spec = {
           description: "The firewall type associated with the resource",
           args: {
             name: "string",
-            suggestions: ["WAF", "SHIELD_ADVANCED"],
+            suggestions: ["WAF", "SHIELD_ADVANCED", "IGW_FIREWALL"],
           },
         },
         {
@@ -334,7 +334,7 @@ const completionSpec: Fig.Spec = {
           description: "The firewall type associated with the resource",
           args: {
             name: "string",
-            suggestions: ["WAF"],
+            suggestions: ["WAF", "IGW_FIREWALL"],
           },
         },
         {
@@ -496,6 +496,15 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--specialized-scope-type",
+          description:
+            "The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed",
+          args: {
+            name: "string",
+            suggestions: ["IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE"],
+          },
+        },
+        {
           name: "--is-published",
           description:
             "Specifies whether to publish the resource. When true, the resource is saved in published (ACTIVE) state. When false, it is saved as a draft (DRAFT). Default: true",
@@ -633,7 +642,7 @@ const completionSpec: Fig.Spec = {
           description: "The firewall type associated with the resource",
           args: {
             name: "string",
-            suggestions: ["WAF"],
+            suggestions: ["WAF", "IGW_FIREWALL"],
           },
         },
         {
@@ -988,7 +997,7 @@ const completionSpec: Fig.Spec = {
           description: "The firewall type of the rule",
           args: {
             name: "string",
-            suggestions: ["WAF"],
+            suggestions: ["WAF", "IGW_FIREWALL"],
           },
         },
         {
@@ -1613,6 +1622,94 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "list-entity-coverages",
+      description:
+        "Lists the protected resources that the specified Network Security Manager entity covers. You can filter the results to the resources owned by a single account and page through them. You must call this operation from the administrator account that owns the Network Security Manager entity",
+      options: [
+        {
+          name: "--entity-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the Network Security Manager entity to list covered resources for. The ARN must not include a :DRAFT qualifier",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--resource-owner-account-id",
+          description:
+            "Filters the results to the protected resources owned by the specified AWS account",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned nextToken value in a subsequent call",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--next-token",
+          description:
+            "The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "list-policies",
       description:
         "Lists the policies in the account. You can filter the results by status and page through them using maxResults and nextToken",
@@ -1708,6 +1805,95 @@ const completionSpec: Fig.Spec = {
           name: "--max-results",
           description:
             "The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned nextToken value in a subsequent call",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--next-token",
+          description:
+            "The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "list-protected-resource-coverages",
+      description:
+        "Lists the AWS Network Security Manager entities that cover the specified protected resource. You can filter the results by entity type and page through them. You must own the resource",
+      options: [
+        {
+          name: "--resource-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the protected resource to list coverage for. You must own the resource",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--entity-type",
+          description:
+            "Filters the results by the type of the entity that covers the resource. The only supported value is Policy",
+          args: {
+            name: "string",
+            suggestions: ["Rule", "Template", "Policy", "Deployment", "Scope"],
+          },
+        },
+        {
+          name: "--max-results",
+          description:
+            "The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned nextToken value in a subsequent call",
           args: {
             name: "integer",
           },
@@ -2403,6 +2589,15 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
             suggestions: ["ACTIVE", "DRAFT", "DISABLED"],
+          },
+        },
+        {
+          name: "--template-owner",
+          description:
+            "Specifies which templates to list. The default is CUSTOMER. Valid values:    CUSTOMER – Lists the templates in your account.    AWS – Lists the AWS managed templates",
+          args: {
+            name: "string",
+            suggestions: ["CUSTOMER", "AWS"],
           },
         },
         {

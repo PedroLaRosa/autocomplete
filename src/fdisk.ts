@@ -1,4 +1,4 @@
-// util-linux fdisk v2.42.4 (latest util-linux tag, 2026-11-19). Source: disk-utils/fdisk.c longopts/usage() and fdisk.8.adoc on master
+// util-linux fdisk v2.42.4 (latest util-linux tag, 2026-12-04). Source: disk-utils/fdisk.c longopts/usage() and fdisk.8.adoc on master
 // ponytail: macOS /usr/sbin/fdisk is the unrelated BSD MBR tool; this spec tracks util-linux
 
 const wipeModes: Fig.Arg = {

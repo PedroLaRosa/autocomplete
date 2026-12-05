@@ -1,5 +1,6 @@
-// Terraform v1.17.2 (latest stable per releases.hashicorp.com and git tags, checked 2026-11-20). Source: commands.go command table, Help() text of every
-// command and the flag parsers in internal/command/arguments/*.go, all read statically at tag v1.17.2 (binary not run).
+// Terraform v1.17.3 (latest stable per proxy.golang.org @latest and releases.hashicorp.com index.json, 2026-12-04). Source: commands.go command table,
+// Help() text of every command and the flag parsers in internal/command/arguments/*.go, read statically at tag v1.17.2 (binary not run); the v1.17.3
+// module source (proxy.golang.org zip) was diffed against v1.17.2 and differs only in go.mod/go.sum, .go-version, VERSION and CHANGELOG, so no CLI changes.
 // Left out: hidden commands (env, push, rpcapi), experimental-build-only commands/flags (cloud, test cleanup, state migrate, -allow-deferral,
 // pluggable state storage flags of init) and the "stacks" subcommands, which come from a plugin downloaded at runtime.
 // If you edit commands or options, please copy our changes on to the terragrunt spec

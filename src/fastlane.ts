@@ -1,4 +1,4 @@
-// fastlane v2.242.0 (RubyGems latest, 2026-11-19).
+// fastlane v2.242.0 (RubyGems latest, 2026-12-04).
 // Source: gem fastlane-2.242.0 unpacked and read statically (fastlane/lib/fastlane/commands_generator.rb) plus
 // commander 4.6.0 (global -h/-v options, `help` command). The fastlane binary was not run. Per-action flags are not covered.
 const completionSpec: Fig.Spec = {

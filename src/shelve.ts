@@ -1,4 +1,4 @@
-// Shelve CLI v5.3.0 (npm @shelve/cli latest, published 2026-08-17; synced 2026-11-19).
+// Shelve CLI v5.3.0 (npm @shelve/cli latest, published 2026-08-17; synced 2026-12-04).
 // Source: HugoRCD/shelve packages/cli (src/index.ts, src/commands/*.ts, citty arg definitions)
 // and apps/lp/content/docs/3.cli + skills/shelve/cli-commands.md, read statically (CLI not executed).
 // The 5.x CLI has no subcommand/option aliases other than -q and -y; the old c/init/pl/ps/g/cf/-n/-e aliases were removed.

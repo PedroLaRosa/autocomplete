@@ -1,4 +1,4 @@
-// ykman (YubiKey Manager CLI) v5.9.2 (PyPI yubikey-manager, latest stable on 2026-11-19; 6.0.0b0 is only a pre-release and was not used). Source: pip-installed yubikey-manager 5.9.2, `ykman --full-help` walked recursively for every command, plus ykman/_cli/*.py for hidden items and enum values.
+// ykman (YubiKey Manager CLI) v5.9.2 (PyPI yubikey-manager, latest stable on 2026-12-04; 6.0.0b0 is only a pre-release and was not used). Source: pip-installed yubikey-manager 5.9.2, `ykman --full-help` walked recursively for every command, plus ykman/_cli/*.py for hidden items and enum values.
 // pyscard was stubbed to run the help output without a YubiKey, so nothing was exercised against a device.
 // Hidden in 5.9.2 and marked hidden here: `apdu`, `sd` (Security Domain), the root --scp-sd / --scp-oce options and `hsmauth access change-management-key`.
 

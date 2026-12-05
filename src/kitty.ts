@@ -1,6 +1,7 @@
-// kitty v0.51.0 (git tag v0.51.0 and Homebrew cask, 2026-11-20). Source: static read of the v0.51.0 source tree, no kitty
-// binary was run: option specs in kitty/simple_cli_definitions.py (kitty options), kitty/remote_control.py and kitty/rc/*.py
-// (kitty @), kitty/entry_points.py (+ entry points) and kittens/*/main.py plus the Go entry points (kittens).
+// kitty v0.51.1 (Homebrew cask, git tag v0.51.1 and docs/changelog.rst, 2026-12-04). Source: static read of the v0.51.0
+// source tree, re-diffed against the v0.51.1 tag (no CLI changes) and the v0.51.1 kitty/rc listing, no kitty binary was run:
+// option specs in kitty/simple_cli_definitions.py (kitty options), kitty/remote_control.py and kitty/rc/*.py (kitty @),
+// kitty/launch.py, kitty/entry_points.py (+ entry points), kittens/*/main.py and tools/cmd/tool/main.go (kittens).
 // Builtin kittens run as `kitten <name>` in 0.51 (kitty +kitten only finds custom kittens); they stay under +kitten as in
 // kitty's own generated completion. Not covered: the separate kitten binary, internal pager kitten, hidden __*__ commands.
 

@@ -1,7 +1,7 @@
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -50,7 +50,7 @@ const optAsync3: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -59,6 +59,11 @@ const optBillingProject: Fig.Option = {
 
 const optClearLabels: Fig.Option = {
   name: "--clear-labels",
+  description: "Clear labels value and set to empty map",
+};
+
+const optClearLabels2: Fig.Option = {
+  name: "--clear-labels",
   description:
     "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
 };
@@ -66,7 +71,7 @@ const optClearLabels: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -101,6 +106,29 @@ const optDestination: Fig.Option = {
   },
 };
 
+const optDirection: Fig.Option = {
+  name: "--direction",
+  description:
+    "Direction of traffic that will be checked for files to submit to WildFire. _DIRECTION_ must be one of: *UPLOAD*, *DOWNLOAD*, *BOTH*",
+  priority: 100,
+  args: {
+    name: "DIRECTION",
+    description: "String",
+    suggestions: ["UPLOAD", "DOWNLOAD", "BOTH"],
+  },
+};
+
+const optEndpoint: Fig.Option = {
+  name: "--endpoint",
+  description:
+    "ID of the endpoint or fully qualified identifier for the endpoint",
+  priority: 100,
+  args: {
+    name: "ENDPOINT",
+    description: "String",
+  },
+};
+
 const optFilter: Fig.Option = {
   name: "--filter",
   description:
@@ -125,7 +153,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -154,7 +182,7 @@ const optGatewaySecurityPolicy: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -173,6 +201,7 @@ const optItems: Fig.Option = {
 const optLabels: Fig.Option = {
   name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -184,6 +213,22 @@ const optLabels2: Fig.Option = {
   description: "List of label KEY=VALUE pairs to add",
   args: {
     name: "KEY=VALUE",
+  },
+};
+
+const optLabels3: Fig.Option = {
+  name: "--labels",
+  description: "Labels as key value pairs",
+  args: {
+    name: "LABELS",
+  },
+};
+
+const optLabels4: Fig.Option = {
+  name: "--labels",
+  description: "Set labels to new value. Labels as key value pairs",
+  args: {
+    name: "LABELS",
   },
 };
 
@@ -343,6 +388,42 @@ const optLocation16: Fig.Option = {
   },
 };
 
+const optLocation17: Fig.Option = {
+  name: "--location",
+  description: "The location id of the mirroringEndpoint resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation18: Fig.Option = {
+  name: "--location",
+  description: "The location id of the ullMirroringCollector resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation19: Fig.Option = {
+  name: "--location",
+  description: "The location id of the ullMirroringCollectorRule resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
+const optLocation20: Fig.Option = {
+  name: "--location",
+  description: "The location id of the ullMirroringEngine resource",
+  args: {
+    name: "LOCATION",
+    description: "String",
+  },
+};
+
 const optLogHttp: Fig.Option = {
   name: "--log-http",
   description:
@@ -378,6 +459,12 @@ const optNoAsync: Fig.Option = {
 
 const optNoClearLabels: Fig.Option = {
   name: "--no-clear-labels",
+  description: "Clear labels value and set to empty map",
+  hidden: true,
+};
+
+const optNoClearLabels2: Fig.Option = {
+  name: "--no-clear-labels",
   description:
     "Remove all labels. If `--update-labels` is also specified then `--clear-labels` is applied first",
   hidden: true,
@@ -401,7 +488,7 @@ const optOrganization: Fig.Option = {
 
 const optOrganization2: Fig.Option = {
   name: "--organization",
-  description: "Organization ID of the firewall endpoint",
+  description: "Organization ID of the endpoint",
   args: {
     name: "ORGANIZATION",
     description: "String",
@@ -410,7 +497,7 @@ const optOrganization2: Fig.Option = {
 
 const optOrganization3: Fig.Option = {
   name: "--organization",
-  description: "Organization ID of the location",
+  description: "Organization ID of the firewall endpoint",
   args: {
     name: "ORGANIZATION",
     description: "String",
@@ -419,7 +506,7 @@ const optOrganization3: Fig.Option = {
 
 const optOrganization4: Fig.Option = {
   name: "--organization",
-  description: "Organization ID to which the changes should apply",
+  description: "Organization ID of the location",
   args: {
     name: "ORGANIZATION",
     description: "String",
@@ -427,6 +514,15 @@ const optOrganization4: Fig.Option = {
 };
 
 const optOrganization5: Fig.Option = {
+  name: "--organization",
+  description: "Organization ID to which the changes should apply",
+  args: {
+    name: "ORGANIZATION",
+    description: "String",
+  },
+};
+
+const optOrganization6: Fig.Option = {
   name: "--organization",
   description: "Organization number",
   args: {
@@ -473,10 +569,50 @@ const optQuiet: Fig.Option = {
 const optRemoveLabels: Fig.Option = {
   name: "--remove-labels",
   description:
+    "Remove existing value from map labels. Sets `remove_labels` value",
+  args: {
+    name: "REMOVE_LABELS",
+    description: "Dict",
+  },
+};
+
+const optRemoveLabels2: Fig.Option = {
+  name: "--remove-labels",
+  description:
     "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
+  },
+};
+
+const optRequestId: Fig.Option = {
+  name: "--request-id",
+  description: "An optional request ID to identify requests",
+  args: {
+    name: "REQUEST_ID",
+    description: "String",
+  },
+};
+
+const optRequestId2: Fig.Option = {
+  name: "--request-id",
+  description:
+    "An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request",
+  args: {
+    name: "REQUEST_ID",
+    description: "String",
+  },
+};
+
+const optRequestId3: Fig.Option = {
+  name: "--request-id",
+  description:
+    "An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request",
+  args: {
+    name: "REQUEST_ID",
+    description: "String",
   },
 };
 
@@ -530,13 +666,33 @@ const optTraceToken: Fig.Option = {
   },
 };
 
+const optUllMirroringCollector: Fig.Option = {
+  name: "--ull-mirroring-collector",
+  description:
+    "The ullMirroringCollector id of the ullMirroringCollectorRule resource",
+  args: {
+    name: "ULL_MIRRORING_COLLECTOR",
+    description: "String",
+  },
+};
+
 const optUpdateLabels: Fig.Option = {
   name: "--update-labels",
   description:
     "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
+  },
+};
+
+const optUpdateLabels2: Fig.Option = {
+  name: "--update-labels",
+  description:
+    "Update labels value or add key value pair. Labels as key value pairs",
+  args: {
+    name: "UPDATE_LABELS",
   },
 };
 
@@ -555,7 +711,7 @@ const optUserOutputEnabled: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
@@ -565,7 +721,7 @@ const optVerbosity: Fig.Option = {
 
 const optZone: Fig.Option = {
   name: "--zone",
-  description: "Zone of the firewall endpoint association",
+  description: "Zone of the endpoint",
   args: {
     name: "ZONE",
     description: "String",
@@ -573,6 +729,15 @@ const optZone: Fig.Option = {
 };
 
 const optZone2: Fig.Option = {
+  name: "--zone",
+  description: "Zone of the firewall endpoint association",
+  args: {
+    name: "ZONE",
+    description: "String",
+  },
+};
+
+const optZone3: Fig.Option = {
   name: "--zone",
   description: "Zone of the firewall endpoint",
   args: {
@@ -908,7 +1073,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             {
               name: "--description",
@@ -930,11 +1095,11 @@ const completionSpec: Fig.Spec = {
             optLocation15,
             optLogHttp,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             optProject,
             optPurpose,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -1858,10 +2023,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "Clear excluded_networks value and set to empty list",
             },
-            {
-              name: "--clear-labels",
-              description: "Clear labels value and set to empty map",
-            },
+            optClearLabels,
             optConfiguration,
             {
               name: "--excluded-networks",
@@ -1897,11 +2059,7 @@ const completionSpec: Fig.Spec = {
                 "Clear excluded_networks value and set to empty list",
               hidden: true,
             },
-            {
-              name: "--no-clear-labels",
-              description: "Clear labels value and set to empty map",
-              hidden: true,
-            },
+            optNoClearLabels,
             optProject,
             {
               name: "--provider",
@@ -1923,15 +2081,7 @@ const completionSpec: Fig.Spec = {
                 description: "List",
               },
             },
-            {
-              name: "--remove-labels",
-              description:
-                "Remove existing value from map labels. Sets `remove_labels` value",
-              args: {
-                name: "REMOVE_LABELS",
-                description: "Dict",
-              },
-            },
+            optRemoveLabels,
             optTraceToken,
             {
               name: "--update-labels",
@@ -2017,7 +2167,7 @@ const completionSpec: Fig.Spec = {
             optMaxWait,
             optNetwork,
             optNoAsync,
-            optOrganization4,
+            optOrganization5,
             optProject,
             optQuiet,
             {
@@ -2050,7 +2200,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone,
+            optZone2,
           ],
           args: {
             name: "ASSOCIATION_ID",
@@ -2085,7 +2235,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone,
+            optZone2,
           ],
           args: {
             name: "FIREWALL_ENDPOINT_ASSOCIATION",
@@ -2116,7 +2266,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone,
+            optZone2,
           ],
           args: {
             name: "FIREWALL_ENDPOINT_ASSOCIATION",
@@ -2153,7 +2303,7 @@ const completionSpec: Fig.Spec = {
             optUri,
             optUserOutputEnabled,
             optVerbosity,
-            optZone,
+            optZone2,
           ],
         },
         {
@@ -2164,7 +2314,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             {
               name: "--disabled",
@@ -2183,7 +2333,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             {
               name: "--no-disabled",
               description:
@@ -2196,7 +2346,7 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             {
               name: "--tls-inspection-policy",
               description:
@@ -2228,7 +2378,7 @@ const completionSpec: Fig.Spec = {
             optUpdateLabels,
             optUserOutputEnabled,
             optVerbosity,
-            optZone,
+            optZone2,
           ],
           args: {
             name: "FIREWALL_ENDPOINT_ASSOCIATION",
@@ -2269,12 +2419,45 @@ const completionSpec: Fig.Spec = {
             optAccessTokenFile,
             optAccount,
             optAsync3,
+            {
+              name: "--billing-project",
+              description:
+                "The Google Cloud project ID to use for API enablement check, quota, and endpoint uptime billing. Overrides the default *billing/quota_project* property value for this command invocation",
+              args: {
+                name: "BILLING_PROJECT",
+                description: "String",
+              },
+            },
+            {
+              name: "--block-partial-http",
+              description:
+                "Block HTTP partial responses. Defaults to false. Use `--block-partial-http` to enable. To disable, use `--no-block-partial-http`",
+            },
             optConfiguration,
+            {
+              name: "--content-cloud-region",
+              description:
+                "The content cloud region the endpoint will use. Defaults to the nearest available region",
+              args: {
+                name: "CONTENT_CLOUD_REGION",
+                description: "String",
+              },
+            },
             optDescription2,
             {
               name: "--enable-jumbo-frames",
               description:
                 "Enable jumbo frames for the firewall endpoint. To disable jumbo frames, use --no-enable-jumbo-frames",
+            },
+            {
+              name: "--enable-wildfire",
+              description:
+                "Enable WildFire functionality on the endpoint. Use --enable-wildfire to enable. To disable, use --no-enable-wildfire",
+            },
+            {
+              name: "--enable-wildfire-analysis-logging",
+              description:
+                "Enable WildFire inline cloud analysis submission timeout logging. This is enabled by default. Use `--no-enable-wildfire-analysis-logging` to disable",
             },
             optFlagsFile,
             optFlatten,
@@ -2284,24 +2467,126 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--kms-key",
+              description:
+                "ID of the key or fully qualified identifier for the key",
+              hidden: true,
+              args: {
+                name: "KMS_KEY",
+              },
+            },
+            {
+              name: "--kms-keyring",
+              description: "The KMS keyring of the key",
+              hidden: true,
+              args: {
+                name: "KMS_KEYRING",
+                description: "String",
+              },
+            },
+            {
+              name: "--kms-location",
+              description:
+                "The Google Cloud location for the key. Defaults to the region derived from the endpoint --zone to satisfy Cloud NGFW Enterprise regional co-location requirements",
+              hidden: true,
+              args: {
+                name: "KMS_LOCATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--kms-project",
+              description: "The Google Cloud project for the key",
+              hidden: true,
+              args: {
+                name: "KMS_PROJECT",
+                description: "String",
+              },
+            },
             optLabels,
             optLocation3,
             optLogHttp,
             optMaxWait,
             optNoAsync,
             {
+              name: "--no-block-partial-http",
+              description:
+                "Block HTTP partial responses. Defaults to false. Use `--block-partial-http` to enable. To disable, use `--no-block-partial-http`",
+              hidden: true,
+            },
+            {
               name: "--no-enable-jumbo-frames",
               description:
                 "Enable jumbo frames for the firewall endpoint. To disable jumbo frames, use --no-enable-jumbo-frames",
               hidden: true,
             },
-            optOrganization2,
+            {
+              name: "--no-enable-wildfire",
+              description:
+                "Enable WildFire functionality on the endpoint. Use --enable-wildfire to enable. To disable, use --no-enable-wildfire",
+              hidden: true,
+            },
+            {
+              name: "--no-enable-wildfire-analysis-logging",
+              description:
+                "Enable WildFire inline cloud analysis submission timeout logging. This is enabled by default. Use `--no-enable-wildfire-analysis-logging` to disable",
+              hidden: true,
+            },
+            optOrganization3,
             optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone2,
+            {
+              name: "--wildfire-analysis-action",
+              description:
+                "The action to take on WildFire inline cloud analysis timeout. _WILDFIRE_ANALYSIS_ACTION_ must be one of: *ALLOW*, *DENY*",
+              args: {
+                name: "WILDFIRE_ANALYSIS_ACTION",
+                description: "String",
+                suggestions: ["ALLOW", "DENY"],
+              },
+            },
+            {
+              name: "--wildfire-analysis-timeout",
+              description:
+                "The timeout (in milliseconds) on a file being held while WildFire inline cloud analysis is performed",
+              args: {
+                name: "WILDFIRE_ANALYSIS_TIMEOUT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--wildfire-lookup-action",
+              description:
+                "The action to take on WildFire real time signature lookup timeout. _WILDFIRE_LOOKUP_ACTION_ must be one of: *ALLOW*, *DENY*",
+              args: {
+                name: "WILDFIRE_LOOKUP_ACTION",
+                description: "String",
+                suggestions: ["ALLOW", "DENY"],
+              },
+            },
+            {
+              name: "--wildfire-lookup-timeout",
+              description:
+                "The timeout (in milliseconds) to hold a file while the WildFire real time signature cloud performs a signature lookup",
+              args: {
+                name: "WILDFIRE_LOOKUP_TIMEOUT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--wildfire-region",
+              description:
+                "The region WildFire submissions from this endpoint will be sent to for analysis by WildFire. Defaults to the nearest available region",
+              args: {
+                name: "WILDFIRE_REGION",
+                description: "String",
+              },
+            },
+            optZone3,
           ],
           args: {
             name: "FIREWALL_ENDPOINT",
@@ -2330,13 +2615,13 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optOrganization2,
+            optOrganization3,
             optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone2,
+            optZone3,
           ],
           args: {
             name: "FIREWALL_ENDPOINT",
@@ -2362,13 +2647,13 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation3,
             optLogHttp,
-            optOrganization2,
+            optOrganization3,
             optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
-            optZone2,
+            optZone3,
           ],
           args: {
             name: "FIREWALL_ENDPOINT",
@@ -2413,7 +2698,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
-            optProject,
+            {
+              name: "--project",
+              description: "The project for a list operation",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -2438,9 +2730,33 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            {
+              name: "--block-partial-http",
+              description:
+                "Block HTTP partial responses. Defaults to false. Use `--block-partial-http` to enable. To disable, use `--no-block-partial-http`",
+            },
+            optClearLabels2,
             optConfiguration,
+            {
+              name: "--content-cloud-region",
+              description:
+                "The content cloud region the endpoint will use. Defaults to the nearest available region",
+              args: {
+                name: "CONTENT_CLOUD_REGION",
+                description: "String",
+              },
+            },
             optDescription2,
+            {
+              name: "--enable-wildfire",
+              description:
+                "Enable WildFire functionality on the endpoint. Use --enable-wildfire to enable. To disable, use --no-enable-wildfire",
+            },
+            {
+              name: "--enable-wildfire-analysis-logging",
+              description:
+                "Enable WildFire inline cloud analysis submission timeout logging. This is enabled by default. Use `--no-enable-wildfire-analysis-logging` to disable",
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -2453,11 +2769,29 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
-            optOrganization2,
+            {
+              name: "--no-block-partial-http",
+              description:
+                "Block HTTP partial responses. Defaults to false. Use `--block-partial-http` to enable. To disable, use `--no-block-partial-http`",
+              hidden: true,
+            },
+            optNoClearLabels2,
+            {
+              name: "--no-enable-wildfire",
+              description:
+                "Enable WildFire functionality on the endpoint. Use --enable-wildfire to enable. To disable, use --no-enable-wildfire",
+              hidden: true,
+            },
+            {
+              name: "--no-enable-wildfire-analysis-logging",
+              description:
+                "Enable WildFire inline cloud analysis submission timeout logging. This is enabled by default. Use `--no-enable-wildfire-analysis-logging` to disable",
+              hidden: true,
+            },
+            optOrganization3,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             {
               name: "--update-billing-project",
@@ -2471,13 +2805,209 @@ const completionSpec: Fig.Spec = {
             optUpdateLabels,
             optUserOutputEnabled,
             optVerbosity,
-            optZone2,
+            {
+              name: "--wildfire-analysis-action",
+              description:
+                "The action to take on WildFire inline cloud analysis timeout. _WILDFIRE_ANALYSIS_ACTION_ must be one of: *ALLOW*, *DENY*",
+              args: {
+                name: "WILDFIRE_ANALYSIS_ACTION",
+                description: "String",
+                suggestions: ["ALLOW", "DENY"],
+              },
+            },
+            {
+              name: "--wildfire-analysis-timeout",
+              description:
+                "The timeout (in milliseconds) on a file being held while WildFire inline cloud analysis is performed",
+              args: {
+                name: "WILDFIRE_ANALYSIS_TIMEOUT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--wildfire-lookup-action",
+              description:
+                "The action to take on WildFire real time signature lookup timeout. _WILDFIRE_LOOKUP_ACTION_ must be one of: *ALLOW*, *DENY*",
+              args: {
+                name: "WILDFIRE_LOOKUP_ACTION",
+                description: "String",
+                suggestions: ["ALLOW", "DENY"],
+              },
+            },
+            {
+              name: "--wildfire-lookup-timeout",
+              description:
+                "The timeout (in milliseconds) to hold a file while the WildFire real time signature cloud performs a signature lookup",
+              args: {
+                name: "WILDFIRE_LOOKUP_TIMEOUT",
+                description: "Int",
+              },
+            },
+            {
+              name: "--wildfire-region",
+              description:
+                "The region WildFire submissions from this endpoint will be sent to for analysis by WildFire. Defaults to the nearest available region",
+              args: {
+                name: "WILDFIRE_REGION",
+                description: "String",
+              },
+            },
+            optZone3,
           ],
           args: {
             name: "FIREWALL_ENDPOINT",
             description:
               "ID of the firewall endpoint or fully qualified identifier for the firewall endpoint",
           },
+        },
+        {
+          name: "wildfire-verdict-change-requests",
+          description: "Manage WildFire Verdict Change Requests",
+          subcommands: [
+            {
+              name: "create",
+              description: "Create a WildFire Verdict Change Request",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                {
+                  name: "--comment",
+                  description:
+                    "The comment to be added to the verdict change request. Max length 2048 characters",
+                  priority: 100,
+                  args: {
+                    name: "COMMENT",
+                    description: "String",
+                  },
+                },
+                optConfiguration,
+                optEndpoint,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--hash",
+                  description:
+                    "The hash of the file to submit a verdict change request for",
+                  priority: 100,
+                  args: {
+                    name: "HASH",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation3,
+                optLogHttp,
+                optOrganization2,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--verdict",
+                  description: "The verdict being requested for the file",
+                  priority: 100,
+                  args: {
+                    name: "VERDICT",
+                    description: "String",
+                  },
+                },
+                optZone,
+              ],
+            },
+            {
+              name: "get",
+              description: "Get a WildFire Verdict Change Request",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optEndpoint,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation3,
+                optLogHttp,
+                optOrganization2,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                optZone,
+              ],
+              args: {
+                name: "NAME",
+                description: "Name of the verdict change request to get",
+              },
+            },
+            {
+              name: "list",
+              description: "List WildFire Verdict Change Requests",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optEndpoint,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLocation3,
+                optLogHttp,
+                optNoUri,
+                optOrganization2,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+                optZone,
+              ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
         },
       ],
       options: [
@@ -2969,7 +3499,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             {
               name: "--description",
@@ -2991,10 +3521,10 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -3212,7 +3742,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             {
               name: "--description",
@@ -3234,10 +3764,10 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -3430,7 +3960,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             optFlagsFile,
             optFlatten,
@@ -3444,10 +3974,10 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -3648,7 +4178,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             optDescription2,
             optFlagsFile,
@@ -3663,10 +4193,10 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -3849,7 +4379,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             {
               name: "--description",
@@ -3871,10 +4401,10 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -4092,7 +4622,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             {
               name: "--description",
@@ -4114,10 +4644,10 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -4310,7 +4840,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             optFlagsFile,
             optFlatten,
@@ -4324,10 +4854,10 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -4528,7 +5058,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             optDescription2,
             optFlagsFile,
@@ -4543,10 +5073,10 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optMaxWait,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -4556,6 +5086,408 @@ const completionSpec: Fig.Spec = {
             name: "MIRRORING_ENDPOINT_GROUP",
             description:
               "ID of the mirroring endpoint group or fully qualified identifier for the mirroring endpoint group",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "mirroring-endpoints",
+      description: "Manage Mirroring Endpoint resources",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create mirroringEndpoints",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--description",
+              description:
+                "User-provided description of the endpoint. Used as additional context for the endpoint",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Labels are key/value pairs that help to organize and filter resources",
+              args: {
+                name: "LABELS",
+              },
+            },
+            {
+              name: "--location",
+              description:
+                "For resources [mirroring-endpoint-group, mirroring_endpoint], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            {
+              name: "--mirroring-endpoint-group",
+              description:
+                "ID of the mirroringEndpointGroup or fully qualified identifier for the mirroringEndpointGroup",
+              priority: 100,
+              args: {
+                name: "MIRRORING_ENDPOINT_GROUP",
+                description: "String",
+              },
+            },
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRequestId3,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "MIRRORING_ENDPOINT",
+            description:
+              "ID of the mirroringEndpoint or fully qualified identifier for the mirroringEndpoint",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete mirroringEndpoints",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation17,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRequestId2,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "MIRRORING_ENDPOINT",
+            description:
+              "ID of the mirroringEndpoint or fully qualified identifier for the mirroringEndpoint",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe mirroringEndpoints",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation17,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "MIRRORING_ENDPOINT",
+            description:
+              "ID of the mirroringEndpoint or fully qualified identifier for the mirroringEndpoint",
+          },
+        },
+        {
+          name: "list",
+          description: "List mirroringEndpoints",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update mirroringEndpoints",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            {
+              name: "--description",
+              description:
+                "User-provided description of the endpoint. Used as additional context for the endpoint",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            {
+              name: "--labels",
+              description:
+                "Set labels to new value. Labels are key/value pairs that help to organize and filter resources",
+              args: {
+                name: "LABELS",
+              },
+            },
+            optLocation17,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId3,
+            optTraceToken,
+            {
+              name: "--update-labels",
+              description:
+                "Update labels value or add key value pair. Labels are key/value pairs that help to organize and filter resources",
+              args: {
+                name: "UPDATE_LABELS",
+              },
+            },
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "MIRRORING_ENDPOINT",
+            description:
+              "ID of the mirroringEndpoint or fully qualified identifier for the mirroringEndpoint",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "operations",
+      description: "Manage Network Security Operations",
+      subcommands: [
+        {
+          name: "cancel",
+          description: "Cancel a Network Security long running operation",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation15,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "OPERATION",
+            description:
+              "ID of the operation or fully qualified identifier for the operation",
+          },
+        },
+        {
+          name: "describe",
+          description:
+            "Show details of a Network Security long running operation",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation15,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "OPERATION",
+            description:
+              "ID of the operation or fully qualified identifier for the operation",
+          },
+        },
+        {
+          name: "list",
+          description: "List all Network Security long running operations",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "wait",
+          description: "Poll a Network Security long running operation",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation15,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "OPERATION",
+            description:
+              "ID of the operation or fully qualified identifier for the operation",
           },
         },
       ],
@@ -4612,7 +5544,7 @@ const completionSpec: Fig.Spec = {
             optLocation15,
             optLogHttp,
             optNoAsync,
-            optOrganization5,
+            optOrganization6,
             optProject,
             optQuiet,
             optTraceToken,
@@ -4645,7 +5577,7 @@ const completionSpec: Fig.Spec = {
             optLocation15,
             optLogHttp,
             optNoAsync,
-            optOrganization5,
+            optOrganization6,
             optProject,
             optQuiet,
             {
@@ -4705,7 +5637,7 @@ const completionSpec: Fig.Spec = {
             optLocation15,
             optLogHttp,
             optNoAsync,
-            optOrganization5,
+            optOrganization6,
             optProject,
             optPurpose,
             optQuiet,
@@ -4749,7 +5681,7 @@ const completionSpec: Fig.Spec = {
             optLocation15,
             optLogHttp,
             optNoAsync,
-            optOrganization5,
+            optOrganization6,
             optProject,
             optQuiet,
             optTraceToken,
@@ -4780,7 +5712,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation15,
             optLogHttp,
-            optOrganization5,
+            optOrganization6,
             optProject,
             optQuiet,
             optTraceToken,
@@ -4814,7 +5746,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optNoUri,
-            optOrganization5,
+            optOrganization6,
             optPageSize,
             optProject,
             optQuiet,
@@ -4846,7 +5778,7 @@ const completionSpec: Fig.Spec = {
             optLocation15,
             optLogHttp,
             optNoUri,
-            optOrganization5,
+            optOrganization6,
             optPageSize,
             optProject,
             optQuiet,
@@ -4890,7 +5822,7 @@ const completionSpec: Fig.Spec = {
             optLocation15,
             optLogHttp,
             optNoAsync,
-            optOrganization5,
+            optOrganization6,
             optProject,
             optQuiet,
             optTraceToken,
@@ -4911,7 +5843,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             optConfiguration,
             {
               name: "--description",
@@ -4933,12 +5865,12 @@ const completionSpec: Fig.Spec = {
             optLocation15,
             optLogHttp,
             optNoAsync,
-            optNoClearLabels,
-            optOrganization5,
+            optNoClearLabels2,
+            optOrganization6,
             optProject,
             optPurpose,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             optTraceToken,
             optUpdateLabels,
             optUserOutputEnabled,
@@ -5366,6 +6298,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--custom-intercept-profile-project",
+              description: "Project ID of the custom_intercept_profile",
+              args: {
+                name: "CUSTOM_INTERCEPT_PROFILE_PROJECT",
+                description: "String",
+              },
+            },
+            {
               name: "--custom-mirroring-profile",
               description:
                 "ID of the custom_mirroring_profile or fully qualified identifier for the custom_mirroring_profile",
@@ -5389,6 +6329,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization ID of the Security Profile",
               args: {
                 name: "CUSTOM_MIRRORING_PROFILE_ORGANIZATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--custom-mirroring-profile-project",
+              description: "Project ID of the custom_mirroring_profile",
+              args: {
+                name: "CUSTOM_MIRRORING_PROFILE_PROJECT",
                 description: "String",
               },
             },
@@ -5460,6 +6408,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--threat-prevention-profile-project",
+              description: "Project ID of the threat_prevention_profile",
+              args: {
+                name: "THREAT_PREVENTION_PROFILE_PROJECT",
+                description: "String",
+              },
+            },
             optTraceToken,
             {
               name: "--url-filtering-profile",
@@ -5488,8 +6444,51 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--url-filtering-profile-project",
+              description: "Project ID of the url_filtering_profile",
+              args: {
+                name: "URL_FILTERING_PROFILE_PROJECT",
+                description: "String",
+              },
+            },
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--wildfire-analysis-profile",
+              description:
+                "ID of the wildfire_analysis_profile or fully qualified identifier for the wildfire_analysis_profile",
+              priority: 100,
+              args: {
+                name: "WILDFIRE_ANALYSIS_PROFILE",
+                description: "String",
+              },
+            },
+            {
+              name: "--wildfire-analysis-profile-location",
+              description:
+                "Location of the wildfire_analysis_profile. NOTE: Only `global` security profiles are supported",
+              args: {
+                name: "WILDFIRE_ANALYSIS_PROFILE_LOCATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--wildfire-analysis-profile-organization",
+              description: "Organization ID of the Security Profile",
+              args: {
+                name: "WILDFIRE_ANALYSIS_PROFILE_ORGANIZATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--wildfire-analysis-profile-project",
+              description: "Project ID of the wildfire_analysis_profile",
+              args: {
+                name: "WILDFIRE_ANALYSIS_PROFILE_PROJECT",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "SECURITY_PROFILE_GROUP",
@@ -5582,7 +6581,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optNoUri,
-            optOrganization3,
+            optOrganization4,
             optPageSize,
             optProject,
             optQuiet,
@@ -5601,7 +6600,7 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync2,
             optBillingProject,
-            optClearLabels,
+            optClearLabels2,
             {
               name: "--clear-threat-prevention-profile",
               description: "Clear the threat-prevention-profile field",
@@ -5609,6 +6608,10 @@ const completionSpec: Fig.Spec = {
             {
               name: "--clear-url-filtering-profile",
               description: "Clear the url-filtering-profile field",
+            },
+            {
+              name: "--clear-wildfire-analysis-profile",
+              description: "Clear the wildfire-analysis-profile field",
             },
             optConfiguration,
             {
@@ -5630,7 +6633,7 @@ const completionSpec: Fig.Spec = {
             optLocation14,
             optLogHttp,
             optNoAsync,
-            optNoClearLabels,
+            optNoClearLabels2,
             {
               name: "--no-clear-threat-prevention-profile",
               description: "Clear the threat-prevention-profile field",
@@ -5641,10 +6644,15 @@ const completionSpec: Fig.Spec = {
               description: "Clear the url-filtering-profile field",
               hidden: true,
             },
+            {
+              name: "--no-clear-wildfire-analysis-profile",
+              description: "Clear the wildfire-analysis-profile field",
+              hidden: true,
+            },
             optOrganization,
             optProject,
             optQuiet,
-            optRemoveLabels,
+            optRemoveLabels2,
             {
               name: "--security-profile-location",
               description: "Flag to preserve backward compatibility",
@@ -5690,6 +6698,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--threat-prevention-profile-project",
+              description: "Project ID of the threat_prevention_profile",
+              args: {
+                name: "THREAT_PREVENTION_PROFILE_PROJECT",
+                description: "String",
+              },
+            },
             optTraceToken,
             optUpdateLabels,
             {
@@ -5719,8 +6735,51 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--url-filtering-profile-project",
+              description: "Project ID of the url_filtering_profile",
+              args: {
+                name: "URL_FILTERING_PROFILE_PROJECT",
+                description: "String",
+              },
+            },
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--wildfire-analysis-profile",
+              description:
+                "ID of the wildfire_analysis_profile or fully qualified identifier for the wildfire_analysis_profile",
+              priority: 100,
+              args: {
+                name: "WILDFIRE_ANALYSIS_PROFILE",
+                description: "String",
+              },
+            },
+            {
+              name: "--wildfire-analysis-profile-location",
+              description:
+                "Location of the wildfire_analysis_profile. NOTE: Only `global` security profiles are supported",
+              args: {
+                name: "WILDFIRE_ANALYSIS_PROFILE_LOCATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--wildfire-analysis-profile-organization",
+              description: "Organization ID of the Security Profile",
+              args: {
+                name: "WILDFIRE_ANALYSIS_PROFILE_ORGANIZATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--wildfire-analysis-profile-project",
+              description: "Project ID of the wildfire_analysis_profile",
+              args: {
+                name: "WILDFIRE_ANALYSIS_PROFILE_PROJECT",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "SECURITY_PROFILE_GROUP",
@@ -5806,7 +6865,7 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -5839,7 +6898,7 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -5870,7 +6929,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation13,
                 optLogHttp,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -5904,7 +6963,7 @@ const completionSpec: Fig.Spec = {
                 optLocation,
                 optLogHttp,
                 optNoUri,
-                optOrganization3,
+                optOrganization4,
                 optPageSize,
                 optProject,
                 optQuiet,
@@ -5923,7 +6982,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optAsync2,
                 optBillingProject,
-                optClearLabels,
+                optClearLabels2,
                 optConfiguration,
                 optDescription,
                 optFlagsFile,
@@ -5937,11 +6996,11 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optNoClearLabels,
-                optOrganization4,
+                optNoClearLabels2,
+                optOrganization5,
                 optProject,
                 optQuiet,
-                optRemoveLabels,
+                optRemoveLabels2,
                 optTraceToken,
                 optUpdateLabels,
                 optUserOutputEnabled,
@@ -6027,7 +7086,7 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optNoAsync,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6060,7 +7119,7 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6091,7 +7150,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation13,
                 optLogHttp,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6125,7 +7184,7 @@ const completionSpec: Fig.Spec = {
                 optLocation,
                 optLogHttp,
                 optNoUri,
-                optOrganization3,
+                optOrganization4,
                 optPageSize,
                 optProject,
                 optQuiet,
@@ -6144,7 +7203,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optAsync2,
                 optBillingProject,
-                optClearLabels,
+                optClearLabels2,
                 optConfiguration,
                 optDescription,
                 optFlagsFile,
@@ -6158,11 +7217,11 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optNoClearLabels,
-                optOrganization4,
+                optNoClearLabels2,
+                optOrganization5,
                 optProject,
                 optQuiet,
-                optRemoveLabels,
+                optRemoveLabels2,
                 optTraceToken,
                 optUpdateLabels,
                 optUserOutputEnabled,
@@ -6216,7 +7275,7 @@ const completionSpec: Fig.Spec = {
             optLocation13,
             optLogHttp,
             optNoAsync,
-            optOrganization4,
+            optOrganization5,
             optProject,
             optQuiet,
             optTraceToken,
@@ -6247,7 +7306,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation13,
             optLogHttp,
-            optOrganization4,
+            optOrganization5,
             optProject,
             optQuiet,
             optTraceToken,
@@ -6287,7 +7346,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation13,
             optLogHttp,
-            optOrganization4,
+            optOrganization5,
             optProject,
             optQuiet,
             optTraceToken,
@@ -6320,7 +7379,7 @@ const completionSpec: Fig.Spec = {
             optLocation13,
             optLogHttp,
             optNoAsync,
-            optOrganization4,
+            optOrganization5,
             optProject,
             optQuiet,
             {
@@ -6363,7 +7422,7 @@ const completionSpec: Fig.Spec = {
             optLocation,
             optLogHttp,
             optNoUri,
-            optOrganization3,
+            optOrganization4,
             optPageSize,
             optProject,
             optQuiet,
@@ -6398,7 +7457,7 @@ const completionSpec: Fig.Spec = {
                 optAntivirus,
                 optAsync2,
                 optBillingProject,
-                optClearLabels,
+                optClearLabels2,
                 optConfiguration,
                 optFlagsFile,
                 optFlatten,
@@ -6411,11 +7470,11 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optNoClearLabels,
-                optOrganization4,
+                optNoClearLabels2,
+                optOrganization5,
                 optProject,
                 optQuiet,
-                optRemoveLabels,
+                optRemoveLabels2,
                 optSeverities,
                 optThreatIds,
                 optTraceToken,
@@ -6451,7 +7510,7 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6484,7 +7543,7 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6506,7 +7565,7 @@ const completionSpec: Fig.Spec = {
                 optAntivirus,
                 optAsync2,
                 optBillingProject,
-                optClearLabels,
+                optClearLabels2,
                 optConfiguration,
                 optFlagsFile,
                 optFlatten,
@@ -6519,11 +7578,11 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optNoClearLabels,
-                optOrganization4,
+                optNoClearLabels2,
+                optOrganization5,
                 optProject,
                 optQuiet,
-                optRemoveLabels,
+                optRemoveLabels2,
                 optSeverities,
                 optThreatIds,
                 optTraceToken,
@@ -6555,7 +7614,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation13,
                 optLogHttp,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6589,7 +7648,7 @@ const completionSpec: Fig.Spec = {
                 optLocation,
                 optLogHttp,
                 optNoUri,
-                optOrganization3,
+                optOrganization4,
                 optPageSize,
                 optProject,
                 optQuiet,
@@ -6618,7 +7677,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation13,
                 optLogHttp,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6651,7 +7710,7 @@ const completionSpec: Fig.Spec = {
                 optAntivirus,
                 optAsync2,
                 optBillingProject,
-                optClearLabels,
+                optClearLabels2,
                 optConfiguration,
                 optFlagsFile,
                 optFlatten,
@@ -6664,11 +7723,11 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optNoClearLabels,
-                optOrganization4,
+                optNoClearLabels2,
+                optOrganization5,
                 optProject,
                 optQuiet,
-                optRemoveLabels,
+                optRemoveLabels2,
                 optSeverities,
                 optThreatIds,
                 optTraceToken,
@@ -6730,7 +7789,7 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6763,7 +7822,7 @@ const completionSpec: Fig.Spec = {
                 optLocation13,
                 optLogHttp,
                 optNoAsync,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6794,7 +7853,7 @@ const completionSpec: Fig.Spec = {
                 optImpersonateServiceAccount,
                 optLocation13,
                 optLogHttp,
-                optOrganization4,
+                optOrganization5,
                 optProject,
                 optQuiet,
                 optTraceToken,
@@ -6828,7 +7887,7 @@ const completionSpec: Fig.Spec = {
                 optLocation,
                 optLogHttp,
                 optNoUri,
-                optOrganization3,
+                optOrganization4,
                 optPageSize,
                 optProject,
                 optQuiet,
@@ -6838,6 +7897,798 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optVerbosity,
               ],
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "wildfire-analysis",
+          description: "Manage Security Profiles - WildFire Analysis Profile",
+          subcommands: [
+            {
+              name: "add-inline-cloud-analysis-rule",
+              description:
+                "Add a WildFire inline cloud analysis rule to a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--action",
+                  description:
+                    "Action to take when Inline Cloud Analysis detects a threat. _ACTION_ must be one of: *ALLOW*, *DENY*, *ALERT*",
+                  priority: 100,
+                  args: {
+                    name: "ACTION",
+                    description: "String",
+                    suggestions: ["ALLOW", "DENY", "ALERT"],
+                  },
+                },
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optDirection,
+                {
+                  name: "--file-types",
+                  description:
+                    "Types of files that will be submitted to WildFire for analysis. FILE_TYPE must be one of: ANY_FILE, PE. If ANY_FILE is specified, no other types can be specified",
+                  priority: 100,
+                  args: {
+                    name: "FILE_TYPE",
+                    description: "List",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "add-inline-ml-exception",
+              description:
+                "Add a WildFire inline machine learning exception to a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--filename",
+                  description: "Name of the file",
+                  args: {
+                    name: "FILENAME",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                {
+                  name: "--partial-hash",
+                  description: "Machine learning partial hash of the file",
+                  priority: 100,
+                  args: {
+                    name: "PARTIAL_HASH",
+                    description: "String",
+                  },
+                },
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "add-override",
+              description: "Add an override to a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--action",
+                  description:
+                    "The action to take for this override. _ACTION_ must be one of: *DEFAULT*, *ALLOW*, *DENY*, *ALERT*",
+                  priority: 100,
+                  args: {
+                    name: "ACTION",
+                    description: "String",
+                    suggestions: ["DEFAULT", "ALLOW", "DENY", "ALERT"],
+                  },
+                },
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                {
+                  name: "--threat-ids",
+                  description:
+                    "Comma-separated list of WildFire Signature IDs to override the action for. If specified, --action must be set to DEFAULT or ALLOW",
+                  args: {
+                    name: "THREAT_ID",
+                    description: "List",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--wildfire",
+                  description:
+                    "Comma-separated list of protocols to override the action for WildFire threats. _PROTOCOL_ must be one of: *SMTP*, *SMB*, *POP3*, *IMAP*, *HTTP2*, *HTTP*, *FTP*",
+                  args: {
+                    name: "PROTOCOL",
+                    description: "List",
+                  },
+                },
+                {
+                  name: "--wildfire-inline-ml",
+                  description:
+                    "Comma-separated list of protocols to override the action for WildFire Inline ML threats. _PROTOCOL_ must be one of: *SMTP*, *SMB*, *POP3*, *IMAP*, *HTTP2*, *HTTP*, *FTP*",
+                  args: {
+                    name: "PROTOCOL",
+                    description: "List",
+                  },
+                },
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "add-submission-rule",
+              description:
+                "Add a WildFire submission rule to a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optDirection,
+                {
+                  name: "--file-types",
+                  description:
+                    "Types of files that will be submitted to WildFire for analysis. FILE_TYPE must be one of: ANY_FILE, APK, ARCHIVE, EMAIL_LINK, FLASH, JAR, LINUX, MS_OFFICE, PDF, PE, SCRIPT. If ANY_FILE is specified, no other types can be specified",
+                  priority: 100,
+                  args: {
+                    name: "FILE_TYPE",
+                    description: "List",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "create",
+              description: "Create a new WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optDescription,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLabels,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "delete-inline-cloud-analysis-rule",
+              description:
+                "Delete a WildFire inline cloud analysis rule from a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--action",
+                  description:
+                    "Action to take when Inline Cloud Analysis detects a threat. _ACTION_ must be one of: *ALLOW*, *DENY*, *ALERT*",
+                  priority: 100,
+                  args: {
+                    name: "ACTION",
+                    description: "String",
+                    suggestions: ["ALLOW", "DENY", "ALERT"],
+                  },
+                },
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optDirection,
+                {
+                  name: "--file-types",
+                  description:
+                    "Types of files that will be submitted to WildFire for analysis. FILE_TYPE must be one of: ANY_FILE, PE. If ANY_FILE is specified, no other types can be specified",
+                  priority: 100,
+                  args: {
+                    name: "FILE_TYPE",
+                    description: "List",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "delete-inline-ml-exception",
+              description:
+                "Delete a WildFire inline machine learning exception from a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--filename",
+                  description: "Name of the file",
+                  args: {
+                    name: "FILENAME",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                {
+                  name: "--partial-hash",
+                  description: "Machine learning partial hash of the file",
+                  priority: 100,
+                  args: {
+                    name: "PARTIAL_HASH",
+                    description: "String",
+                  },
+                },
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "delete-override",
+              description:
+                "Delete an override from a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                {
+                  name: "--threat-ids",
+                  description:
+                    "Comma-separated list of WildFire Signature IDs to delete the override for",
+                  args: {
+                    name: "THREAT_ID",
+                    description: "List",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--wildfire",
+                  description:
+                    "Comma-separated list of protocols to delete the override for WildFire threats. _PROTOCOL_ must be one of: *SMTP*, *SMB*, *POP3*, *IMAP*, *HTTP2*, *HTTP*, *FTP*",
+                  args: {
+                    name: "PROTOCOL",
+                    description: "List",
+                  },
+                },
+                {
+                  name: "--wildfire-inline-ml",
+                  description:
+                    "Comma-separated list of protocols to delete the override for WildFire Inline ML threats. _PROTOCOL_ must be one of: *SMTP*, *SMB*, *POP3*, *IMAP*, *HTTP2*, *HTTP*, *FTP*",
+                  args: {
+                    name: "PROTOCOL",
+                    description: "List",
+                  },
+                },
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "delete-submission-rule",
+              description:
+                "Delete a WildFire submission rule from a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optDirection,
+                {
+                  name: "--file-types",
+                  description:
+                    "Types of files that will be submitted to WildFire for analysis. FILE_TYPE must be one of: ANY_FILE, APK, ARCHIVE, EMAIL_LINK, FLASH, JAR, LINUX, MS_OFFICE, PDF, PE, SCRIPT. If ANY_FILE is specified, no other types can be specified",
+                  priority: 100,
+                  args: {
+                    name: "FILE_TYPE",
+                    description: "List",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "describe",
+              description: "Describe a WildFire Analysis Security Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "list",
+              description: "List WildFire Analysis Security Profiles",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLocation,
+                optLogHttp,
+                optNoUri,
+                optOrganization4,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "update",
+              description: "Update a WildFire Analysis Security Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--analyze-elf",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious ELF files. Use *--analyze-elf* to enable and *--no-analyze-elf* to disable",
+                },
+                {
+                  name: "--analyze-macho",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious Mach-O files. Use *--analyze-macho* to enable and *--no-analyze-macho* to disable",
+                },
+                {
+                  name: "--analyze-ms-office",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious MSOffice (97-03) files. Use *--analyze-ms-office* to enable and *--no-analyze-ms-office* to disable",
+                },
+                {
+                  name: "--analyze-ooxml",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious OOXML files. Use *--analyze-ooxml* to enable and *--no-analyze-ooxml* to disable",
+                },
+                {
+                  name: "--analyze-powershell-script-1",
+                  description:
+                    "Enable machine learning engine to dynamically identify malicious PowerShell scripts with known length. Use *--analyze-powershell-script-1* to enable and *--no-analyze-powershell-script-1* to disable",
+                },
+                {
+                  name: "--analyze-powershell-script-2",
+                  description:
+                    "Enable machine learning engine to dynamically identify malicious PowerShell script without known length. Use *--analyze-powershell-script-2* to enable and *--no-analyze-powershell-script-2* to disable",
+                },
+                {
+                  name: "--analyze-shell",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious Shell files. Use *--analyze-shell* to enable and *--no-analyze-shell* to disable",
+                },
+                {
+                  name: "--analyze-windows-executables",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious PE files. Use *--analyze-windows-executables* to enable and *--no-analyze-windows-executables* to disable",
+                },
+                optAsync2,
+                optBillingProject,
+                optClearLabels2,
+                optConfiguration,
+                optDescription,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                {
+                  name: "--no-analyze-elf",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious ELF files",
+                },
+                {
+                  name: "--no-analyze-macho",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious Mach-O files",
+                },
+                {
+                  name: "--no-analyze-ms-office",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious MSOffice (97-03) files",
+                },
+                {
+                  name: "--no-analyze-ooxml",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious OOXML files",
+                },
+                {
+                  name: "--no-analyze-powershell-script-1",
+                  description:
+                    "Enable machine learning engine to dynamically identify malicious PowerShell scripts with known length",
+                },
+                {
+                  name: "--no-analyze-powershell-script-2",
+                  description:
+                    "Enable machine learning engine to dynamically identify malicious PowerShell script without known length",
+                },
+                {
+                  name: "--no-analyze-shell",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious Shell files",
+                },
+                {
+                  name: "--no-analyze-windows-executables",
+                  description:
+                    "Enable machine learning engine to dynamically detect malicious PE files",
+                },
+                optNoAsync,
+                optNoClearLabels2,
+                {
+                  name: "--no-wildfire-realtime-lookup",
+                  description:
+                    "Hold the transfer of a file while the WildFire real-time signature cloud performs a signature lookup",
+                },
+                optOrganization5,
+                optProject,
+                optQuiet,
+                optRemoveLabels2,
+                optTraceToken,
+                optUpdateLabels,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--wildfire-realtime-lookup",
+                  description:
+                    "Hold the transfer of a file while the WildFire real-time signature cloud performs a signature lookup. Use *--wildfire-realtime-lookup* to enable and *--no-wildfire-realtime-lookup* to disable",
+                },
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
+            },
+            {
+              name: "update-override",
+              description: "Update an override in a WildFire Analysis Profile",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--action",
+                  description:
+                    "The action to take for this override. _ACTION_ must be one of: *DEFAULT*, *ALLOW*, *DENY*, *ALERT*",
+                  priority: 100,
+                  args: {
+                    name: "ACTION",
+                    description: "String",
+                    suggestions: ["DEFAULT", "ALLOW", "DENY", "ALERT"],
+                  },
+                },
+                optAsync2,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation13,
+                optLogHttp,
+                optNoAsync,
+                optOrganization5,
+                optProject,
+                optQuiet,
+                {
+                  name: "--threat-ids",
+                  description:
+                    "Comma-separated list of WildFire Signature IDs to override the action for. If specified, --action must be set to DEFAULT or ALLOW",
+                  args: {
+                    name: "THREAT_ID",
+                    description: "List",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--wildfire",
+                  description:
+                    "Comma-separated list of protocols to override the action for WildFire threats. _PROTOCOL_ must be one of: *SMTP*, *SMB*, *POP3*, *IMAP*, *HTTP2*, *HTTP*, *FTP*",
+                  args: {
+                    name: "PROTOCOL",
+                    description: "List",
+                  },
+                },
+                {
+                  name: "--wildfire-inline-ml",
+                  description:
+                    "Comma-separated list of protocols to override the action for WildFire Inline ML threats. _PROTOCOL_ must be one of: *SMTP*, *SMB*, *POP3*, *IMAP*, *HTTP2*, *HTTP*, *FTP*",
+                  args: {
+                    name: "PROTOCOL",
+                    description: "List",
+                  },
+                },
+              ],
+              args: {
+                name: "SECURITY_PROFILE",
+                description:
+                  "ID of the security_profile or fully qualified identifier for the security_profile",
+              },
             },
           ],
           options: [
@@ -6887,6 +8738,126 @@ const completionSpec: Fig.Spec = {
       name: "server-tls-policies",
       description: "Manage Network Security ServerTlsPolicies",
       subcommands: [
+        {
+          name: "create",
+          description: "Create a ServerTlsPolicy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--allow-open",
+              description:
+                "Determines if the server allows plaintext connections when configured for Traffic Director",
+            },
+            optAsync,
+            optBillingProject,
+            {
+              name: "--client-validation-ca-grpc-endpoint",
+              description:
+                "List of gRPC endpoint target URIs used to obtain the Certificate Authority certificates to validate peer certificates for Traffic Director",
+              args: {
+                name: "TARGET_URI",
+                description: "List",
+              },
+            },
+            {
+              name: "--client-validation-ca-plugin-instance",
+              description:
+                "List of certificate provider plugin instance names used to obtain the Certificate Authority certificates to validate peer certificates for Traffic Director",
+              args: {
+                name: "PLUGIN_INSTANCE",
+                description: "List",
+              },
+            },
+            {
+              name: "--client-validation-mode",
+              description:
+                "Specifies how the client connection is handled when the client presents an invalid certificate or no certificate to the load balancer. _CLIENT_VALIDATION_MODE_ must be one of:",
+              priority: 100,
+              args: {
+                name: "CLIENT_VALIDATION_MODE",
+                suggestions: [
+                  "allow-invalid-or-missing-client-cert",
+                  "allow-validation-relaxations",
+                  "reject-invalid",
+                ],
+              },
+            },
+            {
+              name: "--client-validation-relaxations",
+              description:
+                "List of validation relaxations to apply when `--client-validation-mode` is set to `allow-validation-relaxations`. _CLIENT_VALIDATION_RELAXATIONS_ must be one of:",
+              args: {
+                name: "CLIENT_VALIDATION_RELAXATIONS",
+                description: "List",
+              },
+            },
+            {
+              name: "--client-validation-trust-config",
+              description:
+                "Reference to the Certificate Manager TrustConfig resource (`projects/*/locations/*/trustConfigs/*` or TrustConfig ID in the same project and location) used to validate client certificates",
+              args: {
+                name: "CLIENT_VALIDATION_TRUST_CONFIG",
+                description: "String",
+              },
+            },
+            optConfiguration,
+            {
+              name: "--description",
+              description: "Free-text description of the resource",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels,
+            optLocation15,
+            optLogHttp,
+            {
+              name: "--no-allow-open",
+              description:
+                "Determines if the server allows plaintext connections when configured for Traffic Director",
+              hidden: true,
+            },
+            optNoAsync,
+            optProject,
+            optQuiet,
+            {
+              name: "--server-certificate-grpc-endpoint",
+              description:
+                "Target URI of the gRPC endpoint that provides the server certificate and private key (must start with `unix:`)",
+              args: {
+                name: "SERVER_CERTIFICATE_GRPC_ENDPOINT",
+                description: "String",
+              },
+            },
+            {
+              name: "--server-certificate-plugin-instance",
+              description:
+                "Plugin instance name that will be passed to the data plane to load server identity credentials",
+              args: {
+                name: "SERVER_CERTIFICATE_PLUGIN_INSTANCE",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "SERVER_TLS_POLICY",
+            description:
+              "ID of the server TLS policy or fully qualified identifier for the server TLS policy",
+          },
+        },
         {
           name: "delete",
           description: "Delete ServerTlsPolicy",
@@ -7044,6 +9015,127 @@ const completionSpec: Fig.Spec = {
             optVerbosity,
           ],
         },
+        {
+          name: "update",
+          description: "Update a ServerTlsPolicy",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--allow-open",
+              description:
+                "Determines if server allows plaintext connections. If set to true, server allows plain text connections. Default is false. Use *--allow-open* to enable and *--no-allow-open* to disable",
+            },
+            optAsync,
+            optBillingProject,
+            {
+              name: "--clear-client-validation-relaxations",
+              description: "Clear all configured client validation relaxations",
+            },
+            optClearLabels2,
+            {
+              name: "--client-validation-ca-grpc-endpoint",
+              description:
+                "List of gRPC endpoint target URIs used to obtain the Certificate Authority certificates to validate peer certificates for a ServerTlsPolicy configured for Traffic Director",
+              args: {
+                name: "TARGET_URI",
+                description: "List",
+              },
+            },
+            {
+              name: "--client-validation-ca-plugin-instance",
+              description:
+                "List of certificate provider plugin instance names used to obtain the Certificate Authority certificates to validate peer certificates for a ServerTlsPolicy configured for Traffic Director",
+              args: {
+                name: "PLUGIN_INSTANCE",
+                description: "List",
+              },
+            },
+            {
+              name: "--client-validation-mode",
+              description:
+                "Determines how the server handles connections when the client presents an invalid certificate or no certificate at all. _CLIENT_VALIDATION_MODE_ must be one of:",
+              args: {
+                name: "CLIENT_VALIDATION_MODE",
+                suggestions: [
+                  "allow-invalid-or-missing-client-cert",
+                  "allow-validation-relaxations",
+                  "reject-invalid",
+                ],
+              },
+            },
+            {
+              name: "--client-validation-relaxations",
+              description:
+                "List of X.509 certificate validation relaxations to apply when `--client-validation-mode=allow-validation-relaxations`",
+              args: {
+                name: "CLIENT_VALIDATION_RELAXATIONS",
+                description: "List",
+              },
+            },
+            optConfiguration,
+            {
+              name: "--description",
+              description: "Free-text description of the resource",
+              args: {
+                name: "DESCRIPTION",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation15,
+            optLogHttp,
+            {
+              name: "--no-allow-open",
+              description:
+                "Determines if server allows plaintext connections. If set to true, server allows plain text connections. Default is false",
+            },
+            optNoAsync,
+            {
+              name: "--no-clear-client-validation-relaxations",
+              description: "Clear all configured client validation relaxations",
+              hidden: true,
+            },
+            optNoClearLabels2,
+            optProject,
+            optQuiet,
+            optRemoveLabels2,
+            {
+              name: "--server-certificate-grpc-endpoint",
+              description:
+                "Target URI of the gRPC endpoint that provides the server certificate and private key (must start with `unix:`)",
+              args: {
+                name: "SERVER_CERTIFICATE_GRPC_ENDPOINT",
+                description: "String",
+              },
+            },
+            {
+              name: "--server-certificate-plugin-instance",
+              description:
+                "Plugin instance name, used to locate and load CertificateProvider instance configuration to obtain the server certificate and private key",
+              args: {
+                name: "SERVER_CERTIFICATE_PLUGIN_INSTANCE",
+                description: "String",
+              },
+            },
+            optTraceToken,
+            optUpdateLabels,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "SERVER_TLS_POLICY",
+            description:
+              "ID of the server TLS policy or fully qualified identifier for the server TLS policy",
+          },
+        },
       ],
       options: [
         optAccessTokenFile,
@@ -7196,6 +9288,946 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "ull-mirroring-collectors",
+      description: "Manage Ull Mirroring Collector resources",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create an UllMirroringCollector resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--engine",
+              description:
+                "ID of the ullMirroringEngine or fully qualified identifier for the ullMirroringEngine",
+              priority: 100,
+              args: {
+                name: "ENGINE",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--forwarding-rule",
+              description:
+                "The regional load balancer which the mirrored traffic should be forwarded to. Format is: projects/{project}/regions/{region}/forwardingRules/{forwardingRule}",
+              priority: 100,
+              args: {
+                name: "FORWARDING_RULE",
+                description: "String",
+              },
+            },
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels3,
+            {
+              name: "--location",
+              description:
+                "For resources [engine, ull_mirroring_collector], provides fallback value for resource location attribute. When the resource's full URI path is not provided, location will fallback to this flag value",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRequestId3,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_COLLECTOR",
+            description:
+              "ID of the ullMirroringCollector or fully qualified identifier for the ullMirroringCollector",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete an UllMirroringCollector resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation18,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRequestId2,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_COLLECTOR",
+            description:
+              "ID of the ullMirroringCollector or fully qualified identifier for the ullMirroringCollector",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe an UllMirroringCollector resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation18,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_COLLECTOR",
+            description:
+              "ID of the ullMirroringCollector or fully qualified identifier for the ullMirroringCollector",
+          },
+        },
+        {
+          name: "disable",
+          description: "Disable an UllMirroringCollector resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation18,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRequestId,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_COLLECTOR",
+            description:
+              "ID of the ullMirroringCollector or fully qualified identifier for the ullMirroringCollector",
+          },
+        },
+        {
+          name: "enable",
+          description: "Enable an UllMirroringCollector resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation18,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRequestId,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_COLLECTOR",
+            description:
+              "ID of the ullMirroringCollector or fully qualified identifier for the ullMirroringCollector",
+          },
+        },
+        {
+          name: "list",
+          description: "List ullMirroringCollectors",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "rules",
+          description: "Manage Ull Mirroring Collector Rule resources",
+          subcommands: [
+            {
+              name: "create",
+              description: "Create an UllMirroringCollectorRule resource",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLabels3,
+                optLocation19,
+                optLogHttp,
+                {
+                  name: "--match-direction",
+                  description:
+                    "Direction of traffic to match. When unset, matches any direction. _MATCH_DIRECTION_ must be one of:",
+                  args: {
+                    name: "MATCH_DIRECTION",
+                    suggestions: ["egress", "ingress"],
+                  },
+                },
+                {
+                  name: "--match-dst-ip-ranges",
+                  description:
+                    "Destination IP ranges to match. When unset, matches any destination IP range",
+                  args: {
+                    name: "MATCH_DST_IP_RANGES",
+                    description: "List",
+                  },
+                },
+                {
+                  name: "--match-ip-protocols",
+                  description:
+                    'IP protocols to match. When unset, matches any IP protocol. Examples: "tcp", "udp", "icmp". If unset, matches any IP protocol',
+                  args: {
+                    name: "MATCH_IP_PROTOCOLS",
+                    description: "List",
+                  },
+                },
+                {
+                  name: "--match-primary-ip-ranges",
+                  description:
+                    "Primary IP ranges to match (for the capture point). When unset, matches any primary IP",
+                  args: {
+                    name: "MATCH_PRIMARY_IP_RANGES",
+                    description: "List",
+                  },
+                },
+                {
+                  name: "--match-src-ip-ranges",
+                  description:
+                    "Source IP ranges to match. When unset, matches any source IP range",
+                  args: {
+                    name: "MATCH_SRC_IP_RANGES",
+                    description: "List",
+                  },
+                },
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optRequestId3,
+                optTraceToken,
+                optUllMirroringCollector,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ULL_MIRRORING_COLLECTOR_RULE",
+                description:
+                  "ID of the ullMirroringCollectorRule or fully qualified identifier for the ullMirroringCollectorRule",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete an UllMirroringCollectorRule resource",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation19,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optRequestId,
+                optTraceToken,
+                optUllMirroringCollector,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ULL_MIRRORING_COLLECTOR_RULE",
+                description:
+                  "ID of the ullMirroringCollectorRule or fully qualified identifier for the ullMirroringCollectorRule",
+              },
+            },
+            {
+              name: "describe",
+              description: "Describe an UllMirroringCollectorRule resource",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation19,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUllMirroringCollector,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ULL_MIRRORING_COLLECTOR_RULE",
+                description:
+                  "ID of the ullMirroringCollectorRule or fully qualified identifier for the ullMirroringCollectorRule",
+              },
+            },
+            {
+              name: "list",
+              description: "List ullMirroringCollectorRules",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLocation18,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                {
+                  name: "--ull-mirroring-collector",
+                  description:
+                    "ID of the ullMirroringCollector or fully qualified identifier for the ullMirroringCollector",
+                  priority: 100,
+                  args: {
+                    name: "ULL_MIRRORING_COLLECTOR",
+                    description: "String",
+                  },
+                },
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "update",
+              description: "Update an UllMirroringCollectorRule resource",
+              hidden: true,
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--add-match-dst-ip-ranges",
+                  description: "Add new value to match_dst_ip_ranges list",
+                  args: {
+                    name: "ADD_MATCH_DST_IP_RANGES",
+                  },
+                },
+                {
+                  name: "--add-match-ip-protocols",
+                  description: "Add new value to match_ip_protocols list",
+                  args: {
+                    name: "ADD_MATCH_IP_PROTOCOLS",
+                  },
+                },
+                {
+                  name: "--add-match-primary-ip-ranges",
+                  description: "Add new value to match_primary_ip_ranges list",
+                  args: {
+                    name: "ADD_MATCH_PRIMARY_IP_RANGES",
+                  },
+                },
+                {
+                  name: "--add-match-src-ip-ranges",
+                  description: "Add new value to match_src_ip_ranges list",
+                  args: {
+                    name: "ADD_MATCH_SRC_IP_RANGES",
+                  },
+                },
+                optAsync,
+                optBillingProject,
+                optClearLabels,
+                {
+                  name: "--clear-match",
+                  description:
+                    "Set ullMirroringCollectorRule.match back to default value",
+                },
+                {
+                  name: "--clear-match-dst-ip-ranges",
+                  description:
+                    "Clear match_dst_ip_ranges value and set to empty list",
+                },
+                {
+                  name: "--clear-match-ip-protocols",
+                  description:
+                    "Clear match_ip_protocols value and set to empty list",
+                },
+                {
+                  name: "--clear-match-primary-ip-ranges",
+                  description:
+                    "Clear match_primary_ip_ranges value and set to empty list",
+                },
+                {
+                  name: "--clear-match-src-ip-ranges",
+                  description:
+                    "Clear match_src_ip_ranges value and set to empty list",
+                },
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLabels4,
+                optLocation19,
+                optLogHttp,
+                {
+                  name: "--match-direction",
+                  description:
+                    "Direction of traffic to match. When unset, matches any direction. _MATCH_DIRECTION_ must be one of:",
+                  args: {
+                    name: "MATCH_DIRECTION",
+                    suggestions: ["egress", "ingress"],
+                  },
+                },
+                {
+                  name: "--match-dst-ip-ranges",
+                  description: "Set match_dst_ip_ranges to new value",
+                  args: {
+                    name: "MATCH_DST_IP_RANGES",
+                  },
+                },
+                {
+                  name: "--match-ip-protocols",
+                  description: "Set match_ip_protocols to new value",
+                  args: {
+                    name: "MATCH_IP_PROTOCOLS",
+                  },
+                },
+                {
+                  name: "--match-primary-ip-ranges",
+                  description: "Set match_primary_ip_ranges to new value",
+                  args: {
+                    name: "MATCH_PRIMARY_IP_RANGES",
+                  },
+                },
+                {
+                  name: "--match-src-ip-ranges",
+                  description: "Set match_src_ip_ranges to new value",
+                  args: {
+                    name: "MATCH_SRC_IP_RANGES",
+                  },
+                },
+                optNoAsync,
+                optNoClearLabels,
+                {
+                  name: "--no-clear-match",
+                  description:
+                    "Set ullMirroringCollectorRule.match back to default value",
+                  hidden: true,
+                },
+                {
+                  name: "--no-clear-match-dst-ip-ranges",
+                  description:
+                    "Clear match_dst_ip_ranges value and set to empty list",
+                  hidden: true,
+                },
+                {
+                  name: "--no-clear-match-ip-protocols",
+                  description:
+                    "Clear match_ip_protocols value and set to empty list",
+                  hidden: true,
+                },
+                {
+                  name: "--no-clear-match-primary-ip-ranges",
+                  description:
+                    "Clear match_primary_ip_ranges value and set to empty list",
+                  hidden: true,
+                },
+                {
+                  name: "--no-clear-match-src-ip-ranges",
+                  description:
+                    "Clear match_src_ip_ranges value and set to empty list",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                optRemoveLabels,
+                {
+                  name: "--remove-match-dst-ip-ranges",
+                  description:
+                    "Remove existing value from match_dst_ip_ranges list",
+                  args: {
+                    name: "REMOVE_MATCH_DST_IP_RANGES",
+                  },
+                },
+                {
+                  name: "--remove-match-ip-protocols",
+                  description:
+                    "Remove existing value from match_ip_protocols list",
+                  args: {
+                    name: "REMOVE_MATCH_IP_PROTOCOLS",
+                  },
+                },
+                {
+                  name: "--remove-match-primary-ip-ranges",
+                  description:
+                    "Remove existing value from match_primary_ip_ranges list",
+                  args: {
+                    name: "REMOVE_MATCH_PRIMARY_IP_RANGES",
+                  },
+                },
+                {
+                  name: "--remove-match-src-ip-ranges",
+                  description:
+                    "Remove existing value from match_src_ip_ranges list",
+                  args: {
+                    name: "REMOVE_MATCH_SRC_IP_RANGES",
+                  },
+                },
+                optTraceToken,
+                optUllMirroringCollector,
+                optUpdateLabels2,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ULL_MIRRORING_COLLECTOR_RULE",
+                description:
+                  "ID of the ullMirroringCollectorRule or fully qualified identifier for the ullMirroringCollectorRule",
+              },
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update an UllMirroringCollector resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels4,
+            optLocation18,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optRequestId3,
+            optTraceToken,
+            optUpdateLabels2,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_COLLECTOR",
+            description:
+              "ID of the ullMirroringCollector or fully qualified identifier for the ullMirroringCollector",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        {
+          name: "--help",
+          description: "Display detailed help",
+        },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "ull-mirroring-engines",
+      description: "Manage Ull Mirroring Engine resources",
+      subcommands: [
+        {
+          name: "create",
+          description: "Create an UllMirroringEngine resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels3,
+            optLocation20,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRequestId3,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_ENGINE",
+            description:
+              "ID of the ullMirroringEngine or fully qualified identifier for the ullMirroringEngine",
+          },
+        },
+        {
+          name: "delete",
+          description: "Delete an UllMirroringEngine resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation20,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRequestId2,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_ENGINE",
+            description:
+              "ID of the ullMirroringEngine or fully qualified identifier for the ullMirroringEngine",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe an UllMirroringEngine resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation20,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_ENGINE",
+            description:
+              "ID of the ullMirroringEngine or fully qualified identifier for the ullMirroringEngine",
+          },
+        },
+        {
+          name: "list",
+          description: "List ullMirroringEngines",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "list-networks",
+          description:
+            "List networks configured for mirroring for a Google Cloud ULL Mirroring Engine",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            {
+              name: "--location",
+              description: "The Cloud zone for the ull_mirroring_engine",
+              args: {
+                name: "LOCATION",
+                description: "String",
+              },
+            },
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_ENGINE",
+            description:
+              "ID of the ull_mirroring_engine or fully qualified identifier for the ull_mirroring_engine",
+          },
+        },
+        {
+          name: "update",
+          description: "Update an UllMirroringEngine resource",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optClearLabels,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLabels4,
+            optLocation20,
+            optLogHttp,
+            optNoAsync,
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optTraceToken,
+            optUpdateLabels2,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "ULL_MIRRORING_ENGINE",
+            description:
+              "ID of the ullMirroringEngine or fully qualified identifier for the ullMirroringEngine",
+          },
         },
       ],
       options: [

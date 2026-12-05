@@ -1,4 +1,4 @@
-// repeat zsh reserved word (zsh 5.9.2 release tag zsh-5.9.2, 2026-11-19). Source: zsh Doc/Zsh/grammar.yo (zshmisc(1)) at zsh-5.9.2.
+// repeat zsh reserved word (zsh 5.9.2 release tag zsh-5.9.2, 2026-12-04). Source: zsh Doc/Zsh/grammar.yo (zshmisc(1)) at zsh-5.9.2.
 // Syntax: repeat word do list done, or the short form `repeat word sublist`; bash has no repeat keyword.
 const completionSpec: Fig.Spec = {
   name: "repeat",

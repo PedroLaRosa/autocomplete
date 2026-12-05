@@ -1,6 +1,7 @@
-// Biome v2.6.9 (npm `@biomejs/biome` latest, 2026-11-29). Source: `biome --help` and every command's and subcommand's
-// `--help` (bpaf) via `npx -y @biomejs/biome@2.6.9`, hidden commands from crates/biome_cli/src/commands/mod.rs at tag
-// @biomejs/biome@2.6.9, cross-checked with biomejs.dev/reference/cli. Biome is the fork of the discontinued Rome.
+// Biome v2.6.10 (npm `@biomejs/biome` latest, 2026-12-04). Source: `biome --help` and every command's and
+// subcommand's `--help` (bpaf) from the @biomejs/cli-linux-x64@2.6.10 binary (identical to 2.6.9 apart from the
+// version), hidden commands from crates/biome_cli/src/commands/mod.rs at tag @biomejs/biome@2.6.10.
+// Biome is the fork of the discontinued Rome.
 
 const boolean: Fig.Arg = {
   name: "boolean",
@@ -234,7 +235,7 @@ const markdownParserOptions: Fig.Option[] = [
   ),
 ];
 
-// Global formatter settings. ponytail: Biome 2.6.9 also registers a second
+// Global formatter settings. ponytail: Biome 2.6.10 also registers a second
 // --bracket-same-line (JavaScript) and --bracket-spacing (GraphQL); only one
 // entry per flag is kept here.
 const formatterOptions: Fig.Option[] = [

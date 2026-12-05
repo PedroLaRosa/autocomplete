@@ -1,5 +1,5 @@
-// Streamlit v1.67.0 (PyPI latest, 2026-11-19). Source: streamlit/web/cli.py and streamlit/config.py from the
-// 1.67.0 wheel, read statically (not run; config options extracted with a Python ast script, not by importing streamlit).
+// Streamlit v1.68.0 (PyPI latest, 2026-12-04). Source: streamlit/web/cli.py and streamlit/config.py from the
+// 1.68.0 wheel, read statically (not run; config options extracted with a Python ast script, not by importing streamlit).
 // The --<section>.<option> config flags are accepted by `run`, `hello` and `config show`; options with
 // visibility "hidden" (internal) and sensitive ones (e.g. server.cookieSecret, rejected on the CLI) are left out.
 import { filepaths } from "@tabsmith/autocomplete-generators";
@@ -16,7 +16,7 @@ const configOptions: Fig.Option[] = [
   {
     name: "--global.disableWidgetStateDuplicationWarning",
     description:
-      "Turn off the warning logged when a widget value is set both by its default and via st.session_state",
+      "Turn off the warning logged when a widget has a default value and the script body also sets it via st.session_state",
     args: boolArg,
   },
   {
@@ -215,6 +215,12 @@ const configOptions: Fig.Option[] = [
     args: { name: "value", suggestions: ["lax", "strict", "none"] },
   },
   {
+    name: "--server.xsrfCookiePartitioned",
+    description:
+      'Add the Partitioned attribute to the XSRF cookie so file uploads work when the app is embedded cross-site (requires server.xsrfCookieSameSite "none" and HTTPS)',
+    args: boolArg,
+  },
+  {
     name: "--server.maxUploadSize",
     description:
       "Max size, in megabytes, for files uploaded with the file_uploader",
@@ -277,6 +283,12 @@ const configOptions: Fig.Option[] = [
     description:
       "Maximum number of rows an agent API response includes inline in the preview of a table or chart",
     args: intArg,
+  },
+  {
+    name: "--server.trustedUserHeaders",
+    description:
+      'HTTP headers to embed in st.user, as a JSON object mapping header name to st.user key, e.g. {"X-Forwarded-Email": "email"} (experimental)',
+    args: { name: "json" },
   },
   {
     name: "--browser.serverAddress",

@@ -1,4 +1,4 @@
-// Xcodeproj v1.28.1 (rubygems.org latest, released 2026-07-06, 2026-11-19). Source: gem files lib/xcodeproj/command/*.rb and CLAide 1.1.0 default options, read statically (gem not run).
+// Xcodeproj v1.28.1 (rubygems.org latest, released 2026-07-06, 2026-12-04). Source: gem files lib/xcodeproj/command/*.rb and CLAide 1.1.0 default options, read statically (gem not run).
 // Commands and options are unchanged upstream; only descriptions were aligned with the gem.
 // `target-diff --project` is kept as the help documents it (`--project PATH`); its CLAide parsing was not verified at runtime.
 const projectsAndFoldersGenerator: Fig.Generator = {

@@ -1,4 +1,4 @@
-// zipcloak 3.0 (Info-ZIP Zip 3.0 of 2008-07-05, the final upstream release, as shipped in macOS 15; apple-oss-distributions/zip tag zip-27, 2026-11-19). Source: zip30/zipcloak.c options table, zip30/man/zipcloak.1 and `zipcloak -h` (not a live run on macOS).
+// zipcloak v3.0 (Info-ZIP Zip 3.0 of 2008-07-05, the final upstream release, as shipped in macOS; apple-oss-distributions/zip latest tag zip-33, whose zipcloak.c, zipcloak.1 and revision.h are byte-identical to zip-27 and zip-29; 2026-12-04). Source: zip/zip30/zipcloak.c options table, zip/zip30/man/zipcloak.1 and `zipcloak -h` (not a live run on macOS).
 // -q/--quiet is documented in the man page and help but is missing from the 3.0 option table, so zipcloak rejects it ("short option 'q' not supported"); it is therefore not listed. -l is an undocumented short alias of -L.
 const completionSpec: Fig.Spec = {
   name: "zipcloak",

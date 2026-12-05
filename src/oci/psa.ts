@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -92,7 +92,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optPrivateServiceAccessId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment into which the private service access should be moved",
               args: { name: "compartment-id" },
@@ -111,7 +111,7 @@ const completionSpec: Fig.Spec = {
             "Creates a private service access in the specified subnet",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to contain the private service access",
               args: { name: "compartment-id" },
@@ -251,7 +251,7 @@ const completionSpec: Fig.Spec = {
             "List the private service accesses in the specified compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -343,7 +343,7 @@ const completionSpec: Fig.Spec = {
             "Lists the PrivateServiceAccess work requests in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },

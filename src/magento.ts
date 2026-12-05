@@ -1,4 +1,4 @@
-// Magento Open Source v2.4.9 (GitHub release magento/magento2 tag 2.4.9, 2.4.10 is still alpha; checked 2026-11-19). Source: composer.json (symfony/console ^7.4), Symfony 7.4 JsonDescriptor (the `bin/magento list --format=json` schema this spec parses) and Magento_Backend cache commands (`types` argument) at tag 2.4.9, read statically; Magento was not installed or run.
+// Magento Open Source v2.4.9 (GitHub release magento/magento2 tag 2.4.9, 2.4.10 is still alpha; checked 2026-12-04). Source: composer.json (symfony/console ^7.4), Symfony 7.4 JsonDescriptor (the `bin/magento list --format=json` schema this spec parses) and Magento_Backend cache commands (`types` argument) at tag 2.4.9, read statically; Magento was not installed or run.
 // The command tree is generated at runtime from `bin/magento list`, so no commands are hard-coded.
 
 interface BinConsoleJSON {

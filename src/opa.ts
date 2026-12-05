@@ -1,5 +1,6 @@
-// OPA v1.22.4 (GitHub release, 2026-11-12). Source: cobra flag definitions in
-// cmd/*.go at tag v1.22.4 of open-policy-agent/opa (binary not installed here)
+// OPA v1.23.0 (Go module proxy @latest and Homebrew formula, 2026-12-04).
+// Source: cobra flag definitions in cmd/*.go of the v1.23.0 module (diffed
+// against v1.22.4), cross-checked against `opa help <cmd>` of a v1.23.0 build
 
 const regoFiles: Fig.Arg = {
   name: "path",
@@ -253,9 +254,14 @@ const v1Compatible: Fig.Option = {
   description:
     "Opt-in to OPA features and behaviors that are enabled by default in OPA v1.0",
   hidden: true,
-  deprecated: { description: "Default since OPA v1.0" },
+  deprecated: { description: "Default since OPA v1.0; use --compatible=v1" },
 };
-const compat = [v0Compatible, v1Compatible];
+const compatible = flag(
+  "--compatible",
+  "Opt-in to OPA features and behaviors of the given OPA version (v2 enables behaviors that will be the default in OPA v2.0)",
+  { name: "version", suggestions: ["v0", "v1", "v2"] }
+);
+const compat = [v0Compatible, v1Compatible, compatible];
 const v0v1 = (description: string): Fig.Option[] => [
   flag("--v0-v1", description),
   {
@@ -420,7 +426,7 @@ const completionSpec: Fig.Spec = {
         data,
         bundlePaths,
         format(["pretty", "json"]),
-        v1Compatible,
+        ...compat,
       ],
     },
     {
@@ -799,6 +805,10 @@ const completionSpec: Fig.Spec = {
         flag(
           "--fail-on-empty",
           "Whether to fail the test when no test was run"
+        ),
+        flag(
+          "--strict-builtin-errors",
+          "Treat the first built-in function error encountered in a test as fatal and report the test as an error"
         ),
         format(["pretty", "json", "gobench"]),
         bundleMode,

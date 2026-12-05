@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -79,7 +79,7 @@ const optPageSize: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "<b>Filter</b> results by the OCID of the compartment",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -115,7 +115,7 @@ const optCreatedBy: Fig.Option = {
   args: { name: "created-by" },
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment where the resource should be moved",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -167,7 +167,7 @@ const optSortBy: Fig.Option = {
   args: { suggestions: ["timeCreated", "displayName"] },
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment into which the resource should be moved",
   args: { name: "compartment-id" },
@@ -301,7 +301,7 @@ const optDescription3: Fig.Option = {
 };
 const optDsPrivateEndpointId: Fig.Option = {
   name: "--ds-private-endpoint-id",
-  description: "The unique ID for a Data Science private endpoint. required",
+  description: "The unique ID for a Data Science private endpoint",
   args: { name: "ds-private-endpoint-id" },
   isRequired: true,
 };
@@ -384,13 +384,13 @@ const optWorkRequestId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment to create the modelGroup in",
   args: { name: "compartment-id" },
   isRequired: true,
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment where you want to create the model deployment",
   args: { name: "compartment-id" },
@@ -894,7 +894,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new compute target resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the compute target",
               args: { name: "compartment-id" },
@@ -921,7 +921,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new compute target resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the compute target",
               args: { name: "compartment-id" },
@@ -1059,7 +1059,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new project",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the project in",
               args: { name: "compartment-id" },
@@ -1342,7 +1342,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the notebook session",
               args: { name: "compartment-id" },
@@ -1552,7 +1552,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the job run",
               args: { name: "compartment-id" },
@@ -1616,7 +1616,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the job run",
               args: { name: "compartment-id" },
@@ -1803,7 +1803,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new model",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description: "The OCID of the compartment to create the model in",
               args: { name: "compartment-id" },
               isRequired: true,
@@ -2390,7 +2390,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new modelGroupVersionHistory",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the model group version history in",
               args: { name: "compartment-id" },
@@ -2829,7 +2829,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new PipelineRun",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the pipeline run",
               args: { name: "compartment-id" },
@@ -2925,7 +2925,7 @@ const completionSpec: Fig.Spec = {
           description: "Returns a list of PipelineRuns",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "<b>Filter</b> results by the OCID of the compartment",
               args: { name: "compartment-id" },
@@ -3011,7 +3011,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the pipeline",
               args: { name: "compartment-id" },
@@ -3123,7 +3123,7 @@ const completionSpec: Fig.Spec = {
           description: "Returns a list of Pipelines",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "<b>Filter</b> results by the OCID of the compartment",
               args: { name: "compartment-id" },
@@ -3262,7 +3262,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment that contains the schedule",
               args: { name: "compartment-id" },
@@ -3397,7 +3397,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optModelVersionSetId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the resource should be moved to",
               args: { name: "compartment-id" },
@@ -3415,7 +3415,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new modelVersionSet",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to create the model version set in",
               args: { name: "compartment-id" },
@@ -3565,7 +3565,7 @@ const completionSpec: Fig.Spec = {
             "Create model artifact signature for the specified model",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the resource",
               args: { name: "compartment-id" },
@@ -3713,7 +3713,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the job",
               args: { name: "compartment-id" },
@@ -3757,7 +3757,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the job",
               args: { name: "compartment-id" },
@@ -3957,7 +3957,7 @@ const completionSpec: Fig.Spec = {
           description: "Moves a private endpoint into a different compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create private endpoint",
               args: { name: "compartment-id" },
@@ -3977,7 +3977,7 @@ const completionSpec: Fig.Spec = {
             "Creates a Data Science private endpoint to be used by a Data Science resource",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where you want to create the private endpoint",
               args: { name: "compartment-id" },
@@ -4016,7 +4016,7 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--ds-resource-type",
-              description: "Data Science resource type. required",
+              description: "Data Science resource type",
               args: { suggestions: ["NOTEBOOK_SESSION", "MODEL_DEPLOYMENT"] },
               isRequired: true,
             },
@@ -4137,7 +4137,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the MlApplication is created",
               args: { name: "compartment-id" },
@@ -4247,7 +4247,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new MlApplicationInstance",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the MlApplicationInstance is created",
               args: { name: "compartment-id" },
@@ -4372,7 +4372,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new MlApplicationInstance",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the MlApplicationInstance is created",
               args: { name: "compartment-id" },
@@ -4438,7 +4438,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where ML Application Implementation is created",
               args: { name: "compartment-id" },

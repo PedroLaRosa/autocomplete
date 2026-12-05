@@ -1,8 +1,11 @@
-// kubectl v1.37.2 (kubernetes/kubernetes tag v1.37.2 = Homebrew kubernetes-cli
-// and dl.k8s.io stable, 2026-11-20). Source: `kubectl --help` walk on v1.34.1
+// kubectl v1.37.3 (kubernetes/kubernetes tag v1.37.3 = Homebrew kubernetes-cli
+// and dl.k8s.io stable, 2026-12-04). Source: `kubectl --help` walk on v1.34.1
 // plus the 1.35-1.37 changelogs, re-audited on 2026-11-20 against the
-// kubernetes/kubectl v0.37.2 and cli-runtime v0.37.2 sources (pkg/cmd command
-// tree, flag definitions, output formats; read statically, binary not run).
+// kubernetes/kubectl v0.37.2 and cli-runtime v0.37.2 sources, then on
+// 2026-12-04 diffed against kubectl, cli-runtime and component-base v0.37.3
+// from the Go module proxy (pkg/cmd command tree, flag definitions, output
+// formats; read statically, binary not run). The hidden `alpha` command has
+// no subcommands in this build and is left out.
 
 // Internal scripts for this spec, not to be confused with the script property
 const scripts = {
@@ -4633,5 +4636,21 @@ const completionSpec: Fig.Spec = {
     },
   ]),
 };
+
+// `kubectl help <command> [sub]` mirrors the visible command tree, without options
+const helpTree = (commands: Fig.Subcommand[]): Fig.Subcommand[] =>
+  commands
+    .filter((command) => !command.hidden)
+    .map(({ name, description, subcommands }) => ({
+      name,
+      description,
+      ...(subcommands && { subcommands: helpTree(subcommands) }),
+    }));
+
+completionSpec.subcommands.push({
+  name: "help",
+  description: "Help about any command",
+  subcommands: helpTree(completionSpec.subcommands),
+});
 
 export default completionSpec;

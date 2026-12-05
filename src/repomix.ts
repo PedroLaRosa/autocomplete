@@ -1,4 +1,4 @@
-// Repomix v1.19.0 (npm "latest" of repomix, 2026-12-01). Source: `npx -y repomix@1.19.0 --help`, checked
+// Repomix v1.19.0 (npm "latest" of repomix, 2026-12-04). Source: `npx -y repomix@1.19.0 --help`, checked
 // against the commander definitions in src/cli/cliRun.ts at the v1.19.0 tag; enums from src/config/configSchema.ts
 // and src/core/metrics/tokenEncodings.ts. Single command, no subcommands.
 

@@ -1,4 +1,4 @@
-// autocannon v9.0.0 (npm latest, published 2026-11-06, 2026-11-20). Source: statically read the npm 9.0.0 tarball
+// autocannon v9.0.0 (npm latest, published 2026-11-06, 2026-12-04). Source: statically read the npm 9.0.0 tarball
 // (help.txt, README.md, autocannon.js argument parser and defaults, lib/*.js); the package was not executed.
 // Notes: -L default is 1000 ms per the parser defaults (help.txt says "1"); --on-port is a boolean flag
 // (the command to start follows --); --json replaces the stale --jsonPath name.

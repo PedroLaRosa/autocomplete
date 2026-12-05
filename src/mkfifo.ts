@@ -1,4 +1,4 @@
-// mkfifo (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 1994-01-05, 2026-11-19). Source: apple-oss-distributions/file_cmds mkfifo/mkfifo.1 + mkfifo.c (getopt "m:"); man pages and source only, not run on macOS. Unchanged upstream: -m is the only option (GNU-only --mode/-Z/--context not added).
+// mkfifo (macOS BSD, Apple OSS file_cmds-457.140.3 and file_cmds-479 man page dated 1994-01-05, 2026-12-04). Source: apple-oss-distributions/file_cmds mkfifo/mkfifo.1 + mkfifo.c (getopt "m:"); man pages and source only, not run on macOS. Unchanged upstream: -m is the only option (GNU-only --mode/-Z/--context not added).
 const completionSpec: Fig.Spec = {
   name: "mkfifo",
   description: "Make FIFOs (first-in, first-out)",

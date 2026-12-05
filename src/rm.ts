@@ -1,4 +1,4 @@
-// rm (macOS 15 BSD, rm.1 dated 2018-11-10 in Apple OSS file_cmds-457.140.3 and file_cmds-479, 2026-11-19).
+// rm (macOS 15 BSD, rm.1 dated 2018-11-10 in Apple OSS file_cmds-457.140.3 and file_cmds-479, 2026-12-04).
 // Source: rm.1 + rm.c (getopt "dfiIPRrvWx") from apple-oss-distributions/file_cmds; man page / OSS mirror only, not run on macOS.
 // The man page says -P has no effect, but the Apple rm.c still implements it (removefile 7-pass secure delete), so it is kept.
 const completionSpec: Fig.Spec = {

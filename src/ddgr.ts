@@ -1,4 +1,4 @@
-// ddgr v2.2 (GitHub release v2.2 = Homebrew stable, 2026-11-29). Source: read statically (not executed)
+// ddgr v2.2 (GitHub release v2.2 = Homebrew stable, 2026-12-04). Source: read statically (not executed)
 // the argparse definitions in the `ddgr` script and the ddgr.1 man page at tag v2.2.
 const completionSpec: Fig.Spec = {
   name: "ddgr",

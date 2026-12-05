@@ -1,6 +1,6 @@
-// Infracost v2.19.1 (Homebrew formula infracost -> github.com/infracost/cli tag v2.19.1 released 2026-11-12, 2026-11-20). Source: see below.
-// 2.0.0.ts: cobra command and flag definitions read in main.go, internal/cmds/*.go, internal/config and pkg/auth at v2.19.1 (not run, source only).
-// 0.10.0.ts: legacy v0.10.50 CLI (github.com/infracost/infracost), compared against cmd/infracost/*.go at v0.10.50. 0.9.0.ts is unchanged and was not re-verified.
+// Infracost v2.22.1 (Homebrew formula infracost and github.com/infracost/cli releases, tag v2.22.1 marked Latest, released 2026-12-03, 2026-12-04). Source: see below.
+// 2.0.0.ts: cobra command and flag definitions read in main.go, internal/cmds/*.go, internal/config, internal/api/*/config.go, pkg/auth and pkg/plugins at v2.22.1, diffed against v2.19.1 (not run, source only).
+// 0.10.0.ts: legacy v0.10.54 CLI (github.com/infracost/infracost), compared against cmd/infracost/*.go at v0.10.54. 0.9.0.ts is unchanged and was not re-verified.
 import { createVersionedSpec } from "@tabsmith/autocomplete-helpers";
 import { clean } from "semver";
 const versionFiles = ["0.9.0", "0.10.0", "2.0.0"];

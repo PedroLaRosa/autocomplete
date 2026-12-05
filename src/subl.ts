@@ -1,4 +1,4 @@
-// Sublime Text build 4215 (Homebrew cask stable, 2026-11-19). Source: official CLI docs
+// Sublime Text build 4215 (Homebrew cask stable, 2026-12-04). Source: official CLI docs
 // (sublimetext.com/docs/command_line.html, `subl --help` output of build 4131 on Linux, read via Context7).
 // Not run: download.sublimetext.com and sublimetext.com are blocked here, so the 4215 binary's help was not checked.
 // -s/--stay is absent from the 4131 help (it was documented for Sublime Text 3) and is marked deprecated; unverified whether 4215 still accepts it.

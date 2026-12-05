@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -60,7 +60,7 @@ const optWaitIntervalSeconds: Fig.Option = {
   args: { name: "integer" },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The ID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -103,7 +103,7 @@ const optSourceName: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "Compartment Identifier OCID",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -172,7 +172,7 @@ const optUploadReference: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment where the log analytics entity should be moved",
   args: { name: "compartment-id" },
@@ -207,7 +207,7 @@ const optCategories: Fig.Option = {
   args: { name: "categories" },
 };
 const optCompartmentId4: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment id",
   args: { name: "compartment-id" },
 };
@@ -367,7 +367,7 @@ const optCharEncoding: Fig.Option = {
   args: { name: "char-encoding" },
 };
 const optCompartmentId5: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The compartment ID",
   args: { name: "compartment-id" },
 };
@@ -1225,7 +1225,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optNamespaceName,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "This is the compartment OCID under which the data will be purged",
               args: { name: "compartment-id" },
@@ -1590,7 +1590,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optNamespaceName,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "This is the compartment OCID under which the data will be purged and required permission will be checked",
               args: { name: "compartment-id" },
@@ -1632,7 +1632,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optNamespaceName,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "This is the compartment OCID for permission checking",
               args: { name: "compartment-id" },
@@ -1704,7 +1704,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optNamespaceName,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "This is the compartment OCID for permission checking",
               args: { name: "compartment-id" },
@@ -2452,7 +2452,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optNamespaceName2,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the rule have to be moved",
               args: { name: "compartment-id" },
@@ -2476,7 +2476,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which this rule belongs",
               args: { name: "compartment-id" },

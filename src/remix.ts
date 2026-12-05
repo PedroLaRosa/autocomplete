@@ -1,5 +1,6 @@
-// Remix v3.3.0 (npm `remix` latest, 2026-11-19). Source: @remix-run/cli 1.0.3 sources shipped in the
-// `remix` package (commands, flag tables, help text, shell completion logic) read from the npm tarball, not executed.
+// Remix v3.4.0 (npm `remix` latest, 2026-12-04). Source: @remix-run/cli 1.0.4 sources (the `remix` bin re-exports
+// them; commands, flag tables, help text, shell completion logic) and @remix-run/test 1.2.1 pools/reporters, read from
+// the npm tarballs, not executed. CLI code is byte-identical to 1.0.3, so the command tree is unchanged since v3.3.0.
 // This is the Remix 3 `remix` binary; the Remix 2.x / @remix-run/dev commands (build, dev, setup, ...) no longer exist.
 const icon = "https://remix.run/favicon-dark.1.png";
 

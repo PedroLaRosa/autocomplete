@@ -1,4 +1,4 @@
-// osascript macOS man page (osascript(1) dated April 24, 2014; text taken from the Xcode 27.3 beta 2 export, 2026-11-19).
+// osascript macOS man page (osascript(1) dated April 24, 2014; text taken from the Xcode 27.3 beta 2 export, 2026-12-04).
 // Source: osascript.1 HTML in the keith/xcode-man-pages mirror, read statically (no live run on macOS, no OSS source exists)
 import { filepaths } from "@tabsmith/autocomplete-generators";
 

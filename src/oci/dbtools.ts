@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -100,6 +100,12 @@ const optDisplayName2: Fig.Option = {
   description: "A user-friendly name",
   args: { name: "display-name" },
 };
+const optConnectionId: Fig.Option = {
+  name: "--connection-id",
+  description: "The OCID of a Database Tools connection",
+  args: { name: "connection-id" },
+  isRequired: true,
+};
 const optLimit: Fig.Option = {
   name: "--limit",
   description: "The maximum number of items to return",
@@ -122,7 +128,7 @@ const optSortOrder: Fig.Option = {
   args: { suggestions: ["ASC", "DESC"] },
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
   isRequired: true,
@@ -151,12 +157,6 @@ const optWaitForState2: Fig.Option = {
   args: { suggestions: ["ACTIVE", "DELETED"] },
   isRepeatable: true,
 };
-const optConnectionId: Fig.Option = {
-  name: "--connection-id",
-  description: "The OCID of a Database Tools connection",
-  args: { name: "connection-id" },
-  isRequired: true,
-};
 const optDefaultExecutionType: Fig.Option = {
   name: "--default-execution-type",
   description: "The default execution type for the toolset",
@@ -169,7 +169,7 @@ const optDescription: Fig.Option = {
 };
 const optIdentityId: Fig.Option = {
   name: "--identity-id",
-  description: "The OCID of a Database Tools identity. required",
+  description: "The OCID of a Database Tools identity",
   args: { name: "identity-id" },
   isRequired: true,
 };
@@ -197,7 +197,7 @@ const optKeyStores: Fig.Option = {
 };
 const optPrivateEndpointId: Fig.Option = {
   name: "--private-endpoint-id",
-  description: "The OCID of a Database Tools private endpoint. required",
+  description: "The OCID of a Database Tools private endpoint",
   args: { name: "private-endpoint-id" },
   isRequired: true,
 };
@@ -212,7 +212,7 @@ const optSqlReportId: Fig.Option = {
   isRequired: true,
 };
 const optCompartmentId2: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment containing the Database Tools MCP server",
   args: { name: "compartment-id" },
@@ -241,7 +241,7 @@ const optAdvancedProperties: Fig.Option = {
   args: { name: "json" },
 };
 const optCompartmentId3: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description:
     "The OCID of the compartment containing the Database Tools connection",
   args: { name: "compartment-id" },
@@ -303,12 +303,6 @@ const optWaitForState4: Fig.Option = {
     ],
   },
   isRepeatable: true,
-};
-const optConnectionId2: Fig.Option = {
-  name: "--connection-id",
-  description: "The OCID of a Database Tools connection. required",
-  args: { name: "connection-id" },
-  isRequired: true,
 };
 const optLifecycleState: Fig.Option = {
   name: "--lifecycle-state",
@@ -447,7 +441,7 @@ const completionSpec: Fig.Spec = {
             "Moves the specified Database Tools connection to a different compartment in the same tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Database Tools connection to",
               args: { name: "compartment-id" },
@@ -831,7 +825,7 @@ const completionSpec: Fig.Spec = {
             optWaitForState3,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optConnectionId2,
+            optConnectionId,
             optFromJson,
           ],
         },
@@ -848,7 +842,7 @@ const completionSpec: Fig.Spec = {
             optWaitForState3,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optConnectionId2,
+            optConnectionId,
             optFromJson,
           ],
         },
@@ -856,7 +850,7 @@ const completionSpec: Fig.Spec = {
           name: "validate-postgresql",
           description:
             "Validates the Database Tools connection details by establishing a connection to the database",
-          options: [optIfMatch, optConnectionId2, optFromJson],
+          options: [optIfMatch, optConnectionId, optFromJson],
         },
       ],
     },
@@ -872,8 +866,7 @@ const completionSpec: Fig.Spec = {
           options: [
             {
               name: "--endpoint-service-id",
-              description:
-                "The OCID of a DatabaseToolsEndpointService. required",
+              description: "The OCID of a DatabaseToolsEndpointService",
               args: { name: "endpoint-service-id" },
               isRequired: true,
             },
@@ -915,7 +908,7 @@ const completionSpec: Fig.Spec = {
             "Moves a Database Tools private endpoint into a different compartment in the same tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the DatabaseConnectionProfile to",
               args: { name: "compartment-id" },
@@ -935,7 +928,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new Database Tools private endpoint",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the Database Tools private endpoint",
               args: { name: "compartment-id" },
@@ -1106,7 +1099,7 @@ const completionSpec: Fig.Spec = {
             "Moves the specified Database Tools identity to a different compartment in the same tenancy",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Database Tools identity to",
               args: { name: "compartment-id" },
@@ -1221,7 +1214,7 @@ const completionSpec: Fig.Spec = {
           description: "Creates a new Database Tools identity",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the Database Tools identity",
               args: { name: "compartment-id" },
@@ -1243,8 +1236,7 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--connection-id",
-              description:
-                "The OCID of the related Database Tools Connection. required",
+              description: "The OCID of the related Database Tools Connection",
               args: { name: "connection-id" },
               isRequired: true,
             },
@@ -1300,7 +1292,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optDatabaseApiGatewayConfigId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Database Tools database API gateway config to",
               args: { name: "compartment-id" },
@@ -1367,7 +1359,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new default Database Tools database API gateway config",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the Database Tools database API gateway config",
               args: { name: "compartment-id" },
@@ -1468,7 +1460,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optMcpServerId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Database Tools MCP server to",
               args: { name: "compartment-id" },
@@ -1698,7 +1690,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optMcpToolsetId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Database Tools MCP Toolset to",
               args: { name: "compartment-id" },
@@ -2127,7 +2119,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optSqlReportId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to move the Database Tools SQL Report to",
               args: { name: "compartment-id" },
@@ -2193,7 +2185,7 @@ const completionSpec: Fig.Spec = {
             "Creates a new Database Tools SQL report for Oracle Database",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment containing the Database Tools SQL report",
               args: { name: "compartment-id" },

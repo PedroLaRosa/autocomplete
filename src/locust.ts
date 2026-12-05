@@ -1,4 +1,5 @@
-// Locust v2.47.0 (PyPI latest, 2026-11-19). Source: locust/argument_parser.py at tag 2.47.0
+// Locust v2.48.0 (PyPI latest, 2026-12-04). Source: locust/argument_parser.py at
+// tag 2.48.0, cross-checked with `locust --help` from the 2.48.0 wheel
 
 const file = (name = "filename"): Fig.Arg => ({ name, template: "filepaths" });
 const int = (name = "int"): Fig.Arg => ({ name });

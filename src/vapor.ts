@@ -1,4 +1,4 @@
-// Vapor Toolbox 20.0.2 (Homebrew formula vapor / GitHub tag 20.0.2, 2026-11-19). Source: static read of
+// Vapor Toolbox 20.0.2 (Homebrew formula vapor / GitHub tag 20.0.2, 2026-12-04). Source: static read of
 // Sources/VaporToolbox/{Vapor,New}.swift (swift-argument-parser definitions) and the generated
 // VaporToolbox.docc/vapor.md at that tag; the binary was not run (macOS/Swift only).
 // Toolbox 20 is a rewrite whose only subcommand is `new` (also the default subcommand); the former

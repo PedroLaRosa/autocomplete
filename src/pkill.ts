@@ -1,7 +1,11 @@
-// pkill (macOS 15.5 BSD pkill/pgrep, adv_cmds-235 from the Apple OSS mirror, man page dated 2020-10-05, 2026-11-19).
-// Source: pkill.1 and pkill.c read from github.com/apple-oss-distributions/adv_cmds (not run on macOS; no option
-// changes in adv_cmds-237). The procps-ng (Linux) flags the spec already listed were re-checked against
-// `pkill --help` of procps-ng 4.0.4 (run locally) and kept; no new Linux-only flags were added.
+// pkill vadv_cmds-237 + procps-ng v4.0.7 (macOS: adv_cmds tag from apple-oss-distributions/distribution-macOS release.json
+// for macOS 26.4/26.5, also the newest adv_cmds tag; Linux: procps-ng v4.0.7 of 2026-08-12, the newest tag on
+// gitlab.com/procps-ng/procps, 2026-12-04). Source: pkill.1 (dated 2020-10-05) and pkill.c (getopt
+// "DF:G:ILP:U:ac:d:fg:ilnoqt:u:vx", -c/-d/-q rejected by pkill) of adv_cmds-237, byte-identical to adv_cmds-235 (not run on
+// macOS); usage(), longopts and the pkill optstring in src/pgrep.c plus man/pgrep.1 of procps-ng v4.0.7, cross-checked
+// with `pkill --help` of procps-ng 4.0.4 run locally. Options only one platform accepts are tagged (macOS) or (Linux).
+// Left out: the undocumented macOS -D debug flag, the `-<signal>` shorthand, and the pgrep-only procps-ng long options
+// pkill still parses (--inverse, --list-name, --list-full, --delimiter, --lightweight, --quiet).
 const listArg = (name: string, description: string): Fig.Arg => ({
   name,
   description: `Comma-separated list of ${description}`,
@@ -14,7 +18,7 @@ const completionSpec: Fig.Spec = {
   options: [
     {
       name: "--signal",
-      description: "Signal to send (either number or name)",
+      description: "Signal to send, either number or name (Linux)",
       args: {
         name: "signal",
         description: "Signal to send",
@@ -61,19 +65,36 @@ const completionSpec: Fig.Spec = {
       },
     },
     {
+      name: ["-H", "--require-handler"],
+      description:
+        "Match only processes with a userspace signal handler for the signal to be sent (Linux)",
+    },
+    {
       name: ["-q", "--queue"],
-      description: "Integer value to be sent with the signal",
+      description:
+        "Integer value to be sent with the signal, via pidfd_send_signal(2) or sigqueue(3) (Linux)",
       args: {
         name: "value",
       },
     },
     {
       name: ["-e", "--echo"],
-      description: "Display what is killed",
+      description: "Display name and PID of each process killed (Linux)",
+    },
+    {
+      name: ["-m", "--mrelease"],
+      description:
+        "Release process memory immediately after the kill with process_mrelease(2) (Linux)",
+    },
+    {
+      name: ["-c", "--count"],
+      description:
+        "Print the count of matching processes; exits non-zero when nothing matches (Linux)",
     },
     {
       name: ["-f", "--full"],
-      description: "Use full process name to match",
+      description:
+        "Match the pattern against the full command line instead of the process name",
     },
     {
       name: ["-g", "--pgroup"],
@@ -100,10 +121,16 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["-O", "--older"],
-      description: "Select where older than seconds",
+      description: "Select processes older than the given seconds (Linux)",
       args: {
         name: "seconds",
       },
+    },
+    {
+      name: ["-p", "--pid"],
+      description: "Match listed process IDs; conflicts with --pidfile (Linux)",
+      exclusiveOn: ["-F", "--pidfile"],
+      args: listArg("PID", "process IDs"),
     },
     {
       name: ["-P", "--parent"],
@@ -112,7 +139,8 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["-s", "--session"],
-      description: "Match session IDs (Linux)",
+      description:
+        "Match session IDs, zero meaning the session of pkill itself (Linux)",
       args: listArg("SID", "session IDs"),
     },
     {
@@ -142,6 +170,11 @@ const completionSpec: Fig.Spec = {
         "Include process ancestors in the match list; by default pkill and its ancestors are excluded (macOS)",
     },
     {
+      name: ["-A", "--ignore-ancestors"],
+      description:
+        "Exclude the ancestors of pkill from the results, e.g. when elevating with sudo (Linux)",
+    },
+    {
       name: "-l",
       description:
         "Long output; display the kill command used for each process killed (macOS)",
@@ -149,15 +182,17 @@ const completionSpec: Fig.Spec = {
     {
       name: "-v",
       description:
-        "Reverse the sense of the matching; select processes that do not match",
+        "Reverse the sense of the matching; select processes that do not match (macOS)",
     },
     {
       name: ["-x", "--exact"],
-      description: "Match exactly with the command name",
+      description:
+        "Match exactly with the process name (or the command line with -f)",
     },
     {
       name: ["-F", "--pidfile"],
-      description: "Read PIDs from file",
+      description: "Read PIDs from file (Linux: '-' reads from stdin)",
+      exclusiveOn: ["-p", "--pid"],
       args: {
         name: "file",
         template: "filepaths",
@@ -170,14 +205,28 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: ["-r", "--runstates"],
-      description: "Match runstates",
-      args: {
-        name: "state",
-      },
+      description: "Match only processes in the given run states (Linux)",
+      args: listArg("state", "process states such as D,R,S,Z"),
+    },
+    {
+      name: ["-Q", "--shell-quote"],
+      description: "Output the command line in shell-quoted form (Linux)",
+    },
+    {
+      name: "--cgroup",
+      description: "Match by cgroup v2 names (Linux)",
+      args: listArg("name", "cgroup v2 names"),
+    },
+    {
+      name: "--env",
+      description:
+        "Match processes that have these environment variables; without =value only the name is matched (Linux)",
+      args: listArg("name[=value]", "environment variables"),
     },
     {
       name: "--ns",
-      description: "Match the processes that belong to a specified PID",
+      description:
+        "Match the processes that belong to the same namespaces as PID (Linux)",
       args: {
         name: "PID",
       },
@@ -185,21 +234,20 @@ const completionSpec: Fig.Spec = {
     {
       name: "--nslist",
       description:
-        "List which namespaces will be considered for the --ns option",
+        "List which namespaces will be considered for the --ns option (Linux)",
       dependsOn: ["--ns"],
       args: {
-        name: "ns",
-        isVariadic: true,
+        ...listArg("ns", "namespaces"),
         suggestions: ["ipc", "mnt", "net", "pid", "user", "uts"],
       },
     },
     {
       name: ["-h", "--help"],
-      description: "Output help message and exit",
+      description: "Output help message and exit (Linux)",
     },
     {
       name: ["-V", "--version"],
-      description: "Output version information and exit",
+      description: "Output version information and exit (Linux)",
     },
   ],
   args: {

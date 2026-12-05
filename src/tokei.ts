@@ -1,4 +1,4 @@
-// tokei v15.0.0 (GitHub release XAMPPRocky/tokei, 2026-09-06). Source: clap
+// tokei v15.0.0 (GitHub release XAMPPRocky/tokei, 2026-12-04). Source: clap
 // definitions in src/cli.rs and output formats in src/input.rs at tag v15.0.0
 const languageGenerator: Fig.Generator = {
   script: ["tokei", "--languages"],

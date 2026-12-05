@@ -1,4 +1,4 @@
-// Ignite CLI v11.5.0 (npm latest dist-tag and git tag v11.5.0 of infinitered/ignite, released 2026-03-18; checked 2026-11-19).
+// Ignite CLI v11.5.0 (npm latest dist-tag and git tag v11.5.0 of infinitered/ignite, released 2026-03-18; checked 2026-12-04).
 // Source: bin/ignite, src/cli.ts, src/commands/**/*.ts, src/tools/generators.ts and docs/cli/Ignite-CLI.md at tag v11.5.0, plus gluegun 5.1.6 (alias and option parsing); read statically, not run.
 // Changes vs the previous spec: removed `new --expo`; added the new options (--debug, --git, --install-deps, --overwrite, --packager, --target-path, --remove-demo, --use-cache, --no-timeout, --yes, --workflow, --experimental),
 // added the cache, rename, issue, remove-demo, remove-demo-markup, help and version commands plus the generate app-icon / splash-screen sub-generators and generate --dir/--case/--overwrite.

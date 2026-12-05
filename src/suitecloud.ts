@@ -1,4 +1,4 @@
-// SuiteCloud CLI for Node.js v4.1.1 (npm @oracle/suitecloud-cli latest, 2026-11-20). Source: read statically from the
+// SuiteCloud CLI for Node.js v4.1.1 (npm @oracle/suitecloud-cli latest, 2026-12-04). Source: read statically from the
 // npm tarball (src/metadata/{Sdk,Node}CommandsMetadata*.json merged the way CommandsMetadataService does, CLI.js,
 // CommandRegistrationService.js, ObjectTypesMetadata.js, sdk-core SuiteScriptCatalog.js); the CLI was not executed.
 // Options that the CLI disables in non-interactive mode (--authid, --project, --no_preview, ...) are left out.

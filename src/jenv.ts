@@ -1,4 +1,4 @@
-// jEnv v0.6.0 (GitHub tag jenv/jenv 0.6.0, released 2025-12-05; latest tag as of 2026-11-20). Source: libexec/jenv-* scripts (usage headers, option parsing and `--complete` handlers), completions/ and CHANGELOG.md read statically from a shallow clone of tag 0.6.0; the scripts were not executed.
+// jEnv v0.6.0 (GitHub tag jenv/jenv 0.6.0, released 2025-12-05; latest tag as of 2026-12-04). Source: libexec/jenv-* scripts (usage headers, option parsing and `--complete` handlers), completions/ and CHANGELOG.md read statically from a shallow clone of tag 0.6.0; the scripts were not executed.
 const programGenerator: Fig.Generator = {
   script: [
     "bash",

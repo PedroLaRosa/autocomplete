@@ -10,7 +10,7 @@ const optAccelerator: Fig.Option = {
 const optAccessTokenFile: Fig.Option = {
   name: "--access-token-file",
   description:
-    "A file path to read the access token. Use this flag to authenticate `gcloud` with an access token. The credentials of the active account (if exists) will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
+    "A file path to read the access token. This flag is used to authenticate `gcloud` with an access token. Any existing credentials for the active account will be ignored. The file should only contain an access token with no other information. Overrides the default *auth/access_token_file* property value for this command invocation",
   args: {
     name: "ACCESS_TOKEN_FILE",
     description: "String",
@@ -25,6 +25,18 @@ const optAccount: Fig.Option = {
   args: {
     name: "ACCOUNT",
     description: "String",
+  },
+};
+
+const optAdaptivePodAllocationMode: Fig.Option = {
+  name: "--adaptive-pod-allocation-mode",
+  description:
+    "Set the Pod IP allocation mode of the cluster (GKE Adaptive Cluster IPAM)",
+  hidden: true,
+  args: {
+    name: "ADAPTIVE_POD_ALLOCATION_MODE",
+    description: "String",
+    suggestions: ["adaptive-allocation", "disabled"],
   },
 };
 
@@ -100,6 +112,7 @@ const optAdminUsers2: Fig.Option = {
   name: "--admin-users",
   description:
     "Users that will be granted the cluster-admin role on the cluster, providing full access to the cluster",
+  isRepeatable: true,
   args: {
     name: "ADMIN_USERS",
     description: "String",
@@ -204,6 +217,16 @@ const optAutoMonitoringScope: Fig.Option = {
   },
 };
 
+const optAutoRolloutScope: Fig.Option = {
+  name: "--auto-rollout-scope",
+  description:
+    "Specifies the types of upgrades for which rollouts are automatically created. `ALL` and `NONE` cannot be combined with other values. _SCOPE_ must be one of: *CONTROL_PLANE_MINOR*, *CONTROL_PLANE_PATCH*, *NODE_MINOR*, *NODE_PATCH*, *ALL*, *NONE*",
+  args: {
+    name: "SCOPE",
+    description: "List",
+  },
+};
+
 const optAutopilotGeneralProfile: Fig.Option = {
   name: "--autopilot-general-profile",
   description:
@@ -234,7 +257,7 @@ const optAutoprovisioningEnableInsecureKubeletReadonlyPort: Fig.Option = {
 const optBillingProject: Fig.Option = {
   name: "--billing-project",
   description:
-    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. If you need to operate on one project, but need quota against a different project, you can use this flag to specify the billing project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
+    "The Google Cloud project that will be charged quota for operations performed in `gcloud`. You can use this flag to specify the billing project when you need to operate on one project, but need quota against a different project. If both `billing/quota_project` and `--billing-project` are specified, `--billing-project` takes precedence. Run `$ gcloud config set --help` to see more information about `billing/quota_project`",
   args: {
     name: "BILLING_PROJECT",
     description: "String",
@@ -276,6 +299,7 @@ const optBinauthzPolicyBindings: Fig.Option = {
   name: "--binauthz-policy-bindings",
   description:
     "The relative resource name of the Binary Authorization policy to audit and/or enforce. GKE policies have the following format: `projects/{project_number}/platforms/gke/policies/{policy_id}`",
+  isRepeatable: true,
   args: {
     name: "name=BINAUTHZ_POLICY",
     description: "Dict",
@@ -368,6 +392,15 @@ const optCluster4: Fig.Option = {
   },
 };
 
+const optClusterScaleToZeroDelay: Fig.Option = {
+  name: "--cluster-scale-to-zero-delay",
+  description:
+    "Additional delay before the cluster is scaled to 0 nodes when there are no non-daemonset workloads (e.g. 1h, 10m). Defaults to 3h when scale-to-zero is enabled without an explicit delay. The maximum allowed value is 3h. For Standard clusters, cluster scale-to-zero must be enabled to set this delay",
+  args: {
+    name: "DURATION",
+  },
+};
+
 const optCompliance: Fig.Option = {
   name: "--compliance",
   description:
@@ -436,7 +469,7 @@ const optConfigMembership: Fig.Option = {
 const optConfiguration: Fig.Option = {
   name: "--configuration",
   description:
-    "File name of the configuration to use for this command invocation. For more information on how to use configurations, run: `gcloud topic configurations`. You can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable to set the equivalent of this flag for a terminal session",
+    "Named configuration to use for this command invocation. To set the equivalent of this flag for a terminal session, you can also use the CLOUDSDK_ACTIVE_CONFIG_NAME environment variable. For more information on how to use configurations, run: `gcloud topic configurations`",
   args: {
     name: "CONFIGURATION",
     description: "String",
@@ -488,6 +521,7 @@ const optControlPlaneEgress: Fig.Option = {
 const optControlPlaneNodeConfigs: Fig.Option = {
   name: "--control-plane-node-configs",
   description: "Control plane node configuration",
+  isRepeatable: true,
   args: {
     name: "CONTROL_PLANE_NODE_CONFIGS",
     description: "Dict",
@@ -674,6 +708,15 @@ const optDisplayName2: Fig.Option = {
   },
 };
 
+const optDisplayName3: Fig.Option = {
+  name: "--display-name",
+  description: "Display name of the rollout sequence",
+  args: {
+    name: "DISPLAY_NAME",
+    description: "String",
+  },
+};
+
 const optEnableAgentSandbox: Fig.Option = {
   name: "--enable-agent-sandbox",
   description:
@@ -709,6 +752,24 @@ const optEnableAutoscaling: Fig.Option = {
   description: "Enables autoscaling for a node pool",
 };
 
+const optEnableCdpf: Fig.Option = {
+  name: "--enable-cdpf",
+  description: "Enable Custom Dataplane Functions (CDPF) on the cluster",
+  hidden: true,
+};
+
+const optEnableClusterScaleToZero: Fig.Option = {
+  name: "--enable-cluster-scale-to-zero",
+  description:
+    "Enable cluster scale-to-zero for Standard clusters. When enabled, the cluster autoscaler can scale the cluster down to zero nodes when only DaemonSet Pods and system Pods are running. Cluster scale-to-zero is always enabled for Autopilot clusters and can't be disabled. Use *--enable-cluster-scale-to-zero* to enable and *--no-enable-cluster-scale-to-zero* to disable",
+};
+
+const optEnableDataplaneEbpfHostRouting: Fig.Option = {
+  name: "--enable-dataplane-ebpf-host-routing",
+  description: "Enable Dataplane V2 eBPF host routing for the cluster",
+  hidden: true,
+};
+
 const optEnableDataplaneV2FlowObservability: Fig.Option = {
   name: "--enable-dataplane-v2-flow-observability",
   description:
@@ -736,6 +797,12 @@ const optEnableGoogleCloudAccess: Fig.Option = {
   name: "--enable-google-cloud-access",
   description:
     "When you enable Google Cloud Access, any public IP addresses owned by Google Cloud can reach the public control plane endpoint of your cluster",
+};
+
+const optEnableGranularNat: Fig.Option = {
+  name: "--enable-granular-nat",
+  description: "Enables Granular NAT for the cluster",
+  hidden: true,
 };
 
 const optEnableGvnic: Fig.Option = {
@@ -895,7 +962,7 @@ const optFlagsFile: Fig.Option = {
 const optFlatten: Fig.Option = {
   name: "--flatten",
   description:
-    "Flatten _name_[] output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows us to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
+    "Flatten output resource slices in _KEY_ into separate records for each item in each slice. Multiple keys and slices may be specified. This also flattens keys for *--format* and *--filter*. For example, *--flatten=abc.def* flattens *abc.def[].ghi* references to *abc.def.ghi*. A resource record containing *abc.def[]* with N elements will expand to N records in the flattened output. This allows you to specify what `resource-key` the `filter` will operate on. This flag interacts with other flags that are applied in this order: *--flatten*, *--sort-by*, *--filter*, *--limit*",
   args: {
     name: "KEY",
     description: "List",
@@ -1002,12 +1069,33 @@ const optHpaProfile: Fig.Option = {
   },
 };
 
+const optIgnoredClustersSelector: Fig.Option = {
+  name: "--ignored-clusters-selector",
+  description:
+    "Selector for clusters to exclude from the Rollout Sequence. Must be a valid Common Expression Language (CEL) expression. Example: \"resource.labels.ignored=='true'\"",
+  args: {
+    name: "IGNORED_CLUSTERS_SELECTOR",
+    description: "String",
+  },
+};
+
 const optImage: Fig.Option = {
   name: "--image",
-  description: "A specific image to use on the new instances",
-  hidden: true,
+  description:
+    "The Operating System image for the node pool. This is a private feature, please contact your Google account team for allowlisting this feature",
   args: {
     name: "IMAGE",
+    description: "String",
+  },
+};
+
+const optImageFamily: Fig.Option = {
+  name: "--image-family",
+  description:
+    "/ A specific image-family from which the most recent image is used on new instances. If both image and image family are specified, the image must be in the image family, and the image is used",
+  hidden: true,
+  args: {
+    name: "IMAGE_FAMILY",
     description: "String",
   },
 };
@@ -1015,8 +1103,7 @@ const optImage: Fig.Option = {
 const optImageProject: Fig.Option = {
   name: "--image-project",
   description:
-    "/ A specific project from which contains the os image or image family. This is required when using --image-type=CUSTOM",
-  hidden: true,
+    "The Google Cloud project storing the Operating System image for the node pool. This is a private feature, please contact your Google account team for allowlisting this feature",
   args: {
     name: "IMAGE_PROJECT",
     description: "String",
@@ -1026,7 +1113,7 @@ const optImageProject: Fig.Option = {
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
-    "For this `gcloud` invocation, all API requests will be made as the given service account or target service account in an impersonation delegation chain instead of the currently selected account. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, and activate a key for the service account or accounts",
+    "All API requests for this `gcloud` invocation, instead of using the currently selected account, will be made as the given service account or target service account in an impersonation delegation chain. You can specify either a single service account as the impersonator, or a comma-separated list of service accounts to create an impersonation delegation chain. The impersonation is done without needing to create, download, or activate a key for the service account(s)",
   args: {
     name: "SERVICE_ACCOUNT_EMAILS",
     description: "String",
@@ -1060,7 +1147,17 @@ const optKubecontextOverride: Fig.Option = {
 
 const optLabels: Fig.Option = {
   name: "--labels",
+  description: "Labels for the rollout sequence",
+  args: {
+    name: "KEY=VALUE",
+    description: "Dict",
+  },
+};
+
+const optLabels2: Fig.Option = {
+  name: "--labels",
   description: "List of label KEY=VALUE pairs to add",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -1302,6 +1399,17 @@ const optMaintenancePatchVersionDisruptionInterval: Fig.Option = {
   },
 };
 
+const optManagedOtelScope: Fig.Option = {
+  name: "--managed-otel-scope",
+  description:
+    "Specifies the scope of Managed OpenTelemetry within the cluster",
+  args: {
+    name: "MANAGED_OTEL_SCOPE",
+    description: "String",
+    suggestions: ["COLLECTION_AND_INSTRUMENTATION_COMPONENTS", "NONE"],
+  },
+};
+
 const optMasterAuthorizedNetworks: Fig.Option = {
   name: "--master-authorized-networks",
   description:
@@ -1439,6 +1547,18 @@ const optMutation: Fig.Option = {
     "If set, enable support for mutation. (To disable, use --no-mutation)",
 };
 
+const optNetworkSuite: Fig.Option = {
+  name: "--network-suite",
+  description:
+    "Sets the networking suite tier for the cluster. Choices are 'essentials', 'standard', or 'enterprise'",
+  hidden: true,
+  args: {
+    name: "NETWORK_SUITE",
+    description: "String",
+    suggestions: ["essentials", "standard", "enterprise"],
+  },
+};
+
 const optNoAllMemberships: Fig.Option = {
   name: "--no-all-memberships",
   description:
@@ -1540,6 +1660,24 @@ const optNoEnableAutoscaling: Fig.Option = {
   hidden: true,
 };
 
+const optNoEnableCdpf: Fig.Option = {
+  name: "--no-enable-cdpf",
+  description: "Enable Custom Dataplane Functions (CDPF) on the cluster",
+  hidden: true,
+};
+
+const optNoEnableClusterScaleToZero: Fig.Option = {
+  name: "--no-enable-cluster-scale-to-zero",
+  description:
+    "Enable cluster scale-to-zero for Standard clusters. When enabled, the cluster autoscaler can scale the cluster down to zero nodes when only DaemonSet Pods and system Pods are running. Cluster scale-to-zero is always enabled for Autopilot clusters and can't be disabled",
+};
+
+const optNoEnableDataplaneEbpfHostRouting: Fig.Option = {
+  name: "--no-enable-dataplane-ebpf-host-routing",
+  description: "Enable Dataplane V2 eBPF host routing for the cluster",
+  hidden: true,
+};
+
 const optNoEnableDefaultComputeClass: Fig.Option = {
   name: "--no-enable-default-compute-class",
   description: "Enable the default compute class to use for the cluster",
@@ -1564,6 +1702,12 @@ const optNoEnableGoogleCloudAccess: Fig.Option = {
   name: "--no-enable-google-cloud-access",
   description:
     "When you enable Google Cloud Access, any public IP addresses owned by Google Cloud can reach the public control plane endpoint of your cluster",
+  hidden: true,
+};
+
+const optNoEnableGranularNat: Fig.Option = {
+  name: "--no-enable-granular-nat",
+  description: "Enables Granular NAT for the cluster",
   hidden: true,
 };
 
@@ -1757,6 +1901,13 @@ const optNoValidateOnly2: Fig.Option = {
   hidden: true,
 };
 
+const optNoWizSensorSystemCriticalPriority: Fig.Option = {
+  name: "--no-wiz-sensor-system-critical-priority",
+  description:
+    "Run the Wiz Sensor DaemonSet with the system-node-critical priority class, so it can preempt lower-priority pods to get scheduled. To turn it off, use `--no-wiz-sensor-system-critical-priority`",
+  hidden: true,
+};
+
 const optNodeCreationMode: Fig.Option = {
   name: "--node-creation-mode",
   description:
@@ -1854,6 +2005,7 @@ const optRemoveLabels: Fig.Option = {
   name: "--remove-labels",
   description:
     "List of label keys to remove. If a label does not exist it is silently ignored. If `--update-labels` is also specified then `--update-labels` is applied first",
+  isRepeatable: true,
   args: {
     name: "KEY",
     description: "List",
@@ -2072,7 +2224,7 @@ const optSource: Fig.Option = {
 const optSystemConfigFromFile: Fig.Option = {
   name: "--system-config-from-file",
   description:
-    "Path of the YAML/JSON file that contains the node configuration, including Linux kernel parameters (sysctls) and kubelet configs",
+    "Path of the YAML/JSON file that contains the node configuration, including Linux kernel parameters (sysctls) and kubelet configs. For more information about the configuration options, such as supported machine series and limits, see [Customize node system config](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-system-config#kubelet-options)",
   args: {
     name: "SYSTEM_CONFIG_FROM_FILE",
     template: "filepaths",
@@ -2151,6 +2303,7 @@ const optUpdateLabels: Fig.Option = {
   name: "--update-labels",
   description:
     "List of label KEY=VALUE pairs to update. If a label exists, its value is modified. Otherwise, a new label is created",
+  isRepeatable: true,
   args: {
     name: "KEY=VALUE",
     description: "Dict",
@@ -2212,11 +2365,21 @@ const optValidateOnly2: Fig.Option = {
 const optVerbosity: Fig.Option = {
   name: "--verbosity",
   description:
-    "Override the default verbosity for this command. Overrides the default *core/verbosity* property value for this command invocation. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
+    "Sets the verbosity level for this command invocation. This overrides the default verbosity level and the configured `core/verbosity` property. _VERBOSITY_ must be one of: *debug*, *info*, *warning*, *error*, *critical*, *none*",
   args: {
     name: "VERBOSITY",
     description: "String",
     suggestions: ["debug", "info", "warning", "error", "critical", "none"],
+  },
+};
+
+const optVersion: Fig.Option = {
+  name: "--version",
+  description:
+    "The version of Policy Controller to install; defaults to latest version",
+  args: {
+    name: "VERSION",
+    description: "String",
   },
 };
 
@@ -2227,6 +2390,51 @@ const optVmSize: Fig.Option = {
     name: "VM_SIZE",
     description: "String",
   },
+};
+
+const optWizSensorApiKeySecretUri: Fig.Option = {
+  name: "--wiz-sensor-api-key-secret-uri",
+  description:
+    "The Secret Manager URI for the Wiz API key secret, for example, projects/my-project/secrets/my-api-key/versions/1 or projects/my-project/secrets/my-api-key/versions/latest. Requires the Wiz Sensor and Secret Sync addons to be enabled. To remove it on update, set this flag to an empty string",
+  args: {
+    name: "WIZ_SENSOR_API_KEY_SECRET_URI",
+  },
+};
+
+const optWizSensorImageTag: Fig.Option = {
+  name: "--wiz-sensor-image-tag",
+  description:
+    "The Wiz Sensor image tag to run: `v1` or `v1-prev` to follow Wiz's auto-update tags, or a sensor version such as `1.0.12603` to pin the sensor to that release. To go back to the default (`v1`), set this flag to an empty string",
+  hidden: true,
+  args: {
+    name: "WIZ_SENSOR_IMAGE_TAG",
+    description: "String",
+  },
+};
+
+const optWizSensorProxySecretUri: Fig.Option = {
+  name: "--wiz-sensor-proxy-secret-uri",
+  description:
+    "The Secret Manager URI for the Wiz proxy configuration, for example, projects/my-project/secrets/my-proxy-secret/versions/1 or projects/my-project/secrets/my-proxy-secret/versions/latest. Requires the Wiz Sensor and Secret Sync addons to be enabled. To remove it on update, set this flag to an empty string",
+  args: {
+    name: "WIZ_SENSOR_PROXY_SECRET_URI",
+  },
+};
+
+const optWizSensorRegistrySecretUri: Fig.Option = {
+  name: "--wiz-sensor-registry-secret-uri",
+  description:
+    "The Secret Manager URI for the Wiz registry secret, for example, projects/my-project/secrets/my-registry-secret/versions/1 or projects/my-project/secrets/my-registry-secret/versions/latest. Requires the Wiz Sensor and Secret Sync addons to be enabled. To remove it on update, set this flag to an empty string",
+  args: {
+    name: "WIZ_SENSOR_REGISTRY_SECRET_URI",
+  },
+};
+
+const optWizSensorSystemCriticalPriority: Fig.Option = {
+  name: "--wiz-sensor-system-critical-priority",
+  description:
+    "Run the Wiz Sensor DaemonSet with the system-node-critical priority class, so it can preempt lower-priority pods to get scheduled. To turn it off, use `--no-wiz-sensor-system-critical-priority`",
+  hidden: true,
 };
 
 const optWorkloadMetadata: Fig.Option = {
@@ -2365,7 +2573,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--cluster",
               description:
-                "The name of the cluster this profile will be associated with",
+                "The name of the cluster this profile will be associated with. The `--location` (`--zone` or `--region`) flag must match the location of this cluster",
               hidden: true,
               priority: 100,
               args: {
@@ -2428,6 +2636,16 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
+            {
+              name: "--rdma-locations",
+              description:
+                "Compute Engine zone in which the AcceleratorNetworkProfile's RDMA network fabric resources are provisioned (e.g. `us-central1-a`). Required when creating a profile for an RDMA machine type in a regional cluster (`--location` / `--region`); must be a zone within the cluster's region. For a zonal cluster (`--location` / `--zone`), it defaults to the cluster's zone if omitted. Must not be specified for machine types that do not support RDMA",
+              hidden: true,
+              args: {
+                name: "ZONE",
+                description: "List",
+              },
+            },
             optRegion,
             {
               name: "--tags",
@@ -2458,6 +2676,117 @@ const completionSpec: Fig.Spec = {
             description:
               "The name of the Accelerator Network Profile to create",
           },
+        },
+        {
+          name: "delete",
+          description: "Delete an Accelerator Network Profile",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optRegion,
+            {
+              name: "--timeout",
+              description:
+                "Timeout (in seconds) for waiting on the operation to complete",
+              args: {
+                name: "TIMEOUT",
+                description: "Int",
+              },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            optZone,
+          ],
+          args: {
+            name: "NAME",
+            description:
+              "The name of the Accelerator Network Profile to delete",
+          },
+        },
+        {
+          name: "describe",
+          description: "Describe an Accelerator Network Profile",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optRegion,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            optZone,
+          ],
+          args: {
+            name: "NAME",
+            description:
+              "The name of the Accelerator Network Profile to describe",
+          },
+        },
+        {
+          name: "list",
+          description: "List Accelerator Network Profiles",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLimit,
+            optLocation,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optRegion,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+            optZone,
+          ],
         },
       ],
       options: [
@@ -2508,6 +2837,15 @@ const completionSpec: Fig.Spec = {
                     optFilter,
                     optFlagsFile,
                     optFlatten,
+                    {
+                      name: "--format",
+                      description:
+                        "The format to print the output in. Default is csvprofile, which displays the profile information in a CSV format, including cost conversions",
+                      args: {
+                        name: "FORMAT",
+                        description: "String",
+                      },
+                    },
                     {
                       name: "--help",
                       description: "Display detailed help",
@@ -2623,6 +2961,15 @@ const completionSpec: Fig.Spec = {
                 optFilter,
                 optFlagsFile,
                 optFlatten,
+                {
+                  name: "--format",
+                  description:
+                    "The output format. Default is profile, which displays the profile information in a table format, including cost conversions. csvprofile displays the profile information in a CSV format.Options include csvprofile, profile, and yaml",
+                  args: {
+                    name: "FORMAT",
+                    description: "String",
+                  },
+                },
                 {
                   name: "--help",
                   description: "Display detailed help",
@@ -3519,7 +3866,9 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "get-credentials",
-              description: "Get credentials of an Attached cluster",
+              description:
+                "*(DEPRECATED)* Get credentials of an Attached cluster",
+              deprecated: true,
               options: [
                 optAccessTokenFile,
                 optAccount,
@@ -7284,6 +7633,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Users that will be granted the view role on the admin cluster, providing view only access to the cluster",
                   priority: 100,
+                  isRepeatable: true,
                   args: {
                     name: "ADMIN_USERS",
                     description: "String",
@@ -7434,6 +7784,16 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos cluster on bare metal version for the admin cluster resource",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "ADMIN_CLUSTER",
@@ -7694,6 +8054,15 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos cluster on bare metal version for the admin cluster resource",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "ADMIN_CLUSTER",
@@ -7741,6 +8110,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Users that will be granted the cluster-admin role on the cluster, providing full access to the cluster",
                   priority: 100,
+                  isRepeatable: true,
                   args: {
                     name: "ADMIN_USERS",
                     description: "String",
@@ -7761,6 +8131,7 @@ const completionSpec: Fig.Spec = {
                   name: "--bgp-address-pools",
                   description: "BGP load balancer address pools configurations",
                   priority: 100,
+                  isRepeatable: true,
                   args: {
                     name: "BGP_ADDRESS_POOLS",
                     description: "Dict",
@@ -7781,6 +8152,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "BGP load balancer data plane node configurations",
                   priority: 100,
+                  isRepeatable: true,
                   args: {
                     name: "node-ip=IP,labels=KEY1=VALUE1;KEY2=VALUE2",
                     description: "Dict",
@@ -7825,6 +8197,7 @@ const completionSpec: Fig.Spec = {
                   description:
                     "List of BGP peers that the cluster will connect to. At least one peer must be configured for each control plane node",
                   priority: 100,
+                  isRepeatable: true,
                   args: {
                     name: "asn=ASN,ip=IP,control-plane-nodes=NODE_IP_1;NODE_IP_2",
                     description: "Dict",
@@ -7998,6 +8371,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--metal-lb-address-pools",
                   description: "MetalLB load balancer configurations",
+                  isRepeatable: true,
                   args: {
                     name: "METAL_LB_ADDRESS_POOLS",
                     description: "Dict",
@@ -8016,6 +8390,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--metal-lb-load-balancer-node-configs",
                   description: "MetalLB load balancer node configuration",
+                  isRepeatable: true,
                   args: {
                     name: "METAL_LB_LOAD_BALANCER_NODE_CONFIGS",
                     description: "Dict",
@@ -8134,6 +8509,16 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos cluster on bare metal version for the user cluster resource",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -8368,6 +8753,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--bgp-address-pools",
                   description: "BGP load balancer address pools configurations",
+                  isRepeatable: true,
                   args: {
                     name: "BGP_ADDRESS_POOLS",
                     description: "Dict",
@@ -8386,6 +8772,7 @@ const completionSpec: Fig.Spec = {
                   name: "--bgp-load-balancer-node-configs",
                   description:
                     "BGP load balancer data plane node configurations",
+                  isRepeatable: true,
                   args: {
                     name: "node-ip=IP,labels=KEY1=VALUE1;KEY2=VALUE2",
                     description: "Dict",
@@ -8429,6 +8816,7 @@ const completionSpec: Fig.Spec = {
                   name: "--bgp-peer-configs",
                   description:
                     "List of BGP peers that the cluster will connect to. At least one peer must be configured for each control plane node",
+                  isRepeatable: true,
                   args: {
                     name: "asn=ASN,ip=IP,control-plane-nodes=NODE_IP_1;NODE_IP_2",
                     description: "Dict",
@@ -8535,6 +8923,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--metal-lb-address-pools",
                   description: "MetalLB load balancer configurations",
+                  isRepeatable: true,
                   args: {
                     name: "METAL_LB_ADDRESS_POOLS",
                     description: "Dict",
@@ -8553,6 +8942,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--metal-lb-load-balancer-node-configs",
                   description: "MetalLB load balancer node configuration",
+                  isRepeatable: true,
                   args: {
                     name: "METAL_LB_LOAD_BALANCER_NODE_CONFIGS",
                     description: "Dict",
@@ -8686,6 +9076,15 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos cluster on bare metal version for the user cluster resource",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -8766,6 +9165,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--node-configs",
                   description: "Bare Metal Node Pool node configuration",
+                  isRepeatable: true,
                   args: {
                     name: "NODE_CONFIGS",
                     description: "Dict",
@@ -9046,6 +9446,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--node-configs",
                   description: "Bare Metal Node Pool node configuration",
+                  isRepeatable: true,
                   args: {
                     name: "NODE_CONFIGS",
                     description: "Dict",
@@ -9765,7 +10166,7 @@ const completionSpec: Fig.Spec = {
                     {
                       name: "--pkix-public-key-algorithm",
                       description:
-                        "The signing algorithm of the associated key. This will be used to verify the signatures associated with this key. _PKIX_PUBLIC_KEY_ALGORITHM_ must be one of: *ec-sign-p256-sha256*, *ec-sign-p384-sha384*, *ec-sign-p521-sha512*, *ecdsa-p256-sha256*, *ecdsa-p384-sha384*, *ecdsa-p521-sha512*, *rsa-pss-2048-sha256*, *rsa-pss-3072-sha256*, *rsa-pss-4096-sha256*, *rsa-pss-4096-sha512*, *rsa-sign-pkcs1-2048-sha256*, *rsa-sign-pkcs1-3072-sha256*, *rsa-sign-pkcs1-4096-sha256*, *rsa-sign-pkcs1-4096-sha512*, *rsa-sign-pss-2048-sha256*, *rsa-sign-pss-3072-sha256*, *rsa-sign-pss-4096-sha256*, *rsa-sign-pss-4096-sha512*",
+                        "The signing algorithm of the associated key. This will be used to verify the signatures associated with this key. _PKIX_PUBLIC_KEY_ALGORITHM_ must be one of: *ec-sign-p256-sha256*, *ec-sign-p384-sha384*, *ec-sign-p521-sha512*, *ecdsa-p256-sha256*, *ecdsa-p384-sha384*, *ecdsa-p521-sha512*, *ml-dsa-65*, *rsa-pss-2048-sha256*, *rsa-pss-3072-sha256*, *rsa-pss-4096-sha256*, *rsa-pss-4096-sha512*, *rsa-sign-pkcs1-2048-sha256*, *rsa-sign-pkcs1-3072-sha256*, *rsa-sign-pkcs1-4096-sha256*, *rsa-sign-pkcs1-4096-sha512*, *rsa-sign-pss-2048-sha256*, *rsa-sign-pss-3072-sha256*, *rsa-sign-pss-4096-sha256*, *rsa-sign-pss-4096-sha512*",
                       priority: 100,
                       args: {
                         name: "PKIX_PUBLIC_KEY_ALGORITHM",
@@ -9777,6 +10178,7 @@ const completionSpec: Fig.Spec = {
                           "ecdsa-p256-sha256",
                           "ecdsa-p384-sha384",
                           "ecdsa-p521-sha512",
+                          "ml-dsa-65",
                           "rsa-pss-2048-sha256",
                           "rsa-pss-3072-sha256",
                           "rsa-pss-4096-sha256",
@@ -10404,7 +10806,6 @@ const completionSpec: Fig.Spec = {
           name: "complete-control-plane-upgrade",
           description:
             "Complete the control plane upgrade for an existing cluster",
-          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -10440,6 +10841,7 @@ const completionSpec: Fig.Spec = {
             optAccelerator,
             optAccessTokenFile,
             optAccount,
+            optAdaptivePodAllocationMode,
             {
               name: "--additional-zones",
               description:
@@ -10454,7 +10856,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--addons",
               description:
-                "Addons (https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters#Cluster.AddonsConfig) are additional Kubernetes cluster components. Addons specified by this flag will be enabled. The others will be disabled. Default addons: HttpLoadBalancing, HorizontalPodAutoscaling. The Istio addon is deprecated and removed. For more information and migration, see https://cloud.google.com/istio/docs/istio-on-gke/migrate-to-anthos-service-mesh. ADDON must be one of: HttpLoadBalancing, HorizontalPodAutoscaling, KubernetesDashboard, NetworkPolicy, NodeLocalDNS, ConfigConnector, GcePersistentDiskCsiDriver, GcpFilestoreCsiDriver, BackupRestore, GcsFuseCsiDriver, ParallelstoreCsiDriver, HighScaleCheckpointing, LustreCsiDriver, RayOperator, SlurmOperator, NodeReadinessController, CloudRun",
+                "Addons (https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters#Cluster.AddonsConfig) are additional Kubernetes cluster components. Addons specified by this flag will be enabled. The others will be disabled. Default addons: HttpLoadBalancing, HorizontalPodAutoscaling. The Istio addon is deprecated and removed. For more information and migration, see https://cloud.google.com/istio/docs/istio-on-gke/migrate-to-anthos-service-mesh. The ConfigConnector add-on lags behind the latest open-source release by 12 months or more. For the latest version, CustomResourceDefinition of Google Cloud resources, and independent upgrades, install the self-managed Config Connector Operator instead: https://cloud.google.com/config-connector/docs/how-to/install-manually#switch-add-on. ADDON must be one of: HttpLoadBalancing, HorizontalPodAutoscaling, KubernetesDashboard, NetworkPolicy, NodeLocalDNS, ConfigConnector, GcePersistentDiskCsiDriver, GcpFilestoreCsiDriver, BackupRestore, GcsFuseCsiDriver, HighScaleCheckpointing, LustreCsiDriver, RayOperator, SlurmOperator, NodeReadinessController, CloudRun",
               args: {
                 name: "ADDON=ENABLED|DISABLED",
                 description: "Dict",
@@ -10678,6 +11080,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optClusterScaleToZeroDelay,
             {
               name: "--cluster-secondary-range-name",
               description:
@@ -10701,11 +11104,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--confidential-node-type",
               description:
-                "Enable confidential nodes for the cluster. Enabling Confidential Nodes will create nodes using Confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. _CONFIDENTIAL_NODE_TYPE_ must be one of: *sev*, *sev_snp*, *tdx*",
+                "Enable confidential nodes for the cluster. Enabling Confidential Nodes will create nodes using Confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. _CONFIDENTIAL_NODE_TYPE_ must be one of: *sev*, *sev_snp*, *tdx*, *bmsai*",
               args: {
                 name: "CONFIDENTIAL_NODE_TYPE",
                 description: "String",
-                suggestions: ["sev", "sev_snp", "tdx"],
+                suggestions: ["sev", "sev_snp", "tdx", "bmsai"],
               },
             },
             optConfiguration,
@@ -10749,8 +11152,8 @@ const completionSpec: Fig.Spec = {
             optDatabaseEncryptionKey,
             {
               name: "--dataplane-optimization-mode",
-              description: "Select scalability mode for dataplane v2",
-              hidden: true,
+              description:
+                "Select scalability mode for dataplane v2. _DATAPLANE_OPTIMIZATION_MODE_ must be one of:",
               args: {
                 name: "DATAPLANE_OPTIMIZATION_MODE",
                 description: "String",
@@ -10758,6 +11161,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optDataplaneV2ObservabilityMode,
+            {
+              name: "--default-compute-class",
+              description: "Sets the default compute class for the cluster",
+              args: {
+                name: "DEFAULT_COMPUTE_CLASS",
+                description: "String",
+              },
+            },
             {
               name: "--default-max-pods-per-node",
               description:
@@ -10780,6 +11191,12 @@ const completionSpec: Fig.Spec = {
                 "Disable default source NAT rules applied in cluster nodes",
             },
             optDisableL4LbFirewallReconciliation,
+            {
+              name: "--disable-managed-autoscaling",
+              description:
+                "Disable GKE managed autoscaling in the cluster. This setting disables the GKE-managed Cluster Autoscaler component in the cluster. It is used to enable self-hosting of GKE Cluster Autoscaler",
+              hidden: true,
+            },
             optDisableMultiNicLustre,
             {
               name: "--disable-pod-cidr-overprovision",
@@ -10791,6 +11208,10 @@ const completionSpec: Fig.Spec = {
             optDiskSize,
             optDiskType,
             optEnableAgentSandbox,
+            {
+              name: "--enable-ambient-networking",
+              description: "Enable ambient networking on the cluster",
+            },
             optEnableAuthorizedNetworksOnPrivateEndpoint,
             optEnableAutoIpam,
             {
@@ -10841,6 +11262,7 @@ const completionSpec: Fig.Spec = {
                 "(DEPRECATED) Enable Binary Authorization for this cluster",
               deprecated: true,
             },
+            optEnableCdpf,
             {
               name: "--enable-cilium-clusterwide-network-policy",
               description:
@@ -10863,6 +11285,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "Enable Cloud Run alpha features on this cluster. Selecting this option will result in the cluster having all Cloud Run alpha API groups and features turned on",
             },
+            optEnableClusterScaleToZero,
             {
               name: "--enable-confidential-nodes",
               description:
@@ -10875,8 +11298,9 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--enable-cost-allocation",
-              description: "Enable the cost management feature",
+              description: "Enable the cost allocation feature",
             },
+            optEnableDataplaneEbpfHostRouting,
             {
               name: "--enable-dataplane-v2",
               description:
@@ -10897,6 +11321,7 @@ const completionSpec: Fig.Spec = {
                 "Enable FQDN Network Policies on the cluster. FQDN Network Policies are disabled by default",
             },
             optEnableGoogleCloudAccess,
+            optEnableGranularNat,
             optEnableGvnic,
             {
               name: "--enable-identity-service",
@@ -10948,6 +11373,12 @@ const completionSpec: Fig.Spec = {
             },
             optEnableLegacyLustrePort,
             optEnableLustreMultiNic,
+            {
+              name: "--enable-managed-autoscaling",
+              description:
+                "Enable GKE managed autoscaling in the cluster. This setting enables the GKE-managed Cluster Autoscaler component in the cluster",
+              hidden: true,
+            },
             optEnableManagedPrometheus2,
             optEnableMasterAuthorizedNetworks,
             optEnableMasterGlobalAccess,
@@ -10961,6 +11392,11 @@ const completionSpec: Fig.Spec = {
               name: "--enable-nested-virtualization",
               description:
                 "Enables the use of nested virtualization on the default initial node pool. Defaults to `false`. Can only be enabled on UBUNTU_CONTAINERD base image or COS_CONTAINERD base image with version 1.28.4-gke.1083000 and above",
+            },
+            {
+              name: "--enable-network-egress-cost-allocation",
+              description: "Enable network egress cost allocation",
+              hidden: true,
             },
             {
               name: "--enable-network-egress-metering",
@@ -11032,7 +11468,6 @@ const completionSpec: Fig.Spec = {
               name: "--enable-slice-controller",
               description:
                 "Enable Slice Controller for the cluster. Use `--no-enable-slice-controller` to disable",
-              hidden: true,
             },
             {
               name: "--enable-stackdriver-kubernetes",
@@ -11115,16 +11550,7 @@ const completionSpec: Fig.Spec = {
             },
             optHpaProfile,
             optImage,
-            {
-              name: "--image-family",
-              description:
-                "/ A specific image-family from which the most recent image is used on new instances. If both image and image family are specified, the image must be in the image family, and the image is used",
-              hidden: true,
-              args: {
-                name: "IMAGE_FAMILY",
-                description: "String",
-              },
-            },
+            optImageFamily,
             optImageProject,
             {
               name: "--image-type",
@@ -11206,7 +11632,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--logging",
               description:
-                "Set the components that have logging enabled. Valid component values are: `SYSTEM`, `WORKLOAD`, `API_SERVER`, `CONTROLLER_MANAGER`, `SCHEDULER`, `KCP_HPA`, `NONE`",
+                "Set the components that have logging enabled. Valid component values are: `SYSTEM`, `WORKLOAD`, `API_SERVER`, `CONTROLLER_MANAGER`, `SCHEDULER`, `KCP_HPA`, `KCP_VPA`, `NONE`",
               args: {
                 name: "COMPONENT",
                 description: "List",
@@ -11242,10 +11668,17 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--maintenance-window-duration",
+              description:
+                "The duration of maintenance windows, expressed as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations) in hours, minutes, and seconds. You must set a maintenance window to at least 4 hours (`4H`). Use this flag or the `--maintenance-window-end` flag for the duration of the maintenance window",
+              args: {
+                name: "PT1H23M45S",
+              },
+            },
+            {
               name: "--maintenance-window-end",
               description:
                 "The end time for calculating the duration of the maintenance window, as expressed by the amount of time after the START_TIME, in the same format. The value for END_TIME must be in the future, relative to START_TIME. This only calculates the duration of the window, and doesn't set when the maintenance window stops recurring. Maintenance windows only stop recurring when they're removed. See $ gcloud topic datetimes for information on time formats",
-              priority: 100,
               args: {
                 name: "TIME_STAMP",
               },
@@ -11269,6 +11702,7 @@ const completionSpec: Fig.Spec = {
                 name: "TIME_STAMP",
               },
             },
+            optManagedOtelScope,
             optMasterAuthorizedNetworks,
             {
               name: "--master-ipv4-cidr",
@@ -11353,7 +11787,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--metadata-from-file",
               description:
-                "Same as ``--metadata'' except that the value for the entry will be read from a local file",
+                "Same as ``--metadata'' except that the value for the entry will be read from a local file. A value can be read from standard input by specifying ``-'' as the file path",
               args: {
                 name: "KEY=LOCAL_FILE_PATH",
                 description: "Dict",
@@ -11409,11 +11843,13 @@ const completionSpec: Fig.Spec = {
               name: "--network-performance-configs",
               description:
                 "Configures network performance settings for the cluster. Node pools can override with their own settings",
+              isRepeatable: true,
               args: {
                 name: "PROPERTY1=VALUE1",
                 description: "Dict",
               },
             },
+            optNetworkSuite,
             {
               name: "--network-tier",
               description:
@@ -11442,6 +11878,11 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoEnableAgentSandbox,
+            {
+              name: "--no-enable-ambient-networking",
+              description: "Enable ambient networking on the cluster",
+              hidden: true,
+            },
             optNoEnableAuthorizedNetworksOnPrivateEndpoint,
             {
               name: "--no-enable-autoprovisioning",
@@ -11500,6 +11941,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
               deprecated: true,
             },
+            optNoEnableCdpf,
             {
               name: "--no-enable-cilium-clusterwide-network-policy",
               description:
@@ -11526,6 +11968,7 @@ const completionSpec: Fig.Spec = {
                 "Enable Cloud Run alpha features on this cluster. Selecting this option will result in the cluster having all Cloud Run alpha API groups and features turned on",
               hidden: true,
             },
+            optNoEnableClusterScaleToZero,
             {
               name: "--no-enable-confidential-nodes",
               description:
@@ -11540,9 +11983,10 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--no-enable-cost-allocation",
-              description: "Enable the cost management feature",
+              description: "Enable the cost allocation feature",
               hidden: true,
             },
+            optNoEnableDataplaneEbpfHostRouting,
             {
               name: "--no-enable-dataplane-v2",
               description:
@@ -11559,6 +12003,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoEnableGoogleCloudAccess,
+            optNoEnableGranularNat,
             optNoEnableGvnic,
             {
               name: "--no-enable-identity-service",
@@ -11629,6 +12074,11 @@ const completionSpec: Fig.Spec = {
               name: "--no-enable-nested-virtualization",
               description:
                 "Enables the use of nested virtualization on the default initial node pool. Defaults to `false`. Can only be enabled on UBUNTU_CONTAINERD base image or COS_CONTAINERD base image with version 1.28.4-gke.1083000 and above",
+              hidden: true,
+            },
+            {
+              name: "--no-enable-network-egress-cost-allocation",
+              description: "Enable network egress cost allocation",
               hidden: true,
             },
             {
@@ -11760,6 +12210,7 @@ const completionSpec: Fig.Spec = {
                 "Create nodes using spot VM instances in the new cluster",
               hidden: true,
             },
+            optNoWizSensorSystemCriticalPriority,
             {
               name: "--node-architecture-taint-behavior",
               description:
@@ -11819,7 +12270,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--num-nodes",
               description:
-                "The number of nodes to be created in each of the cluster's zones",
+                "The number of nodes to be created in each of the cluster's zones. Set to 0 to create the cluster without a default node pool. This requires a GKE version that supports clusters without a default node pool. Flags that only configure the default node pool, such as '--machine-type', can't be used with '--num-nodes=0'. To add nodes later, use 'gcloud container node-pools create'",
               args: {
                 name: "NUM_NODES",
                 description: "Int",
@@ -11917,11 +12368,16 @@ const completionSpec: Fig.Spec = {
             {
               name: "--reservation-affinity",
               description:
-                "The type of the reservation for the default initial node pool. _RESERVATION_AFFINITY_ must be one of: *any*, *none*, *specific*",
+                "The type of the reservation for the default initial node pool. _RESERVATION_AFFINITY_ must be one of: *any*, *none*, *specific*, *any-reservation-then-fail*",
               args: {
                 name: "RESERVATION_AFFINITY",
                 description: "String",
-                suggestions: ["any", "none", "specific"],
+                suggestions: [
+                  "any",
+                  "none",
+                  "specific",
+                  "any-reservation-then-fail",
+                ],
               },
             },
             {
@@ -12031,6 +12487,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "List of tag-bindings KEY=VALUE pairs to bind. Each item must be expressed as `<tag-key-namespaced-name>=<tag-value-short-name>`",
               hidden: true,
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -12078,6 +12535,11 @@ const completionSpec: Fig.Spec = {
               },
             },
             optVerbosity,
+            optWizSensorApiKeySecretUri,
+            optWizSensorImageTag,
+            optWizSensorProxySecretUri,
+            optWizSensorRegistrySecretUri,
+            optWizSensorSystemCriticalPriority,
             optWorkloadMetadata,
             optWorkloadMetadataFromNode,
             {
@@ -12102,6 +12564,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
+            optAdaptivePodAllocationMode,
             optAdditiveVpcScopeDnsDomain,
             {
               name: "--aggregation-ca",
@@ -12117,6 +12580,16 @@ const completionSpec: Fig.Spec = {
             optAutoMonitoringScope,
             optAutopilotGeneralProfile,
             optAutopilotPrivilegedAdmission,
+            {
+              name: "--autoprovisioning-config-file",
+              description:
+                "Path of the JSON/YAML file which contains information about the cluster's node autoprovisioning configuration. Currently it contains a list of resource limits, identity defaults for autoprovisioning, node upgrade settings, node management settings, minimum cpu platform, image type, node locations for autoprovisioning, disk type and size configuration, Shielded instance settings, and customer-managed encryption keys settings",
+              hidden: true,
+              args: {
+                name: "AUTOPROVISIONING_CONFIG_FILE",
+                template: "filepaths",
+              },
+            },
             optAutoprovisioningEnableInsecureKubeletReadonlyPort,
             {
               name: "--autoprovisioning-network-tags",
@@ -12157,6 +12630,7 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optClusterScaleToZeroDelay,
             {
               name: "--cluster-secondary-range-name",
               description:
@@ -12180,11 +12654,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--confidential-node-type",
               description:
-                "Enable confidential nodes for the cluster. Enabling Confidential Nodes will create nodes using Confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. _CONFIDENTIAL_NODE_TYPE_ must be one of: *sev*, *sev_snp*, *tdx*",
+                "Enable confidential nodes for the cluster. Enabling Confidential Nodes will create nodes using Confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. _CONFIDENTIAL_NODE_TYPE_ must be one of: *sev*, *sev_snp*, *tdx*, *bmsai*",
               args: {
                 name: "CONFIDENTIAL_NODE_TYPE",
                 description: "String",
-                suggestions: ["sev", "sev_snp", "tdx"],
+                suggestions: ["sev", "sev_snp", "tdx", "bmsai"],
               },
             },
             optConfiguration,
@@ -12224,6 +12698,10 @@ const completionSpec: Fig.Spec = {
             optDisableMultiNicLustre,
             optDisablePodSnapshots,
             optEnableAgentSandbox,
+            {
+              name: "--enable-ambient-networking",
+              description: "Enable ambient networking on the cluster",
+            },
             optEnableAuthorizedNetworksOnPrivateEndpoint,
             optEnableAutoIpam,
             {
@@ -12231,21 +12709,25 @@ const completionSpec: Fig.Spec = {
               description:
                 "Enable the Backup for GKE add-on. This add-on is disabled by default. To learn more, see the Backup for GKE overview: https://cloud.google.com/kubernetes-engine/docs/add-on/backup-for-gke/concepts/backup-for-gke",
             },
+            optEnableCdpf,
             {
               name: "--enable-cilium-clusterwide-network-policy",
               description:
                 "Enable Cilium Clusterwide Network Policies on the cluster. Disabled by default",
             },
+            optEnableClusterScaleToZero,
             {
               name: "--enable-confidential-nodes",
               description:
                 "Enable confidential nodes for the cluster. Enabling Confidential Nodes will create nodes using Confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm",
             },
+            optEnableDataplaneEbpfHostRouting,
             optEnableDataplaneV2FlowObservability,
             optEnableDefaultComputeClass,
             optEnableDnsAccess,
             optEnableFleet,
             optEnableGoogleCloudAccess,
+            optEnableGranularNat,
             optEnableInsecureBindingSystemAuthenticated,
             optEnableInsecureBindingSystemUnauthenticated,
             optEnableIpAccess,
@@ -12354,6 +12836,18 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optHpaProfile,
+            optImage,
+            optImageFamily,
+            optImageProject,
+            {
+              name: "--image-type",
+              description:
+                "The image type to use for the cluster. Defaults to server-specified",
+              args: {
+                name: "IMAGE_TYPE",
+                description: "String",
+              },
+            },
             optImpersonateServiceAccount,
             optKubecontextOverride,
             {
@@ -12370,7 +12864,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--logging",
               description:
-                "Set the components that have logging enabled. Valid component values are: `SYSTEM`, `WORKLOAD`, `API_SERVER`, `CONTROLLER_MANAGER`, `SCHEDULER`, `KCP_HPA`",
+                "Set the components that have logging enabled. Valid component values are: `SYSTEM`, `WORKLOAD`, `API_SERVER`, `CONTROLLER_MANAGER`, `SCHEDULER`, `KCP_HPA`, `KCP_VPA`",
               args: {
                 name: "COMPONENT",
                 description: "List",
@@ -12378,6 +12872,7 @@ const completionSpec: Fig.Spec = {
             },
             optMaintenanceMinorVersionDisruptionInterval,
             optMaintenancePatchVersionDisruptionInterval,
+            optManagedOtelScope,
             optMasterAuthorizedNetworks,
             {
               name: "--master-ipv4-cidr",
@@ -12399,11 +12894,17 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            optNetworkSuite,
             optNoAsync,
             optNoAutoprovisioningEnableInsecureKubeletReadonlyPort,
             optNoDisableAdditiveVpcScope,
             optNoDisableMultiNicLustre,
             optNoEnableAgentSandbox,
+            {
+              name: "--no-enable-ambient-networking",
+              description: "Enable ambient networking on the cluster",
+              hidden: true,
+            },
             optNoEnableAuthorizedNetworksOnPrivateEndpoint,
             {
               name: "--no-enable-backup-restore",
@@ -12411,22 +12912,26 @@ const completionSpec: Fig.Spec = {
                 "Enable the Backup for GKE add-on. This add-on is disabled by default. To learn more, see the Backup for GKE overview: https://cloud.google.com/kubernetes-engine/docs/add-on/backup-for-gke/concepts/backup-for-gke",
               hidden: true,
             },
+            optNoEnableCdpf,
             {
               name: "--no-enable-cilium-clusterwide-network-policy",
               description:
                 "Enable Cilium Clusterwide Network Policies on the cluster. Disabled by default",
               hidden: true,
             },
+            optNoEnableClusterScaleToZero,
             {
               name: "--no-enable-confidential-nodes",
               description:
                 "Enable confidential nodes for the cluster. Enabling Confidential Nodes will create nodes using Confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm",
               hidden: true,
             },
+            optNoEnableDataplaneEbpfHostRouting,
             optNoEnableDefaultComputeClass,
             optNoEnableDnsAccess,
             optNoEnableFleet,
             optNoEnableGoogleCloudAccess,
+            optNoEnableGranularNat,
             optNoEnableInsecureBindingSystemAuthenticated,
             optNoEnableInsecureBindingSystemUnauthenticated,
             optNoEnableIpAccess,
@@ -12507,6 +13012,7 @@ const completionSpec: Fig.Spec = {
                 "Enable the Slurm Operator GKE add-on. This add-on is disabled by default",
               hidden: true,
             },
+            optNoWizSensorSystemCriticalPriority,
             optNodeCreationMode,
             {
               name: "--private-endpoint-subnetwork",
@@ -12584,6 +13090,7 @@ const completionSpec: Fig.Spec = {
               description:
                 "List of tag-bindings KEY=VALUE pairs to bind. Each item must be expressed as `<tag-key-namespaced-name>=<tag-value-short-name>`",
               hidden: true,
+              isRepeatable: true,
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
@@ -12594,6 +13101,11 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optWizSensorApiKeySecretUri,
+            optWizSensorImageTag,
+            optWizSensorProxySecretUri,
+            optWizSensorRegistrySecretUri,
+            optWizSensorSystemCriticalPriority,
             {
               name: "--workload-policies",
               description: "Add Autopilot workload policies to the cluster",
@@ -12864,6 +13376,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optAccessTokenFile,
             optAccount,
+            optAdaptivePodAllocationMode,
             {
               name: "--add-maintenance-exclusion-end",
               description:
@@ -12884,9 +13397,15 @@ const completionSpec: Fig.Spec = {
             {
               name: "--add-maintenance-exclusion-scope",
               description:
-                "Scope of the exclusion window to specify the type of upgrades that the exclusion will apply to. Must be in one of no_upgrades, no_minor_upgrades or no_minor_or_node_upgrades. If not specified in an exclusion, defaults to no_upgrades",
+                "Scope of the exclusion window to specify the type of upgrades that the exclusion will apply to. If not specified in an exclusion, defaults to no_upgrades. _SCOPE_ must be one of: *no_upgrades*, *no_minor_upgrades*, *no_minor_or_node_upgrades*",
               args: {
                 name: "SCOPE",
+                description: "String",
+                suggestions: [
+                  "no_upgrades",
+                  "no_minor_upgrades",
+                  "no_minor_or_node_upgrades",
+                ],
               },
             },
             {
@@ -12906,6 +13425,7 @@ const completionSpec: Fig.Spec = {
               name: "--additional-ip-ranges",
               description:
                 'Add additional subnetworks named "my-subnet" with pod ipv4 range named "my-range" to the cluster',
+              isRepeatable: true,
               args: {
                 name: "subnetwork=NAME,pod-ipv4-range=NAME",
                 description: "Dict",
@@ -13134,6 +13654,7 @@ const completionSpec: Fig.Spec = {
                 suggestions: ["cluster", "vpc"],
               },
             },
+            optClusterScaleToZeroDelay,
             {
               name: "--complete-credential-rotation",
               description:
@@ -13161,6 +13682,14 @@ const completionSpec: Fig.Spec = {
             optControlPlaneEgress,
             optDatabaseEncryptionKey,
             optDataplaneV2ObservabilityMode,
+            {
+              name: "--default-compute-class",
+              description: "Sets the default compute class for the cluster",
+              args: {
+                name: "DEFAULT_COMPUTE_CLASS",
+                description: "String",
+              },
+            },
             optDisableAdditiveVpcScope,
             {
               name: "--disable-auto-ipam",
@@ -13189,6 +13718,12 @@ const completionSpec: Fig.Spec = {
                 "Disable default source NAT rules applied in cluster nodes",
             },
             optDisableL4LbFirewallReconciliation,
+            {
+              name: "--disable-managed-autoscaling",
+              description:
+                "Disable GKE managed autoscaling in the cluster. This setting disables the GKE-managed Cluster Autoscaler component in the cluster. It is used to enable self-hosting of GKE Cluster Autoscaler",
+              hidden: true,
+            },
             optDisableManagedPrometheus,
             optDisableMultiNicLustre,
             optDisablePodSnapshots,
@@ -13201,12 +13736,18 @@ const completionSpec: Fig.Spec = {
               description:
                 'Set status of additional subnetworks named "my-subnet" to DRAINING',
               hidden: true,
+              isRepeatable: true,
               args: {
                 name: "subnetwork=NAME",
                 description: "Dict",
               },
             },
             optEnableAgentSandbox,
+            {
+              name: "--enable-ambient-networking",
+              description:
+                "Enable or disable ambient networking on the cluster. Use *--enable-ambient-networking* to enable and *--no-enable-ambient-networking* to disable",
+            },
             optEnableAuthorizedNetworksOnPrivateEndpoint,
             optEnableAutoIpam,
             {
@@ -13252,20 +13793,22 @@ const completionSpec: Fig.Spec = {
                 "(DEPRECATED) Enable Binary Authorization for this cluster",
               deprecated: true,
             },
+            optEnableCdpf,
             {
               name: "--enable-cilium-clusterwide-network-policy",
               description:
                 "Enable Cilium Clusterwide Network Policies on the cluster. Use *--enable-cilium-clusterwide-network-policy* to enable and *--no-enable-cilium-clusterwide-network-policy* to disable",
             },
+            optEnableClusterScaleToZero,
             {
               name: "--enable-cost-allocation",
-              description: "Enable the cost management feature",
+              description: "Enable the cost allocation feature",
             },
+            optEnableDataplaneEbpfHostRouting,
             {
               name: "--enable-dataplane-v2",
               description:
-                "Enabling Dataplane V2 causes a re-creation of all cluster nodes. Node pools will be patched to run Dataplane V2 agents; node pools that are pending patch (including due to maintenance windows) will not",
-              hidden: true,
+                "Enabling Dataplane V2 causes a re-creation of all cluster nodes. Node pools will be patched to run Dataplane V2 agents; node pools that are pending patch (including due to maintenance windows) will not. Use *--enable-dataplane-v2* to enable and *--no-enable-dataplane-v2* to disable",
             },
             optEnableDataplaneV2FlowObservability,
             {
@@ -13282,6 +13825,7 @@ const completionSpec: Fig.Spec = {
                 "Enable FQDN Network Policies on the cluster. FQDN Network Policies are disabled by default",
             },
             optEnableGoogleCloudAccess,
+            optEnableGranularNat,
             {
               name: "--enable-identity-service",
               description: "Enable Identity Service component on the cluster",
@@ -13320,6 +13864,12 @@ const completionSpec: Fig.Spec = {
                 "Enables the legacy ABAC authentication for the cluster. User rights are granted through the use of policies which combine attributes together. For a detailed look at these properties and related formats, see https://kubernetes.io/docs/admin/authorization/abac/. To use RBAC permissions instead, create or update your cluster with the option `--no-enable-legacy-authorization`",
             },
             optEnableLegacyLustrePort,
+            {
+              name: "--enable-managed-autoscaling",
+              description:
+                "Enable GKE managed autoscaling in the cluster. This setting enables the GKE-managed Cluster Autoscaler component in the cluster",
+              hidden: true,
+            },
             optEnableManagedPrometheus2,
             optEnableMasterAuthorizedNetworks,
             optEnableMasterGlobalAccess,
@@ -13329,6 +13879,11 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optEnableMultiNetworking,
+            {
+              name: "--enable-network-egress-cost-allocation",
+              description: "Enable network egress cost allocation",
+              hidden: true,
+            },
             {
               name: "--enable-network-egress-metering",
               description: "Enable network egress metering on this cluster",
@@ -13399,7 +13954,6 @@ const completionSpec: Fig.Spec = {
               name: "--enable-slice-controller",
               description:
                 "Enable Slice Controller for the cluster. Use `--no-enable-slice-controller` to disable",
-              hidden: true,
             },
             {
               name: "--enable-stackdriver-kubernetes",
@@ -13461,7 +14015,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--logging",
               description:
-                "Set the components that have logging enabled. Valid component values are: `SYSTEM`, `WORKLOAD`, `API_SERVER`, `CONTROLLER_MANAGER`, `SCHEDULER`, `KCP_HPA`, `NONE`",
+                "Set the components that have logging enabled. Valid component values are: `SYSTEM`, `WORKLOAD`, `API_SERVER`, `CONTROLLER_MANAGER`, `SCHEDULER`, `KCP_HPA`, `KCP_VPA`, `NONE`",
               args: {
                 name: "COMPONENT",
                 description: "List",
@@ -13498,10 +14052,17 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--maintenance-window-duration",
+              description:
+                "The duration of maintenance windows, expressed as an [ISO 8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations) in hours, minutes, and seconds. You must set a maintenance window to at least 4 hours (`4H`). Use this flag or the `--maintenance-window-end` flag for the duration of the maintenance window",
+              args: {
+                name: "PT1H23M45S",
+              },
+            },
+            {
               name: "--maintenance-window-end",
               description:
                 "The end time for calculating the duration of the maintenance window, as expressed by the amount of time after the START_TIME, in the same format. The value for END_TIME must be in the future, relative to START_TIME. This only calculates the duration of the window, and doesn't set when the maintenance window stops recurring. Maintenance windows only stop recurring when they're removed. See $ gcloud topic datetimes for information on time formats",
-              priority: 100,
               args: {
                 name: "TIME_STAMP",
               },
@@ -13525,6 +14086,7 @@ const completionSpec: Fig.Spec = {
                 name: "TIME_STAMP",
               },
             },
+            optManagedOtelScope,
             optMasterAuthorizedNetworks,
             {
               name: "--max-accelerator",
@@ -13595,11 +14157,13 @@ const completionSpec: Fig.Spec = {
               name: "--network-performance-configs",
               description:
                 "Configures network performance settings for the cluster. Node pools can override with their own settings",
+              isRepeatable: true,
               args: {
                 name: "PROPERTY1=VALUE1",
                 description: "Dict",
               },
             },
+            optNetworkSuite,
             {
               name: "--network-tier",
               description:
@@ -13687,6 +14251,11 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoEnableAgentSandbox,
+            {
+              name: "--no-enable-ambient-networking",
+              description:
+                "Enable or disable ambient networking on the cluster",
+            },
             optNoEnableAuthorizedNetworksOnPrivateEndpoint,
             {
               name: "--no-enable-autopilot-compatibility-auditing",
@@ -13738,16 +14307,19 @@ const completionSpec: Fig.Spec = {
               hidden: true,
               deprecated: true,
             },
+            optNoEnableCdpf,
             {
               name: "--no-enable-cilium-clusterwide-network-policy",
               description:
                 "Enable Cilium Clusterwide Network Policies on the cluster",
             },
+            optNoEnableClusterScaleToZero,
             {
               name: "--no-enable-cost-allocation",
-              description: "Enable the cost management feature",
+              description: "Enable the cost allocation feature",
               hidden: true,
             },
+            optNoEnableDataplaneEbpfHostRouting,
             {
               name: "--no-enable-dataplane-v2",
               description:
@@ -13764,6 +14336,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoEnableGoogleCloudAccess,
+            optNoEnableGranularNat,
             {
               name: "--no-enable-identity-service",
               description: "Enable Identity Service component on the cluster",
@@ -13810,6 +14383,11 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoEnableMultiNetworking,
+            {
+              name: "--no-enable-network-egress-cost-allocation",
+              description: "Enable network egress cost allocation",
+              hidden: true,
+            },
             {
               name: "--no-enable-network-egress-metering",
               description: "Enable network egress metering on this cluster",
@@ -13929,6 +14507,7 @@ const completionSpec: Fig.Spec = {
                 "Set the membership type for the cluster's fleet membership to empty. Example: $ {command} --unset-membership-type",
               hidden: true,
             },
+            optNoWizSensorSystemCriticalPriority,
             optNodeCreationMode,
             {
               name: "--node-locations",
@@ -13999,6 +14578,7 @@ const completionSpec: Fig.Spec = {
               name: "--remove-additional-ip-ranges",
               description:
                 "Additional subnetworks to be removed from the cluster",
+              isRepeatable: true,
               args: {
                 name: "subnetwork=NAME,pod-ipv4-range=NAME",
                 description: "Dict",
@@ -14123,6 +14703,7 @@ const completionSpec: Fig.Spec = {
               description:
                 'Set status of additional subnetworks named "my-subnet" to ACTIVE',
               hidden: true,
+              isRepeatable: true,
               args: {
                 name: "subnetwork=NAME",
                 description: "Dict",
@@ -14162,6 +14743,11 @@ const completionSpec: Fig.Spec = {
               },
             },
             optVerbosity,
+            optWizSensorApiKeySecretUri,
+            optWizSensorImageTag,
+            optWizSensorProxySecretUri,
+            optWizSensorRegistrySecretUri,
+            optWizSensorSystemCriticalPriority,
             {
               name: "--workload-policies",
               description: "Add Autopilot workload policies to the cluster",
@@ -14208,7 +14794,6 @@ const completionSpec: Fig.Spec = {
               name: "--control-plane-soak-duration",
               description:
                 "The soak duration for the rollback-able control plane upgrade. It only applies to minor version upgrades. Setting this flag will trigger a control plane upgrade with emulated version. The cluster is rollback-able during the soak period. The soak period can be set between 6 hours and 7 days",
-              hidden: true,
               args: {
                 name: "CONTROL_PLANE_SOAK_DURATION",
               },
@@ -14589,6 +15174,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optFilter,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -14597,12 +15183,30 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
+                optLocation14,
                 optLogHttp,
+                optMemberships,
                 optProject,
                 optQuiet,
+                optSortBy,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--view",
+                  description: "View of the feature. _VIEW_ must be one of:",
+                  priority: 100,
+                  args: {
+                    name: "VIEW",
+                    description: "String",
+                    suggestions: [
+                      "config",
+                      "fleet-default-member-config",
+                      "full",
+                      "list",
+                    ],
+                  },
+                },
               ],
             },
             {
@@ -14653,6 +15257,72 @@ const completionSpec: Fig.Spec = {
                 optVerbosity,
               ],
             },
+            {
+              name: "update",
+              description: "Update the Config Management feature",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--all-memberships",
+                  description: "All memberships in the fleet",
+                },
+                optBillingProject,
+                {
+                  name: "--config",
+                  description:
+                    "Path to YAML file, or `-` to read from stdin, that specifies the configuration to update the target membership(s) to. Accepts the same schema as the `Spec` [API field](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v2#google.cloud.gkehub.configmanagement.v2.Spec). Provides the additional field-handling documented at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/gcloud-configuration-field-behavior",
+                  args: {
+                    name: "CONFIG",
+                    description: "String",
+                  },
+                },
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                {
+                  name: "--fleet-default-member-config",
+                  description:
+                    "Path to YAML file, or `-` to read from stdin, that specifies the [fleet-default membership configuration](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/manage-features) to update the feature to. Accepts the same schema as the `MembershipSpec` [API field](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v1#google.cloud.gkehub.configmanagement.v1.MembershipSpec). Provides the additional field-handling documented at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/gcloud-configuration-field-behavior",
+                  args: {
+                    name: "FLEET_DEFAULT_MEMBER_CONFIG",
+                    description: "String",
+                  },
+                },
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation14,
+                optLogHttp,
+                optMemberships,
+                {
+                  name: "--origin",
+                  description:
+                    "Update the configuration of the target membership(s) to the [fleet-default membership configuration](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/manage-features). Errors if the fleet-default membership configuration is not set; see the `--fleet-default-member-config` flag. _ORIGIN_ must be (only one value is supported): *fleet*",
+                  args: {
+                    name: "ORIGIN",
+                    suggestions: ["fleet"],
+                  },
+                },
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Version of Config Sync to update the target membership configuration(s) to. Upgrades Config Sync if the `configSync` field is enabled, and logs a warning otherwise. See the `PER-FIELD FLAGS` section above for details. To bypass the upgrade confirmation prompt, use `--quiet`. Find supported versions and the default version behavior in the `version` [field description](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v2#spec)",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
+              ],
+            },
           ],
           options: [
             optAccessTokenFile,
@@ -14697,7 +15367,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLabels,
+            optLabels2,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -15532,7 +16202,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLabels,
+                    optLabels2,
                     optLocation12,
                     optLogHttp,
                     optMembership2,
@@ -15753,7 +16423,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLabels,
+                optLabels2,
                 optLocation16,
                 optLogHttp,
                 optNoAsync,
@@ -16079,7 +16749,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--install-connect-agent",
                   description:
-                    "If set to True for a GKE cluster, Connect agent will be installed in the cluster. No-op for Non-GKE clusters, where Connect agent will always be installed",
+                    "If set to True for a GKE cluster, Connect agent will be installed in the cluster. No-op for Non-GKE clusters, where Connect agent will always be installed unless --no-install-connect-agent is specified",
                 },
                 optInternalIp,
                 optKubeconfig,
@@ -16119,10 +16789,16 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--no-install-connect-agent",
                   description:
-                    "If set to True for a GKE cluster, Connect agent will be installed in the cluster. No-op for Non-GKE clusters, where Connect agent will always be installed",
+                    "If set to True for a GKE cluster, Connect agent will be installed in the cluster. No-op for Non-GKE clusters, where Connect agent will always be installed unless --no-install-connect-agent is specified",
                   hidden: true,
                 },
                 optNoInternalIp,
+                {
+                  name: "--no-read-only",
+                  description:
+                    "Register the cluster with a `READ_ONLY` membership type. A `READ_ONLY` membership supports only read-only features i.e. can view cluster information but no mutating operations",
+                  hidden: true,
+                },
                 optProject,
                 {
                   name: "--proxy",
@@ -16144,6 +16820,11 @@ const completionSpec: Fig.Spec = {
                 },
                 optQuiet,
                 {
+                  name: "--read-only",
+                  description:
+                    "Register the cluster with a `READ_ONLY` membership type. A `READ_ONLY` membership supports only read-only features i.e. can view cluster information but no mutating operations",
+                },
+                {
                   name: "--service-account-key-file",
                   description:
                     "The JSON file of a Google Cloud service account private key. This service account key is stored as a secret named ``creds-gcp'' in gke-connect namespace. To update the ``creds-gcp'' secret in gke-connect namespace with a new service account key file, run the following command:",
@@ -16156,6 +16837,16 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "The version of the Connect agent to install/upgrade if not using the latest connect version",
+                  hidden: true,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "MEMBERSHIP_NAME",
@@ -17167,6 +17858,15 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
+                        {
+                          name: "--version",
+                          description: "Version of the Release to create",
+                          priority: 100,
+                          args: {
+                            name: "VERSION",
+                            description: "String",
+                          },
+                        },
                       ],
                     },
                     {
@@ -18187,6 +18887,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optVersion,
               ],
             },
             {
@@ -18273,6 +18974,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optVersion,
               ],
             },
           ],
@@ -18400,6 +19102,610 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "rollouts",
+          description: "Manage rollouts",
+          subcommands: [
+            {
+              name: "cancel",
+              description: "Cancel a rollout",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete a rollout resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "describe",
+              description: "Describe a fleet rollout",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "force-complete-stage",
+              description: "Force-complete a rollout stage",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                {
+                  name: "--stage",
+                  description:
+                    "The number of the rollout stage to force-complete. The stage must be the current active stage of the rollout",
+                  priority: 100,
+                  args: {
+                    name: "STAGE",
+                    description: "Int",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "list",
+              description: "List all fleet rollouts",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "pause",
+              description: "Pause a rollout resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "resume",
+              description: "Resume a rollout resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-validate-only",
+                  description:
+                    "Generate a new schedule without actually resuming the rollout",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--schedule-offset",
+                  description:
+                    "Offset to shift the schedule by when resuming a paused rollout, e.g. `8h`, `7d12h`",
+                  args: {
+                    name: "SCHEDULE_OFFSET",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                {
+                  name: "--validate-only",
+                  description:
+                    "Generate a new schedule without actually resuming the rollout",
+                },
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "rolloutsequences",
+          description: "Create and manage rollout sequences",
+          subcommands: [
+            {
+              name: "create",
+              description: "Create a rollout sequence resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optAutoRolloutScope,
+                optBillingProject,
+                optConfiguration,
+                optDisplayName3,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optIgnoredClustersSelector,
+                optImpersonateServiceAccount,
+                optLabels,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                {
+                  name: "--stage-config",
+                  description:
+                    "Path to the YAML file containing the stage configurations. The YAML file should contain a list of stages. Fleet projects and soak_duration are required. If label_selector is not specified, there is no filtering. A fleet project is the project where the fleet is hosted. Example:",
+                  priority: 100,
+                  args: {
+                    name: "STAGE_CONFIG",
+                    template: "filepaths",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete a rollout sequence resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+            {
+              name: "describe",
+              description: "Describe a rollout sequence",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+            {
+              name: "list",
+              description: "List all rollout sequences",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "update",
+              description: "Update a rollout sequence resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optAutoRolloutScope,
+                optBillingProject,
+                {
+                  name: "--clear-ignored-clusters-selector",
+                  description: "Clear the ignored clusters selector",
+                },
+                optConfiguration,
+                optDisplayName3,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optIgnoredClustersSelector,
+                optImpersonateServiceAccount,
+                optLabels,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-clear-ignored-clusters-selector",
+                  description: "Clear the ignored clusters selector",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--stage-config",
+                  description:
+                    "Path to the YAML file containing the stage configurations. The YAML file should contain a list of stages. Fleet projects and soak_duration are required. If label_selector is not specified, there is no filtering. A fleet project is the project where the fleet is hosted. Example:",
+                  args: {
+                    name: "STAGE_CONFIG",
+                    template: "filepaths",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+            {
+              name: "upgrade",
+              description:
+                "Upgrade the clusters in a rollout sequence resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--control-plane-version",
+                  description:
+                    "The GKE cluster version to upgrade the control plane to",
+                  args: {
+                    name: "CONTROL_PLANE_VERSION",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                {
+                  name: "--force",
+                  description:
+                    "Force rollout creation even if an active rollout exists on the first stage of the sequence",
+                },
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                {
+                  name: "--ignore-cluster-disruption-budgets",
+                  description:
+                    "If set, the rollout will ignore the disruption budgets of the clusters",
+                },
+                {
+                  name: "--ignore-maintenance-policies",
+                  description:
+                    "If set, the rollout will ignore any maintenance policies (Maintenance Windows and Maintenance Exclusions) set on the clusters",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-force",
+                  description:
+                    "Force rollout creation even if an active rollout exists on the first stage of the sequence",
+                  hidden: true,
+                },
+                {
+                  name: "--no-ignore-cluster-disruption-budgets",
+                  description:
+                    "If set, the rollout will ignore the disruption budgets of the clusters",
+                  hidden: true,
+                },
+                {
+                  name: "--no-ignore-maintenance-policies",
+                  description:
+                    "If set, the rollout will ignore any maintenance policies (Maintenance Windows and Maintenance Exclusions) set on the clusters",
+                  hidden: true,
+                },
+                {
+                  name: "--no-patch-only",
+                  description:
+                    "If set, the rollout will only upgrade clusters that are already on the minor version of the target version, but are on an earlier patch version",
+                  hidden: true,
+                },
+                {
+                  name: "--no-prioritized",
+                  description:
+                    "If set, conflicting rollouts will be paused, to allow this rollout to progress through the sequence. Conflicting rollouts running on the first stage will be canceled, to allow this rollout to be created",
+                  hidden: true,
+                },
+                {
+                  name: "--node-version",
+                  description: "The GKE version to upgrade the nodes to",
+                  args: {
+                    name: "NODE_VERSION",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--patch-only",
+                  description:
+                    "If set, the rollout will only upgrade clusters that are already on the minor version of the target version, but are on an earlier patch version",
+                },
+                {
+                  name: "--prioritized",
+                  description:
+                    "If set, conflicting rollouts will be paused, to allow this rollout to progress through the sequence. Conflicting rollouts running on the first stage will be canceled, to allow this rollout to be created",
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--soak-duration-override-all-stages",
+                  description:
+                    "Overrides the soak duration for all stages of the rollout",
+                  args: {
+                    name: "SOAK_DURATION_OVERRIDE_ALL_STAGES",
+                  },
+                },
+                {
+                  name: "--soak-duration-overrides-per-stage",
+                  description:
+                    "Overrides the soak duration for specific stages of the rollout, in the format STAGE_NUMBER=DURATION (e.g., 1=1h,2=30m)",
+                  args: {
+                    name: "STAGE_NUMBER=DURATION",
+                    description: "Dict",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "scopes",
           description: "Manage scopes of all your GKE fleets",
           subcommands: [
@@ -18451,12 +19757,13 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLabels,
+                optLabels2,
                 optLogHttp,
                 {
                   name: "--namespace-labels",
                   description:
                     "List of scope-level label KEY=VALUE pairs to add",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
@@ -18657,12 +19964,13 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLabels,
+                    optLabels2,
                     optLogHttp,
                     {
                       name: "--namespace-labels",
                       description:
                         "List of namespace-level label KEY=VALUE pairs to add",
+                      isRepeatable: true,
                       args: {
                         name: "KEY=VALUE",
                         description: "Dict",
@@ -18868,6 +20176,7 @@ const completionSpec: Fig.Spec = {
                       name: "--remove-namespace-labels",
                       description:
                         "List of namespace-level label keys to remove in the cluster namespace. If a label does not exist it is silently ignored. If `--update-namespace-labels` is also specified then `--update-namespace-labels` is applied first",
+                      isRepeatable: true,
                       args: {
                         name: "KEY",
                         description: "List",
@@ -18880,6 +20189,7 @@ const completionSpec: Fig.Spec = {
                       name: "--update-namespace-labels",
                       description:
                         "List of namespace-level label KEY=VALUE pairs to update in the cluster namespace. If a label exists, its value is modified. Otherwise, a new label is' created",
+                      isRepeatable: true,
                       args: {
                         name: "KEY=VALUE",
                         description: "Dict",
@@ -18945,7 +20255,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLabels,
+                    optLabels2,
                     optLocation15,
                     optLogHttp,
                     optProject,
@@ -19245,6 +20555,7 @@ const completionSpec: Fig.Spec = {
                   name: "--remove-namespace-labels",
                   description:
                     "List of scope-level label keys to remove in the cluster namespace. If a label does not exist it is silently ignored. If `--update-namespace-labels` is also specified then `--update-namespace-labels` is applied first",
+                  isRepeatable: true,
                   args: {
                     name: "KEY",
                     description: "List",
@@ -19266,6 +20577,7 @@ const completionSpec: Fig.Spec = {
                   name: "--update-namespace-labels",
                   description:
                     "List of scope-level label KEY=VALUE pairs to update in the cluster namespace. If a label exists, its value is modified. Otherwise, a new label is' created",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
@@ -19878,6 +21190,7 @@ const completionSpec: Fig.Spec = {
                 optAccount,
                 optBillingProject,
                 optConfiguration,
+                optFilter,
                 optFlagsFile,
                 optFlatten,
                 optFormat,
@@ -19886,12 +21199,30 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
+                optLocation14,
                 optLogHttp,
+                optMemberships,
                 optProject,
                 optQuiet,
+                optSortBy,
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--view",
+                  description: "View of the feature. _VIEW_ must be one of:",
+                  priority: 100,
+                  args: {
+                    name: "VIEW",
+                    description: "String",
+                    suggestions: [
+                      "config",
+                      "fleet-default-member-config",
+                      "full",
+                      "list",
+                    ],
+                  },
+                },
               ],
             },
             {
@@ -19942,6 +21273,72 @@ const completionSpec: Fig.Spec = {
                 optVerbosity,
               ],
             },
+            {
+              name: "update",
+              description: "Update the Config Management feature",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--all-memberships",
+                  description: "All memberships in the fleet",
+                },
+                optBillingProject,
+                {
+                  name: "--config",
+                  description:
+                    "Path to YAML file, or `-` to read from stdin, that specifies the configuration to update the target membership(s) to. Accepts the same schema as the `Spec` [API field](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v2#google.cloud.gkehub.configmanagement.v2.Spec). Provides the additional field-handling documented at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/gcloud-configuration-field-behavior",
+                  args: {
+                    name: "CONFIG",
+                    description: "String",
+                  },
+                },
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                {
+                  name: "--fleet-default-member-config",
+                  description:
+                    "Path to YAML file, or `-` to read from stdin, that specifies the [fleet-default membership configuration](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/manage-features) to update the feature to. Accepts the same schema as the `MembershipSpec` [API field](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v1#google.cloud.gkehub.configmanagement.v1.MembershipSpec). Provides the additional field-handling documented at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/gcloud-configuration-field-behavior",
+                  args: {
+                    name: "FLEET_DEFAULT_MEMBER_CONFIG",
+                    description: "String",
+                  },
+                },
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLocation14,
+                optLogHttp,
+                optMemberships,
+                {
+                  name: "--origin",
+                  description:
+                    "Update the configuration of the target membership(s) to the [fleet-default membership configuration](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/manage-features). Errors if the fleet-default membership configuration is not set; see the `--fleet-default-member-config` flag. _ORIGIN_ must be (only one value is supported): *fleet*",
+                  args: {
+                    name: "ORIGIN",
+                    suggestions: ["fleet"],
+                  },
+                },
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Version of Config Sync to update the target membership configuration(s) to. Upgrades Config Sync if the `configSync` field is enabled, and logs a warning otherwise. See the `PER-FIELD FLAGS` section above for details. To bypass the upgrade confirmation prompt, use `--quiet`. Find supported versions and the default version behavior in the `version` [field description](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v2#spec)",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
+              ],
+            },
           ],
           options: [
             optAccessTokenFile,
@@ -19986,7 +21383,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
-            optLabels,
+            optLabels2,
             optLogHttp,
             optNoAsync,
             optProject,
@@ -20821,7 +22218,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLabels,
+                    optLabels2,
                     optLocation12,
                     optLogHttp,
                     optMembership2,
@@ -21042,7 +22439,7 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLabels,
+                optLabels2,
                 optLocation16,
                 optLogHttp,
                 optNoAsync,
@@ -21368,7 +22765,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--install-connect-agent",
                   description:
-                    "If set to True for a GKE cluster, Connect agent will be installed in the cluster. No-op for Non-GKE clusters, where Connect agent will always be installed",
+                    "If set to True for a GKE cluster, Connect agent will be installed in the cluster. No-op for Non-GKE clusters, where Connect agent will always be installed unless --no-install-connect-agent is specified",
                 },
                 optInternalIp,
                 optKubeconfig,
@@ -21408,10 +22805,16 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--no-install-connect-agent",
                   description:
-                    "If set to True for a GKE cluster, Connect agent will be installed in the cluster. No-op for Non-GKE clusters, where Connect agent will always be installed",
+                    "If set to True for a GKE cluster, Connect agent will be installed in the cluster. No-op for Non-GKE clusters, where Connect agent will always be installed unless --no-install-connect-agent is specified",
                   hidden: true,
                 },
                 optNoInternalIp,
+                {
+                  name: "--no-read-only",
+                  description:
+                    "Register the cluster with a `READ_ONLY` membership type. A `READ_ONLY` membership supports only read-only features i.e. can view cluster information but no mutating operations",
+                  hidden: true,
+                },
                 optProject,
                 {
                   name: "--proxy",
@@ -21433,6 +22836,11 @@ const completionSpec: Fig.Spec = {
                 },
                 optQuiet,
                 {
+                  name: "--read-only",
+                  description:
+                    "Register the cluster with a `READ_ONLY` membership type. A `READ_ONLY` membership supports only read-only features i.e. can view cluster information but no mutating operations",
+                },
+                {
                   name: "--service-account-key-file",
                   description:
                     "The JSON file of a Google Cloud service account private key. This service account key is stored as a secret named ``creds-gcp'' in gke-connect namespace. To update the ``creds-gcp'' secret in gke-connect namespace with a new service account key file, run the following command:",
@@ -21445,6 +22853,16 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "The version of the Connect agent to install/upgrade if not using the latest connect version",
+                  hidden: true,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "MEMBERSHIP_NAME",
@@ -22456,6 +23874,15 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
+                        {
+                          name: "--version",
+                          description: "Version of the Release to create",
+                          priority: 100,
+                          args: {
+                            name: "VERSION",
+                            description: "String",
+                          },
+                        },
                       ],
                     },
                     {
@@ -23476,6 +24903,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optVersion,
               ],
             },
             {
@@ -23562,6 +24990,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optVersion,
               ],
             },
           ],
@@ -23689,6 +25118,610 @@ const completionSpec: Fig.Spec = {
           ],
         },
         {
+          name: "rollouts",
+          description: "Manage rollouts",
+          subcommands: [
+            {
+              name: "cancel",
+              description: "Cancel a rollout",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete a rollout resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "describe",
+              description: "Describe a fleet rollout",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "force-complete-stage",
+              description: "Force-complete a rollout stage",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                {
+                  name: "--stage",
+                  description:
+                    "The number of the rollout stage to force-complete. The stage must be the current active stage of the rollout",
+                  priority: 100,
+                  args: {
+                    name: "STAGE",
+                    description: "Int",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "list",
+              description: "List all fleet rollouts",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "pause",
+              description: "Pause a rollout resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+            {
+              name: "resume",
+              description: "Resume a rollout resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-validate-only",
+                  description:
+                    "Generate a new schedule without actually resuming the rollout",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--schedule-offset",
+                  description:
+                    "Offset to shift the schedule by when resuming a paused rollout, e.g. `8h`, `7d12h`",
+                  args: {
+                    name: "SCHEDULE_OFFSET",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                {
+                  name: "--validate-only",
+                  description:
+                    "Generate a new schedule without actually resuming the rollout",
+                },
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUT",
+                description:
+                  "ID of the rollout or fully qualified identifier for the rollout",
+              },
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "rolloutsequences",
+          description: "Create and manage rollout sequences",
+          subcommands: [
+            {
+              name: "create",
+              description: "Create a rollout sequence resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optAutoRolloutScope,
+                optBillingProject,
+                optConfiguration,
+                optDisplayName3,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optIgnoredClustersSelector,
+                optImpersonateServiceAccount,
+                optLabels,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                {
+                  name: "--stage-config",
+                  description:
+                    "Path to the YAML file containing the stage configurations. The YAML file should contain a list of stages. Fleet projects and soak_duration are required. If label_selector is not specified, there is no filtering. A fleet project is the project where the fleet is hosted. Example:",
+                  priority: 100,
+                  args: {
+                    name: "STAGE_CONFIG",
+                    template: "filepaths",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+            {
+              name: "delete",
+              description: "Delete a rollout sequence resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+            {
+              name: "describe",
+              description: "Describe a rollout sequence",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+            {
+              name: "list",
+              description: "List all rollout sequences",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFilter,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optImpersonateServiceAccount,
+                optLimit,
+                optLogHttp,
+                optNoUri,
+                optPageSize,
+                optProject,
+                optQuiet,
+                optSortBy,
+                optTraceToken,
+                optUri,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "update",
+              description: "Update a rollout sequence resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optAutoRolloutScope,
+                optBillingProject,
+                {
+                  name: "--clear-ignored-clusters-selector",
+                  description: "Clear the ignored clusters selector",
+                },
+                optConfiguration,
+                optDisplayName3,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                optIgnoredClustersSelector,
+                optImpersonateServiceAccount,
+                optLabels,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-clear-ignored-clusters-selector",
+                  description: "Clear the ignored clusters selector",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--stage-config",
+                  description:
+                    "Path to the YAML file containing the stage configurations. The YAML file should contain a list of stages. Fleet projects and soak_duration are required. If label_selector is not specified, there is no filtering. A fleet project is the project where the fleet is hosted. Example:",
+                  args: {
+                    name: "STAGE_CONFIG",
+                    template: "filepaths",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+            {
+              name: "upgrade",
+              description:
+                "Upgrade the clusters in a rollout sequence resource",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optConfiguration,
+                {
+                  name: "--control-plane-version",
+                  description:
+                    "The GKE cluster version to upgrade the control plane to",
+                  args: {
+                    name: "CONTROL_PLANE_VERSION",
+                    description: "String",
+                  },
+                },
+                optFlagsFile,
+                optFlatten,
+                {
+                  name: "--force",
+                  description:
+                    "Force rollout creation even if an active rollout exists on the first stage of the sequence",
+                },
+                optFormat,
+                {
+                  name: "--help",
+                  description: "Display detailed help",
+                },
+                {
+                  name: "--ignore-cluster-disruption-budgets",
+                  description:
+                    "If set, the rollout will ignore the disruption budgets of the clusters",
+                },
+                {
+                  name: "--ignore-maintenance-policies",
+                  description:
+                    "If set, the rollout will ignore any maintenance policies (Maintenance Windows and Maintenance Exclusions) set on the clusters",
+                },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-force",
+                  description:
+                    "Force rollout creation even if an active rollout exists on the first stage of the sequence",
+                  hidden: true,
+                },
+                {
+                  name: "--no-ignore-cluster-disruption-budgets",
+                  description:
+                    "If set, the rollout will ignore the disruption budgets of the clusters",
+                  hidden: true,
+                },
+                {
+                  name: "--no-ignore-maintenance-policies",
+                  description:
+                    "If set, the rollout will ignore any maintenance policies (Maintenance Windows and Maintenance Exclusions) set on the clusters",
+                  hidden: true,
+                },
+                {
+                  name: "--no-patch-only",
+                  description:
+                    "If set, the rollout will only upgrade clusters that are already on the minor version of the target version, but are on an earlier patch version",
+                  hidden: true,
+                },
+                {
+                  name: "--no-prioritized",
+                  description:
+                    "If set, conflicting rollouts will be paused, to allow this rollout to progress through the sequence. Conflicting rollouts running on the first stage will be canceled, to allow this rollout to be created",
+                  hidden: true,
+                },
+                {
+                  name: "--node-version",
+                  description: "The GKE version to upgrade the nodes to",
+                  args: {
+                    name: "NODE_VERSION",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--patch-only",
+                  description:
+                    "If set, the rollout will only upgrade clusters that are already on the minor version of the target version, but are on an earlier patch version",
+                },
+                {
+                  name: "--prioritized",
+                  description:
+                    "If set, conflicting rollouts will be paused, to allow this rollout to progress through the sequence. Conflicting rollouts running on the first stage will be canceled, to allow this rollout to be created",
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--soak-duration-override-all-stages",
+                  description:
+                    "Overrides the soak duration for all stages of the rollout",
+                  args: {
+                    name: "SOAK_DURATION_OVERRIDE_ALL_STAGES",
+                  },
+                },
+                {
+                  name: "--soak-duration-overrides-per-stage",
+                  description:
+                    "Overrides the soak duration for specific stages of the rollout, in the format STAGE_NUMBER=DURATION (e.g., 1=1h,2=30m)",
+                  args: {
+                    name: "STAGE_NUMBER=DURATION",
+                    description: "Dict",
+                  },
+                },
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ROLLOUTSEQUENCE",
+                description:
+                  "ID of the rolloutSequence or fully qualified identifier for the rolloutSequence",
+              },
+            },
+          ],
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            {
+              name: "--help",
+              description: "Display detailed help",
+            },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "scopes",
           description: "Manage scopes of all your GKE fleets",
           subcommands: [
@@ -23740,12 +25773,13 @@ const completionSpec: Fig.Spec = {
                   description: "Display detailed help",
                 },
                 optImpersonateServiceAccount,
-                optLabels,
+                optLabels2,
                 optLogHttp,
                 {
                   name: "--namespace-labels",
                   description:
                     "List of scope-level label KEY=VALUE pairs to add",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
@@ -23946,12 +25980,13 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLabels,
+                    optLabels2,
                     optLogHttp,
                     {
                       name: "--namespace-labels",
                       description:
                         "List of namespace-level label KEY=VALUE pairs to add",
+                      isRepeatable: true,
                       args: {
                         name: "KEY=VALUE",
                         description: "Dict",
@@ -24157,6 +26192,7 @@ const completionSpec: Fig.Spec = {
                       name: "--remove-namespace-labels",
                       description:
                         "List of namespace-level label keys to remove in the cluster namespace. If a label does not exist it is silently ignored. If `--update-namespace-labels` is also specified then `--update-namespace-labels` is applied first",
+                      isRepeatable: true,
                       args: {
                         name: "KEY",
                         description: "List",
@@ -24169,6 +26205,7 @@ const completionSpec: Fig.Spec = {
                       name: "--update-namespace-labels",
                       description:
                         "List of namespace-level label KEY=VALUE pairs to update in the cluster namespace. If a label exists, its value is modified. Otherwise, a new label is' created",
+                      isRepeatable: true,
                       args: {
                         name: "KEY=VALUE",
                         description: "Dict",
@@ -24234,7 +26271,7 @@ const completionSpec: Fig.Spec = {
                       description: "Display detailed help",
                     },
                     optImpersonateServiceAccount,
-                    optLabels,
+                    optLabels2,
                     optLocation15,
                     optLogHttp,
                     optProject,
@@ -24534,6 +26571,7 @@ const completionSpec: Fig.Spec = {
                   name: "--remove-namespace-labels",
                   description:
                     "List of scope-level label keys to remove in the cluster namespace. If a label does not exist it is silently ignored. If `--update-namespace-labels` is also specified then `--update-namespace-labels` is applied first",
+                  isRepeatable: true,
                   args: {
                     name: "KEY",
                     description: "List",
@@ -24555,6 +26593,7 @@ const completionSpec: Fig.Spec = {
                   name: "--update-namespace-labels",
                   description:
                     "List of scope-level label KEY=VALUE pairs to update in the cluster namespace. If a label exists, its value is modified. Otherwise, a new label is' created",
+                  isRepeatable: true,
                   args: {
                     name: "KEY=VALUE",
                     description: "Dict",
@@ -25027,6 +27066,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "Project ID",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -25207,8 +27254,9 @@ const completionSpec: Fig.Spec = {
               name: "--additional-node-network",
               description:
                 "Attach an additional network interface to each node in the pool. This parameter can be specified up to 7 times",
+              isRepeatable: true,
               args: {
-                name: "network=NETWORK_NAME,subnetwork=SUBNETWORK_NAME",
+                name: "network=NETWORK_NAME,subnetwork=SUBNETWORK_NAME,stack-type=STACK_TYPE",
                 description: "Dict",
               },
             },
@@ -25216,6 +27264,7 @@ const completionSpec: Fig.Spec = {
               name: "--additional-pod-network",
               description:
                 'Specify the details of a secondary range to be used for an additional pod network. Not needed if you use "host" typed NIC from this network. This parameter can be specified up to 35 times',
+              isRepeatable: true,
               args: {
                 name: "subnetwork=SUBNETWORK_NAME,pod-ipv4-range=SECONDARY_RANGE_NAME,max-pods-per-node=NUM_PODS",
                 description: "Dict",
@@ -25257,11 +27306,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--confidential-node-type",
               description:
-                "Enable confidential nodes for the node pool. Enabling Confidential Nodes will create nodes using Confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. _CONFIDENTIAL_NODE_TYPE_ must be one of: *sev*, *sev_snp*, *tdx*, *disabled*",
+                "Enable confidential nodes for the node pool. Enabling Confidential Nodes will create nodes using Confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. _CONFIDENTIAL_NODE_TYPE_ must be one of: *sev*, *sev_snp*, *tdx*, *bmsai*, *disabled*",
               args: {
                 name: "CONFIDENTIAL_NODE_TYPE",
                 description: "String",
-                suggestions: ["sev", "sev_snp", "tdx", "disabled"],
+                suggestions: ["sev", "sev_snp", "tdx", "bmsai", "disabled"],
               },
             },
             optConfiguration,
@@ -25406,16 +27455,7 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImage,
-            {
-              name: "--image-family",
-              description:
-                "/ A specific image-family from which the most recent image is used on new instances. If both image and image family are specified, the image must be in the image family, and the image is used",
-              hidden: true,
-              args: {
-                name: "IMAGE_FAMILY",
-                description: "String",
-              },
-            },
+            optImageFamily,
             optImageProject,
             {
               name: "--image-type",
@@ -25525,7 +27565,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--metadata-from-file",
               description:
-                "Same as ``--metadata'' except that the value for the entry will be read from a local file",
+                "Same as ``--metadata'' except that the value for the entry will be read from a local file. A value can be read from standard input by specifying ``-'' as the file path",
               args: {
                 name: "KEY=LOCAL_FILE_PATH",
                 description: "Dict",
@@ -25555,6 +27595,7 @@ const completionSpec: Fig.Spec = {
               name: "--network-performance-configs",
               description:
                 "Configures network performance settings for the node pool. If this flag is not specified, the pool will be created with its default network performance configuration",
+              isRepeatable: true,
               args: {
                 name: "PROPERTY=VALUE",
                 description: "Dict",
@@ -25849,11 +27890,16 @@ const completionSpec: Fig.Spec = {
             {
               name: "--reservation-affinity",
               description:
-                "The type of the reservation for the node pool. _RESERVATION_AFFINITY_ must be one of: *any*, *none*, *specific*",
+                "The type of the reservation for the node pool. _RESERVATION_AFFINITY_ must be one of: *any*, *none*, *specific*, *any-reservation-then-fail*",
               args: {
                 name: "RESERVATION_AFFINITY",
                 description: "String",
-                suggestions: ["any", "none", "specific"],
+                suggestions: [
+                  "any",
+                  "none",
+                  "specific",
+                  "any-reservation-then-fail",
+                ],
               },
             },
             {
@@ -25884,6 +27930,7 @@ const completionSpec: Fig.Spec = {
               name: "--secondary-boot-disk",
               description:
                 "Attaches secondary boot disks to all nodes in the node pool. Secondary Boot Disks (SBD) can accelerate container startup times by preloading container images or data onto disks attached to the nodes. Learn more about [Using Secondary Boot Disks](https://cloud.google.com/kubernetes-engine/docs/how-to/data-container-image-preloading) for full requirements (including version, API enablement and source disk images)",
+              isRepeatable: true,
               args: {
                 name: "disk-image=DISK_IMAGE,mode=MODE",
                 description: "Dict",
@@ -25984,11 +28031,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--windows-os-version",
               description:
-                'Specifies the Windows Server Image to use when creating a Windows node pool. Valid variants can be "ltsc2019", "ltsc2022". It means using LTSC2019 server image or LTSC2022 server image. If the node pool doesn\'t specify a Windows Server Image Os version, then Ltsc2019 will be the default one to use. _WINDOWS_OS_VERSION_ must be one of: *ltsc2019*, *ltsc2022*',
+                'Specifies the Windows Server Image to use when creating a Windows node pool. Valid variants can be "ltsc2019", "ltsc2022", "ltsc2025". It means using LTSC2019 server image, LTSC2022 server image or LTSC2025 server image. If the node pool doesn\'t specify a Windows Server Image OS version, then the default depends on the node version: Ltsc2019 for node versions before 1.37, and Ltsc2022 for node versions 1.37 and later. _WINDOWS_OS_VERSION_ must be one of: *ltsc2019*, *ltsc2022*, *ltsc2025*',
               args: {
                 name: "WINDOWS_OS_VERSION",
                 description: "String",
-                suggestions: ["ltsc2019", "ltsc2022"],
+                suggestions: ["ltsc2019", "ltsc2022", "ltsc2025"],
               },
             },
             optWorkloadMetadata,
@@ -26223,11 +28270,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--confidential-node-type",
               description:
-                "Recreate all the nodes in the node pool to be confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. _CONFIDENTIAL_NODE_TYPE_ must be one of: *sev*, *sev_snp*, *tdx*, *disabled*",
+                "Recreate all the nodes in the node pool to be confidential VM https://docs.cloud.google.com/compute/docs/about-confidential-vm. _CONFIDENTIAL_NODE_TYPE_ must be one of: *sev*, *sev_snp*, *tdx*, *bmsai*, *disabled*",
               args: {
                 name: "CONFIDENTIAL_NODE_TYPE",
                 description: "String",
-                suggestions: ["sev", "sev_snp", "tdx", "disabled"],
+                suggestions: ["sev", "sev_snp", "tdx", "bmsai", "disabled"],
               },
             },
             optConfiguration,
@@ -26243,8 +28290,8 @@ const completionSpec: Fig.Spec = {
             optContainerdConfigFromFile,
             {
               name: "--datapath-provider",
-              description: "Specifies the datapath provider for the cluster",
-              hidden: true,
+              description:
+                "Specifies the datapath provider for the node pool. _DATAPATH_PROVIDER_ must be one of:",
               args: {
                 name: "DATAPATH_PROVIDER",
                 description: "String",
@@ -26398,6 +28445,7 @@ const completionSpec: Fig.Spec = {
               name: "--network-performance-configs",
               description:
                 "Configures network performance settings for the node pool. If this flag is not specified, the pool will be created with its default network performance configuration",
+              isRepeatable: true,
               args: {
                 name: "PROPERTY=VALUE",
                 description: "Dict",
@@ -26509,6 +28557,16 @@ const completionSpec: Fig.Spec = {
                 name: "NODE_ARCHITECTURE_TAINT_BEHAVIOR",
                 description: "String",
                 suggestions: ["unspecified", "arm", "none"],
+              },
+            },
+            {
+              name: "--node-config-update-mode",
+              description:
+                "Specifies the rollout strategy to apply node pool configuration updates in-place",
+              args: {
+                name: "NODE_CONFIG_UPDATE_MODE",
+                description: "String",
+                suggestions: ["LIVE_UPDATE_WITHOUT_DRAIN"],
               },
             },
             {
@@ -26624,11 +28682,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "--windows-os-version",
               description:
-                'Specifies the Windows Server Image to use when creating a Windows node pool. Valid variants can be "ltsc2019", "ltsc2022". It means using LTSC2019 server image or LTSC2022 server image. If the node pool doesn\'t specify a Windows Server Image Os version, then Ltsc2019 will be the default one to use. _WINDOWS_OS_VERSION_ must be one of: *ltsc2019*, *ltsc2022*',
+                'Specifies the Windows Server Image to use when creating a Windows node pool. Valid variants can be "ltsc2019", "ltsc2022", "ltsc2025". It means using LTSC2019 server image, LTSC2022 server image or LTSC2025 server image. If the node pool doesn\'t specify a Windows Server Image OS version, then the default depends on the node version: Ltsc2019 for node versions before 1.37, and Ltsc2022 for node versions 1.37 and later. _WINDOWS_OS_VERSION_ must be one of: *ltsc2019*, *ltsc2022*, *ltsc2025*',
               args: {
                 name: "WINDOWS_OS_VERSION",
                 description: "String",
-                suggestions: ["ltsc2019", "ltsc2022"],
+                suggestions: ["ltsc2019", "ltsc2022", "ltsc2025"],
               },
             },
             optWorkloadMetadata,
@@ -27080,6 +29138,15 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos Cluster on VMware version for the cluster resource",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "ADMIN_CLUSTER",
@@ -27304,6 +29371,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--metal-lb-config-address-pools",
                   description: "MetalLB load balancer configurations",
+                  isRepeatable: true,
                   args: {
                     name: "METAL_LB_CONFIG_ADDRESS_POOLS",
                     description: "Dict",
@@ -27426,6 +29494,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--static-ip-config-ip-blocks",
                   description: "Static IP configurations",
+                  isRepeatable: true,
                   args: {
                     name: "STATIC_IP_CONFIG_IP_BLOCKS",
                     description: "Dict",
@@ -27507,6 +29576,16 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos Cluster on VMware version for the cluster resource",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -27822,6 +29901,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--metal-lb-config-address-pools",
                   description: "MetalLB load balancer configurations",
+                  isRepeatable: true,
                   args: {
                     name: "METAL_LB_CONFIG_ADDRESS_POOLS",
                     description: "Dict",
@@ -27925,6 +30005,7 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--static-ip-config-ip-blocks",
                   description: "Static IP configurations",
+                  isRepeatable: true,
                   args: {
                     name: "STATIC_IP_CONFIG_IP_BLOCKS",
                     description: "Dict",
@@ -27943,6 +30024,15 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos Cluster on VMware version for the cluster resource",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -27973,6 +30063,16 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos Cluster on VMware version for the cluster resource",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -28135,6 +30235,16 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos version for the node pool. Defaults to the user cluster version",
+                  hidden: true,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "NODE_POOL",
@@ -28418,6 +30528,16 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos version for the node pool. Defaults to the user cluster version",
+                  hidden: true,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "NODE_POOL",

@@ -1,4 +1,4 @@
-// xcodebuild (Xcode 27.2 build 27B52, latest stable Xcode release as of 2026-11-20). Source: the xcodebuild(1) man page
+// xcodebuild (Xcode 27.2 build 27B52, latest stable Xcode release as of 2026-12-04). Source: the xcodebuild(1) man page
 // shipped in Xcode 27.2, read statically from the keith/xcode-man-pages mirror (commit 03c4382; identical in the
 // Xcode 27.3 beta 2 export). NOT run on macOS. Options/actions the man page documents are synced to it. Options kept
 // from the previous spec that the man page does not list (-help-only or older: -dry-run, -jobs, -parallelizeTargets,

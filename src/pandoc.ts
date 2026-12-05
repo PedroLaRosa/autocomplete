@@ -1,4 +1,4 @@
-// Pandoc v3.14 (GitHub tag 3.14 and Homebrew formula, 2026-11-20). Source: MANUAL.txt, src/Text/Pandoc/App/CommandLineOptions.hs,
+// Pandoc v3.14 (GitHub tag 3.14 and Homebrew formula, 2026-12-04). Source: MANUAL.txt, src/Text/Pandoc/App/CommandLineOptions.hs,
 // pandoc-cli/src/pandoc.hs, pandoc-server/src/Text/Pandoc/Server.hs and pandoc-cli/man/pandoc-lua.1 at tag 3.14, read statically (binary not run).
 // Optional =true|false arguments of boolean flags (e.g. --toc=false) are modelled as plain flags, like pandoc's own shell completions.
 // The undocumented -dev PDF engines (pdflatex-dev, lualatex-dev) are left out of the --pdf-engine suggestions.

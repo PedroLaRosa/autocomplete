@@ -2858,7 +2858,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--recently-active",
           description:
-            "To filter the results to show only metrics that have had data points published in the past three hours, specify this parameter with a value of PT3H. This is the only valid value for this parameter. The results that are returned are an approximation of the value you specify. There is a low probability that the returned results include metrics with last published data as much as 50 minutes more than the specified time interval",
+            "To filter the results to show only metrics that have had data points published in the past three hours, specify this parameter with a value of PT3H. This is the only valid value for this parameter. The results that are returned are an approximation of the value you specify. There is a low probability that the returned results include metrics with last published data as much as 50 minutes more than the specified time interval. A namespace can contain many metrics that published data in the past two weeks but not in the past three hours. In this case, a page of results can contain few or no metrics and still include a NextToken. You need to continue making calls with the returned NextToken until no token is returned. If you need a continuous feed of active metrics across namespaces, use metric streams. For more information, see Use metric streams",
           args: {
             name: "string",
             suggestions: ["PT3H"],
@@ -4353,7 +4353,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "start-o-tel-enrichment",
       description:
-        "Enables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. Once enabled, metrics that contain a resource identifier dimension (for example, EC2 CPUUtilization with an InstanceId dimension) are enriched with resource ARN and resource tag labels and become queryable using PromQL. Before calling this operation, you must enable resource tags on telemetry for your account. For more information, see Enable resource tags on telemetry. Optionally, IncludeFilters and ExcludeFilters limit enrichment to a subset of the account's metrics. These filters are stored only when this operation starts enrichment. Calling StartOTelEnrichment for an account where enrichment is already running has no effect and does not modify the filters that are applied. To change them, use UpdateOTelEnrichment",
+        "Enables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. Once enabled, metrics that contain a resource identifier dimension (for example, EC2 CPUUtilization with an InstanceId dimension) are enriched with resource ARN labels and, optionally, resource tag labels, and become queryable using PromQL. To include resource tag labels, you must also enable resource tags on telemetry for the account. For more information, see Enable resource tags on telemetry. If EnableTagEnrichment is false, enrichment reads no resource tags, so it does not require resource tags on telemetry. Optionally, IncludeFilters and ExcludeFilters limit enrichment to a subset of the account's metrics, and EnableTagEnrichment controls whether enriched metrics include resource tag labels. These settings are stored only when this operation starts enrichment. Calling StartOTelEnrichment for an account where enrichment is already running has no effect and does not modify the filters or the tag enrichment setting that are applied. To change them, use UpdateOTelEnrichment",
       hidden: true,
       options: [
         {
@@ -4371,6 +4371,16 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "list",
           },
+        },
+        {
+          name: "--enable-tag-enrichment",
+          description:
+            "Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this parameter, the default is true. When EnableTagEnrichment is true, enriched metrics that carry resource tag labels are charged at the OTel enrichment rate. For more information, see Amazon CloudWatch Pricing",
+        },
+        {
+          name: "--no-enable-tag-enrichment",
+          description:
+            "Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this parameter, the default is true. When EnableTagEnrichment is true, enriched metrics that carry resource tag labels are charged at the OTel enrichment rate. For more information, see Amazon CloudWatch Pricing",
         },
         {
           name: "--cli-input-json",
@@ -4603,6 +4613,16 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "list",
           },
+        },
+        {
+          name: "--enable-tag-enrichment",
+          description:
+            "Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this parameter, the stored value is not changed. The operation also replaces the stored filters, so to change only this setting, specify the current IncludeFilters and ExcludeFilters in the same request. When EnableTagEnrichment is true, enriched metrics that carry resource tag labels are charged at the OTel enrichment rate. For more information, see Amazon CloudWatch Pricing",
+        },
+        {
+          name: "--no-enable-tag-enrichment",
+          description:
+            "Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this parameter, the stored value is not changed. The operation also replaces the stored filters, so to change only this setting, specify the current IncludeFilters and ExcludeFilters in the same request. When EnableTagEnrichment is true, enriched metrics that carry resource tag labels are charged at the OTel enrichment rate. For more information, see Amazon CloudWatch Pricing",
         },
         {
           name: "--cli-input-json",

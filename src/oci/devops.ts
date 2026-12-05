@@ -1,4 +1,4 @@
-// Generated from the oci-cli 3.96.3 command tree (see src/oci.ts header).
+// Generated from the oci-cli 3.97.1 command tree (see src/oci.ts header).
 const optFromJson: Fig.Option = {
   name: "--from-json",
   description:
@@ -102,12 +102,18 @@ const optPullRequestId: Fig.Option = {
   args: { name: "pull-request-id" },
   isRequired: true,
 };
+const optStageId: Fig.Option = {
+  name: "--stage-id",
+  description: "Unique stage identifier",
+  args: { name: "stage-id" },
+  isRequired: true,
+};
 const optForce2: Fig.Option = {
   name: "--force",
   description: "Perform deletion without prompting for confirmation",
 };
 const optCompartmentId: Fig.Option = {
-  name: "--compartment-id",
+  name: ["--compartment-id", "-c"],
   description: "The OCID of the compartment in which to list resources",
   args: { name: "compartment-id" },
 };
@@ -123,7 +129,7 @@ const optDisplayName2: Fig.Option = {
 };
 const optPipelineId: Fig.Option = {
   name: "--pipeline-id",
-  description: "The OCID of a pipeline. required",
+  description: "The OCID of a pipeline",
   args: { name: "pipeline-id" },
   isRequired: true,
 };
@@ -177,12 +183,6 @@ const optId: Fig.Option = {
   name: "--id",
   description: "Unique identifier or OCID for listing a single resource by ID",
   args: { name: "id" },
-};
-const optStageId: Fig.Option = {
-  name: "--stage-id",
-  description: "Unique stage identifier. required",
-  args: { name: "stage-id" },
-  isRequired: true,
 };
 const optStagePredecessorCollection3: Fig.Option = {
   name: "--stage-predecessor-collection",
@@ -336,12 +336,6 @@ const optRolloutPolicy: Fig.Option = {
 const optRolloutPolicy2: Fig.Option = {
   name: "--rollout-policy",
   args: { name: "json" },
-};
-const optStageId3: Fig.Option = {
-  name: "--stage-id",
-  description: "Unique stage identifier",
-  args: { name: "stage-id" },
-  isRequired: true,
 };
 const optArgumentSubstitutionMode2: Fig.Option = {
   name: "--argument-substitution-mode",
@@ -519,6 +513,13 @@ const optDeploymentSpecArtifactId: Fig.Option = {
   description:
     "The OCID of the artifact that contains the deployment specification",
   args: { name: "deployment-spec-artifact-id" },
+  isRequired: true,
+};
+const optDeploymentSpecArtifactId2: Fig.Option = {
+  name: "--deployment-spec-artifact-id",
+  description:
+    "The OCID of the artifact that contains the deployment specification",
+  args: { name: "deployment-spec-artifact-id" },
 };
 const optLoadBalancerConfig: Fig.Option = {
   name: "--load-balancer-config",
@@ -526,7 +527,7 @@ const optLoadBalancerConfig: Fig.Option = {
 };
 const optOkeClusterEnvironmentId: Fig.Option = {
   name: "--oke-cluster-environment-id",
-  description: "Kubernetes cluster environment OCID for deployment. required",
+  description: "Kubernetes cluster environment OCID for deployment",
   args: { name: "oke-cluster-environment-id" },
   isRequired: true,
 };
@@ -585,7 +586,7 @@ const completionSpec: Fig.Spec = {
           options: [
             optProjectId,
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment to which the resource must be moved",
               args: { name: "compartment-id" },
@@ -614,7 +615,7 @@ const completionSpec: Fig.Spec = {
               isRequired: true,
             },
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment where the project is created",
               args: { name: "compartment-id" },
@@ -677,7 +678,7 @@ const completionSpec: Fig.Spec = {
           description: "Returns a list of projects",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -1005,7 +1006,7 @@ const completionSpec: Fig.Spec = {
           description: "Lists the work requests in a compartment",
           options: [
             {
-              name: "--compartment-id",
+              name: ["--compartment-id", "-c"],
               description:
                 "The OCID of the compartment in which to list resources",
               args: { name: "compartment-id" },
@@ -2290,7 +2291,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--personal-access-token",
               description:
-                "The OCID of personal access token saved in secret store. required",
+                "The OCID of personal access token saved in secret store",
               args: { name: "personal-access-token" },
               isRequired: true,
             },
@@ -2319,7 +2320,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--personal-access-token",
               description:
-                "The OCID of personal access token saved in secret store. required",
+                "The OCID of personal access token saved in secret store",
               args: { name: "personal-access-token" },
               isRequired: true,
             },
@@ -2507,26 +2508,20 @@ const completionSpec: Fig.Spec = {
             {
               name: "--environment-id-a",
               description:
-                "First compute instance group environment OCID for deployment. required",
+                "First compute instance group environment OCID for deployment",
               args: { name: "environment-id-a" },
               isRequired: true,
             },
             {
               name: "--environment-id-b",
               description:
-                "Second compute instance group environment OCID for deployment. required",
+                "Second compute instance group environment OCID for deployment",
               args: { name: "environment-id-b" },
               isRequired: true,
             },
             optPipelineId,
             optStagePredecessorCollection3,
-            {
-              name: "--deployment-spec-artifact-id",
-              description:
-                "The OCID of the artifact that contains the deployment specification. required",
-              args: { name: "deployment-spec-artifact-id" },
-              isRequired: true,
-            },
+            optDeploymentSpecArtifactId,
             optArtifactIds,
             optFromJson,
           ],
@@ -2545,7 +2540,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--compute-instance-group-blue-green-stage-id",
               description:
-                "The OCID of the upstream compute instance group blue-green deployment stage in this pipeline. required",
+                "The OCID of the upstream compute instance group blue-green deployment stage in this pipeline",
               args: { name: "compute-instance-group-blue-green-stage-id" },
               isRequired: true,
             },
@@ -2569,7 +2564,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--compute-instance-group-canary-traffic-shift-stage-id",
               description:
-                "A compute instance group canary traffic shift stage OCID for load balancer. required",
+                "A compute instance group canary traffic shift stage OCID for load balancer",
               args: {
                 name: "compute-instance-group-canary-traffic-shift-stage-id",
               },
@@ -2601,19 +2596,13 @@ const completionSpec: Fig.Spec = {
             {
               name: "--compute-instance-group-environment-id",
               description:
-                "A compute instance group environment OCID for canary deployment. required",
+                "A compute instance group environment OCID for canary deployment",
               args: { name: "compute-instance-group-environment-id" },
               isRequired: true,
             },
             optPipelineId,
             optStagePredecessorCollection3,
-            {
-              name: "--deployment-spec-artifact-id",
-              description:
-                "The OCID of the artifact that contains the deployment specification. required",
-              args: { name: "deployment-spec-artifact-id" },
-              isRequired: true,
-            },
+            optDeploymentSpecArtifactId,
             optArtifactIds,
             optFromJson,
           ],
@@ -2633,7 +2622,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--compute-instance-group-canary-stage-id",
               description:
-                "A compute instance group canary stage OCID for load balancer. required",
+                "A compute instance group canary stage OCID for load balancer",
               args: { name: "compute-instance-group-canary-stage-id" },
               isRequired: true,
             },
@@ -2686,7 +2675,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--oke-blue-green-stage-id",
               description:
-                "The OCID of the upstream OKE blue-green deployment stage in this pipeline. required",
+                "The OCID of the upstream OKE blue-green deployment stage in this pipeline",
               args: { name: "oke-blue-green-stage-id" },
               isRequired: true,
             },
@@ -2710,7 +2699,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--oke-canary-traffic-shift-stage-id",
               description:
-                "The OCID of an upstream OKE canary deployment traffic shift stage in this pipeline. required",
+                "The OCID of an upstream OKE canary deployment traffic shift stage in this pipeline",
               args: { name: "oke-canary-traffic-shift-stage-id" },
               isRequired: true,
             },
@@ -2762,7 +2751,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--oke-canary-stage-id",
               description:
-                "The OCID of an upstream OKE canary deployment stage in this pipeline. required",
+                "The OCID of an upstream OKE canary deployment stage in this pipeline",
               args: { name: "oke-canary-stage-id" },
               isRequired: true,
             },
@@ -2788,7 +2777,7 @@ const completionSpec: Fig.Spec = {
             optStageId,
             optArtifactIds,
             optStagePredecessorCollection4,
-            optDeploymentSpecArtifactId,
+            optDeploymentSpecArtifactId2,
             optFromJson,
           ],
         },
@@ -2824,11 +2813,7 @@ const completionSpec: Fig.Spec = {
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            {
-              name: "--stage-id",
-              description: "Unique stage identifier. required",
-              args: { name: "stage-id" },
-            },
+            optStageId,
             optStagePredecessorCollection4,
             optFromJson,
           ],
@@ -2851,7 +2836,7 @@ const completionSpec: Fig.Spec = {
             optStageId,
             optArtifactIds,
             optStagePredecessorCollection4,
-            optDeploymentSpecArtifactId,
+            optDeploymentSpecArtifactId2,
             optFromJson,
           ],
         },
@@ -3019,13 +3004,7 @@ const completionSpec: Fig.Spec = {
               args: { name: "compute-instance-group-environment-id" },
               isRequired: true,
             },
-            {
-              name: "--deployment-spec-artifact-id",
-              description:
-                "The OCID of the artifact that contains the deployment specification",
-              args: { name: "deployment-spec-artifact-id" },
-              isRequired: true,
-            },
+            optDeploymentSpecArtifactId,
             {
               name: "--artifact-ids",
               description: "Additional file artifact OCIDs",
@@ -3210,7 +3189,7 @@ const completionSpec: Fig.Spec = {
             optOkeClusterEnvironmentId,
             {
               name: "--helm-chart-artifact-id",
-              description: "Helm chart artifact OCID. required",
+              description: "Helm chart artifact OCID",
               args: { name: "helm-chart-artifact-id" },
               isRequired: true,
             },
@@ -3418,7 +3397,7 @@ const completionSpec: Fig.Spec = {
               description: "Additional file artifact OCIDs",
               args: { name: "json" },
             },
-            optDeploymentSpecArtifactId,
+            optDeploymentSpecArtifactId2,
             {
               name: "--compute-instance-group-environment-id",
               description:
@@ -3750,7 +3729,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--command-spec-artifact-id",
               description:
-                "The OCID of the artifact that contains the command specification. required",
+                "The OCID of the artifact that contains the command specification",
               args: { name: "command-spec-artifact-id" },
               isRequired: true,
             },
@@ -4065,6 +4044,7 @@ const completionSpec: Fig.Spec = {
               name: "--protection-levels",
               description: "Level of protection to add on a branch",
               args: { suggestions: ["READ_ONLY", "PULL_REQUEST_MERGE_ONLY"] },
+              isRepeatable: true,
             },
             optIfMatch,
             optFromJson,
@@ -4938,7 +4918,7 @@ const completionSpec: Fig.Spec = {
             optWaitIntervalSeconds,
             {
               name: "--artifact-type",
-              description: "Type of the deployment artifact. required",
+              description: "Type of the deployment artifact",
               args: { name: "artifact-type" },
               isRequired: true,
             },
@@ -4951,7 +4931,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--artifact-chart-url",
-              description: "The URL of an OCIR repository. required",
+              description: "The URL of an OCIR repository",
               args: { name: "artifact-chart-url" },
               isRequired: true,
             },
@@ -5075,13 +5055,13 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "--artifact-chart-url",
-              description: "The URL of an OCIR repository. required",
+              description: "The URL of an OCIR repository",
               args: { name: "artifact-chart-url" },
               isRequired: true,
             },
             {
               name: "--artifact-id",
-              description: "Unique artifact identifier. required",
+              description: "Unique artifact identifier",
               args: { name: "artifact-id" },
               isRequired: true,
             },
@@ -5430,7 +5410,7 @@ const completionSpec: Fig.Spec = {
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optStageId3,
+            optStageId,
             optFromJson,
           ],
         },
@@ -5438,7 +5418,7 @@ const completionSpec: Fig.Spec = {
           name: "get",
           description:
             "Retrieves a stage based on the stage ID provided in the request",
-          options: [optStageId3, optFromJson],
+          options: [optStageId, optFromJson],
         },
         {
           name: "list",
@@ -5632,7 +5612,7 @@ const completionSpec: Fig.Spec = {
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optStageId3,
+            optStageId,
             optStagePredecessorCollection,
             optNetworkChannel,
             { name: "--build-runner-config", args: { name: "json" } },
@@ -5654,7 +5634,7 @@ const completionSpec: Fig.Spec = {
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optStageId3,
+            optStageId,
             optStagePredecessorCollection,
             optFromJson,
           ],
@@ -5674,7 +5654,7 @@ const completionSpec: Fig.Spec = {
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optStageId3,
+            optStageId,
             optStagePredecessorCollection,
             optFromJson,
           ],
@@ -5705,7 +5685,7 @@ const completionSpec: Fig.Spec = {
             optWaitForState,
             optMaxWaitSeconds,
             optWaitIntervalSeconds,
-            optStageId3,
+            optStageId,
             optStagePredecessorCollection,
             optFromJson,
           ],

@@ -1,4 +1,4 @@
-// fd v10.5.2 (GitHub tag sharkdp/fd v10.5.2, cross-checked with the Homebrew formula fd 10.5.2; 2026-11-19).
+// fd v10.5.2 (GitHub tag sharkdp/fd v10.5.2, cross-checked with the Homebrew formula fd 10.5.2; 2026-12-04).
 // Source: static read of the clap definitions in src/cli.rs at tag v10.5.2 plus the shipped zsh completion contrib/completion/_fd (first part read for cross-checking), not a live run of the binary.
 // Descriptions are the short --help texts. Hidden override flags (--no-hidden, --ignore, ...) are marked hidden.
 // Omitted on purpose: the internal --max-buffer-time and --gen-completions flags.

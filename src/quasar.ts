@@ -1,4 +1,4 @@
-// Quasar CLI: @quasar/cli v5.0.10 (npm latest, 2026-11-19), project commands from @quasar/app-vite v3.10.4 and @quasar/app-webpack v4.4.5 (npm latest). Source: package tarballs from the npm registry, read bin/ and lib/cmd/ (parseArgs definitions and help texts), not executed.
+// Quasar CLI: @quasar/cli v5.0.10 (npm latest, 2026-12-04), project commands from @quasar/app-vite v3.10.4 and @quasar/app-webpack v4.4.5 (npm latest). Source: package tarballs from the npm registry, read bin/ and lib/cmd/ (parseArgs definitions and help texts), not executed.
 // Global @quasar/cli only knows info, upgrade, serve and help (`create` now just prints scaffolding instructions); dev, build, prepare, clean, new, mode, inspect, ext, run and describe come from the project-local app package and only work inside a Quasar project.
 // Options marked "app-webpack only" / "app-vite only" exist in one of the two app packages.
 const appModes = [

@@ -1,4 +1,4 @@
-// tmux v3.8 (release tarball tmux-3.8.tar.gz from github.com/tmux/tmux, tag 3.8 = latest stable per Homebrew formula, 2026-11-19).
+// tmux v3.8 (release tarball tmux-3.8.tar.gz from github.com/tmux/tmux, tag 3.8 = latest stable per Homebrew formula, 2026-12-04).
 // Source: tmux.1 man page (rendered with mandoc), CHANGES, and the argument tables in cmd-*.c, options-table.c, sort.c and
 // server-client.c of the 3.8 tree; the binary itself was not built or run, so every command and flag comes from the 3.8 sources.
 // The default command-alias entries (split-pane, splitp, server-info, info, choose-window, choose-session) are included.

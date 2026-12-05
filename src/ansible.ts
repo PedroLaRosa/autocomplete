@@ -1,4 +1,4 @@
-// ansible v2.22.0 (ansible-core latest on PyPI, 2026-11-19). Source: `ansible --help` of ansible-core 2.22.0 run from a venv, plus ansible/cli/arguments/option_helpers.py for the deprecations (-o, -t and --inventory-file go away in 2.23)
+// ansible v2.22.1 (ansible-core latest on PyPI, 2026-12-04). Source: `ansible --help` of ansible-core 2.22.1 run from a venv (identical to 2.22.0; ansible/cli sources unchanged), plus ansible/cli/arguments/option_helpers.py for the deprecations (-o, -t and --inventory-file go away in 2.23)
 
 const completionSpec: Fig.Spec = {
   name: "ansible",

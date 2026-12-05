@@ -1,4 +1,4 @@
-// VTEX IO CLI (vtex) v4.4.3 (npm latest, 2026-11-19). Source: oclif.manifest.json and command sources read statically from the npm tarballs
+// VTEX IO CLI (vtex) v4.4.3 (npm latest, 2026-12-04). Source: oclif.manifest.json and command sources read statically from the npm tarballs
 // of vtex@4.4.3 and of its bundled plugins (@vtex/cli-plugin-abtest 0.1.1, autoupdate 0.0.2, deploy 0.3.1, deps 0.1.1, edition 0.1.1, plugins 1.13.2,
 // whoami 0.2.2, workspace 1.2.0), plus @oclif/command and @oclif/plugin-help for `help`/`--version`; nothing was executed.
 // Since v3.0.0 (2021-01) add, config, debug dotnet, infra, lighthouse, logs, redirects, settings, submit, support, test and url are no longer bundled;

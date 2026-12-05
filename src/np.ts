@@ -1,4 +1,4 @@
-// np v12.1.1 (npm latest and GitHub tag, checked 2026-11-19). Source: shallow clone of sindresorhus/np at v12.1.1
+// np v12.1.1 (npm latest and GitHub tag, checked 2026-12-04). Source: shallow clone of sindresorhus/np at v12.1.1
 // read statically (not run): the `--help` text and flag definitions in source/cli-implementation.js, readme.md,
 // and source/package-manager/. `--no-yarn` no longer exists (package manager is detected, see `--package-manager`).
 const completionSpec: Fig.Spec = {

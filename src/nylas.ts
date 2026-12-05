@@ -1,4 +1,4 @@
-// Nylas CLI v3.1.31 (nylas/cli GitHub release tag, 2026-11-19). Source: cobra command definitions
+// Nylas CLI v3.1.31 (nylas/cli GitHub release tag, 2026-12-04). Source: cobra command definitions
 // in internal/cli/** at tag v3.1.31, read statically (Go AST walk; the release binary was not run),
 // plus cobra v1.8.1 built-ins (help, completion). The old `nylas api ...` command tree (Nylas API v2
 // CLI) does not exist in this release and was replaced. No dynamic generators: --json shapes unverified.
