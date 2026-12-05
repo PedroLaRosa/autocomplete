@@ -101,6 +101,7 @@ const global_parameter_skip_packages: Fig.Option = {
 const global_parameter_require: Fig.Option = {
   name: "--require",
   requiresSeparator: true,
+  isRepeatable: true,
   description:
     "Load PHP file before running the command (may be used more than once)",
   args: {
@@ -111,6 +112,7 @@ const global_parameter_require: Fig.Option = {
 const global_parameter_exec: Fig.Option = {
   name: "--exec",
   requiresSeparator: true,
+  isRepeatable: true,
   description:
     "Execute PHP code before running the command (may be used more than once)",
   args: {
@@ -175,13 +177,14 @@ const global_parameter_context: Fig.Option = {
   args: {
     name: "context",
     suggestions: ["cli", "admin", "auto", "frontend"],
-    default: "cli",
+    default: "auto",
   },
 };
 
 const global_parameter_ssh_args: Fig.Option = {
   name: "--ssh-args",
   requiresSeparator: true,
+  isRepeatable: true,
   description:
     "Pass additional arguments to SSH (or other tools specified by --ssh scheme)",
   args: {
@@ -1528,7 +1531,7 @@ const completionSpec: Fig.Spec = {
       subcommands: [
         {
           name: "add",
-          description: "Adds a value to the object cache",
+          description: "Adds capabilities to a given role",
           args: [
             {
               name: "role",
@@ -2916,7 +2919,7 @@ const completionSpec: Fig.Spec = {
               name: "--type",
               requiresSeparator: true,
               description:
-                "Type of the config value to delete. Defaults to ‘all’",
+                "Type of config value to retrieve. Defaults to ‘all’",
               args: {
                 name: "options",
                 suggestions: [
@@ -2956,7 +2959,7 @@ const completionSpec: Fig.Spec = {
               name: "--type",
               requiresSeparator: true,
               description:
-                "Type of the config value to delete. Defaults to ‘all’",
+                "Type of the config value to check. Defaults to ‘all’",
               args: {
                 name: "options",
                 suggestions: [
@@ -3756,7 +3759,7 @@ const completionSpec: Fig.Spec = {
                 name: "hook",
                 isOptional: true,
                 isVariadic: true,
-                description: "The hook name",
+                description: "One or more hooks to run",
               },
               options: [
                 {
@@ -4718,7 +4721,7 @@ const completionSpec: Fig.Spec = {
               description: "Finds an oEmbed cache post ID for a given URL",
               args: {
                 name: "url",
-                description: "ID of the post to clear the cache for",
+                description: "URL to retrieve oEmbed data for",
               },
               options: [
                 {
@@ -4813,7 +4816,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--raw-format",
               requiresSeparator: true,
-              description: "The serialization format for the value",
+              description:
+                "Render raw oEmbed data in a particular format. Defaults to json. Can only be specified in conjunction with the ‘raw’ option",
               args: {
                 name: "json|xml",
                 suggestions: [{ name: "json" }, { name: "xml" }],
@@ -4969,7 +4973,7 @@ const completionSpec: Fig.Spec = {
           isOptional: true,
           isVariadic: true,
           description:
-            "One or more arguments to pass to the file. They are placed in the $args variable",
+            "One or more positional arguments to pass to the file. They are placed in the $args variable",
         },
       ],
       options: [
@@ -5133,6 +5137,7 @@ const completionSpec: Fig.Spec = {
             "Use a custom format for export filenames. Defaults to ‘{site}.wordpress.{date}.{n}.xml’",
           args: { name: "format" },
         },
+        ...globalParameters,
       ],
     },
     {
@@ -5535,9 +5540,9 @@ const completionSpec: Fig.Spec = {
             {
               name: "destination",
               isOptional: true,
-              template: "folders",
+              template: "filepaths",
               description:
-                "Path to the destination directory for the resulting JSON files. Defaults to the source directory",
+                "Path to the destination file or directory for the resulting MO files. Defaults to the source directory",
             },
           ],
         },
@@ -6260,12 +6265,12 @@ const completionSpec: Fig.Spec = {
               args: [
                 {
                   name: "theme",
-                  description: "Theme to install language for",
+                  description: "Theme to check for",
                 },
                 {
                   name: "language",
                   isVariadic: true,
-                  description: "Language code to install",
+                  description: "The language code to check",
                 },
               ],
             },
@@ -10386,7 +10391,7 @@ const completionSpec: Fig.Spec = {
                   isOptional: true,
                   isVariadic: true,
                   description:
-                    "The name of the term or terms to be removed from the object",
+                    "The slug of the term or terms to be removed from the object",
                 },
               ],
               options: [
@@ -10763,7 +10768,7 @@ const completionSpec: Fig.Spec = {
               requiresSeparator: true,
               description:
                 "Focus on key metrics for all hooks, or callbacks on a specific hook",
-              args: { name: "hook" },
+              args: { name: "hook", isOptional: true },
             },
             {
               name: "--fields",
@@ -10816,7 +10821,7 @@ const completionSpec: Fig.Spec = {
               requiresSeparator: true,
               description:
                 "Focus on key metrics for all hooks, or callbacks on a specific hook",
-              args: { name: "hook" },
+              args: { name: "hook", isOptional: true },
             },
             {
               name: "--fields",
@@ -11518,7 +11523,7 @@ const completionSpec: Fig.Spec = {
           description: "Generates PHP code for registering a custom taxonomy",
           args: {
             name: "slug",
-            description: "The internal name of taxonomy",
+            description: "The internal name of the taxonomy",
           },
           options: [
             {
@@ -12195,7 +12200,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--field=value",
               insertValue: "--",
-              description: "The serialization format for the value",
+              description:
+                "Filter by one or more fields (see 'Available Fields' section), or pass any other argument accepted by WP_Site_Query",
             },
             {
               name: "--site__in",
@@ -13005,7 +13011,8 @@ const completionSpec: Fig.Spec = {
           description: "Marks one or more sites as spam",
           args: {
             name: "id",
-            description: "One or more IDs of sites to set as spam",
+            description:
+              "One or more IDs of sites to be marked as spam. If not provided, you must set the --slug parameter",
             isOptional: true,
             isVariadic: true,
           },
@@ -13363,7 +13370,7 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "term",
-              description: "ID or slug of term to get",
+              description: "ID or slug of the term to get",
             },
           ],
           options: [
@@ -14148,7 +14155,7 @@ const completionSpec: Fig.Spec = {
           description: "Checks if a given theme is installed",
           args: {
             name: "theme",
-            description: "The plugin to check",
+            description: "The theme to check",
           },
         },
         {
@@ -15719,7 +15726,8 @@ const completionSpec: Fig.Spec = {
             },
             {
               name: "role",
-              description: "A specific role to remove",
+              description:
+                "Remove the specified role(s) from the user. If not passed, all roles are removed from the user",
               isOptional: true,
               isVariadic: true,
             },
@@ -15901,7 +15909,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "spam",
-          description: "Marks one or more users as spam",
+          description: "Marks one or more users as spam on multisite",
           args: {
             name: "user",
             description:
@@ -16007,7 +16015,7 @@ const completionSpec: Fig.Spec = {
                   isOptional: true,
                   isVariadic: true,
                   description:
-                    "The name of the term or terms to be removed from the object",
+                    "The slug of the term or terms to be removed from the object",
                 },
               ],
               options: [
@@ -16062,7 +16070,7 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "unspam",
-          description: "Removes one or more users from spam",
+          description: "Removes one or more users from spam on multisite",
           args: {
             name: "user",
             description:
