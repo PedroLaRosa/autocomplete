@@ -1,4 +1,4 @@
-// bc 6.7.6 (Gavin Howard's bc as shipped in macOS 15, Apple OSS tag bc-33 of 2025-04-30; its help text is identical in 7.0.3, 2026-11-19). Source: bc/gen/bc_help.txt, bc/src/data.c option table, bc/manuals/bc/A.1.md and bc.xcodeproj build flags (extra math and history enabled); not a live run on macOS
+// bc v7.0.3 (Gavin Howard's bc as shipped in macOS 26.0-26.5 per Apple's distribution-macOS manifests, Apple OSS tag bc-35 of 2025-10-04; also upstream's newest production release, since 7.1.0 is marked untested and only changes the manual URL in its help, 2026-12-04). Source: bc/gen/bc_help.txt, bc/src/data.c option table, bc/manuals/bc/A.1.md and bc.xcodeproj build flags (editline, history and extra math enabled) at bc-35, diffed against bc-33 (6.7.6): no option changes; not a live run on macOS
 const completionSpec: Fig.Spec = {
   name: "bc",
   description: "An arbitrary precision calculator language",
