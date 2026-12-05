@@ -5,7 +5,9 @@
 // commands (acp, sandbox, dev, repo, local-worker, worker-server, worker
 // self-test, upgrade, set-channel, get-channel, install, record, per-model
 // shortcuts) and hidden root flags (-k, --auth-token, --token-command,
-// --data-dir and other internal ones) are intentionally omitted.
+// --data-dir and other internal ones) are intentionally omitted. The
+// `automations` and `cloud` groups are registered only when the account's
+// feature gates (automations_config_as_code, cli_factory) are on.
 
 const formatOption: Fig.Option = {
   name: "--format",
