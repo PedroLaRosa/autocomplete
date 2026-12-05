@@ -1,5 +1,6 @@
-// zoxide v0.10.0 (GitHub tag ajeetdsouza/zoxide, released 2026-07-04, 2026-11-19). Source: src/cmd/cmd.rs (clap definitions), src/cmd/import.rs,
-// man/man1/*.1 and CHANGELOG.md read statically at tag v0.10.0 (binary not run); cross-checked against the generated contrib/completions/zoxide.ts of the same tag.
+// zoxide v0.11.0 (crates.io max_stable_version, released 2026-12-03; Homebrew formula and GitHub tag v0.11.0 agree, 2026-12-04). Source: src/cmd/cmd.rs (clap definitions),
+// man/man1/*.1 and CHANGELOG.md read statically from the v0.11.0 crate (binary not run), diffed against v0.10.0: the clap tree and the generated
+// contrib/completions/zoxide.ts are unchanged; cmd.rs cross-checked against tag v0.11.0 on GitHub.
 // Hidden `edit` helper subcommands and the `ksh` alias of the posix shell are not listed as suggestions; `edit` subcommands are kept as hidden.
 
 const importSources: Fig.Subcommand[] = [
