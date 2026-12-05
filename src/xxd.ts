@@ -1,4 +1,4 @@
-// xxd 2026-06-16 (bundled with Vim v9.2.1373, latest tag as of 2026-11-19). Source: src/xxd/xxd.c (option parser and usage) and runtime/doc/xxd.1 (man page dated Mar 2026) from github.com/vim/vim at v9.2.1373.
+// xxd 2026-06-16 (`version[]` in src/xxd/xxd.c, bundled with Vim v9.2.1470, latest tag, 2026-12-04). Source: src/xxd/xxd.c (option parser and usage) and runtime/doc/xxd.1 (man page dated Mar 2026) from github.com/vim/vim at v9.2.1470, both byte-identical to v9.2.1373.
 const bitsFlags = ["-bits", "-b"];
 const ebcdicFlags = ["-EBCDIC", "-E"];
 const littleEndianFlags = ["-e"];
