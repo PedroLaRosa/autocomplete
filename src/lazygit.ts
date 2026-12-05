@@ -1,5 +1,7 @@
-// Lazygit v0.66.3 (GitHub release, 2026-11-07). Source: `lazygit --help` and
-// pkg/app/entry_point.go at v0.66.3
+// Lazygit v0.67.0 (Go module proxy @latest and Homebrew formula, 2026-12-04).
+// Source: `lazygit --help` and `lazygit completion` of a v0.67.0 build from the
+// module source, and pkg/app/entry_point.go at v0.67.0. The `completion`
+// subcommand comes from flaggy v1.8.0, not lazygit's own parser
 
 const completionSpec: Fig.Spec = {
   name: "lazygit",
@@ -35,6 +37,7 @@ const completionSpec: Fig.Spec = {
       description:
         "Path of git repo (equivalent to --work-tree=<path> --git-dir=<path>/.git/)",
       args: { name: "path", template: "folders" },
+      exclusiveOn: ["-w", "--work-tree", "-g", "--git-dir"],
     },
     {
       name: ["-f", "--filter"],
@@ -77,11 +80,13 @@ const completionSpec: Fig.Spec = {
       name: ["-w", "--work-tree"],
       description: "Equivalent of the --work-tree git argument",
       args: { name: "path", template: "folders" },
+      exclusiveOn: ["-p", "--path"],
     },
     {
       name: ["-g", "--git-dir"],
       description: "Equivalent of the --git-dir git argument",
       args: { name: "path", template: "folders" },
+      exclusiveOn: ["-p", "--path"],
     },
     {
       name: ["-ucf", "--use-config-file"],
