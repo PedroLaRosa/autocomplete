@@ -1,4 +1,4 @@
-// flyctl v0.5.27 (GitHub release superfly/flyctl v0.5.27, marked Latest and tagged 2026-12-04, also on the Go module proxy and Docker Hub flyio/flyctl; the Homebrew formula is still at 0.5.26; 2026-12-04). Source: the cobra command tree of v0.5.27
+// flyctl v0.5.27 (GitHub release superfly/flyctl v0.5.27, marked Latest and tagged 2026-12-04, also on the Go module proxy, Docker Hub flyio/flyctl and the Homebrew formula, 2026-12-04). Source: the cobra command tree of v0.5.27
 // (root.New, hidden and deprecated commands and flags included), dumped as JSON by a small Go program built against the module source at that tag and cross-checked with the help output of the released v0.5.27 binary;
 // the spec is regenerated from that dump with a script that keeps the hand-picked generators, suggestions, templates and positional args.
 // Command and flag names, aliases, shorthands, descriptions (first line of the help text), hidden/deprecated state and defaults come from the tree;
