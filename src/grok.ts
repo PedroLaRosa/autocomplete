@@ -237,18 +237,21 @@ const workerControllerOptions: Fig.Option[] = [
     name: "--session-token",
     description:
       "Give the hook a token that serves only its claim, in place of the API key",
+    exclusiveOn: ["--warm-idle"],
   },
   {
     name: "--identity-audience",
     description:
       "Ask each claim for a signed identity token bound to this audience",
     args: { name: "aud" },
+    exclusiveOn: ["--warm-idle"],
   },
   {
     name: "--warm-idle",
     description:
       "Keep this many idle workers connected in each --pool, without claiming",
     args: { name: "count" },
+    exclusiveOn: ["--all-pools", "--session-token", "--identity-audience"],
   },
   {
     name: "--endpoint",
@@ -1310,12 +1313,14 @@ const completionSpec: Fig.Spec = {
       description:
         "Max seconds a headless run waits for background work after the latest turn (default 600)",
       args: { name: "secs" },
+      exclusiveOn: ["--no-wait-for-background", "--background-shell-timeout"],
     },
     {
       name: "--background-shell-timeout",
       description:
         "Max seconds background shells may run after the latest turn (headless, daemon sessions)",
       args: { name: "secs" },
+      exclusiveOn: ["--background-wait-timeout"],
     },
     {
       name: "--oauth",
