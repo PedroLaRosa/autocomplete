@@ -1,5 +1,5 @@
-// passwd (macOS 15 man page dated 2008-08-18, 2026-11-19). Source: apple-oss-distributions/system_cmds passwd/passwd.1 and passwd.c getopt string "i:l:u:"; read only, not run on macOS.
-// Added the optional user argument; the options themselves were already correct. Linux passwd (shadow) has a different option set and is not described here.
+// passwd (macOS 26.5, Apple OSS system_cmds-1042.120.1 per distribution-macOS macos-265 release.json, passwd.1 dated 2008-08-18, 2026-12-04). Source: apple-oss-distributions/system_cmds passwd/passwd.1 + passwd/passwd.c (getopt "i:l:u:") at system_cmds-1042.120.1, identical to system_cmds-1012 (macOS 15); man page and source only, not run on macOS.
+// Spec already matched upstream. The undocumented -i value YP (alias for nis; -i values are case-insensitive) is left out. Linux passwd (shadow) has a different option set and is not described here.
 const generateUsers: Fig.Generator = {
   script: ["bash", "-c", "dscl . -list /Users | grep -E -v '^_'"],
   postProcess: (out) =>
