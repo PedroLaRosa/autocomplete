@@ -1,5 +1,6 @@
-// aws-vault v7.18.1 (ByteNess/aws-vault GitHub release, 2026-11-17). Source:
-// kingpin definitions in main.go and cli/*.go at tag v7.18.1
+// aws-vault v7.19.3 (Go module proxy @latest for github.com/byteness/aws-vault/v7
+// and the Homebrew formula, 2026-12-04). Source: kingpin definitions in main.go
+// and cli/*.go at tag v7.19.3
 
 const profilesGenerator: Fig.Generator = {
   script: ["aws-vault", "list", "--profiles"],
@@ -16,7 +17,7 @@ const profileArg: Fig.Arg = {
   generators: profilesGenerator,
 };
 
-// ponytail: static list from byteness/keyring v1.16.1; the binary only accepts the ones built for this OS
+// ponytail: static list from byteness/keyring v1.16.3; the binary only accepts the ones built for this OS
 const backends = [
   "wincred",
   "winhello",
@@ -71,12 +72,8 @@ const deviceCodeOption: Fig.Option = {
 
 const browserArg: Fig.Arg = { name: "browser" };
 
-// Shared by exec and export
-const credentialOptions: Fig.Option[] = [
-  durationOption,
-  noSessionOption,
-  regionOption,
-  mfaTokenOption,
+// SSO sign-in flags shared by exec, export and the sso subcommands
+const ssoSignInOptions: Fig.Option[] = [
   {
     name: "--stdout",
     description:
@@ -86,10 +83,54 @@ const credentialOptions: Fig.Option[] = [
   {
     name: "--browser",
     description:
-      "Browser to open the SSO sign-in page in instead of the default browser",
+      'Browser to open the SSO sign-in page in instead of the default browser, e.g. google-chrome, or "Google Chrome" on macOS',
     args: browserArg,
   },
 ];
+
+// Shared by exec and export
+const credentialOptions: Fig.Option[] = [
+  durationOption,
+  noSessionOption,
+  regionOption,
+  mfaTokenOption,
+  ...ssoSignInOptions,
+];
+
+const ssoFormatOption = (
+  what: string,
+  formats: string[],
+  defaultFormat: string
+): Fig.Option => ({
+  name: "--format",
+  description: `Format to output the ${what}`,
+  args: { name: "format", suggestions: formats, default: defaultFormat },
+});
+
+const ssoSubcommand = (
+  name: string,
+  description: string,
+  options: Fig.Option[]
+): Fig.Subcommand => ({
+  name,
+  description,
+  args: {
+    ...profileArg,
+    description:
+      "Name of the profile. Prompts for one if neither it nor --sso-session is given",
+    isOptional: true,
+  },
+  options: [
+    ...options,
+    ...ssoSignInOptions,
+    {
+      name: "--sso-session",
+      description:
+        "Name of an [sso-session] section to sign in to, instead of a profile",
+      args: { name: "session" },
+    },
+  ],
+});
 
 const globalOption = (
   name: string,
@@ -316,6 +357,35 @@ const subcommands: Fig.Subcommand[] = [
           "Browser to open the AWS Console and SSO sign-in pages in instead of the default browser",
         args: browserArg,
       },
+    ],
+  },
+  {
+    name: "sso",
+    description: "Work with AWS IAM Identity Center (SSO) sign-ins",
+    subcommands: [
+      ssoSubcommand(
+        "export",
+        "Export the SSO access token of a profile, signing in if needed. The token is a secret",
+        [ssoFormatOption("token", ["plain", "json"], "plain")]
+      ),
+      ssoSubcommand(
+        "list-accounts",
+        "List the AWS accounts the SSO sign-in of a profile gives access to, signing in if needed",
+        [ssoFormatOption("accounts", ["text", "json"], "text")]
+      ),
+      ssoSubcommand(
+        "list-account-roles",
+        "List the roles the SSO sign-in of a profile gives access to in an AWS account, signing in if needed",
+        [
+          {
+            name: "--account-id",
+            description:
+              "The AWS account to list roles for. Defaults to the sso_account_id of the profile, and is required with --sso-session",
+            args: { name: "account-id" },
+          },
+          ssoFormatOption("roles", ["text", "json"], "text"),
+        ]
+      ),
     ],
   },
   {
