@@ -7002,6 +7002,14 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version of the workflow template",
+              args: {
+                name: "VERSION",
+                description: "Int",
+              },
+            },
           ],
           args: {
             name: "TEMPLATE",
@@ -7033,6 +7041,14 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version of the workflow template",
+              args: {
+                name: "VERSION",
+                description: "Int",
+              },
+            },
           ],
           args: {
             name: "TEMPLATE",

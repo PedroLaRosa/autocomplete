@@ -569,6 +569,14 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description: "Model version to be used",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "JOB",
@@ -1765,6 +1773,14 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Model version to be used",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {

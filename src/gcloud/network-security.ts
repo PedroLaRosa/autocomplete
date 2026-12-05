@@ -2420,6 +2420,15 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optAsync3,
             {
+              name: "--billing-project",
+              description:
+                "The Google Cloud project ID to use for API enablement check, quota, and endpoint uptime billing. Overrides the default *billing/quota_project* property value for this command invocation",
+              args: {
+                name: "BILLING_PROJECT",
+                description: "String",
+              },
+            },
+            {
               name: "--block-partial-http",
               description:
                 "Block HTTP partial responses. Defaults to false. Use `--block-partial-http` to enable. To disable, use `--no-block-partial-http`",
@@ -2689,6 +2698,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "The project for a list operation",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,

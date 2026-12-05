@@ -2373,6 +2373,16 @@ const optVerbosity: Fig.Option = {
   },
 };
 
+const optVersion: Fig.Option = {
+  name: "--version",
+  description:
+    "The version of Policy Controller to install; defaults to latest version",
+  args: {
+    name: "VERSION",
+    description: "String",
+  },
+};
+
 const optVmSize: Fig.Option = {
   name: "--vm-size",
   description: "Azure Virtual Machine Size (e.g. Standard_DS1_v)",
@@ -2828,6 +2838,15 @@ const completionSpec: Fig.Spec = {
                     optFlagsFile,
                     optFlatten,
                     {
+                      name: "--format",
+                      description:
+                        "The format to print the output in. Default is csvprofile, which displays the profile information in a CSV format, including cost conversions",
+                      args: {
+                        name: "FORMAT",
+                        description: "String",
+                      },
+                    },
+                    {
                       name: "--help",
                       description: "Display detailed help",
                     },
@@ -2942,6 +2961,15 @@ const completionSpec: Fig.Spec = {
                 optFilter,
                 optFlagsFile,
                 optFlatten,
+                {
+                  name: "--format",
+                  description:
+                    "The output format. Default is profile, which displays the profile information in a table format, including cost conversions. csvprofile displays the profile information in a CSV format.Options include csvprofile, profile, and yaml",
+                  args: {
+                    name: "FORMAT",
+                    description: "String",
+                  },
+                },
                 {
                   name: "--help",
                   description: "Display detailed help",
@@ -7756,6 +7784,16 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos cluster on bare metal version for the admin cluster resource",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "ADMIN_CLUSTER",
@@ -8016,6 +8054,15 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos cluster on bare metal version for the admin cluster resource",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "ADMIN_CLUSTER",
@@ -8462,6 +8509,16 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos cluster on bare metal version for the user cluster resource",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -9019,6 +9076,15 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos cluster on bare metal version for the user cluster resource",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -15246,6 +15312,15 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Version of Config Sync to update the target membership configuration(s) to. Upgrades Config Sync if the `configSync` field is enabled, and logs a warning otherwise. See the `PER-FIELD FLAGS` section above for details. To bypass the upgrade confirmation prompt, use `--quiet`. Find supported versions and the default version behavior in the `version` [field description](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v2#spec)",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
             },
           ],
@@ -16762,6 +16837,16 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "The version of the Connect agent to install/upgrade if not using the latest connect version",
+                  hidden: true,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "MEMBERSHIP_NAME",
@@ -17773,6 +17858,15 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
+                        {
+                          name: "--version",
+                          description: "Version of the Release to create",
+                          priority: 100,
+                          args: {
+                            name: "VERSION",
+                            description: "String",
+                          },
+                        },
                       ],
                     },
                     {
@@ -18793,6 +18887,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optVersion,
               ],
             },
             {
@@ -18879,6 +18974,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optVersion,
               ],
             },
           ],
@@ -21232,6 +21328,15 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Version of Config Sync to update the target membership configuration(s) to. Upgrades Config Sync if the `configSync` field is enabled, and logs a warning otherwise. See the `PER-FIELD FLAGS` section above for details. To bypass the upgrade confirmation prompt, use `--quiet`. Find supported versions and the default version behavior in the `version` [field description](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v2#spec)",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
             },
           ],
@@ -22748,6 +22853,16 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "The version of the Connect agent to install/upgrade if not using the latest connect version",
+                  hidden: true,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "MEMBERSHIP_NAME",
@@ -23759,6 +23874,15 @@ const completionSpec: Fig.Spec = {
                         optTraceToken,
                         optUserOutputEnabled,
                         optVerbosity,
+                        {
+                          name: "--version",
+                          description: "Version of the Release to create",
+                          priority: 100,
+                          args: {
+                            name: "VERSION",
+                            description: "String",
+                          },
+                        },
                       ],
                     },
                     {
@@ -24779,6 +24903,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optVersion,
               ],
             },
             {
@@ -24865,6 +24990,7 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                optVersion,
               ],
             },
           ],
@@ -26940,6 +27066,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "Project ID",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -29004,6 +29138,15 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos Cluster on VMware version for the cluster resource",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "ADMIN_CLUSTER",
@@ -29433,6 +29576,16 @@ const completionSpec: Fig.Spec = {
                   },
                 },
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos Cluster on VMware version for the cluster resource",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -29871,6 +30024,15 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos Cluster on VMware version for the cluster resource",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -29901,6 +30063,16 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos Cluster on VMware version for the cluster resource",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -30063,6 +30235,16 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos version for the node pool. Defaults to the user cluster version",
+                  hidden: true,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "NODE_POOL",
@@ -30346,6 +30528,16 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optValidateOnly,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Anthos version for the node pool. Defaults to the user cluster version",
+                  hidden: true,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "NODE_POOL",

@@ -2094,6 +2094,16 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description:
+                "The FHIR specification version that this FHIR store supports natively. This field is immutable after store creation. Requests are rejected if they contain FHIR resources of a different version. An empty value is treated as STU3. _VERSION_ must be one of:",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                suggestions: ["dstu2", "r4", "stu3"],
+              },
+            },
           ],
           args: {
             name: "FHIR_STORE",

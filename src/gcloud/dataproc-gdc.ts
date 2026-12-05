@@ -285,6 +285,15 @@ const optVerbosity: Fig.Option = {
   },
 };
 
+const optVersion: Fig.Option = {
+  name: "--version",
+  description: "Version of the application",
+  args: {
+    name: "VERSION",
+    description: "String",
+  },
+};
+
 const completionSpec: Fig.Spec = {
   name: "dataproc-gdc",
   description: "Manage Dataproc Gdc resources",
@@ -544,6 +553,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "JOB_ARGS",
@@ -609,6 +619,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "JOB_ARGS",
@@ -665,6 +676,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "JOB_ARGS",
@@ -739,6 +751,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                 },
               ],

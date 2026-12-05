@@ -230,6 +230,15 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: ["--version", "-v"],
+          description:
+            "The version of the app that should be opened. If not specified, choose a version based on the service's traffic split",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -424,6 +433,14 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: ["--version", "-v"],
+          description:
+            "The version of the app that will be created or replaced by this deployment. If you do not specify a version, one will be generated for you",
+          args: {
+            name: "VERSION",
+          },
+        },
       ],
       args: {
         name: "DEPLOYABLES",
@@ -1013,6 +1030,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: ["--version", "-v"],
+              description: "The version ID",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "INSTANCE",
@@ -1050,6 +1076,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: ["--version", "-v"],
+              description: "The version ID",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "INSTANCE",
@@ -1087,6 +1122,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: ["--version", "-v"],
+              description:
+                "If specified, only match instances belonging to the given version. This affects both interactive and non-interactive selection",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "INSTANCE",
@@ -1127,6 +1171,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: ["--version", "-v"],
+              description:
+                "If specified, only match instances belonging to the given version. This affects both interactive and non-interactive selection",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "INSTANCE",
@@ -1173,6 +1226,15 @@ const completionSpec: Fig.Spec = {
             optUri,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: ["--version", "-v"],
+              description:
+                "If specified, only list instances belonging to the given version",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
         },
         {
@@ -1235,6 +1297,14 @@ const completionSpec: Fig.Spec = {
             },
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version ID",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: [
             {
@@ -1297,6 +1367,14 @@ const completionSpec: Fig.Spec = {
             },
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version ID",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: [
             {
@@ -1401,6 +1479,14 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: ["--version", "-v"],
+              description: "Limit to specific version",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
         },
         {
@@ -1459,6 +1545,14 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: ["--version", "-v"],
+              description: "Limit to specific version",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
         },
       ],
@@ -1526,6 +1620,15 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: ["--version", "-v"],
+          description:
+            "The version to consider. If not specified, all versions for the given service are considered",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -1802,6 +1905,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: ["--version", "-v"],
+              description:
+                "If specified, open services with a given version. If not specified, use a version based on the service's traffic split",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "SERVICES",
@@ -1832,6 +1944,14 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "Delete a specific version of the given service(s)",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "SERVICES",

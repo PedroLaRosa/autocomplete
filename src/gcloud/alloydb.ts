@@ -1954,6 +1954,22 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description:
+                "Target database version for the upgrade. _VERSION_ must be one of: *POSTGRES_14*, *POSTGRES_15*, *POSTGRES_16*, *POSTGRES_17*, *POSTGRES_18*",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                suggestions: [
+                  "POSTGRES_14",
+                  "POSTGRES_15",
+                  "POSTGRES_16",
+                  "POSTGRES_17",
+                  "POSTGRES_18",
+                ],
+              },
+            },
           ],
           args: {
             name: "CLUSTER",

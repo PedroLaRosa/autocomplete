@@ -269,6 +269,16 @@ const optVerbosity: Fig.Option = {
   },
 };
 
+const optVersion: Fig.Option = {
+  name: "--version",
+  description:
+    "Service version. Should only be specified with `--resource-type=app-engine`",
+  args: {
+    name: "VERSION",
+    description: "String",
+  },
+};
+
 const completionSpec: Fig.Spec = {
   name: "iap",
   description: "Manage IAP policies",
@@ -637,6 +647,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project ID",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--region",
@@ -678,6 +696,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description:
+                "Version name. Not applicable for `compute`. Optional when `resource-type=app-engine`",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
         },
         {
@@ -713,6 +740,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project ID",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--region",
@@ -754,6 +789,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description:
+                "Version name. Not applicable for `compute`. Optional when `resource-type=app-engine`",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "SETTING_FILE",
@@ -1270,6 +1314,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
         },
         {
@@ -1430,6 +1475,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
         },
         {
@@ -1500,6 +1546,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
         },
         {
@@ -1530,6 +1577,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
           args: {
             name: "POLICY_FILE",

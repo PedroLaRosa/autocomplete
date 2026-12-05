@@ -134,6 +134,16 @@ const completionSpec: Fig.Spec = {
       },
     },
     {
+      name: "--universe-domain",
+      description:
+        "If set, creates the configuration with the specified [core/universe_domain]",
+      hidden: true,
+      args: {
+        name: "UNIVERSE_DOMAIN",
+        description: "String",
+      },
+    },
+    {
       name: "--user-output-enabled",
       description:
         "Print user intended output to the console. Overrides the default *core/user_output_enabled* property value for this command invocation. Use *--no-user-output-enabled* to disable",

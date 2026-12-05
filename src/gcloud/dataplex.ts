@@ -4698,6 +4698,16 @@ const completionSpec: Fig.Spec = {
                 description: "Int",
               },
             },
+            {
+              name: "--project",
+              description:
+                "The project to which the request should be attributed",
+              priority: 100,
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--scope",

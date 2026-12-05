@@ -5309,6 +5309,7 @@ const completionSpec: Fig.Spec = {
             optLogHttp,
             optNoUri,
             optPageSize,
+            optProject,
             optQuiet,
             optRegion,
             optSortBy,

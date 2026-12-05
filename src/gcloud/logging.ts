@@ -385,6 +385,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the bucket to delete",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -434,6 +442,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the bucket to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the bucket to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -500,6 +516,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "Project of the buckets to list",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -560,6 +584,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the bucket to move",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -609,6 +641,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the bucket to undelete",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the bucket to undelete",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -721,6 +761,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the bucket to update",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the bucket to update",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -837,6 +885,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the CMEK settings to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the CMEK settings to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -1008,6 +1064,14 @@ const completionSpec: Fig.Spec = {
             description: "String",
           },
         },
+        {
+          name: "--project",
+          description: "Project of the log entries to copy",
+          args: {
+            name: "PROJECT_ID",
+            description: "String",
+          },
+        },
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -1098,6 +1162,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the linked dataset to create",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1153,6 +1225,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the linked dataset to delete",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1203,6 +1283,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the linked dataset to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the linked dataset to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -1270,6 +1358,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "Project of the linked datasets to list",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -1345,6 +1441,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the location to describe",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1400,6 +1504,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "Project of the locations to list",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -1830,6 +1942,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the operation to cancel",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1887,6 +2007,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the operation to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the operation to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -1968,6 +2096,14 @@ const completionSpec: Fig.Spec = {
                 "The next_page_token value returned from a previous List request, if any",
               args: {
                 name: "PAGE_TOKEN",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the operations to list",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -2079,6 +2215,14 @@ const completionSpec: Fig.Spec = {
             description: "String",
           },
         },
+        {
+          name: "--project",
+          description: "Project of the log entries to read",
+          args: {
+            name: "PROJECT_ID",
+            description: "String",
+          },
+        },
         optQuiet,
         {
           name: "--resource-names",
@@ -2170,6 +2314,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description:
+                "Project of the parent resource for recent queries to list",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -2257,6 +2410,14 @@ const completionSpec: Fig.Spec = {
           description: "Organization of the log entries to redact",
           args: {
             name: "ORGANIZATION_ID",
+            description: "String",
+          },
+        },
+        {
+          name: "--project",
+          description: "Project of the log entries to redact",
+          args: {
+            name: "PROJECT_ID",
             description: "String",
           },
         },
@@ -2419,6 +2580,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the saved query to create",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--sql-query-text",
@@ -2520,6 +2689,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the saved query to delete",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -2576,6 +2753,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the saved query to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the saved query to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -2645,6 +2830,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description:
+                "Project of the parent resource for saved queries to list",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -2749,6 +2943,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the saved query to update",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the saved query to update",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -2871,6 +3073,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the log scope to create",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--resource-names",
@@ -2924,6 +3134,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the log scope to delete",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -2964,6 +3182,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the log scope to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the log scope to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -3014,6 +3240,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "Project of the log scopes to list",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -3130,6 +3364,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the settings to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the settings to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -3398,6 +3640,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the sink to create",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             {
@@ -3460,6 +3710,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the sink to delete",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3508,6 +3766,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the sink to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the sink to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -3561,6 +3827,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the sinks to list",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the sinks to list",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -3705,6 +3979,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the sink to update",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--remove-exclusions",
@@ -3846,6 +4128,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the view that contains the IAM policy",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--role",
@@ -3939,6 +4229,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the view to create",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3992,6 +4290,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the view to delete",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4042,6 +4348,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the view to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the view to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -4102,6 +4416,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the view to fetch IAM policy",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the view to fetch IAM policy",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -4169,6 +4491,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "Project of the views to list",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,
@@ -4261,6 +4591,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the view that contains the IAM policy",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--role",
@@ -4320,6 +4658,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the view to set IAM policy",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the view to set IAM policy",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -4404,6 +4750,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the view to update",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the view to update",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -4504,6 +4858,14 @@ const completionSpec: Fig.Spec = {
             name: "PAYLOAD_TYPE",
             description: "String",
             suggestions: ["text", "json"],
+          },
+        },
+        {
+          name: "--project",
+          description: "Project of the log entries to write",
+          args: {
+            name: "PROJECT_ID",
+            description: "String",
           },
         },
         optQuiet,

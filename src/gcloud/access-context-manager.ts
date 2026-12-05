@@ -2912,6 +2912,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the role you want to describe",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,

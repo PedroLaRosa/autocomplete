@@ -431,6 +431,24 @@ const optVerbosity: Fig.Option = {
   },
 };
 
+const optVersion: Fig.Option = {
+  name: "--version",
+  description: "The version id of the operation resource",
+  args: {
+    name: "VERSION",
+    description: "String",
+  },
+};
+
+const optVersion2: Fig.Option = {
+  name: "--version",
+  description: "The version id of the spec resource",
+  args: {
+    name: "VERSION",
+    description: "String",
+  },
+};
+
 const completionSpec: Fig.Spec = {
   name: "apihub",
   description: "Manage Apihub resources",
@@ -2594,6 +2612,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "OPERATION",
@@ -2625,6 +2644,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "OPERATION",
@@ -2656,6 +2676,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "OPERATION",
@@ -2693,6 +2714,16 @@ const completionSpec: Fig.Spec = {
                     optUri,
                     optUserOutputEnabled,
                     optVerbosity,
+                    {
+                      name: "--version",
+                      description:
+                        "ID of the version or fully qualified identifier for the version",
+                      priority: 100,
+                      args: {
+                        name: "VERSION",
+                        description: "String",
+                      },
+                    },
                   ],
                 },
                 {
@@ -2942,6 +2973,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion,
                   ],
                   args: {
                     name: "OPERATION",
@@ -3156,6 +3188,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",
@@ -3187,6 +3220,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",
@@ -3218,6 +3252,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",
@@ -3265,6 +3300,15 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    {
+                      name: "--version",
+                      description: "The version ID",
+                      priority: 100,
+                      args: {
+                        name: "VERSION",
+                        description: "String",
+                      },
+                    },
                   ],
                   args: {
                     name: "SPEC",
@@ -3295,6 +3339,7 @@ const completionSpec: Fig.Spec = {
                     optTraceToken,
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",
@@ -3332,6 +3377,16 @@ const completionSpec: Fig.Spec = {
                     optUri,
                     optUserOutputEnabled,
                     optVerbosity,
+                    {
+                      name: "--version",
+                      description:
+                        "ID of the version or fully qualified identifier for the version",
+                      priority: 100,
+                      args: {
+                        name: "VERSION",
+                        description: "String",
+                      },
+                    },
                   ],
                 },
                 {
@@ -3644,6 +3699,7 @@ const completionSpec: Fig.Spec = {
                     },
                     optUserOutputEnabled,
                     optVerbosity,
+                    optVersion2,
                   ],
                   args: {
                     name: "SPEC",

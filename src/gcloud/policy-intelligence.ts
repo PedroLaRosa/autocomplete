@@ -184,6 +184,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--project",
+          description: "The project ID or number to query the activities",
+          args: {
+            name: "PROJECT",
+            description: "String",
+          },
+        },
+        {
           name: "--query-filter",
           description:
             'Filter on activities, separated by "OR" if multiple filters are specified. At most 10 filter restrictions are supported in the query-filter. e.g. --query-filter=\'activities.full_resource_name="//iam.googleapis.com/projects/project-id/serviceAccounts/service-account-name-1@project-id.iam.gserviceaccount.com" OR activities.full_resource_name="//iam.googleapis.com/projects/project-id/serviceAccounts/service-account-name-2@project-id.iam.gserviceaccount.com"\'',

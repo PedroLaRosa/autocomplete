@@ -1817,6 +1817,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description:
+                "List all files in the specified artifact version. Use the --package flag to specify the artifact",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
         },
         {
@@ -2030,6 +2039,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version of the artifact to download",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
         },
         {
@@ -2103,6 +2121,16 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description:
+                "The version of the package. You cannot overwrite an existing version in the repository",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
         },
       ],
@@ -2225,6 +2253,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version of the Go module",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
         },
       ],
@@ -2415,6 +2452,14 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version ID to prewarm (e.g., 'sha256:abc123')",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "ARTIFACT",
@@ -2458,6 +2503,14 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version to remove (e.g., 'sha256:abc123')",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "ARTIFACT",
@@ -2501,6 +2554,14 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version to check (e.g., 'sha256:abc123')",
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "ARTIFACT",
@@ -4936,6 +4997,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version associated with the tag",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "TAG",
@@ -5103,6 +5173,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "The version associated with the tag",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "TAG",
@@ -5570,6 +5649,14 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation2,
             optLogHttp,
+            {
+              name: "--project",
+              description: "The parent project to load security advisory into",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--source",

@@ -211,6 +211,17 @@ const optVerbosity: Fig.Option = {
   },
 };
 
+const optVersion: Fig.Option = {
+  name: "--version",
+  description:
+    "Assured Workloads API version to use. Options are v1 and v2. Defaults to v1. _VERSION_ must be one of: *v1*, *v2*",
+  args: {
+    name: "VERSION",
+    description: "String",
+    suggestions: ["v1", "v2"],
+  },
+};
+
 const optView: Fig.Option = {
   name: "--view",
   description:
@@ -665,6 +676,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
             {
               name: "--workload-id",
               description: "User-assigned unique identifier for the workload",
@@ -716,6 +728,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
           args: {
             name: "WORKLOAD",
@@ -747,6 +760,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
           args: {
             name: "WORKLOAD",
@@ -835,6 +849,7 @@ const completionSpec: Fig.Spec = {
             optUri,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
         },
         {
@@ -917,6 +932,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
             {
               name: "--violation-notifications-enabled",
               description:

@@ -454,6 +454,15 @@ const optVerbosity: Fig.Option = {
   },
 };
 
+const optVersion: Fig.Option = {
+  name: "--version",
+  description: "Version to use for signing",
+  args: {
+    name: "VERSION",
+    description: "String",
+  },
+};
+
 const completionSpec: Fig.Spec = {
   name: "kms",
   description: "Manage cryptographic keys in the cloud",
@@ -513,6 +522,14 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for asymmetric-decryption",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -573,6 +590,7 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        optVersion,
       ],
     },
     {
@@ -605,6 +623,15 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
+            {
+              name: "--project",
+              description:
+                "The project id in which the AutokeyConfig resource exists",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -638,6 +665,15 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
+            {
+              name: "--project",
+              description:
+                "The project id in which the AutokeyConfig resource exists",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -750,6 +786,14 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for decapsulation",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -1472,6 +1516,14 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for encryption",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -2892,6 +2944,15 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            {
+              name: "--version",
+              description: "Version to make primary",
+              priority: 100,
+              args: {
+                name: "VERSION",
+                description: "String",
+              },
+            },
           ],
           args: {
             name: "KEY",
@@ -3618,6 +3679,15 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optVerbosity,
                 {
+                  name: "--version",
+                  description:
+                    "Version to re-import into. Omit this field for first-time import",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
+                {
                   name: "--wrapped-key-file",
                   description:
                     "Path to the RSA/RSA+AES wrapped key file to import",
@@ -3731,6 +3801,15 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Version to re-import into. Omit this field for first-time import",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
                 {
                   name: "--wrapped-key-file",
                   description:
@@ -4011,6 +4090,7 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        optVersion,
       ],
     },
     {
@@ -4060,6 +4140,7 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        optVersion,
       ],
     },
     {
@@ -4191,6 +4272,15 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for decryption",
+          priority: 100,
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {
@@ -4258,6 +4348,15 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description: "Version to use for encryption",
+          priority: 100,
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
     },
     {

@@ -3231,6 +3231,16 @@ const optVerbosity: Fig.Option = {
   },
 };
 
+const optVersion: Fig.Option = {
+  name: "--version",
+  description:
+    "A comma separated key:value list where the key is the extension name and the value is the desired version for the given extension. The extension name must be one of the extensions specified in the --extensions flag. If no version is specified for an extension, the latest version will be used and will be upgraded automatically",
+  args: {
+    name: "KEY=VALUE",
+    description: "Dict",
+  },
+};
+
 const optVisibleCoreCount: Fig.Option = {
   name: "--visible-core-count",
   description:
@@ -14689,6 +14699,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
           args: {
             name: "NAME",
@@ -14840,6 +14851,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
           ],
           args: {
             name: "NAME",
@@ -20940,6 +20952,16 @@ const completionSpec: Fig.Spec = {
                     },
                     optUserOutputEnabled,
                     optVerbosity,
+                    {
+                      name: "--version",
+                      description:
+                        "Original instance template resource to be used. Each version has the following format: template=TEMPLATE,[name=NAME]",
+                      priority: 100,
+                      args: {
+                        name: "template=TEMPLATE,name=NAME",
+                        description: "Dict",
+                      },
+                    },
                     optZone11,
                   ],
                   args: {
@@ -44110,6 +44132,14 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
+            {
+              name: "--project",
+              description: "Project ID for this request",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--region",
@@ -61838,6 +61868,15 @@ const completionSpec: Fig.Spec = {
                 },
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description: "Runtime version for the TPU, such as `2.3`",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
                 optZone4,
               ],
               args: {
@@ -64337,6 +64376,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
             {
               name: "--zone",
               description:
@@ -64493,6 +64533,7 @@ const completionSpec: Fig.Spec = {
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,
+            optVersion,
             {
               name: "--zone",
               description:

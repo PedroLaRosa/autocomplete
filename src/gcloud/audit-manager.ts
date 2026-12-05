@@ -210,6 +210,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optParameterOverrides,
+            {
+              name: "--project",
+              description: "Project Id for which to generate audit report",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--report-format",
@@ -350,6 +358,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optParameterOverrides,
+            {
+              name: "--project",
+              description: "Project Id for which to create audit schedule",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--report-format",
@@ -496,6 +512,14 @@ const completionSpec: Fig.Spec = {
                 "Some services group resource list output into pages. This flag specifies the maximum number of resources per page. The default is determined by the service if it supports paging, otherwise it is *unlimited* (no paging). Paging may be applied before or after *--filter* and *--limit* depending on the service",
               args: {
                 name: "PAGE_SIZE",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project Id for which to list audit schedules",
+              args: {
+                name: "PROJECT",
+                description: "String",
               },
             },
             optQuiet,
@@ -645,6 +669,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optParameterOverrides,
+            {
+              name: "--project",
+              description: "Project Id for which to generate audit scope",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--report-format",
@@ -727,6 +759,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization Id to enroll",
               args: {
                 name: "ORGANIZATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project Id to enroll",
+              args: {
+                name: "PROJECT",
                 description: "String",
               },
             },

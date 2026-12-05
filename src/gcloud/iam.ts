@@ -3257,6 +3257,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the role you want to create",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--stage",
@@ -3310,6 +3318,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the role you want to delete",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -3343,6 +3359,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the role you want to describe",
               args: {
                 name: "ORGANIZATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the role you want to describe",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -3390,6 +3414,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the role you want to list",
+              args: {
+                name: "PROJECT_ID",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--show-deleted",
@@ -3424,6 +3456,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the role you want to undelete",
               args: {
                 name: "ORGANIZATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the role you want to undelete",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -3496,6 +3536,14 @@ const completionSpec: Fig.Spec = {
                 "The permissions of the role you want to set. Use commas to separate them",
               args: {
                 name: "PERMISSIONS",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the role you want to update",
+              args: {
+                name: "PROJECT_ID",
                 description: "String",
               },
             },
@@ -4728,6 +4776,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             optTraceToken,
+            {
+              name: "--universe-domain",
+              description: "Universe domain",
+              hidden: true,
+              args: {
+                name: "UNIVERSE_DOMAIN",
+                description: "String",
+              },
+            },
             optUserOutputEnabled,
             optVerbosity,
             {
@@ -4806,6 +4863,15 @@ const completionSpec: Fig.Spec = {
               hidden: true,
               args: {
                 name: "UNIVERSE_CLOUD_WEB_DOMAIN",
+                description: "String",
+              },
+            },
+            {
+              name: "--universe-domain",
+              description: "The universe domain",
+              hidden: true,
+              args: {
+                name: "UNIVERSE_DOMAIN",
                 description: "String",
               },
             },
@@ -8104,6 +8170,15 @@ const completionSpec: Fig.Spec = {
               },
             },
             optTraceToken,
+            {
+              name: "--universe-domain",
+              description: "Universe domain",
+              hidden: true,
+              args: {
+                name: "UNIVERSE_DOMAIN",
+                description: "String",
+              },
+            },
             optUserOutputEnabled,
             optVerbosity,
           ],

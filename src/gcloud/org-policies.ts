@@ -117,6 +117,16 @@ const optOrganization2: Fig.Option = {
 const optProject: Fig.Option = {
   name: "--project",
   description:
+    "Project ID. Overrides the default *core/project* property value for this command invocation",
+  args: {
+    name: "PROJECT_ID",
+    description: "String",
+  },
+};
+
+const optProject2: Fig.Option = {
+  name: "--project",
+  description:
     "The Google Cloud project ID to use for this invocation. If omitted, then the current project is assumed; the current project can be listed using `gcloud config list --format='text(core.project)'` and can be set using `gcloud config set project PROJECTID`",
   args: {
     name: "PROJECT_ID",
@@ -189,6 +199,7 @@ const completionSpec: Fig.Spec = {
         optImpersonateServiceAccount,
         optLogHttp,
         optOrganization2,
+        optProject,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -218,7 +229,7 @@ const completionSpec: Fig.Spec = {
         optImpersonateServiceAccount,
         optLogHttp,
         optOrganization,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -257,6 +268,7 @@ const completionSpec: Fig.Spec = {
           hidden: true,
         },
         optOrganization2,
+        optProject,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -286,7 +298,7 @@ const completionSpec: Fig.Spec = {
         optImpersonateServiceAccount,
         optLogHttp,
         optOrganization,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -352,6 +364,7 @@ const completionSpec: Fig.Spec = {
             name: "PAGE_SIZE",
           },
         },
+        optProject,
         optQuiet,
         {
           name: "--show-unset",
@@ -425,7 +438,7 @@ const completionSpec: Fig.Spec = {
             name: "PAGE_SIZE",
           },
         },
-        optProject,
+        optProject2,
         optQuiet,
         {
           name: "--sort-by",
@@ -465,6 +478,7 @@ const completionSpec: Fig.Spec = {
         optImpersonateServiceAccount,
         optLogHttp,
         optOrganization2,
+        optProject,
         optQuiet,
         optTraceToken,
         {
@@ -502,7 +516,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -532,7 +546,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject2,
         optQuiet,
         optTraceToken,
         {
@@ -569,7 +583,7 @@ const completionSpec: Fig.Spec = {
     },
     optImpersonateServiceAccount,
     optLogHttp,
-    optProject,
+    optProject2,
     optQuiet,
     optTraceToken,
     optUserOutputEnabled,

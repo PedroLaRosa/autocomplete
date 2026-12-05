@@ -106,6 +106,16 @@ const optOrganization: Fig.Option = {
   },
 };
 
+const optProject: Fig.Option = {
+  name: "--project",
+  description:
+    "Project number or id where contacts are set. If neither --project, --folder, nor --organization are provided then the config property [core/project] will be used as the resource",
+  args: {
+    name: "PROJECT",
+    description: "String",
+  },
+};
+
 const optQuiet: Fig.Option = {
   name: "--quiet",
   description:
@@ -198,6 +208,7 @@ const completionSpec: Fig.Spec = {
             name: "PAGE_SIZE",
           },
         },
+        optProject,
         optQuiet,
         {
           name: "--sort-by",
@@ -261,6 +272,7 @@ const completionSpec: Fig.Spec = {
           },
         },
         optOrganization,
+        optProject,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -286,6 +298,7 @@ const completionSpec: Fig.Spec = {
         optImpersonateServiceAccount,
         optLogHttp,
         optOrganization,
+        optProject,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -315,6 +328,7 @@ const completionSpec: Fig.Spec = {
         optImpersonateServiceAccount,
         optLogHttp,
         optOrganization,
+        optProject,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -369,6 +383,7 @@ const completionSpec: Fig.Spec = {
             name: "PAGE_SIZE",
           },
         },
+        optProject,
         optQuiet,
         {
           name: "--sort-by",
@@ -421,6 +436,7 @@ const completionSpec: Fig.Spec = {
           },
         },
         optOrganization,
+        optProject,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,

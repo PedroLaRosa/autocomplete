@@ -181,8 +181,35 @@ const optPageSize: Fig.Option = {
 
 const optProject: Fig.Option = {
   name: "--project",
+  description: "Project of the feed",
+  args: {
+    name: "PROJECT_ID",
+    description: "String",
+  },
+};
+
+const optProject2: Fig.Option = {
+  name: "--project",
+  description: "Project of the saved query",
+  args: {
+    name: "PROJECT_ID",
+    description: "String",
+  },
+};
+
+const optProject3: Fig.Option = {
+  name: "--project",
   description:
     "The Google Cloud project ID to use for this invocation. If omitted, then the current project is assumed; the current project can be listed using `gcloud config list --format='text(core.project)'` and can be set using `gcloud config set project PROJECTID`",
+  args: {
+    name: "PROJECT_ID",
+    description: "String",
+  },
+};
+
+const optProject4: Fig.Option = {
+  name: "--project",
+  description: "The project which is the root asset",
   args: {
     name: "PROJECT_ID",
     description: "String",
@@ -403,6 +430,15 @@ const completionSpec: Fig.Spec = {
             description: "List",
           },
         },
+        {
+          name: "--project",
+          description:
+            "Project ID or number on which to perform the analysis. Only policies defined at or below this project will be targeted in the analysis",
+          args: {
+            name: "PROJECT_ID",
+            description: "String",
+          },
+        },
         optQuiet,
         {
           name: "--roles",
@@ -611,6 +647,15 @@ const completionSpec: Fig.Spec = {
             description: "List",
           },
         },
+        {
+          name: "--project",
+          description:
+            "Project ID or number on which to perform the analysis. Only policies defined at or below this project will be targeted in the analysis",
+          args: {
+            name: "PROJECT_ID",
+            description: "String",
+          },
+        },
         optQuiet,
         {
           name: "--roles",
@@ -677,6 +722,14 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
+        {
+          name: "--project",
+          description: "The project ID or number to perform the analysis",
+          args: {
+            name: "PROJECT_ID",
+            description: "String",
+          },
+        },
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -704,7 +757,7 @@ const completionSpec: Fig.Spec = {
         optLimit,
         optLogHttp,
         optPageSize,
-        optProject,
+        optProject3,
         optQuiet,
         {
           name: "--scope",
@@ -744,7 +797,7 @@ const completionSpec: Fig.Spec = {
         optLimit,
         optLogHttp,
         optPageSize,
-        optProject,
+        optProject3,
         optQuiet,
         {
           name: "--scope",
@@ -784,7 +837,7 @@ const completionSpec: Fig.Spec = {
         optLimit,
         optLogHttp,
         optPageSize,
-        optProject,
+        optProject3,
         optQuiet,
         {
           name: "--scope",
@@ -912,6 +965,7 @@ const completionSpec: Fig.Spec = {
           description:
             "If the flag is specified, the snapshot results will be written to one or more tables, each of which contains results of one asset type",
         },
+        optProject4,
         optQuiet,
         optRelationshipTypes,
         optSnapshotTime,
@@ -1004,6 +1058,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             {
               name: "--pubsub-topic",
               description:
@@ -1053,6 +1108,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1082,6 +1138,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1111,6 +1168,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization,
+            optProject,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1275,6 +1333,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optOrganization,
+            optProject,
             {
               name: "--pubsub-topic",
               description:
@@ -1337,7 +1396,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject3,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -1372,7 +1431,7 @@ const completionSpec: Fig.Spec = {
             description: "List",
           },
         },
-        optProject,
+        optProject3,
         optQuiet,
         {
           name: "--scope",
@@ -1444,6 +1503,7 @@ const completionSpec: Fig.Spec = {
         optImpersonateServiceAccount,
         optLogHttp,
         optOrganization3,
+        optProject4,
         optQuiet,
         optRelationshipTypes,
         {
@@ -1508,6 +1568,7 @@ const completionSpec: Fig.Spec = {
         optLogHttp,
         optOrganization3,
         optPageSize,
+        optProject4,
         optQuiet,
         optRelationshipTypes,
         optSnapshotTime,
@@ -1538,7 +1599,7 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             optLogHttp,
-            optProject,
+            optProject3,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1564,7 +1625,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject3,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -1642,6 +1703,7 @@ const completionSpec: Fig.Spec = {
             description: "String",
           },
         },
+        optProject4,
         optQuiet,
         optSnapshotTime,
         {
@@ -1724,6 +1786,7 @@ const completionSpec: Fig.Spec = {
             },
             optLogHttp,
             optOrganization2,
+            optProject2,
             {
               name: "--query-file-path",
               description: "Path to JSON or YAML file that contains the query",
@@ -1764,6 +1827,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization2,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1794,6 +1858,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization2,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1824,6 +1889,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLogHttp,
             optOrganization2,
+            optProject2,
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -1868,6 +1934,7 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optOrganization2,
+            optProject2,
             {
               name: "--query-file-path",
               description: "Path to JSON or YAML file that contains the query",
@@ -1923,7 +1990,7 @@ const completionSpec: Fig.Spec = {
         },
         optImpersonateServiceAccount,
         optLogHttp,
-        optProject,
+        optProject3,
         optQuiet,
         optTraceToken,
         optUserOutputEnabled,
@@ -1969,7 +2036,7 @@ const completionSpec: Fig.Spec = {
           },
         },
         optPageSize,
-        optProject,
+        optProject3,
         {
           name: "--query",
           description:
@@ -2034,7 +2101,7 @@ const completionSpec: Fig.Spec = {
           },
         },
         optPageSize,
-        optProject,
+        optProject3,
         {
           name: "--query",
           description:
@@ -2084,7 +2151,7 @@ const completionSpec: Fig.Spec = {
     },
     optImpersonateServiceAccount,
     optLogHttp,
-    optProject,
+    optProject3,
     optQuiet,
     optTraceToken,
     optUserOutputEnabled,

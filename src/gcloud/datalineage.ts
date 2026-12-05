@@ -266,6 +266,15 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description:
+                "Project ID or number. If none of --project, --folder, or --organization are provided, the current project will be used",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -312,6 +321,15 @@ const completionSpec: Fig.Spec = {
               description: "Organization ID",
               args: {
                 name: "ORGANIZATION",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description:
+                "Project ID or number. If none of --project, --folder, or --organization are provided, the current project will be used",
+              args: {
+                name: "PROJECT",
                 description: "String",
               },
             },

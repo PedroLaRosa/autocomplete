@@ -279,6 +279,16 @@ const completionSpec: Fig.Spec = {
             optProject,
             optQuiet,
             optTraceToken,
+            {
+              name: "--universe-domain",
+              description:
+                "If set, creates the configuration with the specified [core/universe_domain]",
+              hidden: true,
+              args: {
+                name: "UNIVERSE_DOMAIN",
+                description: "String",
+              },
+            },
             optUserOutputEnabled,
             optVerbosity,
           ],

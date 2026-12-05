@@ -375,6 +375,7 @@ const completionSpec: Fig.Spec = {
                 name: "PAGE_SIZE",
               },
             },
+            optProject,
             optQuiet,
             {
               name: "--sort-by",

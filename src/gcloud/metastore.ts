@@ -2393,6 +2393,7 @@ const completionSpec: Fig.Spec = {
             optConfiguration,
             optFlagsFile,
             optFlatten,
+            optFormat,
             {
               name: "--help",
               description: "Display detailed help",

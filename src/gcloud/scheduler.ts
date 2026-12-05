@@ -534,6 +534,15 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Version of the App Engine service to send the request to",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "JOB",
@@ -1089,6 +1098,15 @@ const completionSpec: Fig.Spec = {
                 },
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Version of the App Engine service to send the request to",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "JOB",

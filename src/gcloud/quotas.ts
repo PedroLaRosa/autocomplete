@@ -186,6 +186,14 @@ const completionSpec: Fig.Spec = {
                     description: "String",
                   },
                 },
+                {
+                  name: "--project",
+                  description: "Project of the container id",
+                  args: {
+                    name: "PROJECT_ID_OR_NUMBER",
+                    description: "String",
+                  },
+                },
                 optQuiet,
                 optTraceToken,
                 optUserOutputEnabled,
@@ -240,6 +248,14 @@ const completionSpec: Fig.Spec = {
                   description: "Organization of the container id",
                   args: {
                     name: "ORGANIZATION_ID",
+                    description: "String",
+                  },
+                },
+                {
+                  name: "--project",
+                  description: "Project of the container id",
+                  args: {
+                    name: "PROJECT_ID_OR_NUMBER",
                     description: "String",
                   },
                 },
@@ -336,6 +352,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the quota info to describe",
+              args: {
+                name: "PROJECT_ID_OR_NUMBER",
+                description: "String",
+              },
+            },
             optQuiet,
             optService,
             optTraceToken,
@@ -410,6 +434,14 @@ const completionSpec: Fig.Spec = {
                 "Some services group resource list output into pages. This flag specifies the maximum number of resources per page. The default is determined by the service if it supports paging, otherwise it is *unlimited* (no paging). Paging may be applied before or after *--filter* and *--limit* depending on the service",
               args: {
                 name: "PAGE_SIZE",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the quota info to list",
+              args: {
+                name: "PROJECT_ID_OR_NUMBER",
+                description: "String",
               },
             },
             optQuiet,
@@ -561,6 +593,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Project of the quota preference to create",
+              args: {
+                name: "PROJECT_ID_OR_NUMBER",
+                description: "String",
+              },
+            },
             optQuiet,
             {
               name: "--quota-id",
@@ -608,6 +648,14 @@ const completionSpec: Fig.Spec = {
               description: "Organization of the quota preference to describe",
               args: {
                 name: "ORGANIZATION_ID",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the quota preference to describe",
+              args: {
+                name: "PROJECT_ID_OR_NUMBER",
                 description: "String",
               },
             },
@@ -691,6 +739,14 @@ const completionSpec: Fig.Spec = {
                 "Some services group resource list output into pages. This flag specifies the maximum number of resources per page. The default is determined by the service if it supports paging, otherwise it is *unlimited* (no paging). Paging may be applied before or after *--filter* and *--limit* depending on the service",
               args: {
                 name: "PAGE_SIZE",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the quota preferences to list",
+              args: {
+                name: "PROJECT_ID_OR_NUMBER",
+                description: "String",
               },
             },
             optQuiet,
@@ -824,6 +880,14 @@ const completionSpec: Fig.Spec = {
               priority: 100,
               args: {
                 name: "PREFERRED_VALUE",
+                description: "String",
+              },
+            },
+            {
+              name: "--project",
+              description: "Project of the quota preference to update",
+              args: {
+                name: "PROJECT_ID_OR_NUMBER",
                 description: "String",
               },
             },

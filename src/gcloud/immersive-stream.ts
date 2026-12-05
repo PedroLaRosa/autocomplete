@@ -254,6 +254,15 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description: "User-specified version tag of content build",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CONTENT",
@@ -556,6 +565,16 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Build version tag of the content served by this instance",
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "INSTANCE",
@@ -733,6 +752,15 @@ const completionSpec: Fig.Spec = {
                 },
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    "Build version tag of the content served by this instance",
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "INSTANCE",

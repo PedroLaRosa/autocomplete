@@ -673,6 +673,15 @@ const completionSpec: Fig.Spec = {
         optTraceToken,
         optUserOutputEnabled,
         optVerbosity,
+        {
+          name: "--version",
+          description:
+            "An optional Google Cloud CLI version to update your components to. By default, components are updated to the latest available version. By selecting an older version you can downgrade your Google Cloud CLI installation",
+          args: {
+            name: "VERSION",
+            description: "String",
+          },
+        },
       ],
       args: {
         name: "COMPONENT-IDS",

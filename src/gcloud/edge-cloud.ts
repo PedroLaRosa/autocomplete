@@ -733,6 +733,14 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optVerbosity,
                 {
+                  name: "--version",
+                  description: 'Target cluster version. For example: "1.5.0"',
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
+                {
                   name: "--zone-storage-kms-key",
                   description:
                     "Google Cloud KMS key that will be used to encrypt and decrypt the root key for zone storage encryption. The zone storage KMS key is only applicable to the storage infra cluster. The Edge Container service account for this project must have `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the key",
@@ -1504,6 +1512,16 @@ const completionSpec: Fig.Spec = {
                 optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
+                {
+                  name: "--version",
+                  description:
+                    'Target cluster version to upgrade to. For example: "1.5.1"',
+                  priority: 100,
+                  args: {
+                    name: "VERSION",
+                    description: "String",
+                  },
+                },
               ],
               args: {
                 name: "CLUSTER",
@@ -4056,6 +4074,14 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "--project",
+              description: "Google Cloud Platform project ID for the zone",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             optTraceToken,
             optUserOutputEnabled,
@@ -4140,6 +4166,14 @@ const completionSpec: Fig.Spec = {
               },
             },
             optPageSize,
+            {
+              name: "--project",
+              description: "Google Cloud Platform project ID to list zones for",
+              args: {
+                name: "PROJECT",
+                description: "String",
+              },
+            },
             optQuiet,
             optSortBy,
             optTraceToken,

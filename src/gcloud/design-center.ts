@@ -6213,6 +6213,14 @@ const completionSpec: Fig.Spec = {
                     'If provided, describes a shared template from the Google Catalog. This sets the project to "gcpdesigncenter" and space to "googlespace"',
                   hidden: true,
                 },
+                {
+                  name: "--project",
+                  description: "The project id of the sharedTemplate resource",
+                  args: {
+                    name: "PROJECT",
+                    description: "String",
+                  },
+                },
                 optQuiet,
                 {
                   name: "--space",
@@ -6265,6 +6273,14 @@ const completionSpec: Fig.Spec = {
                 },
                 optNoUri,
                 optPageSize,
+                {
+                  name: "--project",
+                  description: "The project id of the space resource",
+                  args: {
+                    name: "PROJECT",
+                    description: "String",
+                  },
+                },
                 optQuiet,
                 optSortBy,
                 optSpace,
@@ -6306,6 +6322,14 @@ const completionSpec: Fig.Spec = {
                       description:
                         'If provided, describes a shared template revision from the Google Catalog. This sets the project to "gcpdesigncenter" and space to "googlespace"',
                       hidden: true,
+                    },
+                    {
+                      name: "--project",
+                      description: "The project id of the revision resource",
+                      args: {
+                        name: "PROJECT",
+                        description: "String",
+                      },
                     },
                     optQuiet,
                     optSharedTemplate,
@@ -6402,6 +6426,15 @@ const completionSpec: Fig.Spec = {
                     },
                     optNoUri,
                     optPageSize,
+                    {
+                      name: "--project",
+                      description:
+                        "The project id of the sharedTemplate resource",
+                      args: {
+                        name: "PROJECT",
+                        description: "String",
+                      },
+                    },
                     optQuiet,
                     {
                       name: "--shared-template",
