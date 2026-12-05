@@ -212,7 +212,10 @@ const runtimeParams: Fig.Option[] = [
     name: "--install",
     description:
       'Configure auto-install behavior. One of "auto" (default, auto-installs when no node_modules), "fallback" (missing packages only), "force" (always)',
-    args: { name: "mode", suggestions: ["auto", "fallback", "force"] },
+    args: {
+      name: "mode",
+      suggestions: ["auto", "fallback", "force", "disable"],
+    },
   },
   {
     name: "-i",
@@ -1639,7 +1642,7 @@ const fmtOptions: Fig.Option[] = [
   },
   {
     name: "--quote-props",
-    description: "As-needed (default), consistent, or preserve",
+    description: "One of as-needed (default), consistent, or preserve",
     args: {
       name: "mode",
       suggestions: ["as-needed", "consistent", "preserve"],
@@ -1647,7 +1650,7 @@ const fmtOptions: Fig.Option[] = [
   },
   {
     name: "--trailing-comma",
-    description: "All (default), es5, or none",
+    description: "One of all (default), es5, or none",
     args: { name: "mode", suggestions: ["all", "es5", "none"] },
   },
   {
@@ -1661,12 +1664,12 @@ const fmtOptions: Fig.Option[] = [
   },
   {
     name: "--arrow-parens",
-    description: "Always (default) or avoid",
+    description: "One of always (default) or avoid",
     args: { name: "mode", suggestions: ["always", "avoid"] },
   },
   {
     name: "--object-wrap",
-    description: "Preserve (default) or collapse",
+    description: "One of preserve (default) or collapse",
     args: { name: "mode", suggestions: ["preserve", "collapse"] },
   },
   {
@@ -1675,7 +1678,7 @@ const fmtOptions: Fig.Option[] = [
   },
   {
     name: "--html-whitespace-sensitivity",
-    description: "Css (default), strict, or ignore",
+    description: "One of css (default), strict, or ignore",
     args: { name: "mode", suggestions: ["css", "strict", "ignore"] },
   },
   {
@@ -1684,17 +1687,17 @@ const fmtOptions: Fig.Option[] = [
   },
   {
     name: "--prose-wrap",
-    description: "Preserve (default), always, or never",
+    description: "One of preserve (default), always, or never",
     args: { name: "mode", suggestions: ["preserve", "always", "never"] },
   },
   {
     name: "--embedded-language-formatting",
-    description: "Auto (default) or off",
+    description: "One of auto (default) or off",
     args: { name: "mode", suggestions: ["auto", "off"] },
   },
   {
     name: "--end-of-line",
-    description: "Lf (default), crlf, cr, or auto",
+    description: "One of lf (default), crlf, cr, or auto",
     args: { name: "eol", suggestions: ["lf", "crlf", "cr", "auto"] },
   },
   {
@@ -1793,7 +1796,7 @@ const fmtOptions: Fig.Option[] = [
   },
   {
     name: "--log-level",
-    description: "Silent, error, warn, log (default), or debug",
+    description: "One of silent, error, warn, log (default), or debug",
     args: {
       name: "level",
       suggestions: ["silent", "error", "warn", "log", "debug"],
@@ -1852,7 +1855,7 @@ const fmtOptions: Fig.Option[] = [
   },
   {
     name: "--config-precedence",
-    description: "Cli-override (default), file-override, or prefer-file",
+    description: "One of cli-override (default), file-override, or prefer-file",
     args: {
       name: "mode",
       suggestions: ["cli-override", "file-override", "prefer-file"],
@@ -1938,7 +1941,7 @@ const fmtOptions: Fig.Option[] = [
   },
   {
     name: "--experimental-operator-position",
-    description: "End (default) or start",
+    description: "One of end (default) or start",
     args: { name: "position", suggestions: ["end", "start"] },
   },
   {
@@ -2819,6 +2822,11 @@ const spec: Fig.Spec = {
             ],
           },
           options: [
+            {
+              name: "--git-tag-version",
+              description: "Create a git commit and tag (false skips them)",
+              args: { name: "bool", suggestions: ["true", "false"] },
+            },
             {
               name: "--no-git-tag-version",
               description: "Skip creating a git commit and tag",
