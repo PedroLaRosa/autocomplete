@@ -1,10 +1,11 @@
 // Antigravity CLI v1.5.24 (latest GitHub release of google-antigravity/antigravity-cli, 2026-12-04). Source:
 // antigravity.google/docs (cli/reference, cli/headless, cli/conversations, ide/extensions/acp, mcp, plugins,
 // remote-control, install, cli/commands/voice), CHANGELOG.md at 1.5.24 (`usage`, `--settings`, `-r`, `--force`,
-// `start --session`) and `agy --help` of the 1.5.24 binary. Only in the binary's help text, not the docs:
-// `install --dir`, `plugin link` and `--output-format` on `agents` and `models`.
-// Not listed: internal or undocumented flags (`acp --worker`, `acp --stdio`, `update --bg-updater`) and root flags
-// that neither `agy --help` nor the docs list (`--include-default-customizations`, `--remote-control-name`).
+// `start --session`) and `agy --help` / `agy help <subcommand>` of the 1.5.24 linux-x64 binary. Only in the
+// binary's help text (and the install scripts), not the docs: `install --dir` and `plugin link`.
+// Not listed: internal or undocumented flags (`acp --worker`, `acp --stdio`, `update --bg-updater`), root flags
+// that neither `agy --help` nor the docs list (`--include-default-customizations`, `--remote-control-name`), and
+// `--output-format` after `agents`/`models` (1.5.24 rejects it there; use the root flag before the subcommand).
 
 const pluginsGenerator: Fig.Generator = {
   script: ["agy", "plugin", "list", "--json"],
@@ -126,16 +127,8 @@ const completionSpec: Fig.Spec = {
         },
       ],
     },
-    {
-      name: ["agents", "agent"],
-      description: "List available custom agents",
-      options: [outputFormat],
-    },
-    {
-      name: "models",
-      description: "List available models",
-      options: [outputFormat],
-    },
+    { name: ["agents", "agent"], description: "List available custom agents" },
+    { name: "models", description: "List available models" },
     {
       name: "usage",
       description: "Show account quota usage",
