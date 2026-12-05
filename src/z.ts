@@ -1,4 +1,4 @@
-// z: rupa/z v1.12 (GitHub tag, last commit 2023-12-09; repo inactive) and zoxide v0.10.0 (GitHub tag, 2026-07-04), 2026-11-19. Source: rupa/z z.sh + z.1 (options -c -e -h -l -r -t -x unchanged) and zoxide src/cmd/query.rs + src/cmd/cmd.rs (`zoxide query --list --score` output and flags unchanged) read statically; header-only update, binaries not run.
+// z: rupa/z v1.12 (Homebrew formula + GitHub tag; z.sh on master identical to v1.12, repo inactive since 2023-12-09) and zoxide v0.11.0 (crates.io max_stable_version, released 2026-12-03), 2026-12-04. Source: rupa/z z.sh (options -c -e -h -l -r -t -x unchanged) and the zoxide 0.11.0 crate source diffed against 0.10.0: src/cmd/cmd.rs unchanged, src/cmd/query.rs + src/db/dir.rs (`zoxide query --list --score` still prints "<score> <path>"), templates/*.txt (`z` still takes no flags; only `-`/`--` handling fixes); header-only update, binaries not run.
 interface ZSuggestion {
   name: string;
   path: string;
