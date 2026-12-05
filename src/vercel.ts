@@ -548,7 +548,23 @@ const capabilityOption: Fig.Option = {
     "Model capability, such as tool-use, reasoning, or vision, repeatable",
   args: {
     name: "capability",
-    suggestions: ["tool-use", "reasoning", "vision"],
+    // MODEL_CAPABILITIES in the CLI source: the values the API accepts.
+    suggestions: [
+      "audio-input",
+      "explicit-caching",
+      "file-input",
+      "image-generation",
+      "implicit-caching",
+      "music",
+      "reasoning",
+      "sound-effects",
+      "structured-output",
+      "tool-use",
+      "video-generation",
+      "vision",
+      "web-search",
+      "websocket-realtime",
+    ],
   },
   isRepeatable: true,
 };
@@ -2171,7 +2187,11 @@ const completionSpec: Fig.Spec = {
                         name: "number",
                       },
                     },
-                    capabilityOption,
+                    {
+                      ...capabilityOption,
+                      description:
+                        "Model capability, such as tool-use, reasoning, or vision, repeatable. Replaces every capability",
+                    },
                     {
                       name: "--no-capability",
                       description: "Remove every capability",
