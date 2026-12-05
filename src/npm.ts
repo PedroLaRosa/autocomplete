@@ -5,8 +5,9 @@
 // udpate, ...) are left out. npm accepts any config key on any command; only
 // the flags each command's help lists are offered, plus the --loglevel
 // shorthands at the root and a few flags the commands honor that their help
-// omits (install/ci --registry, install --legacy-peer-deps, exec --yes/--no,
-// token --json/--parseable, deprecated prune --production). `npm version`
+// omits (install/ci --registry, ci --audit/--script-shell, explain/outdated
+// -ws, install --legacy-peer-deps, exec --yes/--no, token --json/--parseable,
+// deprecated prune --production). `npm version`
 // leaves out the --save-* variants its help repeats from install.
 
 function uninstallSubcommand(named: string | string[]): Fig.Subcommand {
@@ -351,6 +352,12 @@ const npmFlags = {
     name: "--allow-unused-patches",
     description:
       "Install even when a registered patch in `patchedDependencies` matches no installed package",
+  },
+  audit: {
+    name: "--audit",
+    description:
+      "Submit audit reports alongside the current npm command (the default)",
+    exclusiveOn: ["--no-audit"],
   },
   "audit-level": {
     name: "--audit-level",
@@ -1474,7 +1481,13 @@ const completionSpec: Fig.Spec = {
     {
       name: ["ci", "clean-install", "ic", "install-clean"],
       description: "Clean install a project",
-      options: [...ciOptions, npmFlags.registry],
+      // --audit, --registry and --script-shell are honored but not in `--help`
+      options: [
+        ...ciOptions,
+        npmFlags.audit,
+        npmFlags.registry,
+        npmFlags["script-shell"],
+      ],
     },
     { name: "completion", description: "Tab completion for npm" },
     {
@@ -1696,7 +1709,8 @@ const completionSpec: Fig.Spec = {
         generators: dependenciesGenerator,
         isVariadic: true,
       },
-      options: pick("json", "workspace"),
+      // -ws is honored (explain supports workspaces) but not in `--help`
+      options: pick("json", "workspace", "workspaces"),
     },
     {
       name: "explore",
@@ -1945,6 +1959,7 @@ const completionSpec: Fig.Spec = {
         isVariadic: true,
         isOptional: true,
       },
+      // -ws is honored (outdated supports workspaces) but not in `--help`
       options: pick(
         "all",
         "json",
@@ -1952,6 +1967,7 @@ const completionSpec: Fig.Spec = {
         "parseable",
         "global",
         "workspace",
+        "workspaces",
         "before",
         "min-release-age",
         "min-release-age-exclude"
