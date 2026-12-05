@@ -1,10 +1,11 @@
-// Android SDK Platform-Tools v37.0.3, adb 1.0.41 (Homebrew android-platform-tools cask and the official
+// adb (Android SDK Platform-Tools) v37.0.3 (Homebrew android-platform-tools cask and the official
 // platform-tools release notes, 2026-12-04). Source: AOSP packages/modules/adb client/commandline.cpp,
 // client/adb_install.cpp, docs/user/adb.1.md read statically at the 26Q2-release commit 9084198 (pinned by
-// nmeum/android-tools 37.0.0p1) and at GrapheneOS mirror tag 2026113000 (same client sources), plus the 37.0.3
-// release notes for what changed after that commit (`pair --qr`, `install --deprecated-fastdeploy`, `sync` of
-// the *_dlkm partitions). Not run: the 37.0.3 binary and its source were not reachable, so changes the release
-// notes don't mention are unchecked.
+// nmeum/android-tools 37.0.0p1) and at GrapheneOS mirror tag 2026113000 / LineageOS lineage-24.0 (same client
+// sources), plus the 37.0.3 release notes for what changed after that commit (`pair --qr`,
+// `install --deprecated-fastdeploy`, `sync` of the *_dlkm partitions). Protocol version 1.0.41 is from that
+// source. Not run: the 37.0.3 binary and its source were not reachable, so changes the release notes don't
+// mention are unchecked.
 const installOptions: Fig.Option[] = [
   {
     name: "-l",
