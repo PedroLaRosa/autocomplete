@@ -1,5 +1,6 @@
-// traceroute (macOS 15.5 BSD traceroute, network_cmds-705.100.5, man page dated 2008-05-29, 2026-11-19). Source: Apple OSS mirror
-// apple-oss-distributions/network_cmds traceroute.tproj/traceroute.8 and traceroute.c (getopt). Not run on macOS.
+// traceroute v1.4a12+Darwin (network_cmds-741.100.2, the latest apple-oss-distributions/network_cmds tag, shipped in macOS 26.4 and 26.5
+// per distribution-macOS macos-264/macos-265 release.json; no macOS 27 sources published yet, 2026-12-04). Source: traceroute.tproj/traceroute.8
+// (man page dated 2008-05-29) and traceroute.c (getopt) at that tag; option set identical to network_cmds-705.100.5. Not run on macOS.
 // --help is kept from the previous spec (Linux traceroute 2.x only); macOS traceroute has no -h or --help.
 const completionSpec: Fig.Spec = {
   name: "traceroute",
