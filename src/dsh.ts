@@ -2,7 +2,8 @@
 // upstream ships pre-releases only, 2026-12-04). Source: apps/cli/src/args.ts,
 // apps/cli/reference/README.md and docs/cli-help.md at tag dsh-v0.2.2-rc.5 of
 // https://github.com/deepseek-ai/deepseek-harness, plus the commander parsers
-// of the shipped apps (@deepseek-ai/dsh-web-app, -headless, -acp-app, -sdk-app).
+// of the shipped apps (@deepseek-ai/dsh-web-app, dsh-headless, dsh-acp-app,
+// dsh-sdk-app) and the permission presets in @deepseek-ai/dsh-base.
 // Launcher flags come first; the first unknown token starts the booted app's
 // own arguments, so only the shipped apps' documented flags are listed.
 
@@ -130,14 +131,17 @@ const webOptions: Fig.Option[] = [
   },
 ];
 
-// Built-in presets; profiles may configure more.
+// The presets dsh-base configures; profile patches may add more.
 const permissionPresets: Fig.Suggestion[] = [
   { name: "read-only", description: "Read-only file sandbox" },
   {
     name: "workspace-write",
     description: "Writes limited to the workspace and temp roots (default)",
   },
-  { name: "danger-full-access", description: "No file sandbox confinement" },
+  {
+    name: "danger-full-access",
+    description: "Full file access without approval prompts",
+  },
 ];
 
 const headlessOptions: Fig.Option[] = [
