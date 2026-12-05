@@ -1,7 +1,9 @@
-// Amplify CLI (Gen 1) v14.6.0 (npm @aws-amplify/cli latest, published 2026-11-10; synced 2026-11-20). Source: static read of aws-amplify/amplify-cli tag @aws-amplify/cli@14.6.0
-// (amplify-cli-core help/commands-info.ts, packages/amplify-cli/src/commands, plugin manifests and category command modules) plus the npm tarballs of the bundled external plugins
-// @aws-amplify/amplify-category-api@5.15.7 and amplify-codegen@4.10.4 (latest releases within the CLI's dependency ranges). The binary was not run (downloaded binaries are not executed here).
-// Amplify Gen 2 projects use the separate ampx CLI, which this spec does not cover. The xr category no longer exists upstream and was removed.
+// Amplify CLI (Gen 1) v14.7.0 (npm @aws-amplify/cli dist-tags.latest, published 2026-12-04; checked 2026-12-04). Source: static read of aws-amplify/amplify-cli tag @aws-amplify/cli@14.7.0,
+// diffed against @aws-amplify/cli@14.6.0 (amplify-cli-core help/commands-info.ts, amplify-plugin.json, packages/amplify-cli/src/commands, package changelogs): no command or flag changes.
+// The full tree was walked at 14.6.0 (commands-info.ts, packages/amplify-cli/src/commands, plugin manifests and category command modules) plus the npm tarballs of the bundled external plugins
+// @aws-amplify/amplify-category-api@5.15.8 (same files as 5.15.7 apart from dependency versions) and amplify-codegen@4.10.4 (latest releases within the CLI's dependency ranges).
+// The binary was not run (downloaded binaries are not executed here). Amplify Gen 2 projects use the separate ampx CLI, which this spec does not cover.
+// Left out: the undocumented `migrate` (legacy pre-4.0 project migration) and `categories` commands, which `amplify help` does not list. The xr category no longer exists upstream and was removed.
 
 const envNameGenerator: Fig.Generator = {
   script: ["amplify", "env", "list", "--json"],
