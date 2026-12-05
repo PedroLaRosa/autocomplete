@@ -1,6 +1,6 @@
-// Railway CLI v5.77.1 (npm @railway/cli "latest", crates.io railwayapp and Homebrew formula railway 5.77.1, 2026-12-04).
-// Source: clap-derive command definitions in src/main.rs and src/commands/** of the railwayapp 5.77.1 crate
-// (git e77dc8dc), diffed against 5.75.0 and checked with a static path/flag extractor (the binary was not run).
+// Railway CLI v5.77.1 (npm @railway/cli "latest", crates.io railwayapp and Homebrew formula railway 5.77.1, 2026-12-04). Source: clap-derive
+// command definitions in src/main.rs and src/commands/** of the railwayapp 5.77.1 crate (git e77dc8dc), diffed against 5.75.0
+// and checked with a static path/flag extractor that also reads structstruck enums (the binary was not run).
 // Doc comments / `about` text give the descriptions; `#[clap(skip)]` fields are not arguments.
 // Dynamic things not modelled: legacy `railway scale --<region> <n>` flags and interactive-only prompts.
 // Coding-tool slugs from coding_tools() in src/commands/skills.rs
@@ -412,6 +412,124 @@ const limitOption: Fig.Option = {
   description: "Maximum entries to show (newest last)",
   args: { name: "limit", default: "50" },
 };
+
+// volume::files::Commands, shared by `service files` and `volume files`
+const fileSubcommands: Fig.Subcommand[] = [
+  {
+    name: "download",
+    description: "Download a file or directory",
+    options: [
+      jsonOption,
+      {
+        name: ["--overwrite", "--override"],
+        description: "Replace LOCAL_PATH if it already exists",
+      },
+      {
+        name: "--concurrency",
+        description:
+          "Concurrent file downloads when REMOTE_PATH is a directory",
+        args: { name: "n" },
+      },
+    ],
+    args: [
+      {
+        name: "remote-path",
+        description: "The path on the remote server to download from",
+      },
+      {
+        name: "local-path",
+        description: "The path to save the download",
+        isOptional: true,
+        template: "filepaths",
+        default: ".",
+      },
+    ],
+  },
+  {
+    name: "upload",
+    description: "Upload a file or directory",
+    options: [
+      jsonOption,
+      {
+        name: "--overwrite",
+        description: "Replace REMOTE_PATH if it already exists",
+      },
+      {
+        name: "--concurrency",
+        description: "Concurrent file uploads when LOCAL_PATH is a directory",
+        args: { name: "n" },
+      },
+    ],
+    args: [
+      {
+        name: "local-path",
+        description: "The local file or directory to upload",
+        template: "filepaths",
+      },
+      {
+        name: "remote-path",
+        description: "The path on the remote server to upload to",
+      },
+    ],
+  },
+  {
+    name: ["list", "ls"],
+    description: "List files in a directory",
+    options: [jsonOption],
+    args: {
+      name: "remote-path",
+      description: "The directory path on the remote server to list",
+      isOptional: true,
+      default: "/",
+    },
+  },
+  {
+    name: ["browse", "browser"],
+    description: "Browse files interactively",
+    options: [
+      {
+        name: "--editor",
+        description: "Editor command to use when editing files",
+        args: { name: "command" },
+      },
+      {
+        name: "--concurrency",
+        description: "Concurrent file downloads",
+        args: { name: "n" },
+      },
+    ],
+    args: {
+      name: "remote-path",
+      description: "The directory path on the remote server to open",
+      isOptional: true,
+      default: "/",
+    },
+  },
+  {
+    name: ["delete", "rm", "remove"],
+    description: "Delete a file",
+    options: [jsonOption, yesOption2],
+    args: {
+      name: "remote-path",
+      description: "The path on the remote server to delete",
+    },
+  },
+  {
+    name: ["rename", "mv"],
+    description: "Rename a file",
+    options: [jsonOption],
+    args: [
+      {
+        name: "old-remote-path",
+        description: "The current path on the remote server",
+      },
+      {
+        name: "new-remote-path",
+        description: "The new path on the remote server",
+      },
+    ],
+  },
+];
 
 const completionSpec: Fig.Spec = {
   name: "railway",
@@ -4225,123 +4343,7 @@ const completionSpec: Fig.Spec = {
         {
           name: ["files", "file"],
           description: "Manage files in a service filesystem",
-          subcommands: [
-            {
-              name: "download",
-              description: "Download a file or directory",
-              options: [
-                jsonOption,
-                {
-                  name: ["--overwrite", "--override"],
-                  description: "Replace LOCAL_PATH if it already exists",
-                },
-                {
-                  name: "--concurrency",
-                  description:
-                    "Concurrent file downloads when REMOTE_PATH is a directory",
-                  args: { name: "n" },
-                },
-              ],
-              args: [
-                {
-                  name: "remote-path",
-                  description: "The path on the remote server to download from",
-                },
-                {
-                  name: "local-path",
-                  description: "The path to save the download",
-                  isOptional: true,
-                  template: "filepaths",
-                  default: ".",
-                },
-              ],
-            },
-            {
-              name: "upload",
-              description: "Upload a file or directory",
-              options: [
-                jsonOption,
-                {
-                  name: "--overwrite",
-                  description: "Replace REMOTE_PATH if it already exists",
-                },
-                {
-                  name: "--concurrency",
-                  description:
-                    "Concurrent file uploads when LOCAL_PATH is a directory",
-                  args: { name: "n" },
-                },
-              ],
-              args: [
-                {
-                  name: "local-path",
-                  description: "The local file or directory to upload",
-                  template: "filepaths",
-                },
-                {
-                  name: "remote-path",
-                  description: "The path on the remote server to upload to",
-                },
-              ],
-            },
-            {
-              name: ["list", "ls"],
-              description: "List files in a directory",
-              options: [jsonOption],
-              args: {
-                name: "remote-path",
-                description: "The directory path on the remote server to list",
-                isOptional: true,
-                default: "/",
-              },
-            },
-            {
-              name: ["browse", "browser"],
-              description: "Browse files interactively",
-              options: [
-                {
-                  name: "--editor",
-                  description: "Editor command to use when editing files",
-                  args: { name: "command" },
-                },
-                {
-                  name: "--concurrency",
-                  description: "Concurrent file downloads",
-                  args: { name: "n" },
-                },
-              ],
-              args: {
-                name: "remote-path",
-                description: "The directory path on the remote server to open",
-                isOptional: true,
-                default: "/",
-              },
-            },
-            {
-              name: ["delete", "rm", "remove"],
-              description: "Delete a file",
-              options: [jsonOption, yesOption2],
-              args: {
-                name: "remote-path",
-                description: "The path on the remote server to delete",
-              },
-            },
-            {
-              name: ["rename", "mv"],
-              description: "Rename a file",
-              options: [jsonOption],
-              args: [
-                {
-                  name: "old-remote-path",
-                  description: "The current path on the remote server",
-                },
-                {
-                  name: "new-remote-path",
-                  description: "The new path on the remote server",
-                },
-              ],
-            },
-          ],
+          subcommands: fileSubcommands,
           options: [serviceOption2, environmentOption4, projectOption],
         },
       ],
@@ -5391,6 +5393,59 @@ const completionSpec: Fig.Spec = {
             jsonOption,
           ],
         },
+        {
+          name: ["files", "file"],
+          description: "Manage files in a volume",
+          subcommands: fileSubcommands,
+          options: [
+            {
+              name: ["-v", "--volume"],
+              description:
+                "The ID/name of the volume whose files you wish to manage",
+              args: { name: "volume" },
+            },
+          ],
+        },
+        {
+          name: ["browse", "browser"],
+          description: "Browse files in a volume interactively",
+          options: [
+            {
+              name: ["-v", "--volume"],
+              description: "The ID/name of the volume you wish to browse",
+              args: { name: "volume" },
+            },
+            {
+              name: "--editor",
+              description: "Editor command to use when editing files",
+              args: { name: "command" },
+            },
+            {
+              name: "--concurrency",
+              description: "Concurrent file downloads",
+              args: { name: "n" },
+            },
+          ],
+          args: {
+            name: "remote-path",
+            description: "The directory path on the remote server to open",
+            isOptional: true,
+            default: "/",
+          },
+        },
+        {
+          name: "attach",
+          description: "Attach a volume to a service",
+          options: [
+            {
+              name: ["-v", "--volume"],
+              description: "The ID/name of the volume you wish to attach",
+              args: { name: "volume" },
+            },
+            yesOption2,
+            jsonOption,
+          ],
+        },
       ],
       options: [
         {
@@ -5613,6 +5668,17 @@ const completionSpec: Fig.Spec = {
                 isOptional: true,
                 suggestions: ["true", "false"],
               },
+            },
+          ],
+        },
+        {
+          name: "pull",
+          description: "Pull changes from the linked function remotely",
+          options: [
+            {
+              name: ["-p", "--path"],
+              description: "The path to the function",
+              args: { name: "path", template: "filepaths" },
             },
           ],
         },
