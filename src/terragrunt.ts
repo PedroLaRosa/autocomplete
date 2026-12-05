@@ -1,4 +1,4 @@
-// Terragrunt v1.2.4 (Go module proxy @latest, tag v1.2.4 of 2026-12-03, also the current Homebrew formula version; 2026-12-04).
+// Terragrunt v1.2.4 (Go module proxy @latest, tag v1.2.4 of 2026-12-03, also the current Homebrew formula version, 2026-12-04).
 // Source: the command tree (commands, aliases, flags, hidden state) dumped from the CLI app of a v1.2.4 source build
 // and diffed against the same dump of v1.2.2, plus internal/experiment/experiment.go, internal/tips/tips.go and
 // docs/src/data/{commands,changelog/v1.2.3,changelog/v1.2.4}; OpenTofu/Terraform subcommand flags are hand-written.
