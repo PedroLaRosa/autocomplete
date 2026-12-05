@@ -1,5 +1,5 @@
-// Bitwarden Directory Connector CLI (bwdc) v2026.10.0 (GitHub tag v2026.10.0 of bitwarden/directory-connector, latest release, 2026-11-19). Source: commander definitions in src-cli/program.ts
-// and src-cli/commands/config.command.ts at that tag. Read from source, the CLI binary was not executed.
+// Bitwarden Directory Connector CLI (bwdc) v2026.11.0 (GitHub release v2026.11.0 of bitwarden/directory-connector, marked Latest, 2026-12-04). Source: commander definitions in src-cli/program.ts
+// and src-cli/commands/config.command.ts at that tag, diffed against v2026.10.0 (no command or option changes). Read from source, the CLI binary was not executed.
 const bwLogo32x32 = "https://bitwarden.com/images/icon_32x32.png";
 
 const helpOption: Fig.Option = {
