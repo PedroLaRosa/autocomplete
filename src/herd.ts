@@ -1052,6 +1052,16 @@ const completionSpec: Fig.Spec = {
             "file",
             "log",
             "null",
+            {
+              name: "memory",
+              description:
+                "Laravel Rust or Go apps: in-memory option, used instead of array and file",
+            },
+            {
+              name: "discard",
+              description:
+                "Laravel Rust or Go apps: no-op option, used instead of null",
+            },
             "unmanaged",
           ],
           isOptional: true,
