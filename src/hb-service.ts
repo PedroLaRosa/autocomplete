@@ -1,4 +1,4 @@
-// homebridge-config-ui-x v5.30.1 (GitHub release, 2026-11-13). Source: src/bin/hb-service.ts on upstream main
+// homebridge-config-ui-x v5.30.2 (npm "latest", 2026-12-04). Source: commander parser, action switch and help text of dist/bin/hb-service.js in the 5.30.2 npm tarball (command tree unchanged since 5.30.1)
 const completionSpec: Fig.Spec = {
   name: "hb-service",
   description: "The hb-service command is provided by homebridge-config-ui-x",
