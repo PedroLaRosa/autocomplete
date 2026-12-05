@@ -1,4 +1,4 @@
-// nginx v1.30.7 stable and v1.31.9 mainline (GitHub tags nginx/nginx, 2026-11-19). Source: src/core/nginx.c (ngx_get_options, usage text) and docs/man/nginx.8 at both tags; -l is mainline-only
+// nginx v1.30.8 stable and v1.31.10 mainline (GitHub tags nginx/nginx, 2026-12-04). Source: src/core/nginx.c (ngx_get_options, usage text) and docs/man/nginx.8 at both tags; -l is mainline-only
 const completionSpec: Fig.Spec = {
   name: "nginx",
   description:
