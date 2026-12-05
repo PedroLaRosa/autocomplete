@@ -1,7 +1,8 @@
-// PocketBase v0.40.6 (latest git tag on GitHub, released 2026-10-23, checked 2026-11-19). Source: cobra definitions read
-// statically at tag v0.40.6 (pocketbase.go, cmd/serve.go, cmd/superuser.go, plugins/migratecmd, plugins/update,
-// plugins/jsvm and the flags registered in examples/base/main.go, i.e. the prebuilt release binary). The binary was not run.
-// Upstream announced that releases after v0.40.6 will be published at ganigeorgiev.com (not reachable from the sandbox).
+// PocketBase v0.43.0 (Go module proxy @latest for ganigeorgiev.com/pocketbase/pocketbase, released 2026-11-30, checked
+// 2026-12-04). Source: cobra definitions read statically from the v0.43.0 module zip (pocketbase.go, cmd/serve.go,
+// cmd/superuser.go, plugins/migratecmd, plugins/update, plugins/jsvm and the flags registered in examples/base/main.go,
+// i.e. the prebuilt release binary), diffed against v0.40.6: no CLI changes. The binary was not run.
+// Since v0.41.0 the project lives at ganigeorgiev.com (not reachable from the sandbox); the old github.com module stops at v0.40.6.
 const emailArg: Fig.Arg = {
   name: "email",
   description: "Superuser email address",
@@ -202,7 +203,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "--hooksWatch",
       description:
-        "Auto restart the app on pb_hooks file change, it has no effect on Windows (default true)",
+        "Auto restart the app on pb_hooks file change; it has no effect on Windows (default true)",
       isPersistent: true,
     },
     {
