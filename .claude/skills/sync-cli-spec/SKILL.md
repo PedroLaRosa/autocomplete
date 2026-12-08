@@ -78,6 +78,7 @@ Release, if the user wants a version: merging to `main` runs `build.yml`, which 
 - 2026-11-13: zsh does not word-split `$var`, so `for c in ...; do <bin> $c --help` silently runs the root help. Run help loops under `bash -c`.
 - 2026-11-13: some subcommands ignore `--help` and start running (`codeburn serve --help` started a server). Use `<bin> help <cmd>` for servers, daemons and MCP commands, and redirect `</dev/null`.
 - 2026-11-13: the npm package or project name is not always the binary name. Name the spec after the binary.
+- 2026-12-08: a spec icon is the tool's official branding (as in `herd.ts`) or nothing. Never design a new glyph or logo for a tool, even when asked to "create" one; ask about the official mark instead.
 
 ## Self-Update
 
