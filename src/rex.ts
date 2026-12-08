@@ -8,10 +8,6 @@
 // left out.
 import { filepaths } from "@tabsmith/autocomplete-generators";
 
-// Original glyph: one window split into three blocks, in Rex's palette
-const icon =
-  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZCNTQ3Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI0ZGNkE2QSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhCNUNGNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgcng9IjciIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI1IiB5PSI1IiB3aWR0aD0iMTMiIGhlaWdodD0iMjIiIHJ4PSIyLjUiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMCIgeT0iNSIgd2lkdGg9IjciIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjc4Ii8+PHJlY3QgeD0iMjAiIHk9IjE3IiB3aWR0aD0iNyIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIuNzgiLz48cGF0aCBkPSJNOC41IDEyLjVsMy41IDMuNS0zLjUgMy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRjZBNkEiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTMgMjBoMi41IiBzdHJva2U9IiNGRjZBNkEiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K";
-
 type Kind = "session" | "window" | "block" | "client";
 
 const kindTitle: Record<Kind, string> = {
@@ -1798,14 +1794,7 @@ const commands: Fig.Subcommand[] = [
   },
 ];
 
-// Put the glyph on every command, at every depth
-const withIcon = (command: Fig.Subcommand): Fig.Subcommand => ({
-  ...command,
-  icon,
-  subcommands: command.subcommands?.map(withIcon),
-});
-
-const completionSpec: Fig.Spec = withIcon({
+const completionSpec: Fig.Spec = {
   name: "rex",
   description:
     "Rex, a terminal with a built-in multiplexer: sessions, windows and blocks that live on a Rex server",
@@ -1852,6 +1841,6 @@ const completionSpec: Fig.Spec = withIcon({
     },
     { name: ["-h", "--help"], description: "Help for rex" },
   ].map((option) => ({ ...option, isPersistent: true })),
-});
+};
 
 export default completionSpec;
