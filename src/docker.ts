@@ -1,5 +1,5 @@
-// Docker CLI v29.10.1 (Go proxy github.com/docker/cli @latest, Homebrew, Docker Hub, 2026-12-04). Source: cobra tree
-// of docker/cli v29.10.1 and docker/buildx v0.39.1 built from source and dumped (flags, aliases, hidden/deprecated).
+// Docker CLI v29.10.2 (docker/cli tag v29.10.2, diffed against v29.10.1: no command or flag changes, only Go toolchain/godebug and vendor bumps, 2026-12-13). Source: cobra tree
+// of docker/cli v29.10.1 (unchanged in v29.10.2) and docker/buildx v0.39.1 built from source and dumped (flags, aliases, hidden/deprecated).
 // `build`, `builder build`, `image build` and `bake` follow the buildx flags they forward to when buildx is installed.
 // Plugins outside docker/cli: buildx is inlined, compose loads docker-compose, sbom is kept as-is. `docker trust`
 // left the core CLI in v29.0 but still ships as the docker-trust plugin (cmd/docker-trust at v29.10.1); it is kept
