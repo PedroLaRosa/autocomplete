@@ -431,6 +431,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--scte35-markers",
+          description:
+            "The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify ProgramStartEndMarkers. To disable markers, omit Scte35Markers or include it without ProgramStartEndMarkers",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--tags",
           description:
             "The tags to assign to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources",
@@ -2837,6 +2845,14 @@ const completionSpec: Fig.Spec = {
           description: "The list of AudienceMedia defined in program",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--scte35-markers",
+          description:
+            "The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify ProgramStartEndMarkers. Omitting Scte35Markers removes any existing marker configuration from the program",
+          args: {
+            name: "structure",
           },
         },
         {

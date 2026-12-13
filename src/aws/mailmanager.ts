@@ -2243,6 +2243,14 @@ const completionSpec: Fig.Spec = {
       description: "List rule sets for this account",
       options: [
         {
+          name: "--filter",
+          description:
+            "The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is CONTAINS_ACTION_TYPE. For example, the key CONTAINS_ACTION_TYPE with the value REPLY returns only the rule sets that contain at least one Reply action",
+          args: {
+            name: "map",
+          },
+        },
+        {
           name: "--next-token",
           description:
             "If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results",

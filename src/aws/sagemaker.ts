@@ -7287,7 +7287,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "create-training-plan",
       description:
-        "Creates a new training plan in SageMaker to reserve compute capacity. Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.   How it works  Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.  Plan creation workflow    Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the  SearchTrainingPlanOfferings  API operation.   They create a plan that best matches their needs using the ID of the plan offering they want to use.    After successful upfront payment, the plan's status becomes Scheduled.    The plan can be used to:   Queue training jobs.   Allocate to an instance group of a SageMaker HyperPod cluster.      When the plan start date arrives, it becomes Active. Based on available reserved capacity:   Training jobs are launched.   Instance groups are provisioned.      Plan composition  A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see  ReservedCapacitySummary",
+        "Creates a new training plan in SageMaker to reserve compute capacity. Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.   How it works  Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures. After you create a plan, you can associate it with more target resources by using UpdateTrainingPlan, so that several types of workloads can use one plan's capacity.  Plan creation workflow    Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the  SearchTrainingPlanOfferings  API operation.   They create a plan that best matches their needs using the ID of the plan offering they want to use.    After successful upfront payment, the plan's status becomes Scheduled.    The plan can be used to:   Queue training jobs.   Allocate to an instance group of a SageMaker HyperPod cluster.      When the plan start date arrives, it becomes Active. Based on available reserved capacity:   Training jobs are launched.   Instance groups are provisioned.      Plan composition  A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see  ReservedCapacitySummary",
       options: [
         {
           name: "--training-plan-name",
@@ -28362,7 +28362,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--target-resources",
           description:
-            "The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings. Training plans are specific to their target resource.   A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.   A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.   A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.   A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity",
+            "The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings. You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using UpdateTrainingPlan.   SageMaker training jobs use the capacity to schedule and run training jobs.   HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.   SageMaker endpoints use the capacity to provide compute resources for model deployment.   Studio apps use the capacity to launch JupyterLab and Code Editor apps.   SageMaker searches for offerings for the first target resource in the list. Each offering's EligibleResources lists the target resources that you can associate with a plan bought from that offering",
           args: {
             name: "list",
           },
@@ -33009,6 +33009,54 @@ const completionSpec: Fig.Spec = {
             "Configuration for remote debugging while the training job is running. You can update the remote debugging configuration when the SecondaryStatus of the job is Downloading or Training.To learn more about the remote debugging functionality of SageMaker, see Access a training container through Amazon Web Services Systems Manager (SSM) for remote debugging",
           args: {
             name: "structure",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "update-training-plan",
+      description:
+        "Use this operation to update a training plan. You can update the target resources that the plan is associated with: add a target resource so that more than one type of workload can use the plan's capacity, or remove one. Specify the complete list of target resources that you want the plan to have. Your list must differ from the plan's current list by exactly one target resource. When you add a target resource, the status of its association is Pending until the target resource can use the plan's capacity, and then Active. If the association fails, its status is Failed. To try again, call UpdateTrainingPlan with the same list. To check the status, call DescribeTrainingPlan and look at ResourceAssociations. To find which target resources a training plan offering supports, see EligibleResources in the response of SearchTrainingPlanOfferings. The following rules apply:   Only the account that owns the training plan can update it.   The plan's status must be Scheduled (bought, and waiting for its start time) or Active (its capacity is available now).   You can't remove the target resource that the plan was bought for.   You can't change the target resources of an UltraServer plan",
+      options: [
+        {
+          name: "--training-plan-arn",
+          description:
+            "The Amazon Resource Name (ARN); of the training plan to update",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--target-resources",
+          description:
+            "The complete list of target resources that you want the training plan to have. Include the plan's current target resources and add or remove exactly one target resource",
+          args: {
+            name: "list",
           },
         },
         {

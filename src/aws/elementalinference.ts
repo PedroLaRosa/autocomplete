@@ -1637,10 +1637,15 @@ const completionSpec: Fig.Spec = {
         {
           name: "--sport",
           description:
-            "The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures)",
+            "The sport to search for fixtures. Valid values:    basketball   american-football   ice-hockey   soccer",
           args: {
             name: "string",
-            suggestions: ["basketball", "american-football"],
+            suggestions: [
+              "basketball",
+              "american-football",
+              "ice-hockey",
+              "soccer",
+            ],
           },
         },
         {

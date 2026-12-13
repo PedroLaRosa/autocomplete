@@ -2098,6 +2098,55 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "delete-type-policy",
+      description:
+        "Deletes the type policy for a private resource type. The type must be in your current account and Region. After you delete the policy, other accounts can't use the type. Only the management account can call this action. The account must belong to an organization in Organizations. Deleting a type policy doesn't deregister or change the type. The type stays registered in your account. The type might have no type policy. In that case, the call still succeeds and changes nothing. Before you delete a type policy, check your member accounts. They might have stacks that use this type. After you delete the policy, those accounts can't use the type. Stack operations that rely on it might fail. CloudFormation records DeleteTypePolicy calls as events in CloudTrail. These events appear in the management account. We recommend that you watch them. For more about sharing resource types, see PutTypePolicy",
+      options: [
+        {
+          name: "--type",
+          description:
+            "The kind of extension. The only supported value is RESOURCE",
+          args: {
+            name: "string",
+            suggestions: ["RESOURCE", "MODULE", "HOOK"],
+          },
+        },
+        {
+          name: "--type-name",
+          description:
+            "The name of the private resource type whose type policy you want to delete, for example MyOrg::Storage::Bucket",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "deregister-type",
       description:
         "Marks an extension or extension version as DEPRECATED in the CloudFormation registry, removing it from active use. Deprecated extensions or extension versions cannot be used in CloudFormation operations. To deregister an entire extension, you must individually deregister all active versions of that extension. If an extension has only a single active version, deregistering that version results in the extension itself being deregistered and marked as deprecated in the registry. You can't deregister the default version of an extension if there are other active version of that extension. If you do deregister the default version of an extension, the extension type itself is deregistered as well and marked as deprecated. To view the deprecation status of an extension or extension version, use DescribeType. For more information, see Remove third-party private extensions from your account in the CloudFormation User Guide",
@@ -3934,6 +3983,55 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "get-type-policy",
+      description:
+        "Returns the type policy for a private resource type. The type must be in your current account and Region. A type policy says which accounts can use the type. Those accounts are in your organization. Only the management account can call this action. The account must belong to an organization in Organizations. The type might have no type policy yet. In that case, this action returns a TypePolicyNotFoundException error. For more about sharing resource types, see PutTypePolicy",
+      options: [
+        {
+          name: "--type",
+          description:
+            "The kind of extension. The only supported value is RESOURCE",
+          args: {
+            name: "string",
+            suggestions: ["RESOURCE", "MODULE", "HOOK"],
+          },
+        },
+        {
+          name: "--type-name",
+          description:
+            "The name of the private resource type whose type policy you want to return, for example MyOrg::Storage::Bucket",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "import-stacks-to-stack-set",
       description:
         "Import existing stacks into a new StackSets. Use the stack import operation to import up to 10 stacks into a new StackSet in the same account as the source stack or in a different administrator account and Region, by specifying the stack ID of the stack you intend to import",
@@ -5719,7 +5817,7 @@ const completionSpec: Fig.Spec = {
             "The scope at which the extensions are visible and usable in CloudFormation operations. Valid values include:    PRIVATE: Extensions that are visible and usable within this account and Region. This includes:   Private extensions you have registered in this account and Region.   Public extensions that you have activated in this account and Region.      PUBLIC: Extensions that are publicly visible and available to be activated within any Amazon Web Services account. This includes extensions from Amazon Web Services and third-party publishers.   The default is PRIVATE",
           args: {
             name: "string",
-            suggestions: ["PUBLIC", "PRIVATE"],
+            suggestions: ["PUBLIC", "PRIVATE", "ORG"],
           },
         },
         {
@@ -5858,6 +5956,63 @@ const completionSpec: Fig.Spec = {
           name: "--public-version-number",
           description:
             "The version number to assign to this version of the extension. Use the following format, and adhere to semantic versioning when assigning a version number to your extension:  MAJOR.MINOR.PATCH  For more information, see Semantic Versioning 2.0.0. If you don't specify a version number, CloudFormation increments the version number by one minor version release. You cannot specify a version number the first time you publish a type. CloudFormation automatically sets the first version number to be 1.0.0",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "put-type-policy",
+      description:
+        "Creates or replaces the type policy for a private resource type. The type must be in your current account and Region. A type policy shares the type with other accounts. Those accounts are in your organization in Organizations. Allowed accounts can use the type in their templates. They refer to it by its type name. They don't need to register or activate it. You must call this action as the organization's management account. That account must own the type. To register the type, use RegisterType. You can share only private resource types (RESOURCE). You can't share modules or Hooks. You can't share a type with accounts outside the organization. A type policy works only in the Region where you create it. Each type has no more than one type policy. If a policy already exists, PutTypePolicy replaces it. A type policy uses the IAM JSON policy format. It can have 1 to 25 statements. The document can be up to 8,192 characters. A type policy must meet the following requirements:    Version must be 2012-10-17.    Effect must be Allow or Deny. An explicit Deny beats any Allow.    Action must be exactly cloudformation:DescribeType.    Resource must be the unversioned ARN of the type. Use the ARN in the management account and current Region. For example: arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket. Don't add a version ID. Don't add a trailing wildcard such as /*.    Principal must be \"*\" or an AWS principal. An AWS principal lists 1 to 50 account IDs or account root ARNs. A \"*\" principal must also include a Condition. The condition must use aws:PrincipalOrgID or aws:PrincipalOrgPaths.    Condition supports only a few operators and keys. Use StringEquals with aws:PrincipalOrgID. Or use ForAnyValue:StringEquals or ForAnyValue:StringLike with aws:PrincipalOrgPaths. Condition values must stay in your own organization. ForAnyValue:StringEquals matches an account's full path. To cover an organizational unit (OU), use ForAnyValue:StringLike. This also covers its child OUs. Use a path that ends in /*.    NotAction, NotResource, and NotPrincipal aren't supported. Sid values must be alphanumeric.   A shared type has these security notes:    Credentials in member accounts – The type's execution role isn't shared. The management account set that role. It did so when it registered the type. In a member account, the type's handlers need Amazon Web Services credentials. They get them from the stack operation's RoleARN parameter. The caller sets this service role. Without a RoleARN, the handlers get no credentials. CloudFormation doesn't pass the caller's credentials to them. The shared type might call Amazon Web Services services. Then the member account must set a RoleARN. That role must grant the permissions the type needs.    Handler logs – The management account can set a logging configuration (LoggingConfig). It sets this when it registers the type. If it does, CloudFormation sends handler logs to the management account's log group. These logs come from stack operations in member accounts. They can include resource property values. They can also include error messages.    Name precedence – Templates refer to types by name. A member account might have its own private type with the same name. A public or Amazon Web Services type might also share the name. In either case, CloudFormation uses that type instead of the shared type. To prevent this, deny cloudformation:RegisterType for those accounts. Use IAM policies or service control policies (SCPs).    Monitoring – CloudFormation records PutTypePolicy and DeleteTypePolicy calls as events in CloudTrail. These events appear in the management account. Watch them. They track which accounts can use your types.   To view a type policy, use GetTypePolicy. To stop sharing a type, use DeleteTypePolicy. Type policies aren't supported in the Amazon Web Services GovCloud (US) Regions or the Amazon Web Services China Regions",
+      options: [
+        {
+          name: "--type",
+          description:
+            "The kind of extension. The only supported value is RESOURCE",
+          args: {
+            name: "string",
+            suggestions: ["RESOURCE", "MODULE", "HOOK"],
+          },
+        },
+        {
+          name: "--type-name",
+          description:
+            "The name of the private resource type to share, for example MyOrg::Storage::Bucket. The resource type must be registered in the management account in the current Region and must not be deprecated",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--policy-document",
+          description:
+            "The type policy document, in JSON format, that specifies which accounts in your organization can use the resource type. The document can be up to 8,192 characters. Each statement's Resource must be exactly the unversioned ARN of the resource type, for example arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket, with no version ID and no trailing wildcard. For the full list of policy requirements, see PutTypePolicy",
           args: {
             name: "string",
           },

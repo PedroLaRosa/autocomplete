@@ -1019,7 +1019,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "promote",
           description:
-            "Make an earlier deployment the environment's active deployment, the one its environment URL serves. Use this to roll back, or forward, to a specific deployment. Traffic switches right away and nothing is rebuilt. The previously active deployment stays in history and can be promoted again later. The deployment you promote must have succeeded.\n\nTo go back to the previous deployment without looking up its ID, use ``aws amplifygen3 rollback``.\n\nWhile a gradual rollout is in progress the command fails (exit 251): stop the rollout first with ``aws amplifygen3 deployment abort``, or wait for it to finish",
+            "Make an earlier deployment the environment's active deployment, the one its environment URL serves. Use this to roll back, or forward, to a specific deployment. Nothing is rebuilt, and the change reaches all visitors in about 5 to 10 seconds. The previously active deployment stays in history and can be promoted again later. The deployment you promote must have succeeded.\n\nTo go back to the previous deployment without looking up its ID, use ``aws amplifygen3 rollback``.\n\nWhile a gradual rollout is in progress the command fails (exit 251): stop the rollout first with ``aws amplifygen3 deployment abort``, or wait for it to finish",
           options: [
             {
               name: "--id",
@@ -1097,7 +1097,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "authorize",
           description:
-            "Authorize a pull request from a forked repository so its preview deployment can build. Amplify does not build fork pull requests on its own, because they contain code from outside your repository: the build is held and no deployment is created until you authorize the commit with this command. The deployment then builds and appears in ``aws amplifygen3 deployment list``.\n\nAuthorization covers one commit, so each new push to the pull request must be authorized again. Authorizing the same commit twice is safe and starts nothing new. Fork pull-request previews must be turned on for the environment with ``aws amplifygen3 env edit --deploy-on-fork-pull-request enable``",
+            "Authorize a pull request from a forked repository so its preview deployment can build. Amplify does not build fork pull requests on its own, because they contain code from outside your repository: the build is held and no deployment is created until you authorize the commit with this command. The deployment then builds and appears in ``aws amplifygen3 deployment list``.\n\nAuthorization covers one commit, so each new push to the pull request must be authorized again. Authorizing the same commit twice is safe: a waiting event is sent once. Fork pull-request previews must be turned on for the environment with ``aws amplifygen3 env edit --deploy-on-fork-pull-request enable``",
           options: [
             {
               name: ["--env", "-e"],
@@ -1135,7 +1135,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "rollback",
       description:
-        "Switch an environment back to its previous successful deployment. The environment URL moves from the active deployment to the newest successful deployment created before it. Newer deployments are skipped, such as a cancelled canary, so a rollback never moves forward. Traffic switches right away and nothing is rebuilt. Each deployment's own URL is not affected.\n\nPass --id to roll back only if that deployment is still the active one, which is useful in scripts. If the environment has no active deployment, or --id names a deployment that is not the active one, the command makes no change and exits 0. If --id names no deployment of the environment, the command fails with a not-found error. If no successful deployment is older than the active one, it fails. To switch to a specific deployment instead, use ``aws amplifygen3 deployment promote``.\n\nWhile a gradual rollout is in progress the command fails (exit 251): run ``aws amplifygen3 deployment abort`` instead, which stops the rollout and sends all traffic back to the previous deployment",
+        "Switch an environment back to its previous successful deployment. The environment URL moves from the active deployment to the newest successful deployment created before it. Newer deployments are skipped, such as a cancelled canary, so a rollback never moves forward. Nothing is rebuilt, and the change reaches all visitors in about 5 to 10 seconds. Each deployment's own URL is not affected.\n\nPass --id to roll back only if that deployment is still the active one, which is useful in scripts. If the environment has no active deployment, or --id names a deployment that is not the active one, the command makes no change and exits 0. If --id names no deployment of the environment, the command fails with a not-found error. If no successful deployment is older than the active one, it fails. To switch to a specific deployment instead, use ``aws amplifygen3 deployment promote``.\n\nWhile a gradual rollout is in progress the command fails (exit 251): run ``aws amplifygen3 deployment abort`` instead, which stops the rollout and sends all traffic back to the previous deployment",
       options: [
         {
           name: ["--env", "-e"],
@@ -1337,7 +1337,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--firewall-web-acl",
               description:
-                'ARN of the AWS WAF web ACL to use as the app\'s firewall. Must be a global (CloudFront-scope) web ACL. Pass "" to remove it. Applied separately from the other settings here, so it can succeed or fail on its own. Calls AWS WAF directly, so it needs ``wafv2:AssociateWebACL`` (or ``wafv2:DisassociateWebACL`` to remove) in addition to the Amplify permissions the other settings use',
+                'ARN of the AWS WAF web ACL to use as the app\'s firewall. Must be a global (CloudFront-scope) web ACL. Pass "" to remove it. Applied separately from the other settings here, so it can succeed or fail on its own. Calls AWS WAF, which calls Amplify with your credentials. To attach a web ACL, the caller needs ``wafv2:AssociateWebACL``, ``wafv2:GetPermissionPolicy``, and ``wafv2:PutPermissionPolicy`` on the web ACL, and ``amplifygen3:AssociateWebACL`` on the app. To remove it, the caller needs ``wafv2:DisassociateWebACL``, ``wafv2:GetPermissionPolicy``, and ``wafv2:PutPermissionPolicy`` on the web ACL, and ``amplifygen3:DisassociateWebACL`` on the app. These are in addition to the Amplify permissions the other settings use',
               args: {
                 name: "string",
               },

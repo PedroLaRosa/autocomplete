@@ -1,7 +1,7 @@
 const completionSpec: Fig.Spec = {
   name: "invoicing",
   description:
-    "Amazon Web Services Invoice Configuration  You can use Amazon Web Services Invoice Configuration APIs to programmatically create, update, delete, get, and list invoice units. You can also programmatically fetch the information of the invoice receiver. For example, business legal name, address, and invoicing contacts.  You can use Amazon Web Services Invoice Configuration to receive separate Amazon Web Services invoices based your organizational needs. By using Amazon Web Services Invoice Configuration, you can configure invoice units that are groups of Amazon Web Services accounts that represent your business entities, and receive separate invoices for each business entity. You can also assign a unique member or payer account as the invoice receiver for each invoice unit. As you create new accounts within your Organizations using Amazon Web Services Invoice Configuration APIs, you can automate the creation of new invoice units and subsequently automate the addition of new accounts to your invoice units.  Amazon Web Services Procurement Portal Preferences  You can use Amazon Web Services Procurement Portal Preferences APIs to programmatically create, update, delete, get, and list procurement portal connections and e-invoice delivery settings. You can also programmatically fetch and modify the status of procurement portal configurations. For example, SAP Business Network or Coupa connections, configure e-invoice delivery and purchase order retrieval features. You can use Amazon Web Services Procurement Portal Preferences to connect e-invoice delivery to your procurement portals based on your organizational needs. By using Amazon Web Services Procurement Portal Preferences, you can configure connections to SAP Business Network and Coupa procurement portals that retrieve purchase orders and deliver Amazon Web Services invoices on the same day they are generated. You can also set up testing environments to validate invoice delivery without affecting live transactions, and manage contact information for portal setup and support.  Administrative users should understand that billing read-only policies will show all procurement portal connection details. Review your IAM policies to ensure appropriate access controls are in place for procurement portal preferences.  Amazon Web Services Invoice Management  You can use Amazon Web Services Invoice Management APIs to programmatically list invoice summaries and get invoice documents. You can also programmatically fetch invoice documents with S3 pre-signed URLs. You can use Amazon Web Services Invoice Management to access invoice information based on your organizational needs. By using Amazon Web Services Invoice Management, you can retrieve paginated lists of invoice summaries that include invoice metadata such as invoice IDs, amounts, and currencies without downloading documents. You can also download invoice documents in PDF format using S3 pre-signed URLs with built-in expiration. As you manage invoices across your organization using Amazon Web Services Invoice Management APIs, you can create invoice retrieval processes and integrate invoice data into your financial systems. Service endpoint You can use the following endpoints for Amazon Web Services Invoice Configuration, Amazon Web Services Procurement Portal Preferences, and Amazon Web Services Invoice Management:    https://invoicing.us-east-1.api.aws",
+    "Amazon Web Services Invoice Configuration  You can use Amazon Web Services Invoice Configuration APIs to programmatically create, update, delete, get, and list invoice units. You can also programmatically fetch the information of the invoice receiver. For example, business legal name, address, and invoicing contacts.  You can use Amazon Web Services Invoice Configuration to receive separate Amazon Web Services invoices based your organizational needs. By using Amazon Web Services Invoice Configuration, you can configure invoice units that are groups of Amazon Web Services accounts that represent your business entities, and receive separate invoices for each business entity. You can also assign a unique member or payer account as the invoice receiver for each invoice unit. As you create new accounts within your Organizations using Amazon Web Services Invoice Configuration APIs, you can automate the creation of new invoice units and subsequently automate the addition of new accounts to your invoice units.  Amazon Web Services Procurement Portal Preferences  You can use Amazon Web Services Procurement Portal Preferences APIs to programmatically create, update, delete, get, and list procurement portal connections and e-invoice delivery settings. You can also programmatically fetch and modify the status of procurement portal configurations. For example, SAP Business Network or Coupa connections, configure e-invoice delivery and purchase order retrieval features. You can use Amazon Web Services Procurement Portal Preferences to connect e-invoice delivery to your procurement portals based on your organizational needs. By using Amazon Web Services Procurement Portal Preferences, you can configure connections to SAP Business Network and Coupa procurement portals that retrieve purchase orders and deliver Amazon Web Services invoices on the same day they are generated. You can also set up testing environments to validate invoice delivery without affecting live transactions, and manage contact information for portal setup and support.  If you don't use a supported procurement portal, you can create a CUSTOM procurement portal preference. Amazon Web Services then sends an Amazon EventBridge event to your account each time it issues a matching e-invoice, so you can build your own e-invoice integration. Administrative users should understand that billing read-only policies will show all procurement portal connection details. Review your IAM policies to ensure appropriate access controls are in place for procurement portal preferences.  Amazon Web Services Invoice Management  You can use Amazon Web Services Invoice Management APIs to programmatically list invoice summaries and get invoice documents. You can also programmatically fetch invoice documents with S3 pre-signed URLs. You can use Amazon Web Services Invoice Management to access invoice information based on your organizational needs. By using Amazon Web Services Invoice Management, you can retrieve paginated lists of invoice summaries that include invoice metadata such as invoice IDs, amounts, and currencies without downloading documents. You can also download invoice documents in PDF format using S3 pre-signed URLs with built-in expiration. As you manage invoices across your organization using Amazon Web Services Invoice Management APIs, you can create invoice retrieval processes and integrate invoice data into your financial systems. Service endpoint You can use the following endpoints for Amazon Web Services Invoice Configuration, Amazon Web Services Procurement Portal Preferences, and Amazon Web Services Invoice Management:    https://invoicing.us-east-1.api.aws",
   subcommands: [
     {
       name: "batch-get-invoice-profile",
@@ -135,20 +135,21 @@ const completionSpec: Fig.Spec = {
     {
       name: "create-procurement-portal-preference",
       description:
-        "This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved",
+        "This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved. A CUSTOM preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an Einvoice Issued event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A CUSTOM preference supports e-invoice delivery only. Some required members don't apply to CUSTOM and take placeholder values, as described for each member. A CUSTOM preference doesn't support Marketplace PunchOut. If you set MarketplacePunchOutEnabled to true or specify MarketplacePunchOutPreference, the request fails with a ValidationException",
       options: [
         {
           name: "--procurement-portal-name",
-          description: "The name of the procurement portal",
+          description:
+            "The name of the procurement portal. Valid values:    SAP_BUSINESS_NETWORK: Deliver e-invoices to SAP Business Network.    COUPA: Deliver e-invoices to Coupa.    CUSTOM: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID TEST-EINVOICE",
           args: {
             name: "string",
-            suggestions: ["SAP_BUSINESS_NETWORK", "COUPA", "ZIP"],
+            suggestions: ["SAP_BUSINESS_NETWORK", "COUPA", "ZIP", "CUSTOM"],
           },
         },
         {
           name: "--buyer-domain",
           description:
-            "The domain identifier for the buyer in the procurement portal",
+            "The domain identifier for the buyer in the procurement portal. For a CUSTOM preference, this is a placeholder. Set it to NetworkID",
           args: {
             name: "string",
             suggestions: ["NetworkID"],
@@ -157,7 +158,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--buyer-identifier",
           description:
-            "The unique identifier for the buyer in the procurement portal",
+            "The unique identifier for the buyer in the procurement portal. For a CUSTOM preference, specify a label of your choice, without spaces",
           args: {
             name: "string",
           },
@@ -173,7 +174,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--supplier-domain",
           description:
-            "The domain identifier for the supplier in the procurement portal",
+            "The domain identifier for the supplier in the procurement portal. For a CUSTOM preference, this is a placeholder. Set it to NetworkID",
           args: {
             name: "string",
             suggestions: ["NetworkID"],
@@ -182,7 +183,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--supplier-identifier",
           description:
-            "Specifies the supplier identifier in the procurement portal. The value depends on the portal:   For Coupa, specify a free-form value.   For all other portals, call ListProcurementPortals to get the portal identifier, and then call ListProcurementPortalSuppliers. Use the exact SupplierIdentifier that the operation returns for the appropriate environment",
+            "Specifies the supplier identifier in the procurement portal. The value depends on the portal:   For Coupa, specify a free-form value.   For CUSTOM, this is a placeholder. Set it to AWS.   For all other portals, call ListProcurementPortals to get the portal identifier, and then call ListProcurementPortalSuppliers. Use the exact SupplierIdentifier that the operation returns for the appropriate environment",
           args: {
             name: "string",
           },
@@ -198,7 +199,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--procurement-portal-shared-secret",
           description:
-            "The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest",
+            "The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a CUSTOM preference",
           args: {
             name: "string",
           },
@@ -206,7 +207,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--procurement-portal-instance-endpoint",
           description:
-            "The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL",
+            "The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a CUSTOM preference",
           args: {
             name: "string",
           },
@@ -214,7 +215,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--test-env-preference",
           description:
-            "Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment",
+            "Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a CUSTOM preference",
           args: {
             name: "structure",
           },
@@ -222,12 +223,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "--einvoice-delivery-enabled",
           description:
-            "Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable",
+            "Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A CUSTOM preference sends events only when this is true",
         },
         {
           name: "--no-einvoice-delivery-enabled",
           description:
-            "Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable",
+            "Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A CUSTOM preference sends events only when this is true",
         },
         {
           name: "--einvoice-delivery-preference",
@@ -240,12 +241,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "--purchase-order-retrieval-enabled",
           description:
-            "Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable",
+            "Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be false for a CUSTOM preference",
         },
         {
           name: "--no-purchase-order-retrieval-enabled",
           description:
-            "Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable",
+            "Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be false for a CUSTOM preference",
         },
         {
           name: "--marketplace-punch-out-enabled",
@@ -268,7 +269,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--contacts",
           description:
-            "List of contact information for portal administrators and technical contacts responsible for the e-invoice integration",
+            "List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when EinvoiceDeliveryEnabled or PurchaseOrderRetrievalEnabled is true, for every procurement portal except CUSTOM. For a CUSTOM preference, omit this member",
           args: {
             name: "list",
           },
@@ -383,6 +384,54 @@ const completionSpec: Fig.Spec = {
             "A unique, case-sensitive identifier that you provide to ensure idempotency of the request",
           args: {
             name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "get-einvoice-document",
+      description:
+        "This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Returns one of your e-invoices as a document in a standard e-invoicing format. You can import the document into procurement or accounts payable systems that accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These systems can then process your Amazon Web Services invoices without manual data entry. You can get only the e-invoices that belong to the Amazon Web Services account that makes the request. If the e-invoice doesn't exist or belongs to another account, you receive a ResourceNotFoundException. E-invoices for billing periods that start before January 1, 2024 (UTC) aren't supported, and you receive a ValidationException",
+      options: [
+        {
+          name: "--einvoice-id",
+          description: "The ID of the e-invoice to get the document for",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--document-format",
+          description:
+            "The standard format to return the e-invoice document in",
+          args: {
+            name: "string",
+            suggestions: ["UBL_2_1", "CXML_1_2"],
           },
         },
         {
@@ -999,7 +1048,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--procurement-portal-shared-secret",
           description:
-            "The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest",
+            "The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a CUSTOM preference",
           args: {
             name: "string",
           },
@@ -1007,7 +1056,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--procurement-portal-instance-endpoint",
           description:
-            "The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL",
+            "The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a CUSTOM preference",
           args: {
             name: "string",
           },
@@ -1015,7 +1064,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--test-env-preference",
           description:
-            "Updated configuration settings for the test environment of the procurement portal",
+            "Updated configuration settings for the test environment of the procurement portal. Not supported for a CUSTOM preference",
           args: {
             name: "structure",
           },
@@ -1041,12 +1090,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "--purchase-order-retrieval-enabled",
           description:
-            "Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference",
+            "Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be false for a CUSTOM preference",
         },
         {
           name: "--no-purchase-order-retrieval-enabled",
           description:
-            "Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference",
+            "Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be false for a CUSTOM preference",
         },
         {
           name: "--marketplace-punch-out-enabled",
@@ -1069,7 +1118,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--contacts",
           description:
-            "Updated list of contact information for portal administrators and technical contacts",
+            "Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when EinvoiceDeliveryEnabled or PurchaseOrderRetrievalEnabled is true, for every procurement portal except CUSTOM. For a CUSTOM preference, omit this member",
           args: {
             name: "list",
           },

@@ -174,7 +174,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--backup-configuration",
-          description: "The backup configuration for the data store",
+          description:
+            "The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts",
           args: {
             name: "structure",
           },
@@ -1134,7 +1135,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "restore-fhir-datastore",
       description:
-        "Restore a backup-enabled data store to a point in time. Creates a new data store from the backup",
+        "Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts",
       options: [
         {
           name: "--source-datastore-id",
@@ -1725,7 +1726,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--backup-configuration",
-          description: "The backup configuration for the data store",
+          description:
+            "The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts",
           args: {
             name: "structure",
           },

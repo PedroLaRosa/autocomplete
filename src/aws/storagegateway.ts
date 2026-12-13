@@ -822,7 +822,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--kms-key",
           description:
-            "Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms",
+            "Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms",
           args: {
             name: "string",
           },
@@ -1039,7 +1039,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--kms-key",
           description:
-            "Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms",
+            "Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms",
           args: {
             name: "string",
           },
@@ -1603,7 +1603,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--kms-key",
           description:
-            "The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when KMSEncrypted is true. Optional",
+            "The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when KMSEncrypted is true. Optional",
           args: {
             name: "string",
           },
@@ -1718,7 +1718,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--kms-key",
           description:
-            "The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when KMSEncrypted is true. Optional",
+            "The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when KMSEncrypted is true. Optional",
           args: {
             name: "string",
           },
@@ -4800,7 +4800,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--role",
           description:
-            "The ARN of the IAM role used when saving the cache report to Amazon S3",
+            "The ARN of the IAM role used when saving the cache report to Amazon S3.  The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:    s3:PutObject     s3:AbortMultipartUpload    The role must also allow the storagegateway.amazonaws.com service to assume the role using the sts:AssumeRole action",
           args: {
             name: "string",
           },
@@ -4824,7 +4824,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--vpc-endpoint-dns-name",
           description:
-            "The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional",
+            "The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.  If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your StartCacheReport request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration",
           args: {
             name: "string",
           },
@@ -5288,12 +5288,20 @@ const completionSpec: Fig.Spec = {
     {
       name: "update-gateway-software-now",
       description:
-        "Updates the gateway virtual machine (VM) software. The request immediately triggers the software update.  When you make this request, you get a 200 OK success response immediately. However, it might take some time for the update to complete. You can call DescribeGatewayInformation to verify the gateway is in the STATE_RUNNING state.   A software update forces a system restart of your gateway. You can minimize the chance of any disruption to your applications by increasing your iSCSI Initiators' timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and Linux, see Customizing your Windows iSCSI settings and Customizing your Linux iSCSI settings, respectively",
+        "Updates the gateway virtual machine (VM) software. The request immediately triggers the software update. By default, the gateway updates to the latest software version that is available to it. To update the gateway to a specific software version that was already made available to it instead, specify TargetSoftwareVersion. You can't specify TargetSoftwareVersion for Amazon FSx File Gateway. For information about the software versions for each gateway type, see the release notes in the Amazon S3 File Gateway User Guide, the Volume Gateway User Guide, or the Tape Gateway User Guide.  When you make this request, you get a 200 OK success response immediately. However, it might take some time for the update to complete. You can call DescribeGatewayInformation to verify the gateway is in the STATE_RUNNING state.   A software update forces a system restart of your gateway. You can minimize the chance of any disruption to your applications by increasing your iSCSI Initiators' timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and Linux, see Customizing your Windows iSCSI settings and Customizing your Linux iSCSI settings, respectively",
       options: [
         {
           name: "--gateway-arn",
           description:
             "The Amazon Resource Name (ARN) of the gateway. Use the ListGateways operation to return a list of gateways for your account and Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--target-software-version",
+          description:
+            "The available software version that you want to update the gateway to",
           args: {
             name: "string",
           },
@@ -5440,7 +5448,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--kms-key",
           description:
-            "Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms",
+            "Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms",
           args: {
             name: "string",
           },
@@ -5616,7 +5624,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--kms-key",
           description:
-            "Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms",
+            "Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms",
           args: {
             name: "string",
           },
@@ -5817,6 +5825,63 @@ const completionSpec: Fig.Spec = {
         {
           name: "--no-file-shares-visible",
           description: "The shares on this gateway appear when listing shares",
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "update-smb-ldaps-settings",
+      description:
+        "Sets the transport that an Amazon S3 file gateway uses to communicate with your Active Directory domain controllers, and optionally sets the certificate authority (CA) certificates that the gateway trusts for LDAPS. With LDAPS, the gateway sends LDAP traffic to the domain controller over TCP port 636 and no longer needs port 389. It checks that each domain controller's certificate chains to a CA certificate in the bundle and contains the domain controller's fully qualified domain name (FQDN). It doesn't check whether a certificate has been revoked. To stop trusting a CA, replace the bundle with one that doesn't contain it. This action is only supported for Amazon S3 file gateways. You can call this operation before or after the gateway joins the domain. If your network blocks port 389, set LDAPS before you join the gateway to the domain. A join over LDAP needs port 389. Applying a change doesn't require you to join the gateway to the domain again. On a joined gateway, setting LDAPS or switching from LDAPS to LDAP briefly restarts the gateway service that looks up Active Directory users and groups. Existing SMB connections stay open.  UpdateSMBLdapsSettings doesn't test the connection to your domain controllers. If the bundle doesn't contain the CA that issued their certificates, the call succeeds, but the gateway can't look up Active Directory users and groups over LDAPS, and a later JoinDomain fails. The CA certificate bundle is replace-only. If you specify LdapsCaCertificateBundle, it replaces the bundle that the gateway stores. If you omit it, the gateway keeps the stored bundle. Switching the transport to LDAP keeps the stored bundle, so you can switch back to LDAPS later without supplying it again. The gateway reuses the stored bundle as it is and doesn't check whether its certificates have expired. To rotate CA certificates, first specify a bundle that contains both the old and the new CA certificates. After all your domain controllers use certificates from the new CA, specify a bundle that contains only the new CA certificates.  Supply the certificates of the root CA and of every intermediate CA that issued your domain controllers' certificates, not a domain controller's own certificate. If a domain controller uses a self-signed certificate, supply that certificate. If your domain controller certificates were issued by AWS Private CA, use the Certificate value and, if it is present, the CertificateChain value that the GetCertificateAuthorityCertificate operation returns. Don't use a domain controller certificate that GetCertificate returns. LDAPS stops working when that certificate is renewed.  This operation can return the following errorCode values in a StorageGatewayError:    LdapsCertificateInvalid: The bundle isn't in PEM format, contains no certificate or more than 10 certificates, contains a certificate that can't be parsed, or contains a private key or another block that isn't a certificate. Nothing is changed.    LdapsCertificateExpired: At least one certificate in the bundle has expired. Nothing is changed.    LdapsCertificateNotFound: You specified LDAPS, but the request has no bundle and the gateway has none stored. Nothing is changed.    OutdatedGateway or NotSupported: The gateway software version doesn't support LDAPS. Update the gateway software. Nothing is changed.   If the call fails with an InternalServerError, the change might be partly applied. Call UpdateSMBLdapsSettings again with the same parameters.  For information about the network ports that LDAPS requires, see Use LDAPS with Active Directory in the Amazon S3 File Gateway User Guide",
+      options: [
+        {
+          name: "--gateway-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the gateway. Use the ListGateways operation to return a list of gateways for your account and Amazon Web Services Region",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--transport",
+          description:
+            "The transport that the gateway uses to communicate with your Active Directory domain controllers. This parameter has no default, so specify it in every call, including a call that only replaces the bundle. Valid values:    LDAP: The gateway uses LDAP on TCP and UDP port 389.    LDAPS: The gateway uses LDAP over TLS on TCP port 636 and validates the domain controller certificate against the CA certificates in the stored bundle and the domain controller's FQDN. A bundle must be included in the request or already stored on the gateway",
+          args: {
+            name: "string",
+            suggestions: ["LDAP", "LDAPS"],
+          },
+        },
+        {
+          name: "--ldaps-ca-certificate-bundle",
+          description:
+            "The CA certificates that the gateway trusts when it connects to your domain controllers over LDAPS. If you omit this parameter, the gateway keeps the bundle that it stores. Specify 1 to 10 X.509 certificates in one string of up to 32,768 characters, each as its own PEM certificate block starting on a new line. If the certificate bundle has more than 10 certificates, the request fails with LdapsCertificateInvalid. If you specify this parameter, it replaces the stored bundle. If you specify it with LDAP, the gateway validates and stores it for a later switch to LDAPS. You can't delete a stored bundle. The gateway ignores it while the transport is LDAP. Specify CA certificates, not a domain controller's own certificate, unless the domain controller uses a self-signed certificate. Don't include a private key",
+          args: {
+            name: "string",
+          },
         },
         {
           name: "--cli-input-json",

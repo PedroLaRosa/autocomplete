@@ -935,7 +935,8 @@ const completionSpec: Fig.Spec = {
       options: [
         {
           name: "--layer-name",
-          description: "The name or Amazon Resource Name (ARN) of the layer",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
           args: {
             name: "string",
             generators: generators.listLayerArns,
@@ -2094,6 +2095,60 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "create-layer",
+      description:
+        "Creates an Lambda layer resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see Define permissions based on attributes with ABAC authorization. To add a version to the layer, use PublishLayerVersion. The layer's State is Pending until the layer is ready. Use GetLayer to check when the State is Active",
+      options: [
+        {
+          name: "--layer-name",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--description",
+          description: "A description of the layer",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--tags",
+          description: "A list of tags to apply to the layer",
+          args: {
+            name: "map",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "delete-alias",
       description: "Deletes a Lambda Event Function alias",
       options: [
@@ -2536,13 +2591,54 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "delete-layer",
+      description:
+        "Deletes an Lambda layer resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer. The layer enters the Deleting state and might not be deleted immediately. You can't recover a deleted layer. If the layer name has versions but no layer resource, DeleteLayer returns ResourceNotFoundException",
+      options: [
+        {
+          name: "--layer-name",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "delete-layer-version",
       description:
         "Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it",
       options: [
         {
           name: "--layer-name",
-          description: "The name or Amazon Resource Name (ARN) of the layer",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
           args: {
             name: "string",
             generators: generators.listLayers,
@@ -3476,13 +3572,54 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "get-layer",
+      description:
+        "Gets information about an Lambda layer resource, including its state and description. To get information about a version of the layer, use GetLayerVersion. If the layer name has versions but no layer resource, GetLayer returns ResourceNotFoundException. To get information about those versions, use ListLayerVersions and GetLayerVersion",
+      options: [
+        {
+          name: "--layer-name",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "get-layer-version",
       description:
         "Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes",
       options: [
         {
           name: "--layer-name",
-          description: "The name or Amazon Resource Name (ARN) of the layer",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
           args: {
             name: "string",
             generators: generators.listLayerArns,
@@ -3572,7 +3709,8 @@ const completionSpec: Fig.Spec = {
       options: [
         {
           name: "--layer-name",
-          description: "The name or Amazon Resource Name (ARN) of the layer",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
           args: {
             name: "string",
             generators: generators.listLayerArns,
@@ -4756,7 +4894,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--layer-name",
-          description: "The name or Amazon Resource Name (ARN) of the layer",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
           args: {
             name: "string",
             generators: generators.listLayerArns,
@@ -4856,6 +4995,14 @@ const completionSpec: Fig.Spec = {
             "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
           args: {
             name: "integer",
+          },
+        },
+        {
+          name: "--states",
+          description:
+            "Filters the list by layer state. Use None to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource",
+          args: {
+            name: "list",
           },
         },
         {
@@ -4979,12 +5126,12 @@ const completionSpec: Fig.Spec = {
     {
       name: "list-tags",
       description:
-        "Returns a function, event source mapping, or code signing configuration's tags. You can also view function tags with GetFunction",
+        "Returns the tags of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with GetFunction",
       options: [
         {
           name: "--resource",
           description:
-            "The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions",
+            "The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases",
           args: {
             name: "string",
             generators: generators.listLambdaFunctions,
@@ -5165,7 +5312,8 @@ const completionSpec: Fig.Spec = {
       options: [
         {
           name: "--layer-name",
-          description: "The name or Amazon Resource Name (ARN) of the layer",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
           args: {
             name: "string",
             generators: generators.listLayerArns,
@@ -5790,7 +5938,8 @@ const completionSpec: Fig.Spec = {
       options: [
         {
           name: "--layer-name",
-          description: "The name or Amazon Resource Name (ARN) of the layer",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
           args: {
             name: "string",
             generators: generators.listLayerArns,
@@ -6158,11 +6307,12 @@ const completionSpec: Fig.Spec = {
     {
       name: "tag-resource",
       description:
-        "Adds tags to a function, event source mapping, or code signing configuration",
+        "Adds tags to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer",
       options: [
         {
           name: "--resource",
-          description: "The resource's Amazon Resource Name (ARN)",
+          description:
+            "The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases",
           args: {
             name: "string",
             generators: generators.listLambdaFunctions,
@@ -6206,11 +6356,12 @@ const completionSpec: Fig.Spec = {
     {
       name: "untag-resource",
       description:
-        "Removes tags from a function, event source mapping, or code signing configuration",
+        "Removes tags from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer",
       options: [
         {
           name: "--resource",
-          description: "The resource's Amazon Resource Name (ARN)",
+          description:
+            "The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases",
           args: {
             name: "string",
             generators: generators.listLambdaFunctions,
@@ -7192,6 +7343,54 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "update-layer",
+      description:
+        "Updates the description of an Lambda layer resource. The layer must be in the Active state. To change the layer's tags, use TagResource. The layer's LastUpdateStatus is InProgress until the update finishes. Use GetLayer to check when the LastUpdateStatus is Successful",
+      options: [
+        {
+          name: "--layer-name",
+          description:
+            "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--description",
+          description:
+            "A description of the layer. If you don't specify a description, Lambda keeps the current one. To remove the description, specify an empty string",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "wizard",
       description:
         "Interactive command for creating and configuring AWS resources",
@@ -7426,6 +7625,86 @@ const completionSpec: Fig.Spec = {
               name: "--qualifier",
               description:
                 "Specify a version or alias to get details about a published version of the function",
+              args: {
+                name: "string",
+              },
+            },
+            {
+              name: "--cli-input-json",
+              description:
+                "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+              args: {
+                name: "string",
+              },
+            },
+            {
+              name: "--cli-input-yaml",
+              description:
+                "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+              args: {
+                name: "string",
+              },
+            },
+            {
+              name: "--generate-cli-skeleton",
+              description:
+                "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+              args: {
+                name: "string",
+                suggestions: ["input", "output", "yaml-input"],
+              },
+            },
+          ],
+        },
+        {
+          name: "layer-active",
+          description:
+            "Waits for the layer's State to be Active. This waiter uses GetLayer API. This should be used after new layer creation It will poll every 1 seconds until a successful state has been reached. This will exit with a return code of 255 after 300 failed checks",
+          options: [
+            {
+              name: "--layer-name",
+              description:
+                "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
+              args: {
+                name: "string",
+              },
+            },
+            {
+              name: "--cli-input-json",
+              description:
+                "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+              args: {
+                name: "string",
+              },
+            },
+            {
+              name: "--cli-input-yaml",
+              description:
+                "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+              args: {
+                name: "string",
+              },
+            },
+            {
+              name: "--generate-cli-skeleton",
+              description:
+                "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+              args: {
+                name: "string",
+                suggestions: ["input", "output", "yaml-input"],
+              },
+            },
+          ],
+        },
+        {
+          name: "layer-updated",
+          description:
+            "Waits for the layer's LastUpdateStatus to be Successful. This waiter uses GetLayer API. This should be used after layer updates It will poll every 1 seconds until a successful state has been reached. This will exit with a return code of 255 after 300 failed checks",
+          options: [
+            {
+              name: "--layer-name",
+              description:
+                "The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length",
               args: {
                 name: "string",
               },

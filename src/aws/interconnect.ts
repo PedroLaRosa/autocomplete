@@ -1,17 +1,17 @@
 const completionSpec: Fig.Spec = {
   name: "interconnect",
   description:
-    "Provides managed connections between your AWS network resources and select partner network resources",
+    "Provides managed connections between your Amazon Web Services network resources and select partner network resources",
   subcommands: [
     {
       name: "accept-connection-proposal",
       description:
-        "Accepts a connection proposal which was generated at a supported partner's portal. The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified. Upon accepting the proposal a connection will be made between the AWS network as accessed via the selected Attach Point and the network previously selected network on the partner's portal",
+        "Accepts a connection proposal which was generated at a supported partner's portal. The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified. Upon accepting the proposal a connection will be made between the Amazon Web Services network as accessed via the selected AttachPoint and the network previously selected network on the partner's portal",
       options: [
         {
           name: "--attach-point",
           description:
-            "The Attach Point to which the connection should be associated",
+            "The AttachPoint to which the connection should be associated",
           args: {
             name: "structure",
           },
@@ -75,7 +75,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "create-connection",
       description:
-        "Initiates the process to create a Connection across the specified Environment.  The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling ListEnvironments  The Attach Point specifies where within the AWS Network your connection will logically connect. After a successful call to this method, the resulting Connection will return an Activation Key which will need to be brought to the specific partner's portal to confirm the Connection on both sides. (See Environment$activationPageUrl for a direct link to the partner portal)",
+        "Initiates the process to create a Connection across the specified Environment.  The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling ListEnvironments  The AttachPoint specifies where within the Amazon Web Services Network your connection will logically connect. After a successful call to this method, the resulting Connection will return an Activation Key which will need to be brought to the specific partner's portal to confirm the Connection on both sides. (See Environment$activationPageUrl for a direct link to the partner portal)",
       options: [
         {
           name: "--description",
@@ -94,7 +94,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--attach-point",
           description:
-            'The Attach Point to which the connection should be associated."',
+            "The AttachPoint to which the connection should be associated",
           args: {
             name: "structure",
           },
@@ -205,7 +205,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "describe-connection-proposal",
       description:
-        "Describes the details of a connection proposal generated at a partner's portal",
+        "Describes the details of a connection proposal generated at a partner's portal. This proposal is delivered in the form of an Activation Key",
       options: [
         {
           name: "--activation-key",
@@ -320,9 +320,49 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "get-partner-availability-search",
+      description:
+        "Retrieves the status and results of a partner availability search started with StartPartnerAvailabilitySearch. Partners add results as they respond. While the search is still running, the response contains the results received so far. The search and its results remain available for 24 hours after the search starts",
+      options: [
+        {
+          name: "--search-identifier",
+          description:
+            "The identifier of the search, as returned by StartPartnerAvailabilitySearch",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "list-attach-points",
       description:
-        "Lists all Attach Points the caller has access to that are valid for the specified Environment",
+        "Lists all AttachPoint options the caller has access to that are valid for the specified Environment",
       options: [
         {
           name: "--environment-id",
@@ -516,7 +556,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "list-environments",
       description:
-        "Lists all of the environments that can produce connections that will land in the called AWS region",
+        "Provides the list of all Environment objects known to the service. When creating a Connection, the selected Environment is used to determine the partner and location the resulting connectivity provides access to",
       options: [
         {
           name: "--max-results",
@@ -602,13 +642,141 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "list-partner-availability-searches",
+      description:
+        "Lists the partner availability searches that you started in the last 24 hours. Each item is a summary that doesn't include the searched address. For more information about the address and the partner results, see GetPartnerAvailabilitySearch. We recommend using pagination to ensure that the operation returns quickly and successfully",
+      options: [
+        {
+          name: "--max-results",
+          description:
+            "The max number of list results in a single paginated response. The default is 100",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--next-token",
+          description:
+            "A pagination token from a previous paginated response indicating you wish to get the next page of results",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--starting-token",
+          description:
+            "A token to specify where to start paginating.  This is the\nNextToken from a previously truncated response.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--page-size",
+          description:
+            "The size of each page to get in the AWS service call.  This\ndoes not affect the number of items returned in the command's\noutput.  Setting a smaller page size results in more calls to\nthe AWS service, retrieving fewer items in each call.  This can\nhelp prevent the AWS service calls from timing out.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--max-items",
+          description:
+            "The total number of items to return in the command's output.\nIf the total number of items available is more than the value\nspecified, a NextToken is provided in the command's\noutput.  To resume pagination, provide the\nNextToken value in the starting-token\nargument of a subsequent command.  Do not use the\nNextToken response element directly outside of the\nAWS CLI.\nFor usage examples, see Pagination in the AWS Command Line Interface User\nGuide",
+          args: {
+            name: "integer",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "list-tags-for-resource",
       description:
-        "List all current tags on the specified resource. Currently this supports Connection resources",
+        "List all current tags on the specified resource. Currently this only supports Connection resources",
       options: [
         {
           name: "--arn",
-          description: "The resource ARN for which to list tags",
+          description:
+            "The resource ARN for which to list tags. Currently this must be an ARN for a Connection resource",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "start-partner-availability-search",
+      description:
+        "Starts a search for Last Mile partners that can provide connectivity at the specified address. The search runs in the background. Use GetPartnerAvailabilitySearch with the returned identifier to get the results.  By calling StartPartnerAvailabilitySearch, you authorize Amazon Web Services to share the address, Amazon Web Services Region, and bandwidth in your request with the partners that Amazon Web Services queries for availability. You certify that you have the authority to share this information. Providing the partner with your information might involve transferring it to another country or region",
+      options: [
+        {
+          name: "--address",
+          description: "The Address to search for partner connectivity",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--bandwidth",
+          description:
+            "Limit results to partners that offer this bandwidth, for example 1Gbps",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service returns the result of the original request and does not start a new search",
           args: {
             name: "string",
           },
@@ -642,12 +810,13 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "tag-resource",
-      description: "Add new tags to the specified resource",
+      description:
+        "Add new tags to the specified resource. Currently this only supports Connection resources",
       options: [
         {
           name: "--arn",
           description:
-            "The ARN of the resource that should receive the new tags",
+            "The ARN of the resource that should receive the new tags. Currently this must be an ARN for a Connection resource",
           args: {
             name: "string",
           },
@@ -688,12 +857,13 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "untag-resource",
-      description: "Removes tags from the specified resource",
+      description:
+        "Removes tags from the specified resource. Currently this only supports Connection resources",
       options: [
         {
           name: "--arn",
           description:
-            "The ARN of the resource from which the specified tags should be removed",
+            "The ARN of the resource from which the specified tags should be removed. Currently this must be an ARN for a Connection resource",
           args: {
             name: "string",
           },

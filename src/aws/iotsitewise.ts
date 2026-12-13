@@ -1877,6 +1877,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--artifacts-persistence-configuration",
+          description:
+            "Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--computations",
           description:
             "The list of compute nodes that form the pipeline DAG. Each compute node references a task and can declare dependencies on other nodes",
@@ -2820,6 +2828,60 @@ const completionSpec: Fig.Spec = {
         {
           name: "--pipeline-name",
           description: "The name of the pipeline to delete",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "delete-pipeline-execution-artifacts",
+      description:
+        "Deletes the retained artifacts of a FAILED pipeline execution before their retention period ends, including the shared storage that its compute nodes used. The pipeline execution remains FAILED, but it can no longer be re-driven once deletion begins. This operation is asynchronous: it returns DELETING while the retained artifacts are being deleted and DELETED once they are deleted. This operation is idempotent: calling it when retained artifacts are already DELETING or DELETED returns success with the current status. Calling it on an execution that is not FAILED returns a conflict error. Use DescribePipelineExecution to check the deletion status",
+      options: [
+        {
+          name: "--workspace-name",
+          description: "The name of the workspace",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--pipeline-name",
+          description: "The name of the pipeline",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--pipeline-execution-id",
+          description:
+            "The unique identifier of the failed pipeline execution whose retained artifacts to delete",
           args: {
             name: "string",
           },
@@ -4116,7 +4178,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "describe-pipeline-execution",
       description:
-        "Retrieves detailed information about a specific pipeline execution, including the overall execution status and the status of each individual compute node. Use this operation to monitor execution progress and inspect per-node results, environment variables, and error details",
+        "Retrieves detailed information about a specific pipeline execution, including the overall execution status and the status of each individual compute node. Use this operation to monitor execution progress and inspect per-node results, environment variables, error details, and the lifecycle of retained execution artifacts",
       options: [
         {
           name: "--workspace-name",
@@ -8926,6 +8988,76 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "redrive-pipeline-execution",
+      description:
+        "Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline execution. Compute nodes that succeeded are not re-run, and compute nodes that were blocked by a failure run after their parents succeed. The execution keeps its inputs. When computeNodeNames is omitted, every compute node that is FAILED at the time of the call is re-run. When computeNodeNames is provided, only the named compute nodes are re-run. In both cases the pipeline execution can be FAILED or RUNNING. A FAILED pipeline execution can be re-driven only while its retained artifacts have not expired or been deleted. Calling it on an execution in any state other than FAILED or RUNNING returns a conflict error. Calling it on a FAILED execution whose retained artifacts have expired, are being deleted or have been deleted returns a conflict error. Calling it when no compute node is FAILED, or when a named compute node is not FAILED (for example, because it is already being re-run), returns a conflict error. This operation is asynchronous; use DescribePipelineExecution to see the execution status",
+      options: [
+        {
+          name: "--workspace-name",
+          description: "The name of the workspace",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--pipeline-name",
+          description: "The name of the pipeline",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--pipeline-execution-id",
+          description:
+            "The unique identifier of the pipeline execution to re-drive",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--compute-node-names",
+          description:
+            "The names of the failed compute nodes to re-run. When omitted, every compute node that is FAILED at the time of the call is re-run",
+          args: {
+            name: "list",
+          },
+        },
+        {
+          name: "--client-token",
+          description:
+            "A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "start-pipeline-execution",
       description:
         "Starts execution of a pipeline in the specified workspace. Each compute node runs according to the DAG dependency order defined in the pipeline. Nodes without dependencies start immediately, while dependent nodes wait for all upstream nodes to complete successfully. You can provide runtime environment variable overrides that take the highest priority in the environment variable hierarchy, without modifying the pipeline definition",
@@ -8966,6 +9098,14 @@ const completionSpec: Fig.Spec = {
             "Scheduling priority for the execution. Lower values indicate higher priority. Defaults to 2 when not specified",
           args: {
             name: "integer",
+          },
+        },
+        {
+          name: "--execution-artifacts-persistence-configuration-overrides",
+          description:
+            "Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -10045,6 +10185,14 @@ const completionSpec: Fig.Spec = {
             "Updated environment variables shared across all compute nodes",
           args: {
             name: "map",
+          },
+        },
+        {
+          name: "--artifacts-persistence-configuration",
+          description:
+            "Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved",
+          args: {
+            name: "structure",
           },
         },
         {

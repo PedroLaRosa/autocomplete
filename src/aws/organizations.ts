@@ -6,12 +6,20 @@ const completionSpec: Fig.Spec = {
     {
       name: "accept-handshake",
       description:
-        "Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted.  Only the management account can accept the following handshakes:   Enable all features final confirmation (APPROVE_ALL_FEATURES)   Billing transfer (TRANSFER_RESPONSIBILITY)   For more information, see Enabling all features and Responding to a billing transfer invitation in the Organizations User Guide.  Only a member account can accept the following handshakes:   Invitation to join (INVITE)   Approve all features request (ENABLE_ALL_FEATURES)   For more information, see Responding to invitations and Enabling all features in the Organizations User Guide. When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an AccountJoinedOrganization event is logged with joinedMethod:INVITED and joinedTime fields. If the account departed one organization and joined another, both an AccountDepartedOrganization event with departureMethod:LEFT and departureTime and an AccountJoinedOrganization event with joinedMethod:INVITED and joinedTime are logged in their respective management accounts. When a billing transfer (TRANSFER_RESPONSIBILITY) handshake is accepted, Organizations publishes a ResponsibilityTransferAccepted service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see Example log entries: AcceptResponsibilityTransfer in the Organizations User Guide",
+        "Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted.  Only the management account can accept the following handshakes:   Enable all features final confirmation (APPROVE_ALL_FEATURES)   Billing transfer (TRANSFER_RESPONSIBILITY)   For more information, see Enabling all features and Responding to a billing transfer invitation in the Organizations User Guide.  Only a member account can accept the following handshakes:   Invitation to join (INVITE)   Approve all features request (ENABLE_ALL_FEATURES)   For more information, see Responding to invitations and Enabling all features in the Organizations User Guide. Some invitation handshakes require a one-time passcode to join an organization. For these invitations, the handshake's Resources includes a VERIFICATION_METHOD entry with the value ONE_TIME_PASSCODE, and we send a one-time passcode to the primary email address of the invited account. To accept the invitation, specify the passcode in the OneTimePasscode parameter. A passcode is valid for 15 minutes. To get a new passcode, call ResendOneTimePasscode. When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an AccountJoinedOrganization event is logged with joinedMethod:INVITED and joinedTime fields. If the account departed one organization and joined another, both an AccountDepartedOrganization event with departureMethod:LEFT and departureTime and an AccountJoinedOrganization event with joinedMethod:INVITED and joinedTime are logged in their respective management accounts. When a billing transfer (TRANSFER_RESPONSIBILITY) handshake is accepted, Organizations publishes a ResponsibilityTransferAccepted service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see Example log entries: AcceptResponsibilityTransfer in the Organizations User Guide",
       options: [
         {
           name: "--handshake-id",
           description:
             'ID for the handshake that you want to accept. The regex pattern for handshake ID string requires "h-" followed by from 8 to 32 lowercase letters or digits',
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--one-time-passcode",
+          description:
+            "The one-time passcode that we sent to the primary email address of the invited account. Required only when the handshake's Resources includes a VERIFICATION_METHOD entry with the value ONE_TIME_PASSCODE. If you requested a new passcode, specify the most recent one. If you specify this parameter for a handshake that doesn't require a passcode, the operation fails with ConstraintViolationException and the reason ONE_TIME_PASSCODE_NOT_APPLICABLE",
           args: {
             name: "string",
           },
@@ -3327,6 +3335,46 @@ const completionSpec: Fig.Spec = {
           name: "--account-id",
           description:
             "ID for the member account that you want to remove from the organization. The regex pattern for an account ID string requires exactly 12 digits",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "resend-one-time-passcode",
+      description:
+        "Sends a new one-time passcode for a resource that requires one. We send the passcode to the primary email address of the account. The new passcode replaces the previous one, which no longer works. The new passcode is valid for 15 minutes. You can request up to three new passcodes for each resource. If you request one too soon after the previous one was sent, the operation fails with OneTimePasscodeResendCooldownException, which tells you when you can request the next passcode. Only the account that receives the one-time passcode can call this operation",
+      options: [
+        {
+          name: "--resource-id",
+          description:
+            'The ID of the resource that you want a new one-time passcode for, such as a handshake that requires one. The regex pattern for handshake ID string requires "h-" followed by from 8 to 32 lowercase letters or digits',
           args: {
             name: "string",
           },

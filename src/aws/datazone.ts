@@ -3070,6 +3070,21 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--subscribed-principal",
+          description: "The principal to which the subscription grant is given",
+          args: {
+            name: "structure",
+          },
+        },
+        {
+          name: "--subscribed-location",
+          description:
+            "The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
@@ -3158,6 +3173,14 @@ const completionSpec: Fig.Spec = {
           description: "The asset scopes of the subscription request",
           args: {
             name: "list",
+          },
+        },
+        {
+          name: "--default-subscribed-location",
+          description:
+            "The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource",
+          args: {
+            name: "structure",
           },
         },
         {
@@ -10238,6 +10261,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--requester-id",
+          description:
+            "The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group",
+          args: {
+            name: "string",
+          },
+        },
+        {
           name: "--sort-by",
           description:
             "Specifies the way of sorting the results of this action",
@@ -10381,6 +10412,14 @@ const completionSpec: Fig.Spec = {
         {
           name: "--owning-group-id",
           description: "The ID of the owning group",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--requester-id",
+          description:
+            "The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group",
           args: {
             name: "string",
           },
@@ -10642,6 +10681,14 @@ const completionSpec: Fig.Spec = {
           name: "--approver-project-id",
           description:
             "The identifier of the project for the subscription's approver",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--requester-id",
+          description:
+            "The identifier of the user who submitted the originating subscription request. Use this parameter to list subscriptions that the caller submitted, either for themselves or on behalf of a group",
           args: {
             name: "string",
           },
