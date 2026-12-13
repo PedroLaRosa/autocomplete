@@ -91,6 +91,11 @@ const optFormat: Fig.Option = {
   },
 };
 
+const optHelp: Fig.Option = {
+  name: "--help",
+  description: "Display detailed help",
+};
+
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
@@ -9198,6 +9203,82 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "locations",
+      description: "Manage Location resources",
+      subcommands: [
+        {
+          name: "describe",
+          description: "Describe a location",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "LOCATION",
+            description:
+              "ID of the location or fully qualified identifier for the location",
+          },
+        },
+        {
+          name: "list",
+          description: "List locations",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            optLimit,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        optHelp,
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
       name: "odb-networks",
       description: "Manage Odb Network resources",
       subcommands: [
@@ -9236,13 +9317,19 @@ const completionSpec: Fig.Spec = {
             {
               name: "--psc-interface-config-network-attachment",
               description:
-                "The resource name of the Network Attachment that Oracledatabase@Google Cloud will use to establish private connectivity to the database via a Private Service Connect Interface (PSC-I). Format: projects/{project}/regions/{region}/networkAttachments/{network_attachment}",
+                "ID of the networkAttachment or fully qualified identifier for the networkAttachment",
+              priority: 100,
               args: {
                 name: "PSC_INTERFACE_CONFIG_NETWORK_ATTACHMENT",
                 description: "String",
               },
             },
             optQuiet,
+            {
+              name: "--region",
+              description: "The region id of the networkAttachment resource",
+              args: { name: "REGION", description: "String" },
+            },
             optRequestId,
             optTraceToken,
             optUserOutputEnabled,
@@ -9494,6 +9581,42 @@ const completionSpec: Fig.Spec = {
                 optVerbosity,
               ],
             },
+            {
+              name: "update",
+              description: "Update labels of an OdbDnsZone",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optAsync,
+                optBillingProject,
+                optClearLabels,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                optHelp,
+                optImpersonateServiceAccount,
+                optLabels2,
+                optLocation12,
+                optLogHttp,
+                optNoAsync,
+                optNoClearLabels,
+                optOdbNetwork3,
+                optProject,
+                optQuiet,
+                optRemoveLabels,
+                optRequestId,
+                optTraceToken,
+                optUpdateLabels,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "ODB_DNS_ZONE",
+                description:
+                  "ID of the odbDnsZone or fully qualified identifier for the odbDnsZone",
+              },
+            },
           ],
           options: [
             optAccessTokenFile,
@@ -9742,6 +9865,11 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optClearLabels,
             {
+              name: "--clear-psc-interface-config-network-attachment",
+              description:
+                "Clear psc_interface_config_network_attachment value and set to null",
+            },
+            {
               name: "--clear-service-connectivity-config",
               description:
                 "Set odbNetwork.serviceConnectivityConfig back to default value",
@@ -9761,6 +9889,12 @@ const completionSpec: Fig.Spec = {
             optNoAsync,
             optNoClearLabels,
             {
+              name: "--no-clear-psc-interface-config-network-attachment",
+              description:
+                "Clear psc_interface_config_network_attachment value and set to null",
+              hidden: true,
+            },
+            {
               name: "--no-clear-service-connectivity-config",
               description:
                 "Set odbNetwork.serviceConnectivityConfig back to default value",
@@ -9770,13 +9904,19 @@ const completionSpec: Fig.Spec = {
             {
               name: "--psc-interface-config-network-attachment",
               description:
-                "The resource name of the Network Attachment that Oracledatabase@Google Cloud will use to establish private connectivity to the database via a Private Service Connect Interface (PSC-I). Format: projects/{project}/regions/{region}/networkAttachments/{network_attachment}",
+                "ID of the networkAttachment or fully qualified identifier for the networkAttachment",
+              priority: 100,
               args: {
                 name: "PSC_INTERFACE_CONFIG_NETWORK_ATTACHMENT",
                 description: "String",
               },
             },
             optQuiet,
+            {
+              name: "--region",
+              description: "The region id of the networkAttachment resource",
+              args: { name: "REGION", description: "String" },
+            },
             optRemoveLabels,
             optRequestId,
             optTraceToken,

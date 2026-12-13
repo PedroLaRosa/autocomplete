@@ -308,6 +308,12 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optConfiguration,
             {
+              name: "--console-base-url",
+              description:
+                "Cloud Console Base URL to be used for workstations in this cluster",
+              args: { name: "CONSOLE_BASE_URL", description: "String" },
+            },
+            {
               name: "--domain",
               description: "Domain used by Workstations for HTTP ingress",
               args: {
@@ -532,6 +538,12 @@ const completionSpec: Fig.Spec = {
             },
             optConfiguration,
             {
+              name: "--console-base-url",
+              description:
+                "Cloud Console Base URL to be used for workstations in this cluster",
+              args: { name: "CONSOLE_BASE_URL", description: "String" },
+            },
+            {
               name: "--display-name",
               description: "Human-readable name for this workstation cluster",
               args: {
@@ -678,6 +690,12 @@ const completionSpec: Fig.Spec = {
             },
             optAsync,
             optBillingProject,
+            {
+              name: "--boost-config",
+              description:
+                "Boost Configuration(s) that workstations running with this configuration can boost up to. This includes id (required), machine-type, accelerator-type, accelerator-count, pool-size, boot-disk-size, enable-nested-virtualization, and enable-automatic-failover",
+              args: { name: "BOOST_CONFIG", description: "Dict" },
+            },
             {
               name: "--boot-disk-size",
               description: "Size of the boot disk in GB",
@@ -1387,6 +1405,12 @@ const completionSpec: Fig.Spec = {
             },
             optAsync,
             optBillingProject,
+            {
+              name: "--boost-config",
+              description:
+                "Boost Configuration(s) that workstations running with this configuration can boost up to. This includes id (required), machine-type, accelerator-type, accelerator-count, pool-size, boot-disk-size, enable-nested-virtualization, and enable-automatic-failover",
+              args: { name: "BOOST_CONFIG", description: "Dict" },
+            },
             {
               name: "--boot-disk-size",
               description: "Size of the boot disk in GB",
@@ -2236,6 +2260,12 @@ const completionSpec: Fig.Spec = {
         optAccount,
         optAsync,
         optBillingProject,
+        {
+          name: "--boost",
+          description:
+            "Id of a boost configuration to start a workstations with",
+          args: { name: "BOOST", description: "String" },
+        },
         optCluster2,
         optConfig,
         optConfiguration,

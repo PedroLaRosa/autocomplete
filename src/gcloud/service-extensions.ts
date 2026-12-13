@@ -1105,6 +1105,28 @@ const completionSpec: Fig.Spec = {
             },
             optImpersonateServiceAccount,
             {
+              name: "--kms-key-name",
+              description:
+                "ID of the key or fully qualified identifier for the key",
+              priority: 100,
+              args: { name: "KMS_KEY_NAME", description: "String" },
+            },
+            {
+              name: "--kms-keyring",
+              description: "The KMS keyring of the key",
+              args: { name: "KMS_KEYRING", description: "String" },
+            },
+            {
+              name: "--kms-location",
+              description: "The Google Cloud location for the key",
+              args: { name: "KMS_LOCATION", description: "String" },
+            },
+            {
+              name: "--kms-project",
+              description: "The Google Cloud project for the key",
+              args: { name: "KMS_PROJECT", description: "String" },
+            },
+            {
               name: "--labels",
               description: "List of label KEY=VALUE pairs to add",
               isRepeatable: true,
@@ -1301,6 +1323,28 @@ const completionSpec: Fig.Spec = {
               },
             },
             optImpersonateServiceAccount,
+            {
+              name: "--kms-key-name",
+              description:
+                "ID of the key or fully qualified identifier for the key",
+              priority: 100,
+              args: { name: "KMS_KEY_NAME", description: "String" },
+            },
+            {
+              name: "--kms-keyring",
+              description: "The KMS keyring of the key",
+              args: { name: "KMS_KEYRING", description: "String" },
+            },
+            {
+              name: "--kms-location",
+              description: "The Google Cloud location for the key",
+              args: { name: "KMS_LOCATION", description: "String" },
+            },
+            {
+              name: "--kms-project",
+              description: "The Google Cloud project for the key",
+              args: { name: "KMS_PROJECT", description: "String" },
+            },
             {
               name: "--labels",
               description: "List of label KEY=VALUE pairs to add",

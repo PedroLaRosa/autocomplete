@@ -4983,12 +4983,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "installed-apps",
           description: "Create and manage Workforce Pool Installed Apps",
-          hidden: true,
+
           subcommands: [
             {
               name: "create",
               description: "Create a workforce pool installed app",
-              hidden: true,
+
               options: [
                 optAccessTokenFile,
                 optAccount,
@@ -5060,7 +5060,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "delete",
               description: "Delete a workforce pool installed app",
-              hidden: true,
+
               options: [
                 optAccessTokenFile,
                 optAccount,
@@ -5092,7 +5092,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "describe",
               description: "Describe a workforce pool installed app",
-              hidden: true,
+
               options: [
                 optAccessTokenFile,
                 optAccount,
@@ -5124,7 +5124,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "list",
               description: "List workforce pool installed apps",
-              hidden: true,
+
               options: [
                 optAccessTokenFile,
                 optAccount,
@@ -5166,7 +5166,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "undelete",
               description: "Undelete a workforce pool installed app",
-              hidden: true,
+
               options: [
                 optAccessTokenFile,
                 optAccount,
@@ -5198,7 +5198,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "update",
               description: "Update a workforce pool installed app",
-              hidden: true,
+
               options: [
                 optAccessTokenFile,
                 optAccount,

@@ -67,55 +67,51 @@ const optCryptoKey: Fig.Option = {
   },
 };
 
+const optEndpointMode: Fig.Option = {
+  name: "--endpoint-mode",
+  description:
+    "Specifies endpoint mode for a given command. Regional endpoints provide enhanced data residency and reliability by ensuring your request is handled entirely within the specified Google Cloud region. This differs from global endpoints, which may process parts of the request outside the target region. Overrides the default *regional/endpoint_mode* property value for this command invocation. _ENDPOINT_MODE_ must be one of:",
+  args: {
+    name: "ENDPOINT_MODE",
+    description: "String",
+    suggestions: ["global", "regional", "regional-preferred"],
+  },
+};
+
 const optEventAttributes: Fig.Option = {
   name: "--event-attributes",
   description:
-    "Event attributes. The event attributes of a published event.This flag can be repeated to add more attributes",
+    "Event attributes of the published event. This flag can be repeated to add more attributes",
   isRepeatable: true,
-  args: {
-    name: "ATTRIBUTE=VALUE",
-    description: "Dict",
-  },
+  args: { name: "ATTRIBUTE=VALUE", description: "Dict" },
 };
 
 const optEventData: Fig.Option = {
   name: "--event-data",
-  description: "An event data. The event data of a published event",
+  description: "Event data of the published event",
   priority: 100,
-  args: {
-    name: "EVENT_DATA",
-    description: "String",
-  },
+  args: { name: "EVENT_DATA", description: "String" },
 };
 
 const optEventId: Fig.Option = {
   name: "--event-id",
-  description: "An event id. The id of a published event",
+  description: "ID of the published event",
   priority: 100,
-  args: {
-    name: "EVENT_ID",
-    description: "String",
-  },
+  args: { name: "EVENT_ID", description: "String" },
 };
 
 const optEventSource: Fig.Option = {
   name: "--event-source",
-  description: "An event source. The event source of a published event",
+  description: "Event source of the published event",
   priority: 100,
-  args: {
-    name: "EVENT_SOURCE",
-    description: "String",
-  },
+  args: { name: "EVENT_SOURCE", description: "String" },
 };
 
 const optEventType: Fig.Option = {
   name: "--event-type",
-  description: "An event type. The event type of a published event",
+  description: "Event type of the published event",
   priority: 100,
-  args: {
-    name: "EVENT_TYPE",
-    description: "String",
-  },
+  args: { name: "EVENT_TYPE", description: "String" },
 };
 
 const optFilter: Fig.Option = {
@@ -157,6 +153,11 @@ const optFormat: Fig.Option = {
     name: "FORMAT",
     description: "String",
   },
+};
+
+const optHelp: Fig.Option = {
+  name: "--help",
+  description: "Display detailed help",
 };
 
 const optImpersonateServiceAccount: Fig.Option = {
@@ -992,6 +993,156 @@ const completionSpec: Fig.Spec = {
           name: "--help",
           description: "Display detailed help",
         },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "default-message-bus",
+      description: "Manage the Eventarc default message bus",
+      hidden: true,
+      subcommands: [
+        {
+          name: "describe",
+          description: "Describe the Eventarc default message bus",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "publish",
+          description: "Publish an event to the Eventarc default message bus",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            {
+              name: "--avro-message",
+              description:
+                "Base64-encoded Avro message to publish to the message bus",
+              args: { name: "AVRO_MESSAGE" },
+            },
+            optBillingProject,
+            optConfiguration,
+            optEndpointMode,
+            optEventAttributes,
+            optEventData,
+            optEventId,
+            optEventSource,
+            optEventType,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            {
+              name: "--json-message",
+              description: "JSON message to publish to the message bus",
+              args: { name: "JSON_MESSAGE", description: "String" },
+            },
+            optLocation,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update the Eventarc default message bus",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            {
+              name: "--clear-crypto-key",
+              description:
+                "Remove the previously configured crypto key. The default message bus will continue to be encrypted using Google-managed keys",
+            },
+            optClearLabels,
+            optConfiguration,
+            optCryptoKey,
+            optEndpointMode,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            optLocation,
+            optLogHttp,
+            {
+              name: "--logging-config",
+              description:
+                "Logging config of the default message bus. _LOGGING_CONFIG_ must be one of: *NONE*, *DEBUG*, *INFO*, *NOTICE*, *WARNING*, *ERROR*, *CRITICAL*, *ALERT*, *EMERGENCY*",
+              args: {
+                name: "LOGGING_CONFIG",
+                description: "String",
+                suggestions: [
+                  "NONE",
+                  "DEBUG",
+                  "INFO",
+                  "NOTICE",
+                  "WARNING",
+                  "ERROR",
+                  "CRITICAL",
+                  "ALERT",
+                  "EMERGENCY",
+                ],
+              },
+            },
+            optNoAsync,
+            {
+              name: "--no-clear-crypto-key",
+              description:
+                "Remove the previously configured crypto key. The default message bus will continue to be encrypted using Google-managed keys",
+              hidden: true,
+            },
+            optNoClearLabels,
+            optProject,
+            optQuiet,
+            optRemoveLabels,
+            optTraceToken,
+            optUpdateLabels,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        optHelp,
         optImpersonateServiceAccount,
         optLogHttp,
         optProject,
@@ -1946,11 +2097,9 @@ const completionSpec: Fig.Spec = {
             optAccount,
             {
               name: "--avro-message",
-              description: "An Avro message to publish to the message bus",
-              args: {
-                name: "AVRO_MESSAGE",
-                description: "String",
-              },
+              description:
+                "Base64-encoded Avro message to publish to the message bus",
+              args: { name: "AVRO_MESSAGE", description: "String" },
             },
             optBillingProject,
             optConfiguration,
@@ -1989,11 +2138,8 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             {
               name: "--json-message",
-              description: "A JSON message to publish to the message bus",
-              args: {
-                name: "JSON_MESSAGE",
-                description: "String",
-              },
+              description: "JSON message to publish to the message bus",
+              args: { name: "JSON_MESSAGE", description: "String" },
             },
             optLocation6,
             optLogHttp,
@@ -2586,6 +2732,12 @@ const completionSpec: Fig.Spec = {
             optAsync,
             optBillingProject,
             {
+              name: "--cel-match",
+              description: "CEL filter expression for the trigger",
+              hidden: true,
+              args: { name: "CEL_MATCH", description: "String" },
+            },
+            {
               name: "--channel",
               description:
                 "ID of the channel or fully qualified identifier for the channel",
@@ -2596,6 +2748,13 @@ const completionSpec: Fig.Spec = {
               },
             },
             optConfiguration,
+            {
+              name: "--crypto-key",
+              description:
+                "Fully qualified name of the crypto key to use for customer-managed encryption. If this is unspecified, Google-managed keys will be used for encryption",
+              hidden: true,
+              args: { name: "CRYPTO_KEY", description: "String" },
+            },
             {
               name: "--destination-function",
               description:
@@ -2781,6 +2940,21 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--message-bus",
+              description:
+                "Message bus resource to attach trigger to. Accepts `defaultMessageBus`, a message bus ID, `messageBuses/ID`, or a fully qualified resource name",
+              hidden: true,
+              priority: 100,
+              args: { name: "MESSAGE_BUS", description: "String" },
+            },
+            {
+              name: "--message-bus-project",
+              description:
+                "Project ID containing the message bus. Defaults to the trigger project. Cannot be specified when `--message-bus` is a fully qualified resource name",
+              hidden: true,
+              args: { name: "MESSAGE_BUS_PROJECT", description: "String" },
+            },
+            {
               name: "--network-attachment",
               description:
                 "The network attachment associated with the trigger that allows access to the destination VPC",
@@ -2924,6 +3098,18 @@ const completionSpec: Fig.Spec = {
             optAsync,
             optBillingProject,
             {
+              name: "--cel-match",
+              description: "CEL filter expression for the trigger",
+              hidden: true,
+              args: { name: "CEL_MATCH", description: "String" },
+            },
+            {
+              name: "--clear-crypto-key",
+              description:
+                "Remove the previously configured crypto key. The trigger will continue to be encrypted using Google-managed keys",
+              hidden: true,
+            },
+            {
               name: "--clear-destination-gke-path",
               description:
                 "Clear the relative path on the destination GKE service to which the events for the trigger should be sent",
@@ -2945,6 +3131,13 @@ const completionSpec: Fig.Spec = {
                 "Clear the IAM service account associated with the trigger",
             },
             optConfiguration,
+            {
+              name: "--crypto-key",
+              description:
+                "Fully qualified name of the crypto key to use for customer-managed encryption. If this is unspecified, Google-managed keys will be used for encryption",
+              hidden: true,
+              args: { name: "CRYPTO_KEY", description: "String" },
+            },
             {
               name: "--destination-function",
               description:
@@ -2989,6 +3182,16 @@ const completionSpec: Fig.Spec = {
                 "Name of the destination GKE service that receives the events for the trigger",
               args: {
                 name: "DESTINATION_GKE_SERVICE",
+                description: "String",
+              },
+            },
+            {
+              name: "--destination-http-endpoint-uri",
+              description:
+                "URI that the destination HTTP Endpoint is connecting to",
+              hidden: true,
+              args: {
+                name: "DESTINATION_HTTP_ENDPOINT_URI",
                 description: "String",
               },
             },
@@ -3096,6 +3299,12 @@ const completionSpec: Fig.Spec = {
               },
             },
             optNoAsync,
+            {
+              name: "--no-clear-crypto-key",
+              description:
+                "Remove the previously configured crypto key. The trigger will continue to be encrypted using Google-managed keys",
+              hidden: true,
+            },
             {
               name: "--no-clear-destination-gke-path",
               description:

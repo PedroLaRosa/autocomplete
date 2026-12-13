@@ -268,6 +268,13 @@ const completionSpec: Fig.Spec = {
                 description: "String",
               },
             },
+            {
+              name: "-z",
+              description:
+                "The name of the managed-zone the DNSKEY record belongs to",
+              hidden: true,
+              args: { name: "Z", description: "String" },
+            },
           ],
           args: {
             name: "KEY-ID",
@@ -307,6 +314,13 @@ const completionSpec: Fig.Spec = {
                 name: "ZONE",
                 description: "String",
               },
+            },
+            {
+              name: "-z",
+              description:
+                "The name of the managed-zone you want to list DNSKEY records for",
+              hidden: true,
+              args: { name: "Z", description: "String" },
             },
           ],
         },

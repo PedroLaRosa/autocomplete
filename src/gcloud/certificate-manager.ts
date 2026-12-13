@@ -101,6 +101,11 @@ const optFormat: Fig.Option = {
   },
 };
 
+const optHelp: Fig.Option = {
+  name: "--help",
+  description: "Display detailed help",
+};
+
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
@@ -1515,6 +1520,124 @@ const completionSpec: Fig.Spec = {
           name: "--help",
           description: "Display detailed help",
         },
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
+      name: "observed-certificates",
+      description:
+        "Inspect observed certificates monitored across your Google Cloud projects",
+      hidden: true,
+      subcommands: [
+        {
+          name: "describe",
+          description: "Describe an observed certificate",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            {
+              name: "--location",
+              description:
+                "The location id of the observedCertificate resource",
+              args: { name: "LOCATION", description: "String" },
+            },
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--view",
+              description:
+                "View of the ObservedCertificate in the response. _VIEW_ must be (only one value is supported):",
+              args: {
+                name: "VIEW",
+                suggestions: [
+                  "certificate-view-basic",
+                  "certificate-view-full",
+                ],
+              },
+            },
+          ],
+          args: {
+            name: "OBSERVED_CERTIFICATE",
+            description:
+              "ID of the observedCertificate or fully qualified identifier for the observedCertificate",
+          },
+        },
+        {
+          name: "list",
+          description:
+            "List observed certificates within a project and location",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            optLimit,
+            {
+              name: "--location",
+              description:
+                "ID of the location or fully qualified identifier for the location",
+              priority: 100,
+              args: { name: "LOCATION", description: "String" },
+            },
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+            {
+              name: "--view",
+              description:
+                "View of the ObservedCertificates in the response. _VIEW_ must be (only one value is supported):",
+              args: {
+                name: "VIEW",
+                suggestions: [
+                  "certificate-view-basic",
+                  "certificate-view-full",
+                ],
+              },
+            },
+          ],
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        optHelp,
         optImpersonateServiceAccount,
         optLogHttp,
         optProject,

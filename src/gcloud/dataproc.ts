@@ -1802,6 +1802,7 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optUserWorkloadAuthenticationType,
             optVerbosity,
+            optVersion,
           ],
         },
         {
@@ -4146,11 +4147,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--base-version",
               description:
-                "Predefined base environment version to build upon (for example, `1.0`)",
-              args: {
-                name: "BASE_VERSION",
-                description: "String",
-              },
+                "Predefined base environment version to build upon (for example, `3.0`)",
+              args: { name: "BASE_VERSION", description: "String" },
             },
             optBillingProject,
             optConfiguration,
@@ -4174,6 +4172,12 @@ const completionSpec: Fig.Spec = {
             optLabels,
             optLocation,
             optLogHttp,
+            {
+              name: "--network-tags",
+              description:
+                "Comma-separated list of Compute Engine network tags to attach to the VM instances that run the environment build workload, for applying firewall rules and network routing",
+              args: { name: "TAG", description: "List" },
+            },
             optNoAsync2,
             optProject,
             {
@@ -4196,6 +4200,18 @@ const completionSpec: Fig.Spec = {
               },
             },
             optQuiet,
+            {
+              name: "--service-account",
+              description:
+                "IAM service account used to run the environment build workload (for example, to pull packages from private Artifact Registry repositories). Specify either a service account email (`ACCOUNT@PROJECT.iam.gserviceaccount.com`) or full resource name (`projects/PROJECT/serviceAccounts/EMAIL`). If not specified, the environment build runs using the Dataproc Environment Build Service Agent for the project",
+              args: { name: "SERVICE_ACCOUNT", description: "String" },
+            },
+            {
+              name: "--subnetwork",
+              description:
+                "VPC subnetwork in which the environment build workload runs. Must be in the same region as the environment. Specify either a subnetwork ID (for example, `my-subnetwork`), which resolves in the project and region of the environment, or a full resource name (`projects/PROJECT/regions/REGION/subnetworks/SUBNETWORK`). If not specified, Dataproc attempts to use the default subnetwork in the project and region of the environment",
+              args: { name: "SUBNETWORK", description: "String" },
+            },
             optTimeout,
             optTraceToken,
             optUserOutputEnabled,
@@ -4218,6 +4234,12 @@ const completionSpec: Fig.Spec = {
             optBillingProject,
             optConfiguration,
             optEndpointMode,
+            {
+              name: "--etag",
+              description:
+                "Current etag of the environment. If specified, the request is performed only if the etag matches the current etag of the environment, avoiding race conditions with concurrent updates",
+              args: { name: "ETAG", description: "String" },
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4574,14 +4596,16 @@ const completionSpec: Fig.Spec = {
             {
               name: "--base-version",
               description:
-                "Predefined base environment version to build upon (for example, `1.0`)",
-              args: {
-                name: "BASE_VERSION",
-                description: "String",
-              },
+                "Predefined base environment version to build upon (for example, `3.0`)",
+              args: { name: "BASE_VERSION", description: "String" },
             },
             optBillingProject,
             optClearLabels,
+            {
+              name: "--clear-network-tags",
+              description:
+                "Clear all Compute Engine network tags from the environment",
+            },
             {
               name: "--clear-python-packages",
               description: "Clear all Python packages from the environment",
@@ -4590,6 +4614,16 @@ const completionSpec: Fig.Spec = {
               name: "--clear-python-packages-repository",
               description:
                 "Remove the custom package repository from the environment, so that the Python packages are downloaded from the public PyPI index",
+            },
+            {
+              name: "--clear-service-account",
+              description:
+                "Remove the custom IAM service account from the environment, so that the environment build runs using the Dataproc Environment Build Service Agent for the project",
+            },
+            {
+              name: "--clear-subnetwork",
+              description:
+                "Remove the custom VPC subnetwork from the environment, so that Dataproc attempts to use the default subnetwork in the project and region of the environment",
             },
             optConfiguration,
             {
@@ -4601,6 +4635,12 @@ const completionSpec: Fig.Spec = {
               },
             },
             optEndpointMode,
+            {
+              name: "--etag",
+              description:
+                "Current etag of the environment. If specified, the request is performed only if the etag matches the current etag of the environment, avoiding race conditions with concurrent updates",
+              args: { name: "ETAG", description: "String" },
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -4611,8 +4651,20 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation,
             optLogHttp,
+            {
+              name: "--network-tags",
+              description:
+                "Comma-separated list of Compute Engine network tags to attach to the VM instances that run the environment build workload, for applying firewall rules and network routing. The specified tags replace the existing network tags",
+              args: { name: "TAG", description: "List" },
+            },
             optNoAsync2,
             optNoClearLabels,
+            {
+              name: "--no-clear-network-tags",
+              description:
+                "Clear all Compute Engine network tags from the environment",
+              hidden: true,
+            },
             {
               name: "--no-clear-python-packages",
               description: "Clear all Python packages from the environment",
@@ -4622,6 +4674,18 @@ const completionSpec: Fig.Spec = {
               name: "--no-clear-python-packages-repository",
               description:
                 "Remove the custom package repository from the environment, so that the Python packages are downloaded from the public PyPI index",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-service-account",
+              description:
+                "Remove the custom IAM service account from the environment, so that the environment build runs using the Dataproc Environment Build Service Agent for the project",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-subnetwork",
+              description:
+                "Remove the custom VPC subnetwork from the environment, so that Dataproc attempts to use the default subnetwork in the project and region of the environment",
               hidden: true,
             },
             optProject,
@@ -4646,6 +4710,18 @@ const completionSpec: Fig.Spec = {
             },
             optQuiet,
             optRemoveLabels,
+            {
+              name: "--service-account",
+              description:
+                "IAM service account used to run the environment build workload (for example, to pull packages from private Artifact Registry repositories). Specify either a service account email (`ACCOUNT@PROJECT.iam.gserviceaccount.com`) or full resource name (`projects/PROJECT/serviceAccounts/EMAIL`). The specified service account replaces the existing one",
+              args: { name: "SERVICE_ACCOUNT", description: "String" },
+            },
+            {
+              name: "--subnetwork",
+              description:
+                "VPC subnetwork in which the environment build workload runs. Must be in the same region as the environment. Specify either a subnetwork ID (for example, `my-subnetwork`), which resolves in the project and region of the environment, or a full resource name (`projects/PROJECT/regions/REGION/subnetworks/SUBNETWORK`). The specified subnetwork replaces the existing one",
+              args: { name: "SUBNETWORK", description: "String" },
+            },
             optTimeout,
             optTraceToken,
             optUpdateLabels,

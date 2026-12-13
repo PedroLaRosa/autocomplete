@@ -634,6 +634,242 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "execute",
+          description: "Execute a resourceless connectivity test",
+          hidden: true,
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            {
+              name: "--bypass-firewall-checks",
+              description: "If set, skips firewall checking",
+            },
+            optConfiguration,
+            {
+              name: "--destination-cloud-sql-instance",
+              description: "Cloud SQL instance URI as the destination endpoint",
+              args: {
+                name: "DESTINATION_CLOUD_SQL_INSTANCE",
+                description: "String",
+              },
+            },
+            {
+              name: "--destination-forwarding-rule",
+              description: "Forwarding rule URI as the destination endpoint",
+              args: {
+                name: "DESTINATION_FORWARDING_RULE",
+                description: "String",
+              },
+            },
+            {
+              name: "--destination-fqdn",
+              description:
+                "Hostname as the destination endpoint. Only applicable for Google Kubernetes Engine",
+              args: { name: "DESTINATION_FQDN", description: "String" },
+            },
+            {
+              name: "--destination-gke-master-cluster",
+              description:
+                "Cluster URI for Google Kubernetes Engine master as the destination endpoint",
+              args: {
+                name: "DESTINATION_GKE_MASTER_CLUSTER",
+                description: "String",
+              },
+            },
+            {
+              name: "--destination-gke-pod",
+              description: "GKE Pod URI as the destination endpoint",
+              args: { name: "DESTINATION_GKE_POD", description: "String" },
+            },
+            {
+              name: "--destination-instance",
+              description:
+                "Compute Engine instance URI as the destination endpoint",
+              args: { name: "DESTINATION_INSTANCE", description: "String" },
+            },
+            {
+              name: "--destination-ip-address",
+              description:
+                "IP address of the destination, which can be an external or internal IP",
+              args: { name: "DESTINATION_IP_ADDRESS", description: "String" },
+            },
+            {
+              name: "--destination-network",
+              description:
+                "VPC network URI for the destination endpoint. Used only when the source is an external IP address endpoint, and the destination is an internal IP address endpoint",
+              args: { name: "DESTINATION_NETWORK", description: "String" },
+            },
+            {
+              name: "--destination-port",
+              description:
+                "IP protocol port of the destination. Only applicable when protocol is TCP or UDP",
+              args: { name: "DESTINATION_PORT", description: "Int" },
+            },
+            {
+              name: "--destination-project",
+              description: "Project ID of the destination endpoint",
+              args: { name: "DESTINATION_PROJECT", description: "String" },
+            },
+            {
+              name: "--destination-redis-cluster",
+              description: "Redis cluster URI as the destination endpoint",
+              args: {
+                name: "DESTINATION_REDIS_CLUSTER",
+                description: "String",
+              },
+            },
+            {
+              name: "--destination-redis-instance",
+              description: "Redis instance URI as the destination endpoint",
+              args: {
+                name: "DESTINATION_REDIS_INSTANCE",
+                description: "String",
+              },
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            { name: "--help", description: "Display detailed help" },
+            optImpersonateServiceAccount,
+            optLogHttp,
+            {
+              name: "--no-bypass-firewall-checks",
+              description: "If set, skips firewall checking",
+              hidden: true,
+            },
+            {
+              name: "--no-round-trip",
+              description:
+                "If set, return traces from the destination to the source are also calculated when the packet reaches the destination",
+              hidden: true,
+            },
+            {
+              name: "--other-projects",
+              description:
+                "IDs of other projects involved in the connectivity test, besides the source and destination projects",
+              args: { name: "OTHER_PROJECTS", description: "List" },
+            },
+            optProject,
+            {
+              name: "--protocol",
+              description:
+                'Type of protocol for the test. When not provided, "TCP" is assumed',
+              args: { name: "PROTOCOL", description: "String" },
+            },
+            optQuiet,
+            {
+              name: "--round-trip",
+              description:
+                "If set, return traces from the destination to the source are also calculated when the packet reaches the destination",
+            },
+            {
+              name: "--source-app-engine-version",
+              description: "App Engine version URI as the source endpoint",
+              args: {
+                name: "SOURCE_APP_ENGINE_VERSION",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-cloud-function",
+              description: "Cloud function URI as the source endpoint",
+              args: { name: "SOURCE_CLOUD_FUNCTION", description: "String" },
+            },
+            {
+              name: "--source-cloud-run-job",
+              description: "Cloud Run job URI as the source endpoint",
+              args: { name: "SOURCE_CLOUD_RUN_JOB", description: "String" },
+            },
+            {
+              name: "--source-cloud-run-revision",
+              description: "Cloud Run revision URI as the source endpoint",
+              args: {
+                name: "SOURCE_CLOUD_RUN_REVISION",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-cloud-sql-instance",
+              description: "Cloud SQL instance URI as the source endpoint",
+              args: {
+                name: "SOURCE_CLOUD_SQL_INSTANCE",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-datastream-private-connection",
+              description:
+                "Datastream private connection URI as the source endpoint",
+              args: {
+                name: "SOURCE_DATASTREAM_PRIVATE_CONNECTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-dms-private-connection",
+              description: "DMS private connection URI as the source endpoint",
+              args: {
+                name: "SOURCE_DMS_PRIVATE_CONNECTION",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-gke-master-cluster",
+              description:
+                "Cluster URI for Google Kubernetes Engine master as the source endpoint",
+              args: {
+                name: "SOURCE_GKE_MASTER_CLUSTER",
+                description: "String",
+              },
+            },
+            {
+              name: "--source-gke-pod",
+              description: "GKE Pod URI as the source endpoint",
+              args: { name: "SOURCE_GKE_POD", description: "String" },
+            },
+            {
+              name: "--source-instance",
+              description: "Compute Engine instance URI as the source endpoint",
+              args: { name: "SOURCE_INSTANCE", description: "String" },
+            },
+            {
+              name: "--source-ip-address",
+              description:
+                "IP address of the source, which can be an external or internal IP",
+              args: { name: "SOURCE_IP_ADDRESS", description: "String" },
+            },
+            {
+              name: "--source-network",
+              description:
+                "VPC network URI for the source endpoint. Used according to the `--source-network-type` flag",
+              args: { name: "SOURCE_NETWORK", description: "String" },
+            },
+            {
+              name: "--source-network-type",
+              description:
+                "Type of the network where the source is located. _SOURCE_NETWORK_TYPE_ must be one of:",
+              args: {
+                name: "SOURCE_NETWORK_TYPE",
+                suggestions: [
+                  "gcp-network",
+                  "internet",
+                  "non-gcp-network",
+                  "unspecified",
+                ],
+              },
+            },
+            {
+              name: "--source-project",
+              description: "Project ID of the source endpoint",
+              args: { name: "SOURCE_PROJECT", description: "String" },
+            },
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
           name: "list",
           description: "List connectivity tests",
           options: [
@@ -1484,6 +1720,16 @@ const completionSpec: Fig.Spec = {
                 optAccessTokenFile,
                 optAccount,
                 optBillingProject,
+                {
+                  name: "--cloud-deployment-type",
+                  description:
+                    "Deployment format of the package. Allowed only for `--monitoring-point-type` values `aws-ec2` (`cloud-formation` or `terraform`), `azure-vm` (`bicep` or `terraform`), and `gce-vm` (`terraform`). If not specified, the default format of the type is used. _CLOUD_DEPLOYMENT_TYPE_ must be one of:",
+                  args: {
+                    name: "CLOUD_DEPLOYMENT_TYPE",
+                    description: "String",
+                    suggestions: ["bicep", "cloud-formation", "terraform"],
+                  },
+                },
                 optConfiguration,
                 {
                   name: "--dns-server-address",
@@ -1531,12 +1777,9 @@ const completionSpec: Fig.Spec = {
                 {
                   name: "--hostname",
                   description:
-                    "The hostname of the Monitoring Point (example: `test-vm`)",
+                    "Hostname of the Monitoring Point (example: `test-vm`). Must contain only ASCII letters, digits, and hyphens. For `--monitoring-point-type=gce-vm`, must also be 1-40 characters long, start with a lowercase letter, end with a lowercase letter or digit, and contain no uppercase letters",
                   priority: 100,
-                  args: {
-                    name: "HOSTNAME",
-                    description: "String",
-                  },
+                  args: { name: "HOSTNAME", description: "String" },
                 },
                 optImpersonateServiceAccount,
                 {

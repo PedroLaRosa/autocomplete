@@ -220,6 +220,12 @@ const completionSpec: Fig.Spec = {
             },
             optQuiet,
             {
+              name: "--report-export-formats",
+              description:
+                "Additional formats in which to export the audit report, in addition to the ODF report. _REPORT_EXPORT_FORMAT_ must be (only one value is supported): *pdf*",
+              args: { name: "REPORT_EXPORT_FORMAT", description: "List" },
+            },
+            {
               name: "--report-format",
               description:
                 "The format in which the audit report should be created. _REPORT_FORMAT_ must be (only one value is supported): *odf*",
@@ -367,6 +373,12 @@ const completionSpec: Fig.Spec = {
               },
             },
             optQuiet,
+            {
+              name: "--report-export-formats",
+              description:
+                "Additional formats in which to export the audit report, in addition to the ODF report. _REPORT_EXPORT_FORMAT_ must be (only one value is supported): *pdf*",
+              args: { name: "REPORT_EXPORT_FORMAT", description: "List" },
+            },
             {
               name: "--report-format",
               description:

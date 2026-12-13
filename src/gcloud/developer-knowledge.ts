@@ -153,12 +153,9 @@ const completionSpec: Fig.Spec = {
         optProject,
         {
           name: "--query",
-          description: "The query to answer",
+          description: "Query to answer. Maximum length is 2,000 characters",
           priority: 100,
-          args: {
-            name: "QUERY",
-            description: "String",
-          },
+          args: { name: "QUERY", description: "String" },
         },
         {
           name: "--query-filter",

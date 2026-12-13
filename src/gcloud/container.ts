@@ -799,12 +799,6 @@ const optEnableGoogleCloudAccess: Fig.Option = {
     "When you enable Google Cloud Access, any public IP addresses owned by Google Cloud can reach the public control plane endpoint of your cluster",
 };
 
-const optEnableGranularNat: Fig.Option = {
-  name: "--enable-granular-nat",
-  description: "Enables Granular NAT for the cluster",
-  hidden: true,
-};
-
 const optEnableGvnic: Fig.Option = {
   name: "--enable-gvnic",
   description:
@@ -1550,8 +1544,7 @@ const optMutation: Fig.Option = {
 const optNetworkSuite: Fig.Option = {
   name: "--network-suite",
   description:
-    "Sets the networking suite tier for the cluster. Choices are 'essentials', 'standard', or 'enterprise'",
-  hidden: true,
+    "Sets the networking suite tier for the cluster. Choices are 'essentials', 'standard', or 'enterprise'. _NETWORK_SUITE_ must be one of: *essentials*, *standard*, *enterprise*",
   args: {
     name: "NETWORK_SUITE",
     description: "String",
@@ -1702,12 +1695,6 @@ const optNoEnableGoogleCloudAccess: Fig.Option = {
   name: "--no-enable-google-cloud-access",
   description:
     "When you enable Google Cloud Access, any public IP addresses owned by Google Cloud can reach the public control plane endpoint of your cluster",
-  hidden: true,
-};
-
-const optNoEnableGranularNat: Fig.Option = {
-  name: "--no-enable-granular-nat",
-  description: "Enables Granular NAT for the cluster",
   hidden: true,
 };
 
@@ -10886,10 +10873,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--autopilot-cluster-policies",
               description: "Add Autopilot cluster policies to the cluster",
-              hidden: true,
-              args: {
-                name: "AUTOPILOT_CLUSTER_POLICIES",
-              },
+              args: { name: "AUTOPILOT_CLUSTER_POLICIES" },
             },
             optAutopilotGeneralProfile,
             optAutopilotPrivilegedAdmission,
@@ -11321,7 +11305,11 @@ const completionSpec: Fig.Spec = {
                 "Enable FQDN Network Policies on the cluster. FQDN Network Policies are disabled by default",
             },
             optEnableGoogleCloudAccess,
-            optEnableGranularNat,
+            {
+              name: "--enable-granular-nat",
+              description:
+                "Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses of outbound traffic per Kubernetes namespace. For more information, see https://cloud.google.com/kubernetes-engine/docs/concepts/about-granular-nat. Disabled by default",
+            },
             optEnableGvnic,
             {
               name: "--enable-identity-service",
@@ -11509,6 +11497,16 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "CA_POOL_PATH",
                 description: "String",
+              },
+            },
+            {
+              name: "--expendable-pods-priority-cutoff",
+              description:
+                "Priority cutoff for expendable pods in Cluster Autoscaler. Pods with priority strictly lower than this value do not trigger cluster scale-up and do not prevent node scale-down. If not set, defaults to -10. To reset to the default value, explicitly set `--expendable-pods-priority-cutoff=-10`",
+              hidden: true,
+              args: {
+                name: "EXPENDABLE_PODS_PRIORITY_CUTOFF",
+                description: "Int",
               },
             },
             optFlagsFile,
@@ -12003,7 +12001,12 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoEnableGoogleCloudAccess,
-            optNoEnableGranularNat,
+            {
+              name: "--no-enable-granular-nat",
+              description:
+                "Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses of outbound traffic per Kubernetes namespace. For more information, see https://cloud.google.com/kubernetes-engine/docs/concepts/about-granular-nat. Disabled by default",
+              hidden: true,
+            },
             optNoEnableGvnic,
             {
               name: "--no-enable-identity-service",
@@ -12524,6 +12527,17 @@ const completionSpec: Fig.Spec = {
               },
             },
             optTraceToken,
+            {
+              name: "--ubuntu-kernel-track",
+              description:
+                "Ubuntu kernel track to use. Only applicable when `--image-type=UBUNTU_CONTAINERD`. Defaults to `ga`",
+              hidden: true,
+              args: {
+                name: "UBUNTU_KERNEL_TRACK",
+                description: "String",
+                suggestions: ["ga", "hwe"],
+              },
+            },
             optUserOutputEnabled,
             {
               name: ["--username", "-u"],
@@ -12727,7 +12741,11 @@ const completionSpec: Fig.Spec = {
             optEnableDnsAccess,
             optEnableFleet,
             optEnableGoogleCloudAccess,
-            optEnableGranularNat,
+            {
+              name: "--enable-granular-nat",
+              description:
+                "Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses of outbound traffic per Kubernetes namespace. For more information, see https://cloud.google.com/kubernetes-engine/docs/concepts/about-granular-nat. Disabled by default",
+            },
             optEnableInsecureBindingSystemAuthenticated,
             optEnableInsecureBindingSystemUnauthenticated,
             optEnableIpAccess,
@@ -12798,6 +12816,12 @@ const completionSpec: Fig.Spec = {
               name: "--enable-slurm-operator",
               description:
                 "Enable the Slurm Operator GKE add-on. This add-on is disabled by default",
+              hidden: true,
+            },
+            {
+              name: "--enable-wiz-sensor",
+              description:
+                "Enable the Wiz Sensor GKE add-on. This add-on is disabled by default",
               hidden: true,
             },
             {
@@ -12931,7 +12955,12 @@ const completionSpec: Fig.Spec = {
             optNoEnableDnsAccess,
             optNoEnableFleet,
             optNoEnableGoogleCloudAccess,
-            optNoEnableGranularNat,
+            {
+              name: "--no-enable-granular-nat",
+              description:
+                "Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses of outbound traffic per Kubernetes namespace. For more information, see https://cloud.google.com/kubernetes-engine/docs/concepts/about-granular-nat. Disabled by default",
+              hidden: true,
+            },
             optNoEnableInsecureBindingSystemAuthenticated,
             optNoEnableInsecureBindingSystemUnauthenticated,
             optNoEnableIpAccess,
@@ -13010,6 +13039,12 @@ const completionSpec: Fig.Spec = {
               name: "--no-enable-slurm-operator",
               description:
                 "Enable the Slurm Operator GKE add-on. This add-on is disabled by default",
+              hidden: true,
+            },
+            {
+              name: "--no-enable-wiz-sensor",
+              description:
+                "Enable the Wiz Sensor GKE add-on. This add-on is disabled by default",
               hidden: true,
             },
             optNoWizSensorSystemCriticalPriority,
@@ -13447,10 +13482,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--autopilot-cluster-policies",
               description: "Add Autopilot cluster policies to the cluster",
-              hidden: true,
-              args: {
-                name: "AUTOPILOT_CLUSTER_POLICIES",
-              },
+              args: { name: "AUTOPILOT_CLUSTER_POLICIES" },
             },
             optAutopilotGeneralProfile,
             optAutopilotPrivilegedAdmission,
@@ -13825,7 +13857,11 @@ const completionSpec: Fig.Spec = {
                 "Enable FQDN Network Policies on the cluster. FQDN Network Policies are disabled by default",
             },
             optEnableGoogleCloudAccess,
-            optEnableGranularNat,
+            {
+              name: "--enable-granular-nat",
+              description:
+                "Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses of outbound traffic per Kubernetes namespace. For more information, see https://cloud.google.com/kubernetes-engine/docs/concepts/about-granular-nat. Use *--enable-granular-nat* to enable and *--no-enable-granular-nat* to disable",
+            },
             {
               name: "--enable-identity-service",
               description: "Enable Identity Service component on the cluster",
@@ -13963,6 +13999,16 @@ const completionSpec: Fig.Spec = {
             {
               name: "--enable-vertical-pod-autoscaling",
               description: "Enable vertical pod autoscaling for a cluster",
+            },
+            {
+              name: "--expendable-pods-priority-cutoff",
+              description:
+                "Priority cutoff for expendable pods in Cluster Autoscaler. Pods with priority strictly lower than this value do not trigger cluster scale-up and do not prevent node scale-down. If not set, defaults to -10. To reset to the default value, explicitly set `--expendable-pods-priority-cutoff=-10`",
+              hidden: true,
+              args: {
+                name: "EXPENDABLE_PODS_PRIORITY_CUTOFF",
+                description: "Int",
+              },
             },
             optFlagsFile,
             optFlatten,
@@ -14336,7 +14382,11 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             optNoEnableGoogleCloudAccess,
-            optNoEnableGranularNat,
+            {
+              name: "--no-enable-granular-nat",
+              description:
+                "Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses of outbound traffic per Kubernetes namespace. For more information, see https://cloud.google.com/kubernetes-engine/docs/concepts/about-granular-nat",
+            },
             {
               name: "--no-enable-identity-service",
               description: "Enable Identity Service component on the cluster",
@@ -14596,10 +14646,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--remove-autopilot-cluster-policies",
               description: "Remove Autopilot cluster policies from the cluster",
-              hidden: true,
-              args: {
-                name: "REMOVE_AUTOPILOT_CLUSTER_POLICIES",
-              },
+              args: { name: "REMOVE_AUTOPILOT_CLUSTER_POLICIES" },
             },
             {
               name: "--remove-autopilot-workload-policies",
@@ -15253,6 +15300,36 @@ const completionSpec: Fig.Spec = {
                   description:
                     "Uninstall any previously-installed and managed Config Sync on the specified memberships by setting the `enabled` [field](https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/gcloud-apply-fields) to false. Clears all other configuration for each membership. Does not wait for the uninstallation to complete. To bypass the confirmation prompt, use `--force`. Requires the feature to be enabled",
                 },
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
+              name: "enable",
+              description: "Enable the Config Management feature",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                {
+                  name: "--fleet-default-member-config",
+                  description:
+                    "Path to YAML file, or `-` to read from stdin, that specifies the [fleet-default membership configuration](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/manage-features) to create the feature with. Errors if the feature already exists. Accepts the same schema as the `MembershipSpec` [API field](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v1#google.cloud.gkehub.configmanagement.v1.MembershipSpec). Provides the additional field-handling documented at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/gcloud-configuration-field-behavior. Use the `update` command to update the fleet-default membership configuration or sync a membership to the fleet-default membership configuration",
+                  args: {
+                    name: "FLEET_DEFAULT_MEMBER_CONFIG",
+                    description: "String",
+                  },
+                },
+                optFormat,
+                { name: "--help", description: "Display detailed help" },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
                 optUserOutputEnabled,
                 optVerbosity,
               ],
@@ -21274,6 +21351,36 @@ const completionSpec: Fig.Spec = {
               ],
             },
             {
+              name: "enable",
+              description: "Enable the Config Management feature",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                optBillingProject,
+                optConfiguration,
+                optFlagsFile,
+                optFlatten,
+                {
+                  name: "--fleet-default-member-config",
+                  description:
+                    "Path to YAML file, or `-` to read from stdin, that specifies the [fleet-default membership configuration](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/manage-features) to create the feature with. Errors if the feature already exists. Accepts the same schema as the `MembershipSpec` [API field](https://docs.cloud.google.com/kubernetes-engine/fleet-management/docs/reference/rpc/google.cloud.gkehub.configmanagement.v1#google.cloud.gkehub.configmanagement.v1.MembershipSpec). Provides the additional field-handling documented at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/gcloud-configuration-field-behavior. Use the `update` command to update the fleet-default membership configuration or sync a membership to the fleet-default membership configuration",
+                  args: {
+                    name: "FLEET_DEFAULT_MEMBER_CONFIG",
+                    description: "String",
+                  },
+                },
+                optFormat,
+                { name: "--help", description: "Display detailed help" },
+                optImpersonateServiceAccount,
+                optLogHttp,
+                optProject,
+                optQuiet,
+                optTraceToken,
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+            },
+            {
               name: "update",
               description: "Update the Config Management feature",
               options: [
@@ -27253,7 +27360,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "--additional-node-network",
               description:
-                "Attach an additional network interface to each node in the pool. This parameter can be specified up to 7 times",
+                "Attach an additional network interface to each node in the pool. This parameter can be specified multiple times. The maximum number of network interfaces depends on the machine type",
               isRepeatable: true,
               args: {
                 name: "network=NETWORK_NAME,subnetwork=SUBNETWORK_NAME,stack-type=STACK_TYPE",
@@ -28026,6 +28133,17 @@ const completionSpec: Fig.Spec = {
               },
             },
             optTraceToken,
+            {
+              name: "--ubuntu-kernel-track",
+              description:
+                "Ubuntu kernel track to use. Only applicable when `--image-type=UBUNTU_CONTAINERD`. Defaults to `ga`",
+              hidden: true,
+              args: {
+                name: "UBUNTU_KERNEL_TRACK",
+                description: "String",
+                suggestions: ["ga", "hwe"],
+              },
+            },
             optUserOutputEnabled,
             optVerbosity,
             {

@@ -901,11 +901,8 @@ const completionSpec: Fig.Spec = {
             {
               name: "--update-slurm-login-node",
               description:
-                "Parameters to update slurm cluster login node. Only bootDisk, count and startupScript can be updated",
-              args: {
-                name: "UPDATE_SLURM_LOGIN_NODE",
-                description: "Dict",
-              },
+                "Parameters to update slurm cluster login node. Only bootDisk, count, serviceAccount, and startupScript can be updated",
+              args: { name: "UPDATE_SLURM_LOGIN_NODE", description: "Dict" },
             },
             {
               name: "--update-slurm-node-sets",

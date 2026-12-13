@@ -1325,9 +1325,24 @@ const completionSpec: Fig.Spec = {
                 "If set to true, the Firestore database will be updated to have database delete protection enabled. A database with delete protection enabled cannot be deleted. You can disable the delete protection via --no-delete-protection",
             },
             {
+              name: "--enable-firestore-data-access",
+              description:
+                "If set to true, the Firestore database will be updated to enable Firestore API Data Access. You can disable this feature via --no-enable-firestore-data-access",
+            },
+            {
+              name: "--enable-mongodb-compatible-data-access",
+              description:
+                "If set to true, the Firestore database will be updated to enable MongoDB Compatible API Data Access. You can disable this feature via --no-enable-mongodb-compatible-data-access",
+            },
+            {
               name: "--enable-pitr",
               description:
                 "If set to true, the Firestore database will be updated to enable Point In Time Recovery. You can disable the this feature via --no-enable-pitr",
+            },
+            {
+              name: "--enable-realtime-updates",
+              description:
+                "If set to true, the Firestore database will be updated to enable Realtime Updates. You can disable this feature via --no-enable-realtime-updates",
             },
             optFlagsFile,
             optFlatten,
@@ -1346,9 +1361,27 @@ const completionSpec: Fig.Spec = {
               hidden: true,
             },
             {
+              name: "--no-enable-firestore-data-access",
+              description:
+                "If set to true, the Firestore database will be updated to enable Firestore API Data Access. You can disable this feature via --no-enable-firestore-data-access",
+              hidden: true,
+            },
+            {
+              name: "--no-enable-mongodb-compatible-data-access",
+              description:
+                "If set to true, the Firestore database will be updated to enable MongoDB Compatible API Data Access. You can disable this feature via --no-enable-mongodb-compatible-data-access",
+              hidden: true,
+            },
+            {
               name: "--no-enable-pitr",
               description:
                 "If set to true, the Firestore database will be updated to enable Point In Time Recovery. You can disable the this feature via --no-enable-pitr",
+              hidden: true,
+            },
+            {
+              name: "--no-enable-realtime-updates",
+              description:
+                "If set to true, the Firestore database will be updated to enable Realtime Updates. You can disable this feature via --no-enable-realtime-updates",
               hidden: true,
             },
             optProject,
