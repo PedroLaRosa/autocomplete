@@ -154,6 +154,11 @@ const optFormat: Fig.Option = {
   },
 };
 
+const optHelp: Fig.Option = {
+  name: "--help",
+  description: "Display detailed help",
+};
+
 const optImpersonateServiceAccount: Fig.Option = {
   name: "--impersonate-service-account",
   description:
@@ -486,13 +491,19 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-standard",
               description:
-                "Use standard provisioned node compute option, rather than Data Boost compute option. If specified, `--priority` is required",
+                "Use standard provisioned node compute option, rather than Data Boost compute option. If specified, `--priority` or `--use-memory-layer` is required",
               hidden: true,
             },
             {
               name: "--no-transactional-writes",
               description:
                 "Allow transactional writes with a Single Cluster Routing policy",
+              hidden: true,
+            },
+            {
+              name: "--no-use-memory-layer",
+              description:
+                "Enables the in-memory layer for standard provisioned node compute. This option sets the compute option to `--standard` with the in-memory layer enabled. Use `--no-use-memory-layer` to disable the in-memory layer",
               hidden: true,
             },
             {
@@ -541,13 +552,18 @@ const completionSpec: Fig.Spec = {
             {
               name: "--standard",
               description:
-                "Use standard provisioned node compute option, rather than Data Boost compute option. If specified, `--priority` is required",
+                "Use standard provisioned node compute option, rather than Data Boost compute option. If specified, `--priority` or `--use-memory-layer` is required",
             },
             optTraceToken,
             {
               name: "--transactional-writes",
               description:
                 "Allow transactional writes with a Single Cluster Routing policy",
+            },
+            {
+              name: "--use-memory-layer",
+              description:
+                "Enables the in-memory layer for standard provisioned node compute. This option sets the compute option to `--standard` with the in-memory layer enabled. Use `--no-use-memory-layer` to disable the in-memory layer",
             },
             optUserOutputEnabled,
             optVerbosity,
@@ -732,13 +748,19 @@ const completionSpec: Fig.Spec = {
             {
               name: "--no-standard",
               description:
-                "Use standard provisioned node compute option, rather than Data Boost compute option. If specified, `--priority` is required",
+                "Use standard provisioned node compute option, rather than Data Boost compute option. If specified, `--priority` or `--use-memory-layer` is required",
               hidden: true,
             },
             {
               name: "--no-transactional-writes",
               description:
                 "Allow transactional writes with a Single Cluster Routing policy",
+              hidden: true,
+            },
+            {
+              name: "--no-use-memory-layer",
+              description:
+                "Enables the in-memory layer for standard provisioned node compute. This option sets the compute option to `--standard` with the in-memory layer enabled. Use `--no-use-memory-layer` to disable the in-memory layer",
               hidden: true,
             },
             {
@@ -787,13 +809,18 @@ const completionSpec: Fig.Spec = {
             {
               name: "--standard",
               description:
-                "Use standard provisioned node compute option, rather than Data Boost compute option. If specified, `--priority` is required",
+                "Use standard provisioned node compute option, rather than Data Boost compute option. If specified, `--priority` or `--use-memory-layer` is required",
             },
             optTraceToken,
             {
               name: "--transactional-writes",
               description:
                 "Allow transactional writes with a Single Cluster Routing policy",
+            },
+            {
+              name: "--use-memory-layer",
+              description:
+                "Enables the in-memory layer for standard provisioned node compute. This option sets the compute option to `--standard` with the in-memory layer enabled. Use `--no-use-memory-layer` to disable the in-memory layer",
             },
             optUserOutputEnabled,
             optVerbosity,
@@ -2634,6 +2661,12 @@ const completionSpec: Fig.Spec = {
                 optInstance6,
                 optLogHttp,
                 optNoDeletionProtection,
+                {
+                  name: "--no-enable-automated-backup",
+                  description:
+                    "Once set, enables the default automated backup policy (retention_period=7d, frequency=1d) for the table. Defaults to no automated backup policy if omitted",
+                  hidden: true,
+                },
                 optNoRowKeySchemaPreEncodedBytes,
                 optProject,
                 optQuiet,
@@ -3657,6 +3690,128 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "memory-layers",
+      description: "Manage Cloud Bigtable memory layers",
+      subcommands: [
+        {
+          name: "describe",
+          description: "Describe a Bigtable memory layer",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            optConfiguration,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            optInstance2,
+            optLogHttp,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CLUSTER",
+            description:
+              "ID of the cluster or fully qualified identifier for the cluster",
+          },
+        },
+        {
+          name: "list",
+          description: "List Bigtable memory layers",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optBillingProject,
+            {
+              name: "--cluster",
+              description:
+                "ID of the cluster or fully qualified identifier for the cluster",
+              priority: 100,
+              args: { name: "CLUSTER", description: "String" },
+            },
+            optConfiguration,
+            optFilter,
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            optInstance5,
+            optLimit,
+            optLogHttp,
+            optNoUri,
+            optPageSize,
+            optProject,
+            optQuiet,
+            optSortBy,
+            optTraceToken,
+            optUri,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+        },
+        {
+          name: "update",
+          description: "Update a Bigtable memory layer",
+          options: [
+            optAccessTokenFile,
+            optAccount,
+            optAsync,
+            optBillingProject,
+            optConfiguration,
+            {
+              name: "--disable",
+              description: "Disable the memory layer for the cluster",
+            },
+            {
+              name: "--enable",
+              description: "Enable the memory layer for the cluster",
+            },
+            optFlagsFile,
+            optFlatten,
+            optFormat,
+            optHelp,
+            optImpersonateServiceAccount,
+            optInstance2,
+            optLogHttp,
+            optNoAsync,
+            optProject,
+            optQuiet,
+            optTraceToken,
+            optUserOutputEnabled,
+            optVerbosity,
+          ],
+          args: {
+            name: "CLUSTER",
+            description:
+              "ID of the cluster or fully qualified identifier for the cluster",
+          },
+        },
+      ],
+      options: [
+        optAccessTokenFile,
+        optAccount,
+        optBillingProject,
+        optConfiguration,
+        optFlagsFile,
+        optFlatten,
+        optFormat,
+        optHelp,
+        optImpersonateServiceAccount,
+        optLogHttp,
+        optProject,
+        optQuiet,
+        optTraceToken,
+        optUserOutputEnabled,
+        optVerbosity,
+      ],
+    },
+    {
       name: "operations",
       description: "Manage Cloud Bigtable operations",
       subcommands: [
@@ -4241,6 +4396,12 @@ const completionSpec: Fig.Spec = {
             optInstance6,
             optLogHttp,
             optNoDeletionProtection,
+            {
+              name: "--no-enable-automated-backup",
+              description:
+                "Once set, enables the default automated backup policy (retention_period=7d, frequency=1d) for the table. Defaults to no automated backup policy if omitted",
+              hidden: true,
+            },
             optNoRowKeySchemaPreEncodedBytes,
             optProject,
             optQuiet,

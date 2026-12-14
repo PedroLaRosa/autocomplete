@@ -213,6 +213,14 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             optConfiguration,
+            {
+              name: "--disable",
+              description: "Disable the boolean configuration setting",
+            },
+            {
+              name: "--enable",
+              description: "Enable the boolean configuration setting",
+            },
             optFlagsFile,
             optFlatten,
             optFolder,
@@ -231,12 +239,8 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             {
               name: "--value",
-              description: "The string value of the configuration setting",
-              priority: 100,
-              args: {
-                name: "VALUE",
-                description: "String",
-              },
+              description: "String value of the configuration setting",
+              args: { name: "VALUE", description: "String" },
             },
             optVerbosity,
           ],

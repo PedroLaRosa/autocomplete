@@ -5702,6 +5702,14 @@ const completionSpec: Fig.Spec = {
           },
         },
         {
+          name: "--tracking-options",
+          description:
+            "The tracking options to update for the configuration set. Use the MessageThreading member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit. To change the custom tracking domain, use PutConfigurationSetTrackingOptions",
+          args: {
+            name: "structure",
+          },
+        },
+        {
           name: "--cli-input-json",
           description:
             "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",

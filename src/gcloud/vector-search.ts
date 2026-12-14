@@ -1129,6 +1129,11 @@ const completionSpec: Fig.Spec = {
             optConfiguration,
             optFlagsFile,
             optFlatten,
+            {
+              name: "--force",
+              description:
+                "If set to true, any Indexes and DataObjects from this Collection will also be deleted. (Otherwise, the request will only work if the Collection has no Indexes and DataObjects.)",
+            },
             optFormat,
             {
               name: "--help",
@@ -1138,6 +1143,12 @@ const completionSpec: Fig.Spec = {
             optLocation2,
             optLogHttp,
             optNoAsync,
+            {
+              name: "--no-force",
+              description:
+                "If set to true, any Indexes and DataObjects from this Collection will also be deleted. (Otherwise, the request will only work if the Collection has no Indexes and DataObjects.)",
+              hidden: true,
+            },
             optProject,
             optQuiet,
             {
@@ -1198,6 +1209,13 @@ const completionSpec: Fig.Spec = {
             optAsync,
             optBillingProject,
             optConfiguration,
+            {
+              name: "--excluded-fields",
+              description:
+                "The list of top-level Data Object JSON field names. Allowed values are `id`, `data`, `vectors`, `etag`",
+              priority: 100,
+              args: { name: "EXCLUDED_FIELDS", description: "List" },
+            },
             optFlagsFile,
             optFlatten,
             optFormat,
@@ -1226,6 +1244,13 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--included-fields",
+              description:
+                "The list of top-level Data Object JSON field names. Allowed values are `id`, `data`, `vectors`, `etag`",
+              priority: 100,
+              args: { name: "INCLUDED_FIELDS", description: "List" },
+            },
             optLocation2,
             optLogHttp,
             optNoAsync,
@@ -1531,6 +1556,196 @@ const completionSpec: Fig.Spec = {
                 optUserOutputEnabled,
                 optVerbosity,
               ],
+            },
+            {
+              name: "update",
+              description: "Update an index",
+              options: [
+                optAccessTokenFile,
+                optAccount,
+                {
+                  name: "--add-filter-fields",
+                  description: "Add new value to filter_fields list",
+                  args: { name: "ADD_FILTER_FIELDS" },
+                },
+                {
+                  name: "--add-store-fields",
+                  description: "Add new value to store_fields list",
+                  args: { name: "ADD_STORE_FIELDS" },
+                },
+                optAsync,
+                optBillingProject,
+                {
+                  name: "--clear-dedicated-infrastructure",
+                  description:
+                    "Set googleCloudVectorsearchV1Index.dedicatedInfrastructure back to default value",
+                },
+                {
+                  name: "--clear-dense-scann",
+                  description:
+                    "Set googleCloudVectorsearchV1Index.denseScann back to default value",
+                },
+                {
+                  name: "--clear-filter-fields",
+                  description:
+                    "Clear filter_fields value and set to empty list",
+                },
+                {
+                  name: "--clear-labels",
+                  description: "Clear labels value and set to empty map",
+                },
+                {
+                  name: "--clear-store-fields",
+                  description: "Clear store_fields value and set to empty list",
+                },
+                optCollection3,
+                optConfiguration,
+                {
+                  name: "--dedicated-infrastructure-autoscaling-spec-max-replica-count",
+                  description:
+                    "The maximum number of replicas. Must be >= `min_replica_count` and <= `1000`. For the v1beta version, if not set or set to `0`, defaults to the greater of `min_replica_count` and `5`. For all other versions, if not set or set to `0`, defaults to the greater of `min_replica_count` and `2`",
+                  args: {
+                    name: "DEDICATED_INFRASTRUCTURE_AUTOSCALING_SPEC_MAX_REPLICA_COUNT",
+                    description: "Int",
+                  },
+                },
+                {
+                  name: "--dedicated-infrastructure-autoscaling-spec-min-replica-count",
+                  description:
+                    "The minimum number of replicas. If not set or set to `0`, defaults to `2`. Must be >= `1` and <= `1000`",
+                  args: {
+                    name: "DEDICATED_INFRASTRUCTURE_AUTOSCALING_SPEC_MIN_REPLICA_COUNT",
+                    description: "Int",
+                  },
+                },
+                {
+                  name: "--dedicated-infrastructure-mode",
+                  description:
+                    "Mode of the dedicated infrastructure. _DEDICATED_INFRASTRUCTURE_MODE_ must be one of:",
+                  args: {
+                    name: "DEDICATED_INFRASTRUCTURE_MODE",
+                    suggestions: ["performance-optimized", "storage-optimized"],
+                  },
+                },
+                {
+                  name: "--dense-scann-feature-norm-type",
+                  description:
+                    "Feature norm type. _DENSE_SCANN_FEATURE_NORM_TYPE_ must be one of:",
+                  args: {
+                    name: "DENSE_SCANN_FEATURE_NORM_TYPE",
+                    suggestions: ["none", "unit-l2-norm"],
+                  },
+                },
+                {
+                  name: "--description",
+                  description: "User-specified description of the index",
+                  args: { name: "DESCRIPTION", description: "String" },
+                },
+                {
+                  name: "--display-name",
+                  description: "User-specified display name of the index",
+                  args: { name: "DISPLAY_NAME", description: "String" },
+                },
+                {
+                  name: "--distance-metric",
+                  description:
+                    "Distance metric used for indexing. If not specified, will default to DOT_PRODUCT. _DISTANCE_METRIC_ must be one of:",
+                  args: {
+                    name: "DISTANCE_METRIC",
+                    suggestions: ["cosine-distance", "dot-product"],
+                  },
+                },
+                {
+                  name: "--filter-fields",
+                  description: "Set filter_fields to new value",
+                  args: { name: "FILTER_FIELDS" },
+                },
+                optFlagsFile,
+                optFlatten,
+                optFormat,
+                { name: "--help", description: "Display detailed help" },
+                optImpersonateServiceAccount,
+                {
+                  name: "--index-field",
+                  description: "The collection schema field to index",
+                  args: { name: "INDEX_FIELD", description: "String" },
+                },
+                {
+                  name: "--labels",
+                  description:
+                    "Set labels to new value. Labels as key value pairs",
+                  args: { name: "LABELS" },
+                },
+                optLocation4,
+                optLogHttp,
+                optNoAsync,
+                {
+                  name: "--no-clear-dedicated-infrastructure",
+                  description:
+                    "Set googleCloudVectorsearchV1Index.dedicatedInfrastructure back to default value",
+                  hidden: true,
+                },
+                {
+                  name: "--no-clear-dense-scann",
+                  description:
+                    "Set googleCloudVectorsearchV1Index.denseScann back to default value",
+                  hidden: true,
+                },
+                {
+                  name: "--no-clear-filter-fields",
+                  description:
+                    "Clear filter_fields value and set to empty list",
+                  hidden: true,
+                },
+                {
+                  name: "--no-clear-labels",
+                  description: "Clear labels value and set to empty map",
+                  hidden: true,
+                },
+                {
+                  name: "--no-clear-store-fields",
+                  description: "Clear store_fields value and set to empty list",
+                  hidden: true,
+                },
+                optProject,
+                optQuiet,
+                {
+                  name: "--remove-filter-fields",
+                  description: "Remove existing value from filter_fields list",
+                  args: { name: "REMOVE_FILTER_FIELDS" },
+                },
+                {
+                  name: "--remove-labels",
+                  description:
+                    "Remove existing value from map labels. Sets `remove_labels` value",
+                  args: { name: "REMOVE_LABELS", description: "Dict" },
+                },
+                {
+                  name: "--remove-store-fields",
+                  description: "Remove existing value from store_fields list",
+                  args: { name: "REMOVE_STORE_FIELDS" },
+                },
+                optRequestId,
+                {
+                  name: "--store-fields",
+                  description: "Set store_fields to new value",
+                  args: { name: "STORE_FIELDS" },
+                },
+                optTraceToken,
+                {
+                  name: "--update-labels",
+                  description:
+                    "Update labels value or add key value pair. Labels as key value pairs",
+                  args: { name: "UPDATE_LABELS" },
+                },
+                optUserOutputEnabled,
+                optVerbosity,
+              ],
+              args: {
+                name: "INDEX",
+                description:
+                  "ID of the index or fully qualified identifier for the index",
+              },
             },
           ],
           options: [

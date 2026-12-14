@@ -39,6 +39,26 @@ const optConfiguration: Fig.Option = {
   },
 };
 
+const optCsamFilterSettingsEnforcement: Fig.Option = {
+  name: "--csam-filter-settings-enforcement",
+  description:
+    "Specifies whether the CSAM filter is enabled or disabled. _CSAM_FILTER_SETTINGS_ENFORCEMENT_ must be one of:",
+  args: {
+    name: "CSAM_FILTER_SETTINGS_ENFORCEMENT",
+    suggestions: ["disabled", "enabled"],
+  },
+};
+
+const optCsamFilterSettingsConfidenceLevel: Fig.Option = {
+  name: "--csam-filter-settings-confidence-level",
+  description:
+    "Confidence level for this CSAM filter. This field is used to determine the threshold for the filter. If detection confidence is greater than or equal to the specified level, a positive match is reported. Confidence level will only be used if the filter is enabled. _CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL_ must be one of:",
+  args: {
+    name: "CSAM_FILTER_SETTINGS_CONFIDENCE_LEVEL",
+    suggestions: ["high", "low-and-above", "medium-and-above"],
+  },
+};
+
 const optFlagsFile: Fig.Option = {
   name: "--flags-file",
   description:
@@ -266,6 +286,8 @@ const completionSpec: Fig.Spec = {
               description: "Clear all rai filter settings",
             },
             optConfiguration,
+            optCsamFilterSettingsConfidenceLevel,
+            optCsamFilterSettingsEnforcement,
             {
               name: "--enable-floor-setting-enforcement",
               description:
@@ -498,6 +520,8 @@ const completionSpec: Fig.Spec = {
             },
             optBillingProject,
             optConfiguration,
+            optCsamFilterSettingsConfidenceLevel,
+            optCsamFilterSettingsEnforcement,
             {
               name: "--filter-version-selector",
               description:
@@ -977,6 +1001,8 @@ const completionSpec: Fig.Spec = {
                 "Set template.templateMetadata back to default value",
             },
             optConfiguration,
+            optCsamFilterSettingsConfidenceLevel,
+            optCsamFilterSettingsEnforcement,
             {
               name: "--filter-version-selector",
               description:

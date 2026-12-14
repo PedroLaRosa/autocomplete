@@ -124,16 +124,6 @@ const optLocation: Fig.Option = {
   },
 };
 
-const optLocation2: Fig.Option = {
-  name: "--location",
-  description:
-    "Google Cloud location of this runtime https://cloud.google.com/compute/docs/regions-zones/#locations",
-  args: {
-    name: "LOCATION",
-    description: "String",
-  },
-};
-
 const optLocation3: Fig.Option = {
   name: "--location",
   description: "The location of the notebook instance",
@@ -237,11 +227,13 @@ const completionSpec: Fig.Spec = {
   subcommands: [
     {
       name: "environments",
-      description: "Notebooks Environments Command Group",
+      description: "*(REMOVED)* Notebooks Environments Command Group",
+      hidden: true,
       subcommands: [
         {
           name: "create",
-          description: "Request for creating environments",
+          description: "*(REMOVED)* Request for creating environments",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -343,7 +335,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "delete",
-          description: "Request for deleting environments",
+          description: "*(REMOVED)* Request for deleting environments",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -375,7 +368,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "describe",
-          description: "Request for describing environments",
+          description: "*(REMOVED)* Request for describing environments",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -405,7 +399,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "list",
-          description: "Request for listing environments",
+          description: "*(REMOVED)* Request for listing environments",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -466,11 +461,13 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "instances",
-      description: "Notebooks Instances command group",
+      description: "*(REMOVED)* Notebooks Instances command group",
+      hidden: true,
       subcommands: [
         {
           name: "add-iam-policy-binding",
-          description: "Add IAM policy binding for an instance",
+          description: "*(REMOVED)* Add IAM policy binding for an instance",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -520,7 +517,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "create",
-          description: "Request for creating an instance",
+          description: "*(REMOVED)* Request for creating an instance",
+          hidden: true,
           options: [
             optAcceleratorCoreCount,
             {
@@ -916,7 +914,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "delete",
-          description: "Request for deleting instances",
+          description: "*(REMOVED)* Request for deleting instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -948,7 +947,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "describe",
-          description: "Request for describing instances",
+          description: "*(REMOVED)* Request for describing instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -978,7 +978,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "diagnose",
-          description: "Request for diagnose instances",
+          description: "*(REMOVED)* Request for diagnose instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1069,7 +1070,9 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "get-health",
-          description: "Request for checking if a notebook instance is healthy",
+          description:
+            "*(REMOVED)* Request for checking if a notebook instance is healthy",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1099,7 +1102,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "get-iam-policy",
-          description: "Get IAM policy for an instance",
+          description: "*(REMOVED)* Get IAM policy for an instance",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1134,7 +1138,8 @@ const completionSpec: Fig.Spec = {
         {
           name: "is-upgradeable",
           description:
-            "Request for checking if a notebook instance is upgradeable",
+            "*(REMOVED)* Request for checking if a notebook instance is upgradeable",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1164,7 +1169,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "list",
-          description: "Request for listing instances",
+          description: "*(REMOVED)* Request for listing instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1195,7 +1201,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "migrate",
-          description: "Request for migrating instances",
+          description: "*(REMOVED)* Request for migrating instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1241,7 +1248,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "register",
-          description: "Request for registering instances",
+          description: "*(REMOVED)* Request for registering instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1273,7 +1281,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "remove-iam-policy-binding",
-          description: "Remove IAM policy binding for an instance",
+          description: "*(REMOVED)* Remove IAM policy binding for an instance",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1322,7 +1331,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "reset",
-          description: "Request for resetting instances",
+          description: "*(REMOVED)* Request for resetting instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1354,7 +1364,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "rollback",
-          description: "Request for rolling back instances",
+          description: "*(REMOVED)* Request for rolling back instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1395,7 +1406,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "set-iam-policy",
-          description: "Set the IAM policy for an Instance",
+          description: "*(REMOVED)* Set the IAM policy for an Instance",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1433,7 +1445,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "start",
-          description: "Request for starting instances",
+          description: "*(REMOVED)* Request for starting instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1465,7 +1478,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "stop",
-          description: "Request for stopping instances",
+          description: "*(REMOVED)* Request for stopping instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1497,7 +1511,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "update",
-          description: "Request for updating instances",
+          description: "*(REMOVED)* Request for updating instances",
+          hidden: true,
           options: [
             optAcceleratorCoreCount,
             {
@@ -1573,7 +1588,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "upgrade",
-          description: "Request for upgrading instances",
+          description: "*(REMOVED)* Request for upgrading instances",
+          hidden: true,
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1658,604 +1674,6 @@ const completionSpec: Fig.Spec = {
             optUserOutputEnabled,
             optVerbosity,
           ],
-        },
-      ],
-      options: [
-        optAccessTokenFile,
-        optAccount,
-        optBillingProject,
-        optConfiguration,
-        optFlagsFile,
-        optFlatten,
-        optFormat,
-        {
-          name: "--help",
-          description: "Display detailed help",
-        },
-        optImpersonateServiceAccount,
-        optLogHttp,
-        optProject,
-        optQuiet,
-        optTraceToken,
-        optUserOutputEnabled,
-        optVerbosity,
-      ],
-    },
-    {
-      name: "runtimes",
-      description: "Notebooks Runtimes command group",
-      subcommands: [
-        {
-          name: "create",
-          description: "Request for creating an runtime",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            {
-              name: "--custom-gpu-driver-path",
-              description: "Custom gpu driver path",
-              args: {
-                name: "CUSTOM_GPU_DRIVER_PATH",
-                description: "String",
-              },
-            },
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            {
-              name: "--idle-shutdown-timeout",
-              description: "Idle shutdown timeout",
-              args: {
-                name: "IDLE_SHUTDOWN_TIMEOUT",
-                description: "String",
-              },
-            },
-            optImpersonateServiceAccount,
-            {
-              name: "--install-gpu-driver",
-              description: "Install gpu driver",
-              args: {
-                name: "INSTALL_GPU_DRIVER",
-                description: "String",
-              },
-            },
-            {
-              name: "--interface",
-              description: "Runtime interface",
-              args: {
-                name: "INTERFACE",
-                description: "String",
-              },
-            },
-            optLocation2,
-            optLogHttp,
-            {
-              name: "--machine-type",
-              description: "Machine type",
-              priority: 100,
-              args: {
-                name: "MACHINE_TYPE",
-                description: "String",
-              },
-            },
-            {
-              name: "--mode",
-              description: "Runtime mode",
-              args: {
-                name: "MODE",
-                description: "String",
-              },
-            },
-            optNoAsync,
-            {
-              name: "--post-startup-script",
-              description: "Post startup script",
-              args: {
-                name: "POST_STARTUP_SCRIPT",
-                description: "String",
-              },
-            },
-            {
-              name: "--post-startup-script-behavior",
-              description: "Post startup script behavior",
-              args: {
-                name: "POST_STARTUP_SCRIPT_BEHAVIOR",
-                description: "String",
-              },
-            },
-            optProject,
-            optQuiet,
-            {
-              name: "--runtime-access-type",
-              description: "Access type",
-              args: {
-                name: "RUNTIME_ACCESS_TYPE",
-                description: "String",
-              },
-            },
-            {
-              name: "--runtime-owner",
-              description: "Runtime owner",
-              args: {
-                name: "RUNTIME_OWNER",
-                description: "String",
-              },
-            },
-            {
-              name: "--runtime-type",
-              description: "Runtime type",
-              args: {
-                name: "RUNTIME_TYPE",
-                description: "String",
-              },
-            },
-            {
-              name: "--source",
-              description: "Runtime source",
-              args: {
-                name: "SOURCE",
-                description: "String",
-              },
-            },
-            optTraceToken,
-            {
-              name: "--type",
-              description: "Runtime type",
-              args: {
-                name: "TYPE",
-                description: "String",
-              },
-            },
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "RUNTIME",
-            description:
-              "ID of the runtime or fully qualified identifier for the runtime",
-          },
-        },
-        {
-          name: "delete",
-          description: "Request for deleting runtimes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation2,
-            optLogHttp,
-            optNoAsync,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "RUNTIME",
-            description:
-              "ID of the runtime or fully qualified identifier for the runtime",
-          },
-        },
-        {
-          name: "describe",
-          description: "Request for describing runtimes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation2,
-            optLogHttp,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "RUNTIME",
-            description:
-              "ID of the runtime or fully qualified identifier for the runtime",
-          },
-        },
-        {
-          name: "diagnose",
-          description: "Request for diagnose runtimes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            {
-              name: "--enable-copy-home-files",
-              description:
-                "Enables flag to copy all `/home/jupyter` folder contents",
-            },
-            {
-              name: "--enable-packet-capture",
-              description:
-                "Enables flag to capture packets from the runtime for 30 seconds",
-            },
-            {
-              name: "--enable-repair",
-              description: "Enables flag to repair service for runtime",
-            },
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--gcs-bucket",
-              description:
-                "The Cloud Storage bucket where the log files generated from the diagnose command will be stored. storage.buckets.writer permissions must be given to project's service account or user credential. Format: gs://`{gcs_bucket}`",
-              priority: 100,
-              args: {
-                name: "GCS_BUCKET",
-                description: "String",
-              },
-            },
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation2,
-            optLogHttp,
-            optNoAsync,
-            {
-              name: "--no-enable-copy-home-files",
-              description:
-                "Enables flag to copy all `/home/jupyter` folder contents",
-              hidden: true,
-            },
-            {
-              name: "--no-enable-packet-capture",
-              description:
-                "Enables flag to capture packets from the runtime for 30 seconds",
-              hidden: true,
-            },
-            {
-              name: "--no-enable-repair",
-              description: "Enables flag to repair service for runtime",
-              hidden: true,
-            },
-            optProject,
-            optQuiet,
-            {
-              name: "--relative-path",
-              description:
-                "Defines the relative storage path in the Cloud Storage bucket where the diagnostic logs will be written. Default path will be the root directory of the Cloud Storage bucketFormat of full path: gs://`{gcs_bucket}`/`{relative_path}`/",
-              args: {
-                name: "RELATIVE_PATH",
-                description: "String",
-              },
-            },
-            {
-              name: "--timeout-minutes",
-              description:
-                "Maximum amount of time in minutes before the operation times out",
-              args: {
-                name: "TIMEOUT_MINUTES",
-                description: "String",
-              },
-            },
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "RUNTIME",
-            description:
-              "ID of the runtime or fully qualified identifier for the runtime",
-          },
-        },
-        {
-          name: "list",
-          description: "Request for listing runtimes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optBillingProject,
-            optConfiguration,
-            optFilter,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLimit,
-            {
-              name: "--location",
-              description:
-                "ID of the location or fully qualified identifier for the location",
-              args: {
-                name: "LOCATION",
-                description: "String",
-              },
-            },
-            optLogHttp,
-            optNoUri,
-            optPageSize,
-            optProject,
-            optQuiet,
-            optSortBy,
-            optTraceToken,
-            optUri,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-        },
-        {
-          name: "migrate",
-          description: "Request for migrating runtimes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation2,
-            optLogHttp,
-            {
-              name: "--network",
-              description:
-                "ID of the network or fully qualified identifier for the network",
-              priority: 100,
-              args: {
-                name: "NETWORK",
-                description: "String",
-              },
-            },
-            optNoAsync,
-            {
-              name: "--post-startup-script-option",
-              description:
-                "Specifies the behavior of post startup script during migration. _POST_STARTUP_SCRIPT_OPTION_ must be one of: *POST_STARTUP_SCRIPT_OPTION_UNSPECIFIED*, *POST_STARTUP_SCRIPT_OPTION_SKIP*, *POST_STARTUP_SCRIPT_OPTION_RERUN*",
-              args: {
-                name: "POST_STARTUP_SCRIPT_OPTION",
-                description: "String",
-                suggestions: [
-                  "POST_STARTUP_SCRIPT_OPTION_UNSPECIFIED",
-                  "POST_STARTUP_SCRIPT_OPTION_SKIP",
-                  "POST_STARTUP_SCRIPT_OPTION_RERUN",
-                ],
-              },
-            },
-            optProject,
-            optQuiet,
-            {
-              name: "--service-account",
-              description:
-                "The service account to be included in the Compute Engine instance of the new Workbench Instance when the Runtime uses single user only mode for permission. If not specified, the [Compute Engine default service account](https://cloud.google.com/compute/docs/access/service-accounts#default_service_account) is used. When the Runtime uses service account mode for permission, it will reuse the same service account, and this field must be empty",
-              args: {
-                name: "SERVICE_ACCOUNT",
-                description: "String",
-              },
-            },
-            {
-              name: "--subnet",
-              description:
-                "ID of the subnetwork or fully qualified identifier for the subnetwork",
-              priority: 100,
-              args: {
-                name: "SUBNET",
-                description: "String",
-              },
-            },
-            {
-              name: "--subnet-region",
-              description:
-                "Google Cloud region of this subnetwork https://cloud.google.com/compute/docs/regions-zones/#locations",
-              args: {
-                name: "SUBNET_REGION",
-                description: "String",
-              },
-            },
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "RUNTIME",
-            description:
-              "ID of the runtime or fully qualified identifier for the runtime",
-          },
-        },
-        {
-          name: "reset",
-          description: "Request for resetting runtimes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation2,
-            optLogHttp,
-            optNoAsync,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "RUNTIME",
-            description:
-              "ID of the runtime or fully qualified identifier for the runtime",
-          },
-        },
-        {
-          name: "start",
-          description: "Request for starting runtimes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation2,
-            optLogHttp,
-            optNoAsync,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "RUNTIME",
-            description:
-              "ID of the runtime or fully qualified identifier for the runtime",
-          },
-        },
-        {
-          name: "stop",
-          description: "Request for stopping runtimes",
-          options: [
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation2,
-            optLogHttp,
-            optNoAsync,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "RUNTIME",
-            description:
-              "ID of the runtime or fully qualified identifier for the runtime",
-          },
-        },
-        {
-          name: "switch",
-          description: "Request for switching runtimes",
-          options: [
-            optAcceleratorCoreCount,
-            {
-              name: "--accelerator-type",
-              description:
-                "Type of this accelerator. _ACCELERATOR_TYPE_ must be one of: *NVIDIA_TESLA_A100*, *NVIDIA_TESLA_K80*, *NVIDIA_TESLA_P100*, *NVIDIA_TESLA_V100*, *NVIDIA_TESLA_P4*, *NVIDIA_TESLA_T4*, *NVIDIA_TESLA_T4_VWS*, *NVIDIA_TESLA_P100_VWS*, *NVIDIA_TESLA_P4_VWS*, *TPU_V2*, *TPU_V3*",
-              args: {
-                name: "ACCELERATOR_TYPE",
-                description: "String",
-                suggestions: [
-                  "NVIDIA_TESLA_A100",
-                  "NVIDIA_TESLA_K80",
-                  "NVIDIA_TESLA_P100",
-                  "NVIDIA_TESLA_V100",
-                  "NVIDIA_TESLA_P4",
-                  "NVIDIA_TESLA_T4",
-                  "NVIDIA_TESLA_T4_VWS",
-                  "NVIDIA_TESLA_P100_VWS",
-                  "NVIDIA_TESLA_P4_VWS",
-                  "TPU_V2",
-                  "TPU_V3",
-                ],
-              },
-            },
-            optAccessTokenFile,
-            optAccount,
-            optAsync,
-            optBillingProject,
-            optConfiguration,
-            optFlagsFile,
-            optFlatten,
-            optFormat,
-            {
-              name: "--help",
-              description: "Display detailed help",
-            },
-            optImpersonateServiceAccount,
-            optLocation2,
-            optLogHttp,
-            {
-              name: "--machine-type",
-              description: "Machine type",
-              args: {
-                name: "MACHINE_TYPE",
-                description: "String",
-              },
-            },
-            optNoAsync,
-            optProject,
-            optQuiet,
-            optTraceToken,
-            optUserOutputEnabled,
-            optVerbosity,
-          ],
-          args: {
-            name: "RUNTIME",
-            description:
-              "ID of the runtime or fully qualified identifier for the runtime",
-          },
         },
       ],
       options: [

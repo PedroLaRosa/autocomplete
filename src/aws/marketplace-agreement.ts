@@ -835,7 +835,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "get-agreement-request-approval-plans",
       description:
-        "Retrieves the approval plans that apply to an agreement request. Only the acceptor of the agreement request can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the planReference of an approval plan to StartAgreementApprovals to start an agreement approval for it",
+        "Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the planReference of an approval plan to StartAgreementApprovals to start an agreement approval for it",
       options: [
         {
           name: "--agreement-request-id",
@@ -2282,6 +2282,14 @@ const completionSpec: Fig.Spec = {
           name: "--description",
           description:
             "An optional detailed description of the payment request (1-2000 characters)",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--invoice-description",
+          description:
+            "An optional description to include on the invoice generated for the payment request",
           args: {
             name: "string",
           },

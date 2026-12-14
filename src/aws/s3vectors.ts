@@ -474,6 +474,54 @@ const completionSpec: Fig.Spec = {
       ],
     },
     {
+      name: "get-vector-bucket-logging",
+      description:
+        "Gets the server access logging configuration for a vector bucket. To specify the bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). For more information, see Server access logging for vector buckets in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3vectors:GetVectorBucketLogging permission to use this operation",
+      options: [
+        {
+          name: "--vector-bucket-name",
+          description:
+            "The name of the vector bucket. Specify either vectorBucketName or vectorBucketArn",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--vector-bucket-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the vector bucket. Specify either vectorBucketName or vectorBucketArn",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
       name: "get-vector-bucket-policy",
       description:
         "Gets details about a vector bucket policy. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:GetVectorBucketPolicy permission to use this operation",
@@ -844,7 +892,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--max-results",
           description:
-            "The maximum number of vectors to return on a page. If you don't specify maxResults, the ListVectors operation uses a default value of 500. If the processed dataset size exceeds 1 MB before reaching the maxResults value, the operation stops and returns the vectors that are retrieved up to that point, along with a nextToken that you can use in a subsequent request to retrieve the next set of results",
+            "The maximum number of vectors to return on a page. If you don't specify maxResults, the ListVectors operation uses a default value of 500. If the processed dataset size exceeds 60 MB before reaching the maxResults value, the operation stops and returns the vectors that are retrieved up to that point, along with a nextToken that you can use in a subsequent request to retrieve the next set of results",
           args: {
             name: "integer",
           },
@@ -971,6 +1019,62 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "string",
             suggestions: ["CLASSIC", "ENHANCED"],
+          },
+        },
+        {
+          name: "--cli-input-json",
+          description:
+            "Reads arguments from the JSON string provided. The JSON string follows the format provided by ``--generate-cli-skeleton``. If other arguments are provided on the command line, those values will override the JSON-provided values. It is not possible to pass arbitrary binary values using a JSON-provided value as the string will be taken literally. This may not be specified along with ``--cli-input-yaml``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--cli-input-yaml",
+          description:
+            "Reads arguments from the YAML string provided. The YAML string follows the format provided by ``--generate-cli-skeleton yaml-input``. If other arguments are provided on the command line, those values will override the YAML-provided values. This may not be specified along with ``--cli-input-json``",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--generate-cli-skeleton",
+          description:
+            "Prints a JSON skeleton to standard output without sending an API request. If provided with no value or the value ``input``, prints a sample input JSON that can be used as an argument for ``--cli-input-json``. Similarly, if provided ``yaml-input`` it will print a sample input YAML that can be used with ``--cli-input-yaml``. If provided with the value ``output``, it validates the command inputs and returns a sample output JSON for that command. The generated JSON skeleton is not stable between versions of the AWS CLI and there are no backwards compatibility guarantees in the JSON skeleton generated",
+          args: {
+            name: "string",
+            suggestions: ["input", "output", "yaml-input"],
+          },
+        },
+      ],
+    },
+    {
+      name: "put-vector-bucket-logging",
+      description:
+        "Sets, updates, or removes the server access logging configuration for a vector bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the vector bucket and its vector indexes to the target general purpose bucket that you specify. To disable logging, call this operation with an empty vectorBucketLoggingStatus. For more information, see Server access logging for vector buckets in the Amazon Simple Storage Service User Guide. To specify the vector bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). When you enable or update logging, PutVectorBucketLogging checks that the target bucket is in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the vector bucket, doesn't use SSE-KMS or DSSE-KMS default encryption, and doesn't have S3 Object Lock enabled. If a check fails, the request returns a ValidationException that identifies the failed requirement.  Permissions  You must have the s3vectors:PutVectorBucketLogging permission to use this operation. To enable or update logging, you also need the s3:ListBucket, s3:GetBucketLocation, s3:GetEncryptionConfiguration, and s3:GetBucketObjectLockConfiguration permissions on the target bucket. S3 Vectors uses your permissions to check the target bucket requirements. To deliver logs, the target bucket must have a bucket policy that grants s3:PutObject to the logging service principal (logging.s3.amazonaws.com). If you enable logging with the Amazon Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors API, you must add this bucket policy. For more information, see Server access logging for vector buckets in the Amazon Simple Storage Service User Guide",
+      options: [
+        {
+          name: "--vector-bucket-name",
+          description:
+            "The name of the vector bucket. Specify either vectorBucketName or vectorBucketArn",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--vector-bucket-arn",
+          description:
+            "The Amazon Resource Name (ARN) of the vector bucket. Specify either vectorBucketName or vectorBucketArn",
+          args: {
+            name: "string",
+          },
+        },
+        {
+          name: "--vector-bucket-logging-status",
+          description:
+            "The logging status to apply to the vector bucket. To disable logging, specify an empty vectorBucketLoggingStatus",
+          args: {
+            name: "structure",
           },
         },
         {

@@ -184,7 +184,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--ssl-policy",
           description:
-            "[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. For more information, see Security policies in the Application Load Balancers Guide and Security policies in the Network Load Balancers Guide",
+            "[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. We recommend ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see Migrating to quantum-resistant cryptography on the Amazon Web Services website.   If you need a FIPS security policy, we recommend ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09.   [Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07.   For more information, see Security policies in the Application Load Balancers Guide and Security policies in the Network Load Balancers Guide",
           args: {
             name: "string",
           },
@@ -624,6 +624,16 @@ const completionSpec: Fig.Spec = {
           args: {
             name: "integer",
           },
+        },
+        {
+          name: "--quic-cid-encryption-enabled",
+          description:
+            "Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is QUIC or TCP_QUIC and the IP address type is ipv4. The default is false. If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see Encrypt QUIC connection IDs for your Network Load Balancer target groups",
+        },
+        {
+          name: "--no-quic-cid-encryption-enabled",
+          description:
+            "Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is QUIC or TCP_QUIC and the IP address type is ipv4. The default is false. If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see Encrypt QUIC connection IDs for your Network Load Balancer target groups",
         },
         {
           name: "--cli-input-json",
@@ -2289,7 +2299,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--ssl-policy",
           description:
-            "[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. For more information, see Security policies in the Application Load Balancers Guide or Security policies in the Network Load Balancers Guide",
+            "[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. We recommend ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see Migrating to quantum-resistant cryptography on the Amazon Web Services website.   If you need a FIPS security policy, we recommend ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09.   [Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07.   For more information, see Security policies in the Application Load Balancers Guide or Security policies in the Network Load Balancers Guide",
           args: {
             name: "string",
           },

@@ -8682,6 +8682,7 @@ const completionSpec: Fig.Spec = {
               "ENHANCED_CHAT_MONITORING",
               "MULTI_PARTY_CHAT_CONFERENCE",
               "MESSAGE_STREAMING",
+              "LIVE_SCREEN_MONITORING",
             ],
           },
         },
@@ -25745,7 +25746,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--attribute-type",
           description:
-            "The type of attribute.  Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.   If you set the attribute type as MESSAGE_STREAMING, you need to update the Lex bot alias resource based policy to include the lex:RecognizeMessageAsync action for the connect instance ARN resource.   If you set the attribute type AUTO_MUTE_AGENT_ON_HOLD to true, the system automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't change their mute state while on hold",
+            "The type of attribute.  Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.   If you set the attribute type as MESSAGE_STREAMING, you need to update the Lex bot alias resource based policy to include the lex:RecognizeMessageAsync action for the connect instance ARN resource.   If you set the attribute type AUTO_MUTE_AGENT_ON_HOLD to true, the system automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't change their mute state while on hold.   If you set the attribute type LIVE_SCREEN_MONITORING to true, Amazon Connect records live screen monitoring sessions. The instance must also have a storage configuration for the SCREEN_RECORDINGS resource type. For more information about storage configurations, see AssociateInstanceStorageConfig",
           args: {
             name: "string",
             suggestions: [
@@ -25763,6 +25764,7 @@ const completionSpec: Fig.Spec = {
               "ENHANCED_CHAT_MONITORING",
               "MULTI_PARTY_CHAT_CONFERENCE",
               "MESSAGE_STREAMING",
+              "LIVE_SCREEN_MONITORING",
             ],
           },
         },

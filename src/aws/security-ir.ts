@@ -53,12 +53,12 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "cancel-membership",
-      description: "Cancels an existing membership",
+      description:
+        "Cancels an existing membership.  When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away",
       options: [
         {
           name: "--membership-id",
-          description:
-            "Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel",
+          description: "The unique identifier of the membership to cancel",
           args: {
             name: "string",
           },
@@ -344,7 +344,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--opt-in-features",
           description:
-            "Optional element to enable the monitoring and investigation opt-in features for the service",
+            "A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality",
           args: {
             name: "list",
           },
@@ -546,25 +546,28 @@ const completionSpec: Fig.Spec = {
     {
       name: "get-finding-metrics",
       description:
-        "Returns finding-lifecycle metrics for a membership over a date range",
+        "Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range",
       options: [
         {
           name: "--membership-id",
-          description: "The membership ID to retrieve metrics for",
+          description:
+            "The unique identifier of the membership to retrieve finding-lifecycle metrics for",
           args: {
             name: "string",
           },
         },
         {
           name: "--start-date",
-          description: "The start of the day-aligned UTC window, inclusive",
+          description:
+            "The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive",
           args: {
             name: "timestamp",
           },
         },
         {
           name: "--end-date",
-          description: "The end of the day-aligned UTC window, inclusive",
+          description:
+            "The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive",
           args: {
             name: "timestamp",
           },
@@ -867,12 +870,12 @@ const completionSpec: Fig.Spec = {
     {
       name: "list-investigations",
       description:
-        "Investigation performed by an agent for a security incident",
+        "Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents",
       options: [
         {
           name: "--next-token",
           description:
-            "Investigation performed by an agent for a security incident request",
+            "An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results",
           args: {
             name: "string",
           },
@@ -880,7 +883,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--max-results",
           description:
-            "Investigation performed by an agent for a security incident request, returning max results",
+            "Optional element for ListInvestigations to limit the number of responses",
           args: {
             name: "integer",
           },
@@ -888,7 +891,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--case-id",
           description:
-            "Investigation performed by an agent for a security incident per caseID",
+            "Required element that specifies the unique identifier of the case for which to list investigations",
           args: {
             name: "string",
           },
@@ -1057,18 +1060,21 @@ const completionSpec: Fig.Spec = {
     },
     {
       name: "send-feedback",
-      description: "Send feedback based on response investigation action",
+      description:
+        "Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions",
       options: [
         {
           name: "--case-id",
-          description: "Send feedback based on request caseID",
+          description:
+            "Required element that specifies the unique identifier of the case for which to submit feedback",
           args: {
             name: "string",
           },
         },
         {
           name: "--result-id",
-          description: "Send feedback based on request result ID",
+          description:
+            "The unique identifier of the investigation result or action for which feedback is being provided",
           args: {
             name: "string",
           },
@@ -1076,7 +1082,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--usefulness",
           description:
-            "Required enum value indicating user assessment of result q",
+            "A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality",
           args: {
             name: "string",
             suggestions: ["USEFUL", "NOT_USEFUL"],
@@ -1084,7 +1090,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--comment",
-          description: "Send feedback based on request comments",
+          description:
+            "Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating",
           args: {
             name: "string",
           },
@@ -1345,7 +1352,8 @@ const completionSpec: Fig.Spec = {
         },
         {
           name: "--case-metadata",
-          description: "Update the case request with case metadata",
+          description:
+            "Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes",
           args: {
             name: "list",
           },
@@ -1435,7 +1443,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "update-case-status",
       description:
-        "Updates the state transitions for a designated cases.  Self-managed: the following states are available for self-managed cases.    Submitted → Detection and Analysis   Detection and Analysis → Containment, Eradication, and Recovery   Detection and Analysis → Post-incident Activities   Containment, Eradication, and Recovery → Detection and Analysis   Containment, Eradication, and Recovery → Post-incident Activities   Post-incident Activities → Containment, Eradication, and Recovery   Post-incident Activities → Detection and Analysis   Any → Closed    AWS supported: You must use the CloseCase API to close",
+        "Updates the state transitions for a designated cases.  Self-managed: the following states are available for self-managed cases.    Submitted → Detection and Analysis   Submitted → Post-incident Activities   Submitted → Containment, Eradication, and Recovery   Detection and Analysis → Containment, Eradication, and Recovery   Detection and Analysis → Post-incident Activities   Containment, Eradication, and Recovery → Detection and Analysis   Containment, Eradication, and Recovery → Post-incident Activities   Post-incident Activities → Containment, Eradication, and Recovery   Post-incident Activities → Detection and Analysis   Any → Closed    AWS supported: You must use the CloseCase API to close",
       options: [
         {
           name: "--case-id",
@@ -1533,12 +1541,12 @@ const completionSpec: Fig.Spec = {
         {
           name: "--undo-membership-cancellation",
           description:
-            "The undoMembershipCancellation parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status.  This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet.    If set to true, the cancellation request will be revoked    If set to false the service will throw a ValidationException",
+            "When set to true, reverses a previous membership cancellation and restores the membership to active status",
         },
         {
           name: "--no-undo-membership-cancellation",
           description:
-            "The undoMembershipCancellation parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status.  This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet.    If set to true, the cancellation request will be revoked    If set to false the service will throw a ValidationException",
+            "When set to true, reverses a previous membership cancellation and restores the membership to active status",
         },
         {
           name: "--cli-input-json",
@@ -1570,7 +1578,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "update-resolver-type",
       description:
-        "Updates the resolver type for a case.  This is a one-way action and cannot be reversed",
+        "Updates the resolver type for a case.  This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed",
       options: [
         {
           name: "--case-id",
@@ -1583,7 +1591,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--resolver-type",
           description:
-            "Required element for UpdateResolverType to identify the new resolver",
+            "Required element for UpdateResolverType to identify the new resolver. Valid values are AWS (for AWS-supported) or Self (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error",
           args: {
             name: "string",
             suggestions: ["AWS", "Self"],

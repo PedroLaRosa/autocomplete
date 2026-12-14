@@ -45,7 +45,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "create-config",
       description:
-        "Creates a Config with the specified configData parameters. Only one type of configData can be specified",
+        "Creates a Config with the specified configData parameters. If you omit bandwidth from an antennaUplinkConfig, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning. Only one type of configData can be specified",
       options: [
         {
           name: "--name",
@@ -2389,7 +2389,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "--contact-pre-pass-duration-seconds",
           description:
-            "Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished",
+            "Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass",
           args: {
             name: "integer",
           },

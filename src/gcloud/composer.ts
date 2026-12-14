@@ -295,6 +295,28 @@ const completionSpec: Fig.Spec = {
               },
             },
             {
+              name: "--airflow-rbac-binding",
+              description:
+                "A role-to-member binding to configure. This flag can be repeated to grant multiple roles or members of the same type",
+              hidden: true,
+              isRepeatable: true,
+              args: {
+                name: "role=ROLE,user=USER,group=GROUP,service_account=SERVICE_ACCOUNT,principal=PRINCIPAL",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--airflow-rbac-config-from-file",
+              description:
+                "The path to a local YAML or JSON file containing the Airflow RBAC configuration. The file must specify a list of bindings mapping roles to members (Google Groups, users, service accounts, and workforce identity pool principals)",
+              hidden: true,
+              args: {
+                name: "AIRFLOW_RBAC_CONFIG_FROM_FILE",
+                description: "String",
+                template: "filepaths",
+              },
+            },
+            {
               name: "--airflow-version",
               description:
                 "Version of Apache Airflow to run in the environment",
@@ -532,6 +554,7 @@ const completionSpec: Fig.Spec = {
                   "medium",
                   "small",
                   "unspecified",
+                  "x-extra-large",
                 ],
               },
             },
@@ -2120,6 +2143,12 @@ const completionSpec: Fig.Spec = {
                 "Removes all Airflow config overrides from the environment",
             },
             {
+              name: "--clear-airflow-rbac-config",
+              description:
+                "Clears the entire Airflow RBAC configuration from the environment",
+              hidden: true,
+            },
+            {
               name: "--clear-env-variables",
               description:
                 "Removes all environment variables from the environment",
@@ -2282,6 +2311,7 @@ const completionSpec: Fig.Spec = {
                   "medium",
                   "small",
                   "unspecified",
+                  "x-extra-large",
                 ],
               },
             },
@@ -2380,6 +2410,12 @@ const completionSpec: Fig.Spec = {
               name: "--no-clear-airflow-configs",
               description:
                 "Removes all Airflow config overrides from the environment",
+              hidden: true,
+            },
+            {
+              name: "--no-clear-airflow-rbac-config",
+              description:
+                "Clears the entire Airflow RBAC configuration from the environment",
               hidden: true,
             },
             {
@@ -2482,6 +2518,17 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "KEY",
                 description: "List",
+              },
+            },
+            {
+              name: "--remove-airflow-rbac-binding",
+              description:
+                "A role-to-member binding to remove. This flag can be repeated to revoke multiple roles or members of the same type",
+              hidden: true,
+              isRepeatable: true,
+              args: {
+                name: "role=ROLE,user=USER,group=GROUP,service_account=SERVICE_ACCOUNT,principal=PRINCIPAL",
+                description: "Dict",
               },
             },
             {
@@ -2629,6 +2676,28 @@ const completionSpec: Fig.Spec = {
               args: {
                 name: "KEY=VALUE",
                 description: "Dict",
+              },
+            },
+            {
+              name: "--update-airflow-rbac-binding",
+              description:
+                "A role-to-member binding to grant or update. This flag can be repeated to grant multiple roles or members of the same type",
+              hidden: true,
+              isRepeatable: true,
+              args: {
+                name: "role=ROLE,user=USER,group=GROUP,service_account=SERVICE_ACCOUNT,principal=PRINCIPAL",
+                description: "Dict",
+              },
+            },
+            {
+              name: "--update-airflow-rbac-config-from-file",
+              description:
+                "The path to a local YAML or JSON file containing the complete Airflow RBAC configuration. The file must specify a list of bindings mapping roles to members (Google Groups, users, service accounts, and workforce identity pool principals)",
+              hidden: true,
+              args: {
+                name: "UPDATE_AIRFLOW_RBAC_CONFIG_FROM_FILE",
+                description: "String",
+                template: "filepaths",
               },
             },
             {

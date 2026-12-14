@@ -1553,7 +1553,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "update",
           description: "Update a framework",
-          hidden: true,
+
           options: [
             optAccessTokenFile,
             optAccount,
@@ -1628,14 +1628,7 @@ const completionSpec: Fig.Spec = {
             optImpersonateServiceAccount,
             optLocation3,
             optLogHttp,
-            {
-              name: "--major-revision-id",
-              description: "The major version ID of the framework to update",
-              args: {
-                name: "MAJOR_REVISION_ID",
-                description: "Int",
-              },
-            },
+
             {
               name: "--no-clear-category",
               description: "Clear category value and set to empty list",

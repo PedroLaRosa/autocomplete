@@ -305,6 +305,12 @@ const completionSpec: Fig.Spec = {
             },
             optProject,
             optQuiet,
+            {
+              name: "--service-account",
+              description:
+                "Service account in whose name the deployed proxy will run. Used for proxy policies that rely on authenticating with other Google services",
+              args: { name: "SERVICE_ACCOUNT", description: "String" },
+            },
             optTraceToken,
             optUserOutputEnabled,
             optVerbosity,

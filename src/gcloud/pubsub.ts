@@ -380,6 +380,7 @@ const completionSpec: Fig.Spec = {
               name: "--done",
               description:
                 "Filter operations by completion status. This flag is ignored if `--filter` is set. _DONE_ must be one of: *false*, *true*",
+              args: { name: "DONE", suggestions: ["false", "true"] },
             },
             optFilter,
             optFlagsFile,

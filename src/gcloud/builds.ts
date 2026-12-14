@@ -3679,6 +3679,13 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--kms-key",
+              description:
+                "The Cloud KMS crypto key name used to encrypt the VM boot disks for builds in the worker pool (for example, `projects/my-project/locations/my-location/keyRings/my-ring/cryptoKeys/my-key`)",
+              hidden: true,
+              args: { name: "KMS_KEY", description: "String" },
+            },
             optLogHttp,
             {
               name: "--no-external-ip",
@@ -3873,6 +3880,12 @@ const completionSpec: Fig.Spec = {
             optAccount,
             optBillingProject,
             {
+              name: "--clear-kms-key",
+              description:
+                "Clears the Cloud KMS crypto key used to encrypt the VM boot disks for builds in the worker pool",
+              hidden: true,
+            },
+            {
               name: "--config-from-file",
               description:
                 "File that contains updates to the configuration for the worker pool. See https://cloud.google.com/build/docs/private-pools/worker-pool-config-file-schema for options",
@@ -3891,7 +3904,20 @@ const completionSpec: Fig.Spec = {
               description: "Display detailed help",
             },
             optImpersonateServiceAccount,
+            {
+              name: "--kms-key",
+              description:
+                "The Cloud KMS crypto key name used to encrypt the VM boot disks for builds in the worker pool (for example, `projects/my-project/locations/my-location/keyRings/my-ring/cryptoKeys/my-key`)",
+              hidden: true,
+              args: { name: "KMS_KEY", description: "String" },
+            },
             optLogHttp,
+            {
+              name: "--no-clear-kms-key",
+              description:
+                "Clears the Cloud KMS crypto key used to encrypt the VM boot disks for builds in the worker pool",
+              hidden: true,
+            },
             {
               name: "--no-external-ip",
               description:

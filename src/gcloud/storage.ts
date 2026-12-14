@@ -2985,11 +2985,8 @@ const completionSpec: Fig.Spec = {
         {
           name: ["--storage-class", "-s"],
           description:
-            "Specify the storage class of the destination object. If not specified, the default storage class of the destination bucket is used. This option is not valid for copying to non-cloud destinations",
-          args: {
-            name: "STORAGE_CLASS",
-            description: "String",
-          },
+            "Specify the storage class of the destination object. Applies only when objects are copied to the destination, and does not change the storage class of existing destination objects that are skipped or not overwritten. If not specified, the default storage class of the destination bucket is used. This option is not valid for copying to non-cloud destinations",
+          args: { name: "STORAGE_CLASS", description: "String" },
         },
         optTraceToken,
         optUpdateCustomContexts,
@@ -4061,6 +4058,11 @@ const completionSpec: Fig.Spec = {
                   name: "--auto-add-new-buckets",
                   description:
                     "Automatically include any new buckets created if they satisfy criteria defined in config settings. _AUTO_ADD_NEW_BUCKETS_ must be one of: *true*, *false*",
+                  args: {
+                    name: "AUTO_ADD_NEW_BUCKETS",
+                    description: "String",
+                    suggestions: ["true", "false"],
+                  },
                 },
                 optBillingProject,
                 optConfiguration,
@@ -5802,11 +5804,8 @@ const completionSpec: Fig.Spec = {
         {
           name: ["--storage-class", "-s"],
           description:
-            "Specify the storage class of the destination object. If not specified, the default storage class of the destination bucket is used. This option is not valid for copying to non-cloud destinations",
-          args: {
-            name: "STORAGE_CLASS",
-            description: "String",
-          },
+            "Specify the storage class of the destination object. Applies only when objects are copied to the destination, and does not change the storage class of existing destination objects that are skipped or not overwritten. If not specified, the default storage class of the destination bucket is used. This option is not valid for copying to non-cloud destinations",
+          args: { name: "STORAGE_CLASS", description: "String" },
         },
         optTraceToken,
         optUpdateCustomContexts,
@@ -6866,6 +6865,12 @@ const completionSpec: Fig.Spec = {
             "Skip operating on destination object if it has a newer modification time than the source",
         },
         optSkipUnsupported,
+        {
+          name: "--storage-class",
+          description:
+            "Specify the storage class of the destination object. Applies only when objects are copied to the destination, and does not change the storage class of existing destination objects that are skipped or not overwritten. If not specified, the default storage class of the destination bucket is used. This option is not valid for copying to non-cloud destinations",
+          args: { name: "STORAGE_CLASS", description: "String" },
+        },
         optTraceToken,
         optUpdateCustomContexts,
         optUpdateCustomMetadata,
