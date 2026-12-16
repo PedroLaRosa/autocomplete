@@ -1,8 +1,48 @@
 // nvm v0.41.0 (latest tag v0.41.0, Homebrew nvm 0.41.0, 2026-12-04). Source: `nvm --help` text, option parsing and command dispatch in nvm.sh@v0.41.0, shipped bash_completion and README (static read, not run)
 // Also covers commands and flags accepted by nvm.sh but absent from `nvm --help`: help, debug, clear-cache, command aliases (i, list, list-remote, copy-packages), install -j and --copy-packages-from, use --delete-prefix, -h and -v
 
+// generators
+// `nvm` is a shell function, not a binary, so generators read $NVM_DIR directly
+const nvmDir = '"${NVM_DIR:-$HOME/.nvm}"';
+
+const versionParts = (dir: string) => dir.slice(1).split(".").map(Number);
+
+// One directory per installed version: v22.16.0
+const installedVersions: Fig.Generator = {
+  script: ["bash", "-c", `ls -1 ${nvmDir}/versions/node`],
+  postProcess: (out) =>
+    out
+      .split("\n")
+      .filter((dir) => /^v\d+\.\d+\.\d+$/.test(dir))
+      .map(versionParts)
+      .sort((a, b) => b[0] - a[0] || b[1] - a[1] || b[2] - a[2])
+      .map((parts) => parts.join("."))
+      .map((version) => ({
+        name: [`v${version}`, version],
+        description: "Installed version",
+        priority: 60,
+      })),
+};
+
+// One file per alias (default, lts/*, lts/jod, ...) holding its target; grep prints "./<alias>:<target>"
+const aliases: Fig.Generator = {
+  script: ["bash", "-c", `cd ${nvmDir}/alias && grep -r . .`],
+  postProcess: (out) =>
+    out
+      .split("\n")
+      .filter((line) => line.startsWith("./"))
+      .sort()
+      .map((line) => {
+        const separator = line.indexOf(":");
+        return {
+          name: line.slice(2, separator),
+          description: `Alias for ${line.slice(separator + 1)}`,
+        };
+      }),
+};
+
 // args
-const version: Fig.Arg = {
+const remoteVersion: Fig.Arg = {
   name: "version",
   description: "Node version",
   suggestions: [
@@ -19,6 +59,11 @@ const version: Fig.Arg = {
       description: "System-installed version of node",
     },
   ],
+};
+
+const version: Fig.Arg = {
+  ...remoteVersion,
+  generators: [installedVersions, aliases],
 };
 
 const versionOrCurrent: Fig.Arg = {
@@ -106,7 +151,7 @@ const completionSpec: Fig.Spec = {
       name: ["install", "i"],
       description:
         "Download and install a <version>. Uses .nvmrc if version is omitted; otherwise errors",
-      args: { ...version, isOptional: true },
+      args: { ...remoteVersion, isOptional: true },
       options: [
         {
           name: "-s",
@@ -250,7 +295,7 @@ const completionSpec: Fig.Spec = {
       name: ["ls-remote", "list-remote"],
       description:
         "List remote versions available for install, matching a given <version> if provided",
-      args: version,
+      args: remoteVersion,
       options: [
         {
           ...lts,
@@ -275,7 +320,7 @@ const completionSpec: Fig.Spec = {
     {
       name: "version-remote",
       description: "Resolve the given description to a single remote version",
-      args: version,
+      args: remoteVersion,
       options: [
         {
           ...lts,
@@ -304,10 +349,7 @@ const completionSpec: Fig.Spec = {
           name: "pattern or name",
           description: "Pattern or name",
         },
-        {
-          name: "version",
-          isOptional: true,
-        },
+        { ...version, isOptional: true },
       ],
       options: [
         noColors,
