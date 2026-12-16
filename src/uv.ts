@@ -41,6 +41,61 @@ const commandGenerator: Fig.Generator = {
   },
 };
 
+interface PythonInstallation {
+  implementation: string;
+  version: string;
+  variant: string;
+  path: string;
+}
+
+// One entry per interpreter path, newest first; several paths can share a version
+const pythonRequests = (out: string): Fig.Suggestion[] => {
+  let installations: PythonInstallation[];
+  try {
+    installations = JSON.parse(out);
+  } catch {
+    return [];
+  }
+  const seen = new Set<string>();
+  return installations.flatMap(({ implementation, version, variant, path }) => {
+    const request = `${implementation === "cpython" ? "" : `${implementation}@`}${version}${variant === "default" ? "" : `+${variant}`}`;
+    if (seen.has(request)) return [];
+    seen.add(request);
+    return [{ name: request, description: path, priority: 80 }];
+  });
+};
+
+const installedPythonsGenerator: Fig.Generator = {
+  script: [
+    "uv",
+    "python",
+    "list",
+    "--only-installed",
+    "--output-format",
+    "json",
+  ],
+  postProcess: pythonRequests,
+};
+
+// Only uv-managed installations can be uninstalled
+const managedPythonsGenerator: Fig.Generator = {
+  script: [
+    "uv",
+    "python",
+    "list",
+    "--only-installed",
+    "--managed-python",
+    "--output-format",
+    "json",
+  ],
+  postProcess: pythonRequests,
+};
+
+const pythonArg: Fig.Arg = {
+  name: "PYTHON",
+  generators: installedPythonsGenerator,
+};
+
 // ////////////////////////////////////////////////////////////////// Enum values //////////////////////////////////////////////////////////////////
 
 const targetTripleValues = [
@@ -772,7 +827,7 @@ const runOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use for the run environment",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--show-resolution",
@@ -875,7 +930,7 @@ const initOptions: Fig.Option[] = [
     name: ["-p", "--python"],
     description:
       "The Python interpreter to use to determine the minimum supported Python version",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
 ];
 
@@ -1004,7 +1059,7 @@ const addOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use for resolving and syncing",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--workspace",
@@ -1126,7 +1181,7 @@ const removeOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use for resolving and syncing",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   ...resolverInstallerOptions,
   ...buildOptions,
@@ -1209,7 +1264,7 @@ const versionOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use for resolving and syncing",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   ...resolverInstallerOptions,
   ...buildOptions,
@@ -1349,7 +1404,7 @@ const syncOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use for the project environment",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--python-platform",
@@ -1455,7 +1510,7 @@ const lockOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use during resolution",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   ...resolverOptions,
   ...buildOptions,
@@ -1642,7 +1697,7 @@ const exportOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use during resolution",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   ...projectDependencyGroupsOptions,
   ...resolverOptions,
@@ -1737,7 +1792,7 @@ const treeOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use for locking and filtering",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   ...displayTreeOptions,
   ...projectDependencyGroupsOptions,
@@ -1838,7 +1893,7 @@ const checkOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use for the project environment",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--ty-version",
@@ -1971,7 +2026,7 @@ const venvOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use for the virtual environment",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--system",
@@ -2120,7 +2175,7 @@ const buildCommandOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use for the build environment",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   ...hashCheckingOptions,
   ...resolverOptions,
@@ -2250,7 +2305,7 @@ const toolRunOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use to build the run environment",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--show-resolution",
@@ -2347,7 +2402,7 @@ const toolInstallOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use to build the tool environment",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--python-platform",
@@ -2372,7 +2427,7 @@ const toolUpgradeOptions: Fig.Option[] = [
     name: ["-p", "--python"],
     description:
       "Upgrade a tool, and specify it to use the given Python interpreter to build its environment. Use with `--all` to apply to all tools",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--python-platform",
@@ -2743,7 +2798,7 @@ const pipCompileOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use during resolution",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--system",
@@ -2904,7 +2959,7 @@ const pipSyncOptions: Fig.Option[] = [
     name: ["-p", "--python"],
     description:
       "The Python interpreter into which packages should be installed",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--system",
@@ -3040,7 +3095,7 @@ const pipInstallOptions: Fig.Option[] = [
     name: ["-p", "--python"],
     description:
       "The Python interpreter into which packages should be installed",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--system",
@@ -3143,7 +3198,7 @@ const pipUninstallOptions: Fig.Option[] = [
     name: ["-p", "--python"],
     description:
       "The Python interpreter from which packages should be uninstalled",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--keyring-provider",
@@ -3193,7 +3248,7 @@ const pipFreezeOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter for which packages should be listed",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--path",
@@ -3250,7 +3305,7 @@ const pipListOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter for which packages should be listed",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--system",
@@ -3282,7 +3337,7 @@ const pipShowOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to find the package in",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--system",
@@ -3313,7 +3368,7 @@ const pipTreeOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter for which packages should be listed",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   {
     name: "--system",
@@ -3367,7 +3422,7 @@ const metadataOptions: Fig.Option[] = [
   {
     name: ["-p", "--python"],
     description: "The Python interpreter to use during resolution",
-    args: { name: "PYTHON" },
+    args: pythonArg,
   },
   ...resolverOptions,
   ...buildOptions,
@@ -3588,7 +3643,7 @@ const pipSubcommands: Fig.Subcommand[] = [
         name: ["-p", "--python"],
         description:
           "The Python interpreter for which packages should be checked",
-        args: { name: "PYTHON" },
+        args: pythonArg,
       },
       {
         name: "--system",
@@ -3650,6 +3705,7 @@ const pythonSubcommands: Fig.Subcommand[] = [
       name: "REQUEST",
       description: "The Python request",
       isOptional: true,
+      generators: installedPythonsGenerator,
     },
   },
   {
@@ -3660,6 +3716,7 @@ const pythonSubcommands: Fig.Subcommand[] = [
       name: "REQUEST",
       description: "The Python version request",
       isOptional: true,
+      generators: installedPythonsGenerator,
     },
   },
   {
@@ -3688,6 +3745,7 @@ const pythonSubcommands: Fig.Subcommand[] = [
       name: "TARGETS",
       description: "The Python version(s) to uninstall",
       isVariadic: true,
+      generators: managedPythonsGenerator,
     },
   },
   {
