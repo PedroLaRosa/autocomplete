@@ -57,8 +57,29 @@ const optionalVersionArg: Fig.Arg = {
   ...versionArg,
   isOptional: true,
 };
-const variadicVersionArg: Fig.Arg = {
+// rm, which, run and exec act on the downloads cache, so they list `n ls` (`node/22.16.0`, oldest first)
+const downloadedVersionArg: Fig.Arg = {
   ...versionArg,
+  generators: {
+    script: ["n", "ls"],
+    postProcess: function (out) {
+      return out
+        .split("\n")
+        .filter(Boolean)
+        .reverse()
+        .map((path) => {
+          const version = path.replace(/^node\//, "");
+          return {
+            name: version === path ? path : [version, `v${version}`],
+            description: "Downloaded version",
+            priority: 60,
+          };
+        });
+    },
+  },
+};
+const variadicDownloadedVersionArg: Fig.Arg = {
+  ...downloadedVersionArg,
   isVariadic: true,
 };
 
@@ -74,7 +95,7 @@ const completionSpec: Fig.Spec = {
     {
       name: ["rm", "-"],
       description: "Remove a Node.js version",
-      args: variadicVersionArg,
+      args: variadicDownloadedVersionArg,
     },
     {
       name: "prune",
@@ -112,12 +133,12 @@ const completionSpec: Fig.Spec = {
     {
       name: ["which", "bin"],
       description: "Output path for downloaded node version",
-      args: versionArg,
+      args: downloadedVersionArg,
     },
     {
       name: ["run", "use", "as"],
       description: "Execute downloaded Node.js version with args",
-      args: [versionArg, ...[node.args].flat()],
+      args: [downloadedVersionArg, ...[node.args].flat()],
       subcommands: node.subcommands,
       options: node.options,
     },
@@ -126,7 +147,7 @@ const completionSpec: Fig.Spec = {
       description:
         "Execute command with modified PATH, so downloaded node version and npm first",
       args: [
-        versionArg,
+        downloadedVersionArg,
         {
           name: "cmd",
           isCommand: true,
